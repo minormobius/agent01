@@ -23,6 +23,9 @@ const trial = q.get('mouth') === '1' ? experiment(q) : null;
 const extra = trial
   ? '&mouth=1&' +
     new URLSearchParams({
+      form: trial.form,
+      spread: Math.round(100 * trial.spread),
+      uptake: Math.round(100 * trial.efficiency),
       mode: trial.mode,
       head: trial.head,
       day: trial.day,
@@ -208,7 +211,7 @@ function hud() {
   say(
     'target',
     trial
-      ? 'MOUTH TRIAL · DAY ' + trial.day
+      ? (trial.form === 'collar' ? 'MOUTH TRIAL' : trial.form.toUpperCase()) + ' · DAY ' + trial.day
       : device.macro
         ? 'TUBE REPLAY · YEAR 3'
         : (device.parked ? 'SELECTED MOUTH · ' : 'NEAREST MOUTH · ') + a.distance.toFixed(1) + ' m',
@@ -220,8 +223,8 @@ function hud() {
     trial
       ? (a.collar.h / 10).toFixed(1) +
           ' cm  ·  ' +
-          a.collar.n +
-          ' ducts  ·  ' +
+          (a.collar.tree?.tips.length ?? a.collar.n) +
+          (a.collar.tree ? ' outlets  ·  ' : ' ducts  ·  ') +
           Math.round(a.collar.captured * 100) +
           '% routed'
       : device.macro

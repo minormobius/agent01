@@ -36,9 +36,10 @@ export function jets(s, f, weather, { step = 0.001, above = 0.35, touch = 1 } = 
   const top = f.h * 0.001;
   while (y < lid - 1e-10) {
     if (!emitted && y >= top - 1e-10) {
-      for (let i = 0; i < f.n; i++) {
-        const [x, z] = center(s, i);
-        emit(x, top, z, bore, f.each, f.exhaust / f.n, i);
+      const branches = f.tree?.fork ? 2 : 1;
+      for (let i = 0; i < f.n * branches; i++) {
+        const [x, z] = f.tree ? [f.tree.tips[i][0], f.tree.tips[i][2]] : center(s, i);
+        emit(x, top, z, bore / sqrt(branches), f.each / branches, f.exhaust / (f.n * branches), i);
       }
       emitted = true;
     }

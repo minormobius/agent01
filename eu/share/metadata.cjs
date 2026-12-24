@@ -142,10 +142,10 @@ const cards = {
   mouth: {
     path: 'vent/sea/neighborhoods/mouth',
     heading: 'A living<br>vent',
-    caption: 'Rook Rift · The whole spring',
+    caption: 'Rook Rift · Roots and crown',
     title: 'A living vent · Europa Atlas',
-    description: 'Grow a ring of living ducts around a simulated spring. Follow the hot water and find out whether sealing the last opening pays.',
-    alt: 'A living collar rising from a mineral spring on an imagined Europa, with jets mixing over the fluted rim.',
+    description: 'Grow cold-water roots, split the hot ducts and bridge the gaps. Test how a colony on an imagined Europa pays for its crown.',
+    alt: 'Blue roots and a branching green crown with golden filter bridges in the simulated waters of Rook Rift.',
   },
   swim: {
     path: 'vent/sea/neighborhoods/swim',

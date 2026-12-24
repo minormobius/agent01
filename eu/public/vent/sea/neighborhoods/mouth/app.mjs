@@ -1,9 +1,16 @@
+import { forms } from './branch.mjs';
 import { grow, at, duration, availability, bore } from './engine.mjs';
 import { jets } from './jets.mjs';
 import { illustration } from './plate.mjs';
 import { experiment } from './settings.mjs';
 const $ = (k) => document.getElementById(k),
   say = (k, v) => ($(k).textContent = v);
+const descriptions = {
+  roots: 'Basal filters supply carbon to the straight chimney.',
+  fan: 'The same roots feed a crown that spreads away from the plume.',
+  fork: 'Each flue can split in two, adding surface and flow resistance.',
+  web: 'Filter bridges connect nearby forks and collect carbon from the current.',
+};
 const q = new URLSearchParams(location.search);
 const settings = experiment(q);
 const year = /^\d{1,3}$/.test(q.get('year')) ? Math.min(300, +q.get('year')) : 250;
@@ -28,6 +35,8 @@ $('current').value = q.get('weather') === 'quiet' ? 'quiet' : 'swift';
 $('pressure').value = settings.head;
 $('goal').value = settings.goal * 100;
 $('age').value = age;
+$('spread').value = settings.spread * 100;
+$('uptake').value = settings.efficiency * 100;
 let pendingUrl;
 const stop = () => {
   playing = false;
@@ -40,11 +49,17 @@ function render() {
     weather = $('current').value,
     mode = settings.mode;
   const goal = +$('goal').value / 100;
-  function calc(goal, mode = 'collar') {
-    const key = [head, weather, goal, mode].join('/');
+  const form = settings.form,
+    spread = +$('spread').value / 100,
+    efficiency = +$('uptake').value / 100;
+  const extended = form !== 'collar';
+  const compareForms = extended && mode !== 'bare';
+  const show = Object.keys(forms);
+  function calc(goal, mode = 'collar', morph = form) {
+    const key = [head, weather, goal, mode, morph, spread, efficiency].join('/');
     if (!cache.has(key)) {
-      if (cache.size >= 8) cache.delete(cache.keys().next().value);
-      cache.set(key, grow(s, { head, weather, goal, mode }));
+      if (cache.size >= 12) cache.delete(cache.keys().next().value);
+      cache.set(key, grow(s, { head, weather, goal, mode, form: morph, spread, efficiency }));
     }
     return at(cache.get(key), day);
   }
@@ -53,7 +68,18 @@ function render() {
   const bare = mode === 'bare';
   const base = new URLSearchParams({ layout, year, site: s.code, weather, balanced: +balanced, touch });
   $('map').href = '../?' + base;
-  const params = base + '&' + new URLSearchParams({ head, day, mode, goal: Math.round(goal * 100) });
+  const params =
+    base +
+    '&' +
+    new URLSearchParams({
+      head,
+      day,
+      mode,
+      goal: Math.round(goal * 100),
+      form,
+      spread: Math.round(spread * 100),
+      uptake: Math.round(efficiency * 100),
+    });
   $('dive').href = '../swim/?' + params + '&mouth=1';
   clearTimeout(pendingUrl);
   if (!playing && location.search !== '?' + params) {
@@ -71,43 +97,109 @@ function render() {
   say('phase', f.phase);
   say('pct', Math.round(100 * goal) + '%');
   say('pa', head + ' Pa');
+  const tree = f.tree;
+  const diagram = Boolean(tree);
+  document.body.classList.toggle('branch', diagram);
+  $('growth').hidden = $('rootsLedger').hidden = !extended;
+  $('base').hidden = !diagram;
+  if (!diagram && top === 'root') top = false;
+  say('heading', diagram ? 'Roots & crown' : 'A living vent');
+  say('section', diagram ? 'Side' : 'Section');
+  $('key').innerHTML = diagram
+    ? '<i></i>Chimney<i></i>Roots<i></i>Bridges'
+    : '<i></i>Hot water<i></i>Living wall<i></i>Mixing';
+  say('description', descriptions[form] || '');
+  say('bias', pct(spread));
+  say('fraction', pct(efficiency));
+  say(
+    'warning',
+    diagram || !extended
+      ? ''
+      : bare
+        ? 'Choose a rim or a seal to restore living ducts.'
+        : s.strain < 0
+          ? 'Choose an occupied spring to grow roots.'
+          : f.dead
+            ? 'Only the mineral skeleton remains.'
+            : 'Roots start at 6 cm of duct length. Try the fast current or allow more time.',
+  );
   say('height', cm(f.h));
-  say('catch', pct(f.captured));
-  say('heat', pct(f.efficiency));
-  const active = { bare, rim: !bare && goal === 0, seal: !bare && goal === 1, plan: top, section: !top };
+  say('middle', compareForms ? 'Work' : 'Flow inside');
+  say('last', compareForms ? 'Spare C' : 'Heat across');
+  say('catch', compareForms ? power(f.work) : pct(f.captured));
+  say('heat', compareForms ? grams(f.balance) : pct(f.efficiency));
+  const active = {
+    bare,
+    rim: !bare && goal === 0,
+    seal: !bare && goal === 1,
+    plan: top === true,
+    base: top === 'root',
+    section: !top,
+  };
+  for (const key of show) active[key] = form === key;
   for (const id of Object.keys(active)) $(id).setAttribute('aria-pressed', active[id]);
-  const targets = [...new Set([0, 0.9, 1, goal])].sort((a, b) => a - b);
-  $('compare').innerHTML = targets
-    .map((t) => {
-      const v = calc(t);
-      return (
+  const targets = compareForms ? show : [...new Set([0, 0.9, 1, goal])].sort((a, b) => a - b);
+  const rows = targets.map((t) => [
+    compareForms ? forms[t] : t ? pct(t) : 'Open',
+    compareForms ? calc(goal, 'collar', t) : calc(t, 'collar', 'collar'),
+    compareForms ? t === form : !bare && t === goal,
+  ]);
+  say('target', compareForms ? 'Growth' : 'Target');
+  $('compare').innerHTML = rows
+    .map(
+      ([label, v, active]) =>
         '<tr class="' +
-        (!bare && t === goal ? 'active' : '') +
+        (active ? 'active' : '') +
         '"><td>' +
-        (t ? pct(t) : 'Open') +
+        label +
         '</td><td>' +
         cm(v.h) +
         '</td><td>' +
         power(v.work) +
         '</td><td>' +
         grams(v.balance) +
-        '</td></tr>'
-      );
-    })
+        '</td></tr>',
+    )
     .join('');
-  const best = targets.map((t) => [t, calc(t)]).sort((a, b) => b[1].balance - a[1].balance);
+  const best = rows.slice().sort((a, b) => b[1].balance - a[1].balance);
   say(
     'reading',
     s.strain < 0
-      ? 'This spring had no resident. Select an occupied spring to grow a collar.'
+      ? 'There was no resident at this spring.'
       : Math.abs(best[0][1].balance - best.at(-1)[1].balance) < 1e-4
-        ? 'The strategies are tied at this age. They build the same rim before closing the center.'
+        ? 'The strategies are tied at this age. They begin with the same two ducts.'
         : 'At day ' +
           day +
           ', ' +
-          (best[0][0] === 0 ? 'the open rim' : pct(best[0][0]) + ' closure') +
-          ' has the most unspent carbon among these targets. All start with two ducts on the same spring.',
+          best[0][0] +
+          (compareForms ? '' : ' target') +
+          ' has the most unspent carbon in this comparison. All start with two ducts on the same spring.',
   );
+  if (extended) {
+    const stats = [
+      ['Hot wall area', (f.area / 100).toFixed(1) + ' cm²'],
+      ['Collector area', ((tree?.area || 0) / 100).toFixed(1) + ' cm²'],
+      ['Forks / bridges', (tree?.fork ? f.n : 0) + ' / ' + (tree?.bridges || 0)],
+      ['Flow through ducts', pct(f.captured)],
+      ['Heat through wall', pct(f.efficiency)],
+      ['Local carbon used', Math.max(0, f.work / 0.48 - f.used).toFixed(2) + ' µmol/s'],
+      ['Imported carbon used', f.used.toFixed(2) + ' µmol/s'],
+      ['Transport cost', power(f.pumping)],
+    ];
+    $('collection').innerHTML = stats
+      .map(([a, b]) => '<div class="row"><span>' + a + '</span><b>' + b + '</b></div>')
+      .join('');
+    say(
+      'collectorNote',
+      tree && !f.dead
+        ? 'The filters could supply ' +
+            f.imported.toFixed(2) +
+            ' µmol/s after overlap. Upstream filters reduce what downstream surfaces can catch by ' +
+            pct(tree.shadow) +
+            ' overall.'
+        : 'No active collectors.',
+    );
+  }
   say('inlet', f.q.toFixed(2) + ' g/s at ' + f.t.toFixed(1) + ' °C');
   say('watts', power(f.input));
   const parts = [
@@ -131,7 +223,9 @@ function render() {
       f.bypass.toFixed(2) +
       ' g/s escapes through the center' +
       (f.aperture ? ' at ' + speed(f.bypass, f.aperture) + ' mm/s.' : '.') +
-      (f.n ? ' Each duct carries ' + f.each.toFixed(3) + ' g/s at ' + speed(f.each, bore) + ' mm/s.' : ''),
+      (f.n
+        ? ' Each basal duct carries ' + f.each.toFixed(3) + ' g/s at ' + speed(f.each, bore) + ' mm/s.'
+        : ''),
   );
   say(
     'jet',
@@ -155,7 +249,7 @@ function render() {
       year +
       '. Here the same source feeds one ' +
       (s.radius * 2).toFixed(1) +
-      ' mm opening, sized at an assumed 12 mm/s. The cutaway shows two representative ducts. The top view shows every one.',
+      ' mm opening, sized at an assumed 12 mm/s. The top view shows every outlet.',
   );
   draw(s, f, plume, top);
   document.body.dataset.ready = 'true';
@@ -183,14 +277,33 @@ for (const k of ['bare', 'rim', 'seal'])
     $('goal').value = k === 'seal' ? 100 : 0;
     render();
   };
-for (const k of ['age', 'pressure', 'goal', 'current'])
+for (const key of Object.keys(forms))
+  $(key).onclick = () => {
+    settings.form = key;
+    if (settings.mode === 'bare') {
+      settings.mode = 'collar';
+      $('goal').value = 100;
+    }
+    render();
+  };
+$('base').onclick = () => {
+  top = 'root';
+  render();
+};
+let delay;
+for (const k of ['age', 'pressure', 'goal', 'current', 'spread', 'uptake'])
   $(k).oninput = () => {
     if (k === 'age') {
       age = +$('age').value;
       stop();
     }
     if (k === 'goal') settings.mode = 'collar';
-    render();
+    clearTimeout(delay);
+    if (settings.form !== 'collar' && ['pressure', 'goal', 'spread', 'uptake'].includes(k)) {
+      $({ pressure: 'pa', goal: 'pct', spread: 'bias', uptake: 'fraction' }[k]).textContent =
+        $(k).value + (k === 'pressure' ? ' Pa' : '%');
+      delay = setTimeout(render, 90);
+    } else render();
   };
 $('plan').onclick = () => {
   top = true;

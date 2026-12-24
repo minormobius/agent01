@@ -98,7 +98,7 @@ function exchange(w,s,update){
   const down=1/h+p.depth*wall;
   const coverage=clip(s.carbon/(6*s.A/patch));
   const eta=.0053*coverage*(p.engineGain??1)*(1-.23*sq(p.breadth)-.05*sq(p.shift/16));
-  const S=11*(p.breadth-.35),limit=300*kg*.48/(dt*day);
+  const S=11*(p.breadth-.35),limit=300*kg*.48/(dt*day)+(s.importC??0)*.48;
   // Integrate the stream against the 4 °C bath. Fraction f is extracted
   // at a pickup plane. Only the remaining heat traverses the outer wall.
   let f=0,Q,T,Tc,W,upper;

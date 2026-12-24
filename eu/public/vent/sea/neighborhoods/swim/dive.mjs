@@ -82,14 +82,17 @@ export function diver(camera, canvas, stick, onChange) {
     macro = true;
     focus = a;
     pitch = a.collar ? -0.54 : -0.42;
-    yaw = -PI / 2;
+    yaw = a.collar?.tree ? -0.6 : -PI / 2;
     orbit();
     onChange();
   }
   function orbit() {
     const [x, y, z] = focus.anchors[0],
       d = focus.collar
-        ? max(0.148, focus.tube.mm * 0.00215 + 0.042)
+        ? max(
+            focus.collar.tree ? 0.49 / max(0.52, min(1, camera.aspect)) : 0.148,
+            focus.tube.mm * 0.00215 + 0.042,
+          )
         : clamp(focus.tube.mm * 0.0017 + 0.047, 0.075, 0.24);
     p.set(
       x - d * cos(pitch) * sin(yaw),

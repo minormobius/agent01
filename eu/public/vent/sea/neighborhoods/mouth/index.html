@@ -6,22 +6,22 @@
     <title>A living vent · Europa Atlas</title>
     <!-- Share card -->
     <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/" />
-    <meta name="description" content="Grow a ring of living ducts around a simulated spring. Follow the hot water and find out whether sealing the last opening pays." />
+    <meta name="description" content="Grow cold-water roots, split the hot ducts and bridge the gaps. Test how a colony on an imagined Europa pays for its crown." />
     <meta property="og:site_name" content="Europa Atlas" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/" />
     <meta property="og:title" content="A living vent · Europa Atlas" />
-    <meta property="og:description" content="Grow a ring of living ducts around a simulated spring. Follow the hot water and find out whether sealing the last opening pays." />
+    <meta property="og:description" content="Grow cold-water roots, split the hot ducts and bridge the gaps. Test how a colony on an imagined Europa pays for its crown." />
     <meta property="og:image" content="https://eu.mino.mobi/share/mouth.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A living collar rising from a mineral spring on an imagined Europa, with jets mixing over the fluted rim." />
+    <meta property="og:image:alt" content="Blue roots and a branching green crown with golden filter bridges in the simulated waters of Rook Rift." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="A living vent · Europa Atlas" />
-    <meta name="twitter:description" content="Grow a ring of living ducts around a simulated spring. Follow the hot water and find out whether sealing the last opening pays." />
+    <meta name="twitter:description" content="Grow cold-water roots, split the hot ducts and bridge the gaps. Test how a colony on an imagined Europa pays for its crown." />
     <meta name="twitter:image" content="https://eu.mino.mobi/share/mouth.jpg" />
-    <meta name="twitter:image:alt" content="A living collar rising from a mineral spring on an imagined Europa, with jets mixing over the fluted rim." />
+    <meta name="twitter:image:alt" content="Blue roots and a branching green crown with golden filter bridges in the simulated waters of Rook Rift." />
     <!-- /Share card -->
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="../../nav.css" />
@@ -41,13 +41,14 @@
         ></canvas>
         <div class="title">
           <small id="place">EUROPA · 976</small>
-          <h1>A living vent</h1>
+          <h1 id="heading">A living vent</h1>
         </div>
         <div id="view">
           <button id="section" aria-pressed="true">Section</button
-          ><button id="plan" aria-pressed="false">Top</button>
+          ><button id="plan" aria-pressed="false">Top</button
+          ><button id="base" hidden aria-pressed="false">Roots</button>
         </div>
-        <div class="key"><i></i>Hot water<i></i>Living wall<i></i>Mixing</div>
+        <div class="key" id="key"><i></i>Hot water<i></i>Living wall<i></i>Mixing</div>
         <div id="status" role="status">Solving the fault…</div>
       </section>
       <aside>
@@ -69,11 +70,27 @@
           </div>
           <div class="stats">
             <div>Height<strong id="height"></strong></div>
-            <div>Flow inside<strong id="catch"></strong></div>
-            <div>Heat across<strong id="heat"></strong></div>
+            <div><span id="middle">Flow inside</span><strong id="catch"></strong></div>
+            <div><span id="last">Heat across</span><strong id="heat"></strong></div>
           </div>
         </div>
         <div class="config">
+          <div id="forms" role="group" aria-label="Colony architecture">
+            <button id="collar">Collar</button><button id="roots">Roots</button><button id="fan">Fan</button
+            ><button id="fork">Forks</button><button id="web">Web</button>
+          </div>
+          <div id="growth" hidden>
+            <p id="description"></p>
+            <div class="row">
+              <label for="spread">Asymmetry</label
+              ><input type="range" min="0" max="100" step="5" id="spread" /><output id="bias"></output>
+            </div>
+            <div class="row">
+              <label for="uptake">Filter uptake</label
+              ><input type="range" min="0" max="50" step="1" id="uptake" /><output id="fraction"></output>
+            </div>
+            <p id="warning"></p>
+          </div>
           <div id="cases">
             <button id="bare">Bare</button><button id="rim">Open rim</button
             ><button id="seal">Full seal</button>
@@ -101,7 +118,7 @@
           <table>
             <thead>
               <tr>
-                <th>Target</th>
+                <th id="target">Target</th>
                 <th>Height</th>
                 <th>Work</th>
                 <th>Spare C</th>
@@ -110,6 +127,57 @@
             <tbody id="compare"></tbody>
           </table>
           <p id="reading"></p>
+          <section id="rootsLedger" hidden>
+            <h2>Where the carbon comes from</h2>
+            <div id="collection"></div>
+            <p id="collectorNote"></p>
+            <details>
+              <summary>Across the terrace</summary>
+              <p>
+                Does the shape itself help? With the same total filter area, mature roots at 80% asymmetry
+                intercepted a median 4.3% more carbon than round ones across the 83 sites. This test changes
+                blade width to match area and measures uptake directly.
+              </p>
+              <a href="area.csv" download>Download the equal-area test ↓</a>
+              <p>
+                Three years into the fast current trial, the web stored more carbon than roots alone at 72
+                of 83 occupied springs. Lower the assumed capture per pass from 18% to 3% and the web wins
+                at only four. At zero capture every web loses to the original collar.
+              </p>
+              <p>
+                We restarted year 250 of the 180 m map with a full seal target, 30 Pa of head and 80%
+                asymmetry. The rows are paired trials on one imagined terrace. The slow current left every
+                colony short of the first root stage at three years.
+              </p>
+              <a href="branches.csv" download>Download 2,656 trial rows ↓</a>
+            </details>
+            <details>
+              <summary>How roots, forks and bridges work</summary>
+              <p>
+                As the colony pays for new tissue, cold-water filters spread over the rock. These “roots”
+                collect dissolved inorganic carbon. Hot fluid runs up the chimney, where the temperature
+                gradient could power fixation. The model assumes a carrier can move dissolved carbon to the
+                wall.
+              </p>
+              <p>
+                We project each blade across the current and pass water through the filters in order.
+                Downstream filters get the remainder. The central strip is reserved for the existing wall.
+                Asymmetry lengthens roots across the current and steers growth upstream. A round plan is the
+                0% control.
+              </p>
+              <p>
+                At 6 cm of duct length, the first roots can grow. Fan ducts bend out at 7.2 cm. At 14.4 cm
+                each fork divides its flow and bore area equally. This adds wall surface and resistance.
+                Bridges span reachable neighbors and filter water between them. They carry no hot flow.
+              </p>
+              <p>
+                Each comparison prescribes a different growth pattern. Available carbon, carbonate and tip
+                upkeep determine how far it gets. All extensions pay for construction and maintenance, and
+                moving imported carbon costs more over longer paths. Work is gross chemical power. Spare
+                carbon subtracts those costs. Capture rates, dimensions and transport costs are speculative.
+              </p>
+            </details>
+          </section>
           <h2>Follow the heat</h2>
           <div class="row"><span id="inlet"></span><b id="watts"></b></div>
           <div id="bar"><i></i><i></i><i></i></div>
@@ -117,7 +185,7 @@
           <p id="flow"></p>
           <p id="jet"></p>
           <details>
-            <summary>Inside the calculation</summary>
+            <summary>The original collar calculation</summary>
             <p id="assumption"></p>
             <p>
               Two 9 mm founder ducts share one hot chamber. They spend their own carbonate and fixed carbon
@@ -151,7 +219,7 @@
             </p>
           </details>
           <details>
-            <summary>Across 83 occupied springs</summary>
+            <summary>Original collar trials</summary>
             <p>
               At year 250 on the 180 m map, we restarted every occupied spring with its resident form. At 30
               Pa and three years in fast water, full closure left more carbon than an open rim at all 83.

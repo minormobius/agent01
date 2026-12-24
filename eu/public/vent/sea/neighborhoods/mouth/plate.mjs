@@ -1,3 +1,4 @@
+import { specimen } from './specimen.mjs';
 // Section through two representative ducts folded into the cutting plane.
 // The plan view keeps the actual azimuths. Every geometric length is in mm.
 import { bore, outer } from './engine.mjs';
@@ -118,6 +119,21 @@ export function illustration(canvas) {
     );
     label('Central opening   ' + (2 * f.aperture).toFixed(1) + ' mm', x, y + ring + 61, amber, 'center');
   }
+  let angle = -0.34,
+    grab,
+    last;
+  canvas.onpointerdown = (e) => {
+    if (!last?.[1].tree) return;
+    canvas.setPointerCapture(e.pointerId);
+    grab = { x: e.clientX, angle };
+  };
+  canvas.onlostpointercapture = () => (grab = null);
+  canvas.onpointermove = (e) => {
+    if (!grab) return;
+    angle = grab.angle + ((e.clientX - grab.x) * 5) / w;
+    paint(...last);
+    dirty = true;
+  };
   function paint(s, f, jets, top) {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
@@ -136,6 +152,21 @@ export function illustration(canvas) {
     for (let i = 0; i < 1500; i++)
       circle(noise(i) * w, noise(i, 2) * h, 0.1 + noise(i, 5) * 1.1, '#bbffff1a');
     for (let i = 0; i < w; i += 36) for (let j = 18; j < h; j += 36) circle(i, j, 0.65, '#c9ffff48');
+    if (f.tree) {
+      drawMotion = specimen(s, f, jets, top, angle, {
+        g,
+        ctx,
+        w,
+        h,
+        circle,
+        glow,
+        gradient,
+        label,
+        line,
+        noise,
+      });
+      return;
+    }
     const t = s.radius + outer;
     if (top) {
       const k = min(w * 0.355, h * 0.265) / (t + outer),
@@ -447,6 +478,7 @@ export function illustration(canvas) {
   }
   requestAnimationFrame(tick);
   return (...args) => {
+    last = args;
     paint(...args);
     dirty = true;
   };

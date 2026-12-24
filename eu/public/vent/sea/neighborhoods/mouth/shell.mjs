@@ -1,3 +1,4 @@
+import { geometry, forkAt, stem } from './branch.mjs';
 import * as T from '../../../lib/three.mjs';
 import { geo, colors } from '../swim/rock.mjs';
 import { bore, outer } from './engine.mjs';
@@ -31,6 +32,10 @@ export function shell(s) {
     }
     if (prev !== undefined) m.ring(prev, a, 60);
     prev = a;
+  }
+  if (f.tree) {
+    branching(s, f, m, add, green);
+    return m.build();
   }
   const height = f.h;
   for (let j = 0; j < f.n; j++) {
@@ -140,4 +145,95 @@ export function mist(scene, s, weather, touch) {
       mat.dispose();
     },
   };
+}
+// Skin the same millimetre-scale paths that determine pressure loss and
+// exchange. Horizontal rings share a seam at bends. The two daughters
+// overlap only in their common Y throat.
+function branching(s, f, m, add, tint) {
+  const { lines, edges } = geometry(s, f);
+  const { path, flare } = f.tree;
+  const lum = [0.28, 0.76, 1.0],
+    tie = [1, 0.7, 0.33];
+  for (const line of lines) {
+    const { a, b, start, end } = line;
+    const daughter = f.tree.fork && start >= forkAt;
+    const R = outer / (daughter ? Math.SQRT2 : 1),
+      r = (bore * R) / outer;
+    const count = ceil((end - start) / 3),
+      sides = 12;
+    let prev;
+    function ring(t, offset, radius, c, bright, active) {
+      const k = m.size();
+      const x = a[0] + (b[0] - a[0]) * t,
+        y = a[1] + (b[1] - a[1]) * t + offset,
+        z = a[2] + (b[2] - a[2]) * t;
+      for (let j = 0; j < sides; j++) {
+        const u = (tau * j) / sides,
+          v = sin(u * 4 + y * 0.15);
+        const w = radius * (1 + 0.045 * v);
+        const striation = 0.77 + 0.19 * v + 0.13 * sin(5 * u + y * 0.35);
+        add(x + w * cos(u), y, z + w * sin(u), c, bright * striation, active * striation);
+      }
+      if (prev !== undefined) m.ring(prev, k, sides);
+      prev = k;
+    }
+    for (let i = 0; i <= count; i++) {
+      const t = i / count,
+        arc = start + (end - start) * t;
+      const live = f.bands[min(f.bands.length - 1, Math.floor(arc / 3))].profit > 0;
+      const age = arc / path;
+      const c = live ? tint.map((x, k) => x * (0.5 + 0.5 * age) + stone[k] * (1 - age) * 0.36) : stone;
+      const size = i && i < count ? 1 + 0.065 * sin(arc * 0.42 + a[0] * 0.1) : 1;
+      ring(t, 0, R * size, c, 0.88, live ? 0.25 + age * 0.2 : 0);
+    }
+    if (end === path) {
+      const living = f.bands.at(-1).profit > 0;
+      ring(1, 0, r, living ? tint : stone, 1.3, living ? 0.85 : 0);
+      ring(1, -1, r, inside, 0.65, 0.12);
+      ring(1, -3, 0, inside, 0.07, 0);
+    }
+  }
+  function ribbon(a, b, w, rad, c, life) {
+    const dx = b[0] - a[0],
+      dz = b[2] - a[2],
+      len = Math.hypot(dx, dz);
+    if (!len) return;
+    const steps = max(2, ceil(len / 4)),
+      sides = 6;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps,
+        bulge = 0.67 + 0.33 * sin(t * PI),
+        k = m.size();
+      for (let j = 0; j < sides; j++) {
+        const u = (tau * j) / sides,
+          r = rad * cos(u);
+        add(
+          a[0] + t * dx + (dz * r) / len,
+          a[1] + t * (b[1] - a[1]) + w * bulge * 0.5 * sin(u),
+          a[2] + t * dz - (dx * r) / len,
+          c,
+          0.74 + 0.32 * cos(u + 3 * t),
+          life,
+        );
+      }
+      if (i) m.ring(k - sides, k, sides);
+    }
+  }
+  for (const e of edges) {
+    const bridge = e.kind === 'bridge';
+    ribbon(
+      e.a,
+      e.b,
+      e.width,
+      e.kind === 'feather' ? 0.21 : 0.4,
+      f.dead ? stone : bridge ? tie : lum,
+      f.dead ? 0 : bridge ? 0.35 : 0.48,
+    );
+  }
+  for (let i = 0; i < f.n; i++) {
+    const [x, z] = center(s, i),
+      [X, Z] = center(s, i + 1);
+    for (let y = 1; y <= (flare ? min(stem, path) : path); y += 12)
+      ribbon([x, y, z], [X, y, Z], 1, 1, stone, 0);
+  }
 }

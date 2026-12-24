@@ -1,5 +1,6 @@
 // One hot plenum under an advancing ring. Lengths in mm, rates in g/s,
 // power in W, calcite in mg, carbon in micromoles and pressure in Pa.
+import { architecture, forms, stem, forkAt } from './branch.mjs';
 import { water, code, names } from '../../../field/field.mjs';
 import { exchange, extent, start, rho, mol, L } from '../../../descent/builders/network.mjs';
 import library from '../../responses.mjs';
@@ -49,7 +50,7 @@ function discharge(dp, r, length, K) {
     b = (0.5 * density * K) / (A * A);
   return (1000 * density * 2 * dp) / (a + sqrt(a * a + 4 * b * dp));
 }
-export function hydraulics(s, n, h, closure, head) {
+export function hydraulics(s, n, h, closure, head, split = false) {
   const aperture = s.radius * sqrt(1 - closure);
   let lo = 0,
     hi = head,
@@ -60,7 +61,9 @@ export function hydraulics(s, n, h, closure, head) {
   for (let k = 0; k < 58; k++) {
     p = (lo + hi) / 2;
     bypass = discharge(p, aperture, roof, 2.6);
-    each = n ? discharge(p, bore, h, 2) : 0;
+    // Two half-area paths double the downstream viscous loss
+    // at a fixed parent flow. Allow an extra 0.6 velocity heads for the Y.
+    each = n ? discharge(p, bore, split ? h + (h - forkAt) : h, split ? 2.6 : 2) : 0;
     q = bypass + n * each;
     if (q > s.free * (1 - p / head)) hi = p;
     else lo = p;
@@ -68,16 +71,19 @@ export function hydraulics(s, n, h, closure, head) {
   const t = q ? cold + s.source * exp(-s.cooling / q) : cold;
   return { p, q, each, aperture, bypass, t, input: 4 * q * (t - cold), captured: (n * each) / q };
 }
-function evaluate(s, n, h, closure, head, weather, wall, dead = false) {
-  const f = hydraulics(s, n, h, closure, head);
+function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = null) {
+  const f = hydraulics(s, n, h, closure, head, tree?.fork);
   const { p, chem } = wall;
   const count = n ? h / L : 0;
   const speed = flow[weather];
   const access = sqrt(speed / 0.0084);
   // A fixed footprint around each flute limits fresh water. Lengthening
   // the wall divides that supply over a greater area.
-  const coldKg = min(0.094 * access * skin * 1e-6 * count, p.bath * 0.001 * access);
-  const kg = count ? (coldKg * day) / count : 0;
+  const split = tree?.fork ? (h - forkAt) / L : 0;
+  const areaBands = count + split * (Math.SQRT2 - 1);
+  const coldKg = min(0.094 * access * skin * 1e-6 * areaBands, p.bath * 0.001 * access);
+  const imported = dead ? 0 : tree?.delivery || 0;
+  let used = 0;
   const upkeep =
     1 +
     0.1 * p.valve ** 2 +
@@ -94,31 +100,39 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false) {
     live = 0;
   const bands = [];
   for (let j = 0; j < count; j++) {
+    const paths = j >= count - split ? 2 : 1,
+      scale = 1 / sqrt(paths);
+    const kg = (coldKg * day * scale) / areaBands;
     const b = {
-      A: skin,
-      access: coldKg / (count * skin * 1e-6 * 0.094),
-      R: outer,
-      r: bore,
-      flow: f.each,
+      A: skin * scale,
+      access: coldKg / (areaBands * skin * 1e-6 * 0.094),
+      R: outer * scale,
+      r: bore * scale,
+      flow: f.each / paths,
       inlet,
-      carbon: dead ? 0 : 6 * patch,
+      importC: (imported * scale) / (n * areaBands),
+      carbon: dead ? 0 : 6 * patch * scale,
     };
     exchange(wall, b, false);
     const fixed = (b.work * day) / 0.48;
-    const cost = dead ? 0 : patch * (0.36 + 0.03 * max(0, b.T - 52 - p.shift) + 0.099 * 6) * upkeep;
+    const cost = dead ? 0 : patch * scale * (0.36 + 0.03 * max(0, b.T - 52 - p.shift) + 0.099 * 6) * upkeep;
     // As in the Atlas, maintenance respiration cannot exceed fixation.
-    const net = fixed - min(cost, max(0, fixed - 2 * p.leak * kg));
+    // Use the local allowance first. Only local draw changes carbonate
+    // saturation in this band. Imported substrate is never counted twice.
+    const extra = imported ? min(b.importC * day, max(0, fixed - 300 * kg)) : 0;
+    used += (extra * paths * n) / day;
+    const net = max(0, fixed - extra - min(cost, max(0, fixed - 2 * p.leak * kg)));
     const precip = extent(chem, b.T, kg ? net / kg : 0);
     const retained =
       kg * mol * (precip > 0 ? min(1, 0.23 * p.coat * p.capture) * (1 - p.repair) : 0.16) * precip;
-    if (!dead) stone += retained;
-    production += fixed;
-    maintenance += cost;
+    if (!dead) stone += retained * paths;
+    production += fixed * paths;
+    maintenance += cost * paths;
     tip = fixed - cost;
     if (tip > 0) live = j + 1;
     bands.push({ inlet, skin: b.T, out: b.out, profit: tip, work: b.work });
-    work += b.work;
-    heat += b.power;
+    work += b.work * paths;
+    heat += b.power * paths;
     inlet = b.out;
   }
   const direct = 4 * f.bypass * (f.t - cold),
@@ -129,6 +143,7 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false) {
   if (!(
     Math.abs(budget - f.input) < 1e-6 &&
     output <= transfer + 1e-7 &&
+    used <= imported + 1e-7 &&
     Math.abs(f.q - s.free * (1 - f.p / head)) < 1e-7
   ))
     throw Error('Mouth inventory');
@@ -138,7 +153,12 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false) {
     dead,
     head,
     n,
-    h: n ? h : 0,
+    h: n ? (tree?.height ?? h) : 0,
+    tree,
+    used,
+    imported,
+    area: skin * areaBands * n,
+    pumping: tree ? used * tree.cost * 0.48 : 0,
     live: live * L,
     closure,
     bands,
@@ -149,7 +169,7 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false) {
     transfer,
     efficiency,
     work: output,
-    carbon: (production - maintenance) * n,
+    carbon: (production - maintenance) * n - (tree && !dead ? tree.area * 0.3 + used * day * tree.cost : 0),
     mineral: stone * n,
     coldKg: n * coldKg,
   };
@@ -158,7 +178,19 @@ const expense = (mg, area) => ({ mg, umol: (0.16 * mg) / mol + (6 * area) / 3.5 
 // At each construction event, re-solve the throat before accruing material.
 // Both strategies start with the same two paid-for seed sectors. A fixed
 // geometry yields constant rates, so jump directly to the next affordable event.
-export function grow(s, { goal = 1, head = 30, weather = 'quiet', mode = 'collar', days = duration } = {}) {
+export function grow(
+  s,
+  {
+    goal = 1,
+    head = 30,
+    weather = 'quiet',
+    mode = 'collar',
+    days = duration,
+    form = 'collar',
+    spread = 0.8,
+    efficiency = 0.18,
+  } = {},
+) {
   if (!(head > 0 && goal >= 0 && goal <= 1 && flow[weather] > 0 && days >= 0))
     throw RangeError('Mouth settings');
   const wall = start({ ...library.strains[max(0, s.strain)], engineGain: 10 });
@@ -176,9 +208,14 @@ export function grow(s, { goal = 1, head = 30, weather = 'quiet', mode = 'collar
     stone = 0,
     spent = 0,
     built = 0;
+  if (!(Object.hasOwn(forms, form) && spread >= 0 && spread <= 1 && efficiency >= 0 && efficiency <= 1))
+    throw RangeError('Canopy settings');
+  const build =
+    seed && form !== 'collar' ? architecture(s, form, spread, flow[weather], efficiency) : () => null;
   const events = [];
   for (;;) {
-    const f = evaluate(s, n, h, closure, head, weather, wall);
+    const tree = build(h);
+    const f = evaluate(s, n, h, closure, head, weather, wall, false, tree);
     const frame = { ...f, time, carbonBank: carbon, stoneBank: stone, spent, built };
     events.push(frame);
     if (!n) {
@@ -199,8 +236,19 @@ export function grow(s, { goal = 1, head = 30, weather = 'quiet', mode = 'collar
       frame.phase = 'Closing the throat';
     } else {
       nextH += L;
-      price = expense(n * L * wallArea * rho, n * skin);
-      frame.phase = 'Extending the wall';
+      const nextTree = build(nextH);
+      const leafArea = nextTree?.fork ? Math.SQRT2 : 1;
+      const extra = (nextTree?.mg || 0) - (tree?.mg || 0);
+      const tissue = (nextTree?.area || 0) - (tree?.area || 0);
+      price = expense(n * L * wallArea * rho + extra, n * skin * leafArea + tissue);
+      frame.phase =
+        extra > 0
+          ? 'Building collectors'
+          : tree?.fork
+            ? 'Extending forks'
+            : tree?.flare && h > stem
+              ? 'Spreading the fan'
+              : 'Extending the wall';
       if (f.tip <= 0) price = null;
     }
     if (f.carbon < 0) {
@@ -208,7 +256,7 @@ export function grow(s, { goal = 1, head = 30, weather = 'quiet', mode = 'collar
       const loss = time + 1.25 + carbon / -f.carbon;
       if (loss <= days)
         events.push({
-          ...evaluate(s, n, h, closure, head, weather, wall, true),
+          ...evaluate(s, n, h, closure, head, weather, wall, true, tree),
           time: loss,
           carbonBank: 0,
           stoneBank: max(0, stone + (loss - time) * f.mineral),
@@ -226,7 +274,7 @@ export function grow(s, { goal = 1, head = 30, weather = 'quiet', mode = 'collar
       frame.phase = 'Tip below upkeep';
       break;
     }
-    const ties = (bridges(nextN, nextH) - bridges(n, h)) * rho;
+    const ties = (tree?.flare && h >= stem ? 0 : bridges(nextN, nextH) - bridges(n, h)) * rho;
     price.mg += ties;
     price.umol += (0.16 * ties) / mol;
     const wait = max(0, (price.mg - stone) / f.mineral, (price.umol - carbon) / f.carbon);

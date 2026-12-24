@@ -408,3 +408,96 @@ summary {
     font-size: 10px;
   }
 }
+#forms {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #03151d;
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+#forms button {
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  flex: 1;
+  min-height: 34px;
+  color: var(--dull);
+  font-size: 13px;
+}
+#warning:empty {
+  display: none;
+}
+#description {
+  margin: -5px 0 10px;
+}
+#growth {
+  margin-bottom: 18px;
+}
+#collection .row {
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+#collection b {
+  font:
+    12px Plex,
+    monospace;
+  color: var(--mint);
+}
+.branch #art {
+  touch-action: none;
+  cursor: grab;
+}
+.branch #art:active {
+  cursor: grabbing;
+}
+.branch .key i {
+  background: #8aeeca;
+}
+.branch .key i + i {
+  background: #70cffa;
+}
+.branch .key i + i + i {
+  background: #ffbb68;
+}
+@media (max-width: 520px) {
+  .branch h1 {
+    font-size: 26px;
+  }
+  .branch .title {
+    left: 4%;
+  }
+  .branch #view button {
+    font-size: 11px;
+    padding-inline: 7px;
+  }
+  .branch .key {
+    left: 4%;
+    gap: 5px;
+  }
+  .branch .key i + i {
+    margin-left: 4px;
+  }
+  .branch small {
+    font-size: 9px;
+  }
+  #forms button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .branch #view button {
+    padding-inline: 4px;
+  }
+  .branch h1 {
+    font-size: 21px;
+  }
+  .branch small {
+    font-size: 8px;
+  }
+  .branch .key {
+    font-size: 9px;
+  }
+}

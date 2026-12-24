@@ -37,7 +37,7 @@ async function render(browser, key) {
   });
   try {
     if (key === 'swim' || key === 'mouth') {
-      await page.goto(origin + '/vent/sea/neighborhoods/swim/?site=B04' + (key==='mouth'?'&mouth=1&weather=swift&day=730':''));
+      await page.goto(origin + '/vent/sea/neighborhoods/swim/?site=B04' + (key==='mouth'?'&mouth=1&weather=swift&day=1095&form=web':''));
       await page.waitForSelector('#macro:enabled', {timeout:60000});
       await page.addStyleTag({ content: 'main > :not(#sea) {display:none !important}' });
     } else if (key === 'neighborhoods') {
