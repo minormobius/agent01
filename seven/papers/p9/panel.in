@@ -1,0 +1,11 @@
+<figure id="figure"><div class="lab">
+<div class="fighead"><strong>Seven rays around a corner</strong><button id="reset" type="button">Reset</button></div>
+<div class="diagram">
+<div id="wheel">
+<svg viewBox="-150 -150 300 300" role="img" aria-label="A cyclic diagram of seven sectors. Use the numbered ray buttons to change their labels."></svg>
+</div>
+<div class="score"><p>Select rays to mark them. A mark requires a small projection along that ray.</p>
+<dl><div><dt>Marked rays</dt><dd id="number"></dd></div><div><dt>Label changes</dt><dd id="changes"></dd></div><div><dt>Star sum</dt><dd id="score"></dd></div></dl>
+</div></div>
+<div id="comment" aria-live="polite"></div>
+</div><figcaption><strong>Figure 1.</strong> Each marked ray adds one. Each change of label around the circle costs three. Mark all seven and the sum becomes positive, but the angles would have to add to more than a full turn. <a href="#result4">Lemma 4</a> gives the test. The diagram illustrates the cyclic order only.</figcaption></figure>

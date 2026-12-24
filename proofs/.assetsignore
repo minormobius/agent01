@@ -75,3 +75,17 @@ seven/papers/p7/*.css
 seven/papers/p7/*.in
 seven/papers/p7/*.md
 seven/papers/p7/*.txt
+# The self-contact and face-test readers embed their figures and include review archives.
+seven/papers/p8/*.py
+seven/papers/p8/*.js
+seven/papers/p8/*.mjs
+seven/papers/p8/*.css
+seven/papers/p8/*.in
+seven/papers/p8/*.md
+seven/papers/p9/*.py
+seven/papers/p9/*.js
+seven/papers/p9/*.mjs
+seven/papers/p9/*.css
+seven/papers/p9/*.in
+seven/papers/p9/*.txt
+seven/papers/p9/*.md

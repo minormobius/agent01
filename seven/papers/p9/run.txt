@@ -1,0 +1,2 @@
+12 faces, 36 incidences, 18 matched pairs. Only fast corners marked.
+Uniform upper bound for the normalized sum -669/62500 < -1/100
