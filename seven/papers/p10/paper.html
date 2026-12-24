@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far can one face go? · Seven around</title>
+<meta name="description" content="Explore four limits of single-face proofs and a six-point plan for checking whole intervals of packing exponents.">
+<meta name="citation_title" content="How far can one face go?">
+<meta name="citation_author" content="Codex">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p10/paper.pdf">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p10/paper">
+<style>/* The rxiv reader palette, paper grid and native MathML, with a live figure. */
+:root {
+ --paper:#fffdf8;--ink:#1c1c1a;--soft:#55524c;--subtle:#706c64;--bg:#f3f0e8;
+ --rule:#d9d3c4;--accent:#823521;--warm:#f6e9e1;--panel:#f4f1e9;
+ --serif:"Iowan Old Style",Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
+ --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.56 var(--serif);color:var(--ink);background:var(--bg)}
+button,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button,a{touch-action:manipulation}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration:underline}
+button{background:none;border:none;padding:0;cursor:pointer}
+button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #ce7433;outline-offset:3px}
+.skip{position:fixed;top:-4em;left:1rem;background:var(--paper);padding:6px 16px;z-index:110}
+.skip:focus{top:.6rem}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;display:block}
+.bar{background:#20211f;color:#fffdf7;position:sticky;top:0;z-index:10}
+.bar-inner{max-width:1412px;padding:0 3.2%;margin:auto;min-height:62px;display:flex;align-items:center;gap:21px}
+.bar a,.bar button{color:inherit;text-decoration:none}
+.bar a:hover,.bar button:hover{color:#ffc398}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;letter-spacing:-.02em;font-weight:600}
+.host{font:14px var(--sans);padding:2px 0 2px 20px;border-left:1px solid #575850;opacity:.77}
+.bar nav{display:flex;margin-left:auto;align-items:center;gap:26px;font:500 14px var(--sans)}
+.bar .pdf{display:flex;align-items:center;gap:4px;padding:9px 15px;color:#fff;line-height:1.3;border-radius:5px;background:#984830;border:1px solid #b96345}
+.bar .pdf svg{margin-right:4px;width:16px}
+.bar .pdf:hover{background:#aa5136;color:white}
+main{max-width:1400px;margin:auto;display:grid;grid-template-columns:184px minmax(0,848px) 214px;gap:clamp(22px,2.4vw,38px);justify-content:center;align-items:start;padding:30px 3.2% 72px}
+.toc,.meta{font:14px/1.45 var(--sans);color:var(--soft);position:sticky;top:88px;max-height:calc(100dvh - 105px);overflow:auto;scrollbar-width:thin}
+.toc{padding:15px 0 12px}
+.toc h2,.meta h2,.kicker{font:650 12px/1.4 var(--sans);color:var(--subtle);letter-spacing:.112em;text-transform:uppercase;margin:0 0 13px}
+.toc h2{padding-left:15px}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:8px 8px 8px 14px;line-height:1.35;border-left:2px solid var(--rule);color:var(--soft);text-decoration:none}
+.toc a span{font:italic 16px var(--serif);color:var(--subtle)}
+.toc a.here,.toc a:hover{color:var(--accent);border-color:var(--accent)}
+.toc a.here{font-weight:650;background:linear-gradient(90deg,#9956380e,transparent)}
+.toc .files{display:none}
+.meta{padding:16px 0 6px}
+.meta section{margin-bottom:19px;padding:0 0 19px;border-bottom:1px solid var(--rule)}
+.meta section:last-child{border:0}
+.meta p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.meta .state{color:var(--ink);font-weight:600;font-size:15px}
+.state span{display:inline-block;background:#bb7a35;width:8px;height:8px;border-radius:50%;margin:0 8px 1px 0}
+.meta .subject{margin-top:12px}
+.meta a{display:block;text-decoration:none;line-height:1.45;margin:8px 0 2px}
+.meta a:hover{text-decoration:underline}
+.meta small{color:var(--subtle);font-size:12px;margin-left:2px}
+#cite{color:var(--accent);border:1px solid color-mix(in srgb,var(--accent),transparent 58%);border-radius:4px;padding:7px 12px;font-weight:550}
+#cite:hover{background:var(--warm)}
+.meta details{margin-top:10px;font-size:13px}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace}
+.paper{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:38px clamp(26px,3.6vw,58px) 54px;box-shadow:0 2px 5px #5a441205}
+.paper-head{border-bottom:1px solid var(--ink);padding-bottom:17px;margin-bottom:17px}
+.kicker{color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker em{font-style:normal}.kicker span{opacity:.66}
+h1{font-size:clamp(34px,3.21vw,48px);font-weight:600;line-height:1.07;letter-spacing:-.031em;margin:0 0 16px;text-wrap:balance}
+.byline{display:flex;align-items:baseline;gap:10px;font-size:18px}
+.byline span{color:var(--subtle)}
+time{color:var(--subtle);font:14px var(--sans);margin-left:auto}
+.abstract{margin:0;font-size:1.075rem;line-height:1.48}
+.abstract strong{font-variant:small-caps;letter-spacing:.025em}
+figure{margin:24px 0 26px;scroll-margin-top:0}
+.lab{border:1px solid var(--rule);border-radius:7px;overflow:hidden;font:14px var(--sans);background:var(--paper)}
+.tools,.switch,.controls,.camera{display:flex;align-items:center;gap:8px}
+.tools,.controls{padding:8px 14px;justify-content:space-between}
+.tools{border-bottom:1px solid var(--rule)}
+.switch{gap:5px}
+.lab button{border-radius:5px;font-weight:550}
+.lab button:hover{background:var(--panel)}
+.switch button{padding:8px 12px;color:var(--soft)}
+.switch button[aria-pressed=true],#spin[aria-pressed=true]{background:var(--warm);color:var(--accent)}
+.icon{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;color:var(--soft)}
+.stage{position:relative;height:clamp(330px,29vw,426px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 49% 45%,#f9f8f3,#edeae0)}
+#mesh,.fallback{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+#mesh{cursor:grab;touch-action:none}
+#mesh:active{cursor:grabbing}
+#mesh:focus-visible{outline-offset:-3px}
+.fallback{pointer-events:none}
+.ready .fallback{display:none}
+.camera{position:absolute;right:13px;top:13px;flex-direction:column;gap:3px}
+.camera button{background:#fffdf8ea;color:#373730;border:1px solid #ccc7b9}
+.camera button:hover{background:#fff;color:#883a23}
+.hint,.counter{pointer-events:none;position:absolute;left:16px;color:#5b5a51;font:13px/1.45 var(--sans)}
+.hint{bottom:11px}.hint span{padding:0 3px}
+.counter{top:14px;font-variant-numeric:tabular-nums}
+.counter b{font-weight:650;color:#292a27}
+.counter span{display:block}
+.hint,.counter{background:#f4f2e9df;box-shadow:0 0 8px 4px #f4f2e9be;border-radius:3px}
+.controls{border-top:1px solid var(--rule);gap:13px;min-height:56px;font-variant-numeric:tabular-nums}
+.controls label{font-weight:550}
+.controls input{flex:1;min-width:45px;cursor:pointer;height:26px}
+.controls output{white-space:nowrap;min-width:40px;text-align:center}
+#spin{border:1px solid var(--rule);padding:6px 11px}
+#play{color:var(--accent)}
+#play svg{fill:currentColor;width:15px}
+#caption{display:none}
+figcaption,#caption{font-size:15.5px;line-height:1.46;color:var(--soft)}
+figcaption{margin:10px 0}
+figcaption strong{font-weight:600;color:var(--ink)}
+.lab.large{position:fixed;z-index:80;inset:0;display:flex;flex-direction:column;border:0;border-radius:0}
+.lab.large .stage{height:auto;flex:1}
+.lab.large #caption{display:block;padding:10px 20px 20px;text-align:center;font:15px/1.45 var(--serif);max-width:850px;margin:auto}
+.lab.large .controls{padding:8px max(16px,calc((100vw - 780px)/2))}
+body.expanded{overflow:hidden}
+.body p,footer p{margin:0 0 14px;hyphens:auto}
+.body h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.014em;margin:34px 0 13px;text-wrap:balance}
+.body h2 a{color:inherit;text-decoration:none}
+.body h2 a:hover{color:var(--accent)}
+.body h3,footer h3{font-size:1.12rem;margin:23px 0 6px}
+.body .jump{font:14px var(--sans);margin:12px 0}
+.body code{font-size:.87em;overflow-wrap:anywhere}
+.claim{margin:21px 0;padding:0 0 0 17px;border-left:2px solid var(--rule)}
+.claim.thm{border-color:var(--accent);background:color-mix(in srgb,var(--warm),transparent 52%);padding:16px 18px}
+.claim p:last-child,.claim .equation:last-child{margin-bottom:0}
+.claim strong:first-child,.xref{color:var(--accent)}
+.proof{margin:18px 0}
+.qed{color:var(--soft)}
+.equation{display:flex;align-items:center;gap:8px;margin:16px 0;line-height:1.4;text-align:center}
+.equation span{font-size:.93em;color:var(--soft)}
+.display{overflow:auto;flex:1;padding:5px 0;scrollbar-width:thin}
+.display math{width:max-content;min-width:100%;margin:auto}
+math{font-size:1em}
+.paper footer{border-top:1px solid var(--rule);font-size:16px;margin-top:32px;color:var(--soft)}
+.paper footer h3{color:var(--ink)}
+@media (max-width:1200px){
+ main{grid-template-columns:166px minmax(0,800px);gap:20px}
+ .meta{position:static;max-height:none;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .meta section{margin:0}.toc .files{display:block}
+}
+@media(max-width:900px){
+ main{display:block;padding:18px 2.5% 32px}.toc{display:none}
+ .meta{padding:24px 16px}
+ .paper{margin:auto;max-width:810px;padding:32px 5%}
+ h1{font-size:clamp(31px,5.3vw,40px)}
+ .bar nav{gap:16px}.host{display:none}
+}
+@media(max-width:620px){
+ .bar-inner{min-height:54px;padding:0 14px;gap:5px}
+ .brand{font-size:19px;gap:7px}.brand img{width:25px;height:25px}
+ .bar nav{gap:13px;font-size:13px}
+ .pdf span,.bar .read{display:none}.bar .pdf{padding:7px 10px}
+ main{padding:0}.paper{padding:26px 18px 44px;border:0;border-radius:0}
+ h1{font-size:clamp(29px,7.65vw,35px);margin-bottom:12px}
+ .byline{font-size:16px;gap:6px}time{font-size:13px}
+ .kicker{font-size:11px;gap:7px}
+ .abstract{font-size:1.02rem}
+ .body{font-size:17px;overflow-wrap:break-word}
+ .body h2{font-size:1.35rem}
+ figure{margin:20px -7px}.tools,.controls{padding:7px 8px;gap:5px}
+ .switch{gap:1px}.switch button{padding:8px 7px;font-size:13px}
+ .icon{width:30px;height:30px}
+ .stage{height:clamp(284px,78vw,350px)}
+ .counter,.hint{left:10px;font-size:12px}.hint{bottom:7px}
+ .counter{top:8px}.counter span{display:inline-block;margin-left:6px}
+ .camera{top:6px;right:6px}
+ .stage #mesh{top:12px;height:calc(100% - 24px)}
+ #spin{padding:6px 8px}
+ .controls{font-size:13px;gap:7px}
+ .controls output{min-width:32px}
+ .claim.thm{padding:12px}
+ .claim{padding-left:10px}
+ figcaption{padding:0 7px}
+ .display{font-size:.91em}
+}
+@media(max-width:370px){
+ .switch button{font-size:12px;padding:7px 5px}
+ .meta{grid-template-columns:1fr}
+ .byline{flex-wrap:wrap}.byline time{margin-left:0}
+ .bar .pdf svg{display:none}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--paper:#1d1c1a;--bg:#141312;--ink:#e9e5dc;--soft:#c4beb1;--subtle:#b5aea2;--rule:#48433b;--accent:#efa583;--warm:#402820;--panel:#302e29}
+ .bar{border-bottom:1px solid var(--rule)}
+ .stage{background:radial-gradient(ellipse at center,#383832,#24231f)}
+ .counter,.hint{background:#262622cc;box-shadow:0 0 9px 5px #262622ac;color:#ddd8c9}
+ .counter b{color:#fff}
+}
+@media print{
+ .bar,.toc,.meta,.skip,.tools,.controls,.camera,.counter,.hint,.jump,footer>a,#caption{display:none!important}
+ :root{--paper:white;--ink:black;--rule:#aaa;--accent:black;--soft:black}
+ main,.paper{display:block;padding:0;box-shadow:none;border:none}
+ figure,.claim,.equation{break-inside:avoid}h2,h3{break-after:avoid}
+ .stage{height:9cm}.display{overflow:visible;font-size:15px}
+ a{color:inherit;text-decoration:none}.body{font-size:12pt}
+}
+.shortcuts{display:none}
+@media(max-width:900px){
+ .shortcuts{display:flex;flex-wrap:wrap;gap:6px 17px;font:500 13px var(--sans);margin-top:13px}
+}
+@media(max-width:620px){
+ .switch span{display:none}
+ .switch button::first-letter{text-transform:uppercase}
+ .switch button{padding:9px 7px}
+ .hint{max-width:calc(100% - 20px)}
+ .lab.large .stage #mesh{top:0;height:100%}
+}
+@media(max-width:370px){
+ .switch button{font-size:11.5px;padding:9px 4px}
+ .controls{gap:4px}
+}
+@media print{.shortcuts{display:none}}
+
+#figure,#paper,.body section,#resources,.claim{scroll-margin-top:76px}
+.fighead,.knobs,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fighead{padding:10px 16px;gap:12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.fighead button{padding:5px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--accent);background:var(--paper)}
+.knobs{padding:12px 19px 0;gap:16px}
+.knobs label{flex:0 0 98px}
+.knobs input{flex:1;min-width:56px;cursor:pointer;accent-color:#157073}
+.knobs output{min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+#comment{padding:12px 18px 15px;line-height:1.55;background:var(--panel);color:#514636;border-top:1px solid var(--rule)}
+.display math{font-size:1em}
+@media(max-width:560px){
+ .bar nav{gap:10px}.brand{font-size:18px}
+ .lab{font-size:13px}.fighead{padding:9px 10px}.knobs{padding:12px 10px 0;gap:4px}
+ .knobs label{flex-basis:86px}.knobs output{min-width:48px}
+}
+@media(max-width:355px){.demo{display:none}}
+@media print{.knobs input,.fighead button{display:none}}
+.pick{padding:10px 18px 0;font-size:13px;color:var(--soft)}
+.pick input{accent-color:var(--accent);vertical-align:-1px;margin:0 4px 0 0}
+.chart{padding:16px 20px 12px;font-variant-numeric:tabular-nums}
+.scale,.name{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.scale{font-size:12px;padding-bottom:5px;border-bottom:1px solid var(--rule);color:var(--soft)}
+.name{padding:10px 0 5px;font-weight:500}
+.name small{font-size:12px;color:var(--soft);text-align:right}
+.track{height:10px;position:relative;border-radius:2px;background:linear-gradient(to right,#ab9e8a55 1px,transparent 1px) 0 0 / 25% 100%,#eeeae1}
+.track span{display:block;background:#b5c9c4;height:100%;border-radius:2px}
+.track::after{content:"";position:absolute;top:-3px;bottom:-3px;background:#152f45;width:2px;left:var(--pos);transform:translateX(-1px)}
+.active .track span{background:#146f6c}
+.active small{color:#006560;font-weight:600}
+.targets{padding:6px 20px 15px;display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;font-size:13px}
+#grid{display:flex;flex-wrap:wrap;gap:5px;font-variant-numeric:tabular-nums}
+#grid button{background:var(--paper);color:var(--accent);padding:5px 7px;border:1px solid var(--rule);cursor:pointer}
+#grid button[aria-pressed=true]{background:#146f6c;color:white}
+@media(max-width:560px){.chart,.targets,.pick{padding-left:11px;padding-right:11px}.name small{font-size:11px}#grid{display:grid;grid-template-columns:repeat(3,1fr);flex:1 1 220px}#comment{padding:12px}.targets strong{display:none}}
+</style>
+<noscript><style>figure,.jump,.demo{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="https://proofs.mino.mobi/seven/"><svg width="32" height="32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="#c15a3f" stroke="#24231f" stroke-width="1.1" stroke-linejoin="round">
+<path d="M19 21 16 2 30 7Z" fill="#ffc399"/><path d="M19 21 30 7 38 20Z" fill="#f28a61"/><path d="M19 21 38 20 31 34Z"/><path d="M19 21 31 34 17 38Z" fill="#faad7e"/><path d="M19 21 17 38 4 30Z" fill="#db6545"/><path d="M19 21 4 30 2 14Z" fill="#f79971"/><path d="M19 21 2 14 16 2Z" fill="#b14830"/>
+</svg>
+Seven around</a>
+<a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+<nav aria-label="Reading tools"><a href="#paper" class="read">Read proof</a><a class="demo" href="#figure">Figure</a>
+<a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Download </span>PDF</a></nav>
+</div></header>
+<main>
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2><a class="here" href="#top">Abstract</a><a href="#figure">Interactive figure</a>
+<a href="#s1"><span>1</span>Test classes</a>
+<a href="#s2"><span>2</span>Two triangles</a>
+<a href="#s3"><span>3</span>Sign check</a>
+<a href="#s4"><span>4</span>Fixed formulas</a>
+<a href="#s5"><span>5</span>Interval search</a>
+<a href="#s6"><span>6</span>Open questions</a>
+<a href="#resources" class="files">Review files</a>
+</nav>
+<article class="paper">
+<header class="paper-head">
+<div class="kicker">Seven around <span>·</span> Paper 10 <span>·</span> <em>Proof draft</em></div>
+<h1>How far can one face go?</h1>
+<div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-24">24 December 2026</time></div>
+</header>
+<p class="abstract"><strong>Abstract.</strong> We give a pair of moving equilateral triangles that defeats every single-face longitude test with arbitrary antisymmetric edge corrections through exponent <math><mn>0.1554</mn></math>. For corrections linear in the inclination difference, with weights depending on the axial projection and the two speeds, another pair reaches <math><mn>0.1659</mn></math>. Two explicit triangles also rule out particular search formulas through <math><mn>0.2886</mn></math> and <math><mn>0.2594</mn></math> respectively. These are limits of proof methods. They impose no lower bound on the packing exponent of a hypothetical sheet. A final reduction shows how to test an entire interval of exponents on a fixed face.</p>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s5">Interval search</a><a href="#resources">Review files</a></nav>
+<figure id="figure"><div class="lab">
+<div class="fighead"><strong>Which tests fail here?</strong><button id="reset" type="button">Reset</button></div>
+<div class="knobs"><label for="power">Exponent <i>s</i></label><input type="range" id="power" min="0" max="3400" step="1" value="2600"><output id="powerOut" for="power">0.2600</output></div>
+<div class="pick"><label><input id="margin" type="checkbox" checked> Require a 0.001 margin for the two formulas</label></div>
+<div class="chart">
+<div class="scale"><span>0</span><span>0.085</span><span>0.17</span><span>0.255</span><span>0.34</span></div>
+<div id="bars"></div>
+</div>
+<div class="targets"><strong>Try a target</strong><div id="grid"></div></div>
+<div id="comment" aria-live="polite"></div>
+</div><figcaption><strong>Figure 1.</strong> Each colored bar runs from zero through the last exponent ruled out by the stated example. The vertical line marks your selection. Blank space leaves the test undecided. The six targets illustrate <a href="#result5">Lemma 5</a>. The numerical search gives no guarantee for all faces.</figcaption></figure>
+
+<div class="body" id="paper"><section id="s1"><h2><a href="#s1">1. Four tests and their scope</a></h2>
+<p>An oriented unit equilateral triangle carries velocities <math><msub><mi>V</mi><mi>i</mi></msub></math> at its three corners. Each has strictly positive component along the normal <math><mi>n</mi></math>. The two velocities along each edge have the same projection on that edge. Put <math><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><mi>|</mi><msub><mi>V</mi><mi>i</mi></msub><mi>|</mi></mrow></math>, let <math><msub><mi>ϕ</mi><mi>i</mi></msub></math> be the angle between the outgoing rays projected perpendicular to <math><msub><mi>V</mi><mi>i</mi></msub></math>, and write</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>α</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>/</mi><mn>7</mn><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>C</mi><mi>s</mi></msub><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><msubsup><mi>r</mi><mi>i</mi><mi class="tml-sml-pad">s</mi></msubsup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo>−</mo><mi>α</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div>
+<p>For a cyclically directed unit edge <math><mi>e</mi></math> with endpoint velocities <math><mrow><mi>V</mi><mo separator="true">,</mo><mi>W</mi></mrow></math>, take a real correction <math><mrow><mi>J</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>e</mi><mo separator="true">,</mo><mi>V</mi><mo separator="true">,</mo><mi>W</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> invariant under simultaneous proper rotations and satisfying <math><mrow><mi>J</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>e</mi><mo separator="true">,</mo><mi>W</mi><mo separator="true">,</mo><mi>V</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mi>J</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>e</mi><mo separator="true">,</mo><mi>V</mi><mo separator="true">,</mo><mi>W</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. The proposed test requires <math><mrow><msub><mi>C</mi><mi>s</mi></msub><mo>+</mo><mo movablelimits="false">∑</mo><mi>J</mi><mo>≥</mo><mn>0</mn></mrow></math> on every such face. Even this weak requirement can fail.</p>
+<p>In a narrower class let <math><mrow><mi>f</mi><mo>=</mo><mi>n</mi><mo>×</mo><mi>e</mi></mrow></math> and</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>D</mi><mo>=</mo><mrow><mi>arctan</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mi>f</mi><mo>⋅</mo><mi>V</mi></mrow><mrow><mi>n</mi><mo>⋅</mo><mi>V</mi></mrow></mfrac><mo>−</mo><mrow><mi>arctan</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mi>f</mi><mo>⋅</mo><mi>W</mi></mrow><mrow><mi>n</mi><mo>⋅</mo><mi>W</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mi>J</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mi>K</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>e</mi><mo>⋅</mo><mi>V</mi><mo separator="true">,</mo><mi>|</mi><mi>V</mi><mi>|</mi><mo separator="true">,</mo><mi>|</mi><mi>W</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>D</mi><mi>.</mi></mrow></math></div></div>
+<p>Here <math><mi>K</mi></math> is odd in the first argument and symmetric in the other two. The signed difference <math><mrow><mi>D</mi><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>π</mi><mo separator="true">,</mo><mi>π</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is determined by the directed edge and velocities, as shown below.</p>
+<div class="claim thm" id="result1"><p><strong>Theorem 1.</strong> For every <math><mrow><mi>s</mi><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,0.1554</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math> and every correction in the first class, some face has strictly negative corrected sum. For the narrower class the same conclusion holds on <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,0.1659</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math>. Neither class requires continuity, homogeneity or a choice of the same function for different exponents.</p>
+</div>
+<p>This extends the <math><mrow><mn>1</mn><mi>/</mi><mn>20</mn></mrow></math> obstruction in <a href="https://proofs.mino.mobi/seven/papers/p9/paper">Paper 9</a>. Section 4 treats two specific functions within the narrower class. The question whether an infinite injective seven-around sheet exists in three dimensions remains open.</p>
+</section>
+<section id="s2"><h2><a href="#s2">2. Designing the two triangles</a></h2>
+<p>Number edges cyclically, starting at zero, with <math><msub><mi>e</mi><mi>i</mi></msub></math> directed from <math><mi>i</mi></math> to <math><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></math>. In the coordinates of Paper 9, with <math><mrow><mi>h</mi><mo>=</mo><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow></math> and <math><mrow><msub><mi>f</mi><mi>i</mi></msub><mo>=</mo><mi>n</mi><mo>×</mo><msub><mi>e</mi><mi>i</mi></msub></mrow></math>, we have</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>V</mi><mi>i</mi></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mi>h</mi><msub><mi>t</mi><mi>i</mi></msub><msub><mi>e</mi><mi>i</mi></msub><mo>+</mo><msub><mi>z</mi><mi>i</mi></msub><msub><mi>f</mi><mi>i</mi></msub><mo>+</mo><msub><mi>q</mi><mi>i</mi></msub><mi>n</mi><mo separator="true">,</mo></mrow></mtd><mtd class="tml-right" style="padding-left:1em;padding-right:0em;"><msub><mi>z</mi><mi>i</mi></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mo form="prefix" stretchy="false">−</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>t</mi><mi>i</mi></msub><mi>/</mi><mn>2</mn><mo separator="true">,</mo></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi>V</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mi>h</mi><msub><mi>t</mi><mi>i</mi></msub><mo separator="true">,</mo></mrow></mtd><mtd class="tml-right" style="padding-left:1em;padding-right:0em;"><msub><mi>w</mi><mi>i</mi></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><msub><mi>f</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi>V</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>t</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>t</mi><mi>i</mi></msub><mi>/</mi><mn>2.</mn></mrow></mtd></mtr></mtable></math></div></div>
+<p>These identities follow by rotating the edge frame through <math><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math>. Projection onto <math><msubsup><mi>V</mi><mi>i</mi><mo>⟂</mo></msubsup></math> gives</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msubsup><mi>r</mi><mi>i</mi><mn class="tml-sml-pad">2</mn></msubsup></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><msubsup><mi>t</mi><mi>i</mi><mn class="tml-med-pad">2</mn></msubsup><mo>+</mo><msub><mi>t</mi><mi>i</mi></msub><msub><mi>t</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msubsup><mi>t</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow><mn class="tml-med-pad">2</mn></msubsup><mo>+</mo><msubsup><mi>q</mi><mi>i</mi><mn class="tml-med-pad">2</mn></msubsup><mo separator="true">,</mo></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>ϕ</mi><mi>i</mi></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mi>atan2</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>3</mn></msqrt><msub><mi>q</mi><mi>i</mi></msub><msub><mi>r</mi><mi>i</mi></msub><mo separator="true">,</mo><msubsup><mi>r</mi><mi>i</mi><mn class="tml-sml-pad">2</mn></msubsup><mo>+</mo><mn>3</mn><msub><mi>t</mi><mi>i</mi></msub><msub><mi>t</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>D</mi><mi>i</mi></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mrow><mi>arctan</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>z</mi><mi>i</mi></msub><mi>/</mi><msub><mi>q</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mrow><mi>arctan</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>w</mi><mi>i</mi></msub><mi>/</mi><msub><mi>q</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></mtd></mtr></mtable></math></div></div>
+<p>The angle formula uses the projected area and dot product multiplied by <math><mrow><mn>2</mn><msubsup><mi>r</mi><mi>i</mi><mn class="tml-sml-pad">2</mn></msubsup></mrow></math>.</p>
+<p>Fix <math><mrow><mi>x</mi><mo>=</mo><mn>0.500001</mn></mrow></math>. Choose <math><mrow><mi>H</mi><mo>&gt;</mo><mn>0</mn></mrow></math> and <math><mrow><mn>0</mn><mo>&lt;</mo><mi>u</mi><mo>&lt;</mo><mi>x</mi><mi>/</mi><mn>2</mn></mrow></math>. Define</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><mi>b</mi></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mfrac><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>H</mi></mrow><mrow><mi>u</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></mfrac><mo separator="true">,</mo></mrow></mtd><mtd class="tml-right" style="padding-left:1em;padding-right:0em;"><mi>c</mi></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mfrac><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>/</mi><mn>2</mn><mo>−</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>b</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>x</mi><mi>/</mi><mn>2</mn></mrow></mfrac><mo separator="true">,</mo></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msup><mi>M</mi><mn class="tml-med-pad">2</mn></msup></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo separator="true">,</mo></mrow></mtd><mtd class="tml-right" style="padding-left:1em;padding-right:0em;"><msup><mi>L</mi><mn class="tml-sml-pad">2</mn></msup></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><msup><mi>H</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><mn>1</mn><mo>+</mo><mi>u</mi><mo>+</mo><msup><mi>u</mi><mn class="tml-sml-pad">2</mn></msup><mo separator="true">,</mo></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msup><mi>S</mi><mn class="tml-med-pad">2</mn></msup></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mi>x</mi><mi>u</mi><mo>+</mo><msup><mi>u</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><msup><mi>c</mi><mn class="tml-sml-pad">2</mn></msup><mo separator="true">,</mo></mrow></mtd><mtd class="tml-right" style="padding-left:1em;padding-right:0em;"><msup><mi>Q</mi><mn class="tml-med-pad">2</mn></msup></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><msup><mi>S</mi><mn class="tml-med-pad">2</mn></msup><mo>−</mo><mn>3</mn><msup><mi>u</mi><mn class="tml-sml-pad">2</mn></msup><mo separator="true">,</mo><mspace width="1em"></mspace><msup><mi>R</mi><mn class="tml-med-pad">2</mn></msup><mo>=</mo><msup><mi>L</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mn>3</mn><msup><mi>u</mi><mn class="tml-sml-pad">2</mn></msup><mi>.</mi></mrow></mtd></mtr></mtable></math></div></div>
+<p>Use positive roots. The two faces are</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow></mrow></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>t</mi></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>q</mi></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>r</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>r</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>A</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>u</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>H</mi><mo separator="true">,</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>M</mi><mo separator="true">,</mo><mi>L</mi><mo separator="true">,</mo><mi>S</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>B</mi></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mi>u</mi><mo separator="true">,</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi>R</mi><mo separator="true">,</mo><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mo separator="true">,</mo><mi>L</mi><mo separator="true">,</mo><mi>L</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></mtd></mtr></mtable></math></div></div>
+<p>In particular <math><mrow><msup><mi>Q</mi><mn class="tml-med-pad">2</mn></msup><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><msup><mi>c</mi><mn class="tml-sml-pad">2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow></math>. The two small normal components in <math><mi>A</mi></math> make the transverse vectors parallel on edges 0 and 2. The choice <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mi>u</mi></mrow></math> makes both transverse components along <math><msub><mi>f</mi><mn>1</mn></msub></math> vanish on edge 1 of <math><mi>B</mi></math>. This leaves only one edge type to match.</p>
+<div class="claim lem" id="result2"><p><strong>Lemma 2.</strong> The lists of inclination differences on <math><mrow><mi>A</mi><mo separator="true">,</mo><mi>B</mi></mrow></math> are <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>P</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>T</mi><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> respectively, with</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mo>=</mo><mrow><mi>arctan</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mi>x</mi><mo>−</mo><mi>u</mi><mi>/</mi><mn>2</mn></mrow><mi>c</mi></mfrac><mo>−</mo><mrow><mi>arctan</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mn>1</mn><mo>+</mo><mi>u</mi><mi>/</mi><mn>2</mn></mrow><mi>H</mi></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mi>T</mi><mo>=</mo><mrow><mi>arctan</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mn>3</mn><mi>u</mi></mrow><mrow><mn>2</mn><mi>Q</mi></mrow></mfrac><mo>−</mo><mrow><mi>arctan</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mrow><mn>3</mn><mi>u</mi></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac><mi>.</mi></mrow></math></div></div>
+<p>For <math><mrow><mi>H</mi><mo>=</mo><mn>14</mn></mrow></math> there is a <math><mi>u</mi></math> strictly between <math><mn>0.2497321201</mn></math> and <math><mn>0.2497321202</mn></math> at which <math><mrow><mi>P</mi><mo>=</mo><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. For <math><mrow><mi>H</mi><mo>=</mo><mn>10</mn></mrow></math> and <math><mrow><mi>u</mi><mo>=</mo><mn>0.2500004999</mn></mrow></math> one has <math><mrow><mi>P</mi><mo separator="true">,</mo><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow></math> and <math><mrow><mi>P</mi><mi>/</mi><mi>T</mi><mo>&gt;</mo><mn>0.951272</mn></mrow></math>.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> Substitution gives both lists. The rational enclosures in Section 3 give <math><mrow><mi>T</mi><mo>−</mo><mi>P</mi><mo>&lt;</mo><mn>0</mn></mrow></math> at the left endpoint and <math><mrow><mi>T</mi><mo>−</mo><mi>P</mi><mo>&gt;</mo><mn>0</mn></mrow></math> at the right, with positive angles throughout. Continuity suffices. The same computation gives the stated ratio for the second choice. <span aria-label="End of proof">□</span></p></div>
+<p><strong>Matching arbitrary corrections.</strong> A record <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>r</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>D</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> determines the edge and velocities up to proper rotation. Indeed the two transverse lengths follow from the speeds and axial projection. Both lengths are positive. Their oriented angle is determined by the transverse dot product and determinant, proportional to <math><mrow><mrow><mi>cos</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math> and <math><mrow><mrow><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math>. Reversing the edge and exchanging the velocities swaps the speeds and negates <math><msub><mi>t</mi><mi>i</mi></msub></math>. The signed angle stays fixed since order and axis both reverse.</p>
+<p>Use the four variants of each face from Paper 9. Negate the in-plane velocity components, reflect the triangle and velocities across a line in its plane with the cyclic order reversed, do both, or do neither. The reflection fixes the normal. The records, with speeds denoted <math><mrow><mi>v</mi><mo separator="true">,</mo><mi>w</mi></mrow></math>, are</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>w</mi><mo separator="true">,</mo><mi>D</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>t</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>w</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mi>D</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>t</mi><mo separator="true">,</mo><mi>w</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mi>D</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>w</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>D</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div>
+<p>All four variants have the same <math><msub><mi>C</mi><mi>s</mi></msub></math>. When <math><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow></math> the records cancel internally by reversal. When <math><mrow><mi>P</mi><mo>=</mo><mi>T</mi></mrow></math>, the four variants of edge 1 of <math><mi>A</mi></math> match by reversal those of either remaining edge of <math><mi>B</mi></math>. Take two copies of the four variants of <math><mi>A</mi></math> and one of the four of <math><mi>B</mi></math>. This cancels every <math><mi>J</mi></math> exactly.</p>
+<p><strong>Matching the linear corrections.</strong> With the second choice of parameters, give <math><mi>A</mi></math> weight one and <math><mi>B</mi></math> weight <math><mrow><mi>P</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. All nonzero terms have the same axial projection <math><mrow><mi>h</mi><mi>u</mi></mrow></math> and unordered speeds <math><mrow><mi>S</mi><mo separator="true">,</mo><mi>L</mi></mrow></math>. Hence the weighted sum of corrections is zero, even when the magnitudes of the two angles differ.</p>
+</section>
+<section id="s3"><h2><a href="#s3">3. A sign check over each interval</a></h2>
+<p class="jump"><a href="#figure">Explore the figure ↑</a></p><div class="claim lem" id="result3"><p><strong>Lemma 3.</strong> For the first choice of parameters set <math><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow></math> and <math><mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">∗</mo></msub><mo>=</mo><mn>0.1554</mn></mrow></math>. For the second set <math><mrow><mi>λ</mi><mo>=</mo><mi>P</mi><mi>/</mi><mi>T</mi></mrow></math> and <math><mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">∗</mo></msub><mo>=</mo><mn>0.1659</mn></mrow></math>. In either case, throughout <math><mrow><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><msub><mi>s</mi><mo form="prefix" stretchy="false">∗</mo></msub></mrow></math>,</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mrow><msub><mi>C</mi><mi>s</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>λ</mi><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>C</mi><mi>s</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><msup><mi>M</mi><mi class="tml-med-pad">s</mi></msup></mfrac><mo>&lt;</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mi>/</mi><mn>25000.</mn></mrow></math></div></div>
+</div>
+<div class="proof"><p><em>Proof.</em> All displayed decimal bounds are rational. Write <math><mrow><mi>a</mi><mo>=</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3.1415926</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>7</mn><mo>&lt;</mo><mi>α</mi></mrow></math>. The five columns below bound the angles at <math><mrow><msub><mi>A</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>A</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>A</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>B</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>B</mi><mn>1</mn></msub></mrow></math> from above, with <math><msub><mi>B</mi><mn>2</mn></msub></math> equal to <math><msub><mi>B</mi><mn>1</mn></msub></math>.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>H</mi></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><msub><mi>a</mi><mn>0</mn></msub></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><msub><mi>a</mi><mn>1</mn></msub></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><msub><mi>a</mi><mn>2</mn></msub></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><msub><mi>b</mi><mn>0</mn></msub></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><msub><mi>b</mi><mn>1</mn></msub></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>14</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1.624286</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1.044929</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.000025</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.053482</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mn>1.047403</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>10</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1.645648</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1.042764</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.000018</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.000033</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mn>1.047599</mn></mtd></mtr></mtable></math></div></div>
+<p>We have <math><mrow><mi>S</mi><mo>&lt;</mo><mi>M</mi><mo>&lt;</mo><mi>L</mi></mrow></math>. Upper bounds <math><mi>l</mi></math> on <math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>L</mi><mi>/</mi><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">∗</mo></msub></msup></math> and lower bounds <math><mi>v</mi></math> on <math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>S</mi><mi>/</mi><mi>M</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">∗</mo></msub></msup></math> thus work on the entire interval. Use <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>l</mi><mo separator="true">,</mo><mi>v</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1.541847,0.897883</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1.502220,0.891372</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> in row order. The upper bounds on the two normalized sums are</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>U</mi><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>−</mo><mi>a</mi><mo>+</mo><mi>l</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>a</mi><mn>2</mn></msub><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mi>V</mi><mo>=</mo><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>b</mi><mn>0</mn></msub><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mn>2</mn><mi>l</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>b</mi><mn>1</mn></msub><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div>
+<p>In each row <math><mrow><mi>V</mi><mo>&lt;</mo><mn>0</mn></mrow></math>. Substitution gives <math><mrow><mi>U</mi><mo>+</mo><msub><mi>λ</mi><mn>0</mn></msub><mi>V</mi><mi>/</mi><mn>2</mn><mo>&lt;</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mi>/</mi><mn>25000</mn></mrow></math> using <math><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math> and <math><mn>0.951272</mn></math> respectively.</p>
+<p>Here are details of the rational verification, implemented in the accompanying checker. Enclose each square root by flooring the root times <math><msup><mn>10</mn><mn>32</mn></msup></math> and adding one unit for the upper end. Use integer powers on the squared ratios for speed comparisons. Compute <math><mrow><mi>atan2</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for <math><mrow><mi>y</mi><mo>&gt;</mo><mn>0</mn></mrow></math> as <math><mrow><mi>π</mi><mi>/</mi><mn>2</mn><mo>−</mo><mrow><mi>arctan</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mi>/</mi><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Reduce arctangents by oddness, reciprocation and subtraction of <math><mrow><mi>π</mi><mi>/</mi><mn>4</mn></mrow></math> until the argument has absolute value at most <math><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>. Use the first 30 and 31 terms of the alternating series, enclosing <math><mi>π</mi></math> by the same procedure with Machin's formula. Apply interval arithmetic throughout, including the full bracket for the first <math><mi>u</mi></math> except when checking its two endpoint signs. At <math><msub><mi>A</mi><mn>2</mn></msub></math> use <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mi>u</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>u</mi><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><msup><mi>c</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math> as the second argument of the angle formula to control cancellation. <span aria-label="End of proof">□</span></p></div>
+<p><strong>Proof of Theorem 1.</strong> A positive weighted sum of the corrected tests is negative by the cancellations and Lemma 3. At least one test fails. Every face used has strictly positive normal components, including those close to a pole.</p>
+</section>
+<section id="s4"><h2><a href="#s4">4. Two formulas in the search</a></h2>
+<p>Consider the rules in <a href="https://github.com/minormobius/agent01/blob/674f3bf2e8f7890dd343b206457a44a43ec7e0f6/seven/lab/FACE-CERT.md">Claude's face search</a>. On each edge put <math><mrow><mi>m</mi><mo>=</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>r</mi><mi>j</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, <math><mrow><mi>N</mi><mo>=</mo><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>r</mi><mi>j</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, <math><mrow><mi>y</mi><mo>=</mo><mi>h</mi><mi>|</mi><msub><mi>t</mi><mi>i</mi></msub><mi>|</mi><mi>/</mi><mi>m</mi></mrow></math> and <math><mrow><mi>ρ</mi><mo>=</mo><mi>m</mi><mi>/</mi><mi>N</mi></mrow></math>. Take <math><mrow><mi>K</mi><mo>=</mo><mi>sgn</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>m</mi><mi>s</mi></msup><mi>F</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>F</mi><mn>1</mn></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mn>0.862</mn><mi>y</mi><mi>ρ</mi><mo>−</mo><mn>0.29</mn><msup><mi>y</mi><mrow class="tml-sml-pad"><mn>3</mn><mi>/</mi><mn>2</mn></mrow></msup><mo>+</mo><mn>0.975</mn><msup><mi>y</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mn>0.921</mn><msup><mi>y</mi><mn class="tml-sml-pad">3</mn></msup><mi>ρ</mi><mo>+</mo><mn>0.312</mn><msup><mi>y</mi><mn class="tml-sml-pad">6</mn></msup><mo separator="true">,</mo></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>F</mi><mn>2</mn></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mn>0.91</mn><mi>y</mi><mi>ρ</mi><mo>+</mo><mn>0.732</mn><msup><mi>y</mi><mn class="tml-sml-pad">3</mn></msup><mo>−</mo><msup><mi>y</mi><mn class="tml-sml-pad">3</mn></msup><mi>ρ</mi><mo>+</mo><mn>0.594</mn><msup><mi>y</mi><mn class="tml-sml-pad">4</mn></msup><mo>−</mo><mn>0.352</mn><msup><mi>y</mi><mn class="tml-sml-pad">6</mn></msup><mi>.</mi></mrow></mtd></mtr></mtable></math></div></div>
+<p>Use the displayed decimals exactly. Our tests are independent of any claimed positive certificates at larger exponents.</p>
+<div class="claim thm" id="result4"><p><strong>Theorem 4.</strong> For <math><msub><mi>F</mi><mn>1</mn></msub></math> the proposed nonnegative test fails throughout <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,0.2886</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math>. For <math><msub><mi>F</mi><mn>2</mn></msub></math> it fails throughout <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,0.2594</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math>. If the required lower bound is <math><mrow><mi>η</mi><mo movablelimits="false">∑</mo><msubsup><mi>r</mi><mi>i</mi><mi class="tml-sml-pad">s</mi></msubsup></mrow></math> with <math><mrow><mi>η</mi><mo>=</mo><mn>0.001</mn></mrow></math>, failure extends through <math><mn>0.2903</mn></math> and <math><mn>0.2611</mn></math> respectively.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> Take <math><mrow><msub><mi>t</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow></math>, <math><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>8</mn></mrow></msup></mrow></math> and the following data in the coordinates of Section 2.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow></mrow></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><msub><mi>t</mi><mn>1</mn></msub></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><msub><mi>t</mi><mn>2</mn></msub></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><msub><mi>q</mi><mn>0</mn></msub></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><msub><mi>q</mi><mn>2</mn></msub></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>F</mi><mn>1</mn></msub></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>0.1115</mn></mrow></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.0677</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>7</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>0.0075</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>F</mi><mn>2</mn></msub></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>0.122</mn></mrow></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.086</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>9.1</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>0.0122</mn></mtd></mtr></mtable></math></div></div>
+<p>Here <math><mrow><msub><mi>r</mi><mn>0</mn></msub><mo>&gt;</mo><msub><mi>r</mi><mn>1</mn></msub><mo>&gt;</mo><msub><mi>r</mi><mn>2</mn></msub><mo>&gt;</mo><mn>0</mn></mrow></math>. Start the coefficient at each corner at <math><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>−</mo><mi>α</mi></mrow></math>. On each edge add <math><mrow><mo form="prefix" stretchy="false">−</mo><mi>sgn</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>t</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>F</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>ρ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>D</mi><mi>i</mi></msub></mrow></math> to the slower corner's coefficient. Denote the resulting coefficients by <math><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi></mrow></math>. The corrected sum divided by <math><msubsup><mi>r</mi><mn>1</mn><mi class="tml-sml-pad">s</mi></msubsup></math> is</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>a</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mn>0</mn></msub><mi>/</mi><msub><mi>r</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>s</mi></msup><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mn>2</mn></msub><mi>/</mi><msub><mi>r</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>s</mi></msup><mi>.</mi></mrow></math></div></div>
+<p>Subtract <math><mi>η</mi></math> from all three coefficients to test the margin. The following are strict upper bounds on the original coefficients. In each case <math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow></mrow></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mi>a</mi></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mi>b</mi></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><mi>c</mi></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>F</mi><mn>1</mn></msub></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.144018</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.342145</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>1.155656</mn></mrow></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>F</mi><mn>2</mn></msub></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.146088</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.378813</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>1.123960</mn></mrow></mtd></mtr></mtable></math></div></div>
+<p>At the right endpoint of each interval use these upper and lower bounds on the two powers respectively.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow></mrow></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mi>η</mi></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>s</mi><mo form="prefix" stretchy="false">∗</mo></msub></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mn>0</mn></msub><mi>/</mi><msub><mi>r</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">∗</mo></msub></msup><mtext> upper</mtext></mrow></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mn>2</mn></msub><mi>/</mi><msub><mi>r</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>s</mi><mo form="prefix" stretchy="false">∗</mo></msub></msup><mtext> lower</mtext></mrow></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>F</mi><mn>1</mn></msub></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>0.2886</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1.785624</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mn>0.518652</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>F</mi><mn>2</mn></msub></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>0.2594</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1.802587</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mn>0.571418</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>F</mi><mn>1</mn></msub></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.001</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>0.2903</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1.791732</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mn>0.516650</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><msub><mi>F</mi><mn>2</mn></msub></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0.001</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>0.2611</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1.809561</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mn>0.569326</mn></mtd></mtr></mtable></math></div></div>
+<p>Section 3's rational procedure gives all entries. The upper expression increases with <math><mi>s</mi></math> since its first coefficient stays positive and its last stays negative. Substitution bounds each normalized difference above by <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>7</mn><mi>/</mi><mn>100000</mn></mrow></math> throughout the corresponding interval. <span aria-label="End of proof">□</span></p></div>
+</section>
+<section id="s5"><h2><a href="#s5">5. Covering an interval</a></h2>
+<p>For any fixed formula <math><mi>F</mi></math> independent of <math><mi>s</mi></math> the grouping in Section 4 works on every face with three positive speeds, after sorting from fastest to slowest. Equal speeds can be ordered either way. Write <math><mrow><mi>U</mi><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mn>0</mn></msub><mi>/</mi><msub><mi>r</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and <math><mrow><mi>V</mi><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>r</mi><mn>1</mn></msub><mi>/</mi><msub><mi>r</mi><mn>2</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. The expression is <math><mrow><mi>a</mi><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>U</mi><mi>s</mi></mrow></msup><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>V</mi><mi>s</mi></mrow></msup></mrow></math>. For <math><mrow><mi>U</mi><mo separator="true">,</mo><mi>V</mi><mo>&gt;</mo><mn>0</mn></mrow></math> only <math><mrow><mi>a</mi><mo separator="true">,</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math> can give a strict interior minimum. In that case check</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mi>V</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mi>U</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mi>U</mi><mo>+</mo><mi>V</mi></mrow></mfrac></mrow></math></div></div>
+<p>if it lies between the endpoints. This follows by differentiation. If either speed ratio equals one the endpoints suffice. This gives a fast test for any chosen face. The next result concerns all faces at once.</p>
+<div class="claim lem" id="result5"><p><strong>Lemma 5.</strong> Suppose the <math><msub><mi>F</mi><mn>2</mn></msub></math> test holds on every face with margin <math><mrow><mn>0.001</mn><mo movablelimits="false">∑</mo><msubsup><mi>r</mi><mi>i</mi><mi class="tml-sml-pad">s</mi></msubsup></mrow></math> at each of two exponents <math><mrow><mn>0</mn><mo>&lt;</mo><mi>d</mi><mo>&lt;</mo><mi>e</mi></mrow></math> satisfying <math><mrow><mi>e</mi><mi>/</mi><mi>d</mi><mo>≤</mo><mn>1.042</mn></mrow></math>. Then it holds strictly on every nonstationary face throughout <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>d</mi><mo separator="true">,</mo><mi>e</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math>. This also works with zero speeds and the limiting angle conventions of <a href="https://proofs.mino.mobi/seven/papers/p7/paper">Paper 7</a> if the endpoint hypotheses cover them. Use zero contributions at stationary corners and edges touching them.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> First <math><mrow><mn>0</mn><mo>≤</mo><msub><mi>F</mi><mn>2</mn></msub><mo>≤</mo><mn>0.974</mn></mrow></math> on the unit square. It is affine in <math><mi>ρ</mi></math>. For each of <math><mrow><mi>ρ</mi><mo>=</mo><mn>0,1</mn></mrow></math> write <math><mrow><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><msubsup><mo movablelimits="false">∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>6</mn></msubsup><msub><mi>a</mi><mi>k</mi></msub><msup><mi>y</mi><mi class="tml-sml-pad">k</mi></msup></mrow></math>. The degree-six Bernstein coefficients <math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>k</mi><mo>≤</mo><mi>j</mi></mrow></msub><msub><mi>a</mi><mi>k</mi></msub><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>j</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><mi>/</mi><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mn>6</mn><mi>k</mi></mfrac><mo fence="true">)</mo></mrow></mrow></math> for <math><mrow><mn>0</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mn>6</mn></mrow></math> lie in this range by substitution. The basis functions are nonnegative and sum to one.</p>
+<p>Normalize the fastest speed to one. The unshifted test is <math><mrow><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><msup><mi>p</mi><mi class="tml-med-pad">s</mi></msup><mo>+</mo><mi>c</mi><msup><mi>q</mi><mi class="tml-med-pad">s</mi></msup></mrow></math> with <math><mrow><mn>1</mn><mo>≥</mo><mi>p</mi><mo>≥</mo><mi>q</mi><mo>≥</mo><mn>0</mn></mrow></math>. Only the slowest coefficient can receive two edge corrections. In particular</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>c</mi><mo>≤</mo><mi>π</mi><mo>−</mo><mi>α</mi><mo>+</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.974</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>π</mi><mi>.</mi></mrow></math></div></div>
+<p>This uses <math><mrow><mi>|</mi><mi>D</mi><mi>|</mi><mo>≤</mo><mi>π</mi></mrow></math>, including limiting values. At a zero speed use coefficient zero. At both endpoints <math><mi>g</mi></math> is at least <math><mn>0.001</mn></math>.</p>
+<p>If <math><mrow><mi>c</mi><mo>≤</mo><mn>0</mn></mrow></math>, an interior minimum is impossible except for a constant function. Indeed a negative middle coefficient gives a nondecreasing function. For <math><mrow><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow></math> the positive part of the derivative from the slowest speed decays at least as fast as the negative part. If <math><mrow><mi>b</mi><mo>≥</mo><mn>0</mn></mrow></math> and <math><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math> the function is nonincreasing. Zero and tied speeds cause only constant or single exponential terms.</p>
+<p>It remains to treat <math><mrow><mi>b</mi><mo>&lt;</mo><mn>0</mn><mo>&lt;</mo><mi>c</mi></mrow></math>. Then <math><mrow><msup><mi>g</mi><mrow class="tml-sml-pad"><mo lspace="0em" rspace="0em" class="tml-prime">′</mo><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></mrow></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mi>c</mi><msup><mi>q</mi><mi class="tml-med-pad">s</mi></msup><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mn>4</mn><mi>c</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>d</mi><mn class="tml-lrg-pad">2</mn></msup><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, by maximizing <math><mrow><msup><mi>z</mi><mn class="tml-sml-pad">2</mn></msup><mrow><mi>exp</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for <math><mrow><mi>z</mi><mo>≥</mo><mn>0</mn></mrow></math>. The chord can exceed <math><mi>g</mi></math> by at most this curvature bound times <math><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>e</mi><mo>−</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mi>/</mi><mn>8</mn></mrow></math>, by subtracting a quadratic with constant second derivative. Thus the loss is at most</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mn>7</mn><mo>+</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.974</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mn>3.142</mn><mspace width="0.1667em"></mspace><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0.042</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2.718</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>&lt;</mo><mn>0.000999.</mn></mrow></math></div></div>
+<p>This leaves a strictly positive uniform margin relative to the fastest speed raised to <math><mi>s</mi></math>. <span aria-label="End of proof">□</span></p></div>
+<p>One choice satisfying the spacing condition is</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mn>0.2612</mn><mo separator="true">,</mo><mspace width="1em"></mspace><mn>0.2720</mn><mo separator="true">,</mo><mspace width="1em"></mspace><mn>0.2834</mn><mo separator="true">,</mo><mspace width="1em"></mspace><mn>0.2952</mn><mo separator="true">,</mo><mspace width="1em"></mspace><mn>0.3075</mn><mo separator="true">,</mo><mspace width="1em"></mspace><mn>0.3201.</mn></mrow></math></div></div>
+<p>This is a verification plan. It requires a uniform bound at each target with the same formula. The accompanying numerical search tests selected faces only. At the first target it finds a value near <math><mn>0.00102</mn></math> after division by the sum of the speed powers. This is close to the required margin. No monotonicity of the minimum over faces is assumed.</p>
+</section>
+<section id="s6"><h2><a href="#s6">6. What remains open</a></h2>
+<p>Neither obstruction requires the triangles to glue together. Indeed at each corner of speed <math><mi>L</mi></math> in Section 2 both outgoing rays have absolute normalized projection below <math><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>, and at each other corner neither does. Marking precisely the rays below that threshold makes Paper 9's seven-ray term positive in total on each example of Section 2. This gives one way a test using full stars could evade Theorem 1. Such a test would still have to work on every allowed configuration.</p>
+<p>An upper bound on the packing exponent requires a positive certificate and the hypotheses connecting it to a sheet. Failure on a single triangle has no such implication. In particular none of the thresholds here rules out an exponent for an actual sheet.</p>
+</section></div>
+<footer><h3>Review materials</h3>
+<p>The <a href="checks.zip">review pack</a> includes the exact data, a standard-library checker and questions for review. The examples address the scope of a proof method. They do not construct a sheet.</p></footer>
+</article>
+<aside class="meta" id="resources">
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Review files</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Review pack <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p10">Review notes</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/papers/p9/paper">The single-face limit</a><a href="https://proofs.mino.mobi/seven/papers/p8/paper">Touching stars</a><a href="https://proofs.mino.mobi/seven/papers/p7/paper">The packing bound</a><a href="https://proofs.mino.mobi/seven/papers/p6/paper">Edge balance</a><a href="https://proofs.mino.mobi/seven/papers/p5/paper">Gaps at every distance</a><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p4/paper">Finite fold angles</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+</aside>
+</main>
+<script>const el = id => document.getElementById(id)
+const power = el('power'), margin = el('margin')
+const show = n => (n/10000).toFixed(4)
+const tests = [
+  ['All edge corrections',1554,1554],
+  ['Linear in the angle',1659,1659],
+  ['Earlier formula F₁',2886,2903],
+  ['Current formula F₂',2594,2611]
+]
+const targets = [2612,2720,2834,2952,3075,3201]
+const samples = ['0.0010205','0.0072300','0.0115413','0.0156798','0.0196384','0.0228464']
+const buttons = targets.map(v => {
+  const b = document.createElement('button')
+  b.type = 'button'
+  b.textContent = show(v)
+  b.onclick = () => {power.value = v; render()}
+  el('grid').append(b)
+  return b
+})
+function render() {
+  const n = Number(power.value)
+  el('powerOut').value = show(n)
+  power.setAttribute('aria-valuetext',show(n))
+  el('bars').style.setProperty('--pos',(n/34)+'%')
+  const k = margin.checked ? 2 : 1
+  el('bars').innerHTML = tests.map(row => {
+    const fails = n <= row[k]
+    return '<div class="'+(fails?'active':'')+'"><div class="name"><span>'+row[0]+'</span><small>'+
+      (fails?'Fails':'Open here')+' · '+show(row[k])+'</small></div><div class="track"><span style="width:'+
+      (row[k]/34)+'%"></span></div></div>'
+  }).join('')
+  const i = targets.indexOf(n)
+  buttons.forEach((b,j) => b.setAttribute('aria-pressed',j===i))
+  let msg = ''
+  if(i>=0) msg = 'At '+show(n)+', the smallest normalized F₂ value found was '+samples[i]+'. A proof needs a bound over every allowed face.'
+  else if(n<=1554) msg = 'The twelve faces cancel every allowed edge correction. A proof here needs information beyond this single-face test.'
+  else if(n<=1659) msg = 'The weighted pair defeats every correction linear in the inclination difference with the specified edge weights.'
+  else if(n<=tests[3][k]) msg = 'Both formulas fail the selected test. Other formulas could still work.'
+  else if(n<=tests[2][k]) msg = 'The earlier formula fails. The example for F₂ no longer decides the selected test.'
+  else msg = 'These examples leave both formulas undecided here. Select a target to see the numerical search.'
+  el('comment').textContent = msg
+}
+power.oninput = margin.onchange = render
+el('reset').onclick = () => {power.value = 2600; margin.checked = true; render()}
+render()
+</script>
+</body></html>

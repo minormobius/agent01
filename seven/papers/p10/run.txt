@@ -1,0 +1,10 @@
+.2497321201 R-P < 0
+.2497321202 R-P > 0
+0 <= s <= .1554 upper bound -1657962261/35000000000000
+0 <= s <= .1659 upper bound -307992991516667/2187500000000000000
+F 1 eta 0 0 <= s <= .2886 upper bound -953731/12500000000
+F 2 eta 0 0 <= s <= .2594 upper bound -12705703/125000000000
+F 1 eta .001 0 <= s <= .2903 upper bound -23924403/125000000000
+F 2 eta .001 0 <= s <= .2611 upper bound -1724853/15625000000
+F2 interpolation loss at 4.2% spacing < .000999
+Five adjoining intervals checked for spacing only

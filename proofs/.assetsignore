@@ -89,3 +89,10 @@ seven/papers/p9/*.css
 seven/papers/p9/*.in
 seven/papers/p9/*.txt
 seven/papers/p9/*.md
+seven/papers/p10/*.py
+seven/papers/p10/*.js
+seven/papers/p10/*.mjs
+seven/papers/p10/*.css
+seven/papers/p10/*.in
+seven/papers/p10/*.txt
+seven/papers/p10/*.md

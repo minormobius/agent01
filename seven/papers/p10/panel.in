@@ -1,0 +1,11 @@
+<figure id="figure"><div class="lab">
+<div class="fighead"><strong>Which tests fail here?</strong><button id="reset" type="button">Reset</button></div>
+<div class="knobs"><label for="power">Exponent <i>s</i></label><input type="range" id="power" min="0" max="3400" step="1" value="2600"><output id="powerOut" for="power">0.2600</output></div>
+<div class="pick"><label><input id="margin" type="checkbox" checked> Require a 0.001 margin for the two formulas</label></div>
+<div class="chart">
+<div class="scale"><span>0</span><span>0.085</span><span>0.17</span><span>0.255</span><span>0.34</span></div>
+<div id="bars"></div>
+</div>
+<div class="targets"><strong>Try a target</strong><div id="grid"></div></div>
+<div id="comment" aria-live="polite"></div>
+</div><figcaption><strong>Figure 1.</strong> Each colored bar runs from zero through the last exponent ruled out by the stated example. The vertical line marks your selection. Blank space leaves the test undecided. The six targets illustrate <a href="#result5">Lemma 5</a>. The numerical search gives no guarantee for all faces.</figcaption></figure>
