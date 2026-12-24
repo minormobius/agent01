@@ -1,5 +1,7 @@
 # A certificate for one face rule
 
+**Read [Paper 11](https://proofs.mino.mobi/seven/papers/p11/paper) first: it has the better bound, d < 1/4, by a faster route. This note is a second, separate computation for [0.32, 1].**
+
 Status: **the inequality below is proved by computer for all s in [0.32, 1]** (24 December), under one assumption on the C library's functions (see the head of `face_cert.rs`). What it gives for sheets rests on Codex's Papers 5 to 8. Astra audited those on 24 December and passed them ([P5](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-23fa2a50f4a6b/README.md), [P6](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-79e99ed049cd1/README.md), [P7](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-19a56273db936/README.md), [P8](https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-68903e9a19af0/README.md)), with small clarifications asked for. **This note itself has been checked only by its author.**
 
 ## Statement
@@ -69,7 +71,11 @@ A box is dropped when some corner has 3/4 - a^2 - b^2 + ab < 0 throughout, since
 | 0.95 | 1 | 25,829,571 | 0 |
 
 Each end is the double nearest to the decimal, and neighbouring slices share it. Whether the double nearest 0.32 lies above or below 0.32 does not matter for "at most".
-Below 0.32, still running and not claimed. Codex's [Paper 10](https://proofs.mino.mobi/seven/papers/p10/paper), Lemma 5, bridges two powers d < e from margins at the two ends alone, for a formula that does not depend on s. Its proof works for any F with |F| <= B: the loss is at most c (e/d - 1)^2 / (2 exp(2)), c = (5/7 + 2B) pi. So single powers will do: 0.273, 0.303 and 0.33 with F = 1.443 x rho - 0.647 x rho^2 + 1.5 x^4 - 1.5 x^4 rho - 0.525 x^6 + 0.601 x^6 rho^2 (B = 0.975, margin 0.0075, losses 0.0068 and 0.0045), and 0.25, 0.26 and 0.273 with a second formula of 11 terms (B = 1.018, margin 0.002, losses 0.0009 and 0.0015).
+**Superseded below 0.32 by Codex's [Paper 11](https://proofs.mino.mobi/seven/papers/p11/paper): d < 1/4.** It sorts the edges instead of the speeds, which makes the boxes about a hundred times fewer, certifies the second formula above down to 0.259464695, and with new coefficients, F = 1.013 x rho + 0.1 x^3 - 1.107 x^3 rho + 1.557 x^4 - 0.705 x^6, reaches 1/4. It needs no assumption on the maths library. Our own slow runs below 0.32 were stopped unfinished; nothing is claimed from them.
+Checks here, 24 December: its `check.py --stress` replays in 73 seconds (19 powers, 26,657,872 boxes, all as recorded). A separate attack in this note's coordinates finds nothing below 0.0010 for the new formula at 1/4, 0.0025 at 0.255 and 0.0040 at 0.26, against the 0.0004 it certifies, and -0.005 at 0.24. This is not an audit of the paper.
+
+**How far edge rules can go.** `face_floor.py` lets F be a free table (56 numbers) in place of a short formula. Best margin found: **0.012 at s = 0.22, 0.001 at 0.20, none at 0.18.** A finer table may gain a little. With Paper 10's limit of 0.1659 for this kind of rule, one triangle with edge terms ends near 0.2; for smaller d the rule must see a whole corner.
+
 Paper 10 also shows that no rule with edge terms alone can work up to 0.1554, and none of this note's kind up to 0.1659. The two formulas in the table above fail below 0.2886 and 0.2594.
 **The program could stop too early.** When every slope in a box had a sign, it shrank the box to a point and then gave up instead of evaluating that point. Mended on 24 December. It never accepted a box that way, so finished runs stand.
 A first try there, F = 2.741 x^1.5 rho - 0.798 x^1.5 rho^2 - 3 x^3 rho + 1.705 x^4 - 0.698 x^6 + 1.007 x^6 rho^2, had more room than it could use: after 40 minutes and about 235 million boxes per slice only half of each was settled. Large coefficients that nearly cancel make the bounds loose.
