@@ -189,6 +189,7 @@ function select(site){
   tip+' '+(remaining?'The open ends are '+pairs[1].join(' and ')+'.':'All seven triangles meet at this vertex.')
  el('bound').textContent=i===409?'Show Obstacles to see the three older triangles that blocked this join.':
   i===410&&!all?'The direction at 1976 changed enough to allow the first tight fold.':
+  i===262?'To close this fan, either 429 or 2023 must move more than 0.062 edge lengths, even with 1981 free.':
   remaining===0?'Seven triangles meet at the center.':remaining===1?'One triangle remains to close the fan.':remaining+' triangles remain to close the fan.'
  el('added').textContent=delta.length?'Added '+delta.map(f=>'('+f.join(', ')+')').join('  ·  '):'Rim position '+(stars.indexOf(site)+1)+' of 385'
  orbit.home(...site.view)
@@ -238,6 +239,12 @@ for(const s of stars){
 el('map').onmouseleave=()=>el('hover').textContent=describe(starFor(selected.i))
 function navigate(){
  const [route,num]=location.hash.slice(1).split('-')
+ if(route==='travel'){
+  gain(262)
+  history.replaceState(null,'','#travel')
+  el('travel').scrollIntoView()
+  return
+ }
  if(route==='crossing'||route==='251')return showTrial(data.blocked)
  const key=Object.keys(lists).find(k=>modeName[k]===route)??'sites'
  const site=lists[key].find(c=>!c.obstacles&&c.i===Number(num||route))
@@ -246,3 +253,23 @@ function navigate(){
 }
 window.addEventListener('hashchange',navigate)
 navigate()
+
+const bars=el('distribution')
+for(const bound of data.levels){
+ const bar=document.createElement('span')
+ bar.style.height=(100*bound/800000)+'%'
+ bars.append(bar)
+}
+function movement(){
+ const r=Number(el('radius').value)*1000
+ const count=data.levels.filter(v=>v>=r).length
+ const anchors=data.anchors.filter(v=>v>=r).length
+ el('distance').textContent='Distance in edge lengths · '+(r/1e6).toFixed(3)
+ el('radius').setAttribute('aria-valuetext',(r/1e6).toFixed(3)+' edge lengths')
+ bars.style.setProperty('--threshold',100*r/800000+'%')
+ for(let i=0;i<data.levels.length;i++)bars.children[i].classList.toggle('above',i<count)
+ el('moves').textContent=(count?'At least '+count+(count===1?' vertex must':' vertices must')+' move farther.':'No movement above this distance is forced by this test.')+
+  (anchors?' Even excluding tips attached to just one triangle, the lower bound is '+anchors+'.':'')
+}
+el('radius').oninput=movement
+movement()

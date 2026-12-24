@@ -2,14 +2,15 @@
 
 from argparse import ArgumentParser
 import json
-from ledger import here, paper, history, rim
+from ledger import here, paper, history, rim, prior
 from viewer import trials, hinge, patch, views
 from build import Frame, opening_view
 from math import pi
 from obstacle import obstruction
+from travel import movement
 
 # Opening views selected in 22.5 degree increments to expose the added triangles.
-latest_views = {254: (2, 1), 438: (10, 3), 464: (14, 2), 301: (11, -2), 526: (0, 2), 350: (2, -3)}
+latest_views = {262: (4, 1), 254: (2, 1), 438: (10, 3), 464: (14, 2), 301: (11, -2), 526: (0, 2), 350: (2, -3)}
 
 
 def scene(frame):
@@ -55,8 +56,9 @@ def dataset():
             s["patches"].append(sorted(k))
         s["counts"] = [len(w.fans[i]) - 1 for w in [old, latest]]
         stars.append(s)
+    base = Frame(prior())
     changes = []
-    for a, b in ((last, latest), (old, step), (step, last)):
+    for a, b in ((base, latest), (last, base), (old, step), (step, last)):
         for i in order:
             if len(b.fans[i]) == len(a.fans[i]) or (b is step and i == 410):
                 continue
@@ -69,7 +71,9 @@ def dataset():
     blocked = dict(
         i=251, a=410, b=1829, tip=1977, obstacles=obstacles, **hinge(zs[-1], (410, 1829, 251))
     )
+    _, levels, anchors = movement(zs[-1])
     return dict(
+        levels=levels, anchors=anchors,
         blocked=blocked,
         changes=changes,
         stars=stars,

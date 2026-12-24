@@ -1,34 +1,34 @@
-Added since 2105 [(254, 2016, 670), (438, 2027, 1849), (301, 774, 2053), (526, 2069, 1842), (464, 1986, 2037), (350, 2091, 887)]
+Added since 2105 [(254, 2016, 670), (438, 2027, 1849), (301, 774, 2053), (526, 2069, 1842), (464, 1986, 2037), (350, 2091, 887), (262, 2023, 1981)]
 Elementary collapse to the rank-69 core passed
 Transport around every face is trivial. Each of 69 loops crosses its own cut once.
-V E F 2109 4923 2746 rim lengths [10, 10, 10, 12, 13, 16, 22, 47, 53, 107, 124, 1184]
-Through six 2111 in sixth band 1264 missing 129
-Complete stars 501 fifth rim {6: 76, 5: 33, 7: 269, 4: 4, 3: 1, 2: 2}
-Growing fans after 2085 [400, 409, 410, 254, 438, 274, 464, 468, 474, 481, 301, 507, 526, 331, 563, 570, 350, 579, 582, 586]
-Growing fans after 2105 [254, 438, 464, 301, 526, 350]
-Predecessor counts {0: 25, 1: 149, 2: 1031, 3: 904} right inverse bound 240542793786828
+V E F 2110 4925 2747 rim lengths [10, 10, 10, 12, 13, 16, 22, 47, 53, 107, 124, 1185]
+Through six 2112 in sixth band 1265 missing 128
+Complete stars 501 fifth rim {6: 77, 5: 32, 7: 269, 4: 4, 3: 1, 2: 2}
+Growing fans after 2085 [400, 409, 410, 254, 262, 438, 274, 464, 468, 474, 481, 301, 507, 526, 331, 563, 570, 350, 579, 582, 586]
+Growing fans after 2105 [254, 262, 438, 464, 301, 526, 350]
+Predecessor counts {0: 25, 1: 150, 2: 1030, 3: 905} right inverse bound 240542793910629
 Squared length and tangency errors below 1e-180
-Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 818816 517301 5742617392
-overlapping boxes by common vertex count [8199, 9484, 3315]
-Coverage 3768885 triangle pairs covered
-Hinges 3315 {'obtuse': 2591, 'acute': 724}
-Possible acute folds at new tips, radius 1e-3 {'acute excluded': 3, 'one side only': 9}
-Opposite sign cases (a,b,c,d) [(429, 262, 1981, 96), (492, 301, 1990, 111), (2079, 549, 2078, 857)]
-Missing faces at component radius 1e-6 129 {'length': 105, 'circle': 12, 'unexposed length': 8, 'unexposed': 4}
-One-face gaps at radius 1e-6 with 114 free tips 76 {(1, 'local'): 66, (1, 'collision'): 4, (2, 'local'): 4, (2, 'collision'): 2}
+Minimum corner, absolute fan determinant, signed squared chord derivative in 1e-15 units 825000 518420 5742610952
+overlapping boxes by common vertex count [8206, 9488, 3316]
+Coverage 3771631 triangle pairs covered
+Hinges 3316 {'obtuse': 2591, 'acute': 725}
+Possible acute folds at new tips, radius 1e-3 {'acute excluded': 2, 'one side only': 8}
+Opposite sign cases (a,b,c,d) [(492, 301, 1990, 111), (2079, 549, 2078, 857)]
+Missing faces at component radius 1e-6 128 {'length': 106, 'circle': 10, 'unexposed length': 9, 'unexposed': 3}
+One-face gaps at radius 1e-6 with 114 free tips 77 {(1, 'local'): 67, (1, 'collision'): 4, (2, 'local'): 4, (2, 'collision'): 2}
 251, position radius 0.016, hits on the minus and plus branches [(410, 1976, 2014), (189, 507, 311)]
-Position radius in millionths 10000 {'distance': 10, 'collision': 4}
-Distance cases [232, 254, 279, 280, 287, 303, 341, 447, 471, 604]
+Position radius in millionths 10000 {'distance': 11, 'collision': 4}
+Distance cases [232, 254, 262, 279, 280, 287, 303, 341, 447, 471, 604]
 251 ((251, 1977, 1829), (410, 1976, 2014)) ((251, 1977, 1829), (189, 507, 311))
 256 ((256, 674, 2017), (189, 311, 190)) ((256, 674, 2017), (189, 311, 190))
 404 ((404, 1901, 2010), (1563, 1562, 1564)) ((404, 1901, 2010), (1563, 1562, 1564))
 579 ((579, 2096, 2097), (1453, 1452, 1249)) ((579, 2097, 900), (355, 1246, 899))
-Position radius in millionths 1000 {'distance': 12, 'collision': 20}
-Distance cases [232, 254, 279, 280, 287, 302, 303, 341, 404, 447, 471, 604]
+Position radius in millionths 1000 {'distance': 13, 'collision': 20}
+Distance cases [232, 254, 262, 279, 280, 287, 302, 303, 341, 404, 447, 471, 604]
 251 ((251, 410, 1977), (517, 811, 317)) ((251, 1977, 1829), (189, 311, 190))
 256 ((256, 674, 2017), (189, 311, 190)) ((256, 674, 2017), (189, 311, 190))
 257 ((257, 1827, 1978), (39, 113, 188)) ((257, 1827, 1978), (678, 258, 1895))
-261 ((261, 1859, 1954), (428, 684, 1019)) ((261, 1859, 1954), (159, 427, 428))
+261 ((261, 1859, 1954), (428, 684, 1019)) ((261, 1859, 1954), (427, 684, 428))
 317 ((317, 811, 1918), (517, 810, 1158)) ((317, 811, 1918), (318, 813, 1162))
 358 ((358, 904, 1920), (584, 905, 1252)) ((358, 904, 1920), (404, 655, 405))
 361 ((361, 911, 2105), (221, 589, 590)) ((361, 911, 2105), (212, 348, 213))
@@ -45,4 +45,17 @@ Distance cases [232, 254, 279, 280, 287, 302, 303, 341, 404, 447, 471, 604]
 592 ((592, 2107, 2108), (363, 915, 1260)) ((592, 2107, 2108), (390, 633, 239))
 606 ((606, 1999, 372), (457, 725, 280)) ((606, 2116, 1999), (76, 210, 211))
 616 ((616, 948, 2121), (378, 617, 379)) ((616, 948, 2121), (276, 715, 1053))
+At 262, required movement in millionths at 429 or 2023 > 62013
+Decreasing Euclidean movement bounds in millionths [774726, 710702, 678523, 652827, 647500, 646120, 618075, 597428, 582379, 518493, 499914, 498768, 494399, 492335, 487068, 481891, 470239, 469615, 469267, 464621, 463468, 456541, 450689, 448040, 441951, 435535, 426353, 424755, 424212, 421626, 417771, 413332, 409342, 408663, 403643, 388665, 381060, 351016, 343944, 343235, 341018, 336902, 333329, 330834, 308545, 293523, 285970, 283327, 258367, 255324, 253154, 252148, 236274, 219594, 218309, 202134, 195701, 189329, 169070, 161524, 158056, 154913, 145040, 138691, 133492, 131731, 120224, 119584, 117365, 110761, 108804, 106384, 106338, 90704, 86504, 71371, 67553, 67029, 66571, 60131, 52170, 51136, 49167, 37114, 36122, 25354, 16046, 923]
+Nonterminal only [131731, 117365, 104652, 91856, 90704, 67029, 62013, 51136, 49167, 42143, 28707, 21644, 14181, 11527]
+Sum of movements in millionths > 53585338
+Over 1000 millionths 87 14
+Over 10000 millionths 87 14
+Over 40000 millionths 83 10
+Over 60000 millionths 80 7
+Over 100000 millionths 73 3
+Over 150000 millionths 62 0
+Over 200000 millionths 56 0
+Over 250000 millionths 52 0
+Over 500000 millionths 10 0
 PASS rim checks.

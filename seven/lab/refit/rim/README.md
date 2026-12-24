@@ -1,9 +1,9 @@
-# Six new tips on disk 1094
+# Site 262 and the last 128 triangles of ring six
 
-**2,111 of the 2,240 target triangles fit together in three dimensions.**
+**2,112 of the 2,240 target triangles fit together in three dimensions.**
 All the oriented faces of the [2,105-face witness](../passage/README.md)
-remain in their original order using stable IDs. The six additions each
-introduce a new vertex. The geometry and field have changed. We make no
+remain in their original order using stable IDs. Six additions gave the [2,111-face fit](prior/frame.json).
+The seventh adds a new vertex at site 262. The geometry and field have changed. We make no
 claim of continuous motion between fits.
 
 | Site | New tip | Incident triangles before | After |
@@ -14,31 +14,88 @@ claim of continuous motion between fits.
 | 301 | 2053 | 4 | 5 |
 | 526 | 2069 | 5 | 6 |
 | 350 | 2091 | 4 | 5 |
+| 262 | 1981 | 5 | 6 |
 
-Ring six now has 1,264 faces out of 1,393. The full frame includes
-635 faces outside the target and has 2,109 vertices, 4,923 edges,
-2,746 faces, 501 complete fans, 69 return loops and 12 boundary
+Ring six now has 1,265 faces out of 1,393. The full frame includes
+635 faces outside the target and has 2,110 vertices, 4,925 edges,
+2,747 faces, 501 complete fans, 69 return loops and 12 boundary
 components. The unrestricted three-dimensional problem remains open.
+
+See also the [draft on thin covers](THIN.md) for the separate question of
+closing a repeating frame without a first-order separation. Its local
+input is the star inequality in the periodic-fold draft.
 
 ## Interactive comparison
 
-Open [the generated page](../../../frame/index.html) locally or use
-the 3D frame link at the top of Seven Around. The file works offline.
+Open the [live viewer](https://proofs.mino.mobi/seven/frame/#gain-262)
+or [the generated page](../../../frame/index.html) locally. The file works offline.
 The two canvases share viewing direction and zoom and fit independently.
 The numbers on the triangles are stable vertex IDs. Coordinates and
 intersection segments are rounded for display.
 
-* **Latest gains** starts the comparison of 2,105 and 2,111. The first
-  six entries cover the table above. The other entries revisit earlier
+* **Latest gains** opens the latest comparison. First
+  comes 262, then the six additions between 2,105 and 2,111. The other entries revisit earlier
   gains. **Close 409** and **Grow 410** show the intermediate checkpoints.
 * **Test 251** shows the two collisions below. Choose a Corners entry to
   explore the field-dependent tests on the earlier 2,105-face fit.
 * The 385 squares follow the fifth rim in cyclic order. Select one to
-  see its fan in the 2,085 and 2,111 fits. Twenty sites grew between
+  see its fan in the 2,085 and 2,112 fits. Twenty-one sites grew between
   them. At 269 sites the latest fan has all seven faces.
 
-Use the fragments #gain-254, #crossing-251, #test-251 and #rim-410 to
+Use the fragments #gain-262, #travel, #crossing-251, #test-251 and #rim-410 to
 open those views directly. The URL changes when the selected site changes.
+
+## How far must the sheet move?
+
+Every realization of the canonical six-ring disk must move **at least 52
+existing vertices by more than a quarter of an edge** relative to this fit.
+We compare corresponding stable IDs after any rigid alignment, using Euclidean
+distance from the rational positions in [frame.json](frame.json). This bound
+requires only unit lengths. It allows self-intersections and imposes no
+conditions on the direction field or any intermediate motion.
+
+At [site 262](https://proofs.mino.mobi/seven/frame/#gain-262) the new triangle
+is $(262,2023,1981)$. Closing the fan calls for $(262,1981,429)$. Thus 2023
+and 429 must lie on the circle of radius $\sqrt{3}/2$ about the midpoint of
+the common edge, in its perpendicular bisector plane. Their stored distance
+is about 1.856079. **One of 429 and 2023 must move more than 0.062013**,
+even if 262 and 1981 move freely.
+
+[Explore the bounds](https://proofs.mino.mobi/seven/frame/#travel). Each row
+is a separate lower bound. The last column ignores every pair incident to
+a vertex used in only one current triangle.
+
+| Movement greater than | Vertices required to move | Excluding single-triangle tips |
+| ---: | ---: | ---: |
+| 0.01 | 87 | 14 |
+| 0.04 | 83 | 10 |
+| 0.06 | 80 | 7 |
+| 0.10 | 73 | 3 |
+| 0.25 | 52 | 0 |
+| 0.50 | 10 | 0 |
+
+**Proof.** Scan all target edges, including missing ones, and all pairs
+of triangles sharing a target edge. Retain endpoint pairs or opposite
+corner pairs with both IDs already present. For a stored distance $d$,
+the sum of the two movements is at least $|d-1|$ on a target edge and
+at least $d-\sqrt3$ for opposite corners. This is the triangle inequality
+and the circle argument above. The [checker](travel.py) rounds these lower
+bounds down to integer millionths using integer square roots. For a positive
+integer gap $g$, record $w=\lfloor(g-1)/2\rfloor$. At least one endpoint
+must move strictly more than $w$ millionths.
+
+This gives 147 pairs. In each connected component and for every $k$,
+try all choices of $k$ vertices to remove. Minimize the largest weight
+among the remaining pairs, taking zero for an empty set. Removing the
+$k$ vertices with largest actual movements leaves a pair of at least that
+weight whenever the minimum is positive. This proves the lower bound on
+the $(k+1)$-st movement. Combine the counts across disjoint components.
+The viewer plots those sorted lower bounds.
+
+Separately, choosing disjoint pairs of maximum total weight shows that
+the **sum of the movements exceeds 53.585338 edge lengths**. The recursion
+either leaves the least ID unused or pairs it with one remaining neighbor.
+Since the pairs are disjoint, their doubled weights can be added.
 
 ## A position-only obstruction to closing 251
 
@@ -95,8 +152,8 @@ filter can discard witnesses and leave a case undecided.
 
 | Maximum change per position component | Distance exclusions | Collision exclusions | Total |
 | ---: | ---: | ---: | ---: |
-| 0.01 | 10 | 4 | 14 |
-| 0.001 | 12 | 20 | 32 |
+| 0.01 | 11 | 4 | 15 |
+| 0.001 | 13 | 20 | 33 |
 
 These counts are lower bounds on the number of blocked sites at the given
 radius. The rows overlap. The [transcript](run.txt) gives the two triangles
@@ -109,12 +166,12 @@ the [earlier tests](../FRONTIER.md) give two further checks on this fit.
 The radius here is $10^{-6}$ per component for each constrained position
 and unit direction.
 
-* With all old data constrained, 117 of the 129 missing faces share
-  a placed edge. An incompatible length excludes 105 and the circle
-  test excludes the other 12. Eight further length exclusions leave
-  four unexposed faces undecided.
-* With all 114 terminal tips free and other data constrained, all 76
-  one-face gaps are excluded. Seventy use local tests and six also
+* With all old data constrained, 116 of the 128 missing faces share
+  a placed edge. An incompatible length excludes 106 and the circle
+  test excludes the other 10. Nine further length exclusions leave
+  three unexposed faces undecided.
+* With all 114 terminal tips free and other data constrained, all 77
+  one-face gaps are excluded. Seventy-one use local tests and six also
   use obstacles disjoint from the free tips.
 
 These are neighborhood results. A larger refit can escape them.
@@ -127,8 +184,8 @@ neighborhoods of the trial edge and its obstacles. It widened promising
 fits and combined compatible ones before a global sparse least-squares
 solve. After adding 301, a pair of rays at 300 projected almost parallel.
 Additional signed determinant constraints moved the fit safely past
-the verifier's threshold. The same approach combined the final two
-triangles at 464 and 350. A proposal at 351 failed the global checks and
+the verifier's threshold. The same approach combined the triangles at 464 and 350. A further search around
+the exposed edge 262–2023 supplied tip 1981. A proposal at 351 failed the global checks and
 contributes no face. The replay starts at the successful [numerical fit](candidate.npz)
 and omits the randomized trials.
 
@@ -141,7 +198,7 @@ Run in this directory using Python 3.10 or later with assertions enabled.
 
 The [integer replay](check.py) uses only the standard library. It checks
 the oriented prefix, collapse, cut labels, right inverse bound, unit
-lengths, tangency, projected fans, fold derivative and all 3,768,885
+lengths, tangency, projected fans, fold derivative and all 3,771,631
 triangle pairs. As before the geometry check reverses row order after
 the first eight vertices to break ties in the peel. Sections 4–6 of
 the draft give the arguments from these estimates to exact placements

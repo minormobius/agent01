@@ -5,6 +5,7 @@ body{margin:0;background:#f8faf9;color:var(--ink);font:1rem/1.5 system-ui,sans-s
 header{border-bottom:1px solid var(--line);background:#fff}
 header .wrap,.row,figcaption,.tools,nav,.intro,#controls,.choose,#key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 header .wrap{height:65px;gap:12px}
+header strong a{color:inherit;text-decoration:none}header strong a:hover{text-decoration:underline}
 header strong{font-size:1.18rem;letter-spacing:-.045em}
 .divider{background:var(--line);width:1px;height:20px;margin:0 4px}
 .eyebrow,#key,#hover,footer{color:var(--muted);font-size:.875rem}
@@ -49,11 +50,11 @@ article p:empty{display:none}
 article p:last-child{margin-bottom:0}
 #bound{font-weight:550}
 #added{color:#754116}
-#rim,#fold{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+#rim,#fold,#travel{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
 #fold p{max-width:84ch}
 #controls{margin-top:12px}
-#angle{width:100%;accent-color:var(--teal);margin:14px 0;cursor:pointer}
-#anglelabel{font-weight:650;font-variant-numeric:tabular-nums}
+#angle,#radius{width:100%;accent-color:var(--teal);margin:14px 0;cursor:pointer}
+#anglelabel,#distance,#moves{font-weight:650;font-variant-numeric:tabular-nums}
 #result>div{background:#fcebe5;color:#842a13;padding:12px;border-radius:7px}
 #result .good{background:#dff2e9;color:var(--teal)}
 #result span{display:block}
@@ -97,3 +98,9 @@ article>div+div{border:0;padding:0}
 #result>div{font-size:.875rem;padding:9px}
 h2{font-size:1.55rem}
 }
+
+#distribution{margin-top:18px;height:130px;display:flex;align-items:end;gap:1px;position:relative;background:#eaf0f3}
+#distribution span{flex:1;background:#95afc1}
+#distribution .above{background:var(--teal)}
+#distribution:after{content:'';position:absolute;bottom:var(--threshold);width:100%;height:2px;background:#ce5622}
+#moves{color:var(--teal)}

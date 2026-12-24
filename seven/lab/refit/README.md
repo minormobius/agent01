@@ -17,11 +17,13 @@ The finite frame retains 69 return loops and 12 boundary components. The full pr
 | [Closing 409](passage/README.md) | 2,103 | 1,256 | 137 | 269 |
 | [Growing 410](passage/README.md) | 2,105 | 1,258 | 135 | 269 |
 | [Six new tips](rim/README.md) | 2,111 | 1,264 | 129 | 269 |
+| [Site 262](rim/README.md) | 2,112 | 1,265 | 128 | 269 |
 
 The [full rim viewer](../../frame/index.html) compares all 385 fifth-rim
-sites. **Latest gains** covers the six new tips. **Test 251** shows two
+sites. **Latest gains** opens the new triangle at 262. **Test 251** shows two
 unavoidable intersections near this placement. The [latest note](rim/README.md)
-gives the position-only argument and the replay.
+gives the position-only argument and the replay. [Movement bounds](rim/README.md#how-far-must-the-sheet-move)
+show why a full sixth ring requires a wider refit.
 
 The [2,105-face comparison](passage/compare.html) covers all 20 gains since the
 anchor refit. Use **Grow 410** for the fold test or **Test 251** for the

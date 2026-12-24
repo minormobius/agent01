@@ -9,7 +9,7 @@ class Element {
   constructor(text,value) {
     this.textContent=text
     this.value=value
-    this.style={}
+    this.style={setProperty(k,v){this[k]=v}}
     this.children=[]
     this.classList={toggle:(key,on)=>{this[key]=on}}
     this.clientWidth=139
@@ -41,12 +41,12 @@ const ctx=vm.createContext({
 })
 vm.runInContext(source,ctx)
 vm.runInContext(`
-assert.equal(total,2111)
+assert.equal(total,2112)
 assert.equal(selected.i,409)
 assert.equal(stars.length,385)
 assert.equal(new Set(stars.map(s=>s.i)).size,385)
 assert.equal(completed,269)
-assert.equal(changes.length,20)
+assert.equal(changes.length,21)
 assert.equal(new Set(changes.flatMap(s=>s.delta.map(t=>t.join()))).size,total-2085)
 assert.equal(el('map').children.length,385)
 assert.equal(el('d0').textContent.trim().split(' ').pop(),'0.394279')
@@ -80,6 +80,20 @@ for(const s of tests){
 }
 el('latest').onclick()
 assert.equal(selected.labels[1],total)
+assert.equal(selected.i,262)
+assert.equal(selected.labels[0],2111)
+location.hash='#travel'
+navigate()
+assert.equal(location.hash,'#travel')
+assert.equal(selected.i,262)
+assert.match(el('bound').textContent,/0.062/)
+assert.equal(el('distribution').children.length,88)
+for(const [v,n] of [[10,87],[40,83],[250,52],[500,10],[800,0]]){
+ el('radius').value=v
+ el('radius').oninput()
+ assert.equal(el('distribution').children.filter(b=>b.above).length,n)
+ assert.ok(el('moves').textContent.startsWith(n?'At least '+n+' ':'No movement'))
+}
 for(const s of [...changes,...stars]){
  select(s)
  assert.equal(selected.i,s.i)
@@ -100,5 +114,5 @@ for(const key of ['#gain-410','#rim-254','#test-251']){
  assert.equal(selected.i,+key.split('-')[1])
  assert.equal(location.hash,key)
 }
-console.log('385 sites, 20 gains, 38 trial positions, slider and links passed')
+console.log('385 sites, 21 gains, 38 trial positions, slider and links passed')
 `,ctx)

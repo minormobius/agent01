@@ -12,7 +12,7 @@
 <path fill="#ed712f" d="M17 4H38L27.5 22Z"/>
 <path fill="#49a79d" d="M3 26H18L10.5 39Z"/>
 </svg>
-<strong>Seven Around</strong><span class="divider"></span><span class="eyebrow">3D LAB</span>
+<strong><a href="https://proofs.mino.mobi/seven/">Seven Around</a></strong><span class="divider"></span><span class="eyebrow">3D LAB</span>
 <button id="notes">Research notes</button>
 </div></header>
 <main class="wrap">
@@ -64,6 +64,14 @@
 <div id="key"><span>7 faces</span><span>6 faces</span><span>2–5 faces</span><span>Grew</span></div>
 <div id="map" aria-label="385 fans in rim order"></div>
 <div id="hover"></div>
+</section>
+<section id="travel">
+<div class="row"><h2>How far must the sheet move?</h2><label for="radius" id="distance"></label></div>
+<p>To finish ring six, some vertices must move even after the best rigid alignment. Each bar gives a lower bound on one movement, ordered from largest to smallest. Slide to count the bounds above a distance.</p>
+<div id="distribution" aria-hidden="true"></div>
+<input type="range" id="radius" min="0" max="800" step="1" value="250">
+<p id="moves" aria-live="polite"></p>
+<p>These counts apply to the latest fit with the same vertex labels. They follow from unit edge lengths and the maximum distance between opposite corners of two joined triangles. Other constraints may force more movement.</p>
 </section>
 <footer>Positions are rounded for display. The two views rotate together and fit independently. Spans are in unit edge lengths. Vertex labels stay the same across fits.</footer>
 </main>
