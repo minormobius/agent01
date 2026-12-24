@@ -1,0 +1,871 @@
+$ python seven/lab/side.py grow --upto 8 --seed 13 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim13
+start 0, seed 13
+a random corner, margin 0.506
+LAYERS 1: 7 triangles, margin 5.055e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.8e-01
+  move 10 layer 2 grown 0.4385 margin 1.45e-01 gap 0.430 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 6.926e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.5, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 6.9e-02
+  move 20 layer 3 grown 0.0436 margin 7.23e-02 gap 0.304 step 2.7e-02 (3s)
+  move 30 layer 3 grown 0.6885 margin 7.31e-02 gap 0.229 step 7.0e-02 (5s)
+LAYERS 3: 112 triangles, margin 6.154e-02, gap 0.222 (all parts 0.2217), |U| over 10^1.2, centre 10^-1.2 of the largest, 34 moves (7s)
+  budded layer 4 at 0.05, margin 5.5e-02
+  move 40 layer 4 grown 0.0109 margin 5.63e-02 gap 0.121 step 6.9e-03 (9s)
+  move 50 layer 4 grown 0.4468 margin 3.72e-02 gap 0.056 step 1.0e-01 (14s)
+LAYERS 4: 315 triangles, margin 5.598e-02, gap 0.055 (all parts 0.0548), |U| over 10^2.6, centre 10^-2.6 of the largest, 56 moves (18s)
+  budded layer 5 at 0.05, margin 2.8e-02
+  move 60 layer 5 grown 0.0120 margin 6.57e-02 gap 0.043 step 9.8e-03 (25s)
+  move 90 layer 5 grown 0.6408 margin 4.96e-02 gap 0.021 step 2.2e-02 (93s)
+  move 100 layer 5 grown 1.0000 margin 4.91e-02 gap 0.024 step 6.9e-02 (119s)
+LAYERS 5: 847 triangles, margin 4.975e-02, gap 0.021 (all parts 0.0210), |U| over 10^4.9, centre 10^-4.9 of the largest, 100 moves (122s)
+  budded layer 6 at 0.02, margin 1.6e-02
+  stuck at 0.0000, margin 1.60e-02 (last: no programme (status 2)); loosened to 5.04e-02
+  stuck at 0.0000, margin 5.04e-02 (last: no programme (status 2)); loosened to 5.73e-02
+  stuck at 0.0000, margin 5.73e-02 (last: no programme (status 2)); loosened to 5.32e-02
+  stuck at 0.0000, margin 5.32e-02 (last: no programme (status 2)); loosened to 5.40e-02
+JAMMED on layer 6 at 0.0000: margin 5.40e-02; last: no programme (status 2) (670s)
+start 1, seed 1013
+a random corner, margin 0.621
+LAYERS 1: 7 triangles, margin 6.207e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.9e-01
+  move 10 layer 2 grown 0.4385 margin 7.02e-02 gap 3.561 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.132e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 1.1e-01
+  move 20 layer 3 grown 0.0120 margin 6.90e-02 gap 0.243 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 5.07e-02 gap 0.296 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.657e-02, gap 0.183 (all parts 0.1699), |U| over 10^1.2, centre 10^-1.2 of the largest, 35 moves (6s)
+  budded layer 4 at 0.02, margin 1.2e-02
+  stuck at 0.0000, margin 1.18e-02 (last: no programme (status 2)); loosened to 9.98e-02
+  stuck at 0.0000, margin 9.98e-02 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.05e-01
+  stuck at 0.0000, margin 1.05e-01 (last: no programme (status 2)); loosened to 1.04e-01
+JAMMED on layer 4 at 0.0000: margin 1.04e-01; last: no programme (status 2) (34s)
+start 2, seed 2013
+a random corner, margin 0.499
+LAYERS 1: 7 triangles, margin 4.991e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.0e-01
+  move 10 layer 2 grown 0.4385 margin 8.45e-02 gap 0.450 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.574e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 1.6e-01
+  move 20 layer 3 grown 0.0120 margin 7.94e-02 gap 0.366 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 6.51e-02 gap 0.222 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 6.078e-02, gap 0.206 (all parts 0.1850), |U| over 10^1.0, centre 10^-0.9 of the largest, 35 moves (7s)
+  budded layer 4 at 0.05, margin 2.0e-02
+  move 40 layer 4 grown 0.0218 margin 3.80e-02 gap 0.143 step 1.4e-02 (9s)
+LAYERS 4: 315 triangles, margin 5.579e-02, gap 0.048 (all parts 0.0480), |U| over 10^2.5, centre 10^-2.5 of the largest, 58 moves (20s)
+  budded layer 5 at 0.05, margin 2.4e-02
+LAYERS 5: 847 triangles, margin 5.179e-02, gap 0.025 (all parts 0.0248), |U| over 10^4.8, centre 10^-4.8 of the largest, 89 moves (89s)
+  budded layer 6 at 0.01, margin 1.8e-02
+  stuck at 0.0000, margin 1.78e-02 (last: no programme (status 2)); loosened to 3.50e-02
+  stuck at 0.0000, margin 3.50e-02 (last: no programme (status 2)); loosened to 4.89e-02
+  stuck at 0.0000, margin 4.89e-02 (last: no programme (status 2)); loosened to 5.37e-02
+  stuck at 0.0000, margin 5.37e-02 (last: no programme (status 2)); loosened to 5.68e-02
+JAMMED on layer 6 at 0.0000: margin 5.68e-02; last: no programme (status 2) (1059s)
+start 3, seed 3013
+a random corner, margin 0.583
+LAYERS 1: 7 triangles, margin 5.833e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.8e-01
+  move 10 layer 2 grown 0.4385 margin 7.82e-02 gap 3.495 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 7.103e-02, gap 4.925 (all parts 0.4925), |U| over 10^0.5, centre 10^-0.4 of the largest, 18 moves (3s)
+  budded layer 3 at 0.05, margin 5.6e-02
+  move 20 layer 3 grown 0.0100 margin 6.02e-02 gap 0.178 step 1.4e-02 (3s)
+  move 30 layer 3 grown 0.6385 margin 6.85e-02 gap 0.146 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.962e-02, gap 0.104 (all parts 0.1037), |U| over 10^1.6, centre 10^-1.6 of the largest, 34 moves (6s)
+  budded layer 4 at 0.05, margin 2.3e-02
+  move 40 layer 4 grown 0.0475 margin 5.77e-02 gap 0.033 step 1.9e-02 (10s)
+  move 50 layer 4 grown 0.2567 margin 6.62e-02 gap 0.028 step 7.1e-02 (16s)
+LAYERS 4: 315 triangles, margin 6.035e-02, gap 0.091 (all parts 0.0908), |U| over 10^3.3, centre 10^-3.3 of the largest, 67 moves (27s)
+  budded layer 5 at 0.05, margin 2.5e-02
+  move 70 layer 5 grown 0.0050 margin 6.08e-02 gap 0.034 step 7.0e-03 (32s)
+  move 80 layer 5 grown 0.2958 margin 4.20e-02 gap 0.026 step 7.0e-02 (55s)
+  move 90 layer 5 grown 0.5367 margin 4.83e-02 gap 0.025 step 3.3e-02 (77s)
+  move 100 layer 5 grown 0.8641 margin 4.33e-02 gap 0.023 step 4.3e-02 (99s)
+LAYERS 5: 847 triangles, margin 5.341e-02, gap 0.021 (all parts 0.0209), |U| over 10^5.3, centre 10^-5.3 of the largest, 103 moves (107s)
+  budded layer 6 at 0.01, margin 1.5e-02
+  stuck at 0.0000, margin 1.54e-02 (last: no programme (status 2)); loosened to 2.08e-02
+  stuck at 0.0000, margin 2.08e-02 (last: no programme (status 2)); loosened to 4.63e-02
+  stuck at 0.0000, margin 4.63e-02 (last: no programme (status 2)); loosened to 5.34e-02
+  stuck at 0.0000, margin 5.34e-02 (last: no programme (status 2)); loosened to 5.74e-02
+JAMMED on layer 6 at 0.0000: margin 5.74e-02; last: no programme (status 2) (1116s)
+start 4, seed 4013
+a random corner, margin 0.382
+LAYERS 1: 7 triangles, margin 3.824e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 3.8e-01
+  move 10 layer 2 grown 0.1720 margin 1.25e-01 gap 0.476 step 7.4e-02 (2s)
+LAYERS 2: 35 triangles, margin 1.269e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.4 of the largest, 19 moves (3s)
+  budded layer 3 at 0.05, margin 1.3e-01
+  move 30 layer 3 grown 0.2458 margin 8.11e-02 gap 0.499 step 1.0e-01 (4s)
+LAYERS 3: 112 triangles, margin 5.222e-02, gap 0.267 (all parts 0.2673), |U| over 10^1.1, centre 10^-1.1 of the largest, 38 moves (6s)
+  budded layer 4 at 0.05, margin 2.1e-02
+  move 60 layer 4 grown 0.7577 margin 6.23e-02 gap 0.061 step 1.0e-01 (19s)
+LAYERS 4: 315 triangles, margin 4.940e-02, gap 0.049 (all parts 0.0495), |U| over 10^2.7, centre 10^-2.7 of the largest, 63 moves (21s)
+  budded layer 5 at 0.05, margin 2.9e-02
+  move 70 layer 5 grown 0.0547 margin 5.70e-02 gap 0.026 step 2.7e-02 (79s)
+  move 80 layer 5 grown 0.4077 margin 3.52e-02 gap 0.025 step 9.8e-02 (101s)
+  move 100 layer 5 grown 0.6513 margin 4.90e-02 gap 0.028 step 2.2e-02 (135s)
+  move 110 layer 5 grown 0.8313 margin 4.36e-02 gap 0.029 step 2.9e-02 (153s)
+LAYERS 5: 847 triangles, margin 5.834e-02, gap 0.020 (all parts 0.0203), |U| over 10^4.8, centre 10^-4.8 of the largest, 116 moves (166s)
+  budded layer 6 at 0.01, margin 2.6e-02
+  stuck at 0.0000, margin 2.64e-02 (last: no programme (status 2)); loosened to 6.56e-02
+  stuck at 0.0000, margin 6.56e-02 (last: no programme (status 2)); loosened to 5.19e-02
+  stuck at 0.0000, margin 5.19e-02 (last: no programme (status 2)); loosened to 7.79e-02
+  stuck at 0.0000, margin 7.79e-02 (last: no programme (status 2)); loosened to 7.57e-02
+JAMMED on layer 6 at 0.0000: margin 7.57e-02; last: no programme (status 2) (786s)
+start 5, seed 5013
+a random corner, margin 0.331
+LAYERS 1: 7 triangles, margin 3.306e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 3.3e-01
+  move 10 layer 2 grown 0.4385 margin 5.46e-02 gap 3.298 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 9.514e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 9.5e-02
+  stuck at 0.0000, margin 9.51e-02 (last: no programme (status 2)); loosened to 1.55e-01
+  stuck at 0.0000, margin 1.55e-01 (last: no programme (status 2)); loosened to 1.62e-01
+  stuck at 0.0000, margin 1.62e-01 (last: no programme (status 2)); loosened to 1.77e-01
+  move 40 layer 3 grown 0.0050 margin 1.29e-01 gap 0.230 step 7.0e-03 (8s)
+  move 50 layer 3 grown 0.2958 margin 4.92e-02 gap 0.272 step 7.0e-02 (9s)
+  move 60 layer 3 grown 1.0000 margin 6.59e-02 gap 0.193 step 1.0e-01 (11s)
+LAYERS 3: 112 triangles, margin 6.594e-02, gap 0.193 (all parts 0.1931), |U| over 10^1.2, centre 10^-1.2 of the largest, 60 moves (12s)
+  budded layer 4 at 0.05, margin 2.1e-02
+  move 70 layer 4 grown 0.4385 margin 4.17e-02 gap 0.028 step 1.0e-01 (17s)
+LAYERS 4: 315 triangles, margin 5.866e-02, gap 0.052 (all parts 0.0518), |U| over 10^2.4, centre 10^-2.4 of the largest, 76 moves (22s)
+  budded layer 5 at 0.03, margin 9.6e-03
+  move 90 layer 5 grown 0.0873 margin 6.03e-02 gap 0.024 step 3.6e-02 (45s)
+  move 100 layer 5 grown 0.3869 margin 6.40e-02 gap 0.025 step 4.8e-02 (69s)
+  move 110 layer 5 grown 0.9322 margin 6.18e-02 gap 0.019 step 9.6e-02 (91s)
+LAYERS 5: 847 triangles, margin 5.351e-02, gap 0.025 (all parts 0.0251), |U| over 10^4.3, centre 10^-4.3 of the largest, 113 moves (99s)
+  budded layer 6 at 0.02, margin 3.2e-02
+  stuck at 0.0000, margin 3.17e-02 (last: no programme (status 2)); loosened to 8.04e-02
+  stuck at 0.0000, margin 8.04e-02 (last: no programme (status 2)); loosened to 8.24e-02
+  stuck at 0.0000, margin 8.24e-02 (last: no programme (status 2)); loosened to 8.07e-02
+  stuck at 0.0000, margin 8.07e-02 (last: no programme (status 2)); loosened to 6.88e-02
+JAMMED on layer 6 at 0.0000: margin 6.88e-02; last: no programme (status 2) (565s)
+start 6, seed 6013
+a random corner, margin 0.630
+LAYERS 1: 7 triangles, margin 6.300e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 6.0e-01
+  move 10 layer 2 grown 0.4385 margin 1.08e-01 gap 3.372 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 9.472e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 9.5e-02
+  move 20 layer 3 grown 0.0025 margin 9.69e-02 gap 0.283 step 3.5e-03 (3s)
+  move 30 layer 3 grown 0.2468 margin 6.31e-02 gap 0.261 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.626e-02, gap 0.240 (all parts 0.1925), |U| over 10^1.3, centre 10^-1.3 of the largest, 38 moves (7s)
+  budded layer 4 at 0.05, margin 4.5e-02
+  move 50 layer 4 grown 0.1825 margin 5.13e-02 gap 0.040 step 5.2e-02 (15s)
+  move 70 layer 4 grown 0.6510 margin 3.65e-02 gap 0.031 step 9.0e-02 (26s)
+LAYERS 4: 315 triangles, margin 5.343e-02, gap 0.043 (all parts 0.0429), |U| over 10^3.1, centre 10^-3.1 of the largest, 76 moves (30s)
+  budded layer 5 at 0.05, margin 2.8e-02
+  stuck at 0.0000, margin 2.78e-02 (last: no programme (status 2)); loosened to 1.03e-01
+  move 90 layer 5 grown 0.0178 margin 6.24e-02 gap 0.024 step 9.6e-03 (66s)
+  move 110 layer 5 grown 0.4588 margin 5.30e-02 gap 0.022 step 4.6e-02 (110s)
+LAYERS 5: 847 triangles, margin 5.096e-02, gap 0.021 (all parts 0.0206), |U| over 10^4.9, centre 10^-4.9 of the largest, 129 moves (155s)
+  budded layer 6 at 0.02, margin 1.9e-02
+  stuck at 0.0000, margin 1.89e-02 (last: no programme (status 2)); loosened to 6.63e-02
+  stuck at 0.0000, margin 6.63e-02 (last: no programme (status 2)); loosened to 6.98e-02
+  stuck at 0.0000, margin 6.98e-02 (last: no programme (status 2)); loosened to 7.05e-02
+  stuck at 0.0000, margin 7.05e-02 (last: no programme (status 2)); loosened to 7.09e-02
+JAMMED on layer 6 at 0.0000: margin 7.09e-02; last: no programme (status 2) (653s)
+start 7, seed 7013
+a random corner, margin 0.455
+LAYERS 1: 7 triangles, margin 4.549e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.5e-01
+  move 10 layer 2 grown 0.4385 margin 9.28e-02 gap 0.477 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.052e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.4 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 7.1e-02
+  move 20 layer 3 grown 0.0436 margin 8.35e-02 gap 0.356 step 2.7e-02 (3s)
+  move 30 layer 3 grown 0.6005 margin 8.45e-02 gap 0.276 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.281e-02, gap 0.162 (all parts 0.1436), |U| over 10^1.4, centre 10^-1.4 of the largest, 34 moves (6s)
+  budded layer 4 at 0.03, margin 4.1e-02
+  move 40 layer 4 grown 0.0109 margin 6.25e-02 gap 0.080 step 6.9e-03 (13s)
+  move 50 layer 4 grown 0.2968 margin 4.11e-02 gap 0.022 step 7.0e-02 (19s)
+LAYERS 4: 315 triangles, margin 5.628e-02, gap 0.025 (all parts 0.0253), |U| over 10^2.9, centre 10^-2.9 of the largest, 58 moves (24s)
+  budded layer 5 at 0.02, margin 3.0e-02
+  stuck at 0.0000, margin 3.01e-02 (last: no programme (status 2)); loosened to 9.76e-02
+  stuck at 0.0000, margin 9.76e-02 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.00e-01
+  stuck at 0.0000, margin 1.00e-01 (last: no programme (status 2)); loosened to 1.01e-01
+JAMMED on layer 5 at 0.0000: margin 1.01e-01; last: no programme (status 2) (135s)
+start 8, seed 8013
+a random corner, margin 0.505
+LAYERS 1: 7 triangles, margin 5.050e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.0e-01
+  move 10 layer 2 grown 0.4385 margin 8.14e-02 gap 3.749 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 7.108e-02, gap 4.872 (all parts 0.4872), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 7.1e-02
+  move 20 layer 3 grown 0.0120 margin 6.04e-02 gap 0.233 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 5.93e-02 gap 0.141 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.374e-02, gap 0.111 (all parts 0.0710), |U| over 10^1.5, centre 10^-1.3 of the largest, 39 moves (8s)
+  budded layer 4 at 0.01, margin 1.6e-02
+  stuck at 0.0000, margin 1.60e-02 (last: no programme (status 2)); loosened to 3.83e-02
+  stuck at 0.0000, margin 3.83e-02 (last: no programme (status 2)); loosened to 4.04e-02
+  stuck at 0.0000, margin 4.04e-02 (last: no programme (status 2)); loosened to 4.36e-02
+  stuck at 0.0000, margin 4.36e-02 (last: no programme (status 2)); loosened to 4.50e-02
+JAMMED on layer 4 at 0.0000: margin 4.50e-02; last: no programme (status 2) (59s)
+start 9, seed 9013
+a random corner, margin 0.342
+LAYERS 1: 7 triangles, margin 3.418e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 3.4e-01
+  move 10 layer 2 grown 0.1720 margin 9.75e-02 gap 1.765 step 7.4e-02 (2s)
+LAYERS 2: 35 triangles, margin 1.055e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 19 moves (4s)
+  budded layer 3 at 0.05, margin 1.1e-01
+  move 30 layer 3 grown 0.0860 margin 7.18e-02 gap 0.320 step 3.7e-02 (5s)
+  move 40 layer 3 grown 0.9468 margin 3.22e-02 gap 0.148 step 1.0e-01 (7s)
+LAYERS 3: 112 triangles, margin 7.527e-02, gap 0.065 (all parts 0.0651), |U| over 10^1.3, centre 10^-1.3 of the largest, 41 moves (8s)
+  budded layer 4 at 0.03, margin 2.0e-02
+  move 50 layer 4 grown 0.0044 margin 3.74e-02 gap 0.020 step 2.4e-03 (14s)
+  move 60 layer 4 grown 0.1721 margin 5.09e-02 gap 0.059 step 6.9e-02 (19s)
+  move 70 layer 4 grown 0.7374 margin 7.77e-02 gap 0.024 step 1.0e-01 (25s)
+LAYERS 4: 315 triangles, margin 5.537e-02, gap 0.070 (all parts 0.0700), |U| over 10^3.1, centre 10^-2.8 of the largest, 73 moves (27s)
+  budded layer 5 at 0.05, margin 2.8e-02
+  stuck at 0.0000, margin 2.84e-02 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.05e-01
+  stuck at 0.0000, margin 1.05e-01 (last: no programme (status 2)); loosened to 1.05e-01
+  stuck at 0.0000, margin 1.05e-01 (last: no programme (status 2)); loosened to 1.03e-01
+JAMMED on layer 5 at 0.0000: margin 1.03e-01; last: no programme (status 2) (118s)
+start 10, seed 10013
+a random corner, margin 0.571
+LAYERS 1: 7 triangles, margin 5.707e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.2 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.7e-01
+  move 10 layer 2 grown 0.7189 margin 4.76e-02 gap 0.500 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 7.309e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.2 of the largest, 13 moves (3s)
+  budded layer 3 at 0.05, margin 6.8e-02
+  stuck at 0.0000, margin 6.82e-02 (last: no programme (status 2)); loosened to 1.34e-01
+  move 30 layer 3 grown 0.1720 margin 5.27e-02 gap 0.197 step 7.4e-02 (6s)
+  move 40 layer 3 grown 0.5674 margin 5.60e-02 gap 0.127 step 7.0e-02 (8s)
+LAYERS 3: 112 triangles, margin 7.481e-02, gap 0.272 (all parts 0.2719), |U| over 10^1.1, centre 10^-1.0 of the largest, 45 moves (10s)
+  budded layer 4 at 0.05, margin 3.4e-02
+  move 50 layer 4 grown 0.0085 margin 4.76e-02 gap 0.146 step 4.9e-03 (13s)
+  move 60 layer 4 grown 0.3493 margin 3.27e-02 gap 0.024 step 1.0e-01 (18s)
+LAYERS 4: 315 triangles, margin 5.337e-02, gap 0.037 (all parts 0.0367), |U| over 10^2.4, centre 10^-2.3 of the largest, 67 moves (22s)
+  budded layer 5 at 0.03, margin 1.5e-02
+  stuck at 0.0000, margin 1.54e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  move 80 layer 5 grown 0.0355 margin 6.57e-02 gap 0.023 step 1.9e-02 (60s)
+  move 90 layer 5 grown 0.3473 margin 5.10e-02 gap 0.022 step 7.1e-02 (84s)
+LAYERS 5: 847 triangles, margin 5.186e-02, gap 0.021 (all parts 0.0209), |U| over 10^4.7, centre 10^-4.7 of the largest, 108 moves (125s)
+  budded layer 6 at 0.02, margin 1.4e-02
+  stuck at 0.0000, margin 1.42e-02 (last: no programme (status 2)); loosened to 4.54e-02
+  stuck at 0.0000, margin 4.54e-02 (last: no programme (status 2)); loosened to 6.69e-02
+  stuck at 0.0000, margin 6.69e-02 (last: no programme (status 2)); loosened to 7.01e-02
+  stuck at 0.0000, margin 7.01e-02 (last: no programme (status 2)); loosened to 7.00e-02
+JAMMED on layer 6 at 0.0000: margin 7.00e-02; last: no programme (status 2) (1016s)
+start 11, seed 11013
+a random corner, margin 0.568
+LAYERS 1: 7 triangles, margin 5.682e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.3 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.6e-01
+  move 10 layer 2 grown 0.7189 margin 1.14e-01 gap 0.500 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 7.402e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.2 of the largest, 13 moves (3s)
+  budded layer 3 at 0.05, margin 7.4e-02
+  move 20 layer 3 grown 0.0547 margin 7.44e-02 gap 0.216 step 2.7e-02 (4s)
+  move 30 layer 3 grown 0.8458 margin 7.89e-02 gap 0.287 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.181e-02, gap 0.218 (all parts 0.2178), |U| over 10^1.5, centre 10^-1.5 of the largest, 32 moves (6s)
+  budded layer 4 at 0.03, margin 3.3e-02
+  stuck at 0.0000, margin 3.33e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.04e-01
+  move 60 layer 4 grown 0.0054 margin 6.49e-02 gap 0.127 step 3.4e-03 (40s)
+  move 70 layer 4 grown 0.1487 margin 5.14e-02 gap 0.024 step 3.5e-02 (45s)
+  move 80 layer 4 grown 0.8152 margin 6.64e-02 gap 0.040 step 1.0e-01 (51s)
+LAYERS 4: 315 triangles, margin 6.039e-02, gap 0.031 (all parts 0.0308), |U| over 10^2.8, centre 10^-2.8 of the largest, 82 moves (53s)
+  budded layer 5 at 0.05, margin 1.3e-02
+  stuck at 0.0000, margin 1.33e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.03e-01
+  stuck at 0.0000, margin 1.03e-01 (last: no programme (status 2)); loosened to 1.05e-01
+JAMMED on layer 5 at 0.0000: margin 1.05e-01; last: no programme (status 2) (156s)
+start 12, seed 12013
+a random corner, margin 0.406
+LAYERS 1: 7 triangles, margin 4.064e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.2 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.1e-01
+  move 10 layer 2 grown 0.7189 margin 1.29e-01 gap 4.227 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.039e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 13 moves (3s)
+  budded layer 3 at 0.05, margin 7.0e-02
+  move 20 layer 3 grown 0.1632 margin 9.80e-02 gap 0.363 step 7.5e-02 (4s)
+LAYERS 3: 112 triangles, margin 5.122e-02, gap 0.265 (all parts 0.2654), |U| over 10^1.4, centre 10^-1.3 of the largest, 29 moves (6s)
+  budded layer 4 at 0.05, margin 2.4e-02
+  stuck at 0.0000, margin 2.38e-02 (last: no programme (status 2)); loosened to 1.09e-01
+  move 40 layer 4 grown 0.0025 margin 9.59e-02 gap 0.203 step 3.5e-03 (25s)
+  move 50 layer 4 grown 0.2468 margin 2.87e-02 gap 0.027 step 1.0e-01 (30s)
+  move 60 layer 4 grown 0.8805 margin 4.84e-02 gap 0.027 step 1.0e-01 (36s)
+LAYERS 4: 315 triangles, margin 6.184e-02, gap 0.047 (all parts 0.0473), |U| over 10^2.7, centre 10^-2.7 of the largest, 63 moves (39s)
+  budded layer 5 at 0.03, margin 2.4e-02
+  stuck at 0.0000, margin 2.45e-02 (last: no programme (status 2)); loosened to 9.60e-02
+  stuck at 0.0000, margin 9.60e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 9.98e-02
+  stuck at 0.0000, margin 9.98e-02 (last: no programme (status 2)); loosened to 1.02e-01
+JAMMED on layer 5 at 0.0000: margin 1.02e-01; last: no programme (status 2) (164s)
+start 13, seed 13013
+a random corner, margin 0.531
+LAYERS 1: 7 triangles, margin 5.307e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.3e-01
+  move 10 layer 2 grown 0.7189 margin 6.30e-02 gap 0.500 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 9.202e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 13 moves (3s)
+  budded layer 3 at 0.05, margin 9.2e-02
+  move 20 layer 3 grown 0.0547 margin 6.00e-02 gap 0.281 step 2.7e-02 (3s)
+  move 30 layer 3 grown 0.8458 margin 6.31e-02 gap 0.295 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.355e-02, gap 0.350 (all parts 0.3484), |U| over 10^1.1, centre 10^-1.1 of the largest, 32 moves (6s)
+  budded layer 4 at 0.05, margin 5.7e-02
+  move 40 layer 4 grown 0.1034 margin 5.61e-02 gap 0.174 step 3.8e-02 (11s)
+  move 50 layer 4 grown 0.9676 margin 5.57e-02 gap 0.027 step 1.0e-01 (16s)
+LAYERS 4: 315 triangles, margin 5.695e-02, gap 0.029 (all parts 0.0287), |U| over 10^2.6, centre 10^-2.6 of the largest, 51 moves (18s)
+  budded layer 5 at 0.03, margin 5.3e-02
+  stuck at 0.0000, margin 5.29e-02 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.00e-01
+JAMMED on layer 5 at 0.0000: margin 1.00e-01; last: no programme (status 2) (123s)
+start 14, seed 14013
+a random corner, margin 0.617
+LAYERS 1: 7 triangles, margin 6.175e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 6.2e-01
+  move 10 layer 2 grown 0.7189 margin 1.23e-01 gap 4.494 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.034e-01, gap 4.790 (all parts 0.4790), |U| over 10^0.3, centre 10^-0.3 of the largest, 13 moves (3s)
+  budded layer 3 at 0.05, margin 1.0e-01
+  stuck at 0.0000, margin 1.03e-01 (last: no programme (status 2)); loosened to 1.12e-01
+  move 30 layer 3 grown 0.0596 margin 6.94e-02 gap 0.197 step 2.6e-02 (5s)
+  move 40 layer 3 grown 0.8468 margin 7.49e-02 gap 0.124 step 1.0e-01 (7s)
+LAYERS 3: 112 triangles, margin 5.563e-02, gap 0.120 (all parts 0.1204), |U| over 10^1.1, centre 10^-1.1 of the largest, 42 moves (8s)
+  budded layer 4 at 0.03, margin 1.8e-02
+  stuck at 0.0000, margin 1.78e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.05e-01
+  stuck at 0.0000, margin 1.05e-01 (last: no programme (status 2)); loosened to 1.02e-01
+JAMMED on layer 4 at 0.0000: margin 1.02e-01; last: no programme (status 2) (51s)
+start 15, seed 15013
+a random corner, margin 0.569
+LAYERS 1: 7 triangles, margin 5.690e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.7e-01
+  move 10 layer 2 grown 0.7189 margin 6.79e-02 gap 0.360 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 9.457e-02, gap 0.259 (all parts 0.2548), |U| over 10^0.4, centre 10^-0.4 of the largest, 13 moves (3s)
+  budded layer 3 at 0.05, margin 3.3e-02
+  move 20 layer 3 grown 0.0547 margin 7.75e-02 gap 0.134 step 2.7e-02 (4s)
+  move 30 layer 3 grown 0.8458 margin 4.89e-02 gap 0.075 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.195e-02, gap 0.227 (all parts 0.2270), |U| over 10^1.5, centre 10^-1.5 of the largest, 32 moves (7s)
+  budded layer 4 at 0.05, margin 2.9e-02
+  stuck at 0.0000, margin 2.92e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.05e-01
+  move 60 layer 4 grown 0.0178 margin 5.49e-02 gap 0.069 step 9.6e-03 (29s)
+  move 80 layer 4 grown 0.6188 margin 4.44e-02 gap 0.027 step 1.0e-01 (41s)
+LAYERS 4: 315 triangles, margin 8.424e-02, gap 0.024 (all parts 0.0244), |U| over 10^2.7, centre 10^-2.7 of the largest, 84 moves (43s)
+  budded layer 5 at 0.02, margin 2.8e-02
+  stuck at 0.0000, margin 2.81e-02 (last: no programme (status 2)); loosened to 1.03e-01
+  stuck at 0.0000, margin 1.03e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.06e-01
+  stuck at 0.0000, margin 1.06e-01 (last: no programme (status 2)); loosened to 1.05e-01
+JAMMED on layer 5 at 0.0000: margin 1.05e-01; last: no programme (status 2) (139s)
+start 16, seed 16013
+a random corner, margin 0.565
+LAYERS 1: 7 triangles, margin 5.650e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.2 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.5e-01
+  move 10 layer 2 grown 0.4385 margin 6.31e-02 gap 3.219 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.187e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.7, centre 10^-0.7 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 1.2e-01
+  move 20 layer 3 grown 0.0436 margin 8.99e-02 gap 0.374 step 2.7e-02 (3s)
+  move 30 layer 3 grown 0.6565 margin 4.69e-02 gap 0.336 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 6.993e-02, gap 0.237 (all parts 0.1962), |U| over 10^1.3, centre 10^-1.3 of the largest, 34 moves (7s)
+  budded layer 4 at 0.03, margin 2.5e-02
+  move 40 layer 4 grown 0.0030 margin 5.17e-02 gap 0.104 step 2.4e-03 (10s)
+  move 50 layer 4 grown 0.1740 margin 2.76e-02 gap 0.080 step 7.1e-02 (15s)
+  move 60 layer 4 grown 0.7178 margin 6.63e-02 gap 0.098 step 1.0e-01 (21s)
+LAYERS 4: 315 triangles, margin 5.247e-02, gap 0.079 (all parts 0.0794), |U| over 10^2.5, centre 10^-2.5 of the largest, 63 moves (24s)
+  budded layer 5 at 0.05, margin 1.7e-02
+  move 70 layer 5 grown 0.1632 margin 5.23e-02 gap 0.025 step 7.5e-02 (39s)
+  move 80 layer 5 grown 0.5314 margin 5.12e-02 gap 0.027 step 9.4e-02 (61s)
+LAYERS 5: 847 triangles, margin 5.100e-02, gap 0.026 (all parts 0.0257), |U| over 10^4.7, centre 10^-4.6 of the largest, 95 moves (97s)
+  budded layer 6 at 0.02, margin 3.2e-02
+  stuck at 0.0000, margin 3.18e-02 (last: no programme (status 2)); loosened to 6.02e-02
+  stuck at 0.0000, margin 6.02e-02 (last: no programme (status 2)); loosened to 6.80e-02
+  stuck at 0.0000, margin 6.80e-02 (last: no programme (status 2)); loosened to 6.81e-02
+  stuck at 0.0000, margin 6.81e-02 (last: no programme (status 2)); loosened to 6.80e-02
+JAMMED on layer 6 at 0.0000: margin 6.80e-02; last: no programme (status 2) (634s)
+start 17, seed 17013
+a random corner, margin 0.563
+LAYERS 1: 7 triangles, margin 5.631e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.4e-01
+  move 10 layer 2 grown 0.4385 margin 5.82e-02 gap 3.122 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.069e-01, gap 0.327 (all parts 0.3224), |U| over 10^0.4, centre 10^-0.4 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 2.7e-02
+  move 20 layer 3 grown 0.0025 margin 6.21e-02 gap 0.073 step 3.5e-03 (4s)
+  move 30 layer 3 grown 0.2468 margin 7.06e-02 gap 0.057 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 6.522e-02, gap 0.139 (all parts 0.1392), |U| over 10^1.4, centre 10^-1.3 of the largest, 38 moves (8s)
+  budded layer 4 at 0.05, margin 2.8e-02
+  move 50 layer 4 grown 0.1229 margin 5.01e-02 gap 0.056 step 5.2e-02 (14s)
+  move 60 layer 4 grown 0.6455 margin 6.18e-02 gap 0.052 step 1.0e-01 (20s)
+LAYERS 4: 315 triangles, margin 6.097e-02, gap 0.035 (all parts 0.0354), |U| over 10^2.7, centre 10^-2.7 of the largest, 64 moves (23s)
+  budded layer 5 at 0.03, margin 3.3e-02
+  stuck at 0.0000, margin 3.27e-02 (last: no programme (status 2)); loosened to 9.90e-02
+  stuck at 0.0000, margin 9.90e-02 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.03e-01
+JAMMED on layer 5 at 0.0000: margin 1.03e-01; last: no programme (status 2) (150s)
+start 18, seed 18013
+a random corner, margin 0.484
+LAYERS 1: 7 triangles, margin 4.845e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.8e-01
+  move 10 layer 2 grown 0.7189 margin 7.25e-02 gap 0.500 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 8.832e-02, gap 0.369 (all parts 0.3559), |U| over 10^0.7, centre 10^-0.7 of the largest, 13 moves (3s)
+  budded layer 3 at 0.05, margin 2.0e-02
+  move 20 layer 3 grown 0.0902 margin 7.43e-02 gap 0.176 step 2.7e-02 (4s)
+  move 30 layer 3 grown 0.6993 margin 5.40e-02 gap 0.265 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 8.178e-02, gap 0.167 (all parts 0.1671), |U| over 10^1.4, centre 10^-1.4 of the largest, 34 moves (7s)
+  budded layer 4 at 0.05, margin 2.2e-02
+  move 40 layer 4 grown 0.0475 margin 5.12e-02 gap 0.025 step 1.9e-02 (11s)
+  move 50 layer 4 grown 0.5758 margin 6.03e-02 gap 0.044 step 1.0e-01 (17s)
+LAYERS 4: 315 triangles, margin 4.990e-02, gap 0.060 (all parts 0.0596), |U| over 10^2.7, centre 10^-2.5 of the largest, 55 moves (20s)
+  budded layer 5 at 0.05, margin 1.8e-02
+  move 60 layer 5 grown 0.0060 margin 5.31e-02 gap 0.022 step 4.9e-03 (28s)
+  move 70 layer 5 grown 0.1849 margin 4.02e-02 gap 0.026 step 5.1e-02 (48s)
+  move 80 layer 5 grown 0.6076 margin 4.86e-02 gap 0.022 step 4.9e-02 (68s)
+LAYERS 5: 847 triangles, margin 5.048e-02, gap 0.022 (all parts 0.0220), |U| over 10^4.7, centre 10^-4.3 of the largest, 87 moves (84s)
+  budded layer 6 at 0.02, margin 2.9e-02
+  stuck at 0.0000, margin 2.90e-02 (last: no programme (status 2)); loosened to 6.67e-02
+  stuck at 0.0000, margin 6.67e-02 (last: no programme (status 2)); loosened to 7.24e-02
+  stuck at 0.0000, margin 7.24e-02 (last: no programme (status 2)); loosened to 7.36e-02
+  stuck at 0.0000, margin 7.36e-02 (last: no programme (status 2)); loosened to 7.60e-02
+JAMMED on layer 6 at 0.0000: margin 7.60e-02; last: no programme (status 2) (633s)
+start 19, seed 19013
+a random corner, margin 0.619
+LAYERS 1: 7 triangles, margin 6.188e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.9e-01
+  move 10 layer 2 grown 0.4385 margin 1.15e-01 gap 3.047 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.070e-01, gap 0.411 (all parts 0.4020), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 1.1e-01
+  move 20 layer 3 grown 0.0120 margin 9.40e-02 gap 0.171 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 6.18e-02 gap 0.074 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.230e-02, gap 0.103 (all parts 0.1027), |U| over 10^1.0, centre 10^-1.0 of the largest, 35 moves (7s)
+  budded layer 4 at 0.05, margin 5.3e-02
+  move 40 layer 4 grown 0.0710 margin 4.55e-02 gap 0.020 step 3.8e-02 (10s)
+  move 50 layer 4 grown 0.9385 margin 5.53e-02 gap 0.036 step 1.0e-01 (16s)
+LAYERS 4: 315 triangles, margin 5.684e-02, gap 0.036 (all parts 0.0365), |U| over 10^2.5, centre 10^-2.5 of the largest, 51 moves (18s)
+  budded layer 5 at 0.05, margin 1.2e-02
+  stuck at 0.0000, margin 1.22e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.06e-01
+  stuck at 0.0000, margin 1.06e-01 (last: no programme (status 2)); loosened to 1.03e-01
+JAMMED on layer 5 at 0.0000: margin 1.03e-01; last: no programme (status 2) (121s)
+start 20, seed 20013
+a random corner, margin 0.475
+LAYERS 1: 7 triangles, margin 4.747e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.7e-01
+  move 10 layer 2 grown 0.4385 margin 1.08e-01 gap 3.424 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.335e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 1.3e-01
+  move 20 layer 3 grown 0.0436 margin 1.03e-01 gap 0.193 step 2.7e-02 (3s)
+  move 30 layer 3 grown 0.8385 margin 5.45e-02 gap 0.143 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 6.980e-02, gap 0.234 (all parts 0.2340), |U| over 10^1.3, centre 10^-1.3 of the largest, 32 moves (6s)
+  budded layer 4 at 0.05, margin 2.3e-02
+  move 40 layer 4 grown 0.2385 margin 6.03e-02 gap 0.040 step 1.0e-01 (11s)
+  move 50 layer 4 grown 0.8122 margin 7.17e-02 gap 0.044 step 1.0e-01 (16s)
+LAYERS 4: 315 triangles, margin 5.143e-02, gap 0.038 (all parts 0.0382), |U| over 10^2.5, centre 10^-2.5 of the largest, 52 moves (18s)
+  budded layer 5 at 0.03, margin 2.2e-02
+  stuck at 0.0000, margin 2.16e-02 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.08e-01
+  stuck at 0.0000, margin 1.08e-01 (last: no programme (status 2)); loosened to 1.06e-01
+JAMMED on layer 5 at 0.0000: margin 1.06e-01; last: no programme (status 2) (114s)
+start 21, seed 21013
+a random corner, margin 0.608
+LAYERS 1: 7 triangles, margin 6.082e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 6.1e-01
+  move 10 layer 2 grown 0.4385 margin 6.93e-02 gap 3.209 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 5.594e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 5.6e-02
+  move 20 layer 3 grown 0.0120 margin 5.74e-02 gap 0.275 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.2742 margin 6.52e-02 gap 0.345 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 6.403e-02, gap 0.196 (all parts 0.1955), |U| over 10^1.0, centre 10^-0.9 of the largest, 38 moves (7s)
+  budded layer 4 at 0.05, margin 2.9e-02
+  move 50 layer 4 grown 0.3458 margin 3.50e-02 gap 0.052 step 1.0e-01 (14s)
+LAYERS 4: 315 triangles, margin 5.346e-02, gap 0.068 (all parts 0.0677), |U| over 10^2.4, centre 10^-2.3 of the largest, 57 moves (19s)
+  budded layer 5 at 0.05, margin 3.6e-02
+  move 60 layer 5 grown 0.0050 margin 5.07e-02 gap 0.027 step 7.0e-03 (24s)
+  move 70 layer 5 grown 0.2605 margin 4.91e-02 gap 0.026 step 7.2e-02 (46s)
+LAYERS 5: 847 triangles, margin 6.042e-02, gap 0.021 (all parts 0.0211), |U| over 10^4.1, centre 10^-3.9 of the largest, 88 moves (85s)
+  budded layer 6 at 0.02, margin 2.8e-02
+  stuck at 0.0000, margin 2.81e-02 (last: no programme (status 2)); loosened to 6.22e-02
+  stuck at 0.0000, margin 6.22e-02 (last: no programme (status 2)); loosened to 6.49e-02
+  stuck at 0.0000, margin 6.49e-02 (last: no programme (status 2)); loosened to 6.86e-02
+  stuck at 0.0000, margin 6.86e-02 (last: no programme (status 2)); loosened to 6.05e-02
+JAMMED on layer 6 at 0.0000: margin 6.05e-02; last: no programme (status 2) (636s)
+start 22, seed 22013
+a random corner, margin 0.504
+LAYERS 1: 7 triangles, margin 5.044e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.0e-01
+  move 10 layer 2 grown 0.1720 margin 7.79e-02 gap 1.677 step 7.4e-02 (2s)
+LAYERS 2: 35 triangles, margin 1.072e-01, gap 0.472 (all parts 0.4265), |U| over 10^0.3, centre 10^-0.3 of the largest, 19 moves (3s)
+  budded layer 3 at 0.05, margin 9.3e-02
+  move 30 layer 3 grown 0.2458 margin 5.50e-02 gap 0.222 step 1.0e-01 (4s)
+LAYERS 3: 112 triangles, margin 5.353e-02, gap 0.263 (all parts 0.2634), |U| over 10^1.4, centre 10^-1.4 of the largest, 38 moves (7s)
+  budded layer 4 at 0.05, margin 4.7e-02
+  move 50 layer 4 grown 0.3458 margin 4.54e-02 gap 0.021 step 1.0e-01 (13s)
+LAYERS 4: 315 triangles, margin 5.031e-02, gap 0.044 (all parts 0.0437), |U| over 10^2.7, centre 10^-2.7 of the largest, 57 moves (18s)
+  budded layer 5 at 0.03, margin 2.3e-02
+  stuck at 0.0000, margin 2.33e-02 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.07e-01
+  stuck at 0.0000, margin 1.07e-01 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.06e-01
+JAMMED on layer 5 at 0.0000: margin 1.06e-01; last: no programme (status 2) (110s)
+start 23, seed 23013
+a random corner, margin 0.393
+LAYERS 1: 7 triangles, margin 3.925e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 3.9e-01
+  move 10 layer 2 grown 0.4385 margin 9.56e-02 gap 3.253 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 8.004e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 8.0e-02
+  move 20 layer 3 grown 0.0120 margin 6.12e-02 gap 0.313 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 6.75e-02 gap 0.213 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 6.910e-02, gap 0.251 (all parts 0.2506), |U| over 10^1.4, centre 10^-1.3 of the largest, 35 moves (7s)
+  budded layer 4 at 0.05, margin 2.9e-02
+  move 40 layer 4 grown 0.0060 margin 5.58e-02 gap 0.179 step 4.9e-03 (8s)
+  move 50 layer 4 grown 0.3468 margin 3.89e-02 gap 0.027 step 1.0e-01 (13s)
+LAYERS 4: 315 triangles, margin 5.980e-02, gap 0.061 (all parts 0.0607), |U| over 10^2.6, centre 10^-2.6 of the largest, 57 moves (17s)
+  budded layer 5 at 0.05, margin 2.1e-02
+  stuck at 0.0000, margin 2.12e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.07e-01
+  move 100 layer 5 grown 0.7624 margin 5.58e-02 gap 0.024 step 1.0e-01 (249s)
+LAYERS 5: 847 triangles, margin 5.183e-02, gap 0.025 (all parts 0.0250), |U| over 10^4.6, centre 10^-4.6 of the largest, 107 moves (268s)
+  budded layer 6 at 0.02, margin 2.1e-02
+  stuck at 0.0000, margin 2.05e-02 (last: no programme (status 2)); loosened to 5.52e-02
+  stuck at 0.0000, margin 5.52e-02 (last: no programme (status 2)); loosened to 6.45e-02
+  stuck at 0.0000, margin 6.45e-02 (last: no programme (status 2)); loosened to 5.06e-02
+  stuck at 0.0000, margin 5.06e-02 (last: no programme (status 2)); loosened to 6.92e-02
+JAMMED on layer 6 at 0.0000: margin 6.92e-02; last: no programme (status 2) (770s)
+start 24, seed 24013
+a random corner, margin 0.436
+LAYERS 1: 7 triangles, margin 4.365e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.4e-01
+  move 10 layer 2 grown 0.4385 margin 7.16e-02 gap 0.304 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 6.275e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.6, centre 10^-0.6 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 5.3e-02
+  move 20 layer 3 grown 0.0436 margin 6.52e-02 gap 0.492 step 2.7e-02 (3s)
+  move 30 layer 3 grown 0.8385 margin 6.02e-02 gap 0.253 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 7.198e-02, gap 0.334 (all parts 0.3171), |U| over 10^1.5, centre 10^-1.5 of the largest, 32 moves (6s)
+  budded layer 4 at 0.05, margin 1.7e-02
+  move 40 layer 4 grown 0.0274 margin 5.59e-02 gap 0.136 step 1.3e-02 (9s)
+  move 50 layer 4 grown 0.6468 margin 6.50e-02 gap 0.071 step 1.0e-01 (15s)
+LAYERS 4: 315 triangles, margin 5.461e-02, gap 0.092 (all parts 0.0916), |U| over 10^2.8, centre 10^-2.8 of the largest, 54 moves (18s)
+  budded layer 5 at 0.05, margin 3.9e-02
+  move 60 layer 5 grown 0.1095 margin 5.38e-02 gap 0.028 step 5.4e-02 (33s)
+  move 70 layer 5 grown 0.6145 margin 5.33e-02 gap 0.029 step 1.0e-01 (58s)
+  move 80 layer 5 grown 0.9097 margin 5.40e-02 gap 0.019 step 4.7e-02 (80s)
+LAYERS 5: 847 triangles, margin 5.026e-02, gap 0.020 (all parts 0.0204), |U| over 10^5.1, centre 10^-5.1 of the largest, 86 moves (93s)
+  budded layer 6 at 0.02, margin 1.8e-02
+  stuck at 0.0000, margin 1.78e-02 (last: no programme (status 2)); loosened to 4.98e-02
+  stuck at 0.0000, margin 4.98e-02 (last: no programme (status 2)); loosened to 6.65e-02
+  stuck at 0.0000, margin 6.65e-02 (last: no programme (status 2)); loosened to 6.03e-02
+  stuck at 0.0000, margin 6.03e-02 (last: no programme (status 2)); loosened to 7.14e-02
+JAMMED on layer 6 at 0.0000: margin 7.14e-02; last: no programme (status 2) (655s)
+start 25, seed 25013
+a random corner, margin 0.584
+LAYERS 1: 7 triangles, margin 5.840e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.6e-01
+  move 10 layer 2 grown 0.4385 margin 7.33e-02 gap 0.412 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.047e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.4 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 1.0e-01
+  move 20 layer 3 grown 0.0120 margin 5.08e-02 gap 0.212 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 5.69e-02 gap 0.084 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.106e-02, gap 0.262 (all parts 0.2619), |U| over 10^1.1, centre 10^-1.1 of the largest, 35 moves (6s)
+  budded layer 4 at 0.03, margin 3.3e-02
+  move 40 layer 4 grown 0.0013 margin 5.26e-02 gap 0.069 step 1.7e-03 (9s)
+  move 50 layer 4 grown 0.1234 margin 4.93e-02 gap 0.064 step 5.1e-02 (14s)
+  move 60 layer 4 grown 0.8612 margin 5.68e-02 gap 0.061 step 1.0e-01 (19s)
+LAYERS 4: 315 triangles, margin 5.577e-02, gap 0.053 (all parts 0.0526), |U| over 10^2.4, centre 10^-2.3 of the largest, 62 moves (21s)
+  budded layer 5 at 0.05, margin 1.3e-02
+  move 90 layer 5 grown 1.0000 margin 3.12e-02 gap 0.019 step 1.0e-01 (82s)
+LAYERS 5: 847 triangles, margin 5.257e-02, gap 0.025 (all parts 0.0247), |U| over 10^4.3, centre 10^-4.1 of the largest, 90 moves (86s)
+  budded layer 6 at 0.01, margin 2.1e-02
+  stuck at 0.0000, margin 2.06e-02 (last: no programme (status 2)); loosened to 5.38e-02
+  stuck at 0.0000, margin 5.38e-02 (last: no programme (status 2)); loosened to 5.22e-02
+  stuck at 0.0000, margin 5.22e-02 (last: no programme (status 2)); loosened to 5.36e-02
+  stuck at 0.0000, margin 5.36e-02 (last: no programme (status 2)); loosened to 5.83e-02
+JAMMED on layer 6 at 0.0000: margin 5.83e-02; last: no programme (status 2) (1394s)
+start 26, seed 26013
+a random corner, margin 0.573
+LAYERS 1: 7 triangles, margin 5.729e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.5e-01
+  move 10 layer 2 grown 0.4385 margin 8.29e-02 gap 3.883 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.277e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.5, centre 10^-0.4 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 1.3e-01
+  move 20 layer 3 grown 0.0120 margin 5.92e-02 gap 0.294 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 6.62e-02 gap 0.331 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.464e-02, gap 0.287 (all parts 0.2869), |U| over 10^1.4, centre 10^-1.4 of the largest, 35 moves (6s)
+  budded layer 4 at 0.05, margin 2.1e-02
+  move 40 layer 4 grown 0.0710 margin 4.16e-02 gap 0.133 step 3.8e-02 (9s)
+  move 50 layer 4 grown 0.9385 margin 4.05e-02 gap 0.044 step 1.0e-01 (15s)
+LAYERS 4: 315 triangles, margin 4.977e-02, gap 0.048 (all parts 0.0483), |U| over 10^2.7, centre 10^-2.7 of the largest, 51 moves (17s)
+  budded layer 5 at 0.05, margin 1.6e-02
+LAYERS 5: 847 triangles, margin 5.195e-02, gap 0.023 (all parts 0.0233), |U| over 10^5.1, centre 10^-5.1 of the largest, 93 moves (107s)
+  budded layer 6 at 0.03, margin 2.4e-02
+  stuck at 0.0000, margin 2.42e-02 (last: no programme (status 2)); loosened to 8.01e-02
+  stuck at 0.0000, margin 8.01e-02 (last: no programme (status 2)); loosened to 7.79e-02
+  stuck at 0.0000, margin 7.79e-02 (last: no programme (status 2)); loosened to 7.51e-02
+  stuck at 0.0000, margin 7.51e-02 (last: no programme (status 2)); loosened to 8.15e-02
+JAMMED on layer 6 at 0.0000: margin 8.15e-02; last: no programme (status 2) (648s)
+start 27, seed 27013
+a random corner, margin 0.560
+LAYERS 1: 7 triangles, margin 5.601e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.6e-01
+  move 10 layer 2 grown 0.4385 margin 1.29e-01 gap 3.244 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 6.993e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 4.1e-02
+  move 20 layer 3 grown 0.0025 margin 5.84e-02 gap 0.347 step 3.5e-03 (3s)
+  move 30 layer 3 grown 0.2468 margin 8.52e-02 gap 0.194 step 1.0e-01 (5s)
+  move 40 layer 3 grown 1.0000 margin 4.86e-02 gap 0.252 step 1.0e-01 (6s)
+LAYERS 3: 112 triangles, margin 6.357e-02, gap 0.205 (all parts 0.2051), |U| over 10^1.4, centre 10^-1.1 of the largest, 40 moves (7s)
+  budded layer 4 at 0.05, margin 1.4e-02
+  move 50 layer 4 grown 0.0621 margin 4.73e-02 gap 0.047 step 2.6e-02 (12s)
+  move 60 layer 4 grown 0.4519 margin 5.22e-02 gap 0.048 step 9.6e-02 (18s)
+LAYERS 4: 315 triangles, margin 5.506e-02, gap 0.025 (all parts 0.0247), |U| over 10^2.7, centre 10^-2.5 of the largest, 66 moves (22s)
+  budded layer 5 at 0.03, margin 3.8e-02
+  stuck at 0.0000, margin 3.83e-02 (last: no programme (status 2)); loosened to 8.41e-02
+  stuck at 0.0000, margin 8.41e-02 (last: no programme (status 2)); loosened to 8.33e-02
+  stuck at 0.0000, margin 8.33e-02 (last: no programme (status 2)); loosened to 9.52e-02
+  stuck at 0.0000, margin 9.52e-02 (last: no programme (status 2)); loosened to 9.96e-02
+JAMMED on layer 5 at 0.0000: margin 9.96e-02; last: no programme (status 2) (131s)
+start 28, seed 28013
+a random corner, margin 0.529
+LAYERS 1: 7 triangles, margin 5.290e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.3e-01
+  move 10 layer 2 grown 0.4385 margin 1.05e-01 gap 2.962 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 5.011e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 5.0e-02
+  move 20 layer 3 grown 0.0025 margin 5.39e-02 gap 0.237 step 3.5e-03 (3s)
+  move 30 layer 3 grown 0.1487 margin 4.54e-02 gap 0.168 step 3.6e-02 (4s)
+  move 40 layer 3 grown 0.7438 margin 4.98e-02 gap 0.137 step 1.0e-01 (6s)
+LAYERS 3: 112 triangles, margin 5.248e-02, gap 0.125 (all parts 0.1246), |U| over 10^1.5, centre 10^-1.4 of the largest, 43 moves (7s)
+  budded layer 4 at 0.05, margin 2.3e-02
+  move 50 layer 4 grown 0.0547 margin 5.91e-02 gap 0.023 step 2.7e-02 (12s)
+  move 60 layer 4 grown 0.3923 margin 6.10e-02 gap 0.040 step 9.9e-02 (18s)
+LAYERS 4: 315 triangles, margin 5.445e-02, gap 0.029 (all parts 0.0286), |U| over 10^2.6, centre 10^-2.6 of the largest, 67 moves (22s)
+  budded layer 5 at 0.03, margin 2.6e-02
+  stuck at 0.0000, margin 2.56e-02 (last: no programme (status 2)); loosened to 1.00e-01
+  stuck at 0.0000, margin 1.00e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.03e-01
+JAMMED on layer 5 at 0.0000: margin 1.03e-01; last: no programme (status 2) (118s)
+start 29, seed 29013
+a random corner, margin 0.607
+LAYERS 1: 7 triangles, margin 6.067e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.9e-01
+  move 10 layer 2 grown 0.4385 margin 8.47e-02 gap 3.123 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 6.525e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.2 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 6.5e-02
+  move 20 layer 3 grown 0.0120 margin 5.25e-02 gap 0.173 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 7.27e-02 gap 0.063 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 5.239e-02, gap 0.037 (all parts 0.0366), |U| over 10^1.1, centre 10^-1.0 of the largest, 35 moves (7s)
+  budded layer 4 at 0.03, margin 3.3e-02
+  move 40 layer 4 grown 0.0060 margin 5.64e-02 gap 0.025 step 4.9e-03 (9s)
+  move 60 layer 4 grown 0.5945 margin 3.76e-02 gap 0.053 step 1.0e-01 (20s)
+LAYERS 4: 315 triangles, margin 6.381e-02, gap 0.053 (all parts 0.0534), |U| over 10^2.5, centre 10^-2.5 of the largest, 65 moves (24s)
+  budded layer 5 at 0.05, margin 2.8e-02
+  stuck at 0.0000, margin 2.83e-02 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.06e-01
+  stuck at 0.0000, margin 1.06e-01 (last: no programme (status 2)); loosened to 1.07e-01
+JAMMED on layer 5 at 0.0000: margin 1.07e-01; last: no programme (status 2) (119s)
+start 30, seed 30013
+a random corner, margin 0.415
+LAYERS 1: 7 triangles, margin 4.152e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 3.9e-01
+  move 10 layer 2 grown 0.4385 margin 7.54e-02 gap 3.131 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 7.915e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.5, centre 10^-0.5 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 7.9e-02
+  move 20 layer 3 grown 0.0120 margin 5.99e-02 gap 0.365 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.5458 margin 6.07e-02 gap 0.210 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 7.189e-02, gap 0.175 (all parts 0.1751), |U| over 10^1.6, centre 10^-1.6 of the largest, 37 moves (7s)
+  budded layer 4 at 0.05, margin 2.7e-02
+  move 40 layer 4 grown 0.0240 margin 3.14e-02 gap 0.123 step 2.0e-02 (8s)
+  move 50 layer 4 grown 0.2720 margin 5.00e-02 gap 0.043 step 2.6e-02 (14s)
+  move 60 layer 4 grown 1.0000 margin 5.25e-02 gap 0.024 step 1.0e-01 (20s)
+LAYERS 4: 315 triangles, margin 5.248e-02, gap 0.024 (all parts 0.0242), |U| over 10^2.9, centre 10^-2.9 of the largest, 60 moves (21s)
+  budded layer 5 at 0.02, margin 3.7e-02
+  stuck at 0.0000, margin 3.65e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.03e-01
+  stuck at 0.0000, margin 1.03e-01 (last: no programme (status 2)); loosened to 1.06e-01
+  stuck at 0.0000, margin 1.06e-01 (last: no programme (status 2)); loosened to 1.04e-01
+JAMMED on layer 5 at 0.0000: margin 1.04e-01; last: no programme (status 2) (115s)
+start 31, seed 31013
+a random corner, margin 0.597
+LAYERS 1: 7 triangles, margin 5.967e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.7e-01
+  move 10 layer 2 grown 0.7189 margin 8.99e-02 gap 0.500 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 5.977e-02, gap 0.458 (all parts 0.4366), |U| over 10^0.3, centre 10^-0.3 of the largest, 13 moves (3s)
+  budded layer 3 at 0.05, margin 2.9e-02
+  move 20 layer 3 grown 0.0547 margin 5.84e-02 gap 0.207 step 2.7e-02 (3s)
+  move 30 layer 3 grown 0.6328 margin 5.94e-02 gap 0.050 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 7.557e-02, gap 0.135 (all parts 0.1346), |U| over 10^1.4, centre 10^-1.4 of the largest, 34 moves (7s)
+  budded layer 4 at 0.05, margin 4.0e-02
+  move 40 layer 4 grown 0.0169 margin 5.77e-02 gap 0.058 step 6.9e-03 (9s)
+  move 50 layer 4 grown 0.2099 margin 6.81e-02 gap 0.037 step 7.1e-02 (14s)
+  move 60 layer 4 grown 0.5687 margin 3.43e-02 gap 0.036 step 4.8e-02 (20s)
+LAYERS 4: 315 triangles, margin 7.126e-02, gap 0.082 (all parts 0.0818), |U| over 10^2.6, centre 10^-2.5 of the largest, 68 moves (24s)
+  budded layer 5 at 0.03, margin 4.2e-02
+  stuck at 0.0000, margin 4.16e-02 (last: no programme (status 2)); loosened to 1.08e-01
+  stuck at 0.0000, margin 1.08e-01 (last: no programme (status 2)); loosened to 1.11e-01
+  stuck at 0.0000, margin 1.11e-01 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.04e-01
+JAMMED on layer 5 at 0.0000: margin 1.04e-01; last: no programme (status 2) (122s)
+start 32, seed 32013
+a random corner, margin 0.430
+LAYERS 1: 7 triangles, margin 4.299e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.3e-01
+  move 10 layer 2 grown 0.4385 margin 9.59e-02 gap 3.652 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 8.675e-02, gap 4.865 (all parts 0.4865), |U| over 10^0.4, centre 10^-0.4 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 6.4e-02
+  move 20 layer 3 grown 0.0436 margin 5.78e-02 gap 0.197 step 2.7e-02 (3s)
+  move 30 layer 3 grown 0.8385 margin 5.62e-02 gap 0.214 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 6.080e-02, gap 0.267 (all parts 0.2578), |U| over 10^1.3, centre 10^-1.2 of the largest, 32 moves (6s)
+  budded layer 4 at 0.05, margin 2.6e-02
+  move 40 layer 4 grown 0.2385 margin 6.22e-02 gap 0.045 step 1.0e-01 (11s)
+LAYERS 4: 315 triangles, margin 6.463e-02, gap 0.043 (all parts 0.0432), |U| over 10^2.8, centre 10^-2.6 of the largest, 48 moves (16s)
+  budded layer 5 at 0.05, margin 1.5e-02
+  stuck at 0.0000, margin 1.47e-02 (last: no programme (status 2)); loosened to 1.02e-01
+  move 60 layer 5 grown 0.0060 margin 7.35e-02 gap 0.036 step 4.9e-03 (56s)
+  move 80 layer 5 grown 0.5132 margin 4.52e-02 gap 0.021 step 6.6e-02 (98s)
+  move 90 layer 5 grown 0.8162 margin 5.50e-02 gap 0.022 step 8.7e-02 (120s)
+LAYERS 5: 847 triangles, margin 5.022e-02, gap 0.020 (all parts 0.0202), |U| over 10^5.0, centre 10^-5.0 of the largest, 98 moves (140s)
+  budded layer 6 at 0.01, margin 1.6e-02
+  stuck at 0.0000, margin 1.62e-02 (last: no programme (status 2)); loosened to 4.98e-02
+  stuck at 0.0000, margin 4.98e-02 (last: no programme (status 2)); loosened to 5.09e-02
+  stuck at 0.0000, margin 5.09e-02 (last: no programme (status 2)); loosened to 5.20e-02
+  stuck at 0.0000, margin 5.20e-02 (last: no programme (status 2)); loosened to 5.30e-02
+JAMMED on layer 6 at 0.0000: margin 5.30e-02; last: no programme (status 2) (770s)
+start 33, seed 33013
+a random corner, margin 0.424
+LAYERS 1: 7 triangles, margin 4.240e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.0e-01
+  move 10 layer 2 grown 0.4385 margin 8.39e-02 gap 3.552 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 9.847e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.3 of the largest, 16 moves (3s)
+  budded layer 3 at 0.05, margin 9.8e-02
+  move 20 layer 3 grown 0.0120 margin 7.91e-02 gap 0.253 step 9.8e-03 (3s)
+  move 30 layer 3 grown 0.2646 margin 6.05e-02 gap 0.240 step 1.0e-01 (5s)
+  move 40 layer 3 grown 1.0000 margin 6.60e-02 gap 0.183 step 1.0e-01 (6s)
+LAYERS 3: 112 triangles, margin 6.600e-02, gap 0.183 (all parts 0.1799), |U| over 10^1.6, centre 10^-1.6 of the largest, 40 moves (7s)
+  budded layer 4 at 0.05, margin 3.6e-02
+  move 50 layer 4 grown 0.0705 margin 3.30e-02 gap 0.160 step 2.6e-02 (13s)
+  move 60 layer 4 grown 0.5257 margin 3.15e-02 gap 0.151 step 7.0e-02 (19s)
+  move 70 layer 4 grown 0.7966 margin 6.08e-02 gap 0.125 step 9.2e-02 (24s)
+LAYERS 4: 315 triangles, margin 6.176e-02, gap 0.065 (all parts 0.0651), |U| over 10^3.1, centre 10^-3.1 of the largest, 73 moves (27s)
+  budded layer 5 at 0.05, margin 3.5e-02
+  move 80 layer 5 grown 0.1632 margin 5.63e-02 gap 0.024 step 7.5e-02 (42s)
+  move 90 layer 5 grown 0.4551 margin 3.52e-02 gap 0.025 step 9.4e-02 (66s)
+LAYERS 5: 847 triangles, margin 5.038e-02, gap 0.019 (all parts 0.0193), |U| over 10^5.3, centre 10^-5.3 of the largest, 118 moves (128s)
+  budded layer 6 at 0.01, margin 1.9e-02
+  stuck at 0.0000, margin 1.92e-02 (last: no programme (status 2)); loosened to 4.90e-02
+  stuck at 0.0000, margin 4.90e-02 (last: no programme (status 2)); loosened to 5.61e-02
+  stuck at 0.0000, margin 5.61e-02 (last: no programme (status 2)); loosened to 5.73e-02
+  stuck at 0.0000, margin 5.73e-02 (last: no programme (status 2)); loosened to 5.76e-02
+JAMMED on layer 6 at 0.0000: margin 5.76e-02; last: no programme (status 2) (716s)
+start 34, seed 34013
+a random corner, margin 0.353
+LAYERS 1: 7 triangles, margin 3.528e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 3.5e-01
+  move 10 layer 2 grown 0.4385 margin 1.18e-01 gap 3.045 step 1.0e-01 (1s)
+LAYERS 2: 35 triangles, margin 1.066e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.5, centre 10^-0.5 of the largest, 16 moves (2s)
+  budded layer 3 at 0.05, margin 1.1e-01
+  move 20 layer 3 grown 0.0025 margin 9.96e-02 gap 0.345 step 3.5e-03 (2s)
+  move 30 layer 3 grown 0.2468 margin 4.10e-02 gap 0.452 step 1.0e-01 (3s)
+LAYERS 3: 112 triangles, margin 5.405e-02, gap 0.273 (all parts 0.2501), |U| over 10^1.5, centre 10^-1.5 of the largest, 46 moves (5s)
+  budded layer 4 at 0.05, margin 3.6e-02
+  move 50 layer 4 grown 0.0436 margin 3.18e-02 gap 0.098 step 2.7e-02 (7s)
+  move 60 layer 4 grown 0.3693 margin 5.68e-02 gap 0.033 step 1.0e-01 (11s)
+LAYERS 4: 315 triangles, margin 5.223e-02, gap 0.050 (all parts 0.0501), |U| over 10^2.8, centre 10^-2.8 of the largest, 69 moves (15s)
+  budded layer 5 at 0.05, margin 1.8e-02
+  move 80 layer 5 grown 0.0860 margin 6.31e-02 gap 0.019 step 3.7e-02 (26s)
+  move 120 layer 5 grown 0.5004 margin 7.16e-02 gap 0.021 step 4.0e-02 (85s)
+  move 130 layer 5 grown 0.9411 margin 4.82e-02 gap 0.020 step 2.4e-02 (97s)
+LAYERS 5: 847 triangles, margin 5.794e-02, gap 0.025 (all parts 0.0252), |U| over 10^5.1, centre 10^-5.1 of the largest, 133 moves (102s)
+  budded layer 6 at 0.02, margin 1.8e-02
+  stuck at 0.0000, margin 1.83e-02 (last: no programme (status 2)); loosened to 6.49e-02
+  stuck at 0.0000, margin 6.49e-02 (last: no programme (status 2)); loosened to 6.66e-02
+  stuck at 0.0000, margin 6.66e-02 (last: no programme (status 2)); loosened to 6.90e-02
+  stuck at 0.0000, margin 6.90e-02 (last: no programme (status 2)); loosened to 5.61e-02
+JAMMED on layer 6 at 0.0000: margin 5.61e-02; last: no programme (status 2) (422s)
+start 35, seed 35013
+a random corner, margin 0.501
+LAYERS 1: 7 triangles, margin 5.014e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.0e-01
+  move 10 layer 2 grown 0.4385 margin 4.14e-02 gap 3.612 step 1.0e-01 (1s)
+LAYERS 2: 35 triangles, margin 1.040e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 16 moves (2s)
+  budded layer 3 at 0.05, margin 8.9e-02
+  move 20 layer 3 grown 0.0025 margin 7.61e-02 gap 0.277 step 3.5e-03 (2s)
+  move 30 layer 3 grown 0.2468 margin 3.10e-02 gap 0.302 step 1.0e-01 (3s)
+  move 40 layer 3 grown 0.6705 margin 5.39e-02 gap 0.256 step 7.0e-02 (4s)
+  move 50 layer 3 grown 1.0000 margin 5.63e-02 gap 0.263 step 6.7e-02 (5s)
+LAYERS 3: 112 triangles, margin 5.634e-02, gap 0.263 (all parts 0.2541), |U| over 10^1.3, centre 10^-1.3 of the largest, 50 moves (5s)
+  budded layer 4 at 0.05, margin 2.1e-02
+  move 60 layer 4 grown 0.1004 margin 6.63e-02 gap 0.168 step 2.6e-02 (9s)
+LAYERS 4: 315 triangles, margin 5.952e-02, gap 0.043 (all parts 0.0430), |U| over 10^2.6, centre 10^-2.4 of the largest, 76 moves (14s)
+  budded layer 5 at 0.03, margin 2.6e-02
+  stuck at 0.0000, margin 2.63e-02 (last: no programme (status 2)); loosened to 9.66e-02
+  stuck at 0.0000, margin 9.66e-02 (last: no programme (status 2)); loosened to 1.01e-01
+  stuck at 0.0000, margin 1.01e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.01e-01
+JAMMED on layer 5 at 0.0000: margin 1.01e-01; last: no programme (status 2) (83s)
+start 36, seed 36013
+a random corner, margin 0.660
+LAYERS 1: 7 triangles, margin 6.601e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 6.6e-01
+  move 10 layer 2 grown 0.7189 margin 1.70e-01 gap 0.500 step 1.0e-01 (1s)
+LAYERS 2: 35 triangles, margin 7.233e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.5, centre 10^-0.5 of the largest, 13 moves (2s)
+  budded layer 3 at 0.05, margin 7.2e-02
+  move 20 layer 3 grown 0.1632 margin 4.99e-02 gap 0.298 step 7.5e-02 (2s)
+  move 30 layer 3 grown 0.9585 margin 6.02e-02 gap 0.258 step 9.8e-02 (3s)
+LAYERS 3: 112 triangles, margin 5.731e-02, gap 0.242 (all parts 0.2384), |U| over 10^1.7, centre 10^-1.7 of the largest, 31 moves (4s)
+  budded layer 4 at 0.03, margin 2.2e-02
+  stuck at 0.0000, margin 2.23e-02 (last: no programme (status 2)); loosened to 1.04e-01
+  stuck at 0.0000, margin 1.04e-01 (last: no programme (status 2)); loosened to 1.02e-01
+  stuck at 0.0000, margin 1.02e-01 (last: no programme (status 2)); loosened to 1.08e-01
+  stuck at 0.0000, margin 1.08e-01 (last: no programme (status 2)); loosened to 1.08e-01
+JAMMED on layer 4 at 0.0000: margin 1.08e-01; last: no programme (status 2) (21s)
+start 37, seed 37013
+a random corner, margin 0.346
+LAYERS 1: 7 triangles, margin 3.465e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 3.5e-01
+  move 10 layer 2 grown 0.4385 margin 5.80e-02 gap 3.595 step 1.0e-01 (1s)
+LAYERS 2: 35 triangles, margin 8.510e-02, gap 4.484 (all parts 0.4484), |U| over 10^0.3, centre 10^-0.2 of the largest, 16 moves (2s)
+  budded layer 3 at 0.05, margin 8.3e-02
+  move 20 layer 3 grown 0.0120 margin 7.15e-02 gap 0.228 step 9.8e-03 (2s)
+  move 30 layer 3 grown 0.5458 margin 6.46e-02 gap 0.270 step 1.0e-01 (3s)
+LAYERS 3: 112 triangles, margin 5.645e-02, gap 0.245 (all parts 0.2233), |U| over 10^1.4, centre 10^-1.3 of the largest, 35 moves (4s)
+  budded layer 4 at 0.05, margin 2.4e-02
+  move 40 layer 4 grown 0.0710 margin 5.71e-02 gap 0.095 step 3.8e-02 (6s)
+  move 50 layer 4 grown 0.5122 margin 4.83e-02 gap 0.065 step 1.0e-01 (10s)
+LAYERS 4: 315 triangles, margin 6.488e-02, gap 0.035 (all parts 0.0350), |U| over 10^2.6, centre 10^-2.6 of the largest, 55 moves (12s)
+  budded layer 5 at 0.03, margin 7.1e-03
+  stuck at 0.0000, margin 7.09e-03 (last: no programme (status 2)); loosened to 1.00e-01
+  stuck at 0.0000, margin 1.00e-01 (last: no programme (status 2)); loosened to 1.00e-01
+  stuck at 0.0000, margin 1.00e-01 (last: no programme (status 2)); loosened to 1.03e-01
+  stuck at 0.0000, margin 1.03e-01 (last: no programme (status 2)); loosened to 1.01e-01
+JAMMED on layer 5 at 0.0000: margin 1.01e-01; last: no programme (status 2) (68s)
+start 38, seed 38013
+a random corner, margin 0.455
+LAYERS 1: 7 triangles, margin 4.547e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.5e-01
+  move 10 layer 2 grown 0.7189 margin 7.25e-02 gap 4.823 step 1.0e-01 (1s)
+LAYERS 2: 35 triangles, margin 5.760e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 13 moves (2s)
+  budded layer 3 at 0.05, margin 5.8e-02
+  move 20 layer 3 grown 0.0067 margin 6.37e-02 gap 0.280 step 3.4e-03 (2s)
+  move 30 layer 3 grown 0.2462 margin 5.83e-02 gap 0.394 step 9.9e-02 (3s)
+LAYERS 3: 112 triangles, margin 5.240e-02, gap 0.136 (all parts 0.1317), |U| over 10^1.0, centre 10^-1.0 of the largest, 38 moves (5s)
+  budded layer 4 at 0.03, margin 1.8e-02
+  stuck at 0.0000, margin 1.80e-02 (last: no programme (status 2)); loosened to 9.18e-02
+  stuck at 0.0000, margin 9.18e-02 (last: no programme (status 2)); loosened to 1.00e-01
+  stuck at 0.0000, margin 1.00e-01 (last: no programme (status 2)); loosened to 9.98e-02
+  stuck at 0.0000, margin 9.98e-02 (last: no programme (status 2)); loosened to 1.02e-01
+JAMMED on layer 4 at 0.0000: margin 1.02e-01; last: no programme (status 2) (30s)
+start 39, seed 39013
+a random corner, margin 0.527
+LAYERS 1: 7 triangles, margin 5.267e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^0.0 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.3e-01
+  move 10 layer 2 grown 0.4385 margin 9.05e-02 gap 3.647 step 1.0e-01 (1s)
+LAYERS 2: 35 triangles, margin 6.493e-02, gap 0.500 (all parts 0.5000), |U| over 10^0.5, centre 10^-0.5 of the largest, 16 moves (2s)
+  budded layer 3 at 0.05, margin 6.2e-02
+  move 20 layer 3 grown 0.0436 margin 3.09e-02 gap 0.379 step 2.7e-02 (2s)
+  move 30 layer 3 grown 0.8385 margin 5.77e-02 gap 0.204 step 1.0e-01 (3s)
+LAYERS 3: 112 triangles, margin 5.415e-02, gap 0.144 (all parts 0.1166), |U| over 10^1.5, centre 10^-1.4 of the largest, 32 moves (4s)
+  budded layer 4 at 0.01, margin 2.3e-02
+  stuck at 0.0000, margin 2.33e-02 (last: no programme (status 2)); loosened to 5.30e-02
+  stuck at 0.0000, margin 5.30e-02 (last: no programme (status 2)); loosened to 6.68e-02
+  stuck at 0.0000, margin 6.68e-02 (last: no programme (status 2)); loosened to 8.74e-02
+  stuck at 0.0000, margin 8.74e-02 (last: no programme (status 2)); loosened to 9.39e-02
+JAMMED on layer 4 at 0.0000: margin 9.39e-02; last: no programme (status 2) (32s)
