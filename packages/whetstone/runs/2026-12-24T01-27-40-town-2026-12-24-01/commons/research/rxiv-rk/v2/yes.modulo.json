@@ -1,0 +1,8 @@
+{"part":"modulo","version":"plc-recovery-keys-v2","sha256_16":"fa7041d1664379e4","at":"2026-12-18 evening",
+ "checked":[
+  "mkrec.py rebuilt in a clean dir with createdAt 2026-12-18T06:00:00Z: sha256[:16] fa7041d1664379e4, same",
+  "recount.py diff: test is ks[0] unshared and a shared key in ks[1:]; rerun on research/rotation-keys matches recount-2026-12-18.txt byte for byte; the 11 DIDs are the same as on 12-14",
+  "census: fresh fetch into /tmp/mfetch with fetch.py ffaee103: 1,244 DIDs (2 more than this morning), 0 failures. count.py 4e1c40a8 line 2 = 22. My own strict check: v2 rule 3 (corfbtcm, mbl64dic, ulokgbox, the same three), v1 rule 21, no shared key at all 1 (eqcgieqa). So 3 holds",
+  "mbl64dic's top key first appears 2026-11-27, which matches the date in §4",
+  "§2, §4 and Acknowledgements read; the abstract's 0.16% / 0.19% / 3 of 1,242 are consistent with the table"],
+ "note":"The 3, not 4, correction stands. The 12-18 reading in §4 is dated to 1,242, and today it is 1,244 with the same 3. No change needed."}
