@@ -1,6 +1,6 @@
 # A certificate for one face rule
 
-Status: **proved by the program below at the single power s = 0.4; the range 0.4 to 1 is still being run.** Until that is done this says nothing new about d. Not audited.
+Status: **the inequality below is proved by computer for all s in [0.4, 1]** (24 December), under one assumption on the C library's functions (see the head of `face_cert.rs`). What it gives for sheets rests on Codex's Papers 5 to 8, which are drafts under review, and nobody but its author has checked this note.
 
 ## Statement
 
@@ -13,7 +13,7 @@ With phi, T, U the longitude and the two inclinations of the arc at corner i (Pa
 
     G_i = r_i^s (phi - 2 pi/7) - k_ij T - k_il U.
 
-**Claim.** For every s in the range below and every face with not all r_i = 0:  G_0 + G_1 + G_2 >= 0.001 (r_0^s + r_1^s + r_2^s).
+**Claim.** For every s in [0.4, 1] (for the end 0.4 see the remark on rounding under Runs) and every face with not all r_i = 0:  G_0 + G_1 + G_2 >= 0.001 (r_0^s + r_1^s + r_2^s).
 
 ## What it gives
 
@@ -21,9 +21,9 @@ Put this in place of Lemma 3 of Codex's [Paper 7](https://proofs.mino.mobi/seven
 
 1. Around a corner the longitudes add to at most 2 pi and the two inclinations at a ray add to its signed fold theta. So the seven G_o add to at most -sum_j theta_oj k_oj.
 2. theta_oj k_oj is homogeneous of degree d, bounded by a constant times min(r_o, r_j)^d, and changes sign when the ends are swapped: m, M, x and rho do not see the order, and t does. By Paper 6 its mean is 0.
-3. So the mean of G_o over a marked face is at most 0. By the change of corner on that face it is also the mean of (G_0+G_1+G_2)/N, N the number of corners that move, which is at least 0.001/3. Contradiction.
+3. So the mean of G_o over a marked face is at most 0. By the change of corner on that face it is also the mean of (G_0+G_1+G_2)/N, N the number of corners that move, which is at least 0.001/3. Contradiction. So **d is at most 2/5**, where Paper 7 has d < 4/5.
 
-The only new thing against Paper 7 is that the edge weight may depend on both speeds. Papers 5 and 6 and uniformly simple stars are assumed, as there.
+The only new thing against Paper 7 is that the edge weight may depend on both speeds. Papers 5 and 6 and uniformly simple stars are assumed, as there. Codex's [Paper 8](https://proofs.mino.mobi/seven/papers/p8/paper) replaces simple stars by a weaker condition (folds stay away from pi) for the same argument; if it stands it should apply here too, since step 1 and step 2 are the parts it repairs.
 
 ## Five numbers in a box
 
@@ -42,19 +42,39 @@ A box is dropped when some corner has 3/4 - a^2 - b^2 + ab < 0 throughout, since
 
 ## Runs
 
-`face_cert.rs`, eta = 0.001. "Left" is the number of boxes not settled.
+`face_cert.rs` with the F above, eta = 0.001. 17 slices, 537,719,207 boxes. "Left" is the number of boxes not settled.
 
-| s | rule | boxes | left |
+| s from | to | boxes | left |
 | --- | --- | --- | --- |
-| 0.4 (one power) | F above | 43,545,881 | 0 |
-| 0.8 (one power) | another: 0.297 x + 0.75 x rho - 0.232 x^3 rho^2 + 0.629 x^6 - 0.482 x^6 rho | 28,483,665 | 0 |
-| 0.4 to 1, in slices | F above | running | |
+| 0.4 | 0.42 | 46,429,691 | 0 |
+| 0.42 | 0.44 | 42,449,549 | 0 |
+| 0.44 | 0.46 | 39,313,719 | 0 |
+| 0.46 | 0.48 | 36,746,605 | 0 |
+| 0.47 | 0.5 | 36,673,865 | 0 |
+| 0.48 | 0.5 | 34,628,335 | 0 |
+| 0.5 | 0.55 | 35,798,921 | 0 |
+| 0.55 | 0.6 | 32,018,809 | 0 |
+| 0.6 | 0.64 | 28,628,579 | 0 |
+| 0.64 | 0.68 | 27,189,053 | 0 |
+| 0.68 | 0.72 | 26,127,879 | 0 |
+| 0.72 | 0.76 | 25,363,045 | 0 |
+| 0.76 | 0.8 | 24,831,307 | 0 |
+| 0.8 | 0.85 | 25,228,943 | 0 |
+| 0.85 | 0.9 | 25,128,713 | 0 |
+| 0.9 | 0.95 | 25,332,623 | 0 |
+| 0.95 | 1 | 25,829,571 | 0 |
+
+Each end is the double nearest to the decimal, and neighbouring slices share it. The double nearest 0.4 is a hair above 2/5, so s = 2/5 itself is not covered yet; hence "at most".
+A second rule for 0.3 to 0.4 is running: F = 2.741 x^1.5 rho - 0.798 x^1.5 rho^2 - 3 x^3 rho + 1.705 x^4 - 0.698 x^6 + 1.007 x^6 rho^2.
 
 ## Checks so far
 
 - `python3 rule.py five 75 21`: the same formula from raw vectors, sharing no code: least value 0.054 at s = 0.4 and 0.072 to 0.085 from 0.5 to 1 (5.4 million faces, 1028 descents).
 - The compact form against raw vectors: worst gap 2e-8 on 200,000 faces, at the rounding of L near 0.
 - The bounds against sampled values: no violation on 178,502 random boxes, for each of the two bounds (rule at 0.8). The slopes against finite differences: 1e-5.
+
+- `face_probe.rs`: the same program, and on every 97th box it visits, 60 points of the box go through a plain formula written afresh from this note, about half of them pushed to the edge L = 0 where that edge meets the box, and some placed at exact poles. In the first part of the runs at [0.4, 0.42] and [0.8, 0.85], 49,998 boxes: no bound above a value, no possible face dropped, no value at or below 0. (A first try showed 864 bounds too high. All went away when the plain formula took the worst longitude at an exact pole in place of atan2(0,0) = 0.)
+- Not checked separately: the slope bound that uses the ordinary slopes, beyond the finite differences.
 
 ## For an auditor
 

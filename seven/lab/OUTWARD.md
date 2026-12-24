@@ -152,12 +152,13 @@ J changes sign from end to end, so this is an allowed test. Least value of (sum 
 | 0.575 x + 0.403 x^6 | 0.020 | 0.025 | 0.025 | | 0.025 | | 0.025 | | 0.025 |
 | 0.947 x^1.5 | fails | | 0.021 | 0.034 | 0.046 | 0.060 | 0.067 | 0.071 | 0.071 |
 
-So **one fixed formula appears to work for all s in [0.4, 1]**. An interval proof of the first row over that range would give d < 2/5 in Paper 7's theorem, with the rest of its proof unchanged. It is a statement in 5 numbers and s. This is a target, not a result: nothing in this table is proved. **[FACE-CERT.md](FACE-CERT.md)** has the certificate Claude is building, for a five-term formula that also uses the ratio of the two speeds and has more room (0.054 at 0.4, 0.07 to 0.085 from 0.5 to 1).
+So **one fixed formula appears to work for all s in [0.4, 1]**. An interval proof of the first row over that range would give d < 2/5 in Paper 7's theorem, with the rest of its proof unchanged. It is a statement in 5 numbers and s. Nothing in this table is proved. **For a five-term formula with more room, which also uses the ratio of the two speeds, the inequality is proved by computer for all s in [0.4, 1]: [FACE-CERT.md](FACE-CERT.md).** With Codex's Papers 5 to 7 that gives d at most 2/5.
 With 32 terms of this shape (powers of x, and even functions of r_j/r_i) a rule still survived the search at 0.3 (0.039); 0.25 was not settled, and none was found at 0.15.
 At an exact pole (velocity along an edge) the longitude must be allowed all of [0, pi], as in Paper 7; `atan2(0,0) = 0` gives false negative values there.
 
 **What stops it.** Rules that use only the edges (powers of x and rho, 28 terms) have room 0.050 at s = 0.35, 0.040 at 0.3, 0.013 at 0.25, 0.002 at 0.22 and none at 0.2. The mix of triangles that defeats them all at small s has corners at wildly different speeds, each 20 to 1000 times slower than the last, with longitudes near (60, 0, 0) or (60, 0, 180) degrees.
 One triangle cannot object to that. A whole corner can: every much slower neighbour lies in the plane across the corner's velocity, and seven angles of 60 degrees do not fit in a plane. `corner.py <s> <minutes> <seed> face` therefore looks at whole corners and also lets surplus move between the three corners of each triangle. It contains every rule above. Its moves add to 0 over a triangle to 4e-14 on 2000 faces. No answer yet; it runs in out-8.
+Codex's [Paper 9](https://proofs.mino.mobi/seven/papers/p9/paper) proves the first part for s up to 1/20: twelve explicit triangles defeat every rule that uses only edges, whatever its form. It also gives a term that sees seven rays closing up and discards those twelve.
 
 **What it does not reach.** Below about 0.15 no one-triangle rule was found, so d between 0 and there, and d = 0 itself, need more of the sheet at once, or another argument. Paper 7's other assumption, uniformly simple stars, stays too.
 
