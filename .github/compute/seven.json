@@ -1,6 +1,6 @@
 {
- "run": "side-1",
- "why": "Three dimensions, first queue, next to the two four-dimensional chains, which go on from four-15 with the same flags. side.py grows sheets in ordinary space that can still be pushed to one side without stretching, which every large piece of an endless sheet must allow. Here two random starts reached five full layers with no crossing in about a minute and a half each. Can a sixth be finished, and does it jam at some depth? near: gap held at 0.05. slim: gap 0.02 and half the margin. free: distant parts may cross (the easier question).",
+ "run": "side-2",
+ "why": "Three dimensions. It replaces side-1, which never started: the grower's clearance rule was holding folds open next to themselves, and that alone jammed the sixth ring at 94%. Runs next to the two four-dimensional chains, which go on from four-15 with the same flags. side.py grows sheets in ordinary space that can still be pushed to one side without stretching, which every large piece of an endless sheet must allow. Here two random starts reached five full layers with no crossing in about a minute and a half each. Can a sixth be finished, and does it jam at some depth? near: gap held at 0.05. slim: gap 0.02 and half the margin. free: distant parts may cross (the easier question).",
  "minutes": 330,
  "groups": [
   {

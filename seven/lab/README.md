@@ -452,6 +452,9 @@ velocity.
 
 - **Locks near one corner do not settle it.** If every disk of some size were locked for local reasons, there would be no endless sheet.
   With crossings allowed the grower shows no sign of jamming, so an obstruction has to come from distant parts of the sheet getting in each other's way.
+- **A jam in the tool, not in the sheet.** The first sixth ring stopped at 94%. Four in five of its tightest contacts were between
+  parts one step apart along the sheet, held 0.05 apart like distant ones, so no fold could be sharper than that. Such parts now need only a tenth of `--gap`
+  (the margin already keeps every star embedded). From the same point it went on past 99%.
 - **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner. The rings grow only 2.6 times.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
   0.00019, though it also carries most of a sixth ring and 69 loops. `HANDOFF-3D.md` offers them ours as a place to start.

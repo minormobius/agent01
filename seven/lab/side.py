@@ -84,6 +84,16 @@ def settle(M, x, U, L, q, its=12):
         x = x + z[:3 * M.V].reshape(-1, 3); U = U + r[:, None] * z[3 * M.V:].reshape(-1, 3)
     return (x, U) if np.abs(M.resid(x, U, L, q)[2]).max() < 1e-10 else None
 
+NEAR = .1                                                               # parts one step apart along the sheet need only this share of --gap:
+                                                                        # they meet at a fold, and the margin already keeps every star embedded
+def near(M, I):
+    """which contacts join parts with an edge of the sheet between them"""
+    if not hasattr(M, 'keys'): e = M.E.astype(np.int64); M.keys = np.unique(np.concatenate([e[:, 0] * M.V + e[:, 1], e[:, 1] * M.V + e[:, 0]]))
+    I = I.astype(np.int64); pairs = [(0, 1), (0, 2), (0, 3)], [(0, 2), (0, 3), (1, 2), (1, 3)]
+    adj = lambda a, b: np.isin(I[:, a] * M.V + I[:, b], M.keys)
+    edge = adj(0, 1) & ~adj(1, 2) | ~adj(1, 3)                          # two edges, or a corner and a triangle (then 1, 2, 3 are joined)
+    return adj(0, 2) | adj(0, 3) | adj(1, 2) & edge | adj(1, 3) & edge | adj(0, 1) & ~edge
+
 def programme(M, x, U, L, q, rho, cap, gap=0.0, limit=600, wide=False):
     """one linear programme: the move (dx, dU), at most rho a coordinate, that meets the new lengths and field and leaves
     the largest margin, up to cap; or, with wide, the largest gap, the margins kept"""
@@ -103,11 +113,11 @@ def programme(M, x, U, L, q, rho, cap, gap=0.0, limit=600, wide=False):
     if gap:
         from geom import Mesh
         if not hasattr(M, 'mesh'): M.mesh = Mesh(M.T, M.V)
-        I, W, dist, g = M.mesh.contacts(x, gap + 2 * np.sqrt(3) * rho); c = len(dist)
+        I, W, dist, g = M.mesh.contacts(x, gap + 2 * np.sqrt(3) * rho); c = len(dist); share = np.where(near(M, I), NEAR, 1.) if c else 1.
         if c:
             nr = g / dist[:, None]; kk = np.repeat(np.arange(c), 12); cc = (3 * I[:, :, None] + np.arange(3)).reshape(c, 12).ravel()
             J = sp.csr_matrix((-(W[:, :, None] * nr[:, None, :]).reshape(c, 12).ravel(), (kk, cc)), shape=(c, 2 * o))
-            ub.append(sp.hstack([J, sp.csr_matrix(np.full((c, 1), 1. if wide else 0.))])); rhs.append(dist if wide else dist - np.minimum(gap, dist * .95))
+            ub.append(sp.hstack([J, sp.csr_matrix((share if wide else np.zeros(c))[:, None])])); rhs.append(dist if wide else dist - np.minimum(gap * share, dist * .95))
     c = np.zeros(2 * o + 1); c[-1] = -1
     bounds = np.column_stack([np.full(2 * o + 1, -rho), np.full(2 * o + 1, rho)]); bounds[-1] = [-1, 1.1 * gap if wide else cap]
     ln = np.linalg.norm(x[M.E[:, 0]] - x[M.E[:, 1]], axis=1); sh = np.full(M.V, 9.); np.minimum.at(sh, M.E[:, 0], ln); np.minimum.at(sh, M.E[:, 1], ln)
@@ -121,10 +131,13 @@ def programme(M, x, U, L, q, rho, cap, gap=0.0, limit=600, wide=False):
     if s.x is None or s.status not in (0, 1): return None, 'no programme (status %s)' % s.status
     z = s.x[:-1]; return (x + z[:o].reshape(-1, 3), U + r[:, None] * z[o:].reshape(-1, 3)), s.x[-1]
 
-def gap_of(M, x, reach=.5):
+def gap_of(M, x, reach=.5, plain=False):
+    """the least distance between parts that share no corner; unless plain, parts one step apart count 1/NEAR times"""
     from geom import Mesh
     if not hasattr(M, 'mesh'): M.mesh = Mesh(M.T, M.V)
-    d = M.mesh.contacts(x, reach)[2]; return float(d.min()) if len(d) else reach
+    I, W, d, g = M.mesh.contacts(x, reach)
+    if len(d) and not plain: d = d / np.where(near(M, I), NEAR, 1.)
+    return float(d.min()) if len(d) else reach
 
 def step(M, x, U, L, q, rho, cap, need, gap=0.0, wide=False):
     y, m = programme(M, x, U, L, q, rho, cap, gap, wide=wide)
@@ -215,7 +228,7 @@ def grow(a):
                     if rho < 2e-3: break
                 if y is not None: x, U = y; best = max(best, m)
             n = int(np.searchsorted([disk(k)[0] for k in range(1, 12)], M.V)) + 1; r = np.log10(np.linalg.norm(U, axis=1))
-            say(f'LAYERS {n}: {len(M.T)} triangles, margin {best:.3e}, gap {gap_of(M, x):.3f}, |U| over 10^{r.max() - r.min():.1f}, centre 10^{r[0] - r.max():.1f} of the largest, {moves} moves ({time.time() - t0:.0f}s)')
+            say(f'LAYERS {n}: {len(M.T)} triangles, margin {best:.3e}, gap {gap_of(M, x):.3f} (all parts {gap_of(M, x, plain=True):.4f}), |U| over 10^{r.max() - r.min():.1f}, centre 10^{r[0] - r.max():.1f} of the largest, {moves} moves ({time.time() - t0:.0f}s)')
             save(os.path.join(out, f'side_{n}.json'), M, x, U, dict(layers=n, margin=best)); status(state='grown', layers=n, margin=best, moves=moves, seed=a.seed)
             if n >= a.upto: return
             for eps in ((.1, .05, .02, .01, .2) if not a.gap else (.05, .03, .02, .01, .005)):
@@ -226,13 +239,13 @@ def grow(a):
             M, x, U, L = M1, x1, U1, n; A, r, s, d, w = M.rows(x, U); L0 = np.linalg.norm(d, axis=1); q0 = (d * w).sum(1) / s; tau = 0.0; h = .02; tried = 0
             say(f'  budded layer {n + 1} at {eps}, margin {mm:.1e}')
         g = M.margins(x, U).min(); t1 = min(1.0, tau + h); need = min(.6 * g, .5 * a.cap)
-        y, m = step(M, x, U, L0 + t1 * (1 - L0), (1 - t1) * q0, max(.03, min(.25, 4 * h)), a.cap, need, a.gap); moves += 1
+        y, m = step(M, x, U, L0 + t1 * (1 - L0), (1 - t1) * q0, min(.25, max(.001, 8 * h)), a.cap, need, a.gap); moves += 1
         if y is None:
             tried += 1; h /= 2
             if a.loud: say(f'  move {moves} failed at {tau:.4f}, step {2 * h:.1e}: {m}')
             if h < a.least and loose < 4 and time.time() < end:         # stuck: use the freedom left at this size, then try again
                 loose += 1; h = .01; g0 = g; Lh, qh = L0 + tau * (1 - L0), (1 - tau) * q0
-                for rho in (.1, .05, .05, .02, .02):
+                for rho in (.1, .05, .02, .02, .005, .005, .002):
                     for wide in (False, True) if a.gap else (False,):
                         z, _ = step(M, x, U, Lh, qh, rho, 2 * a.cap, (.4 if wide else .98) * M.margins(x, U).min(), a.gap, wide=wide)
                         if z: x, U = z
@@ -255,7 +268,7 @@ def check(path):
     n = next(k for k in range(1, 12) if disk(k)[0] == len(x)); d = x[E[:, 0]] - x[E[:, 1]]; w = U[E[:, 0]] - U[E[:, 1]]; r = np.linalg.norm(U, axis=1)
     from geom import Mesh
     print(f'{path}: {n} layers in R^3, the abstract sheet matches: {sorted(map(tuple, m["T"])) == sorted(map(tuple, disk(n)[1]))}; {len(M.T)} triangles; edges {np.abs(np.linalg.norm(d, axis=1) - 1).max():.1e}; '
-          f'field {np.abs((d * w).sum(1) / np.maximum(r[E[:, 0]], r[E[:, 1]])).max():.1e}; least margin {M.margins(x, U).min():.3e}; once round: {M.turns(x, U)}; crossings {Mesh(M.T, M.V).crossings(x)}; gap {gap_of(M, x):.4f}')
+          f'field {np.abs((d * w).sum(1) / np.maximum(r[E[:, 0]], r[E[:, 1]])).max():.1e}; least margin {M.margins(x, U).min():.3e}; once round: {M.turns(x, U)}; crossings {Mesh(M.T, M.V).crossings(x)}; gap {gap_of(M, x, plain=True):.4f}, or {gap_of(M, x):.4f} counting parts one step apart 1/{NEAR} times')
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); s = p.add_subparsers(dest='do', required=True); g = s.add_parser('grow'); c = s.add_parser('check'); c.add_argument('path')
