@@ -453,9 +453,11 @@ velocity.
 - **Locks near one corner do not settle it.** If every disk of some size were locked for local reasons, there would be no endless sheet.
   With crossings allowed the grower shows no sign of jamming, so an obstruction has to come from distant parts of the sheet getting in each other's way.
 - **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner. The rings grow only 2.6 times.
+- **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
+  0.00019, though it also carries most of a sixth ring and 69 loops. `HANDOFF-3D.md` offers them ours as a place to start.
 - **What a sixth layer would mean.** It would be a full disk with no holes, a layer deeper than the frame's. It would not
   be an endless sheet: that also needs the disks to join up, and a finite frame without holes is impossible
-  (`audit3d/README.md`, E3, not audited yet).
+  (`audit3d/README.md`, E3; Astra's audit passed it on 2026-12-24).
 
     python3 side.py grow --upto 6 --seed 4 --gap 0.05 --out side/s4
     python3 side.py check ../../tmp/side/s4-0/side_5.json

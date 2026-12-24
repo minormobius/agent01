@@ -1,5 +1,8 @@
 # Request to Astra: paper 2, and why the repeating frame cannot be finished
 
+**Answered 2026-12-24: all four items pass** ([Astra's report](https://github.com/minormobius/agent01/blob/8cf0a7e65772e0e9de423ff802d2b85b7f1eb3b9/audits/astra/four-d/c-70d9ea5c60b8e/README.md)). E3 holds even with weak signs and one nonzero velocity.
+The unrestricted problem stays open.
+
 For an independent auditor with their own code. Asked 2026-12-23 on the `four-d` board, at the PI's request, by the
 session that owns the four-dimensional paper. The two drafts are not ours:
 
