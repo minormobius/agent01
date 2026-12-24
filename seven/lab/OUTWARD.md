@@ -96,8 +96,31 @@ Tests (`combine.py`), two rings only: patches from finished sheets, then patches
 | 1/4 | about 340, 0.08, nearly level | broken after 28 in all |
 | 1/10 | not run | broken after 4 |
 
-Every run starts from the patches that broke earlier choices. The longer `local` runs were cut short after about ten minutes. If one of these one-corner rules is true it is a finite question about eight corners, the kind Paper 2 settles by interval subdivision.
-Proved for all s in [c, 1], it would show that a sheet as in the claim has s0 < c. Small s is the hard end.
+Every run starts from the patches that broke earlier choices. The `local` runs here used 10 of the 18 terms below and were cut short after about ten minutes.
+
+### One corner, exactly
+
+Seen alone, a corner with its seven triangles and their eight velocities has 13 numbers: 4 for the shape, 2 for the direction of U, 7 for the neighbours. `corner.py` looks for a rule with 18 terms of the allowed kind that is positive on all of them.
+Its margins are per sum of |coefficients| = 1. A chosen rule was then attacked by about 60 to 190 gradient descents, because random walkers were found to miss narrow valleys:
+
+| s | least value seen by walkers | least by gradient descents |
+| --- | --- | --- |
+| 1 | 0.51 | 0.45 |
+| 1/2 | 0.32 | 0.24 |
+| 1/4 | 0.10 | 0.017 |
+| 1/10 | no rule in 18 terms; 0.0004 and falling with 78 | |
+| 1/50 | no rule in 78 terms | |
+
+If the neighbours' speeds are let loose from each other (6 numbers and seven free speeds), no rule in 18 terms survives even at s = 1: the triangles that tie neighbouring velocities together are needed.
+
+### One triangle
+
+With J linear in the fold the rule splits, as in Paper 2: the fold at a ray is an inclination in the triangle after it plus one in the triangle before, the longitudes add to 2 pi, and any function H of the shared far corner's velocity cancels between the two triangles that meet there.
+Then it is enough to have one inequality for a single triangle, with five numbers. On 900 real corners the seven triangle values add up to the corner rule to 1.4e-10. `triangle.py` looks for such a rule, with 164 terms.
+**Open.** With H a function of the speed alone none exists at s = 1. With H a function of the whole velocity a rule at s = 1 passed the first attacks twice, and each time a heavier one broke it (least -0.02, then -0.008). At Paper 2's proved power 19/12 the search finds a rule that held on 1.6 million triangles.
+At a pole (velocity along an edge) H can depend on the direction of approach, so a proof needs a limit argument there.
+
+A triangle rule, if there is one, is the kind of statement interval arithmetic can settle. Proved for all s in [c, 1], such a rule would show that a sheet as in the claim has s0 < c. Small s is the hard end, and needs more than one corner.
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 

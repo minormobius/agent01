@@ -1,8 +1,44 @@
 {
- "run": "out-7",
- "why": "Two questions about endless sheets in ordinary space. (1) A clean seventh ring: side.py grows sheets with no crossing that can still be pushed to one side; six full rings are done, and the seventh stalled because restoring exact edge lengths after each step turned thin new triangles over. That clean-up now holds the margins, which gets a new ring through its hard start much faster. near: eight new starts, out to eight rings. (2) Must the gap to the next layer grow outward? seven/lab/OUTWARD.md, outward.py, out to six steps: four starts at s = 1, four at s = 1/2, four from the best patches at five steps. Replaces out-1 to out-6, which never started. The two four-dimensional chains go on beside them. out-7 also starts new rings without crossings (out-6 would have stalled there), and adds (3): long attacks on the stronger condition in OUTWARD.md, combine.py, at s = 1, 1/2, 1/4 and 0.15.",
+ "run": "out-8",
+ "why": "Runs after out-7. (1) corner.py: is there a rule on one corner of seven triangles (13 numbers) that OUTWARD.md's edge flows can use, at s = 1 down to 0.15? (2) triangle.py: does it split into one inequality per triangle (5 numbers), which a computer could settle rigorously? s = 19/12 is Codex's proved case, as a check. (3) The clean seventh rings and the two four-dimensional chains go on from where out-7 leaves them.",
  "minutes": 330,
  "groups": [
+  {
+   "name": "corner-a",
+   "cmds": [
+    "python seven/lab/corner.py 1 240 1",
+    "python seven/lab/corner.py 0.5 240 1",
+    "python seven/lab/corner.py 0.25 240 1",
+    "python seven/lab/corner.py 0.15 240 1 big"
+   ]
+  },
+  {
+   "name": "corner-b",
+   "cmds": [
+    "python seven/lab/corner.py 0.75 240 2",
+    "python seven/lab/corner.py 0.35 240 2",
+    "python seven/lab/corner.py 0.25 240 2 big",
+    "python seven/lab/corner.py 0.2 240 2 big"
+   ]
+  },
+  {
+   "name": "triangle-a",
+   "cmds": [
+    "python seven/lab/triangle.py 1.58333333 240 1",
+    "python seven/lab/triangle.py 1 240 1",
+    "python seven/lab/triangle.py 0.95 240 1",
+    "python seven/lab/triangle.py 0.9 240 1"
+   ]
+  },
+  {
+   "name": "triangle-b",
+   "cmds": [
+    "python seven/lab/triangle.py 1 240 2",
+    "python seven/lab/triangle.py 0.8 240 2",
+    "python seven/lab/triangle.py 0.7 240 2",
+    "python seven/lab/triangle.py 0.6 240 2"
+   ]
+  },
   {
    "name": "near-a",
    "cmds": [
@@ -22,33 +58,6 @@
    ]
   },
   {
-   "name": "one",
-   "cmds": [
-    "python seven/lab/outward.py chain --seed 1 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-1",
-    "python seven/lab/outward.py chain --seed 2 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-2",
-    "python seven/lab/outward.py chain --seed 3 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-3",
-    "python seven/lab/outward.py chain --seed 4 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-4"
-   ]
-  },
-  {
-   "name": "half",
-   "cmds": [
-    "python seven/lab/outward.py chain --seed 5 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-5",
-    "python seven/lab/outward.py chain --seed 6 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-6",
-    "python seven/lab/outward.py chain --seed 7 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-7",
-    "python seven/lab/outward.py chain --seed 8 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-8"
-   ]
-  },
-  {
-   "name": "best",
-   "cmds": [
-    "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5_plain.json --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/best-one",
-    "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5.json --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/best-half",
-    "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5.json --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/best-quarter",
-    "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5_low.json --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/best-tenth"
-   ]
-  },
-  {
    "name": "ten-b",
    "cmds": [
     "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --seed 2 --out four/a-cap35-s2"
@@ -58,15 +67,6 @@
    "name": "ten-c",
    "cmds": [
     "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --out four/b-cap60"
-   ]
-  },
-  {
-   "name": "combine",
-   "cmds": [
-    "python seven/lab/combine.py 1 300 11",
-    "python seven/lab/combine.py 0.5 300 11",
-    "python seven/lab/combine.py 0.25 300 11",
-    "python seven/lab/combine.py 0.15 300 11"
    ]
   }
  ]
