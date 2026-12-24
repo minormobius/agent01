@@ -463,7 +463,10 @@ Floating point: not yet an exact certificate like those in Codex's frames.
   five rings with the new rule, it finished.
 - **Two more jams in the tool.** From `side_6b.json` a seventh ring could not even be started. Along that rim neighbouring corners differ in speed by up to 7,500 times
   and in direction by up to 176 degrees, and the narrowest opening is 4 degrees wide. New corners now take the direction that suits all their
-  triangles, start smaller in a narrow opening, and every edge grows in proportion to its length. A valid seventh strip exists; it has not grown yet.
+  triangles, start smaller in a narrow opening, and heights and angles are what grow, with lengths following.
+  Growing lengths alone led some corners through flat: seven angles making exactly 360 degrees, whose sum no small move can change. The solver named the one link it could not meet.
+  With the angle at every corner made to rise steadily, four starts of four finished five rings, in 65 to 82 seconds each. A valid seventh strip exists; it has not grown yet.
+- **Six rings is repeatable.** Seeds 5 and 9 finished it too, before that last repair, but barely: margins 0.0008 and 0.0003, closest approach 0.0014 in both. Not kept.
 - **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner, and
   in the finished sixth by about 65,000 in `side_6.json` and 10,000 in `side_6b.json`. The rings grow only 2.6 times. Whether that is the sheet or the way it was grown is open.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of

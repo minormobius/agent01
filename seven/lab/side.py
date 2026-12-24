@@ -193,6 +193,25 @@ def bud(x, U, L, eps):
             if g(w) > m.max(): W[p] = w * z
     return M, X, W
 
+def grown(M, L0, t):
+    """the lengths when a layer that began at L0 is t grown. Spokes, the heights of the tips over their edges and the whole new angle at each old corner grow
+    in proportion, and lengths follow. Asked for lengths alone, a low tip would jump (over a unit edge its sides grow with the square of its height), and a
+    corner could be led through flat, where seven angles make 360 degrees and no small move changes their sum"""
+    if not hasattr(M, 'plan'):
+        V0 = min(disk(k)[0] for k in range(1, 12) if disk(k + 1)[0] == M.V) if M.V > 8 else 0
+        at = {(a, b): i for i, (a, b) in enumerate(np.sort(M.E, 1).tolist())}; e = lambda a, b: at[min(a, b), max(a, b)]; tip = []; fan = []
+        for f in M.T.tolist():
+            new = [v for v in f if v >= V0]; old = [v for v in f if v < V0]
+            if len(new) == 1: tip += [(e(new[0], v), v) for v in old]
+            if len(new) == 2: fan.append((e(*new), e(old[0], new[0]), e(old[0], new[1]), old[0]))
+        M.plan = np.array(sorted(tip), int).reshape(-1, 2), np.array(fan, int).reshape(-1, 4)
+    (tip, tv), (c, a, b, fv) = (p.T for p in M.plan); mix = lambda y, z: y ** (1 - t) * z ** t; at = lambda v, y: np.bincount(v, y, M.V)
+    L = L0 ** (1 - t); h0 = np.sqrt(np.maximum(L0[tip] ** 2 - .25, 1e-20)); h = mix(h0, .75 ** .5); L[tip] = np.sqrt(.25 + h * h)
+    th = np.arccos(np.clip((L0[a] ** 2 + L0[b] ** 2 - L0[c] ** 2) / (2 * L0[a] * L0[b]), -1, 1)); own = mix(th, np.pi / 3); n = at(tv, 1. + 0 * h) + at(fv, 1. + 0 * th)
+    all_ = mix(np.maximum(at(tv, np.arctan(2 * h0)) + at(fv, th), 1e-9), n * np.pi / 3); left = np.maximum(all_ - at(tv, np.arctan(2 * h)), .5 * at(fv, own))
+    th = np.minimum(own * (left / np.maximum(at(fv, own), 1e-9))[fv], np.maximum(th, 3.1))
+    L[c] = np.sqrt((L[a] - L[b]) ** 2 + 4 * L[a] * L[b] * np.sin(th / 2) ** 2); return L
+
 def mend(M, x, U, a):
     """a fresh bud with a corner on the wrong side: move the small new corners until every margin is positive"""
     A, r, s, d, w = M.rows(x, U); L = np.linalg.norm(d, axis=1); rho = .03; g = M.margins(x, U).min()
@@ -230,7 +249,7 @@ def grow(a):
     if os.path.exists(ck):
         z = np.load(ck); L, x, U, tau, h, moves, tried = int(z['L']), z['x'], z['U'], float(z['tau']), float(z['h']), int(z['moves']), int(z['tried']); L0, q0 = z['L0'], z['q0']; n = L + 1 if tau < 1 else L
         M = Side(*disk(n)[1::-1]) ; say(f'resuming at layer {n}, {tau:.4f} grown, after {moves} moves')
-        if tau < 1 and 'by' not in z.files:                             # saved when edges grew by equal steps, not in proportion: start the rest of the layer afresh
+        if tau < 1 and str(z.get('by')) != 'angles':                             # saved when edges grew on another schedule: start the rest of the layer afresh
             A, r, s, d, w = M.rows(x, U); L0 = np.linalg.norm(d, axis=1); q0 = (d * w).sum(1) / s; tau = 0.0; h = .02
     else:
         M, x, U = star(rng); L = 1; tau = 1.0; say(f'a random corner, margin {M.margins(x, U).min():.3f}'); L0 = q0 = np.zeros(0)
@@ -258,14 +277,14 @@ def grow(a):
             M, x, U, L = M1, x1, U1, n; A, r, s, d, w = M.rows(x, U); L0 = np.linalg.norm(d, axis=1); q0 = (d * w).sum(1) / s; tau = 0.0; h = .02; tried = 0
             say(f'  budded layer {n + 1} at {eps}, margin {mm:.1e}')
         g = M.margins(x, U).min(); t1 = min(1.0, tau + h); need = min(.6 * g, .5 * a.cap)
-        y, m = step(M, x, U, L0 ** (1 - t1), (1 - t1) * q0, min(.25, max(.001, far * h)), a.cap, need, a.gap); moves += 1
+        y, m = step(M, x, U, grown(M, L0, t1), (1 - t1) * q0, min(.25, max(.001, far * h)), a.cap, need, a.gap); moves += 1
         if y is None and str(m).startswith('no programme') and far < 200 and far * h < .25:
             far *= 3; continue                                          # no move this short makes the step: let corners go further before asking for less
         if y is None:
             tried += 1; h /= 2
             if a.loud: say(f'  move {moves} failed at {tau:.4f}, step {2 * h:.1e}: {m}')
             if h < a.least and loose < 4 and time.time() < end:         # stuck: use the freedom left at this size, then try again
-                loose += 1; h = .01; g0 = g; Lh, qh = L0 ** (1 - tau), (1 - tau) * q0
+                loose += 1; h = .01; g0 = g; Lh, qh = grown(M, L0, tau), (1 - tau) * q0
                 for rho in (.1, .05, .02, .02, .005, .005, .002):
                     for wide in (False, True) if a.gap else (False,):
                         z, _ = step(M, x, U, Lh, qh, rho, 2 * a.cap, (.4 if wide else .98) * M.margins(x, U).min(), a.gap, wide=wide)
@@ -277,10 +296,10 @@ def grow(a):
             x, U = y; tau = t1; h = min(h * 1.4, .1); loose = 0; far = max(8., far * .8)
             for rho in (.05, .015) if a.gap else ():                    # keep the sheet apart: one programme for the gap when it is under target
                 if gap_of(M, x) >= .95 * a.gap: break
-                z, _ = step(M, x, U, L0 ** (1 - tau), (1 - tau) * q0, rho, a.cap, .4 * min(a.cap, m), a.gap, wide=True)
+                z, _ = step(M, x, U, grown(M, L0, tau), (1 - tau) * q0, rho, a.cap, .4 * min(a.cap, m), a.gap, wide=True)
                 if z: x, U = z; break
             if a.loud or moves % 10 == 0: say(f'  move {moves} layer {L + 1} grown {tau:.4f} margin {m:.2e}{f" gap {gap_of(M, x):.3f}" if a.gap else ""} step {h:.1e} ({time.time() - t0:.0f}s)')
-        np.savez(ck, by='proportion', x=x, U=U, tau=tau, h=h, moves=moves, tried=tried, L0=L0, q0=q0, L=L if tau < 1 else L + 1)
+        np.savez(ck, by='angles', x=x, U=U, tau=tau, h=h, moves=moves, tried=tried, L0=L0, q0=q0, L=L if tau < 1 else L + 1)
         status(state='running', layers=L, grown=tau, margin=float(M.margins(x, U).min()), moves=moves, seed=a.seed)
     say(f'out of time on layer {L + 1} at {tau:.4f}')
 
