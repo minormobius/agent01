@@ -1,0 +1,4 @@
+numpy
+scipy
+scikit-fem==12.0.2
+gmsh

@@ -1,0 +1,278 @@
+/* The map and the controls have separate viewports. Keep the desktop
+   panels positioned against main, including Leaflet's existing overlays. */
+#controls {
+  display: contents;
+}
+@media (max-width: 809px), (max-width: 960px) and (max-height: 530px) {
+  body {
+    --tray: 33.333dvh;
+    --gap: 10px;
+  }
+  header {
+    height: 52px;
+    flex: none;
+  }
+  #map {
+    bottom: var(--tray);
+  }
+  #results {
+    position: fixed;
+    inset: auto 0 0;
+    max-height: var(--tray);
+    width: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+  main > footer {
+    bottom: var(--tray);
+    height: 26px;
+    padding-inline: 12px;
+    font-size: 10px;
+  }
+  main .panel.zoom {
+    bottom: calc(var(--tray) + 38px);
+  }
+  .zoom button {
+    width: 37px;
+    height: 38px;
+  }
+  #controls {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 2;
+    height: var(--tray);
+    background: #101419;
+    border-top: 1px solid #39434d;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overflow-anchor: none;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #58616d transparent;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 20px #0004;
+  }
+  /* Stack the pin, survey and legend in normal flow. Only the tray scrolls
+     vertically, even when a point has both a reading and survey controls. */
+  #controls > #left,
+  #controls > .panel {
+    flex: none;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    transform: none;
+    overflow: visible;
+    background: transparent;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid #ffffff16;
+    box-shadow: none;
+    padding: 10px 14px;
+  }
+  #controls #left {
+    order: 3;
+    padding: 0;
+  }
+  #controls .modes {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    border: 0;
+    width: 100%;
+    background: none;
+    box-shadow: none;
+  }
+  #controls .modes button {
+    min-height: 46px;
+    justify-content: center;
+    font-size: 13px;
+    gap: 7px;
+    padding: 0 10px;
+  }
+  #controls .modes #layers {
+    padding-inline: 24px;
+  }
+  #controls .modes #surveys span {
+    display: none;
+  }
+  #controls :is(#sites, #options) {
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+    overflow: visible;
+  }
+  #controls:has(#sites:not([hidden]), #options:not([hidden])) > #left {
+    order: -5;
+  }
+  #controls:has(#library[open]) > :not(#library) {
+    display: none !important;
+  }
+  #controls #library > .row {
+    padding: 3px 0 10px;
+    z-index: 1;
+  }
+  #controls #library h2 {
+    font-size: 17px;
+  }
+  #controls #library p {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  #catalog {
+    padding-top: 6px;
+    gap: 9px;
+  }
+  #catalog button {
+    min-height: 41px;
+  }
+  #controls #deck {
+    gap: 6px;
+    order: 0;
+    padding: 7px 10px;
+  }
+  #controls #favorites {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #controls #deck button {
+    width: 73px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  #controls #deck #browse {
+    width: 60px;
+    gap: 5px;
+  }
+  #deck i {
+    height: 29px;
+  }
+  #controls #key {
+    order: 1;
+    padding-top: 5px;
+  }
+  #controls #key > .row:first-child {
+    height: 23px;
+  }
+  #controls #sourceTag {
+    font-size: 10px;
+  }
+  #controls #fieldName {
+    font-size: 16px;
+  }
+  #controls #reading {
+    font-size: 13px;
+  }
+  #controls #scaleBar {
+    height: 6px;
+    margin: 8px 0 5px;
+  }
+  #controls #modelTools {
+    margin-top: 6px;
+  }
+  #controls #explain {
+    min-height: 32px;
+  }
+  #controls #plateFields button {
+    font-size: 12px;
+    padding: 10px 0;
+  }
+  #controls #probePanel {
+    order: -2;
+  }
+  #controls #probePanel .leaflet-popup-content {
+    width: auto;
+    margin: 0;
+  }
+  #controls #probe .pointData div {
+    gap: 8px;
+  }
+  #controls #widget {
+    order: -1;
+  }
+  #controls #distance {
+    order: -3;
+  }
+  #controls :is(#unpin, #closeLayer, #closeSite, #stop, #dismiss) {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  #controls #unpin {
+    top: 2px;
+    right: 4px;
+  }
+  #controls #probe h3 {
+    margin-right: 36px;
+  }
+  #controls #profile canvas {
+    max-width: 100%;
+  }
+  #controls #probe a.surfaceLink {
+    padding: 10px;
+  }
+  #controls #key select {
+    min-height: 32px;
+  }
+  #controls :is(#key, #widget, #distance, #probePanel) {
+    padding-block: 12px;
+  }
+  #controls #catalog section {
+    min-width: 0;
+  }
+  #controls #catalog button {
+    min-width: 0;
+    line-height: 1.2;
+  }
+  #controls:has(#library[open]) > #library {
+    padding-top: 2px;
+  }
+}
+/* With no active legend, show every shortcut without a horizontal swipe. */
+@media (max-width: 809px) and (min-height: 600px) {
+  main:not(.modeled) #controls #deck {
+    gap: 4px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  main:not(.modeled):has(#widget[hidden]):has(#distance[hidden]) #controls #deck {
+    display: grid;
+  }
+  main:not(.modeled) #controls #favorites {
+    display: contents;
+  }
+  main:not(.modeled) #controls #deck button {
+    width: 100%;
+    font-size: clamp(10px, 2.95vw, 13px);
+  }
+  main:not(.modeled) #controls #deck i {
+    height: clamp(25px, calc(11dvh - 53px), 56px);
+  }
+  main:not(.modeled) #controls #deck #browse {
+    width: 100%;
+    order: 1;
+    grid-column: span 2;
+    flex-direction: row;
+    gap: 9px;
+  }
+}
+@media (max-width: 960px) and (max-height: 530px) {
+  header {
+    height: 43px;
+  }
+  #controls #deck button {
+    width: 69px;
+  }
+  main .panel.zoom {
+    display: flex;
+  }
+  .zoom button + button {
+    border: 0;
+    border-left: 1px solid var(--line);
+  }
+}

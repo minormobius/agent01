@@ -17,6 +17,8 @@
 // between them: a building is its footprint times a depth along that direction, kept or left out and its height varied
 // layer by layer.
 import { generate, standing, PRESENT } from '../vendor/morph/morph.js';
+import { network, traffic, carAt, CAR } from './traffic.js';
+import { centres, grow, planned, weigh, lot as planLot, squareAt, avenueDist, PLAN } from './core4.js';
 
 export const L = 8192, R0 = L / (2 * Math.PI), M = 56;        // circumference, radius (~1304 m), grid nodes a side per cell
 export const W = 480, H = 270;
@@ -72,12 +74,13 @@ export function locate(P) {
   return { c, g };
 }
 export const MAT = { deep: 0, water: 1, sand: 2, grass: 3, forest: 4, scrub: 5, rock: 6, snow: 7 };
-const STYLE = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14 };
+const CARMAT = 16, ASPHALT = 17, PAVING = 18;
+const STYLE = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14, civic: 19 };
 const dot4 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
 const norm4 = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
 
 /** The world: the grids (height, gradient, material), sea level, peaks, and the cities. */
-export function buildWorld(seed = 1, { cities = 2 } = {}) {
+export function buildWorld(seed = 1, { cities = 2, cars = 600 } = {}) {
   const NC = M * M * M, h = new Float32Array(8 * NC), dir = new Float32Array(8 * NC * 4);
   for (let c = 0; c < 8; c++) for (let k = 0; k < M; k++) for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) {
     const n = c * NC + (k * M + j) * M + i, P = nodeDir(c, i, j, k); dir.set(P, n * 4); h[n] = rawHeight(P, seed);
@@ -130,6 +133,8 @@ export function buildWorld(seed = 1, { cities = 2 } = {}) {
   }
   const wd = { seed, h, grad, mat, sea, peaks, cities: [] };
   town.forEach((t, k) => wd.cities.push(k === 0 ? buildCity4(t.C, t.base, seed * 31 + k * 7 + 1) : buildCity(t.C, t.base, seed * 31 + k * 7 + 1)));
+  // traffic on the native city's road lattice (js/traffic.js)
+  for (const t of wd.cities) if (t.kind === 'native' && cars > 0) { t.net = network(t, CITY4, (p) => !plotAt(t, p[0], p[1], p[2]), { diagonals: t.plan.keys, ties: t.plan.ties }); weigh(t.net, t.grown); t.traffic = traffic(t.net, cars, seed); }
   return wd;
 }
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -163,13 +168,19 @@ function buildCity(C, base, seed) {
   t.stats = cityStats(t);
   return t;
 }
+/** A point of a city's local (u, v, w) frame (metres from its core, gnomonic) as a unit 4-vector on the ground. */
+export function cityPoint(t, p) { const q = t.C.map((x, i) => x + (p[0] * t.e[0][i] + p[1] * t.e[1][i] + p[2] * t.e[2][i]) / R0), l = Math.hypot(...q); return q.map((x) => x / l); }
 /** Is there a building at this ground point (unit 4-vector)? Returns { top (m above datum), style, base, u, v, w,
  *  storey, ribbon } or null; u, v, w are the building's own axes (for the facade's bays). */
 export function buildingAt(wd, P) {
   for (const t of wd.cities) {
     const cc = dot4(P, t.C); if (cc < 0.94) continue;                         // within ~0.35 rad (~450 m)
     const u = (dot4(P, t.e[0]) / cc) * R0, v = (dot4(P, t.e[1]) / cc) * R0, w = (dot4(P, t.e[2]) / cc) * R0;   // gnomonic, at the city
-    if (t.kind === 'native') { const b = plotAt(t, u, v, w); if (b) return b; continue; }
+    if (t.kind === 'native') {
+      const b = plotAt(t, u, v, w); if (b) return b;
+      if (t.traffic) { const k = carAt(t.traffic, u, v, w); if (k) return { top: t.base + CAR.height, style: CARMAT, base: t.base, u: k.q[0], v: k.q[1], w: k.q[2], storey: 99, ribbon: false, car: k.car }; }
+      continue;
+    }
     const half = CITY.size / 2; if (Math.abs(u) >= half || Math.abs(v) >= half) continue;
     const id = t.raster[Math.floor((v + half) / CITY.cell) * t.N + Math.floor((u + half) / CITY.cell)]; if (!id) continue;
     const k = Math.round(w / CITY.layer); if (Math.abs(k) > (CITY.layers - 1) / 2) continue;
@@ -191,26 +202,22 @@ export function buildingAt(wd, P) {
  *  between two districts is a sheet too, so it is a street. Storeys 3.6 m and a cap on height, both from BRUT⁴
  *  (kata/brut4: a column under a 3D floor carries 8× the load per bay that it would under a 2D one, so 4D towers stop
  *  short of 3D ones). */
+export const STYLES = { village: 8, medieval: 9, georgian: 10, haussmann: 11, villa: 12, modern: 13, glass: 14, civic: 19 };
 export const CITY4 = { radius: 320, plaza: 22, street: 10, districts: 6, storey: 3.6, maxStoreys: 26 };
 function buildCity4(C, base, seed) {
-  const e = tangentFrame(C), rnd = mulberry(seed * 131 + 7), D = [];
-  for (let k = 0; k < CITY4.districts; k++) {
-    // a random rotation from a random unit quaternion
-    let q = [gauss(rnd), gauss(rnd), gauss(rnd), gauss(rnd)]; const l = Math.hypot(...q); q = q.map((x) => x / l);
-    const [a, b, c, d] = q;
-    const Rm = [[a * a + b * b - c * c - d * d, 2 * (b * c - a * d), 2 * (b * d + a * c)], [2 * (b * c + a * d), a * a - b * b + c * c - d * d, 2 * (c * d - a * b)], [2 * (b * d - a * c), 2 * (c * d + a * b), a * a - b * b - c * c + d * d]];
-    let s = [0, 0, 0];
-    if (k) { const dir = [gauss(rnd), gauss(rnd), gauss(rnd)], dl = Math.hypot(...dir), r = 140 + rnd() * 120; s = dir.map((x) => (x / dl) * r); }
-    D.push({ s, R: Rm, pitch: k === 0 ? 40 : 48 + Math.floor(rnd() * 4) * 8 });
-  }
-  const t = { kind: 'native', name: 'native', C, e, base, seed, D };
+  // the plan is CORE⁴'s (js/core4.js, CORE4.md): the core and its 14 BCC neighbours as districts, bid-rent from every
+  // centre, arterials grown by Physarum on the road lattice, and buildings rebuilt in waves by the rent gap
+  const e = tangentFrame(C), rnd = mulberry(seed * 131 + 7), D = centres(rnd);
+  const t = { kind: 'native', name: 'native', C, e, base, seed, D, C4: CITY4, lots: new Map() };
+  t.plan = planned(t);
+  t.grown = grow(t, CITY4, { diagonals: t.plan.keys, ties: t.plan.ties });
   t.stats = cityStats(t);
   t.count = t.stats.plots;
   return t;
 }
 /** The plot at local point (u, v, w) of a native city, or null on a street, a plaza, or an empty plot. */
 function plotAt(t, u, v, w) {
-  const r = Math.sqrt(u * u + v * v + w * w); if (r > CITY4.radius || r < CITY4.plaza) return null;
+  const r = Math.sqrt(u * u + v * v + w * w); if (r > CITY4.radius || squareAt(t.D, [u, v, w]) >= 0) return null;
   // nearest two district seeds; the bisector between them is a street
   let i1 = 0, d1 = Infinity, i2 = 0, d2 = Infinity;
   for (let k = 0; k < t.D.length; k++) { const s = t.D[k].s, d = (u - s[0]) ** 2 + (v - s[1]) ** 2 + (w - s[2]) ** 2; if (d < d1) { d2 = d1; i2 = i1; d1 = d; i1 = k; } else if (d < d2) { d2 = d; i2 = k; } }
@@ -224,7 +231,7 @@ function plotAt(t, u, v, w) {
   // the plot's centre decides its fate (so every point of a plot agrees)
   const g0 = (c0 * P + st + (o0 + 0.5) * half), g1 = (c1 * P + st + (o1 + 0.5) * half), g2 = (c2 * P + st + (o2 + 0.5) * half);
   const pu = A.s[0] + R[0][0] * g0 + R[1][0] * g1 + R[2][0] * g2, pv = A.s[1] + R[0][1] * g0 + R[1][1] * g1 + R[2][1] * g2, pw = A.s[2] + R[0][2] * g0 + R[1][2] * g1 + R[2][2] * g2;
-  const lot = lotOf(t, i1, c0 * 2 + o0, c1 * 2 + o1, c2 * 2 + o2, Math.hypot(pu, pv, pw)); if (!lot) return null;
+  const lot = lotOf(t, i1, c0 * 2 + o0, c1 * 2 + o1, c2 * 2 + o2, [pu, pv, pw]); if (!lot) return null;
   // setback from the plot's edges: the building's footprint is a smaller cube
   // (in the core the octants close up on each other, so a block is one stepped mass, BRUT⁴'s tiers)
   const l0 = f0 - o0 * half, l1 = f1 - o1 * half, l2 = f2 - o2 * half, sb = lot.setback, si = lot.joined ? 0 : sb;
@@ -232,13 +239,58 @@ function plotAt(t, u, v, w) {
   if (out(l0, o0) || out(l1, o1) || out(l2, o2)) return null;
   return { top: t.base + lot.h, style: lot.style, base: t.base, u: q0, v: q1, w: q2, storey: CITY4.storey, ribbon: lot.ribbon };
 }
-/** A plot's building from its distance to the core: bid-rent height, style, setback; null if left empty. */
-function lotOf(t, k, a, b, c, r) {
-  const x = r / CITY4.radius, h1 = hash4(a, b, c, k, t.seed), h2 = hash4(a, b, c, k, t.seed + 1);
-  if (r > CITY4.radius - 8 || h1 > 0.98 - 0.55 * x * x) return null;            // emptier further out
-  const storeys = Math.max(1, Math.min(CITY4.maxStoreys, Math.round((2 + 30 * Math.exp(-r / 95)) * (0.65 + 0.7 * h2))));
-  const style = r < 80 ? STYLE.glass : r < 150 ? STYLE.modern : r < 215 ? STYLE.haussmann : r < 265 ? STYLE.georgian : h2 < 0.5 ? STYLE.villa : STYLE.village;
-  return { h: storeys * CITY4.storey, storeys, style, setback: 0.5 + 4 * x * x, joined: r < 130, ribbon: r < 150 };
+/** The native city's ground surface at P: 2 on a road (within 4 m of a line where two street sheets cross), 1 on
+ *  the rest of a street sheet or the plaza, 0 elsewhere (a plot, or outside the city). For colour only. */
+function paving(wd, P) {
+  for (const t of wd.cities) {
+    if (t.kind !== 'native') continue;
+    const cc = dot4(P, t.C); if (cc < 0.94) continue;
+    const u = (dot4(P, t.e[0]) / cc) * R0, v = (dot4(P, t.e[1]) / cc) * R0, w = (dot4(P, t.e[2]) / cc) * R0, r = Math.sqrt(u * u + v * v + w * w);
+    if (r > CITY4.radius) continue;
+    if (squareAt(t.D, [u, v, w]) >= 0) return 1;
+    if (avenueDist(t, [u, v, w]) < 4.3) return 2;                                    // an avenue (CORE⁴)
+    let i1 = 0, d1 = Infinity, d2 = Infinity, i2 = 0;
+    for (let k = 0; k < t.D.length; k++) { const s = t.D[k].s, d = (u - s[0]) ** 2 + (v - s[1]) ** 2 + (w - s[2]) ** 2; if (d < d1) { d2 = d1; i2 = i1; d1 = d; i1 = k; } else if (d < d2) { d2 = d; i2 = k; } }
+    const A = t.D[i1], B = t.D[i2], sep = Math.hypot(A.s[0] - B.s[0], A.s[1] - B.s[1], A.s[2] - B.s[2]);
+    const border = (d2 - d1) / (2 * sep) < CITY4.street / 2;
+    const x = u - A.s[0], y = v - A.s[1], z = w - A.s[2], R = A.R, Pt = A.pitch, h = CITY4.street / 2;
+    let near = 0, inSheet = false;
+    for (let a = 0; a < 3; a++) { const q = R[a][0] * x + R[a][1] * y + R[a][2] * z, f = (((q - h) % Pt) + Pt) % Pt, d = Math.min(f, Pt - f); if (d < 4) near++; if (d < h) inSheet = true; }
+    return near >= 2 ? 2 : inSheet || border ? 1 : 0;
+  }
+  return 0;
+}
+/** A plot's building (CORE⁴'s `lot`, remembered per plot), its style as a STYLE code; null if left empty. */
+function lotOf(t, k, a, b, c, p) {
+  const key = `${k},${a},${b},${c}`;
+  if (t.lots.has(key)) return t.lots.get(key);
+  const L = planLot(t, k, a, b, c, p, (i) => hash4(a, b, c, k, t.seed + i));
+  const out = L && { ...L, name: L.style, style: STYLE[L.style] };
+  t.lots.set(key, out);
+  return out;
+}
+/** Every building of a native city as a box in its district's grid: { k (district), lo, hi (the box in grid
+ *  coordinates q = R·(p − s)), h, storeys, style, ribbon, id }, for a renderer that slices them exactly. A building
+ *  stands only where its district is nearest and off the border sheet, outside the plaza and inside the city
+ *  (plotAt's rules); a box here may reach past those, so clip it by them. */
+export function cityBlocks(t) {
+  const out = [], st = CITY4.street;
+  t.D.forEach((A, k) => {
+    const P = A.pitch, half = (P - st) / 2, span = Math.ceil((CITY4.radius + 300) / P), reach = half * 0.87 + 1;
+    for (let c0 = -span; c0 <= span; c0++) for (let c1 = -span; c1 <= span; c1++) for (let c2 = -span; c2 <= span; c2++) for (let o = 0; o < 8; o++) {
+      const oo = [o & 1, (o >> 1) & 1, o >> 2], cc = [c0, c1, c2], g = cc.map((c, j) => c * P + st + (oo[j] + 0.5) * half);
+      const p = [0, 1, 2].map((j) => A.s[j] + A.R[0][j] * g[0] + A.R[1][j] * g[1] + A.R[2][j] * g[2]);
+      const r = Math.hypot(...p); if (r > CITY4.radius + reach) continue;
+      // near enough this district's cell to reach into it
+      let outside = 0; for (let j = 0; j < t.D.length; j++) { if (j === k) continue; const m = t.D[j].s.map((x, i) => x - A.s[i]), sep = Math.hypot(...m), d = (p[0] * m[0] + p[1] * m[1] + p[2] * m[2]) / sep - (t.D[j].s.reduce((a, x) => a + x * x, 0) - A.s.reduce((a, x) => a + x * x, 0)) / (2 * sep); outside = Math.max(outside, d); }
+      if (outside > reach) continue;
+      const lot = lotOf(t, k, c0 * 2 + oo[0], c1 * 2 + oo[1], c2 * 2 + oo[2], p); if (!lot) continue;
+      const sb = lot.setback, si = lot.joined ? 0 : sb, lo = [], hi = [];
+      for (let j = 0; j < 3; j++) { const base = cc[j] * P + st + oo[j] * half; lo.push(base + (oo[j] ? si : sb)); hi.push(base + (oo[j] ? half - sb : half - si)); }
+      out.push({ k, lo, hi, h: lot.h, storeys: lot.storeys, style: lot.style, ribbon: lot.ribbon, value: lot.value, front: lot.front, built: lot.built, id: out.length });
+    }
+  });
+  return out;
 }
 /** The planner's numbers: plots built, mean distance from a plot to the core, and the same plots laid out flat (each
  *  plot's square, at the same share built, filling a disc round the core: mean distance ⅔ of the disc's radius). */
@@ -253,11 +305,11 @@ export function cityStats(t) {
     for (let c0 = -span; c0 <= span; c0++) for (let c1 = -span; c1 <= span; c1++) for (let c2 = -span; c2 <= span; c2++) for (let o = 0; o < 8; o++) {
       const o0 = o & 1, o1 = (o >> 1) & 1, o2 = o >> 2, g = [c0 * P + st + (o0 + 0.5) * half, c1 * P + st + (o1 + 0.5) * half, c2 * P + st + (o2 + 0.5) * half];
       const p = [0, 1, 2].map((j) => A.s[j] + A.R[0][j] * g[0] + A.R[1][j] * g[1] + A.R[2][j] * g[2]);
-      const r = Math.hypot(...p); if (r > CITY4.radius || r < CITY4.plaza) continue;
+      const r = Math.hypot(...p); if (r > CITY4.radius || squareAt(t.D, p) >= 0) continue;
       // in this district? (and not on its border street)
       let d1 = Infinity, i1 = -1; for (let j = 0; j < t.D.length; j++) { const s = t.D[j].s, d = (p[0] - s[0]) ** 2 + (p[1] - s[1]) ** 2 + (p[2] - s[2]) ** 2; if (d < d1) { d1 = d; i1 = j; } }
       if (i1 !== k) continue;
-      const lot = lotOf(t, k, c0 * 2 + o0, c1 * 2 + o1, c2 * 2 + o2, r); if (!lot) continue;
+      const lot = lotOf(t, k, c0 * 2 + o0, c1 * 2 + o1, c2 * 2 + o2, p); if (!lot) continue;
       n++; sum += r; area += half * half; maxH = Math.max(maxH, lot.h);
     }
   });
@@ -279,7 +331,8 @@ export function ground(wd, P, withCity = true) {
   const jt = 0.25 + 0.5 * hash4(Math.floor(P[0] * 120), Math.floor(P[1] * 120), Math.floor(P[2] * 120), Math.floor(P[3] * 120), 5);
   const n = o + ((k + (w > jt ? 1 : 0)) * M + (j + (v > jt ? 1 : 0))) * M + (i + (u > jt ? 1 : 0));
   const b = withCity && wd.cities.length ? buildingAt(wd, P) : null;
-  return { e: b ? Math.max(land, b.top) : Math.max(land, wd.sea), land, n, g: [gx, gy, gz, gw], b };
+  const pave = withCity && !b ? paving(wd, P) : 0;
+  return { e: b ? Math.max(land, b.top) : Math.max(land, wd.sea), land, n, g: [gx, gy, gz, gw], b, mat: pave ? (pave === 2 ? ASPHALT : PAVING) : -1 };
 }
 export const heightAt = (wd, P) => ground(wd, P).e;
 /** Just the surface height at P (no gradient, no material): what the ray march needs at every step. */
@@ -296,9 +349,9 @@ export function surface(wd, P) {
 
 // ------------------------------------------------------------------ the palette: 16 materials × 16 shades
 const MATCOL = [[0.07, 0.2, 0.36], [0.16, 0.38, 0.55], [0.82, 0.74, 0.52], [0.36, 0.56, 0.26], [0.16, 0.36, 0.2], [0.5, 0.5, 0.32], [0.5, 0.46, 0.44], [0.94, 0.95, 0.98],
-  [0.78, 0.72, 0.6], [0.8, 0.7, 0.55], [0.62, 0.34, 0.26], [0.86, 0.8, 0.66], [0.9, 0.86, 0.78], [0.62, 0.62, 0.62], [0.44, 0.58, 0.68], [0.12, 0.14, 0.18]];
+  [0.78, 0.72, 0.6], [0.8, 0.7, 0.55], [0.62, 0.34, 0.26], [0.86, 0.8, 0.66], [0.9, 0.86, 0.78], [0.62, 0.62, 0.62], [0.44, 0.58, 0.68], [0.12, 0.14, 0.18], [0.98, 0.72, 0.16], [0.2, 0.21, 0.24], [0.56, 0.54, 0.5], [0.9, 0.88, 0.82]];
 export const WINDOW = 15;
-export const PALETTE = (() => { const p = new Uint32Array(256); for (let m = 0; m < 16; m++) for (let s = 0; s < 16; s++) { const l = 0.16 + (1.05 * s) / 15, c = MATCOL[m].map((x) => Math.min(255, Math.round(255 * Math.min(1, x * l)))); p[m * 16 + s] = (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]; } return p; })();
+export const PALETTE = (() => { const p = new Uint32Array(MATCOL.length * 16); for (let m = 0; m < MATCOL.length; m++) for (let s = 0; s < 16; s++) { const l = 0.16 + (1.05 * s) / 15, c = MATCOL[m].map((x) => Math.min(255, Math.round(255 * Math.min(1, x * l)))); p[m * 16 + s] = (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0]; } return p; })();
 
 // ------------------------------------------------------------------ the aircraft
 /** State: X (unit 4-vector: where you are, and up), F, R, A (tangent, orthonormal), alt (m above the datum), pitch,
@@ -391,7 +444,7 @@ export function render(wd, c, px, { sun = [0.5, 0.3, 0.5, 0.64], tint = 0 } = {}
       if (y < yb) {
         const gr = ground(wd, P);
         const water = !gr.b && gr.land < wd.sea, G = water ? [0, 0, 0, 0] : gr.g;
-        let m = gr.b ? gr.b.style : water ? (gr.land < wd.sea - 30 ? 0 : 1) : wd.mat[gr.n];
+        let m = gr.b ? gr.b.style : water ? (gr.land < wd.sea - 30 ? 0 : 1) : gr.mat >= 0 ? gr.mat : wd.mat[gr.n];
         // the 4D normal: up (P) less the gradient; lit against the sun; buildings lit as if level-topped
         const nl = Math.hypot(G[0], G[1], G[2], G[3], 1), lit = Math.max(0.12, (dot4(P, S) - dot4(G, S)) / nl);
         let shade = Math.max(0, Math.min(15, Math.round(lit * 13 + (dist < 900 ? (hash4(Math.floor(P[0] * 400), Math.floor(P[1] * 400), Math.floor(P[2] * 400), Math.floor(P[3] * 400), 77) - 0.5) * 2 : 0))));

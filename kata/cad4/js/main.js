@@ -298,6 +298,9 @@ spawn();
 try { const h = location.hash.slice(1); if (h.startsWith("t=")) { $("treeT").value = dec(h.slice(2)); setTree(JSON.parse($("treeT").value), "custom"); } else pick(PARTS[h] ? h : "hinge"); }
 catch (e) { pick("hinge"); $("err").textContent = e.message; }
 if (EMBED) { try { if (QUERY.get("pose")) S.pose(JSON.parse(QUERY.get("pose"))); } catch (e) { /* a bad pose: keep the part's own view */ }
-  const cut = document.createElement("input"); cut.type = "range"; cut.id = "cut"; cut.min = -1000; cut.max = 1000; cut.value = Math.round((off / (1.05 * R)) * 1000); cut.setAttribute("aria-label", "move the cut along the direction you cannot see");
-  cut.addEventListener("input", () => { off = (cut.value / 1000) * 1.05 * R; dirty = true; }); $("stage").append(cut); }
+  /* the slider covers the part's own extent along the unseen direction (a wing is a twentieth of a chord thick along y and
+     eight chords across: over the whole part's radius, a cut along y would be gone in one step), and the pose's own place */
+  const { lo, hi } = S.shape.bbox, fin = (v) => Math.abs(v ?? 1e9) < 1e8, reach = Math.max(0.02, Math.abs(off), 1.05 * [0, 1, 2, 3].reduce((a, i) => a + Math.abs(E[3][i]) * (fin(lo[i]) && fin(hi[i]) ? (hi[i] - lo[i]) / 2 : 0), 0));
+  const cut = document.createElement("input"); cut.type = "range"; cut.id = "cut"; cut.min = -1000; cut.max = 1000; cut.value = Math.round((off / reach) * 1000); cut.setAttribute("aria-label", "move the cut along the direction you cannot see");
+  cut.addEventListener("input", () => { off = (cut.value / 1000) * reach; dirty = true; }); $("stage").append(cut); }
 requestAnimationFrame(tick);

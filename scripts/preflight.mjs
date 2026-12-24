@@ -53,13 +53,29 @@ console.log('\nregistry');
   record('registry invariant', r.ok, r.ok ? '' : lastLine(r.out));
 }
 
-// -------------------------------------------- 2. generated files are current --
+// ------------------------------------------------- 2a. history analytics ----
+// stats/data.json is derived from the FULL git history, so it can only be
+// checked where the full history is present. CI checks out fetch-depth: 0 and
+// is authoritative; agent sandboxes are shallow clones, where re-deriving it
+// would compare against a truncated history and fail for the wrong reason.
+// So: skip loudly rather than fail.
+console.log('\nhistory analytics');
+{
+  if (existsSync(join(ROOT, '.git', 'shallow'))) {
+    record('stats/data.json is current', true, 'skipped — shallow clone, needs `git fetch --unshallow`');
+  } else {
+    let r = run('build-git-stats.mjs', ['--check']);
+    if (!r.ok && fix) { run('build-git-stats.mjs', ['--write']); r = run('build-git-stats.mjs', ['--check']); }
+    record('stats/data.json is current', r.ok, r.ok ? lastLine(r.out) : lastLine(r.out));
+  }
+}
+
+// -------------------------------------------- 2b. generated files are current --
 // Each of these is a file a human/Claude can leave stale by hand-editing its
 // source. --fix regenerates; without it, drift is a failure.
 console.log('\ngenerated artefacts in sync');
 const GENERATED = [
   { name: 'workflow triggers',      script: 'gen-deploy-triggers.mjs',      write: ['--write'] },
-  { name: 'search catalogue',       script: 'generate-search-catalog.mjs',  write: [] },
   { name: 'docs/SURFACES.md index', script: 'gen-surface-index.mjs',        write: ['--write'] },
   { name: 'per-surface docs exist', script: 'gen-surface-docs.mjs',         write: ['--write'] },
   { name: 'dataviz copies',         script: 'sync-dataviz.mjs',             write: ['--write'] },
@@ -67,6 +83,8 @@ const GENERATED = [
   // renders from; the others are the site maps that drifted for months
   // precisely because none of them was in this list.
   { name: 'landing data',           script: 'build-rethink.mjs',            write: ['--write'] },
+  // The landing reads the stats above. Search in turn reads the generated landing.
+  { name: 'search catalogue',       script: 'generate-search-catalog.mjs',  write: [] },
   { name: 'stumble portal',         script: 'generate-sites-json.mjs',      write: [] },
   { name: 'office site map',        script: 'build-office.mjs',             write: ['--write'] },
   { name: 'mappa atlas',            script: 'build-mappa.mjs',              write: [] },
@@ -150,23 +168,6 @@ console.log('\nregistration completeness');
   const unkeyed = cat.entries.filter((e) => !e.surface).map((e) => e.n);
   record('every catalogue entry names its surface', unkeyed.length === 0,
     unkeyed.length ? `no surface key: ${unkeyed.join(', ')}` : '');
-}
-
-// ------------------------------------------------- 3a. history analytics ----
-// stats/data.json is derived from the FULL git history, so it can only be
-// checked where the full history is present. CI checks out fetch-depth: 0 and
-// is authoritative; agent sandboxes are shallow clones, where re-deriving it
-// would compare against a truncated history and fail for the wrong reason.
-// So: skip loudly rather than fail.
-console.log('\nhistory analytics');
-{
-  if (existsSync(join(ROOT, '.git', 'shallow'))) {
-    record('stats/data.json is current', true, 'skipped — shallow clone, needs `git fetch --unshallow`');
-  } else {
-    let r = run('build-git-stats.mjs', ['--check']);
-    if (!r.ok && fix) { run('build-git-stats.mjs', ['--write']); r = run('build-git-stats.mjs', ['--check']); }
-    record('stats/data.json is current', r.ok, r.ok ? lastLine(r.out) : lastLine(r.out));
-  }
 }
 
 // -------------------------------------------- 3b. every endpoint is decided --
@@ -758,7 +759,8 @@ if (!quick) {
   // whetstone.selftest.mjs runs whole lab days against a fake model (41 tests, ~170 s alone on
   // 2026-10-04): slow by design, not hung.
   // four/atom/test/atom4.selftest.mjs is ATOM⁴'s whole book (202 checks, ~107 s alone on 2026-11-21): killed at 120 s on CI.
-  const SLOW = [/browser\.selftest\.mjs$/, /whetstone\.selftest\.mjs$/, /atom4\.selftest\.mjs$/];
+  // DICE simulates whole cities for its traffic checks (~141 s on the integration runner).
+  const SLOW = [/^ana\/dice\/test\/dice\.selftest\.mjs$/, /browser\.selftest\.mjs$/, /whetstone\.selftest\.mjs$/, /atom4\.selftest\.mjs$/];
   const timeoutFor = (f) => (SLOW.some((re) => re.test(f)) ? 420000 : 120000);
   console.log(`\nselftests (${scope.length} of ${found.length} — ${scopeLabel}; --all-tests for every one)`);
   let pass = 0; const failed = [];

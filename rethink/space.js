@@ -143,9 +143,10 @@ window.MINO_SPACE = (function () {
       var w = l.w, xt = l.right ? cx + LR + 40 : cx - LR - 40, xk = l.right ? cx + LR + 28 : cx - LR - 28;
       var col = w.fate === 'internal' ? INTERNAL : w.fate === 'orphan' ? BAD : WING[w.wing];
       var anchor = l.right ? 'start' : 'end';
+      var hubs = w.children.filter(function (c) { return c.hub; }).length;
       return '<polyline points="' + l.x0.toFixed(1) + ',' + l.y0.toFixed(1) + ' ' + xk + ',' + l.y.toFixed(1) + ' ' + (l.right ? xt - 6 : xt + 6) + ',' + l.y.toFixed(1) + '" fill="none" stroke="' + ink('--line') + '" stroke-width="1.2"/>'
         + '<text x="' + xt + '" y="' + (l.y - 4).toFixed(1) + '" text-anchor="' + anchor + '" dominant-baseline="auto" fill="' + ink('--ink') + '" font-family="' + display + '" font-size="17" font-weight="700" data-i="' + w.el + '">' + esc(w.n) + '</text>'
-        + '<text x="' + xt + '" y="' + (l.y + 14).toFixed(1) + '" text-anchor="' + anchor + '" fill="' + col + '" font-family="' + mono + '" font-size="11" data-i="' + w.el + '">' + (leaves(w) - 1) + ' pages · ' + w.children.filter(function (c) { return c.hub; }).length + ' hubs</text>';
+        + '<text x="' + xt + '" y="' + (l.y + 14).toFixed(1) + '" text-anchor="' + anchor + '" fill="' + col + '" font-family="' + mono + '" font-size="11" data-i="' + w.el + '">' + (leaves(w) - 1) + ' pages · ' + hubs + (hubs === 1 ? ' hub' : ' hubs') + '</text>';
     }).join('');
     var centre = opts.centre || 'mino.mobi';
     svg.innerHTML = '<defs>' + defs.join('') + '</defs><g class="sun-arcs">' + out.join('') + '</g><g class="sun-arclabels">' + arcLabels.join('') + '</g><g class="sun-labels">' + labels + '</g>'

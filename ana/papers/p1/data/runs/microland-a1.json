@@ -1,0 +1,288 @@
+{
+ "tool": "microland.mjs",
+ "argv": [
+  "4",
+  "12",
+  "4"
+ ],
+ "env": {
+  "ACCEL": "1"
+ },
+ "K": 4,
+ "MINS": 12,
+ "B": 60,
+ "n": 4,
+ "per": 1,
+ "peak": 180,
+ "commit": "4d0850b30b34d8e8b1ed9edd9dbe75a2058b53ad",
+ "dirty": false,
+ "node": "v22.23.5",
+ "started": "2026-12-14T21:43:08.967Z",
+ "finished": "2026-12-14T21:51:48.526Z",
+ "results": [
+  {
+   "design": "six-way, lights",
+   "centres": 1,
+   "load": 0.5,
+   "demand": 5760,
+   "done": 5594.999999998941,
+   "trip": 158.05737265416752,
+   "active": 253,
+   "grow": 0,
+   "seed": 7
+  },
+  {
+   "design": "six-way, lights",
+   "centres": 4,
+   "load": 0.5,
+   "demand": 5760,
+   "done": 5594.999999998941,
+   "trip": 147.93833780162123,
+   "active": 244,
+   "grow": 4.5,
+   "seed": 4
+  },
+  {
+   "design": "six-way, lights",
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 11669.999999997792,
+   "trip": 176.19434447302027,
+   "active": 535,
+   "grow": -4.75,
+   "seed": 7
+  },
+  {
+   "design": "six-way, lights",
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 11729.99999999778,
+   "trip": 168.43069053709783,
+   "active": 504,
+   "grow": -7,
+   "seed": 4
+  },
+  {
+   "design": "woodpile, lights",
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 10844.999999997948,
+   "trip": 169.74882434302825,
+   "active": 588,
+   "grow": 14,
+   "seed": 7
+  },
+  {
+   "design": "six-way, lights",
+   "centres": 1,
+   "load": 1.5,
+   "demand": 17280,
+   "done": 17729.999999996646,
+   "trip": 193.61285956008086,
+   "active": 919,
+   "grow": -7.5,
+   "seed": 7
+  },
+  {
+   "design": "woodpile, lights",
+   "centres": 1,
+   "load": 0.5,
+   "demand": 5760,
+   "done": 5669.999999998927,
+   "trip": 140.47142857144183,
+   "active": 225,
+   "grow": 0.75,
+   "seed": 7
+  },
+  {
+   "design": "six-way, lights",
+   "centres": 4,
+   "load": 1.5,
+   "demand": 17280,
+   "done": 17264.999999996733,
+   "trip": 180.91450912251497,
+   "active": 856,
+   "grow": 0.5,
+   "seed": 4
+  },
+  {
+   "design": "woodpile, lights",
+   "centres": 4,
+   "load": 0.5,
+   "demand": 5760,
+   "done": 5774.999999998907,
+   "trip": 136.0088311688452,
+   "active": 195,
+   "grow": -7.5,
+   "seed": 4
+  },
+  {
+   "design": "woodpile, lights",
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 11639.999999997797,
+   "trip": 158.50695876289907,
+   "active": 493,
+   "grow": -2,
+   "seed": 4
+  },
+  {
+   "design": "woodpile, lights",
+   "centres": 4,
+   "load": 1.5,
+   "demand": 17280,
+   "done": 16589.99999999686,
+   "trip": 181.24159132008546,
+   "active": 877,
+   "grow": 7.5,
+   "seed": 4
+  },
+  {
+   "design": "woodpile, lights",
+   "centres": 1,
+   "load": 1.5,
+   "demand": 17280,
+   "done": 14249.999999997304,
+   "trip": 215.01684210527483,
+   "active": 1159,
+   "grow": 41.25,
+   "seed": 7
+  },
+  {
+   "design": "crown",
+   "centres": 4,
+   "load": 0.5,
+   "demand": 5760,
+   "done": 5579.999999998944,
+   "trip": 152.29838709678702,
+   "active": 281,
+   "grow": 11,
+   "seed": 4
+  },
+  {
+   "design": "crown",
+   "centres": 1,
+   "load": 0.5,
+   "demand": 5760,
+   "done": 5354.999999998987,
+   "trip": 169.20672268908967,
+   "active": 317,
+   "grow": 11,
+   "seed": 7
+  },
+  {
+   "design": "crown",
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 7049.999999998666,
+   "trip": 214.39276595745577,
+   "active": 1016,
+   "grow": 64.5,
+   "seed": 7
+  },
+  {
+   "design": "crown",
+   "centres": 1,
+   "load": 1.5,
+   "demand": 17280,
+   "done": 7574.999999998567,
+   "trip": 231.07089108911805,
+   "active": 1951,
+   "grow": 140.25,
+   "seed": 7
+  },
+  {
+   "design": "gap rings",
+   "centres": 1,
+   "load": 1,
+   "demand": 11520,
+   "done": 8744.999999998345,
+   "trip": 190.9276157804591,
+   "active": 840,
+   "grow": 46.5,
+   "seed": 7
+  },
+  {
+   "design": "crown",
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 8729.999999998348,
+   "trip": 208.89690721650584,
+   "active": 847,
+   "grow": 44,
+   "seed": 4
+  },
+  {
+   "design": "gap rings",
+   "centres": 1,
+   "load": 0.5,
+   "demand": 5760,
+   "done": 5714.999999998918,
+   "trip": 148.2104986876754,
+   "active": 238,
+   "grow": -4.75,
+   "seed": 7
+  },
+  {
+   "design": "crown",
+   "centres": 4,
+   "load": 1.5,
+   "demand": 17280,
+   "done": 9194.999999998261,
+   "trip": 215.1876019575951,
+   "active": 1663,
+   "grow": 119.5,
+   "seed": 4
+  },
+  {
+   "design": "gap rings",
+   "centres": 4,
+   "load": 1,
+   "demand": 11520,
+   "done": 10214.999999998066,
+   "trip": 177.58237885463814,
+   "active": 645,
+   "grow": 18.5,
+   "seed": 4
+  },
+  {
+   "design": "gap rings",
+   "centres": 4,
+   "load": 1.5,
+   "demand": 17280,
+   "done": 12989.99999999754,
+   "trip": 221.48198614319915,
+   "active": 1344,
+   "grow": 61,
+   "seed": 4
+  },
+  {
+   "design": "gap rings",
+   "centres": 4,
+   "load": 0.5,
+   "demand": 5760,
+   "done": 5639.999999998933,
+   "trip": 138.16702127660804,
+   "active": 234,
+   "grow": 1.5,
+   "seed": 4
+  },
+  {
+   "design": "gap rings",
+   "centres": 1,
+   "load": 1.5,
+   "demand": 17280,
+   "done": 8579.999999998376,
+   "trip": 209.58566433567452,
+   "active": 1745,
+   "grow": 131.75,
+   "seed": 7
+  }
+ ]
+}

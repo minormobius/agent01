@@ -98,11 +98,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
 <text x="${cx}" y="${cy + 11}" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#7C8296">${pages} pages</text>
 <g>${labels}</g>
 <text x="64" y="176" font-family="Bricolage Grotesque" font-weight="700" font-size="72" letter-spacing="-2" fill="#161923">minomobi</text>
-<text x="66" y="236" font-family="Bricolage Grotesque" font-weight="700" font-size="30" fill="#161923">Five hundred small</text>
+<text x="66" y="236" font-family="Bricolage Grotesque" font-weight="700" font-size="30" fill="#161923">Over 500 small</text>
 <text x="66" y="272" font-family="Bricolage Grotesque" font-weight="700" font-size="30" fill="#161923">websites, one door.</text>
-<text x="66" y="318" font-family="'Source Sans 3'" font-size="19" fill="#4A5063">Generators, lenses on Bluesky, an O'Neill</text>
-<text x="66" y="344" font-family="'Source Sans 3'" font-size="19" fill="#4A5063">cylinder, medieval tales, math explainers,</text>
-<text x="66" y="370" font-family="'Source Sans 3'" font-size="19" fill="#4A5063">and the tools that built them.</text>
+<text x="66" y="318" font-family="'Source Sans 3'" font-size="19" fill="#4A5063">Explore Europa’s ice, drive through a</text>
+<text x="66" y="344" font-family="'Source Sans 3'" font-size="19" fill="#4A5063">four-dimensional city, read medieval tales</text>
+<text x="66" y="370" font-family="'Source Sans 3'" font-size="19" fill="#4A5063">or browse Bluesky through a new lens.</text>
 <text x="66" y="430" font-family="JetBrains Mono" font-size="13" fill="#7C8296">${R.wings.length} wings · ${S.after.hubs} hubs · ${S.after.sites} sites · ${pages} pages</text>
 <text x="66" y="454" font-family="JetBrains Mono" font-size="13" fill="#7C8296">built in conversation · ${R.generated}</text>
 </svg>`;
@@ -110,8 +110,7 @@ writeFileSync(join(root, 'og.svg'), svg + '\n');
 console.log(`og.svg: ${arcs.length} arcs, ${allWings.length} wings.`);
 
 // ---- raster: Chromium with the bundled faces, so the card looks like the site
-const fontsDir = join(root, 'assets/fonts');
-const face = (fam, file, weight) => `@font-face{font-family:"${fam}";font-weight:${weight};src:url("${pathToFileURL(join(fontsDir, file)).href}") format("truetype")}`;
+const face = (fam, file, weight) => `@font-face{font-family:"${fam}";font-weight:${weight};src:url("../assets/fonts/${file}") format("truetype")}`;
 const html = `<!doctype html><meta charset="utf-8"><style>${face('Bricolage Grotesque', 'BricolageGrotesque-700.ttf', 700)}${face('JetBrains Mono', 'JetBrainsMono-400.ttf', 400)}${face('Source Sans 3', 'SourceSans3-400.ttf', 400)}${face('Source Sans 3', 'SourceSans3-600.ttf', 600)}html,body{margin:0;background:#F2F4F8}svg{display:block}</style>${svg}`;
 const cardHtml = join(root, 'rethink/og-card.html');
 writeFileSync(cardHtml, html);

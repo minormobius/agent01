@@ -37,6 +37,31 @@ const HOT = {
       show: ["ribbon", "plus", "minus", "pipe"], check: [["ribbon", "pipe"], ["plus", "minus"], ["plus", "ribbon"], ["minus", "ribbon"]], path: [{ span: 0.26 }, { span: 0.97 }] }; })(),
 };
 
+/* THE WING (papers/w2): a 4D wing is a sheet. Its section is in (x, y): the stream runs along +x, y is the wing's one normal,
+   and the section is the paper's ellipse, 10% thick, chord 1, turned nose up by alpha. Its span is a region of the plane
+   (z, w), the planform. Lengths are in chords. An endless span is drawn 12 chords long, since a part must be bounded. */
+const WING = (() => { const sec = { op: "rotate", plane: [0, 1], deg: "0-alpha", of: { op: "stretch", k: [0.5, 0.05], of: { op: "disc", r: 1 } } }, P = { alpha: 6 }, RG = { alpha: [0, 18] }, FAR = 12;
+  const SPAN = [[1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0]]; // the slice x, z, w: the planform whole, the normal y unseen
+  const on = (plan) => ({ op: "product", of: [sec, plan] }), A4 = Math.PI * 16, f = (v) => +v.toFixed(4);
+  return {
+    wing: { title: "round wing", note: "The paper's wing. Its section, in the plane of the stream x and the normal y, is an ellipse a tenth as thick as its chord; its span is a disc of radius a chords in the plane of z and w. You start in the slice x, y, z, where it looks like a wing of our world with span 2a. Turn toward w and nothing changes, because the span is round. Push the slice along w and the span you see shortens as the chord of a circle does, to nothing at w = a: the wing's tip is the whole rim of the disc. Turn until y is the unseen direction and the planform shows whole, a coin one chord thick.",
+      params: { ...P, a: 4 }, ranges: { ...RG, a: [1, 8] }, parts: { wing: on({ op: "disc", r: "a" }) }, show: ["wing"] },
+    wingspan: { title: "round wing, planform view", note: "The same round wing, starting in the slice x, z, w with the normal y unseen. The slice at y = 0 cuts the wing through its middle, and you see the planform whole: a disc of radius a, one chord deep along the stream. The rim of the disc is the wing's tip, a closed curve, and the trailing vorticity leaves from all of it. Push the slice along y and the wing is gone within a twentieth of a chord: it is that thin.",
+      params: { ...P, alpha: 0, a: 4 }, ranges: { ...RG, a: [1, 8] }, view: SPAN, parts: { wing: on({ op: "disc", r: "a" }) }, show: ["wing"] },
+    wingelliptic: { title: "round wing, elliptic chord", note: "The wing of least induced drag by the lifting line (section 4 of the paper): the chord falls from c0 = 1 at the centre to nothing at the rim as the square root of 1 − s²/a², and the thickness with it, so the whole body is one ellipsoid, flattened along y and drawn out along z and w. Its downwash is uniform over the span.",
+      params: { ...P, a: 4 }, ranges: { ...RG, a: [1, 8] }, parts: { wing: { op: "rotate", plane: [0, 1], deg: "0-alpha", of: { op: "stretch", k: [0.5, 0.05, "a", "a"], of: { op: "ball", dim: 4, r: 1 } } } }, show: ["wing"] },
+    wingsheet: { title: "sheet wing (endless both ways)", note: "The first limit of section 1 and the check of section 7: a wing whose span has no end in z or in w (drawn 12 chords each way). Every slice that holds x and y shows the same section, and no slice shows a tip. It has our plane aerofoil's lift and no induced drag.",
+      params: { ...P }, ranges: { ...RG }, parts: { wing: on({ op: "rect", size: [FAR, FAR] }) }, show: ["wing"] },
+    wingstrip: { title: "strip wing (finite one way)", note: "The second limit of section 1: a span of 2b chords along z and endless along w (drawn 12 chords). In the slice x, y, z it is a rectangular wing of our world, tips and all. Turn toward w and the wing runs on without change: each tip is an edge a whole line long, and what trails from it is a sheet where ours is a vortex.",
+      params: { ...P, b: 2 }, ranges: { ...RG, b: [0.5, 5] }, parts: { wing: on({ op: "rect", size: ["2*b", FAR] }) }, show: ["wing"] },
+    wingellipse: { title: "wing with an elliptic planform", note: "A planform from section 3: an ellipse with the round wing's span area (a/c = 4), its axes a·k along z and a/k along w. At k = 1 it is the round wing; at k = 1.41 the axes are 2:1 and the induced drag is 9% above the disc's at the same lift. Start in the slice x, z, w to see the planform; the slice x, y, z shows a wing of span 2ak, and x, y, w one of span 2a/k.",
+      params: { ...P, alpha: 0, k: 1.4142 }, ranges: { ...RG, k: [1, 2] }, view: SPAN, parts: { wing: on({ op: "stretch", k: ["4*k", "4/k"], of: { op: "disc", r: 1 } }) }, show: ["wing"] },
+    wingrect: { title: "wing with a rectangular planform", note: "A planform from section 3: a rectangle with the round wing's span area (a/c = 4), sides in the ratio k² (k = 1 is the square, which is within a twentieth of the disc's induced drag). Its tip is four straight edges and four corners.",
+      params: { ...P, alpha: 0, k: 1 }, ranges: { ...RG, k: [1, 2] }, view: SPAN, parts: { wing: on({ op: "rect", size: [`${f(Math.sqrt(A4))}*k`, `${f(Math.sqrt(A4))}/k`] }) }, show: ["wing"] },
+    wingring: (() => { const h = 0.5, R = Math.sqrt(16 / (1 - h * h)); return { title: "ring wing", note: "A planform from section 3: a disc with a hole of half its radius, at the round wing's span area (a/c = 4). It has two rims, and at equal span area more induced drag than the disc: the hole costs more than the longer outer rim gains. In the slice x, y, z it looks like two separate wings; they are one, joined round through w.",
+      params: { ...P, alpha: 0 }, ranges: { ...RG }, view: SPAN, parts: { wing: on({ op: "cut", of: [{ op: "disc", r: f(R) }, { op: "disc", r: f(R * h) }] }) }, show: ["wing"] }; })(),
+  }; })();
+
 /* TACKLE: a fixed block above, a moving block below, one rope: made fast to the beam, down and under the moving sheave,
    up and over the fixed one, down to the hand. Raise the load by `lift` and the hand comes down twice that. */
 const TACKLE = (() => { const f = (v) => +v.toFixed(4), U = [1.6, 1.6], L0 = [-0.4, -1.6], N = 12, pts = [[-1.4, 3.34, 0, 0]];
@@ -418,6 +443,7 @@ export const PARTS = {
     show: ["ground", "house", "door", "pin", "table"], check: [["door", "house"], ["door", "ground"]], path: [{ open: 0 }, { open: 110 }] },
   spinneret: SPIN,
   ...HOT,
+  ...WING,
   ...ROPES,
   ...BRAIDS,
   ...KNOTS,
@@ -434,6 +460,7 @@ export const GROUPS = [
   ["knots and twist", ["knot", "tubeknot", "tubeyarn", "borromean"]],
   ["machines", ["pulley", "tackle", "spool", "spinneret"]],
   ["instruments", ["hotwire", "hotribbon", "ribboncontacts"]],
+  ["wings", ["wing", "wingspan", "wingelliptic", "wingsheet", "wingstrip", "wingellipse", "wingrect", "wingring"]],
   ["buildings", ["room"]],
 ];
 export const ORDER = GROUPS.flatMap((g) => g[1]);

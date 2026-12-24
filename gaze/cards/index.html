@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pattern cards · learn what DNA looks like, by sight</title>
+<meta name="description" content="Twenty patterns worth knowing by sight in raw DNA, each explained and each shown on real sequence: stripes of a CRISPR array, a gene's clean cut, a strand switch, a genome that reads a stop as an amino acid. Flashcards bring each pattern back with a new example just before you would forget it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/gaze.css">
+<style>
+h2.band { font: 600 20px/1.2 var(--display); margin: 8px 0 -10px; }
+.today { padding: 16px; display: grid; gap: 12px; }
+.tally { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0; padding: 0; list-style: none; }
+.tally li { display: grid; gap: 4px; }
+.tally b { font: 600 26px/1 var(--display); font-variant-numeric: tabular-nums; }
+.tally span { font: 500 10.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.acts .say { color: var(--muted); font-size: 13px; }
+button.primary[disabled] { opacity: .4; cursor: default; }
+
+#stage { padding: 16px; display: grid; gap: 12px; scroll-margin-top: 12px; }
+.rvhead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.rvhead .left { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.rvhead .right { font: 500 11px/1 var(--mono); color: var(--muted); }
+#stage h2 { font: 600 24px/1.15 var(--display); margin: 0; }
+.how { margin: 0; color: var(--muted); font-size: 13px; max-width: 80ch; }
+.how b { color: var(--fg); font-weight: 500; }
+
+.pic { display: grid; gap: 6px; justify-items: start; min-width: 0; }
+.pic canvas.pix { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--bg); border-radius: 2px; }
+.pic canvas.fr { display: block; width: 100%; }
+.pic .cap, .readout { font: 400 12px/1.4 var(--mono); color: var(--muted); margin: 0; }
+.readout { min-height: 17px; } .readout b { color: var(--fg); font-weight: 500; }
+.pic .wide { width: 100%; }
+.rel { position: relative; width: 100%; }
+.rel .mark { position: absolute; left: -6px; right: -6px; height: 0; border-top: 2px solid var(--cream); pointer-events: none; }
+.cut { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; align-items: center; width: 100%; max-width: 660px; padding: 4px; border: 1px solid transparent; border-radius: 4px; }
+.cut span { font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.cut.yes { border-color: var(--green); } .cut.yes span { color: var(--green); }
+.cgr { display: inline-grid; grid-template-columns: auto auto auto; gap: 4px 8px; align-items: center; font: 500 13px/1 var(--mono); color: var(--muted); }
+.pic .cgr canvas.pix { grid-row: 1 / 3; grid-column: 2; width: min(288px, 62vw); }
+.cgr .r { grid-column: 3; }
+.letters { font: 400 15px/1.9 var(--mono); margin: 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; overflow-wrap: anywhere; word-spacing: .2em; max-width: 64ch; }
+.letters .u { text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 4px; }
+.letters .arm { color: var(--bg); background: var(--cream); }
+.letters .st { color: var(--accent); font-weight: 500; }
+.letters .sd { color: var(--bg); background: var(--amber); }
+.letters .atg { color: var(--bg); background: var(--green); }
+.letters .dim { color: var(--muted); }
+
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 12.5px; color: var(--muted); margin: 0; }
+.key i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.key .ramp { display: inline-block; width: 110px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 6px; }
+.key .tick { display: inline-block; width: 1px; height: 11px; background: var(--muted); margin: 0 9px 0 5px; vertical-align: -1px; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices button { padding: 10px 12px; text-align: left; line-height: 1.3; }
+.choices button kbd, .grades button kbd { font: 500 10.5px/1 var(--mono); color: var(--muted); margin-right: 7px; }
+.choices button[data-state="right"] { border-color: var(--green); color: var(--green); }
+.choices button[data-state="wrong"] { border-color: var(--orange); color: var(--orange); }
+.choices button[disabled] { cursor: default; }
+.back { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.verdict { font: 600 19px/1.25 var(--display); margin: 0; }
+.verdict.ok { color: var(--green); } .verdict.no { color: var(--orange); }
+.fact { margin: 0; font-size: 13.5px; max-width: 80ch; } .fact b { font-weight: 500; }
+dl.primer { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; max-width: 92ch; font-size: 13.5px; }
+dl.primer dt { font: 500 10.5px/1.9 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+dl.primer dd { margin: 0; color: var(--fg); } dl.primer dd b { font-weight: 500; color: var(--cream); }
+@media (max-width: 640px) { dl.primer { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.primer dd { margin-bottom: 8px; } }
+.from { margin: 0; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.grades { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.grades button { display: grid; gap: 5px; padding: 9px 12px; text-align: left; }
+.grades button small { font: 400 11px/1 var(--mono); color: var(--muted); }
+.grades button.primary small, .grades button.primary kbd { color: var(--bg); opacity: .7; }
+.grades .say { color: var(--muted); font-size: 12.5px; }
+textarea, input[type=text] { font: 400 13px/1.4 var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 7px 8px; max-width: 100%; }
+.note { margin: 0; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--bg); white-space: pre-wrap; max-width: 80ch; }
+
+details.fam { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; scroll-margin-top: 12px; }
+details.fam > summary { cursor: pointer; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; list-style: none; }
+details.fam > summary::-webkit-details-marker { display: none; }
+details.fam > summary::before { content: "+"; font: 500 16px/1 var(--mono); color: var(--muted); width: 12px; }
+details.fam[open] > summary::before { content: "−"; }
+details.fam > summary h3 { font: 600 19px/1.2 var(--display); margin: 0; }
+details.fam > summary .names { color: var(--muted); font-size: 13px; flex: 1 1 260px; }
+details.fam > summary .chip { font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 5px 9px; }
+details.fam > summary .chip.on { color: var(--green); border-color: var(--green); }
+.fambody { padding: 0 16px 16px; display: grid; gap: 14px; }
+.pats { display: grid; gap: 14px; }
+.pat { border-top: 1px solid var(--line); padding-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 22px; scroll-margin-top: 12px; }
+.pat.widepic { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { .pat { grid-template-columns: minmax(0, 1fr); } }
+.pat h4 { font: 600 18px/1.2 var(--display); margin: 0 0 8px; }
+.pat .txt { display: grid; gap: 10px; align-content: start; }
+.pat .ex { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.pat .sched { font: 400 11.5px/1.3 var(--mono); color: var(--muted); margin: 0; }
+.famfoot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding-top: 14px; }
+.famfoot .say { color: var(--muted); font-size: 13px; }
+
+.minelist { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.mcard { padding: 12px; display: grid; gap: 8px; align-content: start; }
+.mcard h4 { font: 600 16px/1.2 var(--display); margin: 0; overflow-wrap: anywhere; }
+.mcard p { margin: 0; color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
+.mcard .pic canvas.pix { max-height: 150px; object-fit: cover; object-position: top left; }
+.empty { margin: 0; color: var(--muted); max-width: 76ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumbs"><a href="../">Genome gazing</a><span>/</span><span>Pattern cards</span></nav>
+  <header class="page">
+    <div class="eyebrow">Genome gazing · instrument 4</div>
+    <h1>Patterns worth knowing by sight</h1>
+    <p class="lede">Gazing is recognition, and recognition is trained by repetition. Below are <b>twenty patterns</b> in six kinds of picture, each explained in the field guide and each shown on real sequence, and <b>nine short words</b> to know by letter. Add a picture's patterns to your reviews and the cards bring each one back <b>with a new example every time</b>, a little later after each right answer and straight away after a wrong one. A few minutes a day.</p>
+  </header>
+
+  <section class="panel today" aria-label="Today">
+    <ul class="tally" id="tally"></ul>
+    <div class="acts" id="acts"></div>
+  </section>
+
+  <section class="panel" id="stage" hidden aria-live="polite"></section>
+
+  <h2 class="band" id="guide">The field guide</h2>
+  <p class="lede">Six ways of drawing a stretch of DNA and what each can show. For every pattern: what you see, why the sequence does that, and why a gazer cares. The examples are real and drawn by the loom's own painter, so what you learn here is what you will see there.</p>
+  <div id="families" style="display:grid;gap:12px"></div>
+
+  <h2 class="band" id="mine">Your own cards</h2>
+  <p class="lede">The twenty above are the common ones. When you find a picture worth remembering in <a href="../loom/">the loom</a>, press <b>Make a card of this view</b> there. It joins your reviews here, with your note on the back.</p>
+  <div id="minelist" class="minelist"></div>
+
+  <section class="notes">
+    <div><h2>Where the examples come from</h2><p id="src">Real sequence from NCBI's public reference genomes.</p></div>
+    <div><h2>How the spacing works</h2><p>What comes back is the <b>pattern</b>, never one picture, so you cannot pass by remembering an image. A right answer graded Good returns after a day, then about two and a half times longer each time. A wrong answer returns within a minute. It is the scheme Anki uses. The schedule lives in this browser only. <button type="button" id="reset" style="padding:4px 7px;margin-left:4px">Forget my schedule</button></p></div>
+    <div><h2>What this is not</h2><p>The patterns here are the <b>ordinary</b> ones. Nothing on this page is a discovery, and recognising all twenty does not make an odd window interesting. It makes it visible. <b>Not affiliated with Anthropic or NCBI.</b> Back to <a href="../#start">the introduction</a>, <a href="../window/">the window</a>, <a href="../drill/">the drills</a>, <a href="../loom/">the loom</a> or <a href="../play/">the playing game</a>.</p></div>
+  </section>
+</div>
+
+<script type="module">
+import * as P from '../loom/paint.js';
+import { drawFrames, hover } from '../frames.js';
+import { CHECK } from './criteria.js';
+import { FAMILIES, PATTERNS, choices, isRight, loomHref, windowHref } from './patterns.js';
+import * as SRS from './srs.js';
+import { RIFFS, riff as riffOf, played } from '../play/keys.js';
+import { recall } from '../play/recall.js';
+import { makeSynth } from '../play/synth.js';
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const num = n => Math.round(n).toLocaleString('en-US');
+const STD = ['TAA', 'TAG', 'TGA'];
+const FAM = Object.fromEntries(FAMILIES.map(f => [f.id, f]));
+const patternsOf = fam => Object.keys(PATTERNS).filter(p => PATTERNS[p].family === fam);
+// The seventh section is not a picture: short words played from memory on four keys (../play/).
+const WORDS = { id: 'riffs', name: 'Nine words, by letter' };
+const idsOf = fam => (fam === 'riffs' ? RIFFS.map(r => 'riff:' + r.id) : patternsOf(fam));
+const famOf = id => (id.startsWith('riff:') ? 'riffs' : PATTERNS[id]?.family);
+const TOTAL = Object.keys(PATTERNS).length + RIFFS.length;
+const synth = makeSynth(), tint = l => P.rgb(P.LETTER['ACGT'.indexOf(l)]);
+
+// ---------- the deck, and what this browser remembers ----------
+const deck = await (await fetch('./deck.json')).json();
+const BY = {}; for (const c of deck.cards) (BY[c.p] ??= []).push(c);
+const KEY = 'gaze.cards.v0', MINE = 'gaze.cards.mine.v0';
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+let store = read(KEY, null); if (!store || typeof store !== 'object') store = {};
+store.fam ??= {}; store.st ??= {}; store.day ??= {};
+let mine = read(MINE, []); if (!Array.isArray(mine)) mine = [];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* private mode: the session still works */ } };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// your own cards join the schedule the first time this page sees them, and leave it when deleted
+function syncMine() {
+  const now = Date.now(), ids = new Set(mine.map(m => 'mine:' + m.id));
+  for (const id of ids) store.st[id] ??= SRS.fresh(now);
+  for (const id of Object.keys(store.st)) if (id.startsWith('mine:') && !ids.has(id)) delete store.st[id];
+}
+syncMine(); save();
+// the cards in play: patterns of the pictures you have added, and your own
+const active = () => Object.fromEntries(Object.entries(store.st).filter(([id]) => id.startsWith('mine:') || store.fam[famOf(id)]));
+const nextFamily = () => [...FAMILIES, WORDS].find(f => !store.fam[f.id]);
+
+// ---------- drawing ----------
+function pix(ph, opts, scale) {
+  const cv = el('canvas', 'pix'), r = P.paint(cv, ph, opts, opts.maxRows);
+  cv.style.maxWidth = r.cols * scale + 'px';
+  return cv;
+}
+const cap = html => el('p', 'cap', html);
+function lettersOf(seq, cls = {}, breaks = null) {
+  let html = '';
+  for (let i = 0; i < seq.length; i++) {
+    if (i && (breaks ? breaks.has(i) : i % 10 === 0)) html += ' ';
+    html += cls[i] ? `<span class="${cls[i]}">${seq[i]}</span>` : seq[i];
+  }
+  return el('p', 'letters', html);
+}
+const DRAW = {
+  rows(c, reveal) {
+    const box = el('div', 'pic'), at = w => pix(P.phaseOf(c.seq, 1, 0), { k: 1, layout: 'rows', width: w, glyph: 'identity' }, 9);
+    box.append(at(c.view.w), cap(`${c.view.w} letters a row · ${num(c.len)} letters`));
+    if (reveal && c.p === 'slant') box.append(at(c.ans.unit), cap(`The same letters at ${c.ans.unit} a row: the bands stand up.`));
+    return box;
+  },
+  gc60(c, reveal) {
+    const box = el('div', 'pic'), rel = el('div', 'rel'), cv = pix(P.phaseOf(c.seq, 1, 0), { k: 1, layout: 'rows', width: 60, glyph: 'gc' }, 10);
+    rel.style.maxWidth = cv.style.maxWidth; rel.append(cv);
+    if (reveal && c.p === 'stripe-jump') { const m = el('div', 'mark'); m.style.top = Math.floor(c.ans.at / 60) / (c.len / 60) * 100 + '%'; rel.append(m); }
+    box.append(rel, cap(`60 letters a row · ${num(c.len)} letters`));
+    return box;
+  },
+  cuts(c, reveal) {
+    const box = el('div', 'pic');
+    for (let p = 0; p < 3; p++) {
+      const row = el('div', 'cut' + (reveal && c.ans.cut === p ? ' yes' : ''));
+      row.append(el('span', '', `Cut ${p + 1}`), pix(P.phaseOf(c.seq, 3, p), { k: 3, layout: 'rows', width: 50, glyph: 'codon' }, 12));
+      box.append(row);
+    }
+    box.append(cap('50 triplets a row · 600 letters'));
+    return box;
+  },
+  frames(c, reveal) {
+    const box = el('div', 'pic'), cv = el('canvas', 'fr'), out = el('p', 'readout'), wide = el('div', 'wide');
+    const genes = c.ans.genes?.length ? c.ans.genes : c.ans.rna || [];
+    wide.append(cv); box.append(wide, out); hover(cv, out);
+    let cv2, out2;
+    if (reveal && c.p === 'broken-row') { cv2 = el('canvas', 'fr'); out2 = el('p', 'readout'); const w2 = el('div', 'wide'); w2.append(cv2); box.append(cap('The same stretch with TGA read as an amino acid:'), w2, out2); hover(cv2, out2); }
+    box._draw = () => {
+      if (!cv.clientWidth) return;
+      drawFrames(cv, { seq: c.seq, start: reveal ? c.start : 1, genes: reveal ? genes : [] }, STD, reveal, out);
+      if (cv2) drawFrames(cv2, { seq: c.seq, start: c.start, genes }, ['TAA', 'TAG'], true, out2);
+    };
+    return box;
+  },
+  chaos(c) {
+    const box = el('div', 'pic'), g = el('div', 'cgr'), max = Math.max(...c.counts);
+    const cv = pix({ counts: c.counts, max }, { k: 5, layout: 'cgr' }, 9); cv.style.maxWidth = '';
+    g.append(el('span', '', 'C'), cv, el('span', 'r', 'G'), el('span', '', 'A'), el('span', 'r', 'T'));
+    box.append(g, cap('five-letter words · 20,000 letters'));
+    return box;
+  },
+  letters(c, reveal) {
+    const box = el('div', 'pic'), cls = {}; let breaks = null;
+    if (reveal) {
+      const f = CHECK[c.p](c);
+      if (c.p === 'trna') {
+        for (let i = c.ans.f[0]; i < c.ans.f[1]; i++) cls[i] = 'u';
+        for (const [i, j] of f.stem) { cls[i] = 'u st'; cls[j] = 'u st'; }
+        for (let i = f.arm; i < f.arm + 6; i++) cls[i] = 'u arm';
+      } else {
+        const from = c.p === 'gene-start' ? c.ans.start : c.ans.cut;
+        breaks = new Set(); for (let i = 0; i < c.seq.length; i++) if (i < from ? i % 10 === 0 : (i - from) % 3 === 0) breaks.add(i);
+        if (c.p === 'gene-start') { for (let i = 0; i < from; i++) cls[i] = 'dim'; for (let i = c.ans.sd[0]; i < c.ans.sd[1]; i++) cls[i] = 'sd'; for (let i = from; i < from + 3; i++) cls[i] = 'atg'; }
+      }
+    }
+    box.append(lettersOf(c.seq, cls, breaks), cap(`${c.len} letters`));
+    return box;
+  },
+};
+// a card of your own: the loom's view, as saved
+function drawMine(m) {
+  const box = el('div', 'pic');
+  if (m.counts) { box.append(pix({ counts: m.counts, max: Math.max(...m.counts) }, { k: m.view.k, layout: 'cgr' }, Math.max(2, Math.floor(288 / 2 ** m.view.k)))); return box; }
+  if (!m.seq) { box.append(cap(`${num(m.len)} letters is too long to keep a picture of. Open it in the loom to see it.`)); return box; }
+  const v = m.view, ph = P.phaseOf(m.seq, v.k, v.phase || 0);
+  const cols = v.layout === 'cgr' ? 2 ** v.k : (v.layout === 'rows' || v.layout === 'snake') ? v.width : Math.ceil(Math.sqrt(ph.vals.length));
+  box.append(pix(ph, { k: v.k, layout: v.layout, width: v.width, glyph: v.glyph, maxRows: 240 }, Math.max(2, Math.min(10, Math.floor(640 / cols)))));
+  return box;
+}
+function mount(host, box) { host.replaceChildren(box); box._draw?.(); }
+addEventListener('resize', () => document.querySelectorAll('.pic').forEach(b => b._draw?.()));
+
+function keyOf(kind) {
+  const p = el('p', 'key'), sw = (c, t) => `<span><i style="background:${P.rgb(c)}"></i>${t}</span>`;
+  if (kind === 'letters') p.innerHTML = ['A', 'C', 'G', 'T'].map((l, i) => sw(P.LETTER[i], l)).join('');
+  else if (kind === 'codons') p.innerHTML = `<span>water-loving<span class="ramp" style="background:${P.gradient(t => P.mix(P.INK, P.diverge(t), .78))}"></span>oily</span>${sw(P.CREAM, 'stop')}`;
+  else if (kind === 'strands') p.innerHTML = `<span><i style="background:var(--fwd,#338ced)"></i>the strand as written</span><span><i style="background:var(--rev,#e76624)"></i>the opposite strand</span><span><span class="tick"></span>a stop</span>`;
+  else if (kind === 'gc') p.innerHTML = sw(P.ramp(1), 'G or C') + sw(P.ramp(0), 'A or T');
+  else if (kind === 'count') p.innerHTML = `<span>rare<span class="ramp" style="background:${P.gradient(P.ramp)}"></span>common</span>${sw([0, 0, 0], 'never')}`;
+  else return null;
+  return p;
+}
+const primer = d => el('dl', 'primer', `<dt>What you see</dt><dd>${d.what}</dd><dt>Why</dt><dd>${d.why}</dd><dt>Why it matters</dt><dd>${d.matters}</dd>`);
+const PLAYABLE = new Set(['trna', 'gene-start', 'gene-inside', 'stripes', 'clean-cut']); // the examples that make a tune in ../play/
+function fromLine(c) {
+  const p = el('p', 'from'), loom = loomHref(c);
+  p.innerHTML = `<span>From <i>${esc(c.org)}</i>, ${c.acc}:${num(c.start)}–${num(c.start + c.len - 1)}${c.rc ? ', opposite strand' : ''}</span>${loom ? `<a href="${loom}">Open in the loom →</a>` : ''}${PLAYABLE.has(c.p) ? `<a href="../play/#card=${c.id}">Play these letters →</a>` : ''}<a href="${windowHref(c)}">Open in the window →</a>`;
+  return p;
+}
+
+// ---------- today ----------
+function renderToday() {
+  const now = Date.now(), act = active(), due = SRS.queue(act, now).length, learned = Object.keys(PATTERNS).filter(p => store.fam[PATTERNS[p].family]).length + (store.fam.riffs ? RIFFS.length : 0);
+  $('tally').innerHTML = `<li><b>${due}</b><span>due now</span></li><li><b>${learned}<small style="font-size:15px;color:var(--muted)"> of ${TOTAL}</small></b><span>patterns and words in your reviews</span></li><li><b>${mine.length}</b><span>cards of your own</span></li><li><b>${store.day[today()] || 0}</b><span>reviewed today</span></li>`;
+  const acts = $('acts'); acts.replaceChildren();
+  const nf = nextFamily(), b = (label, cls, fn) => { const x = el('button', cls, label); x.type = 'button'; x.onclick = fn; acts.append(x); return x; };
+  if (due) b(`Review ${due} card${due === 1 ? '' : 's'}`, 'primary', () => start('review'));
+  if (nf) b(`${learned ? (nf === WORDS ? 'Learn' : 'Learn the next picture') : 'Start with'}: ${nf.name}`, due ? '' : 'primary', () => openFamily(nf.id));
+  if (learned || mine.length) b('Practise without scheduling', '', () => start('practice'));
+  const nd = SRS.nextDue(act);
+  if (!due && isFinite(nd)) acts.append(el('span', 'say', `Nothing due. The next card comes back in ${SRS.span(nd - now)}.`));
+  if (!learned && !mine.length) acts.append(el('span', 'say', 'Read a picture in the field guide, then add its patterns to your reviews.'));
+}
+
+// ---------- a review ----------
+let ses = null; // { mode, id, last, card, seen, right, shown }
+const stage = $('stage');
+function start(mode) { ses?.rec?.destroy(); ses = { mode, last: null, n: 0 }; stage.hidden = false; nextCard(); stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function nextCard() {
+  const now = Date.now(), act = active();
+  let id;
+  if (ses.mode === 'review') id = SRS.queue(act, now, ses.last)[0];
+  else { const ids = Object.keys(act).filter(i => i !== ses.last || Object.keys(act).length === 1); id = ids[Math.floor(Math.random() * ids.length)]; }
+  if (!id) return finish();
+  ses.rec?.destroy();
+  Object.assign(ses, { id, last: id, shown: false, right: null, card: null, rec: null });
+  if (id.startsWith('mine:')) return frontMine(mine.find(m => 'mine:' + m.id === id));
+  if (id.startsWith('riff:')) return frontRiff(riffOf(id.slice(5)));
+  const [card, seen] = SRS.pick(BY[id], store.st[id]?.seen);
+  ses.card = card; ses.seen = seen;
+  front(card);
+}
+function head(left) {
+  const h = el('div', 'rvhead'), left_ = el('span', 'left', left), n = ses.mode === 'review' ? SRS.queue(active(), Date.now()).length : 0;
+  h.append(left_, el('span', 'right', ses.mode === 'review' ? `${n} due` : 'practice: nothing is scheduled'));
+  return h;
+}
+function front(card) {
+  const fam = FAM[PATTERNS[card.p].family], picHost = el('div');
+  stage.replaceChildren(head(fam.name), el('h2', '', fam.ask), picHost);
+  mount(picHost, DRAW[fam.id](card, false));
+  const k = keyOf(fam.key); if (k) stage.append(k);
+  stage.append(el('p', 'how', fam.how));
+  const ch = el('div', 'choices');
+  choices(fam.id).forEach((c, i) => {
+    const b = el('button', '', `<kbd>${i + 1}</kbd>${c.label}`); b.type = 'button'; b.dataset.i = i;
+    b.onclick = () => answer(card, c, ch, picHost); ch.append(b);
+  });
+  stage.append(ch);
+}
+function answer(card, choice, ch, picHost) {
+  if (ses.shown) return;
+  ses.shown = true; ses.right = isRight(choice, card);
+  const fam = FAM[PATTERNS[card.p].family], def = PATTERNS[card.p], opts = choices(fam.id);
+  [...ch.children].forEach((b, i) => { b.disabled = true; if (isRight(opts[i], card)) { b.dataset.state = 'right'; b.insertAdjacentText('beforeend', ' ✓'); } else if (opts[i] === choice || (opts[i].p === choice.p && opts[i].cut === choice.cut)) { b.dataset.state = 'wrong'; b.insertAdjacentText('beforeend', ' ✗'); } });
+  mount(picHost, DRAW[fam.id](card, true));
+  const back = el('div', 'back'), rightLabel = opts.find(o => isRight(o, card)).label;
+  back.append(el('p', 'verdict ' + (ses.right ? 'ok' : 'no'), ses.right ? `Yes. ${esc(def.name)}.` : `No. This one is: ${esc(def.name)}${fam.id === 'cuts' ? ` (${esc(rightLabel.toLowerCase())})` : ''}.`));
+  back.append(el('p', 'fact', def.fact(card, CHECK[card.p](card))), primer(def), fromLine(card), grades());
+  stage.append(back);
+  back.querySelector('.grades button.primary')?.focus({ preventScroll: true });
+}
+function grades() {
+  const g = el('div', 'grades'), st = store.st[ses.id] || SRS.fresh(Date.now()), pv = SRS.preview(st, Date.now());
+  const b = (grade, label, key, primary) => { const x = el('button', primary ? 'primary' : '', `<span><kbd>${key}</kbd>${label}</span>${ses.mode === 'review' ? `<small>back in ${pv[grade]}</small>` : ''}`); x.type = 'button'; x.dataset.grade = grade; x.onclick = () => grade_(grade); g.append(x); };
+  if (ses.mode !== 'review') { const x = el('button', 'primary', 'Next'); x.type = 'button'; x.dataset.grade = 'good'; x.onclick = () => grade_('good'); g.append(x); return g; }
+  if (ses.right === false) { b('again', 'Next', '␣', true); g.append(el('span', 'say', ses.id.startsWith('riff:') ? 'A miss comes back within a minute.' : 'A miss comes back within a minute, with a different example.')); return g; }
+  b('again', 'Again', '1'); b('hard', 'Hard', '2'); b('good', 'Good', '3', true); b('easy', 'Easy', '4');
+  return g;
+}
+function grade_(g) {
+  if (!ses || !ses.shown) return;
+  if (ses.mode === 'review') {
+    const now = Date.now(), st = store.st[ses.id] || SRS.fresh(now);
+    store.st[ses.id] = { ...SRS.next(st, g, now), seen: ses.seen || st.seen || [] };
+    store.day[today()] = (store.day[today()] || 0) + 1;
+    for (const d of Object.keys(store.day).sort().slice(0, -60)) delete store.day[d];
+    save();
+  }
+  ses.n++; renderToday(); refreshGuideStatus(); nextCard();
+}
+function frontMine(m) {
+  const picHost = el('div');
+  stage.replaceChildren(head('Your own card'), el('h2', '', esc(m.title || 'What did you see here?')), picHost);
+  mount(picHost, drawMine(m));
+  const ch = el('div', 'choices'), b = el('button', 'primary', 'Show what I wrote'); b.type = 'button'; ch.append(b); stage.append(ch);
+  b.onclick = () => {
+    if (ses.shown) return; ses.shown = true; ses.right = null; b.disabled = true;
+    const back = el('div', 'back');
+    back.append(el('p', 'note', esc(m.note || 'No note.')), mineFrom(m), grades());
+    stage.append(back);
+  };
+  b.focus({ preventScroll: true });
+}
+const mineHref = m => `../loom/#acc=${encodeURIComponent(m.acc)}&start=${m.start}&len=${m.len}&k=${m.view.k}&ph=${m.view.phase || 0}&lay=${m.view.layout}&w=${m.view.width}&as=${m.view.glyph}${m.rc ? '&rc=1' : ''}`;
+function mineFrom(m) { return el('p', 'from', `<span>${esc(m.org || m.acc)}, ${esc(m.acc)}:${num(m.start)}–${num(m.start + m.len - 1)}</span><a href="${mineHref(m)}">Open in the loom →</a>`); }
+// a word played from memory: four keys, no letters shown
+const spelled = r => (r.play ? `${r.play} or ${r.play.slice(0, 4)}A${r.play.slice(5)}` : r.seq);
+const wordPrimer = r => el('dl', 'primer', `<dt>What</dt><dd>${r.what}</dd><dt>Why</dt><dd>${r.why}</dd><dt>Why it matters</dt><dd>${r.matters}</dd>`);
+function hear(r) { const t0 = synth.now() + 0.05; [...played(r)].forEach((ch, i) => { if (ch !== ' ') synth.tone(ch, t0 + i * 0.3); }); }
+function frontRiff(r) {
+  const host = el('div');
+  stage.replaceChildren(head('By letter'), el('h2', '', `Play it from memory: ${esc(r.name)}`), el('p', 'how', `${esc(r.cue)} Keys <b>Q W O P</b>, the letters themselves, or tap.`), host);
+  ses.rec = recall(host, r, synth, res => {
+    ses.shown = true; ses.right = res.pass;
+    const back = el('div', 'back');
+    back.append(el('p', 'verdict ' + (res.pass ? 'ok' : 'no'), res.pass ? `Yes. ${spelled(r)}.` : `${res.right} of ${res.total}. It is ${spelled(r)}.`), wordPrimer(r), el('p', 'from', `<a href="../play/#riff=${r.id}">Play it along, letters falling →</a>`), grades());
+    stage.append(back); back.querySelector('.grades button.primary')?.focus({ preventScroll: true });
+  }, tint);
+}
+function finish() {
+  const n = ses.n, nd = SRS.nextDue(active()), nf = nextFamily();
+  stage.replaceChildren(el('h2', '', n ? `Done: ${n} card${n === 1 ? '' : 's'}.` : 'Nothing is due.'));
+  stage.append(el('p', 'how', isFinite(nd) ? `The next one comes back in ${SRS.span(Math.max(0, nd - Date.now()))}. Come back then: the spacing only works if you let the time pass.` : 'Add a picture from the field guide to have something to review.'));
+  const acts = el('div', 'acts'), b = (label, fn, cls = '') => { const x = el('button', cls, label); x.type = 'button'; x.onclick = fn; acts.append(x); };
+  if (nf) b(`Learn the next picture: ${nf.name}`, () => openFamily(nf.id), 'primary');
+  if (Object.keys(active()).length) b('Practise without scheduling', () => start('practice'));
+  b('Close', () => { stage.hidden = true; ses?.rec?.destroy(); ses = null; });
+  stage.append(acts); ses.rec?.destroy(); Object.assign(ses, { shown: false, id: null, card: null, rec: null });
+}
+addEventListener('keydown', e => {
+  if (!ses || stage.hidden || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (!ses.shown) {
+    const b = stage.querySelector(`.choices button[data-i="${+e.key - 1}"]`) || ((e.key === ' ' || e.key === 'Enter') && e.target.tagName !== 'BUTTON' && stage.querySelector('.choices button.primary'));
+    if (b) { e.preventDefault(); b.click(); }
+    return;
+  }
+  const g = { 1: 'again', 2: 'hard', 3: 'good', 4: 'easy' }[e.key];
+  const btn = g ? stage.querySelector(`.grades button[data-grade="${g}"]`) : ((e.key === ' ' || e.key === 'Enter') && e.target.tagName !== 'BUTTON' ? stage.querySelector('.grades button.primary') : null);
+  if (btn) { e.preventDefault(); btn.click(); }
+});
+
+// ---------- the field guide ----------
+const shownEx = {}; // pattern → index of the example on show
+function buildGuide() {
+  const host = $('families'); host.replaceChildren();
+  for (const fam of FAMILIES) {
+    const d = el('details', 'fam'); d.id = 'f-' + fam.id;
+    const ids = patternsOf(fam.id);
+    d.append(el('summary', '', `<h3>${fam.name}</h3><span class="names">${ids.map(p => PATTERNS[p].name).join(' · ')}</span><span class="chip" data-chip="${fam.id}"></span>`));
+    const body = el('div', 'fambody'); d.append(body);
+    d._fill = () => { if (!body.childElementCount) fillFamily(fam, body); };
+    d.addEventListener('toggle', () => { if (!d.open) return; d._fill(); body.querySelectorAll('.pic').forEach(b => b._draw?.()); });
+    host.append(d);
+  }
+  const d = el('details', 'fam'); d.id = 'f-riffs';
+  d.append(el('summary', '', `<h3>${WORDS.name}</h3><span class="names">${RIFFS.map(r => esc(r.name)).join(' · ')}</span><span class="chip" data-chip="riffs"></span>`));
+  const body = el('div', 'fambody'); d.append(body);
+  d._fill = () => { if (!body.childElementCount) fillWords(body); };
+  d.addEventListener('toggle', () => { if (d.open) d._fill(); });
+  host.append(d);
+  refreshGuideStatus();
+}
+function fillWords(body) {
+  body.append(el('p', 'how', 'Not a picture: short words that mean something wherever they turn up, learned by hand and ear. In a review you are given the name and <b>play the letters from memory</b> on four keys. Each letter is a note, so each word is a tune. Learn them first in <a href="../play/">the playing game</a>, where the letters fall and you play along.'));
+  const pats = el('div', 'pats'); body.append(pats);
+  for (const r of RIFFS) {
+    const art = el('article', 'pat'); art.id = 'p-riff-' + r.id;
+    const txt = el('div', 'txt'), ex = el('div', 'ex');
+    txt.append(el('h4', '', esc(r.name)), wordPrimer(r), el('p', 'sched')); txt.querySelector('.sched').dataset.sched = 'riff:' + r.id;
+    const hearB = el('button', '', 'Hear it'); hearB.type = 'button'; hearB.onclick = () => hear(r);
+    const row = el('div', 'acts'); row.append(hearB, el('a', '', 'Play it along →')); row.lastChild.href = `../play/#riff=${r.id}`; row.lastChild.style.fontSize = '13px';
+    ex.append(el('p', 'letters', r.play ? `${r.play} <span class="dim">or</span> ${r.play.slice(0, 4)}A${r.play.slice(5)}` : r.seq), row);
+    art.append(txt, ex); pats.append(art);
+  }
+  const foot = el('div', 'famfoot'); foot.dataset.foot = 'riffs'; body.append(foot);
+  refreshGuideStatus();
+}
+function fillFamily(fam, body) {
+  body.append(el('p', 'how', fam.how));
+  const k = keyOf(fam.key); if (k) body.append(k);
+  const pats = el('div', 'pats'); body.append(pats);
+  for (const p of patternsOf(fam.id)) {
+    const def = PATTERNS[p], art = el('article', 'pat' + (fam.id === 'frames' ? ' widepic' : '')); art.id = 'p-' + p;
+    const ex = el('div', 'ex'), txt = el('div', 'txt'), picHost = el('div'), fact = el('p', 'fact'), from = el('div');
+    const more = el('button', '', 'Another example'); more.type = 'button';
+    const show = () => { const c = BY[p][shownEx[p] % BY[p].length]; mount(picHost, DRAW[fam.id](c, true)); fact.innerHTML = def.fact(c, CHECK[p](c)); from.replaceChildren(fromLine(c)); };
+    shownEx[p] ??= 0; more.onclick = () => { shownEx[p]++; show(); };
+    const row = el('div', 'acts'); row.append(more, el('span', 'say', `${BY[p].length} examples`));
+    ex.append(picHost, fact, from, row);
+    txt.append(el('h4', '', def.name), primer(def), el('p', 'sched'));
+    txt.querySelector('.sched').dataset.sched = p;
+    art.append(txt, ex); pats.append(art); show();
+  }
+  const foot = el('div', 'famfoot'); foot.dataset.foot = fam.id; body.append(foot);
+  refreshGuideStatus();
+}
+function refreshGuideStatus() {
+  const now = Date.now();
+  for (const fam of [...FAMILIES, WORDS]) {
+    const on = !!store.fam[fam.id], chip = document.querySelector(`[data-chip="${fam.id}"]`), foot = document.querySelector(`[data-foot="${fam.id}"]`), n = idsOf(fam.id).length;
+    if (chip) { chip.textContent = on ? 'in your reviews' : 'not started'; chip.classList.toggle('on', on); }
+    if (foot) {
+      foot.replaceChildren();
+      const b = el('button', on ? '' : 'primary', on ? 'Take these out of my reviews' : `Add these ${n} ${fam === WORDS ? 'words' : 'patterns'} to my reviews`); b.type = 'button';
+      b.onclick = () => (on ? dropFamily(fam.id) : addFamily(fam.id));
+      foot.append(b, el('span', 'say', on ? 'Their schedule is kept if you add them back.' : 'They come up at once, then a day later, then further apart.'));
+    }
+  }
+  document.querySelectorAll('[data-sched]').forEach(e => {
+    const s = store.st[e.dataset.sched], on = store.fam[famOf(e.dataset.sched)];
+    e.textContent = !on || !s ? '' : s.reps ? `Reviewed ${s.reps} time${s.reps === 1 ? '' : 's'}${s.lapses ? `, forgotten ${s.lapses}` : ''} · ${s.due <= now ? 'due now' : 'back in ' + SRS.span(s.due - now)}` : 'In your reviews · not seen yet';
+  });
+}
+function addFamily(id) {
+  const now = Date.now();
+  store.fam[id] = now;
+  for (const p of idsOf(id)) store.st[p] ??= { ...SRS.fresh(now), due: now - Math.random() * 1000 }; // shuffled, so the first round is not in the guide's order
+  save(); renderToday(); refreshGuideStatus(); start('review');
+}
+function dropFamily(id) { delete store.fam[id]; save(); renderToday(); refreshGuideStatus(); }
+function openFamily(id) {
+  const d = $('f-' + id); d.open = true; d._fill(); d.querySelectorAll('.pic').forEach(b => b._draw?.());
+  d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ---------- your own cards ----------
+function renderMine() {
+  const host = $('minelist'); host.replaceChildren();
+  if (!mine.length) { host.append(el('p', 'empty', 'None yet.')); return; }
+  const now = Date.now();
+  for (const m of mine) {
+    const c = el('div', 'panel mcard'), s = store.st['mine:' + m.id];
+    c.append(el('h4', '', esc(m.title || 'Untitled view')), drawMine(m), el('p', '', esc(m.note || '')), mineFrom(m));
+    c.append(el('p', '', s && s.reps ? (s.due <= now ? 'Due now' : `Back in ${SRS.span(s.due - now)}`) : 'Not reviewed yet'));
+    const del = el('button', '', 'Delete'); del.type = 'button'; del.style.justifySelf = 'start';
+    del.onclick = () => { if (!confirm('Delete this card?')) return; mine = mine.filter(x => x.id !== m.id); try { localStorage.setItem(MINE, JSON.stringify(mine)); } catch { /* ignore */ } syncMine(); save(); renderMine(); renderToday(); };
+    c.append(del); host.append(c);
+  }
+}
+
+$('reset').onclick = () => { if (!confirm('Forget which patterns you have added and when each is due? Your own cards are kept.')) return; store = { fam: {}, st: {}, day: {} }; syncMine(); save(); stage.hidden = true; ses?.rec?.destroy(); ses = null; renderToday(); refreshGuideStatus(); renderMine(); };
+$('src').innerHTML = `${deck.cards.length} stretches of real sequence from ${deck.genomes.length} of NCBI's public reference genomes, bacteria and archaea, cut by a fixed recipe. NCBI's annotation proposes each one and <b>arithmetic on its letters decides</b>: an example is kept only if its pattern can be measured in it, and the numbers on the back of a card are measured again in your browser. Nothing is fetched while you review.`;
+
+buildGuide(); renderMine(); renderToday();
+// deep links: #guide, #mine, #f-<picture>, #p-<pattern>
+function follow() {
+  const h = location.hash.slice(1);
+  if (h.startsWith('p-') && PATTERNS[h.slice(2)]) { const d = $('f-' + PATTERNS[h.slice(2)].family); d.open = true; d._fill(); d.querySelectorAll('.pic').forEach(b => b._draw?.()); requestAnimationFrame(() => $(h)?.scrollIntoView({ block: 'start' })); }
+  else if (h.startsWith('f-') && (FAM[h.slice(2)] || h === 'f-riffs')) openFamily(h.slice(2));
+  else if (!h) { const nf = nextFamily(); if (nf && !Object.keys(store.fam).length) $('f-' + nf.id).open = true; }
+}
+follow(); addEventListener('hashchange', follow);
+setInterval(() => { if (!ses || stage.hidden) renderToday(); }, 30000);
+window.cards = { get store() { return store; }, get ses() { return ses; }, deck, BY, start, SRS };
+</script>
+</body>
+</html>

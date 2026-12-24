@@ -1,0 +1,113 @@
+// Ancestown's heartbeat, swimming and light. One tick is at most 1/90 s.
+// The host provides time modulo 14 and the sine waves of the moving animal.
+// Scalar code only. No heap, system calls, SIMD, or platform math library.
+#![targets("x86_64-linux")]
+
+fn clamp(x: f32) -> f32 {
+    if x < 0.0 { 0.0 } else if x > 1.0 { 1.0 } else { x }
+}
+
+fn phase(t: f32, z: f32) -> f32 {
+    let p = t + 6.0 - z * 0.104;
+    if p >= 14.0 { p - 14.0 } else { p }
+}
+
+fn bell(x: f32) -> f32 {
+    1.0 / (1.0 + x * x * x * x)
+}
+
+fn pressure(p: f32) -> f32 {
+    bell((p - 10.85) / 1.07)
+}
+
+fn exposure(z: f32) -> f32 {
+    let f = clamp((-z - 2.8) / 5.2);
+    0.035 + 0.965 * f * f * (3.0 - 2.0 * f)
+}
+
+fn required(z: f32, squeeze: f32) -> f32 {
+    0.49 + 0.64 * clamp(squeeze) * clamp((z + 57.0) / 5.0)
+}
+
+fn across(s: f32, tail: f32, eddy: f32, wave: f32, squeeze: f32) -> f32 {
+    s * (0.36 * tail + 0.37 * eddy + 1.7 * squeeze * wave)
+}
+
+fn vertical(s: f32, dive: f32, wave: f32, eddy: f32, squeeze: f32) -> f32 {
+    s * (0.30 * dive + 0.21 * eddy + 0.68 * squeeze * wave)
+}
+
+fn surge(s: f32, tail: f32, p: f32, squeeze: f32) -> f32 {
+    let draw = bell((p - 8.7) / 0.69);
+    s * (0.42 + 0.25 * tail + 8.25 * squeeze - 1.24 * draw)
+}
+
+fn velocity(speed: f32, current: f32, thrust: f32, brace: f32, dt: f32) -> f32 {
+    let target = current * (1.0 - 0.85 * brace) + thrust * 4.8 * (1.0 - 0.78 * brace);
+    let drag = 2.18 + brace * 5.6;
+    speed + (target - speed) * clamp(dt * drag)
+}
+
+fn light(balance: f32, food: f32, cost: f32, dt: f32) -> f32 {
+    let income = if balance < 20.0 { 1.8 } else { 0.18 };
+    let after = balance + income * dt + food - cost;
+    if after < 0.0 { 0.0 } else if after > 100.0 { 100.0 } else { after }
+}
+
+// The net catches food as well as algae. One catch feeds one bed.
+// The inherited lamps pulse with the whale. A swimmer may lend light
+// for a faster harvest. These units are fictional.
+fn radiance(broods: f32, pulse: f32, shine: f32) -> f32 {
+    (1.0 + 0.32 * broods) * (1.0 + 0.23 * pulse) + 3.0 * shine
+}
+
+fn bloom(size: f32, glow: f32, dt: f32) -> f32 {
+    clamp(size + glow * dt / 15.0)
+}
+
+// Downstream velocity in fractions of the fishing screen per second.
+fn drift(flow: f32, weight: f32) -> f32 {
+    (0.23 + 0.22 * clamp((flow + 1.0) / 10.0)) * weight
+}
+
+// The main channel runs left to right. A squeeze takes 0.12 s per body
+// length to travel downstream. The host passes x in [-56, 86].
+fn lumen_phase(t: f32, x: f32) -> f32 {
+    let p = t + 6.0 - x * 0.12;
+    if p < 0.0 { p + 14.0 } else if p >= 14.0 { p - 14.0 } else { p }
+}
+
+// Friction near the lining and the blind sac shelter a returning swimmer.
+// The withdrawal before a wave briefly reverses the centre stream.
+fn convey(p: f32, radial: f32, shelter: f32) -> f32 {
+    let r = clamp(radial);
+    let draw = bell((p - 8.7) / 0.72);
+    let current = 1.38 + 8.72 * pressure(p) - 2.35 * draw;
+    current * (1.0 - 0.91 * r * r) * (1.0 - 0.97 * clamp(shelter))
+}
+
+fn pinch(p: f32, radius: f32) -> f32 {
+    0.32 * radius * pressure(p)
+}
+
+// Native smoke checks. Distinct failures have distinct exit statuses.
+fn main() -> u8 {
+    let peak = pressure(10.85);
+    if peak != 1.0 { return 1; }
+    if phase(12.0, 0.0) != 4.0 { return 2; }
+    if exposure(1.0) >= 0.04 { return 3; }
+    if required(-25.0, peak) > 1.131 { return 4; }
+    if across(1.0, 0.0, 0.0, 1.0, peak) != 1.7 { return 5; }
+    if vertical(1.0, 0.0, 1.0, 0.0, peak) != 0.68 { return 6; }
+    if surge(1.0, 0.0, 10.85, peak) < 8.0 { return 7; }
+    if velocity(0.0, 1.0, 0.0, 1.0, 0.01) > 0.02 { return 8; }
+    if light(72.0, 0.0, 24.0, 0.0) != 48.0 { return 9; }
+    if radiance(0.0, 0.0, 1.0) != 4.0 { return 10; }
+    if bloom(0.5, 1.0, 15.0) != 1.0 { return 11; }
+    if drift(8.0, 1.0) < 0.4 { return 12; }
+    if lumen_phase(0.0, 75.0) != 11.0 { return 13; }
+    if convey(10.85, 0.0, 0.0) < 9.9 { return 14; }
+    if convey(10.85, 1.0, 0.0) > 1.0 { return 15; }
+    if pinch(10.85, 8.0) < 2.55 { return 16; }
+    0
+}

@@ -1,0 +1,4 @@
+trimesh==5.2.5
+fast-simplification==0.2.0
+numpy==2.5.5
+scipy==1.17.0

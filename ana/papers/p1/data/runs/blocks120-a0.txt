@@ -1,0 +1,18 @@
+| design | centres | load | demand /h | completed /h | trip | cars on the road | change a minute | verdict |
+|---|---|---|---|---|---|---|---|---|
+| six-way, lights | 1 | ×1 | 4860 | 4605 | 214 s | 286 | +4 | steady |
+| six-way, lights | 1 | ×1.5 | 7290 | 7395 | 216 s | 429 | -4 | steady |
+| six-way, lights | 4 | ×1 | 4860 | 4635 | 206 s | 287 | +2 | steady |
+| six-way, lights | 4 | ×1.5 | 7290 | 7500 | 214 s | 429 | -5 | steady |
+| woodpile, lights | 1 | ×1 | 4860 | 4815 | 203 s | 278 | +2 | steady |
+| woodpile, lights | 1 | ×1.5 | 7290 | 7215 | 209 s | 405 | -3 | steady |
+| woodpile, lights | 4 | ×1 | 4860 | 4950 | 195 s | 250 | -1 | steady |
+| woodpile, lights | 4 | ×1.5 | 7290 | 7290 | 201 s | 431 | +6 | steady |
+| crown | 1 | ×1 | 4860 | 4935 | 101 s | 131 | -1 | steady |
+| crown | 1 | ×1.5 | 7290 | 7440 | 116 s | 248 | -1 | steady |
+| crown | 4 | ×1 | 4860 | 4980 | 100 s | 136 | -1 | steady |
+| crown | 4 | ×1.5 | 7290 | 7875 | 113 s | 206 | -12 | steady |
+| gap rings | 1 | ×1 | 4860 | 5355 | 104 s | 150 | -4 | steady |
+| gap rings | 1 | ×1.5 | 7290 | 7290 | 113 s | 214 | -0 | steady |
+| gap rings | 4 | ×1 | 4860 | 4815 | 95 s | 131 | +1 | steady |
+| gap rings | 4 | ×1.5 | 7290 | 7785 | 108 s | 229 | -2 | steady |

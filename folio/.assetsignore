@@ -1,0 +1,8 @@
+.assetsignore
+.gitignore
+.wrangler/
+node_modules/
+CLAUDE.md
+*.selftest.mjs
+package*.json
+wrangler.jsonc

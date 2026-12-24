@@ -266,11 +266,14 @@ summary.health = health ? { checked: health.checked, probed: health.probed, dead
 // --- this week: surfaces git touched in the last seven days -------------------
 const weekAgo = new Date(today - 7 * 864e5).toISOString().slice(0, 10);
 const surfaceDoor = {};
-for (const m of flat) if (m.s && !surfaceDoor[m.s]) surfaceDoor[m.s] = m.id;
+const hostBySurface = Object.fromEntries(registry.surfaces.map(s => [s.surface, s.endpoint]));
+// Prefer the actual home page even when a different hub lists one of its pages first.
+for (const m of flat) if (m.s && (!surfaceDoor[m.s] || m.id === hostBySurface[m.s])) surfaceDoor[m.s] = m.id;
 for (const r of rows) if (r.s && (!surfaceDoor[r.s] || r.p)) surfaceDoor[r.s] = surfaceDoor[r.s] || r.id;
 const thisWeek = stats.surfaces
   .filter((s) => s.last >= weekAgo && s.url)
-  .sort((a, b) => b.last.localeCompare(a.last) || b.total - a.total)
+  // Many surfaces land on the same day in an integration. Show new arrivals first.
+  .sort((a, b) => b.last.localeCompare(a.last) || (b.first || '').localeCompare(a.first || '') || b.total - a.total)
   .map((s) => ({ surface: s.surface, last: s.last, total: s.total, agent: s.agent, url: s.url, door: surfaceDoor[s.surface] || '' }));
 summary.thisWeek = thisWeek.length;
 

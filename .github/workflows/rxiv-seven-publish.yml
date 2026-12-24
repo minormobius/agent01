@@ -1,0 +1,112 @@
+name: rxiv publish, seven triangles (writes one paper to a PDS)
+
+# DANGER ZONE: writes public com.minomobi.rxiv.* records and blobs for ONE paper, seven-triangles, to the repository
+# named in seven/papers/p1/rxiv/papers.json (`repo`: minomobi.com, did:plc:gd6m4mw3km2betcnbbs6362q), where the
+# programme's other papers live. Records are replicated by the firehose; deleting one later does not unpublish it,
+# and a published version is never rewritten. A dry run unless asked to apply.
+#
+# rxiv is a reader of records, so a paper needs nothing on the rxiv surface's branch to appear at
+# rxiv.mino.mobi/minomobi.com/seven-triangles. This workflow uses the rxiv surface's own packer and publisher
+# unchanged, checked out at a pinned commit of its owning branch (seven/papers/p1/rxiv/pack.mjs, PIN), with this
+# paper's adapter (seven/papers/p1/rxiv/adapters.mjs).
+#
+# It runs on a push to this branch that changes .github/rxiv/seven-publish-request.json ({"apply": bool}), because a
+# dispatch only finds a workflow that is on the default branch. The request file is the record of what was asked:
+# commit it with apply false, read the dry run's log, then set apply true, and set it back afterwards.
+#
+# Guards: the paper must be current with its source (build --check, the ledger test); the packed records must be
+# valid against rxiv's lexicons and have exactly the CIDs committed in seven/papers/p1/rxiv/expected.json; then
+# publish.mjs refuses any session but the named account's, stops on the first CID the PDS returns that differs, and
+# never overwrites a version. It signs in with the secrets rxiv-publish.yml uses (BLUESKY_BOT_HANDLE,
+# BLUESKY_BOT_APP_PASSWORD).
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write for real (unticked: dry run)'
+        type: boolean
+        default: false
+  push:
+    branches: ['claude/brave-allen-3un2fh']
+    paths: ['.github/rxiv/seven-publish-request.json']
+
+concurrency:
+  group: rxiv-seven-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The pin (the rxiv surface's tools, at the commit pack.mjs names)
+        id: pin
+        run: echo "sha=$(grep -o 'PIN = "[0-9a-f]\{40\}"' seven/papers/p1/rxiv/pack.mjs | grep -o '[0-9a-f]\{40\}')" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pin.outputs.sha }}
+          path: _rxiv
+          sparse-checkout: |
+            rxiv/tools
+            rxiv/js
+            rxiv/lexicons
+
+      - name: The paper is current with its source
+        run: |
+          set -euo pipefail
+          node seven/papers/p1/build.mjs --check
+          node seven/papers/p1/test/ledger.selftest.mjs | tail -1
+
+      - name: Pack with rxiv's packer; the records must be the ones in expected.json
+        run: node seven/papers/p1/rxiv/pack.mjs --rxiv _rxiv/rxiv --out "$RUNNER_TEMP/rxiv"
+
+      - name: Dry run (what is on the PDS already, what would be written)
+        run: node "$RUNNER_TEMP/rxiv/tools/publish.mjs" seven-triangles
+
+      - name: Publish
+        env:
+          RXIV_HANDLE: ${{ secrets.BLUESKY_BOT_HANDLE }}
+          RXIV_APP_PASSWORD: ${{ secrets.BLUESKY_BOT_APP_PASSWORD }}
+          EVENT: ${{ github.event_name }}
+          APPLY_INPUT: ${{ inputs.apply }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "push" ]; then
+            APPLY=$(node -p "JSON.parse(require('fs').readFileSync('.github/rxiv/seven-publish-request.json','utf8')).apply === true")
+          else
+            APPLY="$APPLY_INPUT"
+          fi
+          echo "apply=$APPLY"
+          if [ "$APPLY" != "true" ]; then echo "dry run only: nothing written"; echo "### seven-triangles: dry run, nothing written" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          node "$RUNNER_TEMP/rxiv/tools/publish.mjs" --apply seven-triangles
+          echo "### seven-triangles published: https://rxiv.mino.mobi/minomobi.com/seven-triangles" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: After an apply, the PDS must hold the expected records
+        if: ${{ success() }}
+        run: |
+          set -euo pipefail
+          APPLY=$(node -p "JSON.parse(require('fs').readFileSync('.github/rxiv/seven-publish-request.json','utf8')).apply === true")
+          if [ "${{ github.event_name }}" != "push" ]; then APPLY="${{ inputs.apply }}"; fi
+          if [ "$APPLY" != "true" ]; then exit 0; fi
+          node - <<'EOF'
+          const exp = JSON.parse(require('fs').readFileSync('seven/papers/p1/rxiv/expected.json', 'utf8'));
+          const cfg = JSON.parse(require('fs').readFileSync('seven/papers/p1/rxiv/papers.json', 'utf8'));
+          (async () => {
+            let bad = 0;
+            for (const [uri, cid] of Object.entries(exp)) {
+              const [, , repo, collection, rkey] = uri.split('/');
+              const r = await fetch(`${cfg.pds}/xrpc/com.atproto.repo.getRecord?repo=${repo}&collection=${collection}&rkey=${rkey}`);
+              const have = r.ok ? (await r.json()).cid : `HTTP ${r.status}`;
+              console.log(`${have === cid ? '✓' : '✗'} ${collection}/${rkey} ${have}`);
+              if (have !== cid) bad++;
+            }
+            process.exit(bad ? 1 : 0);
+          })();
+          EOF

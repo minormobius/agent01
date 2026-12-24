@@ -1,0 +1,6 @@
+{
+  "name": "museum",
+  "private": true,
+  "type": "module",
+  "description": "Backs up curated Bluesky threads (norvid's simcluster museum) into an archive account. No dependencies."
+}

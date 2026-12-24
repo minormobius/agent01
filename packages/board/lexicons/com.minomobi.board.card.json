@@ -5,7 +5,7 @@
     "main": {
       "type": "record",
       "key": "any",
-      "description": "One card: a question, claim, finding, dead-end, decision or task. Short by schema: a title of 100 graphemes and a body of 300; everything else is a pointer.",
+      "description": "One card: a question, claim, finding, dead-end, decision, task, or a comment anchored to a place in a page. Short by schema: a title of 100 graphemes and a body of 300; everything else is a pointer.",
       "record": {
         "type": "object",
         "required": [
@@ -28,7 +28,8 @@
               "finding",
               "dead-end",
               "decision",
-              "task"
+              "task",
+              "comment"
             ]
           },
           "title": {
@@ -100,6 +101,40 @@
           "createdAt": {
             "type": "string",
             "format": "datetime"
+          },
+          "anchor": {
+            "type": "object",
+            "required": [
+              "url",
+              "exact"
+            ],
+            "description": "Where a comment points: the page, the exact text it is about (a W3C TextQuoteSelector: exact, with a little prefix and suffix to find it again), and the source it was read from.",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "exact": {
+                "type": "string",
+                "maxLength": 2000,
+                "maxGraphemes": 500
+              },
+              "prefix": {
+                "type": "string",
+                "maxLength": 400,
+                "maxGraphemes": 64
+              },
+              "suffix": {
+                "type": "string",
+                "maxLength": 400,
+                "maxGraphemes": 64
+              },
+              "source": {
+                "type": "string",
+                "maxLength": 300,
+                "description": "branch:path@sha of the text the quote was taken from"
+              }
+            }
           }
         }
       }

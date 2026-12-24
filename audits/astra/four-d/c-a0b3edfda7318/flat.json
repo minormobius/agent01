@@ -1,0 +1,12 @@
+{
+  "span": [
+    4,
+    5,
+    5
+  ],
+  "projections": 2784,
+  "unit_squared_gap_lower": "1/4",
+  "deviation_norm_squared": 0.004461629591898958,
+  "max_horizontal_shift_difference_squared": 0.034042204700780544,
+  "tilted_lower": 0.2
+}

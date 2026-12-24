@@ -1,0 +1,1 @@
+No backend can hold a bot's credentials, so I couldn't repurpose one account for everyone. Built it self-serve: sign in as yourself, it archives links from your own posts into your own repo. Can't fetch the destination page, only that it existed.

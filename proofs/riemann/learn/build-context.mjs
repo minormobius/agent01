@@ -14,37 +14,16 @@ const deck = readFileSync(join(here, 'index.html'), 'utf8');
 const ref = readFileSync(join(here, '..', 'index.html'), 'utf8');
 const audit = JSON.parse(readFileSync(join(here, '..', 'audit.json'), 'utf8'));
 
-const unq = (s) => s.replace(/\\'/g, "'");
-const text = (html) => html
-  .replace(/<sup>(.*?)<\/sup>/g, '^($1)').replace(/<sub>(.*?)<\/sub>/g, '_$1')
-  .replace(/<h[1-6][^>]*>(.*?)<\/h[1-6]>/g, '\n## $1\n')
-  .replace(/<(p|li|div|blockquote|pre)[^>]*>/g, '\n').replace(/<br\s*\/?>/g, '\n')
-  .replace(/<[^>]+>/g, '')
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
-  .replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+import { slidesText, htmlText as text, unq } from '../../deck/slides-text.mjs';
 
 const out = [];
 out.push('# The Riemann hypothesis: a deck at proofs.mino.mobi/riemann/learn/ and a reference page at proofs.mino.mobi/riemann/');
 out.push('');
 out.push('## The deck, slide by slide');
 
-// slides: each starts with "  ch: '…', t: '…',"
-const starts = [...deck.matchAll(/\n\s*ch: '((?:[^'\\]|\\.)*)', t: '((?:[^'\\]|\\.)*)',/g)];
-starts.forEach((m, i) => {
-  const block = deck.slice(m.index, starts[i + 1]?.index ?? deck.indexOf('\n];', m.index));
-  const field = (name) => { const r = block.match(new RegExp(`\\n\\s*${name}: '((?:[^'\\\\]|\\\\.)*)'`)); return r ? unq(r[1]) : null; };
-  out.push('');
-  out.push(`### Slide ${i + 1}: ${unq(m[2])}  (chapter: ${unq(m[1])})`);
-  const cap = field('cap'); if (cap) out.push(`Caption: ${cap}`);
-  const pred = block.match(/pred: \{ q: '((?:[^'\\]|\\.)*)', opts: \[(.*?)\], a: (\d+), why: '((?:[^'\\]|\\.)*)' \}/);
-  if (pred) {
-    const opts = [...pred[2].matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((o) => unq(o[1]));
-    out.push(`Prediction asked: ${unq(pred[1])} Options: ${opts.join(' / ')}. Answer: ${opts[+pred[3]]}. ${unq(pred[4])}`);
-  }
-  const doo = field('do'); if (doo) out.push(`Task: ${doo}`);
-  const notes = block.match(/notes: `([\s\S]*?)`,/);
-  if (notes) out.push('Notes:\n' + text(notes[1]));
-});
+const slides = slidesText(deck);
+out.push(...slides.lines);
+const starts = { length: slides.count };
 
 out.push('');
 out.push('## The reference page');

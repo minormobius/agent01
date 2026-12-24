@@ -1,0 +1,40 @@
+// Positions are relative to the geographic upper left pixel edge in degrees.
+// The host handles transcendental functions and checks each raster's mask.
+#![targets("x86_64-linux")]
+
+fn clamp(x: f32) -> f32 {
+    if x < 0.0 { 0.0 } else if x > 1.0 { 1.0 } else { x }
+}
+
+fn column(east: f32, west: f32, step: f32) -> f32 {
+    (east - west) / step
+}
+
+fn row(lat: f32, north: f32, step: f32) -> f32 {
+    (north - lat) / step
+}
+
+// Each stereo model has its own vertical datum and color range.
+fn ramp(height: f32, low: f32, high: f32) -> f32 {
+    clamp((height - low) / (high - low))
+}
+
+// Half-angle sines and latitude cosines supplied by the host.
+fn haversine(dlat: f32, dlon: f32, c1: f32, c2: f32) -> f32 {
+    clamp(dlat * dlat + c1 * c2 * dlon * dlon)
+}
+
+// IAU 2015 sphere used in the USGS terrain products.
+fn kilometers(angle: f32) -> f32 {
+    1560.8 * angle
+}
+
+fn main() -> u8 {
+    if column(120.5, 120.0, 0.25) != 2.0 { return 1; }
+    if row(-15.0, -12.0, 0.5) != 6.0 { return 2; }
+    if ramp(-10.0, -20.0, 0.0) != 0.5 { return 3; }
+    if ramp(40.0, -20.0, 0.0) != 1.0 { return 4; }
+    if haversine(0.5, 0.5, 0.5, 1.0) != 0.375 { return 5; }
+    if kilometers(1.0) != 1560.8 { return 6; }
+    0
+}

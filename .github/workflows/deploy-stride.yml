@@ -1,0 +1,64 @@
+name: Deploy stride (G1 gait lab)
+
+on:
+  push:
+    branches: ['claude/stride-g1']
+    paths:
+      - 'stride/**'
+      - '.github/workflows/deploy-stride.yml'
+      - 'scripts/route-dns.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-stride
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: stride
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check the simulation and reference trials
+        run: node experiment.mjs
+      - name: Install Wrangler
+        run: npm install --no-save --no-package-lock wrangler@4.173.1
+      - name: Ensure DNS for plain routes
+        run: node ../scripts/route-dns.mjs wrangler.jsonc --apply
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_DNS_TOKEN: ${{ secrets.CLOUDFLARE_DNS_TOKEN }}
+      - name: Deploy worker and static assets
+        run: npx --no-install wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify the live HTML, module and physics engine
+        run: |
+          url=https://stride.mino.mobi
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 12 "$url/" -o "$RUNNER_TEMP/home" &&
+               grep -Fq 'Stride / G1 gait lab' "$RUNNER_TEMP/home" &&
+               curl -fsS --max-time 12 "$url/main.mjs" -o "$RUNNER_TEMP/main.mjs" &&
+               cmp main.mjs "$RUNNER_TEMP/main.mjs" &&
+               curl -fsS --max-time 25 "$url/vendor/mujoco.wasm" -o "$RUNNER_TEMP/mujoco.wasm" &&
+               cmp vendor/mujoco.wasm "$RUNNER_TEMP/mujoco.wasm"; then
+              echo "Verified $url"
+              exit 0
+            fi
+            echo "Waiting for the route (attempt $attempt)"
+            sleep 8
+          done
+          echo "stride.mino.mobi did not serve this revision"
+          exit 1

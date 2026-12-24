@@ -1,0 +1,8 @@
+{
+  "name": "aether-reader",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hls.js": "1.7.5"
+  }
+}

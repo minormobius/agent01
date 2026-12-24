@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amber — keep a copy of the links you post, before they rot</title>
+<meta name="description" content="Scans a Bluesky account's own posts for outbound links and saves a durable copy of each one — URL, the post it came from, when it was posted — into that account's own ATProto repo. Survives linkrot and deleted posts alike.">
+<meta property="og:title" content="Amber — keep a copy of the links you post, before they rot">
+<meta property="og:description" content="Scans a Bluesky account's own posts for outbound links and saves a durable copy of each one — URL, the post it came from, when it was posted — into that account's own ATProto repo. Survives linkrot and deleted posts alike.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="../_kit/tokens.css">
+<script src="../_kit/kit.js"></script>
+<style>
+  .lede { font-size: .85rem; color: var(--muted); margin: 0 0 1.5rem; }
+  .lede b { color: var(--fg); }
+
+  .panel { background: var(--bg-raised); border: 1px solid var(--border);
+           border-radius: var(--radius); padding: 1.1rem; margin-bottom: 1.25rem; }
+  .panel label, .panel .reslabel { display: block; font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
+  .row { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .75rem; }
+  .row button { flex: none; }
+
+  .who { display: flex; align-items: center; gap: .7rem; margin: .75rem 0 0; font-size: .85rem; }
+  .who.hidden { display: none; }
+  .who img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+             background: var(--border); flex: none; }
+  .who .muted { color: var(--muted); }
+
+  .status { font-size: .8rem; color: var(--muted); margin: .5rem 0 0; }
+
+  ul.links { list-style: none; margin: 0; padding: 0; }
+  ul.links li { border-bottom: 1px solid var(--border); padding: .85rem 0;
+                display: flex; gap: .7rem; align-items: flex-start; }
+  ul.links li:last-child { border-bottom: none; }
+  ul.links input[type=checkbox] { width: 20px; height: 20px; flex: none; margin-top: .15rem;
+                                   accent-color: var(--accent); }
+  .link-body { flex: 1; min-width: 0; }
+  .link-url { word-break: break-all; font-size: .85rem; }
+  .link-url a { color: var(--accent); }
+  .link-meta { font-size: .75rem; color: var(--muted); margin-top: .25rem; }
+  .link-meta a { color: var(--muted); }
+  .link-saved { display: inline-block; font-size: .7rem; color: var(--ok);
+                border: 1px solid var(--ok); border-radius: var(--radius);
+                padding: .1rem .4rem; margin-left: .4rem; }
+
+  .archive-item { position: relative; padding-right: 3.5rem; }
+  .archive-item button.remove { position: absolute; right: 0; top: .5rem;
+                                 min-width: 44px; min-height: 44px;
+                                 padding: .4rem .7rem; font-size: .75rem; }
+
+  #linkList li { cursor: pointer; }
+  #linkList li a, #linkList li input { cursor: auto; }
+
+  .empty { font-size: .85rem; color: var(--muted); font-style: italic; }
+  footer { margin-top: 3rem; font-size: .75rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div id="crumb"></div>
+  <h1>Amber</h1>
+  <p class="sub">A link you post today can 404 next year, and a post can be
+    deleted or edited out from under the link that quoted it. This reads a
+    Bluesky account's own recent posts, finds the links in them, and saves a
+    durable copy of each one — the URL, the post it was in, when it went out —
+    into that account's own ATProto repo. Not a copy of the destination page
+    (this site has no way to fetch an arbitrary page); a record that the link
+    existed and where it came from, kept somewhere nobody can edit out from
+    under you.</p>
+  <p class="lede"><b>Everything below works on the handle you type.</b> Scan
+    any handle to see what it would find — no sign-in needed for that. Saving
+    the results needs Bluesky sign-in, and it only ever writes into the
+    account you sign in as.</p>
+
+  <div class="panel">
+    <label for="handle">Bluesky handle to scan</label>
+    <input id="handle" type="text" placeholder="e.g. alice.bsky.social" autocomplete="off">
+    <div class="who hidden" id="who">
+      <img id="whoAvatar" alt="">
+      <span><b id="whoName"></b> <span class="muted" id="whoHandle"></span></span>
+    </div>
+    <div class="row">
+      <button id="scanBtn" type="button">Scan for links</button>
+      <button id="signInBtn" type="button">Sign in with Bluesky</button>
+      <button id="signOutBtn" type="button" class="hidden">Sign out</button>
+    </div>
+    <div class="status" id="status" hidden></div>
+    <div class="err" id="err" hidden></div>
+  </div>
+
+  <div id="resultsPanel" class="panel hidden">
+    <div class="reslabel" id="resultsLabel"></div>
+    <ul class="links" id="linkList"></ul>
+    <div class="row">
+      <button id="saveBtn" type="button" class="hidden">Save checked links to my archive</button>
+    </div>
+    <div class="status" id="saveStatus" hidden></div>
+  </div>
+
+  <h2>Your archive</h2>
+  <p class="status" id="archiveHint">Sign in to see what you've already saved here.</p>
+  <ul class="links" id="archiveList"></ul>
+  <p class="empty hidden" id="archiveEmpty">Nothing saved yet.</p>
+
+  <footer>Reads only <code>app.bsky.feed.getAuthorFeed</code> for the handle you
+    typed — the most recent 100 posts, your own posts only, not reposts. State
+    lives in your own ATProto repo via <code>com.minomobi.lab.doc</code>; this
+    site keeps nothing of its own.</footer>
+</main>
+
+<script type="module">
+import { labPds } from '../_kit/pds.js';
+
+document.getElementById('crumb').innerHTML = kit.crumb('this-impulse');
+
+const store = labPds();
+const handleEl = document.getElementById('handle');
+const errEl = document.getElementById('err');
+const statusEl = document.getElementById('status');
+const whoEl = document.getElementById('who');
+const whoAvatar = document.getElementById('whoAvatar');
+const whoName = document.getElementById('whoName');
+const whoHandle = document.getElementById('whoHandle');
+const scanBtn = document.getElementById('scanBtn');
+const signInBtn = document.getElementById('signInBtn');
+const signOutBtn = document.getElementById('signOutBtn');
+const resultsPanel = document.getElementById('resultsPanel');
+const resultsLabel = document.getElementById('resultsLabel');
+const linkList = document.getElementById('linkList');
+const saveBtn = document.getElementById('saveBtn');
+const saveStatus = document.getElementById('saveStatus');
+const archiveList = document.getElementById('archiveList');
+const archiveEmpty = document.getElementById('archiveEmpty');
+const archiveHint = document.getElementById('archiveHint');
+
+let lastScan = []; // [{url, domain, text, postUri, postedAt, handle}]
+let lastScannedHandle = '';
+
+kit.handleInput(handleEl, { onPick: (handle) => { handleEl.value = handle; } });
+
+async function hashOf(str) {
+  const bytes = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+}
+
+function domainOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
+}
+
+function postPermalink(postUri, handle) {
+  const m = /^at:\/\/(did:[^/]+)\/[^/]+\/([^/]+)$/.exec(postUri || '');
+  if (!m) return null;
+  return 'https://bsky.app/profile/' + (handle || m[1]) + '/post/' + m[2];
+}
+
+/** Links the account itself put in a post: rich-text facets (text links) and
+ *  an external embed card. Quote/image/video embeds carry no outbound URL of
+ *  their own, so they are not links "posted" in this sense and are skipped. */
+function extractLinks(record) {
+  const out = [];
+  const seen = new Set();
+  for (const f of (record.facets || [])) {
+    for (const feat of (f.features || [])) {
+      if (feat.$type === 'app.bsky.richtext.facet#link' && feat.uri && !seen.has(feat.uri)) {
+        seen.add(feat.uri);
+        out.push(feat.uri);
+      }
+    }
+  }
+  const embed = record.embed || {};
+  const media = embed.$type === 'app.bsky.embed.recordWithMedia' ? (embed.media || {}) : embed;
+  const ext = media.$type === 'app.bsky.embed.external' ? media.external : null;
+  if (ext && ext.uri && !seen.has(ext.uri)) out.push(ext.uri);
+  return out;
+}
+
+async function scan(handle) {
+  kit.clear(errEl);
+  kit.clear(statusEl); statusEl.hidden = false;
+  statusEl.textContent = 'Resolving @' + handle + '…';
+  resultsPanel.classList.add('hidden');
+  whoEl.classList.add('hidden');
+  try {
+    const profile = await kit.bskyGet('app.bsky.actor.getProfile', { actor: handle });
+    if (kit.hidden(profile)) {
+      kit.showError(errEl, 'That account carries a moderation label, so this will not read its posts.');
+      statusEl.hidden = true;
+      return;
+    }
+    whoAvatar.src = profile.avatar || '';
+    whoAvatar.alt = '';
+    whoName.textContent = profile.displayName || profile.handle;
+    whoHandle.textContent = '@' + profile.handle;
+    whoEl.classList.remove('hidden');
+
+    statusEl.textContent = 'Reading recent posts…';
+    const feed = await kit.bskyGet('app.bsky.feed.getAuthorFeed', { actor: profile.did, limit: 100 });
+    const items = kit.visible(feed.feed || []).filter((it) => !it.reason); // own posts only, no reposts
+
+    const found = [];
+    for (const it of items) {
+      const links = extractLinks(it.post.record || {});
+      for (const url of links) {
+        found.push({
+          url,
+          domain: domainOf(url),
+          text: (it.post.record.text || '').trim().slice(0, 140),
+          postUri: it.post.uri,
+          postedAt: it.post.record.createdAt || it.post.indexedAt,
+          handle: profile.handle,
+        });
+      }
+    }
+
+    lastScan = found;
+    lastScannedHandle = profile.handle;
+    renderResults(found, profile.handle);
+    statusEl.textContent = found.length
+      ? ('Found ' + found.length + ' link' + (found.length === 1 ? '' : 's') + ' across ' + items.length + ' posts (most recent ' + feed.feed.length + ').')
+      : ('No links found across the ' + items.length + ' most recent posts.');
+  } catch (e) {
+    statusEl.hidden = true;
+    kit.showError(errEl, 'Could not scan @' + handle + ': ' + e.message);
+  }
+}
+
+async function renderResults(found, handle) {
+  resultsPanel.classList.remove('hidden');
+  resultsLabel.textContent = 'Links found in @' + handle + '’s posts';
+  linkList.innerHTML = '';
+
+  let alreadySaved = new Set();
+  const me = store.user();
+  if (me && me.handle && me.handle.toLowerCase() === handle.toLowerCase()) {
+    try {
+      const mine = await store.list();
+      alreadySaved = new Set(mine.filter((r) => r.value.kind === 'link')
+        .map((r) => JSON.parse(r.value.data || 'null')).filter(Boolean).map((d) => d.url));
+    } catch { /* listing is a nicety here; saving still works without it */ }
+  }
+
+  if (!found.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = 'Nothing to save.';
+    linkList.appendChild(li);
+    saveBtn.classList.add('hidden');
+    return;
+  }
+
+  found.forEach((item, i) => {
+    const li = document.createElement('li');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !alreadySaved.has(item.url);
+    cb.dataset.idx = String(i);
+    li.appendChild(cb);
+
+    const body = document.createElement('div');
+    body.className = 'link-body';
+    const urlLine = document.createElement('div');
+    urlLine.className = 'link-url';
+    const a = document.createElement('a');
+    a.href = item.url; a.textContent = item.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    urlLine.appendChild(a);
+    if (alreadySaved.has(item.url)) {
+      const tag = document.createElement('span');
+      tag.className = 'link-saved'; tag.textContent = 'saved';
+      urlLine.appendChild(tag);
+    }
+    body.appendChild(urlLine);
+
+    const meta = document.createElement('div');
+    meta.className = 'link-meta';
+    const when = item.postedAt ? new Date(item.postedAt).toLocaleDateString() : '';
+    const perma = postPermalink(item.postUri, item.handle);
+    meta.textContent = (when ? when + ' — ' : '') + (item.text || '(no post text)');
+    if (perma) {
+      meta.appendChild(document.createTextNode(' '));
+      const pa = document.createElement('a');
+      pa.href = perma; pa.textContent = '[post]'; pa.target = '_blank'; pa.rel = 'noopener noreferrer';
+      meta.appendChild(pa);
+    }
+    body.appendChild(meta);
+    li.appendChild(body);
+    // the checkbox itself is small; make the whole row the tap target
+    li.addEventListener('click', (e) => {
+      if (e.target === cb || e.target.closest('a')) return;
+      cb.checked = !cb.checked;
+    });
+    linkList.appendChild(li);
+  });
+
+  saveBtn.classList.toggle('hidden', !me);
+}
+
+async function saveChecked() {
+  const me = store.user();
+  if (!me) return;
+  const boxes = Array.from(linkList.querySelectorAll('input[type=checkbox]:checked'));
+  if (!boxes.length) { kit.showError(saveStatus, 'Nothing checked.'); return; }
+  saveBtn.disabled = true;
+  kit.clear(saveStatus); saveStatus.hidden = false;
+  let ok = 0;
+  for (const cb of boxes) {
+    const item = lastScan[Number(cb.dataset.idx)];
+    if (!item) continue;
+    saveStatus.textContent = 'Saving ' + (ok + 1) + ' of ' + boxes.length + '…';
+    try {
+      const key = await hashOf(item.url);
+      await store.save(key, item, { title: item.domain, text: item.text, kind: 'link' });
+      ok += 1;
+    } catch (e) {
+      kit.showError(saveStatus, 'Stopped after ' + ok + ': ' + e.message);
+      saveBtn.disabled = false;
+      return;
+    }
+  }
+  saveStatus.textContent = 'Saved ' + ok + ' link' + (ok === 1 ? '' : 's') + ' to your archive.';
+  saveBtn.disabled = false;
+  await loadArchive();
+  if (lastScannedHandle) renderResults(lastScan, lastScannedHandle);
+}
+
+async function loadArchive() {
+  const me = store.user();
+  if (!me) {
+    archiveHint.textContent = 'Sign in to see what you’ve already saved here.';
+    archiveHint.hidden = false;
+    archiveList.innerHTML = '';
+    archiveEmpty.classList.add('hidden');
+    return;
+  }
+  archiveHint.textContent = 'Signed in as @' + me.handle + '.';
+  let records = [];
+  try {
+    records = (await store.list()).filter((r) => r.value.kind === 'link');
+  } catch (e) {
+    kit.showError(errEl, 'Could not load your archive: ' + e.message);
+    return;
+  }
+  archiveList.innerHTML = '';
+  if (!records.length) {
+    archiveEmpty.classList.remove('hidden');
+    return;
+  }
+  archiveEmpty.classList.add('hidden');
+  const parsed = records.map((r) => {
+    let data = null;
+    try { data = JSON.parse(r.value.data || 'null'); } catch { /* skip */ }
+    const rkey = String(r.uri || '').split('/').pop() || '';
+    const name = rkey.indexOf(store.slug + '.') === 0 ? rkey.slice(store.slug.length + 1) : rkey;
+    return { data, name, createdAt: r.value.createdAt };
+  }).filter((p) => p.data).sort((a, b) => (b.data.postedAt || '').localeCompare(a.data.postedAt || ''));
+
+  parsed.forEach((p) => {
+    const li = document.createElement('li');
+    li.className = 'archive-item';
+    const body = document.createElement('div');
+    body.className = 'link-body';
+    const urlLine = document.createElement('div');
+    urlLine.className = 'link-url';
+    const a = document.createElement('a');
+    a.href = p.data.url; a.textContent = p.data.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    urlLine.appendChild(a);
+    body.appendChild(urlLine);
+    const meta = document.createElement('div');
+    meta.className = 'link-meta';
+    const when = p.data.postedAt ? new Date(p.data.postedAt).toLocaleDateString() : '';
+    meta.textContent = (when ? when + ' — ' : '') + (p.data.text || '');
+    const perma = postPermalink(p.data.postUri, p.data.handle);
+    if (perma) {
+      meta.appendChild(document.createTextNode(' '));
+      const pa = document.createElement('a');
+      pa.href = perma; pa.textContent = '[post]'; pa.target = '_blank'; pa.rel = 'noopener noreferrer';
+      meta.appendChild(pa);
+    }
+    body.appendChild(meta);
+    li.appendChild(body);
+
+    const rm = document.createElement('button');
+    rm.className = 'remove'; rm.type = 'button'; rm.textContent = 'remove';
+    rm.addEventListener('click', async () => {
+      rm.disabled = true;
+      try { await store.remove(p.name); await loadArchive(); }
+      catch (e) { kit.showError(errEl, 'Could not remove: ' + e.message); rm.disabled = false; }
+    });
+    li.appendChild(rm);
+    archiveList.appendChild(li);
+  });
+}
+
+scanBtn.addEventListener('click', () => {
+  const h = handleEl.value.trim().replace(/^@/, '');
+  if (!h) { kit.showError(errEl, 'Type a handle first.'); return; }
+  scan(h);
+});
+
+signInBtn.addEventListener('click', () => {
+  const h = handleEl.value.trim().replace(/^@/, '');
+  if (!h) { kit.showError(errEl, 'Type your handle first, then sign in.'); return; }
+  store.signIn(h);
+});
+
+signOutBtn.addEventListener('click', async () => {
+  await store.signOut();
+  updateAuthUi();
+  await loadArchive();
+});
+
+saveBtn.addEventListener('click', saveChecked);
+
+function updateAuthUi() {
+  const me = store.user();
+  signInBtn.classList.toggle('hidden', !!me);
+  signOutBtn.classList.toggle('hidden', !me);
+  if (me) signOutBtn.textContent = 'Sign out of @' + me.handle;
+}
+
+(async function init() {
+  await store.ready();
+  updateAuthUi();
+  store.onChange(() => { updateAuthUi(); loadArchive(); if (lastScannedHandle) renderResults(lastScan, lastScannedHandle); });
+  await loadArchive();
+  const me = store.user();
+  if (me && !handleEl.value) { handleEl.value = me.handle; scan(me.handle); }
+})();
+</script>
+</body>
+</html>

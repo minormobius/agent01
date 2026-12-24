@@ -38,6 +38,7 @@ const BRANCHES = {
   learning: 'When intuition can be trusted, and how expertise grows',
   organization: 'Firms as attention and information processors',
   scene: 'Fields, art worlds, and the social life of valuation',
+  method: 'Studying one operator: case studies, single-case trials, robustness to analytic choice',
   temporal: 'Pace layering: fast layers that innovate, slow layers that remember, and the interfaces between',
 };
 const KIND = {

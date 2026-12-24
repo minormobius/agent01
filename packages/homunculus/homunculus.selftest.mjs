@@ -10,6 +10,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { mkdirSync, writeFileSync, utimesSync } from 'node:fs';
 import { census, verdict } from './census.mjs';
 import { decodeCbor, readVarint, parseCar, readRepo } from './car.mjs';
@@ -19,7 +20,9 @@ import { distil, provenanceMode, redact, isRecoveryPrompt } from './capture-sess
 import { ingest } from './ingest-prompts.mjs';
 import { remoteBranches, inboxOnBranch, branchesWithInbox, readInbox } from './branch-corpus.mjs';
 import { rowsFrom } from './collect-branches.mjs';
-import { sessionRecord, CONFIG } from './ship-session.mjs';
+import { sessionRecord, CONFIG, newestTranscript } from './ship-session.mjs';
+import { verdict as shipVerdict } from './ship-check.mjs';
+import { userHooks, merge as mergeHooks, install as installHooks } from './user-hooks.mjs';
 
 const ROWS = [
   // 13 words of prose, top-level. Root of the one self-thread.
@@ -506,6 +509,48 @@ console.log('\nship-session record');
   check('tool output never reaches the record', JSON.stringify(rec).includes('SECRET FILE CONTENTS'), false);
   check('a session with no principal turn ships nothing', sessionRecord({ session_id: 's2' }, [lines[3]]), null);
   check('the corpus repo is not the public source repo', CONFIG.repo !== CONFIG.source, true);
+}
+
+{
+  const root = join(tmpdir(), `ship-now-${process.pid}`);
+  mkdirSync(join(root, 'a'), { recursive: true }); mkdirSync(join(root, 'b'), { recursive: true });
+  writeFileSync(join(root, 'a', 'old.jsonl'), '{}'); writeFileSync(join(root, 'b', 'new.jsonl'), '{}'); writeFileSync(join(root, 'b', 'x.txt'), '');
+  utimesSync(join(root, 'a', 'old.jsonl'), 1, 1);
+  check('--now ships the newest transcript', newestTranscript(root)?.session_id, 'new');
+  check('--now with no transcripts ships nothing', newestTranscript(join(root, 'none')), null);
+  rmSync(root, { recursive: true, force: true });
+}
+
+console.log('\nuser-level hooks (opt-in; for when the root moves out of the repo)');
+{
+  const h = userHooks('/r/agent01');
+  check('each user hook stands down while the repo is the project', h.Stop.every((x) => x.command.startsWith('[ "$CLAUDE_PROJECT_DIR" = "/r/agent01" ] ||')), true);
+  check('with absolute paths', h.Stop[0].command.includes('node "/r/agent01/packages/homunculus/ship-session.mjs"'), true);
+  const theirs = { model: 'x', hooks: { Stop: [{ hooks: [{ type: 'command', command: 'echo mine' }] }] } };
+  const once = mergeHooks(theirs, h), twice = mergeHooks(once, h);
+  check("merging keeps the user's own settings and hooks", once.model === 'x' && once.hooks.Stop[0].hooks[0].command === 'echo mine', true);
+  check('merging twice changes nothing', JSON.stringify(twice), JSON.stringify(once));
+  check('a moved repo replaces the old entries', mergeHooks(once, userHooks('/elsewhere')).hooks.Stop.flatMap((g) => g.hooks).filter((x) => x.command.includes('/r/agent01')).length, 0);
+  const f = join(tmpdir(), `uh-${process.pid}.json`);
+  writeFileSync(f, '{ not json');
+  check('an unparseable settings file is left alone', installHooks(f, '/r') === false && readFileSync(f, 'utf8') === '{ not json', true);
+  rmSync(f, { force: true });
+  check('a fresh file is written', installHooks(f, '/r'), true);
+  check('then left as is', installHooks(f, '/r'), false);
+  rmSync(f, { force: true });
+}
+
+console.log('\nship-check (loud fail)');
+{
+  const bad = { ok: false, why: 'cannot reach x: refused' };
+  const v = shipVerdict({ session_id: 's1' }, bad, null);
+  check('a failed ship blocks the stop with instructions', /add_repo with owner "minormobius", repo "chatter", access "push"/.test(v?.reason), true);
+  check('a good ship says nothing', shipVerdict({ session_id: 's1' }, { ok: true }, null), null);
+  check('no state yet says nothing', shipVerdict({ session_id: 's1' }, null, null), null);
+  check('never while already continuing from a Stop hook', shipVerdict({ session_id: 's1', stop_hook_active: true }, bad, null), null);
+  check('the same failure is said once', shipVerdict({ session_id: 's1' }, bad, { key: v.key }), null);
+  check('a new failure is said again', shipVerdict({ session_id: 's1' }, { ok: false, why: 'push failed' }, { key: v.key }) !== null, true);
+  check('a new session is told again', shipVerdict({ session_id: 's2' }, bad, { key: v.key }) !== null, true);
 }
 
 console.log(failures ? `\n${failures} failure(s)\n` : '\nall passed\n');

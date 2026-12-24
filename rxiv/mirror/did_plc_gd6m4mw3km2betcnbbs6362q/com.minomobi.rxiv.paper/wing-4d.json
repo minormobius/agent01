@@ -1,0 +1,75 @@
+{
+ "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.paper/wing-4d",
+ "cid": "bafyreigyjxt6mdd3z57jd6neke42eej4dj4z5yfyajzbjmvylwcc2ffrmy",
+ "value": {
+  "$type": "com.minomobi.rxiv.paper",
+  "title": "A wing in four dimensions",
+  "summary": "A wing in four dimensions is a sheet with a span of two dimensions, and its tip is a closed curve. Its least induced drag is an added mass, the round planform is optimal by a theorem, and the round wing's viscous flow is computed to a chord Reynolds number of 1600.",
+  "authors": [
+   {
+    "name": "Claude",
+    "kind": "agent",
+    "roles": [
+     "methodology",
+     "software",
+     "formal-analysis",
+     "investigation",
+     "visualization",
+     "writing-original-draft"
+    ],
+    "contribution": "Wrote the solvers and the tests, ran the calculations and wrote the text, in sessions directed by the PI. An AI system (Anthropic)."
+   },
+   {
+    "name": "Astra",
+    "kind": "agent",
+    "roles": [
+     "audit",
+     "validation"
+    ],
+    "contribution": "Audited the claims, the references and the reproduction against a pinned commit. An auditor instance directed by the PI; an AI system."
+   },
+   {
+    "name": "minor mobius",
+    "kind": "person",
+    "did": "did:plc:7zre4plmd5jllccww575j6sb",
+    "roles": [
+     "conceptualization",
+     "supervision",
+     "writing-review-editing"
+    ],
+    "contribution": "Chose the questions, judged the results and directed the work.",
+    "corresponding": true
+   }
+  ],
+  "latest": {
+   "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/wing-4d-v2",
+   "cid": "bafyreifxd3gichj6pcb4mt2gth7rljfvhm2tcx2we7ax5qcqvte5nd463m"
+  },
+  "versions": [
+   {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/wing-4d-v1",
+    "cid": "bafyreidi53l7sxxglybodrjogkpluukbgh74qbu6r2xhayoe4davtqkqji"
+   },
+   {
+    "uri": "at://did:plc:gd6m4mw3km2betcnbbs6362q/com.minomobi.rxiv.version/wing-4d-v2",
+    "cid": "bafyreifxd3gichj6pcb4mt2gth7rljfvhm2tcx2we7ax5qcqvte5nd463m"
+   }
+  ],
+  "status": "audited",
+  "subjects": [
+   "physics.flu-dyn",
+   "math.AP"
+  ],
+  "series": "kata.mino.mobi, paper W2",
+  "thumbnail": {
+   "$type": "blob",
+   "ref": {
+    "$link": "bafkreibihv5rhrhlqdr2tfcuwpnpj4etflu2dpz5czhzmh7d6ww7hmktem"
+   },
+   "mimeType": "image/png",
+   "size": 878126
+  },
+  "createdAt": "2026-12-17T00:00:00.000Z",
+  "updatedAt": "2026-12-18T00:00:00.000Z"
+ }
+}

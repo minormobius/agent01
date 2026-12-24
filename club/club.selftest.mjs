@@ -2,10 +2,11 @@
 // The roster, assembling the club from members' records, the spoiler gate, the
 // record shapes, the lexicons, and the sign-in scope.
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter } from './club.js';
+import { CLUB, NSID, SCOPE, roster, pdsOf, gate, standings, assemble, rkeyOf, validBook, validProgress, validNote, parseSchedule, schedulePoint, chapterName, cleanTitle, authorFrom, milestones, rangeName, discussion, expectedChapter, SPACE, SPACE_SCOPE, MANAGE_SCOPE, PUBLIC_SCOPE, memberDiff, canSee, chapterFor, sectionEnd, parseNoteLink, noteLink, focus } from './club.js';
 
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { fails++; console.error('✗ ' + m); } };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m} (got ${JSON.stringify(a)})`);
 const here = new URL('.', import.meta.url).pathname;
 
 // roster: the host is a member though not on the list, first and once
@@ -69,7 +70,17 @@ const lex = readdirSync(here + 'lexicons').map((f) => JSON.parse(readFileSync(he
 ok(lex.map((l) => l.id).sort().join() === Object.values(NSID).sort().join(), 'one lexicon per collection, no others');
 ok(lex.every((l) => l.lexicon === 1 && l.defs.main.type === 'record'), 'all three are records');
 const scopeTs = readFileSync(here + '../workers/auth/src/oauth/scope.ts', 'utf8');
-ok(SCOPE === `atproto repo:${NSID.book} repo:${NSID.progress} repo:${NSID.note} blob:image/* blob:audio/*`, 'the sign-in asks for the three club collections, image and audio uploads, and nothing else');
+ok(SCOPE === `atproto ${SPACE_SCOPE} blob:image/* blob:audio/*`, "a member signs in with the club's space grant and media uploads, and nothing else");
+ok(SPACE === 'at:space/did:plc:7zre4plmd5jllccww575j6sb/com.minomobi.club.space/bskybc', "the club's space: the host's DID, the club type, key bskybc");
+ok(SPACE_SCOPE === 'space:com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress', 'the space grant names its collections, sorted (the canonical form)');
+ok(MANAGE_SCOPE === 'space:com.minomobi.club.space?authority=*&collection=com.minomobi.club.book&collection=com.minomobi.club.note&collection=com.minomobi.club.progress&manage=create&manage=update', 'the host may create and update the space (canonical form)');
+// a space: grant naming no collections makes the consent page fetch the type's
+// unpublished lexicon and fail ("Unable to retrieve space declarations")
+ok([SPACE_SCOPE, MANAGE_SCOPE].every((s) => /[?&]collection=/.test(s)), 'every space grant the club asks for names its collections (else consent fails)');
+// the authorization server compares space: grants as exact strings with the ceiling
+const ceilingSpace = [...scopeTs.matchAll(/'(com\.minomobi\.club\.space\?[^']+)'/g)].map((m) => 'space:' + m[1]);
+ok(ceilingSpace.includes(SPACE_SCOPE) && ceilingSpace.includes(MANAGE_SCOPE), 'the auth ceiling declares both space grants verbatim (else sign-in fails at PAR)');
+ok(PUBLIC_SCOPE.split(' ').every((t) => scopeTs.includes(`'${t.slice(5)}'`)), 'the ceiling still declares the public club collections (the host needs them to move old records in)');
 ok(/'image\/\*'/.test(scopeTs.replace(/\s/g, '')) || scopeTs.includes("'image/*'"), "the auth ceiling declares image uploads");
 ok(scopeTs.includes("'audio/*'"), "the auth ceiling declares audio uploads (else a voice note fails at PAR)");
 ok(Object.values(NSID).every((n) => scopeTs.includes(`'${n}'`)), "the auth worker's ceiling declares every club collection (else sign-in fails at PAR)");
@@ -145,6 +156,100 @@ ok(!validNote({ book: 'at://x', audio: { blob: { ...AUD, mimeType: 'image/png' }
 const withMedia = assemble({ members: [H, A], books, notes: [{ did: A, uri: `at://${A}/${NSID.note}/m`, value: { book: cur, chapter: 2, text: '', images: [{ image: IMG, alt: 'map', aspectRatio: { width: 4, height: 3 } }], audio: { blob: AUD, durationMs: 9000 }, createdAt: now } }] });
 const mn = withMedia.notes[0];
 ok(mn && mn.images[0].cid === 'bafkreiimage' && mn.images[0].alt === 'map' && mn.images[0].w === 4 && mn.audio.cid === 'bafkreiaudio' && mn.audio.mime === 'audio/webm' && mn.audio.durationMs === 9000, 'pictures and voice notes reach the page as CIDs on the author\'s PDS');
+
+// threads and quotes: Bluesky's shape, and never a spoiler
+{
+  const B = { chapters: 26, schedule: [{ chapter: 3, by: '2026-12-11' }, { chapter: 7, by: '2026-12-18' }, { chapter: 26, by: '2027-01-29' }] };
+  const base = { book: 'at:space/x/book/1', createdAt: '2026-12-03T00:00:00Z', text: 'hi' };
+  const ref = (uri) => ({ uri });
+  ok(validNote({ ...base, reply: { root: ref('at:space/a'), parent: ref('at:space/b') }, quote: ref('at:space/c') }), 'a note may reply and quote');
+  ok(!validNote({ ...base, reply: { root: ref('at:space/a') } }), 'a reply needs both root and parent');
+  ok(!validNote({ ...base, quote: { uri: 'https://evil' } }), 'a quote must point at an at: URI');
+  eq(chapterFor(3, undefined, 20), 20, 'a reply quoting chapter 20 is filed at 20');
+  eq(chapterFor(undefined, undefined), undefined, 'general talk stays general');
+  eq(sectionEnd(B, 5), 7, 'chapter 5 opens with the stretch ending at 7');
+  const N = (o) => ({ author: 'did:plc:a', text: 't', createdAt: '2026-12-03T00:00:0' + (o.t || 0) + 'Z', chapter: null, reply: null, quote: null, ...o });
+  const root = N({ uri: 'r', chapter: 3, t: 1 });
+  const safe = N({ uri: 's', chapter: 3, t: 2, reply: { root: 'r', parent: 'r' } });
+  const deep = N({ uri: 'd', chapter: 20, t: 3, reply: { root: 'r', parent: 's' } });
+  const orphan = N({ uri: 'o', chapter: 3, t: 4, reply: { root: 'gone', parent: 'gone' } });
+  const D = discussion(B, [deep, orphan, safe, root], 3, 'did:plc:me');
+  const s1 = D.sections[0];
+  eq(s1.notes.map((n) => n.uri), ['r', 'o'], 'replies file under their root; a reply whose root is gone stands alone');
+  eq(s1.notes[0].replies.map((n) => n.uri), ['s'], 'a reader at chapter 3 sees the safe reply');
+  eq([s1.notes[0].hiddenReplies, s1.notes[0].hiddenUntil], [1, 26], 'and the chapter-20 reply is held back, saying until when');
+  eq(discussion(B, [deep, safe, root], 26, null).sections[0].notes[0].replies.length, 2, 'past chapter 26 the whole thread shows');
+  ok(discussion(B, [deep, root], 3, 'did:plc:a').sections[0].notes[0].replies.length === 1, 'your own reply always shows to you');
+  ok(canSee(B, N({ chapter: null }), 0) && !canSee(B, N({ chapter: 5 }), 3) && canSee(B, N({ chapter: 5 }), 7), 'canSee gates a quoted note by its stretch');
+  const asm = assemble({ members: ['did:plc:a'], books: [{ uri: 'at:space/x/book/1', value: { title: 'T', author: 'A', chapters: 26, createdAt: '2026-12-01T00:00:00Z' } }],
+    notes: [{ did: 'did:plc:a', uri: 'n1', value: { ...base, reply: { root: ref('at:space/r'), parent: ref('at:space/p') }, quote: ref('at:space/q') } }] });
+  eq([asm.notes[0].reply, asm.notes[0].quote], [{ root: 'at:space/r', parent: 'at:space/p' }, 'at:space/q'], 'assemble carries reply and quote as URIs');
+  const noteLex = lex.find((l) => l.id === NSID.note);
+  ok(noteLex.defs.main.record.properties.reply && noteLex.defs.main.record.properties.quote, 'the note lexicon declares reply and quote');
+}
+
+// one note by link: the public sees where it is, never what it says
+{
+  const B = { chapters: 26, schedule: [{ chapter: 3, by: '2026-12-11' }, { chapter: 7, by: '2026-12-18' }, { chapter: 26, by: '2027-01-29' }] };
+  const SP = 'at:space/did:plc:h/com.minomobi.club.space/bskybc';
+  const N = (o) => ({ author: 'did:plc:a', text: 't', createdAt: '2026-12-03T00:00:00Z', chapter: null, reply: null, quote: null, ...o });
+  eq(parseNoteLink('/n/did:plc:abc123/3lxyz'), { did: 'did:plc:abc123', rkey: '3lxyz' }, 'a note link parses');
+  eq(parseNoteLink('/n/evil/3lxyz'), null, 'a link must name a DID');
+  eq(parseNoteLink('/'), null, 'the front page is not a note');
+  const root = N({ uri: `${SP}/did:plc:a/com.minomobi.club.note/r1`, chapter: 5, text: 'Silk sees the Outsider' });
+  eq(noteLink(B, root), 'https://club.mino.mobi/n/did:plc:a/r1?c=7', 'the link names the stretch it is in, not its words');
+  ok(!noteLink(B, root).includes(root.text), 'and never the text');
+  const reply = N({ uri: `${SP}/did:plc:b/com.minomobi.club.note/r2`, author: 'did:plc:b', chapter: 5, reply: { root: root.uri, parent: root.uri } });
+  const later = N({ uri: `${SP}/did:plc:b/com.minomobi.club.note/r3`, author: 'did:plc:b', chapter: 20, reply: { root: root.uri, parent: root.uri } });
+  const notes = [root, reply, later];
+  eq(focus(B, notes, 'nope', 26).state, 'missing', 'a deleted note says so');
+  const L = focus(B, notes, reply.uri, 3);
+  eq([L.state, L.need], ['locked', 7], 'a reader at 3 following a link to a chapter-5 reply must read through 7');
+  ok(!JSON.stringify(L).includes('"replies"'), 'a locked focus carries no thread');
+  const O = focus(B, notes, reply.uri, 7);
+  eq([O.state, O.thread.uri, O.target], ['open', root.uri, reply.uri], 'at 7 the link opens the whole thread, from its root');
+  eq([O.thread.replies.length, O.thread.hiddenReplies], [1, 1], 'and the chapter-20 reply stays held back');
+  eq(focus(B, notes, later.uri, 7).state, 'locked', 'a link straight to the chapter-20 reply stays locked at 7');
+  eq(focus(B, notes, root.uri, 3, 'did:plc:a').state, 'open', 'your own thread always opens for you');
+  eq(focus(B, notes, root.uri, 3, null).state, 'locked', 'the same link, as a reader at your place (the page offers this as a preview on your own note)');
+eq(focus(B, notes, later.uri, 3, 'did:plc:b').state, 'locked', "your reply under someone else's locked note stays locked: opening it would show their note");
+}
+
+// the space follows the list: add who joined, remove who left, never the host
+{
+  const H = CLUB.owner;
+  const d = memberDiff([H, 'did:plc:a', 'did:plc:b'], ['did:plc:b', 'did:plc:gone', H], H);
+  ok(JSON.stringify(d) === JSON.stringify({ add: ['did:plc:a'], remove: ['did:plc:gone'] }), 'memberDiff adds the new and removes the departed');
+  ok(memberDiff([H], ['did:plc:a', 'did:plc:b'], H).remove.length === 0, 'an empty list removes nobody (an accident must not lock the club out)');
+  ok(!memberDiff(['did:plc:a'], [H], H).remove.includes(H) && !memberDiff([H, 'did:plc:a'], [], H).add.includes(H), 'the host is never put or removed');
+  ok(CLUB.list === 'at://did:plc:ccds3muuxcfbvgwzbd24e5n6/app.bsky.graph.list/3n3s2o3lj5h26', 'the club reads the Long Sun Crew list');
+}
+// ── the link card (card.js): what it may say, and that it fits ───────────────
+{
+  const { cardModel, cardSvg, stationName, parts, fitTitle, shortDate } = await import('./card.js');
+  const { listingOf, validListing, listingCurrent, LISTING_SCOPE } = await import('./club.js');
+  const book = { ...L, createdAt: '2026-12-02T00:00:00Z' };
+  const m = cardModel({ name: 'Long Sun Crew', readers: 19, book, today: '2026-12-04' });
+  eq(m.book.stations.map((s) => s.date).join(), 'Dec 11,Dec 18,Dec 25,Jan 1,Jan 8,Jan 15,Jan 22,Jan 29', 'the card has every deadline');
+  eq(m.book.next, 'Next: Nightside 1–3, by Fri, Dec 11', 'and the next one, named');
+  eq(cardModel({ name: 'x', book, today: '2026-12-29' }).book.next, 'Next: Nightside 12–13, by Fri, Jan 1', 'mid-schedule, the next deadline moves on');
+  eq(cardModel({ name: 'x', book, today: '2027-02-01' }).book.next, 'Finished Fri, Jan 29', 'after the last deadline it says finished');
+  eq(cardModel({ name: 'x', book, today: '2026-12-04', c: 5 }).c.label, 'Nightside 7', "a note link's chapter is shown as its stretch's end");
+  eq(parts(book).map((p) => `${p.name}:${p.start}-${p.end}`).join(), 'Nightside:1-13,Lake:14-26', 'parts from chapter labels');
+  eq([stationName(book, 3), stationName(book, 17), stationName({ chapters: 9 }, 4)].join(), 'N3,L4,ch 4', 'station names');
+  eq(shortDate('2027-01-01'), 'Jan 1', 'dates read as calendar dates');
+  const long = fitTitle('The Very Long and Winding Title of a Book That Goes On and On Past Any Reasonable Length at All', 1040);
+  ok(long.lines.length <= 2 && long.size >= 44, 'a long title shrinks and wraps to two lines at most');
+  const svg = cardSvg(cardModel({ name: 'Long <Sun> & Crew', readers: 19, book: { ...book, title: 'A "quoted" <title>' }, today: '2026-12-04', c: 7 }));
+  ok(!/<title>|<Sun>/.test(svg) && svg.includes('&lt;title&gt;') && svg.includes('LONG &lt;SUN&gt; &amp; CREW'), 'the card escapes what it is given');
+  const bare = cardSvg(cardModel({ name: 'Long Sun Crew', readers: 1, book: null, today: '2026-12-04', c: 7 }));
+  ok(bare.includes('1 reader ·') && bare.includes('through chapter 7'), 'with nothing published, the card still names the club and a note link\'s chapter');
+  const rec = listingOf({ ...book, uri: 'at:space/x', rkey: 'r' }, SPACE);
+  ok(validListing(rec, SPACE) && !('uri' in rec) && !('rkey' in rec) && rec.$type === NSID.listing, 'a listing copies the book and nothing about where it lives in the space');
+  ok(!validListing(rec, 'at:space/someone/else') && !validListing({ ...rec, chapters: 0 }, SPACE), 'a listing for another space, or a broken one, is ignored');
+  ok(listingCurrent(rec, { ...book, uri: 'u' }) && !listingCurrent(rec, { ...book, schedule: book.schedule.slice(1) }), 'a changed schedule makes the listing stale');
+  eq(LISTING_SCOPE, 'repo:com.minomobi.club.listing', 'the listing scope');
+}
 
 console.log(fails ? `✗ ${fails} failed, ${passes} passed` : `✓ club selftest: ${passes} passed`);
 process.exit(fails ? 1 : 0);
