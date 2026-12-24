@@ -465,7 +465,10 @@ Floating point: not yet an exact certificate like those in Codex's frames.
   and in direction by up to 176 degrees, and the narrowest opening is 4 degrees wide. New corners now take the direction that suits all their
   triangles, start smaller in a narrow opening, and heights and angles are what grow, with lengths following.
   Growing lengths alone led some corners through flat: seven angles making exactly 360 degrees, whose sum no small move can change. The solver named the one link it could not meet.
-  With the angle at every corner made to rise steadily, four starts of four finished five rings, in 65 to 82 seconds each. A valid seventh strip exists; it has not grown yet.
+  With the angle at every corner made to rise steadily, four starts of four finished five rings, in 65 to 82 seconds each. The seventh ring over `side_6b.json` has begun to grow, very slowly.
+- **Where the sixth ring squeezes.** From 65% to 85% grown the margin falls from near 0.1 to under 0.001. Two disks were stuck there at 4 and 12 corners of 1,600: a local snag, and contacts
+  play no part in it. Relaxing at a fixed size, before room runs out, took one from 0.0008 back to 0.030 and it grew on; the other (seed 9, 83.6%) stays stuck. A third disk at 98.7% was tight at
+  634 corners in every ring. So both kinds of squeeze occur, and which one wins at depth is open.
 - **Six rings is repeatable.** Seeds 5 and 9 finished it too, before that last repair, but barely: margins 0.0008 and 0.0003, closest approach 0.0014 in both. Not kept.
 - **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner, and
   in the finished sixth by about 65,000 in `side_6.json` and 10,000 in `side_6b.json`. The rings grow only 2.6 times. Whether that is the sheet or the way it was grown is open.

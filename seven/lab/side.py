@@ -298,6 +298,15 @@ def grow(a):
                 if gap_of(M, x) >= .95 * a.gap: break
                 z, _ = step(M, x, U, grown(M, L0, tau), (1 - tau) * q0, rho, a.cap, .4 * min(a.cap, m), a.gap, wide=True)
                 if z: x, U = z; break
+            for k in range(4):                                          # little room to one side left: win some back at this size before growing on
+                g = M.margins(x, U).min()
+                if g > .3 * a.cap: break
+                best = None
+                for rho in (.05, .015, .005):
+                    z, mm = step(M, x, U, grown(M, L0, tau), (1 - tau) * q0, rho, a.cap, 1.1 * g, a.gap)
+                    if z: best = z; break
+                if not best: break
+                x, U = best; m = mm
             if a.loud or moves % 10 == 0: say(f'  move {moves} layer {L + 1} grown {tau:.4f} margin {m:.2e}{f" gap {gap_of(M, x):.3f}" if a.gap else ""} step {h:.1e} ({time.time() - t0:.0f}s)')
         np.savez(ck, by='angles', x=x, U=U, tau=tau, h=h, moves=moves, tried=tried, L0=L0, q0=q0, L=L if tau < 1 else L + 1)
         status(state='running', layers=L, grown=tau, margin=float(M.margins(x, U).min()), moves=moves, seed=a.seed)
