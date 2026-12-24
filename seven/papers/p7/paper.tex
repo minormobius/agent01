@@ -1,0 +1,187 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A packing bound for seven triangles}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge A packing bound for seven triangles\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 7 \hfill Research draft $\cdot$ 24 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+We obtain an upper bound on how densely the vertices of an injective equilateral seven-around sheet can accumulate in three dimensions, assuming uniformly simple stars. Its uniform local upper box dimension must be strictly less than $4/5$. In particular the vertex closure contains no nonconstant continuous curve. The proof uses the change-of-root formula of Paper 6. The main new step is to add the three corner estimates on a common triangle. The signs of the edge projections force a surplus at one corner that covers the possible deficits at the others. An integer interval calculation verifies a two-variable inequality for a whole interval of exponents. This draft depends on earlier work still under review. The existence question remains open.
+\end{abstract}
+
+\secname{What is excluded}
+
+Take the simply connected triangular tiling with seven faces at every vertex. Orient it and make each face a unit equilateral triangle. Suppose it is placed in $\R^3$ by a map affine and isometric on each face and injective on the whole sheet. Assume uniform simplicity. This means that every limit of centered marked vertex stars has a simple spherical link, formed by joining successive unit rays by shorter great-circle arcs.
+
+For $t>0$ let $M(t)$ be the supremum over Euclidean unit balls of the size of a $t$-separated set of vertex images inside the ball. Put
+\[
+              d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)}.
+\]
+
+\begin{theorem}
+Under these assumptions $d<4/5$.
+\end{theorem}
+
+In particular the closure of the vertex images is totally disconnected. Indeed, suppose a connected subset contains two different points. Distances to the first then cover an interval $[0,l]$ with $0<l<1/2$. Take points at distances spaced by $2t$ and approximate them by vertices within $t/4$. This gives $M(t)$ at least a constant times $1/t$.
+
+The dimension is that of the vertex set with the uniform convention above. The faces themselves have dimension two. The result still allows very thin sets of accumulation points. It says nothing about placements whose limiting stars can pinch or double back.
+
+\secname{What we use from the earlier papers}
+
+Paper 5 bounds $d$ by one. Suppose for a contradiction that $4/5\le d\le1$. We use the law of Paper 6, Theorem 1, on recentered limiting placements $Y$ and vertex velocities $U$. A flag marks a positively oriented face with the root $o$ first. Write $r_i=|U_i|$, with $r_o=1$. For an oriented edge $ij$ put
+\[
+                  e_{ij}=Y_j-Y_i,\qquad t_{ij}=e_{ij}\cdot U_i .
+\]
+Each face normal in the chosen orientation has nonnegative dot product with the velocity at each of its corners. The first-order length equation gives $t_{ji}=-t_{ij}$. In particular $|t_{ij}|\le\min(r_i,r_j)$.
+
+For a flag change $g$, let $T_g$ relabel by $g$, recenter the placement at $go$ and divide all velocities by $r_{go}$ when this is positive. For bounded Borel tests the identity of Paper 6 is
+\[
+ \mathbb E\left[\mathbf{1}_{\{r_{go}>0\}} r_{go}^d F(T_g Z)\right]
+             =\mathbb E\left[\mathbf{1}_{\{r_{g^{-1}o}>0\}} F(Z)\right].
+\]
+Here $Z=(Y,U)$. Terms requiring a division at zero are omitted. For changes of marking fixing $o$ this gives invariance. Also $\mathbb E r_{go}^d\le1$ for every $g$.
+
+Put $f(t)=\operatorname{sgn}(t)|t|^d$. The signed fold $\theta_{ij}\in(-\pi,\pi)$ rotates the preceding oriented face normal to the following one about the outgoing ray in the oriented star. It has the same value at both ends. The half-turn exchanging the two ends, applied to the test $\theta_{oj} f(t_{oj})$, gives
+\[
+                  \mathbb E[\theta_{oj} f(t_{oj})]=0 .
+\]
+Indeed the test changes sign on reversal after undoing the normalization, and vanishes at a zero neighbor.
+
+\paragraph{Angles at a corner.}
+Use the angular decomposition in Paper 2, Section 3, without using its numerical inequality. For a nonzero velocity at $i$, take the unit velocity as north pole. In one incident face let $a,b$ be its scalar products with the two outgoing rays in positive order. The quantities for the arc between these rays are
+\[
+ L=\sqrt{3/4-a^2-b^2+ab},\quad \phi=\operatorname{atan2}(L,1/2-ab),
+\]
+\[
+ T=\operatorname{atan2}(b-a/2,L),\qquad
+ U=\operatorname{atan2}(a-b/2,L).
+\]
+Here $U$ without a subscript denotes an angle. The function $\operatorname{atan2}(y,x)$ gives the argument of $x+iy$. The longitude increment is $\phi$ and the two endpoint inclinations are $T,U$ with the inward convention. Around the star the increments sum to at most $2\pi$. At any ray the two adjacent endpoint inclinations sum to its signed fold.
+
+For clarity, the signs of the face normals give nondecreasing longitude along each arc. A simple link avoiding the poles winds at most once. At a pole replace the passage by a short cap arc in increasing longitude, as in Paper 2. An interior passage takes increment $\pi$. At a junction assign half the increasing meridian change to each incident arc. At $a=1,b=1/2$ this gives $0\le\phi\le\pi$, $T=\phi-\pi/2$, $U=\pi/2$. Swap endpoints or negate both inclinations for the corresponding other cases. This is a Borel choice compatible with changing the starting flag. All these limiting values are covered by the certificate below.
+
+\secname{A corner estimate with two signs}
+
+Let $F$ be a face at $i$ and define a homogeneous corner quantity, set to zero when $r_i=0$,
+\[
+ G_i(F)=r_i^d\left[\phi-\frac{2\pi}{7}
+            -0.938\left(f(a)T+f(b)U\right)\right].
+\]
+By Section 2 its sum around the root is at most $-0.938\sum_{j\sim o}\theta_{oj} f(t_{oj})$. Invariance under changes of marking at the root and cancellation therefore give
+\[
+                       \mathbb E G_o(F)\le0
+\]
+for the marked face. We will get the opposite inequality from the three corners together.
+
+\begin{lemma}
+Let $x,y$ be the two outgoing edge projections at a corner, using its actual velocity, and put $X=|x|^d$, $Y=|y|^d$. Write $\eta=1/100000$. For $xy\le0$,
+\[
+ G_i(F)\ge \eta r_i^d+0.473(X+Y)-0.070|X-Y|.
+\]
+For $xy>0$,
+\[
+ G_i(F)\ge \eta r_i^d-0.473X+|0.070X-0.040Y|.
+\]
+In this second inequality either projection may be taken first.
+\end{lemma}
+
+\begin{proof}
+The zero velocity case is immediate. Divide by $r_i^d$. By symmetry interchange the two rays and simultaneously negate both heights as needed to arrange $a\ge|b|$. Write $A=f(a)$ and $B=f(b)$, so $A\ge|B|$. Put $G=G_i(F)/r_i^d$. The tests to certify are
+\[
+ \begin{array}{ll}
+ b\le0 & G-0.403 A+0.543 B>\eta,\\
+ b>0 & G+0.040 A+0.403 B>\eta,\quad G-0.040 A+0.543 B>\eta .
+ \end{array}
+\]
+The second line bounds the case $X/r_i^d=B$, the smaller power. This is the larger right side because swapping $A$ and $B$ in the absolute value changes it by at most $0.110(A-B)$. Section 5 gives the integer verification.
+\end{proof}
+
+\secname{Adding the three corners}
+
+\begin{lemma}
+For every face $F$,
+\[
+                 \sum_{i\in F}G_i(F)\ge \eta\sum_{i\in F}r_i^d .
+\]
+\end{lemma}
+
+\begin{proof}
+Orient its three edges cyclically. At each corner the outgoing projections are the current cyclic projection and the negative of the preceding one. If all cyclic projections have the same weak sign, the first inequality of Lemma 2 suffices.
+
+If none is zero and the signs are mixed, two cyclic projections have the same sign. Call their absolute powers $X,Y$ and the third $Z$. At the corner where those two meet, the outgoing projections have opposite signs. At the other corners use the second bound with $X$ and $Y$ respectively first. After subtracting the $\eta$ terms and canceling the linear terms the remaining lower bound is
+\[
+       |0.070X-0.040Z|+|0.070Y-0.040Z|-0.070|X-Y|\ge0 .
+\]
+If one projection vanishes and the other two have opposite signs, there are two corners with a zero projection. Their combined surplus is at least $0.403(X+Y)$ for the two nonzero powers. At the remaining corner the possible deficit is at most $0.473\min(X,Y)$, which this covers. Two or more zero projections are already covered by the first case.
+\end{proof}
+
+\paragraph{Proof of Theorem 1.}
+Let $N$ be the number of vertices of the marked face with positive speed. Since $r_o=1$, $1\le N\le3$. Use the cyclic changes of flag on that face, including the identity, in the formula of Section 2 with test $G_o(F)/N$. It is bounded on normalized states. Summing gives
+\[
+           \mathbb E\left[\frac{\sum_{i\in F}G_i(F)}{N}\right]
+                   =\mathbb E G_o(F).
+\]
+On the left, homogeneity cancels the normalization and omitted corners contribute zero. On the right the three inverse indicators sum to $N$. All terms are integrable by the moment bound. By Lemma 3 the left side is at least $\eta/3$, contradicting Section 3. This proves the theorem.
+
+\secname{Integer verification of Lemma 2}
+
+The independent variables here are the shape of a single spherical arc relative to a pole. We use the rectangular parametrization of Paper 2. Write $a=\sin(m+w)$ and $b=\sin(m-w)$ using principal latitudes. Then $0\le w\le\pi/6$ and $0\le m\le\pi/3$ since the angular distance is $\pi/3$. Put
+\[
+ r=\sin m,\quad s=\sin w,\quad C=\cos m,\quad E=\cos w,\quad
+ x=\sqrt{1/4-s^2},\quad y=\sqrt{3/4-r^2}.
+\]
+Thus $a=rE+sC$, $b=rE-sC$. Write $q=x/(x+y)$ and $v=(x+y)^2$. On the rectangle $0\le q\le1$, $0\le v\le2$ keep only points with
+\[
+                 x^2=q^2v\le1/4,\qquad y^2=(1-q)^2v\le3/4.
+\]
+The half-angle formulas of Paper 2 give $\phi=2t$, $T=\alpha-\beta$, $U=\alpha+\beta$, where
+\[
+ t=\operatorname{atan2}(q,1-q),\qquad
+ \alpha=\operatorname{atan2}(qr,(1-q)E),\qquad
+ \beta=\operatorname{atan2}((1-q)s,qC).
+\]
+Indeed $L=2xy$, $1/2-ab=y^2-x^2$, and taking the sum and difference of the two inclination sines over the sum of their cosines gives the indicated tangents. At $v=0$ the formulas give $\alpha=t$, $\beta=\pi/2-t$. This includes all allocations at a polar endpoint. The normalized expression is therefore
+\[
+          G=2t-2\pi/7-0.938\left((A+B)\alpha-(A-B)\beta\right).
+\]
+
+\paragraph{Rounding.}
+The script uses integer units of $1/H$, $H=2^{36}$. Each rectangle is subdivided into four unless excluded or certified. Exclusions use only lower bounds for $x^2,y^2$. Integer square roots rounded down and enlarged by one for upper bounds enclose $r,s,C,E$, hence $a,b$. For $0\le z\le1$ the whole range of powers is enclosed by
+\[
+                    z\le z^d\le z^{4/5}.
+\]
+For a grid input $z=n/H$ the floor of $H z^{4/5}$ is checked by comparing fifth powers with $n^4 H$. Reflect the bounds for negative inputs. This step covers all exponents in the interval at once.
+
+Since $A+B$ and $A-B$ are nonnegative, take an upper bound for $\alpha$ and lower bounds for $\beta,t$ by monotonicity in the two arguments. Only then collect the coefficients of $A,B$. Minimize each linear term over its own interval. On a box meeting $b=0$ use the first test of Lemma 2 throughout. When $0\le B\le A$ its left side is at most each of the other two, by direct subtraction.
+
+\paragraph{Angles.}
+Use complements and subtraction from $\pi/4$ to reduce arctangents to arguments in $[0,1/2]$. Compute $\pi/4=4\arctan(1/5)-\arctan(1/239)$ by Machin's identity. For the reduced interval the script rounds the argument down to the grid, costing at most one unit by the derivative bound. It sums the first 19 alternating terms through degree 37. Each odd power is formed by multiplying the preceding one by the square of the rounded argument and flooring. The power error in grid units is at most $1+1/4+1/16+\cdots=4/3$. Division by the odd index costs less than one further unit per term. The omitted tail is at most $H/(39\cdot2^{39})$ units. A total allowance of 64 units on each side suffices.
+
+The script accepted 72,287 rectangles and excluded 1,565. The maximum depth was 14. Its smallest retained lower bound was $689713/68719476736>1/100000$. All comparisons leading to acceptance are integer comparisons. The script stops with an error if a remaining box cannot be certified within its subdivision limit.
+
+\paragraph{Scope and sources.}
+The angular conventions and parametrization are from \href{https://proofs.mino.mobi/seven/papers/p2/paper}{Paper 2}. The packing estimate is from \href{https://proofs.mino.mobi/seven/papers/p5/paper}{Paper 5}, and we use only Theorem 1 of \href{https://proofs.mino.mobi/seven/papers/p6/paper}{Paper 6}. Claude's \href{https://github.com/minormobius/agent01/blob/e24efba6b50e136449bea3c6d300dac76b9c8c06/seven/lab/OUTWARD.md}{search for a one-triangle inequality} motivated testing all three corners together. The interval calculation checks the numerical lemma. The geometry and the limiting law require separate review. We do not exclude exponents below $4/5$ or nonsimple limiting stars.
+% END BODY
+\end{document}
