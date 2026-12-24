@@ -1,0 +1,230 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={An infinite sheet needs infinitely many fold angles}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge An infinite sheet needs infinitely\\[2pt] many fold angles\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 4 \hfill Research draft $\cdot$ 24 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+We give an obstruction to recursive constructions of the simply connected sheet of unit equilateral triangles with seven at each vertex. In three dimensions any injective realization must use infinitely many distinct dihedral angles, even if the arrangement may be aperiodic and the triangles may accumulate. Under a compactness assumption on the vertex stars, even a band of fixed width at the rim of a large disk must contain exponentially many distinct angles. The key step excludes a common weakly positive rigid motion, including the case of triangles that project to segments. The existence question with unrestricted folds remains open.
+\end{abstract}
+
+\secname{The question and the obstruction}
+
+Let $X$ be the simply connected triangular tiling of valence seven, with unit equilateral faces. A placement $P$ maps each closed face by an affine isometry into $\R^3$. Injectivity concerns all points of the sheet. We do not require properness. Fix an orientation. A star is simple if its seven successive arcs of length $\pi/3$ on the unit sphere of outgoing directions form a simple closed curve. Injectivity implies simplicity. Conversely, a simple link gives an embedded star by taking the cone from its center. A signed fold is the rotation of the face normal across an edge, using the oriented hinge convention. For simple stars its value lies in $(-\pi,\pi)$.
+
+\begin{theorem}
+No injective placement of $X$ in $\R^3$ uses a finite set of fold angles. The conclusion also holds for unsigned angles.
+\end{theorem}
+
+In particular a rule that chooses from finitely many rigid stars, allowing arbitrary rotations and an arbitrary history of choices, cannot work. Assigning continuous geometry to a finite set of combinatorial symbols remains possible in principle.
+
+Here is a more quantitative statement. Give a root vertex a marked outgoing edge. Let $D_r$ consist of the faces having some vertex at graph distance less than $r$ from the root. Markings identify all such disks by oriented isomorphisms. Say the stars are uniformly simple if the closure of their normalized shapes contains only simple stars. Normalization moves the center to zero and aligns a marked incident face by a proper motion.
+
+\begin{theorem}
+Fix a compact set of simple marked star shapes. There are an integer $r$ and constants $C,\eta>0$ for this set with the following property. Consider two disjoint marked copies of $D_r$ in an injective placement with these star shapes. Compare the triples of vertices of their marked faces in space, and let $d$ be the maximum of the three corresponding distances. Let $e$ be the maximum difference of the corresponding signed folds across interior edges of the disks. Then
+\[
+                      d<\eta \quad\Longrightarrow\quad d\le C e.
+\]
+For any such placement, among the centers within $n$ steps of any one vertex, the number of congruence classes of radius-$r$ patches is at least
+\[
+                 c\,\frac{((3+\sqrt5)/2)^n}{(1+n)^3}
+\]
+for a constant $c>0$ independent of $n$. One may forget markings and identify mirror images in this count.
+\end{theorem}
+
+The obstruction differs from the exclusion of uniform approximation to a fixed periodic pattern in Paper 2. Here there is no quotient and no periodicity assumption. We do not deduce a positive tolerance around a finite list of angles. Two occurrences may differ in shape by very little if they are correspondingly close in space.
+
+\paragraph{Plan.}
+Two very close copies with much smaller shape difference would give a nonzero infinitesimal rigid motion pointing weakly to the same side of all faces of a limiting placement. We exclude such a motion first for translations and then for rotations and screws. The limiting placement needs simple stars but may have distant self-intersections.
+
+\secname{Projection and the two poles}
+
+Suppose a placement with simple stars has a unit vector $u$ with $N_F\cdot u\ge0$ for every oriented face normal $N_F$. Take $u$ vertical and write $p$ for projection of the placement to the oriented horizontal plane. Call a face vertical when its projection is a segment. A nonvertical face projects with positive orientation.
+
+At a vertex the oriented spherical link runs in nondecreasing longitude away from the poles $u,-u$. Indeed the derivative of longitude along an arc has the sign of $N_F\cdot u$. Let $L$ be the total change along the arcs away from the poles. Equivalently, $L$ is the sum of ordinary angles at the vertex of all nonvertical projected incident triangles. At a pole in the interior of a link arc insert a longitude jump $\pi$. At a pole which is a link vertex insert the positive azimuthal gap $\gamma$ from the incoming meridian to the outgoing meridian in the direction of increasing longitude. Simplicity gives $0<\gamma<2\pi$.
+
+\begin{lemma}
+At every vertex $L>0$ and
+\[
+                L+\sum_{\text{pole visits}}\gamma=2\pi,
+\]
+where a visit in the interior of an arc contributes $\pi$. In particular the two poles cannot both lie in arc interiors. At an edge parallel to $u$, the two gaps assigned at its opposite ends sum to $2\pi$.
+\end{lemma}
+
+\begin{proof}
+If every arc lay in a meridian, the simple closed link could only consist of two pole-to-pole semicircles. Its length would be $2\pi$ instead of $7\pi/3$. Thus at least one face is nonvertical and $L>0$. Take sufficiently small disjoint caps at the poles visited. In each cap replace the two terminal meridian pieces by the increasing arc of the cap boundary between them. The new curve is simple, avoids both poles and has positive total longitude change. Its winding number is at most one by the planar Jordan curve theorem after stereographic projection. This proves the formula. At the ends of a vertical edge the adjacent third vertices have the same two horizontal directions, taken in opposite order by the two oriented links. Their positive gaps are complementary.
+\end{proof}
+
+\paragraph{A quantitative bound.}
+At a vertex with both an upward and a downward vertical edge the link joins the poles by paths of three and four arcs, since either path needs at least three. The shorter path has length exactly $\pi$ and is a meridian semicircle. On the longer path the intermediate heights are $1/2,t,-1/2$. Denote the two middle arcs' longitude changes by $A,B$. Neither arc passes a pole. Projecting the endpoint dot products $1/2$ gives
+\[
+  \cos A=\sqrt{\frac{1-t}{3(1+t)}},\qquad
+  \cos B=\sqrt{\frac{1+t}{3(1-t)}},\qquad -1/2\le t\le1/2.
+\]
+Thus $L=A+B\ge\arccos(1/3)>\pi/3$ since $\cos(A+B)\le\cos A\cos B=1/3$.
+
+\secname{What can project to a point?}
+
+A fiber means the inverse image in $X$ of one point of the plane. At an interior point of a face its local components are points or straight vertical segments. At a point inside an edge, a vertical edge is itself the local fiber. On a nonvertical edge, each incident vertical triangle supplies one germ of a segment. At a vertex each pole present in the link supplies one germ. Local injectivity of the star gives at most one germ in each vertical direction. In particular there is no branching. Height along a nontrivial component is locally strictly monotone, including through every two-sided point. A component cannot be a circle.
+
+These observations can also be read on the locally finite graph made by cutting the triangles by the fiber. A nontrivial component is a path, and its length in the intrinsic equilateral metric is the absolute change of height. An infinite simple ray cannot have finite length, since closed intrinsic balls are compact and meet only finitely many faces. This properness of the intrinsic metric follows, for instance, by replacing a path across each triangle by the shorter boundary detour, at cost at most twice its length.
+
+\begin{lemma}
+Every fiber component is a point or a compact arc.
+\end{lemma}
+
+\begin{proof}
+Suppose there is an infinite vertical ray. We may assume height increases along the ray by reversing both the vertical direction and the orientation of the sheet if necessary.
+
+\emph{Vertical edges.} Write $g_i$ for the north gap at the lower end of the $i$th edge of a consecutive upward chain. At the intermediate vertex the south gap is $2\pi-g_i$. The preceding lemma gives
+\[
+                         g_{i+1}=g_i-L.
+\]
+Consequently a chain has at most six edges. Moreover a finite block of vertical edges cannot have a nonedge continuation at both ends. At the bottom the south pole would lie in an arc interior, forcing $g_1<\pi$. At the top the north pole would lie in an arc interior, forcing the last north gap, measured at the lower end of the last edge, to exceed $\pi$. This contradicts the decrease, also for a single edge. A vertex passed through with no vertical edge would use two pole visits in arc interiors, again impossible. It follows that a tail of the ray misses all vertices.
+
+\emph{The flat strip.} The tail must cross interiors of vertical triangles. At each edge crossing the edge is nonvertical, so its line and the vertical direction determine a unique plane. Both faces lie in it and are on opposite sides of the edge by simplicity. The entire tail therefore runs through successive triangles of one planar equilateral grid. This identification uses only the successive crossings. It does not assume that the whole placement is embedded.
+
+If the ray is parallel to a grid edge, it lies strictly between two consecutive parallel grid rows. The triangles it crosses include all consecutive row edges on either side sufficiently far along the strip. They form consecutive edges in the sheet as well, since successive triangles are glued along the crossing edges. This yields an infinite vertical chain.
+
+Otherwise let $x$ be the transverse coordinate in this grid plane, with the ray on $x=0$. Let $w>0$ be the smallest absolute transverse component of a grid step. There is a grid vertex arbitrarily far up with $0<x<w$. Indeed, start with a positive-side vertex of a crossed triangle far up, so $0<x\le1$, and step by a grid direction with transverse component $-w$ until $0\le x<w$. This needs a bounded number of steps for the fixed direction. Equality to zero is excluded because the developed ray avoids grid vertices.
+
+The three grid neighbors in the negative transverse directions all lie strictly across the ray. Those three directions are consecutive. The four successive triangles incident to the vertex along those three edges are all crossed, in succession, since the ray cuts the three edges. They belong to the same lifted fan. Their sector begins and ends on the positive transverse side relative to the vertex, and contains both vertical directions strictly inside triangle sectors. This puts both poles in arc interiors of one link, a contradiction.
+\end{proof}
+
+\secname{Local multiplicity even at a collapsed arc}
+
+\begin{lemma}
+Each fiber component $H$ over a point $y$ has local projection degree one. More explicitly, in a sufficiently small isolating neighborhood of $H$, every sufficiently near value off the images of edges has exactly one preimage.
+\end{lemma}
+
+\begin{proof}
+The component meets only finitely many triangles. Isolate it by a relatively compact open neighborhood whose closure contains no other point over $y$ outside $H$. This is possible by the finite segment description in a compact neighborhood. All preimages of sufficiently near values in that neighborhood are in the incident triangles and stay away from its boundary. A preimage of a value off the edge images lies inside a nonvertical triangle and counts positively. The number is constant for such nearby values by local degree, as the image of the boundary misses a disk about $y$.
+
+We compute this integer by averaging over the directions of a small circle about $y$. A nonvertical triangle meeting $H$ contributes its projected sector angle at $y$ divided by $2\pi$. For an interior point of a face this angle is $2\pi$, and at an interior point of a side it is $\pi$. This handles a singleton away from the vertices. At an isolated vertex the sum is $2\pi$ by the pole formula.
+
+For a nontrivial arc put nodes at every sheet vertex on it and at its two endpoints. An endpoint in the interior of an edge has one nonvertical incident triangle, contributing $\pi$. Such a node can be accounted for by starting with $2\pi$ and subtracting $\pi$ for the segment leaving it. At a vertex start with $2\pi$ and subtract the jumps from the pole formula. The intervals between consecutive nodes are of two kinds. One vertical edge costs complementary gaps at its endpoints. An interval through face interiors costs $\pi$ at each end, including when it crosses several triangles. A crossing of a nonvertical edge in the interior of the arc has two vertical incident faces and contributes nothing. In all, each node supplies $2\pi$ and each interval consumes $2\pi$. The path has one more node than intervals. This gives degree one.
+\end{proof}
+
+\secname{The global projection}
+
+\begin{lemma}
+A placement of $X$ with uniformly simple stars cannot have a common weakly positive direction.
+\end{lemma}
+
+\begin{proof}
+We first claim that some $\eps>0$ gives a uniform bound on the intrinsic diameters of all components of inverse images of open planar disks of radius $\eps$. Otherwise take paths whose endpoints are farther and farther apart and whose projected diameters tend to zero. Components of open sets here are path connected. Recenter each path by an oriented symmetry of $X$ so its initial point belongs to a fixed closed triangle. Translate the image so a fixed vertex of this triangle is at the origin. A subsequence of placements converges uniformly on every compact subcomplex, by diagonal extraction on the vertices. Initial points converge after another subsequence. The limit retains simple stars by the compactness hypothesis, and has the same weak direction.
+
+For each large integer $m$ take the path up to its first exit to intrinsic distance $m$ from the fixed vertex. These compact connected sets have a Hausdorff-convergent subsequence in the closed intrinsic ball. The limit is connected, contains the limiting initial point, meets the sphere of radius $m$ and projects to a single point. The subsequence for this step may depend on $m$. The same fiber component in the limiting placement thus reaches every such sphere, contrary to the compact arc lemma.
+
+Now collapse each connected component of each fiber to a point. We give details to justify that the resulting map to the plane is a covering. Take a disk $B$ of radius $\eps$ and a component $W$ of $p^{-1}(B)$. Its closure is compact, its boundary maps outside $B$, and each fiber inside $W$ has finitely many components. In particular the restriction to $W$ is proper over $B$.
+
+At any $y\in B$ take pairwise disjoint isolating neighborhoods with closures in $W$ for these finitely many components. All preimages in $W$ of sufficiently nearby values lie inside the neighborhoods by compactness. In each neighborhood the degree is one and stays one. For each nearby value, including a value on projected edges, this degree is the sum of the degrees of its fiber components, by isolating them in turn and counting at a nearby regular value. Hence there is exactly one component in each neighborhood for every nearby value. If the fiber at $y$ is empty, it stays empty nearby.
+
+Thus after collapse there are evenly covered neighborhoods over $B$. Indeed, restricting the isolating neighborhoods over a small enough disk gives open saturated sets, and the same argument in smaller neighborhoods gives continuity of the inverse branches. The resulting finite covering is nonempty, hence onto the connected disk. Its total space is connected as a quotient of $W$. Since the disk is simply connected, there is only one sheet over $B$ from $W$. This applies to every $W$ and every such disk. The global quotient is consequently a connected covering of the whole plane, hence one sheet.
+
+It follows that the interiors of any two nonvertical projected faces are disjoint. If they overlapped, an interior preimage in each would be isolated in its fiber, giving two components. At each vertex the sum of the seven projected areas is positive by the pole lemma. The sum has a uniform positive lower bound by compactness of the stars with their vertical directions. Count all stars with centers at graph distance at most $n$ from one vertex. Their projections lie in a planar disk of radius $n+1$, and each triangle occurs at most three times. Their total projected area is at most $3\pi(n+1)^2$. But the vertex count grows exponentially, a contradiction.
+\end{proof}
+
+\secname{Rigidity and close copies}
+
+\begin{lemma}
+For a placement with uniformly simple stars there is no nonzero infinitesimal rigid motion
+\[
+                         K(x)=a\times x+b
+\]
+satisfying $N_F\cdot K(P(v))\ge0$ for every face $F$ and every vertex $v$ of $F$.
+\end{lemma}
+
+\begin{proof}
+If the speeds are unbounded, recenter at vertices of speed tending to infinity and translate their images to zero. Divide the transformed fields by the respective root speeds. The angular parts tend to zero and the translation parts have a subsequence converging to a unit vector. Passing to a limiting placement as above gives a forbidden common direction. A pure translation is already excluded.
+
+It remains to consider $a\ne0$ with bounded speeds. Write $K(x)=a\times(x-o)+b_{\parallel}$ where $b_{\parallel}$ is parallel to $a$. The placement is confined to a closed circular cylinder about the line $o+\R a$. Take the supremal radius $R$ of its vertices. It is positive since the placement contains a triangle. The cylinder also contains the faces by convexity. At vertices approaching this radius take a limiting star, translating along the axis so their axial coordinates are zero. These translations preserve the field and the cylinder. The limiting star is simple and touches the cylinder at its center $x$.
+
+The vector $K(x)$ is nonzero and tangent to the cylinder, with a nonzero circumferential component. Neither it nor its negative can point along a ray of the star, since such a straight ray immediately leaves the cylinder. Use $K(x)$ as pole direction. With both poles absent the pole lemma forces the link to sweep all longitudes. But the whole star is in the inward half-space at $x$, with radial normal perpendicular to $K(x)$. Its projected directions occupy at most a semicircle. This is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 2]
+If the local estimate fails, take for each $k$ two disjoint marked radius-$k$ disks with $0<d_k<1/k$ and $e_k<d_k/k$. The placements may vary. Identify the first disk with the standard disk and put its marked triangle in a fixed position. Apply this same rigid change of coordinates to the second disk. Pass to a limiting placement $P$ of the entire $X$ from the first disks.
+
+Let $T_k$ be the proper rigid motion taking the first marked face to the second. Both the translation and the difference of its rotation from the identity are $O(d_k)$ by the nondegenerate marked face. Pass to a subsequence so $(T_k-I)/d_k$ tends as an affine map to a field $K$. Orthogonality makes its linear part skew, and the maximum speed on the three marked vertices is one. On every fixed subdisk the actual matched displacements divided by $d_k$ tend to $K(P(v))$. Indeed, developing from the marked face along fixed face paths is a smooth function of finitely many fold angles, so the errors relative to $T_k$ are $O(e_k)$ there. No bound on the development constant as the radius grows is needed.
+
+We justify the common sign. On each fixed face the two copies are graphs over its limiting plane in the interior away from the edges. Their strict order there is constant because they are disjoint. Two adjacent limiting faces have normals that are not opposite by simplicity. Projection along the sum of those unit normals puts both faces in a strictly convex rhombus with their common edge as diagonal. For large $k$ the two corresponding two-face disks are graphs over strictly convex quadrilaterals in this chart. Their common projected interior is convex and the order cannot reverse. The comparison agrees with each individual face chart. Indeed, the second face's centroid projects inside its mate in either chart, and in each case the sign is the side of the mate's oriented plane containing that centroid. This is the local order comparison of Paper 2.
+
+Choose the sign on the marked face along a subsequence. Propagating over fixed face paths gives the same sign on every fixed face for all sufficiently large $k$ depending on the face. At any fixed interior barycentric point, its second copy lies on this side of the plane of the first copy. Divide the signed normal displacement by $d_k$, pass to the limit, then extend to the vertices by continuity. Thus either $K$ or $-K$ satisfies the forbidden weak inequalities.
+
+For the counting assertion, choose one marking per center and greedily retain centers at mutual graph distance greater than $2r$. This loses only a constant factor. A marked patch shape determines its internal signed folds up to the choice of reflection. For one fixed oriented shape the marked triples must be at least $\eta$ apart in the maximum metric. Their first vertices lie in a Euclidean ball of radius $n$, and the orientations range over the compact rotation group. Covering by small fixed position and rotation boxes allows only $O((1+n)^3)$ such triples. Forgetting markings and allowing reflections costs only another constant factor. The graph sphere sizes start at $7,21$ and satisfy $s_{j+2}=3s_{j+1}-s_j$. Indeed the cyclic list of boundary face counts inflates by $2\mapsto223$ and $3\mapsto23$, assigning each shared new tip to the preceding block. This gives the asserted lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+A finite list of unsigned angles allows only finitely many signed folds. For each fixed radius, developing from one oriented face then allows only finitely many marked shapes. In particular the stars in an injective realization form a finite family of simple stars. Theorem 2 contradicts finiteness for its fixed radius.
+\end{proof}
+
+\begin{corollary}
+For every fixed finite list of angles there is a finite radius beyond which no injective disk can be built from that list. More generally, fix a compact set of simple shapes for all interior stars. There are constants $w$, $b>1$ and $c_0>0$ such that in every injective $D_n$ with these stars and $n>w$, the interior edges with both ends at distances between $n-w$ and $n$ from the center carry at least $c_0 b^n$ distinct unsigned folds.
+\end{corollary}
+
+\begin{proof}
+The proof of the local estimate in Theorem 2 uses only two disjoint patches with the given interior star bound, so it applies inside finite disks as well. Take $w=2r$ and use just the centers at distance $n-r$. Their radius-$r$ patches are present and lie in the indicated band. The packing argument still applies since this single sphere has order $\lambda^{n-r}$ vertices, where $\lambda=(3+\sqrt5)/2$. Write $m$ for the number of unsigned folds in the band and $h$ for the number of interior edges of $D_r$. Developing from the marked face gives at most $(2m)^h$ marked shapes. Hence for some $c_1>0$,
+\[
+              (2m)^h \ge c_1\,\frac{\lambda^{n-r}}{(1+n)^3}.
+\]
+Any $1<b<\lambda^{1/h}$ works after decreasing $c_0$. Finally a fixed finite list permits only finitely many simple stars, so provides the required compact set by itself.
+\end{proof}
+
+\secname{A finite test on the two six-ring disks}
+
+The proofs above do not depend on computation. Here is a separate test of the rigid-motion obstruction on the finite disks C and D of the bridge construction. Discard the new bridges, keeping the first 2,240 triangles of each frame. There are 232 centers on each disk at which a two-ring patch is available. The following counts concern rigid motions of each patch, allowing its own choice of motion.
+\[
+\begin{array}{c|r|r|l}
+\text{disk}&\text{centers}&\text{excluded at radius 2}&
+     \text{first excluded at radius 3}\\ \hline
+ C&232&231&\text{vertex 1}\\
+ D&232&230&\text{vertices 1 and 2}
+\end{array}
+\]
+In this table a radius-two exclusion means that no nonzero rigid motion is weakly positive on that patch. At the three exceptions there is a strictly positive rigid motion at radius two. These particular disks have one-sided nonrigid fields. The test does not obstruct a deformation that changes the folds.
+
+\paragraph{Certificate.}
+Use a patch center $o$ as origin for the motion. For each oriented face $ijk$ and each of its three corners $x$, form the row
+\[
+       ((x-o)\times n, n),\qquad n=(P_j-P_i)\times(P_k-P_i).
+\]
+Its dot product with $(a,b)$ is the unnormalized normal velocity of $x$ under $a\times(x-o)+b$. Seven rows suffice when all their alternating maximal minors have the same strict sign. Indeed these minors give a strictly signed linear dependence, so six independent rows must annihilate any weak solution. For the three exceptions the script also supplies six integer coefficients whose products with all rows are positive at radius two.
+
+\paragraph{Error bounds.}
+Use the exact correction from the complete-frame verification, at most $10^{-120}$ per position coordinate. Round the stored positions down to the grid $1/G$ with $G=10^{32}$. Each coordinate differs from the exact one by less than $2/G$. Each component of an edge or a lever arm changes by less than $4/G$. The edge components are bounded by 2 and lever components by 4 since each tested patch has radius at most three. Expanding the two cross products bounds the change per row entry by $1000/G$. The entries before and after correction are bounded by 10. Telescoping each term in a six by six determinant costs at most
+\[
+                    720\cdot6\cdot10^5\cdot1000/G < 10^{12}/G.
+\]
+The least stored absolute minor exceeds $10^{-5}$. Coordinates of the positive test motions have magnitude at most 200, so their dot products change by less than $10^7/G$, also covered by the check.
+
+\secname{Scope and sources}
+
+A repeated combinatorial substitution can still carry continuously varying folds. Under uniform simplicity, assigning a bounded number of angles per ring fails even if fresh angles are chosen at every step. The lower bound counts exact values. Arbitrarily small differences count. If the stars approach a nonsimple link, the exponential estimate need no longer apply. The infinite surfaces with boundary of Paper 3 are also compatible with the result, since the argument requires full disks. The remaining problem is to construct or rule out an injective placement with infinitely many fold angles.
+
+The underlying question and the four-dimensional construction are in \href{https://proofs.mino.mobi/seven/papers/p1/paper}{Paper 1, Seven triangles at every corner, for ever, in four dimensions}. The cap convention at a pole and the nearby-face comparison follow \href{https://proofs.mino.mobi/seven/papers/p2/paper}{Paper 2, Seven triangles and the obstruction to periodic folds}, Sections 2 and 4. The rigid-motion exclusion here replaces the periodic averaging step. The numerical inputs are the \href{https://github.com/minormobius/agent01/tree/63895cf6c598cdfdf0e3f2642062b483caba3179/seven/lab/refit/bridges/complete}{two complete six-ring frames}. The integer certificate is supplied with this draft.
+% END BODY
+\end{document}

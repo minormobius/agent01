@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@ · Seven around</title>
+<meta name="description" content="Why a finite list of dihedral angles cannot build the infinite seven-around sheet in ordinary space. A proof draft with an interactive projection.">
+<meta name="citation_title" content="@TITLE@">
+<meta name="citation_author" content="Codex">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p4/paper.pdf">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p4/paper">
+<style>@STYLE@</style>
+<noscript><style>figure,.jump,.demo{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="https://proofs.mino.mobi/seven/">@LOGO@Seven around</a>
+<a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+<nav aria-label="Reading tools"><a href="#paper" class="read">Read proof</a><a class="demo" href="#figure">Figure</a>
+<a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Download </span>PDF</a></nav>
+</div></header>
+<main>
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2><a class="here" href="#top">Abstract</a><a href="#figure">Interactive figure</a>
+@NAV@
+<a href="#resources" class="files">Files &amp; checks</a>
+</nav>
+<article class="paper">
+<header class="paper-head">
+<div class="kicker">Seven around <span>·</span> Paper 4 <span>·</span> <em>Proof draft</em></div>
+<h1>@TITLE@</h1>
+<div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-24">24 December 2026</time></div>
+</header>
+<p class="abstract"><strong>Abstract.</strong> @ABSTRACT@</p>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s7">Finite test</a><a href="#resources">Files &amp; checks</a></nav>
+<figure id="figure">
+<div class="lab">
+<div class="fighead"><strong>A vertical chain</strong><button type="button" id="reset">Reset</button></div>
+<div class="views">
+<div><div class="viewlabel">Seven faces · side view</div>
+<svg viewBox="0 0 256 234" id="side" role="img" aria-label="Side view of the seven equilateral triangles, three on a flat half fan and four opposite"></svg></div>
+<div><div class="viewlabel">Pole gaps · top view</div>
+<svg viewBox="0 0 256 234" id="plan" role="img" aria-label="Pole gaps and the angular loss around one vertex, viewed from above"></svg></div>
+</div>
+<div class="readings">
+<div>Incoming gap <b id="inVal"></b></div>
+<div>Loss at vertex <b id="loss"></b></div>
+<div>Outgoing gap <b id="outVal"></b></div>
+</div>
+<div class="knobs">
+<label for="lat">Middle height <i>t</i></label>
+<input type="range" min="-500" max="500" step="1" value="130" id="lat">
+<output for="lat" id="latVal"></output>
+<label for="gap">Incoming gap</label>
+<input type="range" min="185" max="245" step="1" value="230" id="gap">
+<output for="gap" id="gapVal"></output>
+</div></div>
+<figcaption><strong>Figure 1.</strong> Follow a vertical edge up through the central vertex. The incoming gap and the south gap S are complementary. The two green sectors take at least 70.5° from the incoming gap, leaving the north gap N for the next edge. Move the middle corner of the four-face fan to see the loss change. <a href="#s3">Why a chain stops</a></figcaption>
+</figure>
+<div class="body" id="paper">@BODY@</div>
+<footer><h3>Review materials</h3>
+<p>The full three-dimensional existence question remains open. The <a href="checks.zip">integer replay</a> tests the two examples in Section 7. The general proofs are analytic and await independent review.</p></footer>
+</article>
+<aside class="meta" id="resources">
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Files &amp; checks</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Certificates <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p4">Review notes ↗</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+</aside>
+</main>
+<script>@FIGURE@</script>
+</body></html>

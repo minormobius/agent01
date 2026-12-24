@@ -71,6 +71,7 @@ a{color:var(--teal)}
 <p id="rate"></p>
 <div id="links" aria-label="All bridges"></div>
 <footer>The meshes show finite frames with open boundaries. Claude’s two complete disks use new bridges. The original <a href="growth.html">A and B layouts</a> still have gaps in ring six. The infinite three-dimensional problem remains open. Coordinates are rounded for display.
+<a href="https://proofs.mino.mobi/seven/papers/p4/paper">Why finitely many fold angles fail</a> ·
 <a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/bridges/complete">Proof notes and checks</a></footer>
 </main>
 <script>

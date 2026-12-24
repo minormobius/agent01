@@ -42,3 +42,12 @@ seven/papers/p3/lab.in
 seven/papers/p3/README.md
 seven/papers/p3/before.json
 seven/papers/p3/outer.json
+# Paper 4 uses one standalone HTML reader. The verification files are in checks.zip.
+seven/papers/p4/*.py
+seven/papers/p4/*.js
+seven/papers/p4/*.mjs
+seven/papers/p4/*.css
+seven/papers/p4/*.in
+seven/papers/p4/*.json
+seven/papers/p4/*.txt
+seven/papers/p4/README.md

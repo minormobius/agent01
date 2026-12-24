@@ -1,0 +1,28 @@
+#figure,#paper,.body section,#resources{scroll-margin-top:77px}
+.fighead,.views,.readings{display:flex;align-items:center}
+.fighead{padding:10px 16px;justify-content:space-between;border-bottom:1px solid var(--rule);background:var(--panel)}
+.fighead button{color:var(--accent);padding:4px 10px;border:1px solid var(--rule);border-radius:5px;background:var(--paper)}
+.views{background:#fffdf9;color:#33362f}
+.views>div{flex:1;min-width:0;text-align:center}
+.views>div+div{border-left:1px solid #e3ded2}
+.views svg{display:block;width:100%;height:auto;max-height:245px;stroke:none}
+#plan text:nth-of-type(2){paint-order:stroke;stroke:#115b49;stroke-width:3.5px}
+.viewlabel{padding:16px 3px 0;font-weight:600;font-size:13px}
+.readings{padding:12px 0;text-align:center;background:#f1ede1;color:#443f33;border-block:1px solid #ddd6c8}
+.readings div{flex:1;font-size:13px}
+.readings b{display:block;font:600 23px var(--serif);margin-top:3px}
+.readings #loss{color:#116854}.readings #outVal{color:#96391f}
+.knobs{display:grid;grid-template-columns:auto 1fr 58px;gap:10px 16px;align-items:center;padding:15px 16px}
+.knobs input{margin:0;width:100%;cursor:pointer;accent-color:var(--accent);min-width:45px}
+.knobs output{text-align:right;font-variant-numeric:tabular-nums}
+.display math{font-size:1em}
+@media(max-width:540px){
+ .viewlabel{font-size:11px}
+ .views svg{padding:0}.views text{font-size:17px}
+ .readings div{font-size:11px}
+ .readings b{font-size:19px}
+ .knobs{font-size:13px;gap:11px 7px;grid-template-columns:auto 1fr 48px;padding:13px 10px}
+ .bar nav{gap:10px}.brand{font-size:18px}
+}
+@media(max-width:355px){.demo{display:none}}
+@media print{.knobs,.fighead button{display:none}.views svg{max-height:168px}}

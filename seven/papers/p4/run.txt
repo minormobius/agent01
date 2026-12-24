@@ -1,0 +1,6 @@
+side_6 centers 232 blocked at two 231
+Strict at two and blocked at three [1]
+Minimum absolute minor in units of 1e-16, rounded down 135761469260
+side_6b centers 232 blocked at two 230
+Strict at two and blocked at three [1, 2]
+Minimum absolute minor in units of 1e-16, rounded down 231472826744
