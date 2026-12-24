@@ -80,14 +80,14 @@ const clipRect = (id, X, Y, xr, yr) => { s += `<clipPath id="${id}"><rect x="${X
   const LL = D.lifeLines; s += `<polyline fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="5 3" points="${LL.atom10Gyr.filter((p) => p[1] != null).map(([g, d]) => `${X(g)},${Y(d)}`).join(" ")}"/>`;
   s += `<line x1="${X(xr[0])}" y1="${Y(ME)}" x2="${X(xr[1])}" y2="${Y(ME)}" stroke="#000" stroke-width="1"/>`;
   const h3 = D.helium3.find((h) => h.s === 1.5152); s += `<line x1="${X(xr[0])}" y1="${Y(h3.dmBelow)}" x2="${X(xr[1])}" y2="${Y(h3.dmBelow)}" stroke="#CC79A7" stroke-width="2"/>`;
-  const ex = D.explosion.crossingAtG17.find((c) => c.s === 1.5152)?.gx; if (ex) s += `<line x1="${X(ex)}" y1="${Y(yr[0])}" x2="${X(ex)}" y2="${Y(yr[1])}" stroke="#D55E00" stroke-width="1.6" stroke-dasharray="6 3"/>`;
+  const ex = D.explosion.windowsAtG17.find((c) => c.s === 1.5152 && c.cap === 0.5)?.window; if (ex) for (const [sh, dash] of [[0, ""], [1, "6 3"]]) s += `<rect x="${X(ex[0] + sh)}" y="${Y(yr[1])}" width="${X(ex[1]) - X(ex[0])}" height="${Y(yr[0]) - Y(yr[1])}" fill="#D55E00" fill-opacity="${sh ? 0.08 : 0.2}" stroke="#D55E00" stroke-width="1.2" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
   const burn = (D.burn.find((b) => b.s === 1.5152 && b.cap) ?? D.burn.find((b) => b.s === 1.5152))?.rows ?? [];
   for (const r of burn.filter((q) => q.pep !== false)) { const cx = X(r.gx), cy = Y(r.dm); s += `<circle cx="${cx}" cy="${cy}" r="3.6" fill="${COL[r.kind] ?? "#f0f"}" stroke="#333" stroke-width="0.6"><title>G4X ${r.gx}, Δm ${r.dm}: ${r.kind}${r.T ? `, ${(r.T / 1e6).toFixed(1)} MK` : ""} (${r.route})</title></circle>`; }
   s += "</g>";
   s += `<polygon points="${star(X(5.197), Y(DM0), 9)}" fill="#fff" stroke="#000" stroke-width="1.4"/>`;
   const lx = W - R + 6; rlabel(lx, Y(ME) - 2, "m_e", "#000", 10); rlabel(lx, Y(0.2), "dashed: a hydrogen atom", "#000", 10); rlabel(lx, Y(0.2) + 12, "lives 10 Gyr (below: shorter)", "#000", 10);
   rlabel(lx, Y(h3.dmBelow) - 3, "helium-3 → triton below", "#CC79A7", 10);
-  if (ex) { rlabel(X(ex) + 4, Y(yr[1]) + 12, "explosion as ours (G 10⁻¹⁷;", "#D55E00", 10); rlabel(X(ex) + 4, Y(yr[1]) + 24, "Δm carried, not recomputed)", "#D55E00", 10); }
+  if (ex) { rlabel(X(ex[1] + 1) + 4, Y(yr[1]) + 12, "bands: explosion as ours at", "#FFD9B3", 10); rlabel(X(ex[1] + 1) + 4, Y(yr[1]) + 24, "G 10⁻¹⁷ (left), 10⁻¹¹ (dashed)", "#FFD9B3", 10); }
   // colour key for H
   const ky = Y(yr[1]) + 60; for (let i = 0; i <= 10; i++) s += `<rect x="${lx + i * 14}" y="${ky}" width="14" height="10" fill="${shade(i / 10)}"/>`;
   rlabel(lx, ky - 4, "hydrogen the first minutes leave", "#333", 10); rlabel(lx, ky + 22, "0", "#333", 10); rlabel(lx + 146, ky + 22, "1", "#333", 10);

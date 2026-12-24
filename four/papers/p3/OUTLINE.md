@@ -93,23 +93,29 @@ whether rung 1b's hottest states and rung 2's climb move. This is the gap most l
 the cost side of turning the weak force up.
 
 ## 6. Collapse: trapping
-Done (rung 4): trapped where diffusion outlasts the fall, along the catalysed infall; Y_L 0.36 at the default G₄
-(ours 0.33), 0.39–0.40 at G4X 6–6.5; the prompt shock's dissociation share 19% (ours 8%), 14–15% at 6–6.5.
+Done (rung 4; numbers corrected 2026-12-24): trapped where diffusion outlasts the fall, along the catalysed infall; Y_L
+0.40 at the default G₄ (ours 0.33); the prompt shock's dissociation share 13% (ours 8%).
 Missing: the energy and entropy capture neutrinos carry off before trapping.
 
 ## 7. After the bounce: heating, and the free nucleons
 Done (rung 4): accretion luminosity calibrated on ours (Ṁ 0.3 M☉/s, τ_gain 0.1), only free nucleons absorb (post-shock
-equilibrium: ours all, 4D at s 1.5152 a third, at 1.40 0.7, at 1.89 none), the heating figure against ours. Crossing
-(as well as ours) at G4X 5.67 for s 1.5152, G 10⁻¹⁷ (5.29–6.02 over the choices); 5.46 at s 1.40, 7.46 at 1.89.
-Gravity: −1/6 decade of G₄ per decade weaker G (energies per nucleon at the cold limit are G-free, the column of matter
+equilibrium: ours all, 4D at s 1.5152 a third, at 1.40 0.7, at 1.89 none), the heating figure against ours.
+**Corrected 2026-12-24 (ledger stage `c3units`):** neutrino4.mjs had read G as SI, so its "G 10⁻¹⁷" was 1.5 × 10¹⁰ too
+strong and its crossings (5.46 / 5.67 / 7.46) sat 1.70 too high; they are 3.76 / 3.97 / 5.76. And above the crossing the
+gain layer turns opaque (depth 64 at the default world), where the thin-layer figure means nothing: with the
+neutrinosphere moved out to a layer depth of 0.25 / 0.5 / 1, the matter there falls too gently to free nucleons from the
+band and the heating dies. So heating as ours is a **window**, not a half-plane: at s 1.5152, G 10⁻¹⁷, none / G4X 3.97–4.21 /
+3.97–4.53 (peak ×0.80 / 1.5 / 2.8); at s 1.40 3.77–4.23 / –4.63 / –4.95; at s 1.89 none. The default world (5.20) is a
+decade above it: the core is too opaque, not too transparent.
+Gravity: +1/6 decade of G₄ per decade stronger G (energies per nucleon at the cold limit are G-free, the column of matter
 ∝ G^(−1/3)). Missing: the core's diffusion luminosity, ν̄_e and heavy flavours, absorption on nuclei, hydrodynamics.
 
 ## 8. The map, with the neutrino layer
-`figures/nulayer.svg` (`node four/papers/p2/figures/windows.mjs nu=<out>`): paper 4's figure 1 with the crossing line
-at G 10⁻¹⁷ (thick) and 10⁻¹⁴ / 10⁻²⁰ (thin), shaded above. Where a Sun-paced core burns past helium **and** a collapse
-heats as ours: s ≈ 1.50–1.53 at G4X 5.7–6.5 (G 10⁻¹⁷); at G 10⁻²⁰ the band reaches our carried forces (s 1.5152, G4X
-5.2) and s 1.55. The strong force cuts both ways: stronger binds the band harder (no free nucleons to heat), weaker
-closes p + p.
+`figures/nulayer.svg` (`node four/papers/p2/figures/windows.mjs nu=<out>`): paper 4's figure 1 with the
+heating windows as bars at the three strengths computed, at G 10⁻¹⁷ and 10⁻¹¹. Where a Sun-paced core burns past helium
+**and** a collapse heats as ours, at s 1.5152: G4X ≈ 4.0–4.2 (to 4.5 with a deeper layer) at G 10⁻¹⁷, or our carried
+forces (5.20) at G ≈ 10⁻¹¹. The strong edge lies between s 1.5152 (peak ×1.5) and 1.89 (none); s 1.55 needs its own matter
+scan and is not computed. Stronger binds the band harder (no free nucleons to heat), weaker closes p + p.
 
 A possible fifth axis, not in this paper's scope: gravity's exponent η (pinned 1/r^η). The cold limit exists only at
 η = 1, so η < 1 could reopen thermonuclear explosions. Future work, see `../PLAN.md` § Future work.

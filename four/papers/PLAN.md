@@ -31,6 +31,8 @@ against criteria written down before the runs that test it (the he3rerun pattern
    stars burn past helium and their cores also explode: s ≈ 1.50–1.53 at G 10⁻¹⁷, wider at weaker gravity. The
    neutrino outline (`p3/OUTLINE.md`) becomes this paper's outline; neutrinos are the layer that makes the map
    matter, and the chosen world (3) is its worked example.
+   *Corrected 2026-12-24:* that headline came from a gravity unit error. Heating as ours is a window (s 1.5152: G4X
+   4.0–4.2 at G 10⁻¹⁷, or the default 5.2 at G ≈ 10⁻¹¹), and *stronger* gravity helps (`p3/provenance.json` `c3units`).
 3. **The chosen world: a short spec and its full run.** One file fixes s, G4X, G, Δm and the clock, picked from the
    map against the criteria registered in `p3/provenance.json` (stage `chosenworld`, 2026-12-17). Then its ladders on
    the runner, the collapse model at its settings, and **explosion yields**, the one new build: rung 2 says the
@@ -81,6 +83,6 @@ lives, ladders, all rebuilt at each η.
 | deliverable | where | state (2026-12-17, paper 4's row 2026-12-21) |
 |---|---|---|
 | 1 paper 4 | `papers/p2/` | (2026-12-21) **released**: version 1 frozen at `papers/p2/v1/`, audited (A10, a whole-paper review and a release review, all acted on), published as rxiv records on minomobi.com; code and data at tangled `first-stars` (MIT) |
-| 2 the map | `papers/p3/` | layers computed in the sandbox (windows, neutrino4 grid, Δm map); outline only, no draft |
-| 3 the chosen world | `p3/provenance.json` `chosenworld` | criteria registered; candidate comparison not run |
+| 2 the map | `papers/p3/` | layers computed in the sandbox (windows, neutrino4 grid and windows, corrected 2026-12-24, Δm map); outline only, no draft |
+| 3 the chosen world | `p3/provenance.json` `chosenworld` | (2026-12-24) comparison run (`p3/data/candidates4.json`): the two expected candidates fail on corrected gravity units; two new ones stand, C (weak force down) and D (gravity stronger). Waiting on the PI's pick |
 | 4 the abundance | `abundance/` | the default world's from the earlier network; versioned, tagged files not built |

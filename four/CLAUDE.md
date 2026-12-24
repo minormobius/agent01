@@ -962,6 +962,20 @@ for games, and this is a modelling programme with publications to come. The game
   Not modelled: hydrodynamics (convection, SASI), the core's diffusion luminosity, ν̄_e and heavy flavours, absorption on
   nuclei, the lepton fraction's evolution after trapping, and the stellar ladder at a new G4X (lives, cores, rung 1–3 at
   that weak force).
+  **Rung 4 corrected (2026-12-24; ledger `papers/p3/provenance.json` stage `c3units`): the crossings above and below are
+  wrong.** neutrino4.mjs read G as SI, so its "10⁻¹⁷" was gravity 1.5 × 10¹⁰ too strong. `p.G` is now times ours, as
+  everywhere else; **remnant4.mjs's and hottest4.mjs's `G=` stay SI** (only radii and kilograms carry it: a remnant at the
+  default is ~3.8 km, not 1.5 m; paper 4 reads only G-free fields, so it and v1 stand). Thin-layer crossings: 3.76 / 3.97 /
+  5.76 at s 1.4002 / 1.5152 / 1.8909, G 10⁻¹⁷, + log₁₀(G/10⁻¹⁷)/6. Past the crossing the layer turns opaque (depth 64 at the
+  default world) and the thin-layer figure means nothing, so `settle` / `heatWindow` move the neutrinosphere out to a
+  layer depth of 0.25 / 0.5 / 1; farther out no nucleons are freed and the heating dies. **Heating as ours is a window**
+  (neutrino4.json `windows`; s 1.5152: none / G4X 3.97–4.21 / 3.97–4.53; s 1.89 none), *up* a sixth of a decade per decade of
+  stronger G: the default world is too opaque, so stronger gravity or a weaker weak force helps. `scan` ~2.5 min.
+  **The candidate worlds (PLAN.md deliverable 3):** `fusion/tools/candidates4.mjs burn <s> <gx> <out>` (10–90 s, four in
+  parallel) and `merge` → `papers/p3/data/candidates4.json`. The registered A (G 10⁻²⁰) and B (G4X 5.7) fail; C (G4X 4.1:
+  0.44 / 1.44 / 1.63 of ours, but the first minutes leave 37% hydrogen) and D (G 10⁻¹¹: 0.29 / 1.06 / 2.38, but a rock planet
+  with air pulls 10 g) stand. Judging C3 at settled depths is a proposal for the PI: the registered thin-layer letter
+  passes every world. No pick yet.
   **Over the strong force and gravity (same day; PI: "we have been ignoring neutrinos, but the universe doesn't").**
   `remnant4.mjs` takes `s=` (a strength with an MN matter scan and a b 1.4 drop: 1.4002, 1.5152, 1.8909; helium-4 from the
   same strength; `amax=` the crust's cap, 3200 at 1.8909) and remnant4.json now holds ours + all three 4D worlds (1.5152

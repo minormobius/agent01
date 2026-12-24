@@ -96,7 +96,7 @@
       <div class="where"><a href="p3/OUTLINE.md">outline</a> · papers/p3/</div>
     </div>
     <div class="del">
-      <div class="n">3 · the stew <span class="chip wait">criteria registered</span></div>
+      <div class="n">3 · the stew <span class="chip wait">candidates compared</span></div>
       <h4>The chosen world, run in full</h4>
       <p>One spec fixing all four dials, picked from the map against criteria registered in advance, then run all the way: its stars, its collapses, its explosions, its gas.</p>
       <ul>
@@ -154,18 +154,19 @@
     <li><b class="k">C4</b><span><b>A CNO cycle</b>: recorded, not required.</span></li>
   </ul>
   <p>Among worlds that pass C1–C3, the ones moving the fewest dials from the default come first, each with its costs stated, and the PI picks. A failure once the chosen world's own stars run is reported as a finding, and a re-choice is a new dated entry.</p>
-  <p>From what is already computed, two worlds each move one dial and pass:</p>
+  <p><b>Compared on 2026-12-24, and the answer changed.</b> The heating calculation had read gravity in the wrong unit, 15 billion times too strong. Corrected, a core in the default world isn't too transparent to neutrinos but too opaque, so the two candidates expected here (weaker gravity, A; a stronger weak force, B) push the wrong way. The two that work push the other way, each moving one dial:</p>
   <div class="tw"><table class="cmp">
-    <thead><tr><th></th><th>default</th><th>A · gravity weaker</th><th>B · weak force up</th></tr></thead>
+    <thead><tr><th></th><th>default</th><th>A · gravity weaker</th><th>B · weak force up</th><th>C · weak force down</th><th>D · gravity stronger</th></tr></thead>
     <tbody>
-      <tr><td>settings</td><td>G 10⁻¹⁷, G4X 5.20</td><td>G 10⁻²⁰, G4X 5.20</td><td>G 10⁻¹⁷, G4X ≈ 5.7</td></tr>
-      <tr><td>burns past helium at s 1.5152 (C2)</td><td class="y">yes, 99.9%</td><td class="y">yes, 99.9%</td><td class="y">yes, 99.9%</td></tr>
-      <tr><td>collapse heating, ours = 1 (C3)</td><td class="n">0.15</td><td class="y">1.15</td><td class="y">≈ 1</td></tr>
-      <tr><td>strengths that pass both</td><td class="n">none</td><td class="y">s ≈ 1.5152–1.55</td><td class="m">s ≈ 1.50–1.53 only</td></tr>
-      <tr><td>what it costs</td><td>—</td><td>the stellar-surface argument (it wanted gravity stronger); every star's mass scale moves</td><td>s ≥ 1.6 stops at helium; the first minutes change (neutron life 29 min, not 4.2 h)</td></tr>
+      <tr><td>settings</td><td>G 10⁻¹⁷, G4X 5.20</td><td>G 10⁻²⁰, G4X 5.20</td><td>G 10⁻¹⁷, G4X 5.70</td><td>G 10⁻¹⁷, G4X 4.10</td><td>G 10⁻¹¹, G4X 5.20</td></tr>
+      <tr><td>burns past helium at s 1.5152 (C2)</td><td class="y">yes, 99.9%</td><td class="y">yes, 99.9%</td><td class="y">yes, 99.9%</td><td class="y">yes, 97%</td><td class="y">yes, 99.9%</td></tr>
+      <tr><td>collapse heating, ours = 1 (C3), for a heated layer of depth 0.25 / 0.5 / 1</td><td class="n">under 0.002</td><td class="n">under 10⁻⁶</td><td class="n">under 10⁻⁶</td><td class="m">0.44 / 1.4 / 1.6</td><td class="m">0.29 / 1.1 / 2.4</td></tr>
+      <tr><td>hydrogen left by the first minutes</td><td>86%</td><td>86%</td><td>99%</td><td class="n">37%</td><td class="y">86%</td></tr>
+      <tr><td>stars of 2–2.5 M<sub>Ch</sub>: time to half their central hydrogen at zero age</td><td>24–62 million yr</td><td class="n">2–5 billion yr</td><td>not computed</td><td>not computed</td><td>3,000–9,000 yr</td></tr>
+      <tr><td>pull on the smallest rock planet that holds air</td><td>0.1 g</td><td>0.01 g</td><td>0.1 g</td><td>0.1 g</td><td class="n">10 g</td></tr>
     </tbody>
   </table></div>
-  <p class="read">The lean recorded before the comparison: <b>A</b>, because it reaches explosion without narrowing the window, and the runner already ages G 10⁻²⁰ stars. Numbers from windows.json and neutrino4.json. Neutrino heating is modelled without hydrodynamics, so read “≈ 1” as “as near explosion as ours, on the same approximations”.</p>
+  <p class="read">Two cautions. The registered criterion used a thin-layer figure that would pass every world here, the default included, because it breaks down when the layer is opaque; reading it with the layer's depth settled is a change made after seeing that, and it needs the PI's agreement. And the heating has no hydrodynamics in it, so “1” means “as near explosion as ours, on the same approximations”, with C and D inside the slack. Numbers from <a href="p3/data/candidates4.json">candidates4.json</a> and <a href="p2/data/neutrino4.json">neutrino4.json</a>.</p>
 </section>
 
 <section>
@@ -183,6 +184,7 @@
 <section>
   <h3>Decisions</h3>
   <ul class="journal">
+    <li><time>2026-12-24</time>Candidate worlds compared. A gravity unit error in the collapse heating found and fixed (ledger stage <span class="mono">c3units</span>); candidates A and B fail, C and D stand. The pick is open.</li>
     <li><time>2026-12-21</time>Paper 4 released: version 1 frozen and published as rxiv records on minomobi.com (“let's pull the trigger”).</li>
     <li><time>2026-12-21</time>Gravity's exponent η recorded as future work, not scheduled (“very interesting but … future work”). Paper 4 stays at η = 1.</li>
     <li><time>2026-12-17</time>The plan adopted (“I'm on board”). Neutrinos are in scope for the map paper, so the neutrino outline becomes its outline. Paper 4 is finished first.</li>

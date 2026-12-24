@@ -44,18 +44,17 @@ const shown = new Set([...D.burn, ...(D.burnAlt ?? [])].map((b) => b.kind)); // 
 for (const [k, c] of Object.entries(COL).slice(0, 3).filter(([k]) => shown.has(k))) { s += `<circle cx="${W - R + 14}" cy="${ly}" r="6" fill="${c}" stroke="#333" stroke-width="0.6"/><text x="${W - R + 26}" y="${ly + 4}">${k}</text>`; ly += 20; }
 if (D.burnAlt) { s += `${half(W - R + 14, ly, 6, -1, COL.helium)}${half(W - R + 14, ly, 6, 1, COL["past helium"])}<text x="${W - R + 26}" y="${ly + 4}" font-size="10">${D.mass} masses | ${D.massAlt}</text>`; ly += 20; }
 if (ours) { s += `<polygon points="${star(W - R + 14, ly, 8)}" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="${W - R + 26}" y="${ly + 4}" font-size="10">forces as ours</text>`; ly += 20; }
-// the neutrino layer (node windows.mjs nu=<out.svg>; data/neutrino4.json, fusion/tools/neutrino4.mjs scan): where a
-// collapsing core's neutrinos heat its gain layer at least as well as ours do, at G 10⁻¹⁷ (thick) and 10⁻¹⁴ / 10⁻²⁰
-// (thin); computed at the marked strengths only, joined straight; shaded above the G 10⁻¹⁷ line
+// the neutrino layer (node windows.mjs nu=<out.svg>; data/neutrino4.json `windows`, fusion/tools/neutrino4.mjs scan): where
+// a collapsing core's neutrinos heat its gain layer at least as well as ours do, with the neutrinosphere settled at a layer
+// depth of 0.5 (solid) or 1 (pale): a window in G4X, computed at the three marked strengths only and not joined; at
+// G 10⁻¹⁷ (red) and 10⁻¹¹ (blue, a decade of G4X higher). Until 2026-12-24 this drew a half-plane from a G read as SI.
 const nuOut = process.argv.slice(2).find((a) => a.startsWith("nu="))?.slice(3);
-if (nuOut) { const N = JSON.parse(readFileSync(new URL("../data/neutrino4.json", import.meta.url), "utf8")), NC = "#B2182B";
-  const line = (G) => N.grid.filter((g) => g.G === G).sort((p, q) => p.s - q.s).map((g) => [X(g.s), Y(Math.min(g.crossing, y1 + 0.5))]);
-  const mid = line(1e-17); s += `<defs><clipPath id="plot"><rect x="${L}" y="${Y(y1)}" width="${W - R - L}" height="${Y(y0) - Y(y1)}"/></clipPath><pattern id="nuhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="${NC}" stroke-opacity="0.25" stroke-width="3"/></pattern></defs>`;
-  s += `<g clip-path="url(#plot)"><polygon fill="url(#nuhatch)" points="${[[mid[0][0], Y(y1) - 10], ...mid, [mid.at(-1)[0], Y(y1) - 10]].map((p) => p.join(",")).join(" ")}"/>`;
-  for (const [G, w, dash] of [[1e-14, 1.2, "5 3"], [1e-20, 1.2, "5 3"], [1e-17, 2.6, ""]]) s += `<polyline fill="none" stroke="${NC}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ""} points="${line(G).map((p) => p.join(",")).join(" ")}"><title>neutrinos heat as ours at G ${G}</title></polyline>`;
-  for (const p of mid) s += `<rect x="${p[0] - 5}" y="${p[1] - 5}" width="10" height="10" transform="rotate(45 ${p[0]} ${p[1]})" fill="#fff" stroke="${NC}" stroke-width="1.6"/>`;
-  s += `</g>`; const q = line(1e-14)[0], r = line(1e-20)[0];
-  s += `<text x="${q[0] + 6}" y="${q[1] - 6}" font-size="9" fill="${NC}">G 10⁻¹⁴</text><text x="${r[0] + 6}" y="${r[1] + 12}" font-size="9" fill="${NC}">G 10⁻²⁰</text>`;
-  ly += 2; s += `<line x1="${W - R + 6}" y1="${ly}" x2="${W - R + 22}" y2="${ly}" stroke="${NC}" stroke-width="2.6"/><text x="${W - R + 26}" y="${ly + 4}" font-size="10" fill="${NC}">above: neutrinos heat</text><text x="${W - R + 26}" y="${ly + 16}" font-size="10" fill="${NC}">as well as ours (G 10⁻¹⁷)</text>`; ly += 30; }
+if (nuOut) { const N = JSON.parse(readFileSync(new URL("../data/neutrino4.json", import.meta.url), "utf8")), LAY = [[1e-17, "#B2182B", -5, "10⁻¹⁷"], [1e-11, "#2166AC", 5, "10⁻¹¹"]];
+  if (!N.windows) throw new Error("neutrino4.json has no windows: neutrino4.mjs scan");
+  for (const [G, col, dx, name] of LAY) for (const s0 of new Set(N.windows.map((w) => w.s))) for (const cap of [1, 0.5]) { const w = N.windows.find((q) => q.s === s0 && q.cap === cap), sh = Math.log10(G / 1e-17) / 6;
+    if (!w.window) { if (cap === 1) s += `<text x="${X(s0) - 4}" y="${Y(4.25 + sh) + 4}" text-anchor="end" font-size="10" fill="${col}">none, ${name}</text>`; continue; }
+    const [a, b] = w.window.map((g) => g + sh); s += `<rect x="${X(s0) + dx - 4}" y="${Y(b)}" width="8" height="${Y(a) - Y(b)}" fill="${col}" fill-opacity="${cap === 1 ? 0.35 : 0.95}" stroke="#fff" stroke-width="0.8"><title>s ${s0}, G ${G}, depth ${cap}: G4X ${a.toFixed(2)}–${b.toFixed(2)}</title></rect>`; }
+  ly += 2; for (const [, col, , name] of LAY) { s += `<rect x="${W - R + 10}" y="${ly - 6}" width="8" height="12" fill="${col}"/><text x="${W - R + 26}" y="${ly + 4}" font-size="10" fill="${col}">heats as ours, G ${name}</text>`; ly += 16; }
+  s += `<text x="${W - R + 26}" y="${ly + 2}" font-size="9" fill="#555">pale: a layer twice as deep</text>`; ly += 18; }
 s += `<text x="${W - R + 8}" y="${ly + 10}" font-size="10" fill="#555">numbers: the core's MK</text><text x="${W - R + 8}" y="${H - B + 22}" font-size="10" fill="#555">above a clock's line, the first</text><text x="${W - R + 8}" y="${H - B + 35}" font-size="10" fill="#555">minutes leave over half hydrogen</text></svg>`;
 const outF = nuOut ? new URL(nuOut, `file://${process.cwd()}/`) : new URL("./windows.svg", import.meta.url); writeFileSync(outF, s); console.log(`wrote ${outF.pathname}`);

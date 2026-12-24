@@ -12,6 +12,8 @@
    are Newtonian (their binding ~half of the textbook's ~3 × 10⁵³ erg). Densities past the matter scans (4D symmetric
    3.4 ρ0, neutron 1.7 ρ0; ours neutron 1.4 ρ0) are the scans' cubic extrapolation.
      node four/fusion/tools/remnant4.mjs <d> [G=1e-17] [nt=0.5] [s=1.5152] [amax=1600] [hc=<MeV/n,…>] [out=<f.json>]
+   **G here is SI** (everywhere else in the programme G is times ours, 6.67e-11 smaller): only MchKg and the radii R carry
+   it (checked 2026-12-24, 855 numbers); at the default world's 10⁻¹⁷ × ours multiply R by (6.67e-11)^(−1/3) = 2466: ~3.8 km, not 1.5 m.
    s: a strength with a Minnesota matter scan and a b 1.4 drop (1.4002, 1.5152, 1.8909; only 1.5152's drop is trusted);
    helium-4 from the same strength's computed binding. amax caps the crust's nuclei (a scan limit).
      node four/fusion/tools/remnant4.mjs merge <ours.json> <4d.json> [out=four/papers/p2/data/remnant4.json]

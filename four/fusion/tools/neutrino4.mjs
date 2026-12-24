@@ -29,12 +29,20 @@
    scan: the base table over G4X 4–7, the crossing G4X (X/X_ours = 1) with each choice moved alone, and the crossing over
    the strong force (remnant4.json's 4D worlds: s 1.4002, 1.5152, 1.8909) × gravity G 10⁻¹¹–10⁻²³. Gravity moves only the
    collapse here: energies per nucleon at the cold limit don't depend on G (M_Ch ∝ G^(−4/3), R ∝ G^(−1/3) at fixed
-   density), the column of matter does (∝ G^(−1/3)), so the crossing shifts as G4X − log₁₀(G/10⁻¹⁷)/6. */
+   density), the column of matter does (∝ G^(−1/3)), so the crossing sits at c + log₁₀(G/10⁻¹⁷)/6 (weaker gravity, weaker force).
+   **Two corrections, 2026-12-24.** (1) Units: `G` is now times ours, as everywhere else in the programme (gravity-runs.json,
+   the ladders). Until then it was read as SI, so "G 10⁻¹⁷" was gravity 1.5 × 10¹⁰ too strong and every crossing sat
+   10.18/6 = 1.70 too high in G4X (5.665 was really 3.97). remnant4.json's own G is SI; only its radii and kilograms carry it.
+   (2) The neutrinosphere: at the right gravity the gain layer at 3 × the cold radius is often opaque (τ 64 at the default),
+   which the thin-layer picture can't have. `settle(gx, p, cap)` moves R_ν out until the layer's depth is `cap` (never inside
+   fhot × cold); farther out the infall is too gentle to free nucleons from the band, and the heating dies. So heating as
+   ours is a **window** in G4X, not a half-plane: `scan` writes its edges per strength for cap 0.25 / 0.5 / 1. */
 import * as BU from "../../atom/js/burning.js";
 import * as W from "../../atom/js/weak.js";
 import { readFileSync, writeFileSync } from "node:fs";
 const ROOT = new URL("../../", import.meta.url).pathname;
 const REM = JSON.parse(readFileSync(ROOT + "papers/p2/data/remnant4.json", "utf8"));
+const G_OURS = 6.6743e-11; // p.G is times this
 const HBC = 197.327, C = 2.99792458e8, MU = 1.66053906660e-27, MEV = 1.602176634e-13, FM = 1e-15, MSUN = 1.98892e30, MUC2 = 931.494;
 const ME = W.ME, QNP = W.Q_NP, VD = { 3: (4 * Math.PI) / 3, 4: Math.PI ** 2 / 2 }, JD = { 3: Math.PI, 4: 3.831706 };
 const ZETA = { 4: 1.0823232, 5: 1.0369278 }, GAMMA = { 1: 1, 1.5: Math.sqrt(Math.PI) / 2, 2: 1, 2.5: (3 * Math.sqrt(Math.PI)) / 4, 3: 2, 4: 6, 5: 24 };
@@ -58,7 +66,7 @@ export function shocked(d, nb, eAvail, Bal, AH, BH) {
 }
 
 export function world(d, Gw, p = BASE) {
-  const w = REM.worlds.find((q) => q.d === d && (d === 3 || q.s === p.s)), G = d === 4 ? p.G : 6.674e-11, sR = d === 4 ? (G / w.eos.G) ** (-1 / 3) : 1, Mest = BU.chandraMass(d, { G, mue: 2 }), mlim = w.mlim, q = (d + 1) / (d - 1);
+  const w = REM.worlds.find((q) => q.d === d && (d === 3 || q.s === p.s)), G = d === 4 ? p.G * G_OURS : 6.674e-11, sR = d === 4 ? (G / w.eos.G) ** (-1 / 3) : 1, Mest = BU.chandraMass(d, { G, mue: 2 }), mlim = w.mlim, q = (d + 1) / (d - 1);
   const seq = w.eos.seq.filter((r) => r.conv < 1e-6), i = seq.findIndex((r) => r.m >= mlim), f = (mlim - seq[i - 1].m) / (seq[i].m - seq[i - 1].m), Rcold = sR * (seq[i - 1].R + f * (seq[i].R - seq[i - 1].R)); // pinned 4D: R ∝ G^(−1/3) at fixed density
   const L = (FM * HBC) ** (d - 1), OM = W.omega(d); // MeV^-(d−1) → m^(d−1)
   const base = (E) => ((Gw * Gw * OM * E ** (d - 1)) / (2 * Math.PI) ** (d - 1)) * L;
@@ -98,8 +106,23 @@ export function compare(gxs, p = BASE) {
   const fM = p.mdot3 > 0 ? (p.mdot3 * MSUN) / run(world(3, W.GF, p), 1, p).Mdot : 1, ours = run(world(3, W.GF, p), fM, p);
   return { fM, ours, four: gxs.map((gx) => { const o = run(world(4, W.G4_REF * 10 ** gx, p), fM, p); return { gx, ...o, ratio: o.X / ours.X }; }) };
 }
+// the same with the neutrinosphere moved out to where the gain layer's depth is cap (never inside p.fhot × the cold radius)
+export function settle(gx, p, cap, fM) {
+  const at = (f) => { const q = { ...p, fhot: f }; return run(world(4, W.G4_REF * 10 ** gx, q), fM, q); };
+  let r = at(p.fhot), f = p.fhot; if (r.tau <= cap) return { ...r, fhot: f };
+  let lo = p.fhot, hi = 300; for (let k = 0; k < 18; k++) { const m = Math.sqrt(lo * hi); if (at(m).tau > cap) lo = m; else hi = m; }
+  f = hi; r = at(f); return { ...r, fhot: f };
+}
+// the G4X window where the settled heating is at least ours (null if its peak is under), and the peak
+export function heatWindow(p, cap, { lo = 3.4, hi = 5.4, step = 0.1 } = {}) {
+  const { fM, ours } = compare([], p), h = (gx) => settle(gx, p, cap, fM).X / ours.X, g = []; for (let x = lo; x <= hi + 1e-9; x += step) g.push([+x.toFixed(3), h(x)]);
+  let k = 0; g.forEach((q, i) => { if (q[1] > g[k][1]) k = i; });
+  let a = g[Math.max(0, k - 1)][0], b = g[Math.min(g.length - 1, k + 1)][0]; for (let i = 0; i < 9; i++) { const u = a + (b - a) / 3, v = b - (b - a) / 3; if (h(u) < h(v)) a = u; else b = v; }
+  const top = (a + b) / 2, peak = h(top), edge = (x0, x1) => { for (let i = 0; i < 10; i++) { const m = (x0 + x1) / 2; if (h(m) >= 1) x0 = m; else x1 = m; } return +((x0 + x1) / 2).toFixed(2); };
+  return { cap, peak: +peak.toPrecision(3), at: +top.toFixed(2), window: peak >= 1 ? [edge(top, lo), edge(top, hi)] : null };
+}
 // the G4X where X/X_ours = 1 (log-linear between grid points)
-export function crossing(p = BASE, lo = 4.5, hi = 7.5, step = 0.05) {
+export function crossing(p = BASE, lo = 3, hi = 6, step = 0.05) {
   const gxs = []; for (let x = lo; x <= hi + 1e-9; x += step) gxs.push(+x.toFixed(3));
   const c = compare(gxs, p).four; for (let i = 1; i < c.length; i++) if (c[i - 1].ratio < 1 && c[i].ratio >= 1) { const a = Math.log(c[i - 1].ratio), b = Math.log(c[i].ratio); return +(c[i - 1].gx + (step * -a) / (b - a)).toFixed(3); }
   return c[0].ratio >= 1 ? -Infinity : Infinity;
@@ -110,7 +133,7 @@ const row = (o) => ({ trapRho: r3(o.trap?.rho), trapA: o.trap?.A ?? null, YL: r3
 if (import.meta.url === `file://${process.argv[1]}`) {
   const a = process.argv.slice(2), kv = Object.fromEntries(a.filter((x) => x.includes("=")).map((x) => x.split("=")));
   const p = { ...BASE }; for (const k of Object.keys(BASE)) if (kv[k] != null) p[k] = typeof BASE[k] === "boolean" ? kv[k] !== "0" : +kv[k];
-  const gxs = (kv.gx ?? "4,4.5,5,5.197,5.5,5.75,6,6.25,6.5,7").split(",").map(Number), res = compare(gxs, p), o = res.ours;
+  const gxs = (kv.gx ?? "3,3.5,4,4.25,4.5,5,5.197,5.5,6").split(",").map(Number), res = compare(gxs, p), o = res.ours;
   console.log(`fM ${res.fM.toExponential(3)}; ours: trap ρ ${o.trap?.rho.toExponential(2)} kg/m³ (A ${o.trap?.A}), Y_L ${o.YL.toFixed(3)}, inner ${o.innerM.toFixed(3)}, dissociation ${(100 * o.share).toFixed(1)}%; L ${o.Lnu.toExponential(2)} W, T_ν ${o.Tnu.toFixed(2)} ⟨E⟩ ${o.Emean.toFixed(1)} MeV; ρ_gain ${o.rhoGain.toExponential(2)}, τ ${o.tau.toFixed(3)}, X_N ${o.XN.toFixed(2)} at ${o.Tps.toFixed(2)} MeV, burden ${o.burden.toFixed(2)}, X ${o.X.toExponential(3)}`);
   for (const f of res.four) console.log(`4D G4X ${f.gx}: trap ρ ${f.trap ? f.trap.rho.toExponential(2) : "—"} (A ${f.trap?.A}), Y_L ${f.YL?.toFixed(3)}, inner ${f.innerM.toFixed(3)}, dissociation ${(100 * f.share).toFixed(1)}%; L ${f.Lnu.toExponential(2)}, T_ν ${f.Tnu.toFixed(2)} ⟨E⟩ ${f.Emean.toFixed(1)}; τ ${f.tau.toExponential(2)}, X_N ${f.XN.toFixed(2)} at ${f.Tps.toFixed(2)} MeV, burden ${f.burden.toFixed(2)}; X/X_ours ${f.ratio.toFixed(3)}`);
   if (a[0] === "scan") {
@@ -119,10 +142,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const scan = moves.map(([k, v]) => { const x = crossing({ ...p, [k]: v }); console.log(`  ${k}=${v}: ${x}`); return { [k]: v, crossing: x }; });
     // the crossing over the strong force (strengths with a matter scan and a drop) and gravity
     const grid = []; for (const sv of REM.worlds.filter((w) => w.d === 4).map((w) => w.s)) for (const Gv of [1e-11, 1e-14, 1e-17, 1e-20, 1e-23]) {
-      const q = { ...p, s: sv, G: Gv }, x = crossing(q, 2, 9, 0.05), at = compare([5.197], q).four[0];
+      const q = { ...p, s: sv, G: Gv }, x = crossing(q, 0.5, 8, 0.1), at = compare([5.197], q).four[0];
       grid.push({ s: sv, G: Gv, crossing: x, atDefault: r3(at.ratio), XN: r3(at.XN), burden: r3(at.burden), share: r3(at.share) }); console.log(`  s ${sv} G ${Gv}: crossing ${x}, default ×${at.ratio.toPrecision(3)}, X_N ${at.XN.toFixed(2)}, burden ${at.burden.toFixed(2)}`); }
+    // the window with the neutrinosphere settled, at this G; at another G it shifts by +log₁₀(G/p.G)/6 (checked below)
+    const windows = []; for (const sv of REM.worlds.filter((w) => w.d === 4).map((w) => w.s)) for (const cap of [0.25, 0.5, 1]) { const w = heatWindow({ ...p, s: sv }, cap); windows.push({ s: sv, ...w }); console.log(`  s ${sv}, depth ${cap}: peak ×${w.peak} at G4X ${w.at}, window ${w.window ?? "none"}`); }
+    const chk = [settle(4.25, p, 0.5, res.fM).X, settle(3.75, { ...p, G: p.G * 1e-3 }, 0.5, res.fM).X]; if (Math.abs(chk[0] / chk[1] - 1) > 0.02) throw new Error(`the window does not shift by a sixth of a decade per decade of G: ${chk}`);
+    const D = compare([5.1967], p).four[0], settled = [0.25, 0.5, 1].map((cap) => { const r = settle(5.1967, p, cap, res.fM); return { cap, fhot: r3(r.fhot), XN: r3(r.XN), ratio: r3(r.X / o.X) }; }); console.log(`default: thin-layer ×${D.ratio.toPrecision(3)} at τ ${D.tau.toPrecision(3)}; settled ${JSON.stringify(settled)}`);
     const out = kv.out ?? ROOT + "papers/p2/data/neutrino4.json";
-    writeFileSync(out, JSON.stringify({ generated: "fusion/tools/neutrino4.mjs scan", base: p, fM: r3(res.fM), ours: row(o), four: res.four.map((f) => ({ gx: f.gx, ...row(f), ratio: r3(f.ratio) })), crossing: base, scan, grid }) + "\n");
+    writeFileSync(out, JSON.stringify({ generated: "fusion/tools/neutrino4.mjs scan", base: p, fM: r3(res.fM), ours: row(o), four: res.four.map((f) => ({ gx: f.gx, ...row(f), ratio: r3(f.ratio) })), crossing: base, scan, grid, windows, default: { gx: 5.1967, tau: r3(D.tau), thin: r3(D.ratio), settled }, corrected: "2026-12-24: G is times ours (it had been read as SI); windows settle the neutrinosphere" }) + "\n");
     console.log(`→ ${out}`);
   }
 }

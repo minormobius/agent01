@@ -20,7 +20,7 @@
                 declared core of 16 MK and ρ 5 × 10¹⁷ kg/m⁴ (the analogues' centres 2 × 10¹⁷–10¹⁸).
      cno        (s) the loop opens below cno4.json's s (its Q has no Δm in it: nucleons balance), so CNO burns where that
                 overlaps the deuteron's pep window.
-     explosion  (s, G₄, G) neutrino4.json's crossing, c(s) − log₁₀(G/10⁻¹⁷)/6; Δm enters only through ν_e + n → p + e⁻'s
+     explosion  (s, G₄, G) neutrino4.json's window (settled neutrinosphere), shifted by +log₁₀(G/10⁻¹⁷)/6; Δm enters only through ν_e + n → p + e⁻'s
                 E + Δm against ⟨E_ν⟩ ~ 20 MeV (a few per cent), so it is carried unchanged (declared).
      node four/fusion/tools/dmmap4.mjs minutes [out=]             (~10 min; four in parallel by clock: clock=)
      node four/fusion/tools/dmmap4.mjs burn s=<s> [out=]          (~25 min a strength; run them in parallel)
@@ -165,15 +165,17 @@ async function burn(s) {
 
 const OUT = kv.out ?? new URL("../../papers/p3/data/dmmap4.json", import.meta.url).pathname;
 const write = (f, o) => { mkdirSync(f.replace(/\/[^/]*$/, ""), { recursive: true }); writeFileSync(f, JSON.stringify(o) + "\n"); console.log(`→ ${f}`); };
+function explosion(NUJ) { return { windowsAtG17: NUJ.windows.map(({ s, cap, window, peak }) => ({ s, cap, window, peak })), slopePerDecadeG: 1 / 6, note: "the G4X where a collapsing core heats as ours, neutrinosphere settled at layer depth cap; moves up 1/6 a decade of stronger G; Δm carried unchanged (declared). Before 2026-12-24 a single crossing, from a G read as SI" }; }
 if (cmd === "minutes") write(kv.out ?? `${process.env.TMPDIR ?? "/tmp"}/dmmap-minutes-${kv.clock ?? "all"}.json`, { minutes: minutes(kv.clock ? [+kv.clock] : [0.1, 1, 10]) });
 else if (cmd === "burn") write(kv.out ?? `${process.env.TMPDIR ?? "/tmp"}/dmmap-burn-${kv.s}.json`, { burn: [await burn(+kv.s)] });
 else if (cmd === "merge") {
   const files = argv.slice(1).filter((a) => !a.includes("=")).map((f) => JSON.parse(readFileSync(f, "utf8")));
   const NUJ = JSON.parse(readFileSync(new URL("../../papers/p2/data/neutrino4.json", import.meta.url), "utf8")), CNO = JSON.parse(readFileSync(new URL("../../papers/p3/data/cno4.json", import.meta.url), "utf8"));
   const out = { generated: "fusion/tools/dmmap4.mjs", dm0: DM0, BH4, core: CORE, pepCheckOurs: +pepCheck().toPrecision(3), particles: particles(), deuteron: deuteron(), cno: CNO.loop,
-    explosion: { crossingAtG17: NUJ.grid ? NUJ.grid.filter((r) => r.G === 1e-17).map((r) => ({ s: r.s, gx: r.crossing })) : NUJ.crossing, slopePerDecadeG: -1 / 6, note: "Δm carried unchanged (declared)" },
+    explosion: explosion(NUJ),
     helium3: await helium3(), lifeLines: lifeLines(),
     minutes: files.flatMap((f) => f.minutes ?? []), burn: files.flatMap((f) => f.burn ?? []) };
   write(OUT, out);
+} else if (cmd === "explosion") { const J = JSON.parse(readFileSync(OUT, "utf8")); J.explosion = explosion(JSON.parse(readFileSync(new URL("../../papers/p2/data/neutrino4.json", import.meta.url), "utf8"))); write(OUT, J);
 } else if (cmd === "helium3") { const J = JSON.parse(readFileSync(OUT, "utf8")); J.helium3 = await helium3(); write(OUT, J);
-} else console.log("usage: dmmap4.mjs helium3 | minutes [clock=] [out=] | burn s=<s> [dms=] [gxs=] [out=] | merge <files…> [out=]");
+} else console.log("usage: dmmap4.mjs helium3 | explosion | minutes [clock=] [out=] | burn s=<s> [dms=] [gxs=] [out=] | merge <files…> [out=]");
