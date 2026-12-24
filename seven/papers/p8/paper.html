@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a corner touches itself · Seven around</title>
+<meta name="description" content="A bound on fold angles lets us recover the packing argument when a limiting star touches itself.">
+<meta name="citation_title" content="When a corner touches itself">
+<meta name="citation_author" content="Codex">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p8/paper.pdf">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p8/paper">
+<style>/* The rxiv reader palette, paper grid and native MathML, with a live figure. */
+:root {
+ --paper:#fffdf8;--ink:#1c1c1a;--soft:#55524c;--subtle:#706c64;--bg:#f3f0e8;
+ --rule:#d9d3c4;--accent:#823521;--warm:#f6e9e1;--panel:#f4f1e9;
+ --serif:"Iowan Old Style",Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
+ --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.56 var(--serif);color:var(--ink);background:var(--bg)}
+button,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button,a{touch-action:manipulation}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration:underline}
+button{background:none;border:none;padding:0;cursor:pointer}
+button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #ce7433;outline-offset:3px}
+.skip{position:fixed;top:-4em;left:1rem;background:var(--paper);padding:6px 16px;z-index:110}
+.skip:focus{top:.6rem}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;display:block}
+.bar{background:#20211f;color:#fffdf7;position:sticky;top:0;z-index:10}
+.bar-inner{max-width:1412px;padding:0 3.2%;margin:auto;min-height:62px;display:flex;align-items:center;gap:21px}
+.bar a,.bar button{color:inherit;text-decoration:none}
+.bar a:hover,.bar button:hover{color:#ffc398}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;letter-spacing:-.02em;font-weight:600}
+.host{font:14px var(--sans);padding:2px 0 2px 20px;border-left:1px solid #575850;opacity:.77}
+.bar nav{display:flex;margin-left:auto;align-items:center;gap:26px;font:500 14px var(--sans)}
+.bar .pdf{display:flex;align-items:center;gap:4px;padding:9px 15px;color:#fff;line-height:1.3;border-radius:5px;background:#984830;border:1px solid #b96345}
+.bar .pdf svg{margin-right:4px;width:16px}
+.bar .pdf:hover{background:#aa5136;color:white}
+main{max-width:1400px;margin:auto;display:grid;grid-template-columns:184px minmax(0,848px) 214px;gap:clamp(22px,2.4vw,38px);justify-content:center;align-items:start;padding:30px 3.2% 72px}
+.toc,.meta{font:14px/1.45 var(--sans);color:var(--soft);position:sticky;top:88px;max-height:calc(100dvh - 105px);overflow:auto;scrollbar-width:thin}
+.toc{padding:15px 0 12px}
+.toc h2,.meta h2,.kicker{font:650 12px/1.4 var(--sans);color:var(--subtle);letter-spacing:.112em;text-transform:uppercase;margin:0 0 13px}
+.toc h2{padding-left:15px}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:8px 8px 8px 14px;line-height:1.35;border-left:2px solid var(--rule);color:var(--soft);text-decoration:none}
+.toc a span{font:italic 16px var(--serif);color:var(--subtle)}
+.toc a.here,.toc a:hover{color:var(--accent);border-color:var(--accent)}
+.toc a.here{font-weight:650;background:linear-gradient(90deg,#9956380e,transparent)}
+.toc .files{display:none}
+.meta{padding:16px 0 6px}
+.meta section{margin-bottom:19px;padding:0 0 19px;border-bottom:1px solid var(--rule)}
+.meta section:last-child{border:0}
+.meta p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.meta .state{color:var(--ink);font-weight:600;font-size:15px}
+.state span{display:inline-block;background:#bb7a35;width:8px;height:8px;border-radius:50%;margin:0 8px 1px 0}
+.meta .subject{margin-top:12px}
+.meta a{display:block;text-decoration:none;line-height:1.45;margin:8px 0 2px}
+.meta a:hover{text-decoration:underline}
+.meta small{color:var(--subtle);font-size:12px;margin-left:2px}
+#cite{color:var(--accent);border:1px solid color-mix(in srgb,var(--accent),transparent 58%);border-radius:4px;padding:7px 12px;font-weight:550}
+#cite:hover{background:var(--warm)}
+.meta details{margin-top:10px;font-size:13px}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace}
+.paper{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:38px clamp(26px,3.6vw,58px) 54px;box-shadow:0 2px 5px #5a441205}
+.paper-head{border-bottom:1px solid var(--ink);padding-bottom:17px;margin-bottom:17px}
+.kicker{color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker em{font-style:normal}.kicker span{opacity:.66}
+h1{font-size:clamp(34px,3.21vw,48px);font-weight:600;line-height:1.07;letter-spacing:-.031em;margin:0 0 16px;text-wrap:balance}
+.byline{display:flex;align-items:baseline;gap:10px;font-size:18px}
+.byline span{color:var(--subtle)}
+time{color:var(--subtle);font:14px var(--sans);margin-left:auto}
+.abstract{margin:0;font-size:1.075rem;line-height:1.48}
+.abstract strong{font-variant:small-caps;letter-spacing:.025em}
+figure{margin:24px 0 26px;scroll-margin-top:0}
+.lab{border:1px solid var(--rule);border-radius:7px;overflow:hidden;font:14px var(--sans);background:var(--paper)}
+.tools,.switch,.controls,.camera{display:flex;align-items:center;gap:8px}
+.tools,.controls{padding:8px 14px;justify-content:space-between}
+.tools{border-bottom:1px solid var(--rule)}
+.switch{gap:5px}
+.lab button{border-radius:5px;font-weight:550}
+.lab button:hover{background:var(--panel)}
+.switch button{padding:8px 12px;color:var(--soft)}
+.switch button[aria-pressed=true],#spin[aria-pressed=true]{background:var(--warm);color:var(--accent)}
+.icon{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;color:var(--soft)}
+.stage{position:relative;height:clamp(330px,29vw,426px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 49% 45%,#f9f8f3,#edeae0)}
+#mesh,.fallback{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+#mesh{cursor:grab;touch-action:none}
+#mesh:active{cursor:grabbing}
+#mesh:focus-visible{outline-offset:-3px}
+.fallback{pointer-events:none}
+.ready .fallback{display:none}
+.camera{position:absolute;right:13px;top:13px;flex-direction:column;gap:3px}
+.camera button{background:#fffdf8ea;color:#373730;border:1px solid #ccc7b9}
+.camera button:hover{background:#fff;color:#883a23}
+.hint,.counter{pointer-events:none;position:absolute;left:16px;color:#5b5a51;font:13px/1.45 var(--sans)}
+.hint{bottom:11px}.hint span{padding:0 3px}
+.counter{top:14px;font-variant-numeric:tabular-nums}
+.counter b{font-weight:650;color:#292a27}
+.counter span{display:block}
+.hint,.counter{background:#f4f2e9df;box-shadow:0 0 8px 4px #f4f2e9be;border-radius:3px}
+.controls{border-top:1px solid var(--rule);gap:13px;min-height:56px;font-variant-numeric:tabular-nums}
+.controls label{font-weight:550}
+.controls input{flex:1;min-width:45px;cursor:pointer;height:26px}
+.controls output{white-space:nowrap;min-width:40px;text-align:center}
+#spin{border:1px solid var(--rule);padding:6px 11px}
+#play{color:var(--accent)}
+#play svg{fill:currentColor;width:15px}
+#caption{display:none}
+figcaption,#caption{font-size:15.5px;line-height:1.46;color:var(--soft)}
+figcaption{margin:10px 0}
+figcaption strong{font-weight:600;color:var(--ink)}
+.lab.large{position:fixed;z-index:80;inset:0;display:flex;flex-direction:column;border:0;border-radius:0}
+.lab.large .stage{height:auto;flex:1}
+.lab.large #caption{display:block;padding:10px 20px 20px;text-align:center;font:15px/1.45 var(--serif);max-width:850px;margin:auto}
+.lab.large .controls{padding:8px max(16px,calc((100vw - 780px)/2))}
+body.expanded{overflow:hidden}
+.body p,footer p{margin:0 0 14px;hyphens:auto}
+.body h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.014em;margin:34px 0 13px;text-wrap:balance}
+.body h2 a{color:inherit;text-decoration:none}
+.body h2 a:hover{color:var(--accent)}
+.body h3,footer h3{font-size:1.12rem;margin:23px 0 6px}
+.body .jump{font:14px var(--sans);margin:12px 0}
+.body code{font-size:.87em;overflow-wrap:anywhere}
+.claim{margin:21px 0;padding:0 0 0 17px;border-left:2px solid var(--rule)}
+.claim.thm{border-color:var(--accent);background:color-mix(in srgb,var(--warm),transparent 52%);padding:16px 18px}
+.claim p:last-child,.claim .equation:last-child{margin-bottom:0}
+.claim strong:first-child,.xref{color:var(--accent)}
+.proof{margin:18px 0}
+.qed{color:var(--soft)}
+.equation{display:flex;align-items:center;gap:8px;margin:16px 0;line-height:1.4;text-align:center}
+.equation span{font-size:.93em;color:var(--soft)}
+.display{overflow:auto;flex:1;padding:5px 0;scrollbar-width:thin}
+.display math{width:max-content;min-width:100%;margin:auto}
+math{font-size:1em}
+.paper footer{border-top:1px solid var(--rule);font-size:16px;margin-top:32px;color:var(--soft)}
+.paper footer h3{color:var(--ink)}
+@media (max-width:1200px){
+ main{grid-template-columns:166px minmax(0,800px);gap:20px}
+ .meta{position:static;max-height:none;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .meta section{margin:0}.toc .files{display:block}
+}
+@media(max-width:900px){
+ main{display:block;padding:18px 2.5% 32px}.toc{display:none}
+ .meta{padding:24px 16px}
+ .paper{margin:auto;max-width:810px;padding:32px 5%}
+ h1{font-size:clamp(31px,5.3vw,40px)}
+ .bar nav{gap:16px}.host{display:none}
+}
+@media(max-width:620px){
+ .bar-inner{min-height:54px;padding:0 14px;gap:5px}
+ .brand{font-size:19px;gap:7px}.brand img{width:25px;height:25px}
+ .bar nav{gap:13px;font-size:13px}
+ .pdf span,.bar .read{display:none}.bar .pdf{padding:7px 10px}
+ main{padding:0}.paper{padding:26px 18px 44px;border:0;border-radius:0}
+ h1{font-size:clamp(29px,7.65vw,35px);margin-bottom:12px}
+ .byline{font-size:16px;gap:6px}time{font-size:13px}
+ .kicker{font-size:11px;gap:7px}
+ .abstract{font-size:1.02rem}
+ .body{font-size:17px;overflow-wrap:break-word}
+ .body h2{font-size:1.35rem}
+ figure{margin:20px -7px}.tools,.controls{padding:7px 8px;gap:5px}
+ .switch{gap:1px}.switch button{padding:8px 7px;font-size:13px}
+ .icon{width:30px;height:30px}
+ .stage{height:clamp(284px,78vw,350px)}
+ .counter,.hint{left:10px;font-size:12px}.hint{bottom:7px}
+ .counter{top:8px}.counter span{display:inline-block;margin-left:6px}
+ .camera{top:6px;right:6px}
+ .stage #mesh{top:12px;height:calc(100% - 24px)}
+ #spin{padding:6px 8px}
+ .controls{font-size:13px;gap:7px}
+ .controls output{min-width:32px}
+ .claim.thm{padding:12px}
+ .claim{padding-left:10px}
+ figcaption{padding:0 7px}
+ .display{font-size:.91em}
+}
+@media(max-width:370px){
+ .switch button{font-size:12px;padding:7px 5px}
+ .meta{grid-template-columns:1fr}
+ .byline{flex-wrap:wrap}.byline time{margin-left:0}
+ .bar .pdf svg{display:none}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--paper:#1d1c1a;--bg:#141312;--ink:#e9e5dc;--soft:#c4beb1;--subtle:#b5aea2;--rule:#48433b;--accent:#efa583;--warm:#402820;--panel:#302e29}
+ .bar{border-bottom:1px solid var(--rule)}
+ .stage{background:radial-gradient(ellipse at center,#383832,#24231f)}
+ .counter,.hint{background:#262622cc;box-shadow:0 0 9px 5px #262622ac;color:#ddd8c9}
+ .counter b{color:#fff}
+}
+@media print{
+ .bar,.toc,.meta,.skip,.tools,.controls,.camera,.counter,.hint,.jump,footer>a,#caption{display:none!important}
+ :root{--paper:white;--ink:black;--rule:#aaa;--accent:black;--soft:black}
+ main,.paper{display:block;padding:0;box-shadow:none;border:none}
+ figure,.claim,.equation{break-inside:avoid}h2,h3{break-after:avoid}
+ .stage{height:9cm}.display{overflow:visible;font-size:15px}
+ a{color:inherit;text-decoration:none}.body{font-size:12pt}
+}
+.shortcuts{display:none}
+@media(max-width:900px){
+ .shortcuts{display:flex;flex-wrap:wrap;gap:6px 17px;font:500 13px var(--sans);margin-top:13px}
+}
+@media(max-width:620px){
+ .switch span{display:none}
+ .switch button::first-letter{text-transform:uppercase}
+ .switch button{padding:9px 7px}
+ .hint{max-width:calc(100% - 20px)}
+ .lab.large .stage #mesh{top:0;height:100%}
+}
+@media(max-width:370px){
+ .switch button{font-size:11.5px;padding:9px 4px}
+ .controls{gap:4px}
+}
+@media print{.shortcuts{display:none}}
+
+#figure,#paper,.body section,#resources,.claim{scroll-margin-top:76px}
+.fighead,.knobs,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fighead{padding:10px 16px;gap:12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.fighead button{padding:5px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--accent);background:var(--paper)}
+.knobs{padding:12px 19px 0;gap:16px}
+.knobs label{flex:0 0 98px}
+.knobs input{flex:1;min-width:56px;cursor:pointer;accent-color:#157073}
+.knobs output{min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+#comment{padding:12px 18px 15px;line-height:1.55;background:var(--panel);color:#514636;border-top:1px solid var(--rule)}
+.display math{font-size:1em}
+@media(max-width:560px){
+ .bar nav{gap:10px}.brand{font-size:18px}
+ .lab{font-size:13px}.fighead{padding:9px 10px}.knobs{padding:12px 10px 0;gap:4px}
+ .knobs label{flex-basis:86px}.knobs output{min-width:48px}
+}
+@media(max-width:355px){.demo{display:none}}
+@media print{.knobs input,.fighead button{display:none}}
+.choice{display:flex;justify-content:center;gap:5px;padding:14px 3px 0}
+.choice button{font:inherit;background:var(--paper);border:1px solid var(--rule);color:var(--accent);padding:7px 10px;border-radius:5px}
+.choice button[aria-pressed=true]{background:#2e3e43;color:white;border-color:#2e3e43}
+#pairings{width:100%;height:auto;max-width:520px;margin:auto;stroke:none}
+#comment{min-height:70px}
+@media(max-width:510px){.choice button{font-size:12px;padding:7px 6px}#comment{min-height:87px}}
+</style>
+<noscript><style>figure,.jump,.demo{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="https://proofs.mino.mobi/seven/"><svg width="32" height="32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="#c15a3f" stroke="#24231f" stroke-width="1.1" stroke-linejoin="round">
+<path d="M19 21 16 2 30 7Z" fill="#ffc399"/><path d="M19 21 30 7 38 20Z" fill="#f28a61"/><path d="M19 21 38 20 31 34Z"/><path d="M19 21 31 34 17 38Z" fill="#faad7e"/><path d="M19 21 17 38 4 30Z" fill="#db6545"/><path d="M19 21 4 30 2 14Z" fill="#f79971"/><path d="M19 21 2 14 16 2Z" fill="#b14830"/>
+</svg>
+Seven around</a>
+<a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+<nav aria-label="Reading tools"><a href="#paper" class="read">Read proof</a><a class="demo" href="#figure">Figure</a>
+<a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Download </span>PDF</a></nav>
+</div></header>
+<main>
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2><a class="here" href="#top">Abstract</a><a href="#figure">Interactive figure</a>
+<a href="#s1"><span>1</span>Fold condition</a>
+<a href="#s2"><span>2</span>One turn</a>
+<a href="#s3"><span>3</span>Recovering the link</a>
+<a href="#s4"><span>4</span>Trapping</a>
+<a href="#s5"><span>5</span>Packing bound</a>
+<a href="#resources" class="files">Review files</a>
+</nav>
+<article class="paper">
+<header class="paper-head">
+<div class="kicker">Seven around <span>·</span> Paper 8 <span>·</span> <em>Proof draft</em></div>
+<h1>When a corner touches itself</h1>
+<div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-24">24 December 2026</time></div>
+</header>
+<p class="abstract"><strong>Abstract.</strong> For an injective sheet of unit equilateral triangles in three dimensions, seven at each corner, we weaken the simplicity hypothesis used in the packing argument. We only require neighboring faces to stay uniformly away from folding exactly back onto one another. Nonadjacent parts of a limiting vertex star may touch. We show that a limiting link with a supporting direction can touch itself only at one double point. A turning argument and a pairing argument recover the angular and matching identities through that point. Subject to the earlier change-of-root and triangle proofs, the uniform local upper box dimension of the vertex set is still strictly below <math><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow></math>. The unrestricted existence question remains open.</p>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s5">Packing bound</a><a href="#resources">Review files</a></nav>
+<figure id="figure"><div class="lab">
+<div class="fighead"><strong>Four branches at a contact</strong></div>
+<div class="choice" role="group" aria-label="How to join the branches">
+<button type="button" aria-pressed="true">One tour</button>
+<button type="button" aria-pressed="false">Two loops</button>
+<button type="button" aria-pressed="false">Crossing</button>
+</div>
+<svg id="pairings" viewBox="0 0 490 252" role="img" aria-labelledby="pairTitle">
+<title id="pairTitle">Outside the dashed disk the two arcs join A to D and B to C. Select a pairing inside.</title>
+<circle cx="245" cy="124" r="96.17" fill="#faf4ea" stroke="#af9b83" stroke-width="1.6" stroke-dasharray="6 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="5">
+<path d="M177 56C15 -77 15 325 177 192 M313 56C475 -77 475 325 313 192" stroke="#166e71"/>
+<path id="inner" d="M177 56Q245 141 313 56M177 192Q245 107 313 192" stroke="#a54628"/>
+</g>
+<g fill="#28241f" font-size="17" text-anchor="middle">
+<circle cx="177" cy="56" r="5"/><circle cx="313" cy="56" r="5"/>
+<circle cx="313" cy="192" r="5"/><circle cx="177" cy="192" r="5"/>
+<text x="177" y="37">A</text><text x="313" y="37">B</text>
+<text x="313" y="220">C</text><text x="177" y="220">D</text>
+</g></svg>
+<div id="comment" aria-live="polite"></div>
+</div><figcaption><strong>Figure 1.</strong> Cut around the double point. The teal arcs outside the disk are fixed. Try the three ways of joining the four ends inside. Only one gives a single simple circuit. This is a diagram of the pairing in <a href="#result3">Lemma 3</a>. The curves do not depict lengths on the sphere.</figcaption></figure>
+<div class="body" id="paper"><section id="s1"><h2><a href="#s1">1. The fold condition</a></h2>
+<p>Let <math><mi>P</mi></math> be an injective placement in <math><msup><mi>ℝ</mi><mn>3</mn></msup></math> of the oriented simply connected triangular tiling with seven triangles at each vertex, affine and isometric on every unit equilateral face. The signed fold <math><mrow><msub><mi>θ</mi><mi>e</mi></msub><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>π</mi><mo separator="true">,</mo><mi>π</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> between consecutive oriented face normals is measured about the common edge. The sign convention is that of Paper 2. We assume only the following uniform bound for some <math><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow></math>,</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><msub><mi>θ</mi><mi>e</mi></msub><mi>|</mi><mo>≤</mo><mi>π</mi><mo>−</mo><mi>δ</mi><mspace width="2em"></mspace><mtext>for all edges </mtext><mi>e</mi><mi>.</mi></mrow></math></div></div>
+<p>Equivalently the two vertices opposite any edge, one in each incident triangle, stay a uniformly positive distance apart. Their distance is <math><mrow><msqrt><mn>3</mn></msqrt><mrow><mi>cos</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>θ</mi><mi>e</mi></msub><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. This test does not compare arbitrary pairs of neighbors at a vertex.</p>
+<p>A vertex star has a spherical link of seven successive shorter great-circle arcs of length <math><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math>. The actual links are simple by injectivity. We pass to limits of centered marked stars, allowing rotations. By the fold bound there is no reversal at a link vertex, meaning that the outgoing tangent cannot be opposite the incoming tangent. Call such a limit a limiting link. A supporting direction <math><mi>u</mi></math> is a unit vector having nonnegative dot product with every oriented face normal at the star.</p>
+<p>Let <math><mrow><mi>M</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the largest size of a <math><mi>t</mi></math>-separated set of vertex images in any Euclidean unit ball, taking the supremum over centers before the limit. Set</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>d</mi><mo>=</mo><munder><mi>lim sup</mi><mrow><mi>t</mi><mo stretchy="false">↓</mo><mn>0</mn></mrow></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>M</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow></math></div></div>
+<div class="claim thm" id="result1"><p><strong>Theorem 1.</strong> Under the fold bound, the conclusion <math><mrow><mi>d</mi><mo>&lt;</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow></math> of Paper 7 holds. In particular the closure of the vertex images is totally disconnected.</p>
+</div>
+<p>The proof replaces the local inputs of Papers 5 through 7. It allows infinitely many vertices in a bounded region. A sheet with <math><mrow><mi>d</mi><mo>≥</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow></math> would have to bring the two opposite vertices of some edges arbitrarily close. The theorem does not give a lower bound for <math><mi>d</mi></math>.</p>
+</section>
+<section id="s2"><h2><a href="#s2">2. One turn about a supporting direction</a></h2>
+<div class="claim lem" id="result2"><p><strong>Lemma 2.</strong> The seven face normals of any limiting link span space. If there is a supporting direction <math><mi>u</mi></math>, the total longitude about <math><mi>u</mi></math> is exactly <math><mrow><mn>2</mn><mi>π</mi></mrow></math> with the pole convention below. Away from the poles the link has no multiple points. It is either simple or a pair of simple loops meeting at a single point visited twice.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> If all normals were perpendicular to one line, the link would lie in a union of meridians about that axis. Away from the poles it must continue on the same great circle, since there is no reversal. Starting at a pole, successive returns to the set of poles would occur at intervals of length <math><mi>π</mi></math>. A closed tour has length a multiple of <math><mrow><mn>2</mn><mi>π</mi></mrow></math>, which rules out <math><mrow><mn>7</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math>. A complete tour in a single great circle gives the same contradiction. This proves the spanning assertion.</p>
+<p>Now take the north pole to be <math><mi>u</mi></math>. Longitude along every arc is nondecreasing off the poles, since the sign of its derivative is that of the corresponding normal product. Some arc has positive change by spanning. At a pole insert the positive change <math><mi>γ</mi></math> from the incoming meridian to the outgoing meridian, measured in the same increasing longitude. This is <math><mi>π</mi></math> in the interior of an arc and lies in <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,2</mn><mi>π</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> at a vertex by absence of reversal. Denote the total with these insertions by <math><mi>L</mi></math>.</p>
+<p><strong>If one pole is missed.</strong> Suppose the south pole is missed. Project stereographically from it to the plane, with north at the origin and longitude equal to polar angle. On each nonpolar piece the planar tangent makes an angle <math><mrow><mi>β</mi><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mo form="prefix" stretchy="false">−</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo separator="true">,</mo><mi>π</mi><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math> from the direction of increasing longitude. Its argument is longitude plus <math><mrow><mi>π</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>β</mi></mrow></math>. At a nonpolar corner the change in <math><mi>β</mi></math> is the signed turn in <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>π</mi><mo separator="true">,</mo><mi>π</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> because reversal is excluded. At the origin <math><mi>β</mi></math> goes from <math><mrow><mi>π</mi><mi>/</mi><mn>2</mn></mrow></math> to <math><mrow><mo form="prefix" stretchy="false">−</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow></math>, giving the signed tangent turn <math><mrow><mi>γ</mi><mo>−</mo><mi>π</mi></mrow></math>, also valid for an interior passage. The changes in <math><mi>β</mi></math> telescope. The total signed tangent turn is therefore <math><mi>L</mi></math>.</p>
+<p>This planar curve is a limit of simple projected links, with the tangent variation along each smooth arc and the signed turns at the corners converging. Indeed the projection is regular on a compact neighborhood of the limiting link, the arcs converge smoothly in their parameters, and the corner turns stay away from the branch cut. The turning theorem for piecewise smooth simple plane curves gives total turn of magnitude <math><mrow><mn>2</mn><mi>π</mi></mrow></math> on each approximant. Since <math><mrow><mi>L</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, it follows that <math><mrow><mi>L</mi><mo>=</mo><mn>2</mn><mi>π</mi></mrow></math>. If only the north pole is missed, project from it using the same azimuth on the plane. The identical planar argument applies.</p>
+<p><strong>If both poles occur.</strong> Each trip from one pole to the other uses at least <math><mi>π</mi></math> of arclength. A return to the same pole between successive pole visits would need more than <math><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math>. Indeed a subpath of length at most <math><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math> has at most one internal joint and cannot close without a reversal. The total length therefore permits only one visit to each pole.</p>
+<p>Take small disjoint caps. The limiting link meets each cap in just the two local meridian pieces. For sufficiently close simple approximants the boundary of each fixed cap is crossed exactly twice, by transversality and smooth convergence away from vertices at these crossings. Replace the part inside each cap by the arc on its boundary running in increasing longitude. The modified curves are simple and avoid the poles. Their longitude changes have magnitude at most <math><mrow><mn>2</mn><mi>π</mi></mrow></math> by the Jordan curve theorem after projection. These changes converge to <math><mi>L</mi></math> because the two meridians of each visit are distinct. The total <math><mi>L</mi></math> is a positive multiple of <math><mrow><mn>2</mn><mi>π</mi></mrow></math>, hence equals <math><mrow><mn>2</mn><mi>π</mi></mrow></math>.</p>
+<p><strong>Multiple points.</strong> With the inserted changes, a given longitude has a connected inverse interval in the cyclic parameter, filling jumps by monotone interpolation. A constant interval off the poles follows one meridian without reversal, and each pole visit has a strictly positive jump. Hence no nonpolar point repeats. A pole cannot occur twice in arc interiors since the two inserted changes alone would use <math><mrow><mn>2</mn><mi>π</mi></mrow></math>. Two visits at vertices must be at least three edges apart in either direction, since one edge cannot close and two require a reversal. Three vertex visits are impossible. If two vertices and one interior visit occurred at the same pole, the two segments between a vertex visit and the interior visit would each need length strictly greater than <math><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math>. To see this, a closing subpath from a vertex with length at most <math><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math> has at most one internal joint. Together with the segment of at least three edges this exceeds <math><mrow><mn>7</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math>. This leaves at most two visits, and both poles cannot repeat. If a point repeats, cutting there gives two simple loops as claimed. <span aria-label="End of proof">□</span></p></div>
+</section>
+<section id="s3"><h2><a href="#s3">3. Recovering a marked link</a></h2>
+<p class="jump"><a href="#figure">Explore the figure ↑</a></p><div class="claim lem" id="result3"><p><strong>Lemma 3.</strong> Let <math><mi>S</mi></math> be a limiting link with a supporting direction, and <math><mi>T</mi></math> any limiting link whose image is contained in that of <math><mi>S</mi></math>. The two links agree up to starting point and reversal. Their seven subdivisions agree as well.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> For a simple <math><mi>S</mi></math>, a tour on its image without reversal must go around it, and the length permits one circuit. Otherwise write <math><mi>p</mi></math> for the double point in Lemma 2. Each loop from <math><mi>p</mi></math> back to <math><mi>p</mi></math> has length greater than <math><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math>, hence less than <math><mrow><mn>2</mn><mi>π</mi></mrow></math>. Each has a genuine change of great circle away from <math><mi>p</mi></math>, since a shorter great-circle path without reversal cannot close.</p>
+<p>Away from <math><mi>p</mi></math>, a walk on the image without reversal must continue along its loop. A closed walk of positive length must therefore use whole loops. Using only one loop repeatedly would require its length to be a multiple of <math><mrow><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math>, since every passage through a fixed genuine corner is a subdivision vertex of <math><mi>T</mi></math>. That multiple would divide seven and lie strictly between one and seven. Thus <math><mi>T</mi></math> uses both loops, once each by total length.</p>
+<p>There are four distinct local branches at <math><mi>p</mi></math>, as two geodesic branches with the same direction there would coincide for a positive length. Cut by a sufficiently small circle about <math><mi>p</mi></math>. The arcs outside the circle pair its four intersection points without crossing in the exterior disk on the sphere. The pairing through the center for either tour must also be noncrossing. Indeed on nearby simple approximants the four crossings persist in the same cyclic and parameter orders, and the two arcs inside the circle are disjoint. Pairing the same points inside as outside would give two separate tours. Exactly one other noncrossing pairing is available. Consequently both tours take the same route, up to reversal and starting point.</p>
+<p>A genuine change of great circle exists since <math><mrow><mn>7</mn><mi>π</mi><mi>/</mi><mn>3</mn></mrow></math> is not a whole number of great circles. It fixes the subdivision phase and arclength then fixes all seven vertices. <span aria-label="End of proof">□</span></p></div>
+<p>In a supported limiting link, the seven ordered pairs of consecutive rays and their reverses are all distinct. A duplicated pair would repeat two distinct points of the link, or immediately reverse. These pairs have a uniform separation within each such link by compactness of the family of links with a supporting direction.</p>
+</section>
+<section id="s4"><h2><a href="#s4">4. Order and trapping</a></h2>
+<p>A flag is a positively ordered triangle starting at its root. We use actual positions when measuring distances between marked faces or between marked stars, with the maximum over corresponding vertices. We spell out the replacements for Lemmas 3 and 4 of Paper 5 because disjointness of full stars need no longer follow just from face closeness.</p>
+<div class="claim lem" id="result4"><p><strong>Lemma 4.</strong> For small enough fixed tolerances the following hold uniformly.</p>
+<p>First, nearby marked faces are strictly ordered over a common interior and the order is unchanged by cyclic permutation. For two sufficiently close marked stars it agrees on the seven faces.</p>
+<p>Second, for two distinct such stars, ordered from first to second, their center displacement <math><mi>D</mi></math> is nonzero. The sum <math><mi>H</mi></math> of the seven oriented area normals of the first satisfies <math><mrow><mi>H</mi><mo>⋅</mo><mi>D</mi><mo>≥</mo><mi>c</mi><mi>|</mi><mi>D</mi><mi>|</mi></mrow></math> with <math><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. As the star distance tends to zero, any limiting direction of <math><mi>D</mi></math> supports the common limiting star.</p>
+<p>Third, there is a fixed face radius <math><mrow><mi>ρ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> such that for every <math><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> there is a <math><mrow><mi>σ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> with the following property. If flags <math><mrow><mi>A</mi><mo separator="true">,</mo><mi>B</mi></mrow></math> agree to within <math><mi>σ</mi></math> on the star and the marked face of a flag <math><mi>C</mi></math> is within <math><mi>ρ</mi></math> of the marked face of <math><mi>A</mi></math> and strictly between the marked faces in order, then the marked star of <math><mi>C</mi></math> is within <math><mi>ϵ</mi></math> of that of <math><mi>A</mi></math>.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> Distinct close markings give distinct triangles, since a different cyclic marking of the same triangle shifts a vertex a unit distance. Their relative interiors are disjoint. They are graphs over a common neighborhood of the centroid. The comparison sign can be read at the second centroid against the first oriented plane. This gives independence of the reference and compatibility with cyclic permutation.</p>
+<p>For two consecutive incident triangles project along the sum of their oriented unit normals, bounded away from zero by the fold bound. Their projection is a strictly convex rhombus split by a diagonal. The corresponding pair from a sufficiently close star gives a graph on a nearby convex quadrilateral. A point common to the two graph interiors would be in a common open triangle or on a common open diagonal edge by injectivity. In the triangle case closeness forces the same corresponding triangle, since the two reference projected halves have uniformly separated centroids. In the diagonal case the endpoints would match in order by closeness. Either identification fixes the entire flag. Indeed ordered edge endpoints and a chosen incident side determine a unique marking. Thus distinct flags give disjoint graph interiors. The common projected interior is connected and contains the comparison sites on both halves. This propagates order.</p>
+<p><strong>Center displacement.</strong> Two arbitrarily close distinct marked stars cannot have the same root. Otherwise in a limit a nontrivial cyclic shift would fix the seven rays termwise. Since seven is prime, they would all coincide. For star distance <math><mi>h</mi></math> tending to zero use the point a fraction <math><mrow><mn>32</mn><mi>|</mi><mi>D</mi><mi>|</mi></mrow></math> of the way from each center to each corresponding face centroid, as in Paper 5. The point displacements are <math><mrow><mi>D</mi><mo>+</mo><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mi>|</mi><mi>D</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. The projections to the first face lie inside it with margin at least <math><mrow><mn>8</mn><mi>|</mi><mi>D</mi><mi>|</mi></mrow></math>, and differ by at most <math><mrow><mn>2</mn><mi>|</mi><mi>D</mi><mi>|</mi></mrow></math>. The slopes of the other face are <math><mrow><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Face order gives <math><mrow><msub><mi>n</mi><mi>F</mi></msub><mo>⋅</mo><mi>D</mi><mo>≥</mo><mo form="prefix" stretchy="false">−</mo><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>h</mi><mi>|</mi><mi>D</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> at every incident face with oriented normal <math><msub><mi>n</mi><mi>F</mi></msub></math>. Thus every limiting displacement direction supports the limiting link. By spanning in Lemma 2, the sum of its normal products is strictly positive. Compactness gives the uniform bound. On a small enough cell one can fix <math><mi>H</mi></math> at a representative and halve <math><mi>c</mi></math>.</p>
+<p><strong>An intervening star.</strong> Choose <math><mi>ρ</mi></math> well inside the comparison radius, below <math><mrow><mn>1</mn><mi>/</mi><mn>100</mn></mrow></math>, and much smaller than the uniform separation at the end of Section 3. Suppose the third assertion fails as <math><mi>σ</mi></math> decreases to zero. Center <math><mi>A</mi></math> at zero and take limits. The stars of <math><mrow><mi>A</mi><mo separator="true">,</mo><mi>B</mi></mrow></math> tend to the same star with link <math><mi>S</mi></math>, supported by a limiting displacement direction. The star of <math><mi>C</mi></math> tends to one with link <math><mi>T</mi></math> and center <math><mi>y</mi></math>, <math><mrow><mi>|</mi><mi>y</mi><mi>|</mi><mo>≤</mo><mi>ρ</mi></mrow></math>. For large indices the three actual roots are distinct. If <math><mi>C</mi></math> shared a root with an outer flag, its marked rays would be another successive pair in the same link, contrary in the limit to the choice of <math><mi>ρ</mi></math>.</p>
+<p>Within the ball of radius <math><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math> the two outer stars are portions of their full cones, since their opposite edges are at distance <math><mrow><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow></math> from their centers. The inner third of the actual star of <math><mi>C</mi></math> misses both cones there. Indeed the roots cannot be adjacent, and any intersection of the stars of two distinct nonadjacent roots consists of common outer edges or outer vertices, too far away. The inner third lies on opposite labeled sides of the two cones by connectedness and the marked face comparisons. For these comparisons one may take the point with barycentric weights <math><mrow><mn>4</mn><mi>/</mi><mn>5,1</mn><mi>/</mi><mn>10,1</mn><mi>/</mi><mn>10</mn></mrow></math> on the marked face of <math><mi>C</mi></math>. Its projections are interior with room to spare.</p>
+<p>Off the limiting cone, the side labels of the two outer cones eventually agree, including for points tending to a fixed point off that cone. To check this on the direction sphere, start next to an interior arc point away from any double point, on a fixed oriented side. Connect to the direction in question by a path crossing the limiting link transversely in finitely many regular arc interiors, avoiding the possible double point and the vertices. Both approximations have the same crossing parity by smooth convergence there and clearance elsewhere. This argument uses the two sides of the actual simple links. It needs no choice of a global inside for the touching limit.</p>
+<p>Thus the inner third of the limiting star of <math><mi>C</mi></math> lies on the cone over <math><mi>S</mi></math>. If <math><mrow><mi>y</mi><mo>≠</mo><mn>0</mn></mrow></math>, only planes of cone faces containing <math><mi>y</mi></math> can occur in a sufficiently small neighborhood there. They all contain the line through zero and <math><mi>y</mi></math>. The link <math><mi>T</mi></math> would lie in a union of meridians about that axis, which is impossible by Lemma 2. Therefore <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>. Now <math><mi>T</mi></math> is contained in <math><mi>S</mi></math>, so Lemma 3 recovers its subdivision. The marked face closeness selects the same ordered pair and hence the entire marked star. This contradicts the failure at fixed <math><mi>ϵ</mi></math>. <span aria-label="End of proof">□</span></p></div>
+</section>
+<section id="s5"><h2><a href="#s5">5. The packing conclusion</a></h2>
+<p><strong>Proof of Theorem 1.</strong> The last two parts of Lemma 4 give the order and intervening-flag estimates of Section 2 of Paper 6. On each small ordered cell the fixed scalar coordinate <math><mrow><mi>H</mi><mo>⋅</mo><msub><mi>P</mi><mi>i</mi></msub></mrow></math> controls center displacement, giving <math><mrow><mi>d</mi><mo>≤</mo><mn>1</mn></mrow></math> by a bounded number of cells per unit ball as in Paper 5. The lower bound for <math><mi>H</mi></math> on one-sided velocities follows directly from spanning and compactness.</p>
+<p>If <math><mrow><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, Sections 2 through 5 of Paper 6 now apply. In detail, take order hulls of small star boxes in an enlarged face neighborhood using Lemma 4. A fixed change of flag cuts each list into boundedly many intervals, using order on the star and on the shared face. The scalar coordinate gives bounded variation of root positions, and those interval cuts give bounded variation at every fixed vertex. The exhaustion, scale selection and transport arguments then use those variation bounds and the local sign and edge equations. The compact placement space is the closure for the placement at hand. Its stars are limits of the actual ones with the given fold bound. No assertion of simplicity of that closure is required.</p>
+<p>Suppose <math><mrow><mi>d</mi><mo>≥</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow></math>. Use the resulting flag law of Paper 6. Every nonzero velocity supplies a supporting direction at its own star. Lemma 2 therefore supplies exactly the total longitude needed in Paper 7. At an interior pole passage put the increment <math><mi>π</mi></math> on its arc. At a polar vertex assign half the increment to each incident arc at that visit, even when the pole is visited again. No arc can have both poles as endpoints. At the north pole the signed tangent turn about the ray is <math><mrow><mi>γ</mi><mo>−</mo><mi>π</mi></mrow></math>, and at the south pole it is <math><mrow><mi>π</mi><mo>−</mo><mi>γ</mi></mrow></math>. These are the sums of the two assigned endpoint inclinations. Away from poles the two inclinations add to the ordinary signed fold since reversal is excluded. These choices depend measurably on the marked star and velocity. At a zero velocity the homogeneous corner contribution is zero.</p>
+<p>This proves all angular inputs of Paper 7. Its signed edge cancellation, integer sector bound, three-corner sum and averaging over moving corners give the same contradiction. Hence <math><mrow><mi>d</mi><mo>&lt;</mo><mn>4</mn><mi>/</mi><mn>5</mn></mrow></math>. A connected set in the closure containing two distinct points would give an interval of distances to one of them. Approximating points at spacing <math><mrow><mn>2</mn><mi>t</mi></mrow></math> in a short part of that interval by vertices within <math><mrow><mi>t</mi><mi>/</mi><mn>4</mn></mrow></math> would give <math><mrow><mi>d</mi><mo>≥</mo><mn>1</mn></mrow></math>.</p>
+<p><strong>Scope and dependencies.</strong> This proof uses the analytic arguments of <a href="https://proofs.mino.mobi/seven/papers/p5/paper">Paper 5</a> and <a href="https://proofs.mino.mobi/seven/papers/p6/paper">Paper 6</a>, and the triangle certificate of <a href="https://proofs.mino.mobi/seven/papers/p7/paper">Paper 7</a>. The angular convention originates in <a href="https://proofs.mino.mobi/seven/papers/p2/paper">Paper 2</a>. The earlier drafts and this extension require independent review. The arguments leave open both arbitrarily tight fold-backs and low packing exponents.</p>
+</section></div>
+<footer><h3>Review materials</h3>
+<p>The <a href="checks.zip">review pack</a> includes the cited papers, the earlier interval checker and questions on self-contact and recovery of the marked star. The geometric extension requires independent review.</p></footer>
+</article>
+<aside class="meta" id="resources">
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Review files</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Review pack <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p8">Review notes</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/papers/p7/paper">The packing bound</a><a href="https://proofs.mino.mobi/seven/papers/p6/paper">Edge balance</a><a href="https://proofs.mino.mobi/seven/papers/p5/paper">Gaps at every distance</a><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p4/paper">Finite fold angles</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+</aside>
+</main>
+<script>const choices=[...document.querySelectorAll('.choice button')]
+const paths=[
+ ['M177 56Q245 141 313 56M177 192Q245 107 313 192','A to B, then C to D. Follow the curve from A and you return to A after visiting all four ends.'],
+ ['M177 56Q264 124 177 192M313 56Q226 124 313 192','A to D, and B to C. Matching the outside pairing produces two separate loops.'],
+ ['M177 56L313 192M177 192L313 56','A to C, and B to D. The endpoints alternate around the boundary, so the two paths must intersect.']
+]
+function render(i){
+ choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.getElementById('inner').setAttribute('d',paths[i][0])
+ document.getElementById('comment').textContent=paths[i][1]
+}
+choices.forEach((b,i)=>b.addEventListener('click',()=>render(i)))
+render(0)
+const anchors=[...document.querySelectorAll('.toc a')]
+function scrollMark(){
+ const visible=anchors.filter(a=>document.querySelector(a.hash)?.getBoundingClientRect().top<135)
+ const active=visible.at(-1)||anchors[0]
+ for(const a of anchors)a.classList.toggle('here',a===active)
+}
+addEventListener('scroll',scrollMark,{passive:true})
+scrollMark()
+</script>
+</body></html>

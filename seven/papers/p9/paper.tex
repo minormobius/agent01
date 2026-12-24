@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The limit of a single face}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge The limit of a single face\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 9 \hfill Research draft $\cdot$ 24 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+A useful attempt to rule out an infinite equilateral seven-around sheet adds the longitude contributions of the three corners of a moving triangle and corrects them by terms that cancel across edges. We construct twelve faces for which every such correction cancels exactly, while the weighted longitude deficit persists for every exponent from zero through $1/20$. The edge data include both complete endpoint velocities up to a common proper rotation. We then give a local inequality using the fact that seven rays must close around a vertex. It rules out this particular collection. The construction tests the scope of a proof method. The three-dimensional existence question remains open.
+\end{abstract}
+
+\secname{The class of tests}
+
+On an oriented unit equilateral triangle let $V_i$ be a velocity at each vertex. Require positive velocity components along the oriented unit normal and the first-order length equation
+\[
+                e_{ij}\cdot V_i=e_{ij}\cdot V_j
+\]
+along each unit edge $e_{ij}$ directed from $i$ to $j$. These strict normal signs suffice for our counterexamples even if a proposed rule also includes zero normal components. Write $r_i=|V_i|$. Let $\phi_i$ be the angle between the two outgoing rays projected onto the plane perpendicular to $V_i$. This is the longitude increment of Paper 7. For $s\ge0$ define
+\[
+ C_s(F)=\sum_{i\in F}r_i^s(\phi_i-2\pi/7).
+\]
+Take any real function $J(e,V,W)$ invariant under simultaneous proper rotations and satisfying
+\[
+                      J(-e,W,V)=-J(e,V,W).
+\]
+One may choose the function separately for each exponent. It may use the full triple of vectors. No regularity or homogeneity is required.
+
+\begin{theorem}
+For every $0\le s\le1/20$ and every such $J$, some moving face with strictly positive normal components satisfies
+\[
+                  C_s(F)+\sum_{ij\in\partial F}J(e_{ij},V_i,V_j)<0.
+\]
+The sum runs over the three cyclically directed edges. The same twelve faces suffice for every choice.
+\end{theorem}
+
+This includes the face sums obtained from signed folds with weights odd in the shared edge projection and symmetric in the two speeds, such as those in \href{https://proofs.mino.mobi/seven/papers/p7/paper}{Paper 7} and Claude's \href{https://github.com/minormobius/agent01/blob/099767ef964ac4b0d42c0c99c40484f415d60b5d/seven/lab/FACE-CERT.md}{face certificate}. Indeed let $f$ be the inward unit perpendicular to a cyclic edge in the triangle plane and $n$ the unit normal. Write the transverse velocity components as $(z_i,q_i)=(f\cdot V_i,n\cdot V_i)$ and likewise at the far end. The two endpoint inclinations for that edge are $\operatorname{atan2}(z_i,q_i)$ and $\operatorname{atan2}(z_j,q_j)$. Their difference lies in $(-\pi,\pi)$ and is determined by the transverse dot product and signed determinant. Reversal of the directed triple swaps the endpoints and reverses the axis, leaving that signed difference unchanged. Multiplication by the odd edge weight therefore gives an allowed correction.
+
+The theorem concerns a uniform inequality on individual triangles. A term that sees an additional vertex across the edge, or a different use of the complete star, need not belong to this class.
+
+\secname{Two moving faces}
+
+Index corners cyclically by $0,1,2$. Put $h=\sqrt3/2$. Specify three numbers $t_i$ and three positive numbers $q_i$. For $e_i$ directed from $i$ to $i+1$ let $f_i=n\times e_i$. Use the velocities
+\[
+ V_i=h t_i e_i+z_i f_i+q_i n,\qquad z_i=-t_{i-1}-t_i/2.
+\]
+The two projections at corner $i$ are $h t_i$ and $-h t_{i-1}$ since the outgoing rays meet at angle $\pi/3$. Hence the edge equation holds. In the frame of $e_i$ the far velocity has transverse components $(w_i,q_{i+1})$ where $w_i=t_{i+1}+t_i/2$. Write
+\[
+       r_i^2=t_i^2+t_i t_{i-1}+t_{i-1}^2+q_i^2 .
+\]
+By the projected area and dot product,
+\[
+    \phi_i=\operatorname{atan2}\left(\sqrt3 q_i r_i,\ r_i^2+3t_i t_{i-1}/2\right).
+\]
+
+Take the following positive rational numbers.
+\[
+ H=20,\quad a=\frac{361}{145691},\quad b=\frac{27}{728},
+ \quad c=\frac{5561}{89656},\quad u=\frac{ac}{2-a}.
+\]
+Use two faces with the indicated cyclic data.
+\[
+ \begin{array}{c|c|c|c}
+ & t & q & (r_0,r_1,r_2)\\
+ A &(0,-1,a)&(u,H,c)&(S,L,M)\\
+ B &(0,-1,1)&(H,H,b)&(L,L,M)
+ \end{array}
+\]
+Here $S^2=a^2+u^2$, $L^2=1+H^2$, $M^2=1+b^2=1-a+a^2+c^2$. We have $0<S<M<L$.
+
+\secname{Matching the edges}
+
+\begin{lemma}
+Take two copies of $A$ and one of $B$. For each, include four variants as described below. The 36 edge incidences of these twelve faces pair exactly by reversal and proper rotation. Within a set of four variants the angle contributions and speeds are unchanged up to permutation.
+\end{lemma}
+
+\begin{proof}
+For an edge record five rational data
+\[
+ (t,x,y,p,D)=(t_i,r_i^2,r_{i+1}^2,\ z_i w_i+q_i q_{i+1},
+                  \ z_i q_{i+1}-q_i w_i).
+\]
+They determine the triple up to proper rotation. After aligning the directed edges and the first nonzero transverse vector, the dot product and determinant fix the second transverse vector. Reversal sends the record to $(-t,y,x,p,D)$. The sign on the determinant remains unchanged because both the axis and the endpoint order reverse.
+
+Take the original face, the face with in-plane velocity components negated, the reflection of the original data across a line in the triangle plane with the cyclic order reversed to preserve the upward normal, and the combination of the two operations. An edge with record $(t,x,y,p,D)$ has the four records
+\[
+ (t,x,y,p,D),\quad(-t,x,y,p,-D),\quad
+ (-t,y,x,p,-D),\quad(t,y,x,p,D).
+\]
+The formula for $\phi_i$ shows that the angle contributions are unchanged.
+
+All records with $t=0$ pair within their four variants. Edge 2 of $A$ has $D=0$ by the choice of $u$, so its four records pair as well. For the other edges let
+\[
+                 P=Hc+(a-1/2)/2,\qquad Q=c/2-H(a-1/2).
+\]
+Direct substitution gives $P=Hb+1/4$ and $Q=H/2-b/2$. The three remaining edge types have records
+\[
+ \begin{array}{c|ccccc}
+ A,1 & -1 & L^2 & M^2 & P & Q\\
+ B,1 & -1 & L^2 & M^2 & P & -Q\\
+ B,2 &  1 & M^2 & L^2 & P & Q .
+ \end{array}
+\]
+Thus the four variants of either remaining $B$ edge are the reversals of the four variants of the $A$ edge, up to permutation. This is why we take two copies of $A$.
+\end{proof}
+
+\secname{A negative sum for the whole interval}
+
+\begin{lemma}
+For all $0\le s\le1/20$,
+\[
+                     \frac{2 C_s(A)+C_s(B)}{M^s}<-\frac1{100}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\alpha=2\pi/7$. Let $\phi_S$ and $\phi_L$ be the angles at the small and large speeds, and $\phi_A,\phi_B$ the two angles at speed $M$. The left side is
+\[
+ 2(S/M)^s(\phi_S-\alpha)+4(L/M)^s(\phi_L-\alpha)
+            +2\phi_A+\phi_B-3\alpha .
+\]
+The following bounds use terminating decimals as rational numbers.
+\[
+  (S/M)^s>0.740,\quad (L/M)^s<1.162,\qquad
+  \phi_S<0.054,\quad \phi_L<1.048,\quad
+  \phi_A<0.108,\quad \phi_B<3.014 .
+\]
+For the first two compare the squared ratios with the fortieth powers of the bounds. For the small angle use $\tan\phi_S=\sqrt3 u/S$. At a large corner $\tan\phi_L=\sqrt3 H/L<\sqrt3$, giving $\phi_L<\pi/3$. The tangent of $\phi_A$ is $\sqrt3 c M/(M^2-3a/2)$. The first and third angles are acute and their tangents lie below the indicated bounds by squaring. Finally $z=\tan(\pi-\phi_B)=\sqrt3 b M/(3/2-M^2)$ is in $(0,1)$ and $z-z^3/3>0.128$ by squaring. Thus $\phi_B<3.142-0.128$.
+
+Using $\pi>3.141$ and the sign of the small term gives the following upper bound, with $l=2(3.141)/7$,
+\[
+ 2(0.740)(0.054-l)+4(1.162)(1.048-l)
+ +2(0.108)+3.014-3l=-669/62500.
+\]
+The accompanying rational script checks the comparisons and all edge records.
+\end{proof}
+
+\paragraph{Proof of Theorem 1.}
+Sum the proposed face expression over the twelve faces. Lemma 2 cancels every edge term. By Lemma 3 the sum of the remaining terms is negative, proving the assertion. The pairings concern velocity and edge data only. They need not extend to a placement or to a surface of valence seven.
+
+\secname{A test using seven rays}
+
+There is a way to discard this collection using information at a complete star. Take a simple star with nonzero root velocity and nonnegative normal products. The same argument works under the longitude conclusion of \href{https://proofs.mino.mobi/seven/papers/p8/paper}{Paper 8}. Give each outgoing ray either label zero or label one, determined consistently across its two faces. Require label one to imply
+\[
+                    |e_{ij}\cdot V_i|/r_i\le1/4 .
+\]
+For a corner with ray labels $a',b'\in\{0,1\}$ put
+\[
+         W(a',b')=(a'+b')/2-3|a'-b'|.
+\]
+
+\begin{lemma}
+The sum of $W$ around the star is nonpositive. Nevertheless there is a labeling by directed edge data for which the sum of $r_i^s W$ over the twelve test faces is strictly positive for every $s\ge0$.
+\end{lemma}
+
+\begin{proof}
+If all seven labels were one, the two normalized projections at each corner would have magnitude at most $1/4$. The projected cosine is then at most $(1/2+1/16)/(1-1/16)=3/5$, smaller than $\cos(2\pi/7)$. For example $2\pi/7<0.9$ and the alternating cosine expansion gives $\cos(0.9)>0.6$. Thus each increment would exceed $2\pi/7$, impossible. If any labels are one there are at most six and at least two changes of label in cyclic order. Summation gives the number of ones minus three times the number of changes, proving the first assertion.
+
+For the second take label one precisely when $0<r_j\le r_i$, the root projection bound above holds, and either $|e_{ij}\cdot V_j|\le r_j/4$ or $40r_j\ge r_i$. On the two test faces and their variants, both incident rays are labeled one exactly at the large corners, and all rays at the other corners are labeled zero. These tests reduce to rational squared comparisons in the accompanying script. The twelve faces therefore give total $16 L^s$.
+\end{proof}
+
+This supplies a new term for the search. One can add a nonnegative multiple of $r_i^s W$ at each corner without increasing the sum at the root of a full star. Under the positive-exponent law of \href{https://proofs.mino.mobi/seven/papers/p6/paper}{Paper 6} the moving-corner averaging of Paper 7 still applies. The new term defeats this obstruction to the search. We have no bound making the resulting expression positive on all moving faces, and no general conclusion about existence.
+% END BODY
+\end{document}

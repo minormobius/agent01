@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={When a corner touches itself}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge When a corner touches itself\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 8 \hfill Research draft $\cdot$ 24 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+For an injective sheet of unit equilateral triangles in three dimensions, seven at each corner, we weaken the simplicity hypothesis used in the packing argument. We only require neighboring faces to stay uniformly away from folding exactly back onto one another. Nonadjacent parts of a limiting vertex star may touch. We show that a limiting link with a supporting direction can touch itself only at one double point. A turning argument and a pairing argument recover the angular and matching identities through that point. Subject to the earlier change-of-root and triangle proofs, the uniform local upper box dimension of the vertex set is still strictly below $4/5$. The unrestricted existence question remains open.
+\end{abstract}
+
+\secname{The fold condition}
+
+Let $P$ be an injective placement in $\R^3$ of the oriented simply connected triangular tiling with seven triangles at each vertex, affine and isometric on every unit equilateral face. The signed fold $\theta_e\in(-\pi,\pi)$ between consecutive oriented face normals is measured about the common edge. The sign convention is that of Paper 2. We assume only the following uniform bound for some $\delta>0$,
+\[
+                       |\theta_e|\le\pi-\delta\qquad\text{for all edges }e.
+\]
+Equivalently the two vertices opposite any edge, one in each incident triangle, stay a uniformly positive distance apart. Their distance is $\sqrt3\cos(\theta_e/2)$. This test does not compare arbitrary pairs of neighbors at a vertex.
+
+A vertex star has a spherical link of seven successive shorter great-circle arcs of length $\pi/3$. The actual links are simple by injectivity. We pass to limits of centered marked stars, allowing rotations. By the fold bound there is no reversal at a link vertex, meaning that the outgoing tangent cannot be opposite the incoming tangent. Call such a limit a limiting link. A supporting direction $u$ is a unit vector having nonnegative dot product with every oriented face normal at the star.
+
+Let $M(t)$ be the largest size of a $t$-separated set of vertex images in any Euclidean unit ball, taking the supremum over centers before the limit. Set
+\[
+                 d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)}.
+\]
+
+\begin{theorem}
+Under the fold bound, the conclusion $d<4/5$ of Paper 7 holds. In particular the closure of the vertex images is totally disconnected.
+\end{theorem}
+
+The proof replaces the local inputs of Papers 5 through 7. It allows infinitely many vertices in a bounded region. A sheet with $d\ge4/5$ would have to bring the two opposite vertices of some edges arbitrarily close. The theorem does not give a lower bound for $d$.
+
+\secname{One turn about a supporting direction}
+
+\begin{lemma}
+The seven face normals of any limiting link span space. If there is a supporting direction $u$, the total longitude about $u$ is exactly $2\pi$ with the pole convention below. Away from the poles the link has no multiple points. It is either simple or a pair of simple loops meeting at a single point visited twice.
+\end{lemma}
+
+\begin{proof}
+If all normals were perpendicular to one line, the link would lie in a union of meridians about that axis. Away from the poles it must continue on the same great circle, since there is no reversal. Starting at a pole, successive returns to the set of poles would occur at intervals of length $\pi$. A closed tour has length a multiple of $2\pi$, which rules out $7\pi/3$. A complete tour in a single great circle gives the same contradiction. This proves the spanning assertion.
+
+Now take the north pole to be $u$. Longitude along every arc is nondecreasing off the poles, since the sign of its derivative is that of the corresponding normal product. Some arc has positive change by spanning. At a pole insert the positive change $\gamma$ from the incoming meridian to the outgoing meridian, measured in the same increasing longitude. This is $\pi$ in the interior of an arc and lies in $(0,2\pi)$ at a vertex by absence of reversal. Denote the total with these insertions by $L$.
+
+\paragraph{If one pole is missed.}
+Suppose the south pole is missed. Project stereographically from it to the plane, with north at the origin and longitude equal to polar angle. On each nonpolar piece the planar tangent makes an angle $\beta\in[-\pi/2,\pi/2]$ from the direction of increasing longitude. Its argument is longitude plus $\pi/2+\beta$. At a nonpolar corner the change in $\beta$ is the signed turn in $(-\pi,\pi)$ because reversal is excluded. At the origin $\beta$ goes from $\pi/2$ to $-\pi/2$, giving the signed tangent turn $\gamma-\pi$, also valid for an interior passage. The changes in $\beta$ telescope. The total signed tangent turn is therefore $L$.
+
+This planar curve is a limit of simple projected links, with the tangent variation along each smooth arc and the signed turns at the corners converging. Indeed the projection is regular on a compact neighborhood of the limiting link, the arcs converge smoothly in their parameters, and the corner turns stay away from the branch cut. The turning theorem for piecewise smooth simple plane curves gives total turn of magnitude $2\pi$ on each approximant. Since $L>0$, it follows that $L=2\pi$. If only the north pole is missed, project from it using the same azimuth on the plane. The identical planar argument applies.
+
+\paragraph{If both poles occur.}
+Each trip from one pole to the other uses at least $\pi$ of arclength. A return to the same pole between successive pole visits would need more than $\pi/3$. Indeed a subpath of length at most $\pi/3$ has at most one internal joint and cannot close without a reversal. The total length therefore permits only one visit to each pole.
+
+Take small disjoint caps. The limiting link meets each cap in just the two local meridian pieces. For sufficiently close simple approximants the boundary of each fixed cap is crossed exactly twice, by transversality and smooth convergence away from vertices at these crossings. Replace the part inside each cap by the arc on its boundary running in increasing longitude. The modified curves are simple and avoid the poles. Their longitude changes have magnitude at most $2\pi$ by the Jordan curve theorem after projection. These changes converge to $L$ because the two meridians of each visit are distinct. The total $L$ is a positive multiple of $2\pi$, hence equals $2\pi$.
+
+\paragraph{Multiple points.}
+With the inserted changes, a given longitude has a connected inverse interval in the cyclic parameter, filling jumps by monotone interpolation. A constant interval off the poles follows one meridian without reversal, and each pole visit has a strictly positive jump. Hence no nonpolar point repeats. A pole cannot occur twice in arc interiors since the two inserted changes alone would use $2\pi$. Two visits at vertices must be at least three edges apart in either direction, since one edge cannot close and two require a reversal. Three vertex visits are impossible. If two vertices and one interior visit occurred at the same pole, the two segments between a vertex visit and the interior visit would each need length strictly greater than $2\pi/3$. To see this, a closing subpath from a vertex with length at most $2\pi/3$ has at most one internal joint. Together with the segment of at least three edges this exceeds $7\pi/3$. This leaves at most two visits, and both poles cannot repeat. If a point repeats, cutting there gives two simple loops as claimed.
+\end{proof}
+
+\secname{Recovering a marked link}
+
+\begin{lemma}
+Let $S$ be a limiting link with a supporting direction, and $T$ any limiting link whose image is contained in that of $S$. The two links agree up to starting point and reversal. Their seven subdivisions agree as well.
+\end{lemma}
+
+\begin{proof}
+For a simple $S$, a tour on its image without reversal must go around it, and the length permits one circuit. Otherwise write $p$ for the double point in Lemma 2. Each loop from $p$ back to $p$ has length greater than $\pi/3$, hence less than $2\pi$. Each has a genuine change of great circle away from $p$, since a shorter great-circle path without reversal cannot close.
+
+Away from $p$, a walk on the image without reversal must continue along its loop. A closed walk of positive length must therefore use whole loops. Using only one loop repeatedly would require its length to be a multiple of $\pi/3$, since every passage through a fixed genuine corner is a subdivision vertex of $T$. That multiple would divide seven and lie strictly between one and seven. Thus $T$ uses both loops, once each by total length.
+
+There are four distinct local branches at $p$, as two geodesic branches with the same direction there would coincide for a positive length. Cut by a sufficiently small circle about $p$. The arcs outside the circle pair its four intersection points without crossing in the exterior disk on the sphere. The pairing through the center for either tour must also be noncrossing. Indeed on nearby simple approximants the four crossings persist in the same cyclic and parameter orders, and the two arcs inside the circle are disjoint. Pairing the same points inside as outside would give two separate tours. Exactly one other noncrossing pairing is available. Consequently both tours take the same route, up to reversal and starting point.
+
+A genuine change of great circle exists since $7\pi/3$ is not a whole number of great circles. It fixes the subdivision phase and arclength then fixes all seven vertices.
+\end{proof}
+
+In a supported limiting link, the seven ordered pairs of consecutive rays and their reverses are all distinct. A duplicated pair would repeat two distinct points of the link, or immediately reverse. These pairs have a uniform separation within each such link by compactness of the family of links with a supporting direction.
+
+\secname{Order and trapping}
+
+A flag is a positively ordered triangle starting at its root. We use actual positions when measuring distances between marked faces or between marked stars, with the maximum over corresponding vertices. We spell out the replacements for Lemmas 3 and 4 of Paper 5 because disjointness of full stars need no longer follow just from face closeness.
+
+\begin{lemma}
+For small enough fixed tolerances the following hold uniformly.
+
+First, nearby marked faces are strictly ordered over a common interior and the order is unchanged by cyclic permutation. For two sufficiently close marked stars it agrees on the seven faces.
+
+Second, for two distinct such stars, ordered from first to second, their center displacement $D$ is nonzero. The sum $H$ of the seven oriented area normals of the first satisfies $H\cdot D\ge c|D|$ with $c>0$. As the star distance tends to zero, any limiting direction of $D$ supports the common limiting star.
+
+Third, there is a fixed face radius $\rho>0$ such that for every $\epsilon>0$ there is a $\sigma>0$ with the following property. If flags $A,B$ agree to within $\sigma$ on the star and the marked face of a flag $C$ is within $\rho$ of the marked face of $A$ and strictly between the marked faces in order, then the marked star of $C$ is within $\epsilon$ of that of $A$.
+
+\end{lemma}
+
+\begin{proof}
+Distinct close markings give distinct triangles, since a different cyclic marking of the same triangle shifts a vertex a unit distance. Their relative interiors are disjoint. They are graphs over a common neighborhood of the centroid. The comparison sign can be read at the second centroid against the first oriented plane. This gives independence of the reference and compatibility with cyclic permutation.
+
+For two consecutive incident triangles project along the sum of their oriented unit normals, bounded away from zero by the fold bound. Their projection is a strictly convex rhombus split by a diagonal. The corresponding pair from a sufficiently close star gives a graph on a nearby convex quadrilateral. A point common to the two graph interiors would be in a common open triangle or on a common open diagonal edge by injectivity. In the triangle case closeness forces the same corresponding triangle, since the two reference projected halves have uniformly separated centroids. In the diagonal case the endpoints would match in order by closeness. Either identification fixes the entire flag. Indeed ordered edge endpoints and a chosen incident side determine a unique marking. Thus distinct flags give disjoint graph interiors. The common projected interior is connected and contains the comparison sites on both halves. This propagates order.
+
+\paragraph{Center displacement.}
+Two arbitrarily close distinct marked stars cannot have the same root. Otherwise in a limit a nontrivial cyclic shift would fix the seven rays termwise. Since seven is prime, they would all coincide. For star distance $h$ tending to zero use the point a fraction $32|D|$ of the way from each center to each corresponding face centroid, as in Paper 5. The point displacements are $D+O(h|D|)$. The projections to the first face lie inside it with margin at least $8|D|$, and differ by at most $2|D|$. The slopes of the other face are $O(h)$. Face order gives $n_F\cdot D\ge-O(h|D|)$ at every incident face with oriented normal $n_F$. Thus every limiting displacement direction supports the limiting link. By spanning in Lemma 2, the sum of its normal products is strictly positive. Compactness gives the uniform bound. On a small enough cell one can fix $H$ at a representative and halve $c$.
+
+\paragraph{An intervening star.}
+Choose $\rho$ well inside the comparison radius, below $1/100$, and much smaller than the uniform separation at the end of Section 3. Suppose the third assertion fails as $\sigma$ decreases to zero. Center $A$ at zero and take limits. The stars of $A,B$ tend to the same star with link $S$, supported by a limiting displacement direction. The star of $C$ tends to one with link $T$ and center $y$, $|y|\le\rho$. For large indices the three actual roots are distinct. If $C$ shared a root with an outer flag, its marked rays would be another successive pair in the same link, contrary in the limit to the choice of $\rho$.
+
+Within the ball of radius $1/2$ the two outer stars are portions of their full cones, since their opposite edges are at distance $\sqrt3/2$ from their centers. The inner third of the actual star of $C$ misses both cones there. Indeed the roots cannot be adjacent, and any intersection of the stars of two distinct nonadjacent roots consists of common outer edges or outer vertices, too far away. The inner third lies on opposite labeled sides of the two cones by connectedness and the marked face comparisons. For these comparisons one may take the point with barycentric weights $4/5,1/10,1/10$ on the marked face of $C$. Its projections are interior with room to spare.
+
+Off the limiting cone, the side labels of the two outer cones eventually agree, including for points tending to a fixed point off that cone. To check this on the direction sphere, start next to an interior arc point away from any double point, on a fixed oriented side. Connect to the direction in question by a path crossing the limiting link transversely in finitely many regular arc interiors, avoiding the possible double point and the vertices. Both approximations have the same crossing parity by smooth convergence there and clearance elsewhere. This argument uses the two sides of the actual simple links. It needs no choice of a global inside for the touching limit.
+
+Thus the inner third of the limiting star of $C$ lies on the cone over $S$. If $y\ne0$, only planes of cone faces containing $y$ can occur in a sufficiently small neighborhood there. They all contain the line through zero and $y$. The link $T$ would lie in a union of meridians about that axis, which is impossible by Lemma 2. Therefore $y=0$. Now $T$ is contained in $S$, so Lemma 3 recovers its subdivision. The marked face closeness selects the same ordered pair and hence the entire marked star. This contradicts the failure at fixed $\epsilon$.
+\end{proof}
+
+\secname{The packing conclusion}
+
+\paragraph{Proof of Theorem 1.}
+The last two parts of Lemma 4 give the order and intervening-flag estimates of Section 2 of Paper 6. On each small ordered cell the fixed scalar coordinate $H\cdot P_i$ controls center displacement, giving $d\le1$ by a bounded number of cells per unit ball as in Paper 5. The lower bound for $H$ on one-sided velocities follows directly from spanning and compactness.
+
+If $d>0$, Sections 2 through 5 of Paper 6 now apply. In detail, take order hulls of small star boxes in an enlarged face neighborhood using Lemma 4. A fixed change of flag cuts each list into boundedly many intervals, using order on the star and on the shared face. The scalar coordinate gives bounded variation of root positions, and those interval cuts give bounded variation at every fixed vertex. The exhaustion, scale selection and transport arguments then use those variation bounds and the local sign and edge equations. The compact placement space is the closure for the placement at hand. Its stars are limits of the actual ones with the given fold bound. No assertion of simplicity of that closure is required.
+
+Suppose $d\ge4/5$. Use the resulting flag law of Paper 6. Every nonzero velocity supplies a supporting direction at its own star. Lemma 2 therefore supplies exactly the total longitude needed in Paper 7. At an interior pole passage put the increment $\pi$ on its arc. At a polar vertex assign half the increment to each incident arc at that visit, even when the pole is visited again. No arc can have both poles as endpoints. At the north pole the signed tangent turn about the ray is $\gamma-\pi$, and at the south pole it is $\pi-\gamma$. These are the sums of the two assigned endpoint inclinations. Away from poles the two inclinations add to the ordinary signed fold since reversal is excluded. These choices depend measurably on the marked star and velocity. At a zero velocity the homogeneous corner contribution is zero.
+
+This proves all angular inputs of Paper 7. Its signed edge cancellation, integer sector bound, three-corner sum and averaging over moving corners give the same contradiction. Hence $d<4/5$. A connected set in the closure containing two distinct points would give an interval of distances to one of them. Approximating points at spacing $2t$ in a short part of that interval by vertices within $t/4$ would give $d\ge1$.
+
+\paragraph{Scope and dependencies.}
+This proof uses the analytic arguments of \href{https://proofs.mino.mobi/seven/papers/p5/paper}{Paper 5} and \href{https://proofs.mino.mobi/seven/papers/p6/paper}{Paper 6}, and the triangle certificate of \href{https://proofs.mino.mobi/seven/papers/p7/paper}{Paper 7}. The angular convention originates in \href{https://proofs.mino.mobi/seven/papers/p2/paper}{Paper 2}. The earlier drafts and this extension require independent review. The arguments leave open both arbitrarily tight fold-backs and low packing exponents.
+% END BODY
+\end{document}
