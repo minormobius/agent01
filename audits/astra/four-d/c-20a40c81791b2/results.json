@@ -1,0 +1,120 @@
+{
+  "side_6": {
+    "vef": [
+      2175,
+      5183,
+      2936
+    ],
+    "right_inverse": 14532217682224886,
+    "squared_residual_ceiling_e180": 1,
+    "field_residual_ceiling_e180": 1,
+    "corner_floor_e18": 87833329834,
+    "sheet_grid_difference_ceiling_e20": 152426522,
+    "radius_one_strict": 617,
+    "eligible": 232,
+    "excluded": {
+      "2": 231,
+      "3": 1
+    },
+    "paper_minor_floor_e16": 135761469260,
+    "new_minor_floor_e16": 2460476046613,
+    "exceptions": {
+      "1": {
+        "motion": [
+          -541,
+          -203,
+          -534,
+          7926,
+          -4645,
+          8192
+        ],
+        "strict_floor_e12": 8708658311824,
+        "paper_floor_e12": 65820807783,
+        "no_translation_minor_floor_e16": 90182766179859,
+        "screw": {
+          "bounds": [
+            [
+              -8,
+              -5
+            ],
+            [
+              -4,
+              0
+            ],
+            [
+              -8,
+              -4
+            ],
+            [
+              90,
+              100
+            ],
+            [
+              -60,
+              -55
+            ]
+          ],
+          "min_cramer_abs_floor_e16": 1311762187885
+        }
+      }
+    }
+  },
+  "side_6b": {
+    "vef": [
+      2157,
+      5144,
+      2916
+    ],
+    "right_inverse": 609386160691138332,
+    "squared_residual_ceiling_e180": 1,
+    "field_residual_ceiling_e180": 1,
+    "corner_floor_e18": 84453369379,
+    "sheet_grid_difference_ceiling_e20": 6500422389,
+    "radius_one_strict": 617,
+    "eligible": 232,
+    "excluded": {
+      "2": 230,
+      "3": 2
+    },
+    "paper_minor_floor_e16": 231472826744,
+    "new_minor_floor_e16": 2533999422786,
+    "exceptions": {
+      "1": {
+        "motion": [
+          0,
+          0,
+          0,
+          5917,
+          -4923,
+          8192
+        ],
+        "strict_floor_e12": 23203357276239,
+        "paper_floor_e12": 38794802653,
+        "translation": [
+          5917,
+          -4923,
+          8192
+        ],
+        "translation_floor_e12": 23203357276239
+      },
+      "2": {
+        "motion": [
+          -243,
+          -420,
+          432,
+          4351,
+          -4438,
+          8192
+        ],
+        "strict_floor_e12": 22725538768443,
+        "paper_floor_e12": 382263838,
+        "translation": [
+          3428,
+          -4306,
+          8192
+        ],
+        "translation_floor_e12": 15436095702782
+      }
+    }
+  }
+}
