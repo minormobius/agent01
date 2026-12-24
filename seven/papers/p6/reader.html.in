@@ -53,7 +53,7 @@
 <p>The full three-dimensional existence question remains open. The <a href="checks.zip">review pack</a> includes the proof, referee questions, the two earlier papers it uses and the integer check for the local star bound. The new change-of-root and path arguments require mathematical review.</p></footer>
 </article>
 <aside class="meta" id="resources">
-<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><a href="https://github.com/minormobius/agent01/blob/3ddb2fd0474d02b5f6b67e751e9d0cbf86683958/audits/astra/four-d/c-79e99ed049cd1/README.md">Astra’s review</a><p>The review also gives a sharper cap.</p></section>
 <section><h2>Review files</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Review pack <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p6">Review notes</a></section>
 <section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/papers/p5/paper">Gaps at every distance</a><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p4/paper">Finite fold angles</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
 </aside>
