@@ -1,7 +1,9 @@
 through .259464694 at margin 0 normalized difference below -1e-9
 through .261165889 at margin .001 normalized difference below -1e-9
 Bernstein bound and all 15 interpolation inequalities verified
-value mismatches 0 worst 9.25e-15 gradient errors 0 worst 1.33e-06 outside 0
+Second rule verified for Bernstein bound and interval spacing
+F2
+value mismatches 0 worst 9.57e-15 gradient errors 0 worst 1.49e-06 outside 0
 0.259464695  0.000000000005  1362320 boxes
 0.261165890  0.001000000010  1376312 boxes
 0.261200000  0.001015000000  1282208 boxes
@@ -18,4 +20,10 @@ value mismatches 0 worst 9.25e-15 gradient errors 0 worst 1.33e-06 outside 0
 0.750000000  0.023000000000  1369366 boxes
 0.870000000  0.023000000000  1507498 boxes
 1.000000000  0.023000000000  1939126 boxes
-Verified all 16 endpoints, 22283346 boxes
+Verified 16 endpoints, 22283346 boxes
+Quarter
+value mismatches 0 worst 9.18e-15 gradient errors 0 worst 1.21e-06 outside 0
+0.250000000  0.000400000000  1542050 boxes
+0.255000000  0.000400000000  1442902 boxes
+0.260000000  0.000400000000  1389574 boxes
+Verified 3 endpoints, 4374526 boxes

@@ -11,7 +11,7 @@ parser.add_argument("--check", action="store_true")
 args = parser.parse_args()
 
 sources = [here / name for name in (
-    "README.md", "paper.tex", "paper.pdf", "paper.html", "check.py", "run.txt", "cert.cpp", "stress.cpp", "nodes.txt", "counts.txt",
+    "README.md", "paper.tex", "paper.pdf", "paper.html", "check.py", "run.txt", "cert.cpp", "stress.cpp", "nodes.txt", "counts.txt", "quarter.txt",
 )]
 for earlier in ("p6", "p7", "p8", "p10"):
     sources += [here.parent / earlier / name for name in ("paper.tex", "paper.pdf")]

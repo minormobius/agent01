@@ -187,6 +187,26 @@ for i, ((a, u), (b, v)) in enumerate(itertools.pairwise(nodes)):
     assert gap < 0 or gap**2 < 4 * left * right
 print("Bernstein bound and all 15 interpolation inequalities verified", flush=True)
 
+# Section 9. A separate formula, with its own endpoints and margin.
+quarter = [(Q(t), Q(".0004")) for t in (".250", ".255", ".260")]
+for rho in (0, 1):
+    coeff = [
+        0,
+        Q("1.013") * rho,
+        0,
+        Q(".100") - Q("1.107") * rho,
+        Q("1.557"),
+        0,
+        -Q(".705"),
+    ]
+    for j in range(7):
+        c = sum(coeff[k] * Q(comb(j, k), comb(6, k)) for k in range(j + 1))
+        assert 0 <= c <= Q(".952")
+assert quarter[0][0] == Q(1, 4) and quarter[-1][0] > nodes[0][0]
+for (a, u), (b, v) in itertools.pairwise(quarter):
+    assert a < b and Q("2.27") * (b / a - 1) ** 2 < 4 * min(u, v)
+print("Second rule verified for Bernstein bound and interval spacing", flush=True)
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--rational-only", action="store_true", help="Skip the endpoint search"
@@ -209,27 +229,36 @@ with tempfile.TemporaryDirectory() as tmp:
             check=True,
         )
 
-    if args.stress:
-        build("stress.cpp")
-        subprocess.run([str(binary)], check=True)
-    build("cert.cpp")
-    reference = (here / "counts.txt").read_text().splitlines()
-    count = 0
-    for i, (s, m) in enumerate(nodes):
-        x, y = s * 10**9, m * 10**12
-        assert x.denominator == y.denominator == 1
-        line = subprocess.check_output([str(binary), str(x), str(y)], text=True).strip()
-        a, b, n, *charts = map(int, line.split())
-        assert (
-            (a, b) == (x, y)
-            and len(charts) == 16
-            and min(charts) > 0
-            and sum(charts) == n
-        )
-        if line != reference[i]:
-            print(
-                "Subdivision counts differ from the recorded run. Check compiler and platform."
+    for label, pairs, reference_file in [
+        ("F2", nodes, "counts.txt"),
+        ("Quarter", quarter, "quarter.txt"),
+    ]:
+        if label == "Quarter":
+            flags.append("-DQUARTER")
+        print(label, flush=True)
+        if args.stress:
+            build("stress.cpp")
+            subprocess.run([str(binary)], check=True)
+        build("cert.cpp")
+        reference = (here / reference_file).read_text().splitlines()
+        count = 0
+        for i, (s, m) in enumerate(pairs):
+            x, y = s * 10**9, m * 10**12
+            assert x.denominator == y.denominator == 1
+            line = subprocess.check_output(
+                [str(binary), str(x), str(y)], text=True
+            ).strip()
+            a, b, n, *charts = map(int, line.split())
+            assert (
+                (a, b) == (x, y)
+                and len(charts) == 16
+                and min(charts) > 0
+                and sum(charts) == n
             )
-        print(f"{a / 10**9:.9f}  {b / 10**12:.12f}  {n} boxes", flush=True)
-        count += n
-    print("Verified all 16 endpoints,", count, "boxes")
+            if line != reference[i]:
+                print(
+                    "Subdivision counts differ from the recorded run. Check compiler and platform."
+                )
+            print(f"{a / 10**9:.9f}  {b / 10**12:.12f}  {n} boxes", flush=True)
+            count += n
+        print("Verified", len(pairs), "endpoints,", count, "boxes")

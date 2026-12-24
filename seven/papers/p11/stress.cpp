@@ -26,8 +26,13 @@ double raw(Box b, int mask, int sig, double s, int relax = 0, I *lows = nullptr)
     if (i == 1 && (relax & 4))
       v = -sig * lows[2].l;
     double lo = min(R[i], R[j]), rho = lo / max(R[i], R[j]), x = h * abs(t[i]) / lo;
+#ifdef QUARTER
+    double F = 1.013 * x * rho + .100 * pow(x, 3) - 1.107 * pow(x, 3) * rho + 1.557 * pow(x, 4) -
+               .705 * pow(x, 6);
+#else
     double F =
         .91 * x * rho + .732 * pow(x, 3) - pow(x, 3) * rho + .594 * pow(x, 4) - .352 * pow(x, 6);
+#endif
     val += pow(R[i] / h, s) * (p - threshold.mid()) - copysign(F, t[i]) * pow(lo / h, s) * (u - v);
   }
   return val;
@@ -39,7 +44,7 @@ int main() {
   int ng = 0, nv = 0, nb = 0;
   for (int k = 0; k < 80000; k++) {
     int mask = k % 8, sig = k % 16 < 8 ? 1 : -1;
-    double s = .259 + U(rng) * .741;
+    double s = .25 + U(rng) * .75;
     S = cn(s);
     threshold = cn(2 * pi / 7 + .001);
     Box p = {U(rng), 2 * U(rng) - 1, U(rng), U(rng), U(rng)};

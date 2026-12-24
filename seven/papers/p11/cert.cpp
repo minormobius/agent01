@@ -154,6 +154,12 @@ template <bool deriv> inline C corner(I w, I h, bool high, bool relax) {
   }
   return f;
 }
+// Coefficients of x*rho, x^3, -x^3*rho, x^4, -x^6.
+#ifdef QUARTER
+constexpr double A1 = 1.013, A3 = .100, B3 = 1.107, A4 = 1.557, A6 = .705;
+#else
+constexpr double A1 = .91, A3 = .732, B3 = 1., A4 = .594, A6 = .352;
+#endif
 struct K {
   I val, j, k, v;
 };
@@ -164,14 +170,14 @@ template <bool grad, bool V> inline K edge(I a, I b, I z) {
   I X = inv(pw(x, S));
   I u = V ? ab(z) * x : x;
   I u2 = sq(u);
-  I F = z * ((cn(.91) - u2) * y + x * u2 * (cn(.732) + u * (cn(.594) - cn(.352) * u2)));
+  I F = z * ((cn(A1) - cn(B3) * u2) * y + x * u2 * (cn(A3) + u * (cn(A4) - cn(A6) * u2)));
   K f{};
   f.val = intersect(F * X, I(-.97400000001, .97400000001) * X);
   if constexpr (grad) {
     I dx = X * z *
-           (u2 * ((3 - S) * cn(.732) + u * ((4 - S) * cn(.594) - (6 - S) * cn(.352) * u2)) -
-            (S * cn(.91) + (2 - S) * u2) * intersect(y * inv(x), I(0, 1)));
-    I dy = X * z * (cn(.91) - u2);
+           (u2 * ((3 - S) * cn(A3) + u * ((4 - S) * cn(A4) - (6 - S) * cn(A6) * u2)) -
+            (S * cn(A1) + (2 - S) * cn(B3) * u2) * intersect(y * inv(x), I(0, 1)));
+    I dy = X * z * (cn(A1) - cn(B3) * u2);
     if (a.l > b.h) {
       f.j = dx;
       f.k = dy;
@@ -181,7 +187,8 @@ template <bool grad, bool V> inline K edge(I a, I b, I z) {
     } else
       f.j = f.k = hull(dx, dy);
     if constexpr (V)
-      f.v = X * ((cn(.91) - 3 * u2) * y + x * u2 * (cn(2.196) + u * (cn(2.376) - cn(2.112) * u2)));
+      f.v = X * ((cn(A1) - cn(3 * B3) * u2) * y +
+                 x * u2 * (cn(3 * A3) + u * (cn(4 * A4) - cn(6 * A6) * u2)));
   }
   return f;
 }

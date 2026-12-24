@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-We obtain a computer-assisted bound $d<0.259464695$ on the uniform local upper box dimension of the vertices of an injective equilateral seven-around sheet in three dimensions, assuming folds stay uniformly away from complete reversal. We certify a single face inequality using a five-term rule due to Claude. Sorting edge projections gives rectangular coordinates. A differential identity removes a singularity at a polar ray. Exact counterexamples and positive interval bounds locate two thresholds of this particular rule to within $10^{-9}$. The geometric deduction uses the earlier change-of-root and angular arguments. The existence question remains open.
+We obtain a computer-assisted bound $d<1/4$ on the uniform local upper box dimension of the vertices of an injective equilateral seven-around sheet in three dimensions, assuming folds stay uniformly away from complete reversal. We certify a face inequality using a five-term rule due to Claude, then change the coefficients to reach a quarter. Sorting edge projections gives rectangular coordinates. A differential identity removes a singularity at a polar ray. Exact counterexamples and positive interval bounds locate two thresholds of this particular rule to within $10^{-9}$. The geometric deduction uses the earlier change-of-root and angular arguments. The existence question remains open.
 \end{abstract}
 
 \secname{A bound and two thresholds}
@@ -42,7 +42,7 @@ Consider the oriented simply connected triangular tiling with seven triangles at
 If every signed fold $\theta$ satisfies $|\theta|\le \pi-\delta$ for one fixed $\delta>0$, then $d<0.259464695$.
 \end{theorem}
 
-This is a research draft for independent audit. We give the computational part separately. On a cyclically oriented triangle take three velocities $V_i$ with nonnegative normal components $q_i$ and the same projection at both ends of each unit edge $e_i$ directed from $i$ to $i+1$. Put $R_i=|V_i|$ and $p_i=e_i\cdot V_i$. A face is nonstationary if some $R_i>0$. Let $\phi_i$ denote the angle between the outgoing rays projected perpendicular to $V_i$. Write $\alpha=2\pi/7$.
+Section 9 strengthens this to $d<1/4$ with a second rule. This is a research draft for independent audit. We give the computational part separately. On a cyclically oriented triangle take three velocities $V_i$ with nonnegative normal components $q_i$ and the same projection at both ends of each unit edge $e_i$ directed from $i$ to $i+1$. Put $R_i=|V_i|$ and $p_i=e_i\cdot V_i$. A face is nonstationary if some $R_i>0$. Let $\phi_i$ denote the angle between the outgoing rays projected perpendicular to $V_i$. Write $\alpha=2\pi/7$.
 
 At the two ends of an edge let $D_i$ be the inclination at the initial end minus the inclination at the final end, each measured using the inward unit perpendicular $n\times e_i$ in the face. For velocity $V$ the inclination is $\operatorname{atan2}((n\times e_i)\cdot V,n\cdot V)$. Section 3 specifies the free choices when a velocity is parallel to an edge. Contributions at zero speed vanish.
 
@@ -256,6 +256,41 @@ The product on each ray reverses sign on exchanging its ends, is homogeneous of 
 
 Let $N$ count moving corners on the face. Apply the three cyclic changes of flag to the bounded test $H_o(F)/N$ as in \href{https://proofs.mino.mobi/seven/papers/p7/paper}{Paper 7}. The inverse indicators sum to $N$, so homogeneity gives $\mathbb E[G_d/N]=\mathbb E H_o(F)$. Integrability follows from the speed moment bound. The left side is strictly positive by Theorem 2. This contradiction proves Theorem 1.
 
-The result leaves open all smaller packing exponents as well as placements with folds arbitrarily close to complete reversal. The negative examples constrain this formula even when no sheet is assumed.
+\secname{Below the original cutoff}
+
+Theorem 2 limits the first formula. We can change the weights without changing the angle identity or the transport argument. In a search at $s=1/4$ we alternated numerical minimization over faces with linear optimization of the five coefficients against the resulting examples. The search supplied the following candidate, with exact decimal coefficients.
+\[
+      F_*(x,\rho)=1.013x\rho+0.100x^3-1.107x^3\rho+1.557x^4-0.705x^6 .
+\]
+
+\begin{corollary}
+Under the assumptions of Theorem 1 the packing exponent satisfies $d<1/4$.
+\end{corollary}
+
+\begin{proof}
+For $F_*$ the same degree-six Bernstein test at $\rho=0,1$ gives $0\le F_*\le0.952$. In Lemma 4 the linear term in the slower-speed derivative becomes $1.013s x\rho$. The remaining terms still have absolute sum at most $20x^3$, since
+\[
+ 3(0.100)+2(1.107)+4(1.557)+6(0.705)<20 .
+\]
+At the faster end use $|1.013-1.107x^2|\le1.013$. The bound $2A$ remains valid in either case.
+
+In Section 2 replace the expression for $J_v$ by
+\[
+ vX^{-s}\left[(1.013-1.107u^2)Y+
+        Xu^2(0.100+1.557u-0.705u^3)\right].
+\]
+Only the coefficients and their derivative multiples change in the box verifier. This second run checks margin $0.0004$ on every nonstationary face at each exponent below.
+\[
+ \begin{array}{c|r}
+ s&\text{boxes}\\ \hline
+ 0.250&1\,542\,050\\
+ 0.255&1\,442\,902\\
+ 0.260&1\,389\,574
+ \end{array}
+\]
+To deduce strict positivity, use the chord estimate of Section 6 with target zero. Each relative step is at most $0.02$ and $2.27(0.02)^2<4(0.0004)$. Therefore $F_*$ gives a positive test throughout $[0.25,0.26]$. This overlaps the first formula's certified interval. At each exponent use a single formula for the whole sheet. The expectation argument of Section 8 gives the contradiction for every $d\in[1/4,1]$.
+\end{proof}
+
+We have not located the threshold of the second formula. The lower examples in Theorem 2 concern $F$ alone. The unrestricted existence question and the range $0\le d<1/4$ remain open.
 % END BODY
 \end{document}

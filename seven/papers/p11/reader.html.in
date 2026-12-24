@@ -34,7 +34,7 @@
 <div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-24">24 December 2026</time></div>
 </header>
 <p class="abstract"><strong>Abstract.</strong> @ABSTRACT@</p>
-<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s6">Interval search</a><a href="#resources">Review files</a></nav>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s9">The quarter bound</a><a href="#resources">Review files</a></nav>
 @PANEL@
 <div class="body" id="paper">@BODY@</div>
 <footer><h3>Review materials</h3>

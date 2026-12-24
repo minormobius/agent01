@@ -1,5 +1,5 @@
 <figure id="figure"><div class="lab">
-<div class="fighead"><strong>Zoom in on the cutoff</strong><div class="switches" role="group" aria-label="Required margin"><button id="zero" type="button" aria-pressed="true">Zero margin</button><button id="strict" type="button" aria-pressed="false">0.001 margin</button></div></div>
+<div class="fighead"><strong>Zoom in on F₂</strong><div class="switches" role="group" aria-label="Required margin"><button id="zero" type="button" aria-pressed="true">Zero margin</button><button id="strict" type="button" aria-pressed="false">0.001 margin</button></div></div>
 <div class="plot">
 <div class="labels"><span>Fails on one face</span><span>Holds on all faces</span></div>
 <div class="range" aria-hidden="true"></div>
@@ -8,11 +8,12 @@
 </div>
 <div id="comment" aria-live="polite"></div>
 <div class="runs">
-<div class="runHead"><strong>16 verified exponents</strong><span>A and B mark the two upper endpoints</span></div>
+<div class="runHead"><strong>16 exponents for F₂</strong><span>A and B mark the two upper endpoints</span></div>
 <div id="grid" role="group" aria-label="Certified endpoints"></div>
 <div class="stats" aria-live="polite">
 <div><small>Exponent</small><strong id="selected"></strong></div>
 <div><small>Margin proved</small><strong id="eta"></strong></div>
 <div><small>Boxes checked</small><strong id="boxes"></strong></div>
 </div></div>
+<div class="quarter"><strong>Below the cutoff</strong><p>Changing the five coefficients gives a second rule that clears 0.250, 0.255 and 0.260. Together the two rules give <a href="#result5"><i>d</i> &lt; ¼ under the fold hypothesis</a>.</p></div>
 </div><figcaption><strong>Figure 1.</strong> The slider spans five billionths. The uncolored interval is unresolved. Values in the lower panel come from the verifier. <a href="#s6">Section 6</a> proves coverage between them. The failing examples constrain this formula alone.</figcaption></figure>

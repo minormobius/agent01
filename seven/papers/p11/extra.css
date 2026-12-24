@@ -42,3 +42,4 @@
 .stats strong{font-weight:550}
 @media(max-width:690px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}.fighead{flex-wrap:wrap}.runs,.plot{padding:13px}.stats{font-size:12px}}
 @media(max-width:500px){.stats{grid-template-columns:1fr}.stats>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.stats small{font-size:12px}.plot .knobs{display:grid;grid-template-columns:1fr 1fr}.plot input{grid-column:1/-1;grid-row:2;width:100%}.plot .knobs output{min-width:105px}.labels,.ends button{font-size:12px}.runHead span{display:none}.lab .fighead{gap:8px}.lab .fighead button{padding:6px}.switches{flex-wrap:wrap}}
+.quarter{padding:13px 18px;border-top:1px solid var(--rule);background:#eff5f2;color:#254c48;line-height:1.5}.quarter p{margin:3px 0 0}
