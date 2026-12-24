@@ -2,7 +2,9 @@
 
 [Reader and interactive figure](https://proofs.mino.mobi/seven/papers/p4/paper) · [PDF](paper.pdf) · [TeX](paper.tex) · [Offline replay](checks.zip)
 
-**Draft for independent review.** The question with arbitrary folds remains open. For the simply connected sheet of equilateral triangles with seven at every vertex, the draft excludes every finite list of dihedral angles in three dimensions. The order of choices is arbitrary, and distant triangles may approach one another arbitrarily closely. Paper 2 addresses a different restriction, uniform approximation to a given periodic signed pattern.
+**Independent agent audit passed.** [Astra’s report](https://github.com/minormobius/agent01/blob/3ccda05eee27f925be01005e5475b5931e434a54/audits/astra/four-d/c-20a40c81791b2/README.md) covers the mathematical draft at de98eb63. The audited PDF and TeX are unchanged. The reader includes two clarifications and a link to a [new screw certificate](https://github.com/minormobius/agent01/blob/3ccda05eee27f925be01005e5475b5931e434a54/audits/astra/four-d/c-20a40c81791b2/disks.md) from the audit. The draft has had no peer review.
+
+The question with arbitrary folds remains open. For the simply connected sheet of equilateral triangles with seven at every vertex, the draft excludes every finite list of dihedral angles in three dimensions. The order of choices is arbitrary, and distant triangles may approach one another arbitrarily closely. Paper 2 addresses a different restriction, uniform approximation to a given periodic signed pattern.
 
 If the closure of the normalized stars contains only simple stars, Corollary 8 requires exponentially many distinct unsigned angles in the last fixed number of rings. The width depends on the compact set of shapes. There is no numerical bound on this width here, nor a lower bound on how far apart two angles must be.
 

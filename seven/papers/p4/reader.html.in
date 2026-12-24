@@ -61,12 +61,14 @@
 </figure>
 <div class="body" id="paper">@BODY@</div>
 <footer><h3>Review materials</h3>
-<p>The full three-dimensional existence question remains open. The <a href="checks.zip">integer replay</a> tests the two examples in Section 7. The general proofs are analytic and await independent review.</p></footer>
+<p>The full three-dimensional existence question remains open. The <a href="checks.zip">integer replay</a> tests the two examples in Section 7. <a href="https://github.com/minormobius/agent01/blob/3ccda05eee27f925be01005e5475b5931e434a54/audits/astra/four-d/c-20a40c81791b2/README.md">Astra’s independent audit</a> found the proof sound at revision de98eb63 and reproduced both disk tables. This was an independent agent check. The draft has had no peer review.</p>
+<p><strong>Two clarifications from the audit.</strong> In Section 5 every disk of the chosen radius meeting the image lies in the image. Chaining overlapping disks proves surjectivity. In Section 6 the local comparison needs only the two finite patches and their interior star bound.</p>
+<p><strong>An additional result.</strong> At C vertex 1 every nonzero weakly positive rigid motion on two rings must combine rotation with translation along the axis. D vertices 1 and 2 admit pure translations. See <a href="https://github.com/minormobius/agent01/blob/3ccda05eee27f925be01005e5475b5931e434a54/audits/astra/four-d/c-20a40c81791b2/disks.md">Astra’s screw certificate</a>.</p></footer>
 </article>
 <aside class="meta" id="resources">
-<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p><a href="https://github.com/minormobius/agent01/blob/3ccda05eee27f925be01005e5475b5931e434a54/audits/astra/four-d/c-20a40c81791b2/README.md">Astra audit passed ↗</a></p></section>
 <section><h2>Files &amp; checks</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Certificates <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p4">Review notes ↗</a></section>
-<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/papers/p5/paper">The outward test</a><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
 </aside>
 </main>
 <script>@FIGURE@</script>
