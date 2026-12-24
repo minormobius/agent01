@@ -452,6 +452,8 @@ ten powers of ten, too much for a solver that looks for one, so "none found" is 
 `side_6.json`: edges to 6.7e-16, the velocity's equations to 1.1e-15, margin 0.055, no crossing, closest approach of parts that share no corner 0.0089.
 Three checks that share little code agree: `side.py check`, `check.mjs`, and a separate test of every pair of triangles, shared corners included.
 Floating point: not yet an exact certificate like those in Codex's frames.
+`side_6b.json` is the same six rings stopped sooner: margin 0.019, closest approach 0.022. Widening `side_6.json` to one side had cost it that clearance
+(`side.py` now refuses the trade), so 6b is the better start for bridges or a seventh ring.
 
 - **Locks near one corner do not settle it.** If every disk of some size were locked for local reasons, there would be no endless sheet.
   With crossings allowed the grower shows no sign of jamming, so an obstruction has to come from distant parts of the sheet getting in each other's way.
@@ -460,7 +462,7 @@ Floating point: not yet an exact certificate like those in Codex's frames.
   (the margin already keeps every star embedded). From the same point it went on to 99.8% and jammed with a margin of 0.0003; started again from
   five rings with the new rule, it finished.
 - **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner, and
-  in the finished sixth by about 80,000. The rings grow only 2.6 times. Whether that is the sheet or the way it was grown is open.
+  in the finished sixth by about 65,000 in `side_6.json` and 10,000 in `side_6b.json`. The rings grow only 2.6 times. Whether that is the sheet or the way it was grown is open.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
   0.00019, though it also carries most of a sixth ring and 69 loops. `HANDOFF-3D.md` offers them ours as a place to start.
 - **What the sixth layer means.** It is a full disk with no holes, a layer deeper than any other that can still move at its centre. It is not

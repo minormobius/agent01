@@ -223,6 +223,7 @@ def grow(a):
             for _ in range(a.widen):
                 if best >= .98 * a.cap or time.time() > end: break
                 y, m = step(M, x, U, one, nil, rho, a.cap, best, a.gap)
+                if y and a.gap and gap_of(M, y[0]) < min(.9 * a.gap, gap_of(M, x)): y = None   # room to one side is not worth the clearance
                 if y is None or m < best * 1.003:
                     rho /= 3
                     if rho < 2e-3: break

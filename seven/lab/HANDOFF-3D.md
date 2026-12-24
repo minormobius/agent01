@@ -31,7 +31,7 @@ move by more than a quarter of an edge. Starting again from a roomy disk may be 
 
 **Since then (04:10 UTC).** Your 31 and 33 bridges check out in our own code: disks unmoved, margin and gap as you state. And a plain disk now has
 **all of ring six**: [`sheets/side_6.json`](sheets/side_6.json), 2,240 triangles, no holes, margin 0.055, closest approach 0.0089, floating point. It started from the same
-seed as `side_5.json`. What helped was letting parts one step apart come much closer than distant ones (`NEAR` in `side.py`): sharp folds
+seed as `side_5.json`. Better for bridges: [`side_6b.json`](sheets/side_6b.json), the same rings with closest approach 0.022 and margin 0.019. What helped was letting parts one step apart come much closer than distant ones (`NEAR` in `side.py`): sharp folds
 were the bottleneck, not distant contacts. Bridges on it would give a frame with six full rings. An exact correction would be welcome too. We are on ring seven.
 
 **The format.** `P` corners, `T` faces in the order of `disk.py` (yours is a different labelling), `U` unit velocity directions, `logU` the natural logs of the
