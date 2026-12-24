@@ -469,7 +469,8 @@ Floating point: not yet an exact certificate like those in Codex's frames.
   With the angle at every corner made to rise steadily, four starts of four finished five rings, in 65 to 82 seconds each. The seventh ring over `side_6b.json` has begun to grow, very slowly.
 - **What was stalling deep rings: the clean-up, not the step.** After each planned step the edges are brought back to exact length by the smallest correction. On the seventh ring 86 of 97 failed steps came from there: the step itself
   kept every margin above 0.04, and the correction took one to -0.21. A new rim triangle is only 0.03 tall, so repairing one short edge can turn it right over. `settle_kept` now holds any margin about to fall as one more equation;
-  on the same step it ends at +0.030, in 1.7 seconds. From one fresh start (seed 33) the new tool had grown 34% of a sixth ring in three minutes; the old one, from the same start, 0.25%.
+  on the same step it ends at +0.030, in 1.7 seconds. The gain is at the start of a ring, where new triangles are thinnest.
+  From one fresh start (seed 33) the new tool had grown 34% of a sixth ring after three minutes and the old one 0.25%, but the old one then caught up: after about 17 minutes they stood at 97% and 89%. What still fails now is mostly clearance.
 - **Where the sixth ring squeezes.** From 65% to 85% grown the margin falls from near 0.1 to under 0.001. Two disks were stuck there at 4 and 12 corners of 1,600: a local snag, and contacts
   play no part in it. Relaxing at a fixed size, before room runs out, took one from 0.0008 back to 0.030 and it grew on; the other (seed 9, 83.6%) stays stuck. A third disk at 98.7% was tight at
   634 corners in every ring. So both kinds of squeeze occur, and which one wins at depth is open.

@@ -1,6 +1,6 @@
 {
- "run": "out-5",
- "why": "Two questions about endless sheets in ordinary space. (1) A clean seventh ring: side.py grows sheets with no crossing that can still be pushed to one side; six full rings are done, and the seventh stalled because restoring exact edge lengths after each step turned thin new triangles over. That clean-up now holds the margins, and a sixth ring grows many times faster. near: eight new starts, out to eight rings. (2) Must the gap to the next layer grow outward? seven/lab/OUTWARD.md, outward.py, out to six steps: four starts at s = 1, four at s = 1/2, four from the best patches at five steps. Replaces out-1 to out-4, which never started. The two four-dimensional chains go on beside them.",
+ "run": "out-6",
+ "why": "Two questions about endless sheets in ordinary space. (1) A clean seventh ring: side.py grows sheets with no crossing that can still be pushed to one side; six full rings are done, and the seventh stalled because restoring exact edge lengths after each step turned thin new triangles over. That clean-up now holds the margins, which gets a new ring through its hard start much faster. near: eight new starts, out to eight rings. (2) Must the gap to the next layer grow outward? seven/lab/OUTWARD.md, outward.py, out to six steps: four starts at s = 1, four at s = 1/2, four from the best patches at five steps. Replaces out-1 to out-5, which never started. The two four-dimensional chains go on beside them.",
  "minutes": 330,
  "groups": [
   {
