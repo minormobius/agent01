@@ -1,8 +1,34 @@
 {
- "run": "four-15",
- "why": "Four dimensions, fifteenth queue. Round four-14: the chains held at 0.5 and at 0.55 finished nine layers. On the tenth layer, seed 2's chain, now capped at 0.25 over a nine-layer sheet 0.356 apart, went from 20% to 52% with about 500,000 contacts; the control, capped at 0.25 over a sheet that is itself 0.249 apart, went from 21% to 25% with 820,000 to 850,000. So a tenth layer is cheaper over a sheet wider than the cap. Seed 2 goes on; the control is set aside (its checkpoint stays on seven-data); and a tenth layer is started over the widest nine-layer sheet (0.55), capped at 0.35.",
+ "run": "side-1",
+ "why": "Three dimensions, first queue, next to the two four-dimensional chains, which go on from four-15 with the same flags. side.py grows sheets in ordinary space that can still be pushed to one side without stretching, which every large piece of an endless sheet must allow. Here two random starts reached five full layers with no crossing in about a minute and a half each. Can a sixth be finished, and does it jam at some depth? near: gap held at 0.05. slim: gap 0.02 and half the margin. free: distant parts may cross (the easier question).",
  "minutes": 330,
  "groups": [
+  {
+   "name": "near",
+   "cmds": [
+    "python seven/lab/side.py grow --upto 8 --seed 4 --gap 0.05 --cap 0.1 --minutes 310 --out side/near4",
+    "python seven/lab/side.py grow --upto 8 --seed 5 --gap 0.05 --cap 0.1 --minutes 310 --out side/near5",
+    "python seven/lab/side.py grow --upto 8 --seed 6 --gap 0.05 --cap 0.1 --minutes 310 --out side/near6",
+    "python seven/lab/side.py grow --upto 8 --seed 7 --gap 0.05 --cap 0.1 --minutes 310 --out side/near7"
+   ]
+  },
+  {
+   "name": "slim",
+   "cmds": [
+    "python seven/lab/side.py grow --upto 8 --seed 11 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim11",
+    "python seven/lab/side.py grow --upto 8 --seed 12 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim12",
+    "python seven/lab/side.py grow --upto 8 --seed 13 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim13",
+    "python seven/lab/side.py grow --upto 8 --seed 14 --gap 0.02 --cap 0.05 --minutes 310 --out side/slim14"
+   ]
+  },
+  {
+   "name": "free",
+   "cmds": [
+    "python seven/lab/side.py grow --upto 8 --seed 1 --gap 0 --cap 0.1 --minutes 310 --out side/free1",
+    "python seven/lab/side.py grow --upto 8 --seed 2 --gap 0 --cap 0.1 --minutes 310 --out side/free2",
+    "python seven/lab/side.py grow --upto 8 --seed 3 --gap 0 --cap 0.1 --minutes 310 --out side/free3"
+   ]
+  },
   {
    "name": "ten-b",
    "cmds": [

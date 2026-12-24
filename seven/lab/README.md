@@ -429,3 +429,33 @@ python3 circle.py plain --even --K 64 --K0 8 --eps 0.2 --galerkin --s 3 --out E.
 python3 circle.py plain --start E.npz --K 128 --galerkin --s 3 --out E2.npz              # go on from a stored solution
 python3 circle.py plain --load sheets/circle_plain_128.npz --layers 10 --angle 1.1 --polish --sheet out.json   # an exactly unit sheet
 ```
+
+## Three dimensions again: sheets that can be pushed to one side
+
+An endless sheet in ordinary space runs out of room, so large pieces of it lie almost flat against other pieces. Scale up the
+difference of two such pieces and what is left is a velocity at every corner that stretches no edge, to first order, and points to one
+side of every triangle. A patch with no such velocity is *locked*: two copies of it cannot lie close together without
+meeting (the argument is Codex's, `THREE.md` section 3 on `claude/seven-three-codex`, audited by Astra). So the size of a disk is
+the wrong score. What counts is how many full layers a disk can have and not be locked.
+
+| Sheet | Full layers it can have and still be pushed |
+| --- | --- |
+| `grown_7.json`, and Codex's 13,266 triangles | 2 (locked at 3) |
+| `grown_5.json`, `grown_7b.json`, `unzipped_3.json`, `unzipped_4.json` | locked at 3 (2 not tried) |
+| Codex's repeating frame (`claude/seven-frame-refit`) | 5, and most of the sixth |
+| `side.py`, from a random corner, distant parts allowed to cross | 5 from each of three starts in under a minute, the sixth 98% grown on one |
+| `side.py`, no crossings, gap held at 0.05 | 5, from two starts in about a minute and a half each |
+
+The first three rows are linear programmes in floating point (tolerance 1e-7), not proofs. The last row passes `side.py check` and
+`check.mjs`: 847 triangles, no crossing, gap 0.053 and 0.050, and every triangle at least 0.098 (as the sine of the angle) on the right side of the
+velocity.
+
+- **Locks near one corner do not settle it.** If every disk of some size were locked for local reasons, there would be no endless sheet.
+  With crossings allowed the grower shows no sign of jamming, so an obstruction has to come from distant parts of the sheet getting in each other's way.
+- **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner. The rings grow only 2.6 times.
+- **What a sixth layer would mean.** It would be a full disk with no holes, a layer deeper than the frame's. It would not
+  be an endless sheet: that also needs the disks to join up, and a finite frame without holes is impossible
+  (`audit3d/README.md`, E3, not audited yet).
+
+    python3 side.py grow --upto 6 --seed 4 --gap 0.05 --out side/s4
+    python3 side.py check ../../tmp/side/s4-0/side_5.json
