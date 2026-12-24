@@ -42,6 +42,22 @@ nav{gap:6px}#room{margin-left:12px}
  #active{width:100%;margin:3px 0}
  header .eyebrow,.divider{display:none}
 }
+
+nav button{padding:8px 10px}
+#fits,.choose{display:flex;gap:6px}
+#spanControls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#spanControls p{flex:1;min-width:240px;margin-left:8px}
+#spanControls select{max-width:60vw}
+@media(max-width:1080px){
+ #fits,#room{margin-left:0}.choose{margin-left:0}
+ nav{display:flex;flex-wrap:wrap}
+}
+@media(max-width:740px){
+ nav>button{flex:1}nav button{font-size:.83rem;padding:7px 4px}
+ #fits,.choose{width:100%}
+ #fits button,.choose button{flex:1}
+ #spanControls p{margin-left:0}
+}
 </style></head><body>
 <header>@LOGO@<a class="bridges" href="bridges.html">Bridges</a><a id="notes" href="https://proofs.mino.mobi/seven/frame/">1094</a></div></header>
 <main class="wrap">
@@ -53,8 +69,8 @@ nav{gap:6px}#room{margin-left:12px}
 <div class="track"><div id="fill"></div></div></div></div>
 <nav aria-label="Choose a disk and detail">
 <button id="a">Disk A · 31 bridges</button><button id="b">Disk B · 33 bridges</button>
-<button id="room">Full margin</button><button id="reach">More faces</button>
-<div class="choose"><button id="gap">Closest pair</button><button id="fan">Inspect a fan</button></div></nav>
+<div id="fits"><button id="room">Full margin</button><button id="reach">Full gap</button><button id="front">Frontier</button></div>
+<div class="choose"><button id="gap">Closest pair</button><button id="fan">Rim fan</button><button id="motion">Required moves</button></div></nav>
 <section id="frames" aria-label="Linked three-dimensional views">
 <figure><figcaption><span id="whole"></span><span id="size"></span></figcaption>
 <canvas tabindex="0" id="mesh" aria-label="Whole frame. Tap a rim face to inspect it."></canvas>
@@ -63,6 +79,9 @@ nav{gap:6px}#room{margin-left:12px}
 <canvas tabindex="0" id="oldmesh" aria-label="Selected pair of disjoint parts or triangles at a rim vertex"></canvas>
 <output id="ends"></output></figure>
 </section>
+<div id="spanControls" hidden>
+<button id="prevPair" aria-label="Previous forced move">←</button><select id="pair" aria-label="Disjoint vertex pair"></select><button id="nextPair" aria-label="Next forced move">→</button>
+<p id="reason"></p></div>
 <div id="legend"><span><i style="background:#849fb8"></i>Five-ring disk</span><span><i style="background:#138f82"></i>Bridges</span><span><i style="background:#ee792c"></i>New triangles</span><span><i style="background:#873a74"></i>Selected</span></div>
 <div class="tools"><button id="disk">Disk</button><button id="links">Bridges</button>
 <button id="addedFaces">New triangles</button><button id="labels">Labels</button><button id="reset">Reset view</button>
@@ -71,21 +90,21 @@ nav{gap:6px}#room{margin-left:12px}
 <div>Gap before<b id="before"></b></div><div>Gap after<b id="after"></b></div>
 <div>Normal margin<b id="normal"></b></div><div>Closed fans on rim<b id="closed"></b></div></div>
 <article><div><h2 id="gain"></h2><p id="change"></p></div>
-<div><p id="bound"></p><p>Each fit preserves the starting gap. The gap is measured between parts with no shared vertex. Each edge has length one. The margin is the smallest dot product between a unit face normal and the direction of motion at a corner.</p></div></article>
+<div><p id="bound"></p><p>The gap is measured between parts with no shared vertex. Each edge has length one. The margin is the smallest dot product between a unit face normal and the direction of motion at a corner.</p></div></article>
 <section id="rim"><h2>Walk the fifth rim</h2>
 <p>Follow the 385 vertices in boundary order, reading across each row. The number in each square counts triangles at that vertex. Seven closes a fan. Pick a square or tap a rim face in the full view.</p>
-<div id="key"><span>Seven</span><span>One short</span><span>Two or more short</span><span style="border-bottom:3px solid #ed792c">More triangles here than in the other fit</span></div>
+<div id="key"><span>Seven</span><span>One short</span><span>Two or more short</span><span style="border-bottom:3px solid #ed792c"><b id="compared"></b></span></div>
 <div id="map" aria-label="Triangles around each vertex"></div>
 <div id="tools"><div id="step"><button id="prev" aria-label="Previous vertex">←</button>
 <select id="site" aria-label="Rim vertex"></select><button id="next" aria-label="Next vertex">→</button></div>
 <button id="missing">Next open fan</button><button id="zoom">See in 3D ↑</button>
 <span id="active"></span></div></section>
-<footer><p>Both fits retain the original gap. Full margin also preserves the starting normal margin. More faces allows a smaller margin and can close different fans. Each bridge already contributed four sixth-ring faces. Its middle lies outside the six-ring target. The positions and motions were free to change during growth. Both frames still have boundary. The infinite three-dimensional problem remains open.</p>
+<footer><p>Full margin preserves both original bounds. Full gap keeps the original clearance with a smaller normal margin. Frontier shows the most faces reached on each disk. The three fits can close different fans. Each bridge already contributed four sixth-ring faces. Its middle lies outside the six-ring target. The positions and motions were free to change during growth. Both frames still have boundary. The infinite three-dimensional problem remains open.</p>
 <a href="bridges.html">Inspect the starting bridges</a> · <a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/bridges/six">Proof notes and integer checks</a></footer>
 </main><script>
 const data=@SCENES@
 @RENDER@
-let reach=false,name,s,selected,mode,overview,detail,indices,annotations,counts,lines=[]
+let fit=2,move=0,name,s,selected,mode,overview,detail,indices,annotations,counts,lines=[]
 const layers=[true,true,true],buttons=['disk','links','addedFaces']
 let labels=true
 const fmt=n=>n.toLocaleString('en-US'),dec=n=>(n/1e6).toFixed(6)
@@ -123,6 +142,22 @@ function prepare(){
   text('length',part.length+' / 7 triangles')
   text('ends',part.length===7?'Complete fan · all seven triangles meet here.':(7-part.length)+' more needed to close this fan.')
   extra=[selected]
+ }else if(mode==='motion'){
+  const [distance,a,b,current,steps,hinge]=s.moves[move]
+  const part=[],hues=[]
+  T.forEach((f,k)=>{
+   if(!f.includes(a)&&!f.includes(b))return
+   part.push(f);hues.push(f.includes(a)?purple:colors[1]);chosen.add(k)
+  })
+  detail=model(P.concat([P[a],P[b]]),part,hues,[P.length,P.length+1])
+  lines.push([a,b,'white',5],[a,b,'#351432',2])
+  extra=[a,b]
+  annotations=[[a,String(a),'#702056'],[b,String(b),'#07544e']]
+  text('focus','Pair '+(move+1)+' / '+s.moves.length)
+  text('length','Move > '+dec(distance))
+  text('ends','Span ≈ '+dec(current)+(steps===1?' · must equal 1':' · must be at most √3'))
+  text('reason',(steps===1?'A required edge joins these vertices.':'Two triangles at vertex '+hinge+' can span at most √3.')+' At least one endpoint must move more than '+dec(distance)+' edge lengths. The line shows the current span.')
+  el('pair').value=String(move)
  }else{
   const points=P.slice(),supports=[]
   for(const sign of [1,-1]){
@@ -152,12 +187,13 @@ function prepare(){
  text('size',fmt(T.length)+' total faces')
  text('whole','Disk '+name.toUpperCase()+' · '+s.bridges+' bridges')
  text('overview',fmt(s.sixth)+' faces in ring six · '+fmt(1393-s.sixth)+' missing')
- for(const id of ['a','b','gap','fan'])press(id,id===name||id===mode)
+ el('spanControls').hidden=mode!=='motion'
+ for(const id of ['a','b','gap','fan','motion'])press(id,id===name||id===mode)
  buttons.forEach((id,k)=>press(id,layers[k]));press('labels',labels)
  for(const [i,b] of [...el('map').children].entries())b.setAttribute('aria-current',String(mode==='fan'&&selected===rim[i]))
  el('site').value=String(selected)
- text('active',mode==='fan'?'Vertex '+selected+' · '+counts[selected]+' of 7':'Showing the closest pair')
- const hash='#'+name+'-'+(mode==='fan'?selected:'gap')+(reach?'-reach':'')
+ text('active',mode==='fan'?'Vertex '+selected+' · '+counts[selected]+' of 7':mode==='motion'?'Showing a required move':'Showing the closest pair')
+ const hash='#'+name+'-'+(mode==='fan'?selected:mode==='motion'?'move'+(move+1):'gap')+['','-reach','-front'][fit]
  if(location.hash!==hash)history.replaceState(null,'',hash)
  orbit.change()
 }
@@ -173,21 +209,26 @@ function home(){
  }
 }
 function choose(i){
- mode=i==='gap'?'gap':'fan'
+ mode=i==='gap'||i==='motion'?i:'fan'
  if(mode==='fan')selected=i
  prepare();home()
 }
 function openDisk(id,site){
- name=id;s=data[id][+reach];press("room",!reach);press("reach",reach);counts=Array(s.P.length).fill(0)
+ name=id;s=data[id][fit];counts=Array(s.P.length).fill(0)
+ for(const [k,key] of ['room','reach','front'].entries())press(key,k===fit)
+ move=Math.min(Math.max(0,move),s.moves.length-1)
+ el('pair').replaceChildren()
+ s.moves.forEach((r,j)=>el('pair').append(new Option((j+1)+' · '+r[1]+' ↔ '+r[2],j)))
+ text('compared','More triangles than '+(fit===0?'Full gap':fit===1?'Full margin':'Full gap'))
  for(const f of s.T)for(const v of f)counts[v]++
  const other=Array(617).fill(0)
- for(const f of data[id][+!reach].T)for(const v of f)if(v<617)other[v]++
+ for(const f of data[id][fit===1?0:1].T)for(const v of f)if(v<617)other[v]++
  el('map').replaceChildren();el('site').replaceChildren()
  for(const i of s.rim){
   const n=counts[i],b=document.createElement('button')
   b.className=n===7?'seven':n===6?'six':'partial'
   if(n>other[i])b.classList.add('up')
-  b.textContent=n;b.title='Vertex '+i+' · '+n+' of 7 · other fit '+other[i]
+  b.textContent=n;b.title='Vertex '+i+' · '+n+' of 7 · comparison '+other[i]
   b.setAttribute('aria-label',b.title);b.onclick=()=>choose(i)
   el('map').append(b);el('site').append(new Option('Vertex '+i,i))
  }
@@ -197,17 +238,22 @@ function openDisk(id,site){
  const diff=(s.gap+1)/(s.initial+.5)*100-100
  text('gain',Math.abs(diff).toFixed(1)+'% '+(diff>=0?'more':'less')+' clearance')
  text('change','The '+s.bridges+' bridges supplied '+s.bridges*4+' sixth-ring faces. The fit added '+fmt(s.sixth-s.bridges*4)+', bringing the count through six rings to '+fmt(s.sixth+847)+' of 2,240.')
- text('bound','The grown frame’s gap lies between '+dec(s.gap)+' and '+dec(s.gap+2)+'. The marked segment gives the upper bound.')
+ text('bound','The grown frame’s gap lies between '+dec(s.gap)+' and '+dec(s.gap+2)+'. The closest pair gives the upper bound. '+s.moves.filter(row=>row[0]>=100000).length+' disjoint pairs each require a move greater than 0.1 to finish this ring.')
  selected=s.rim.includes(site)?site:s.rim.find(i=>counts[i]===7)
- choose(s.rim.includes(site)?site:'gap')
+ choose(s.rim.includes(site)||site==='motion'?site:'gap')
 }
 const orbit=camera('mesh',render,k=>{
  const f=s.T[indices[k]]
  if(f){const i=f.find(v=>s.rim.includes(v));if(i!==undefined)choose(i)}
 })
-for(const id of ['a','b'])el(id).onclick=()=>openDisk(id,mode==='fan'?selected:null)
+for(const id of ['a','b'])el(id).onclick=()=>openDisk(id,mode==='fan'?selected:mode)
 buttons.forEach((id,k)=>el(id).onclick=()=>{layers[k]=!layers[k];prepare()})
-for(const id of ['room','reach'])el(id).onclick=()=>{reach=id==='reach';openDisk(name,mode==='fan'?selected:null)}
+for(const [k,id] of ['room','reach','front'].entries())el(id).onclick=()=>{fit=k;move=0;openDisk(name,mode==='fan'?selected:mode)}
+ function pair(j){move=(j+s.moves.length)%s.moves.length;choose('motion')}
+ el('motion').onclick=()=>pair(0)
+ el('nextPair').onclick=()=>pair(move+1)
+ el('prevPair').onclick=()=>pair(move-1)
+ el('pair').onchange=e=>pair(+e.target.value)
 el('labels').onclick=()=>{labels=!labels;prepare()}
 el('reset').onclick=home
 el('fan').onclick=()=>choose(selected);el('gap').onclick=()=>choose('gap')
@@ -223,9 +269,10 @@ el('next').onclick=()=>step(1);el('prev').onclick=()=>step(-1)
 el('missing').onclick=()=>step(1,true)
 el('zoom').onclick=()=>el('frames').scrollIntoView({block:'center'})
 function route(){
- const [,id,vertex,variant]=location.hash.match(/^#([ab])-(gap|\d{3})(-reach)?$/)||[]
- reach=!!variant
- openDisk(id||'a',+vertex)
+ const [,id,vertex,variant]=location.hash.match(/^#([ab])-(gap|\d{3}|move\d{1,3})(-reach|-front)?$/)||[]
+ fit=!id||variant==='-front'?2:variant==='-reach'?1:0
+ move=vertex?.startsWith('move')?+vertex.slice(4)-1:0
+ openDisk(id||'a',vertex?.startsWith('move')?'motion':+vertex)
 }
 window.addEventListener('hashchange',route);route()
 </script></body></html>

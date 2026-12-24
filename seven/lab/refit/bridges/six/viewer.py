@@ -2,7 +2,7 @@
 
 from argparse import ArgumentParser
 import json
-from check import here, surface, margin
+from check import here, surface, margin, patch, limits
 from replay import paper
 
 
@@ -21,7 +21,10 @@ def scene(name, folder):
     assert sum(len(fans[i]) == 8 for i in rim) == meta["closed"]
     assert meta["sixth"] == len(T) - k + 4 * len(strips)
     assert margin(z, T) > meta["margin"]
+    labels, disk = patch(len(parent["X"]), list(map(tuple, parent["T"])))
+    rows = limits(parent, z, labels, disk, report=False)
     return dict(
+        moves=rows,
         P=[[round(v / z["Q"], 10) for v in x] for x in z["X"]],
         T=T,
         rim=rim,
@@ -53,7 +56,7 @@ def build():
         .split('<a class="bridges"')[0]
     )
     scenes = {
-        k: [scene(v, folder) for folder in (here, here / "reach")]
+        k: [scene(v, folder) for folder in (here, here / "reach", here / "frontier")]
         for k, v in (("a", "side_5"), ("b", "side_5b"))
     }
     return (

@@ -21,6 +21,7 @@ from replay import (
     clearance,
 )
 from verify import peel, sub, dot, cross, paths
+from spans import limits
 
 
 def collapse(t, n, initial):
@@ -180,16 +181,32 @@ def check(name, folder):
     if folder == here:
         assert gap > (53063 if name == "side_5" else 50312)
         assert meta["margin"] > (98386 if name == "side_5" else 102277)
-    else:
+    elif folder.name == "reach":
         full = json.loads((here / name / "bounds.json").read_text())
         assert sixth > full["sixth"] and meta["margin"] < full["margin"]
         assert gap > (53063 if name == "side_5" else 50312)
+    else:
+        previous = json.loads((here / "reach" / name / "bounds.json").read_text())
+        assert sixth > previous["sixth"] and gap > 0
+        labels, disk = patch(len(parent["X"]), list(map(tuple, parent["T"])))
+        rows = limits(parent, z, labels, disk)
+        assert meta["margin"] > 10000
+        if name == "side_5":
+            assert sixth == 1231 and closed == 241 and gap >= 44999
+            assert rows[0][:3] == (682070, 903, 1517)
+            assert sum(row[0] >= 100000 for row in rows) >= 71
+            assert len(fans[248]) == len(fans[312]) == 8
+        else:
+            assert sixth == 1206 and closed == 219 and gap >= 41997
+            assert rows[0][:3] == (739097, 968, 1675)
+            assert sum(row[0] >= 100000 for row in rows) >= 79
+            assert len(fans[293]) == 8
     upper(z, T, meta["sites"], meta["weights"], gap + 2)
     clearance(z, T, gap, gap)
     print(folder.name, name, "PASS")
 
 
 if __name__ == "__main__":
-    for folder in (here, here / "reach"):
+    for folder in (here, here / "reach", here / "frontier"):
         for name in ("side_5", "side_5b"):
             check(name, folder)
