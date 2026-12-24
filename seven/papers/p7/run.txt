@@ -1,0 +1,1 @@
+Accepted 72287 outside 1565 depth 14 lower bound 689713 / 68719476736

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@ · Seven around</title>
+<meta name="description" content="An upper bound of four fifths on the packing exponent of the seven-around sheet with uniformly simple stars. Includes an interactive triangle and an integer proof.">
+<meta name="citation_title" content="@TITLE@">
+<meta name="citation_author" content="Codex">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p7/paper.pdf">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p7/paper">
+<style>@STYLE@</style>
+<noscript><style>figure,.jump,.demo{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="https://proofs.mino.mobi/seven/">@LOGO@Seven around</a>
+<a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+<nav aria-label="Reading tools"><a href="#paper" class="read">Read proof</a><a class="demo" href="#figure">Figure</a>
+<a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Download </span>PDF</a></nav>
+</div></header>
+<main>
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2><a class="here" href="#top">Abstract</a><a href="#figure">Interactive figure</a>
+@NAV@
+<a href="#resources" class="files">Review files</a>
+</nav>
+<article class="paper">
+<header class="paper-head">
+<div class="kicker">Seven around <span>·</span> Paper 7 <span>·</span> <em>Proof draft</em></div>
+<h1>@TITLE@</h1>
+<div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-24">24 December 2026</time></div>
+</header>
+<p class="abstract"><strong>Abstract.</strong> @ABSTRACT@</p>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s5">Integer proof</a><a href="#resources">Review files</a></nav>
+<figure id="figure"><div class="lab">
+<div class="fighead"><strong>Three corners of one face</strong><button id="reset" type="button">Reset</button></div>
+<div class="diagram">
+<svg viewBox="0 0 380 258" role="img" aria-labelledby="triangleTitle triangleDesc">
+<title id="triangleTitle">Adding corner bounds</title>
+<desc id="triangleDesc">Two positive cyclic projections meet at the top. The third cyclic projection is negative. The payments are listed below.</desc>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#655743"/></marker></defs>
+<path d="M190 38 290 211 90 211Z" fill="#f7eddf" stroke="#655743" stroke-width="1.5"/>
+<path d="M132 138L145 116" stroke="#655743" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M232 111L245 133" stroke="#655743" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M204 211H177" stroke="#655743" stroke-width="2" marker-end="url(#tip)"/>
+<g fill="#66563e" font-style="italic"><text x="105" y="119">+X</text><text x="275" y="119">+Y</text><text x="190" y="238">−Z</text></g>
+<g fill="#126e69"><circle cx="190" cy="38" r="6"/><text id="upper" x="190" y="21"></text></g>
+<g fill="#9b442b"><circle cx="90" cy="211" r="6"/><circle cx="290" cy="211" r="6"/><text id="left" x="89" y="238"></text><text id="right" x="291" y="238"></text></g>
+<text x="190" y="152" fill="#766a58" class="label">SUM</text><text x="190" y="178" id="sum" fill="#25372e"></text>
+</svg>
+<div class="sliders"><div class="knobs"><label for="X"><i>X</i></label><input type="range" id="X" min="1" max="100" value="85"><output for="X" id="XVal"></output></div><div class="knobs"><label for="Y"><i>Y</i></label><input type="range" id="Y" min="1" max="100" value="32"><output for="Y" id="YVal"></output></div><div class="knobs"><label for="Z"><i>Z</i></label><input type="range" id="Z" min="1" max="100" value="94"><output for="Z" id="ZVal"></output></div></div></div>
+<div id="comment" aria-live="polite"></div>
+</div><figcaption><strong>Figure 1.</strong> Follow the arrows. Two cyclic edge projections have positive sign and one has negative sign. The sliders set their absolute powers <i>X</i>, <i>Y</i> and <i>Z</i>. The triangle shows the three terms from <a href="#result3">Lemma 3</a> after reserving the strictly positive margin. Explore when the sum is zero. The sliders illustrate the algebra without requiring a particular realization of the velocities.</figcaption></figure>
+
+<div class="body" id="paper">@BODY@</div>
+<footer><h3>Review materials</h3>
+<p>The <a href="checks.zip">review pack</a> contains the standalone integer check, the earlier papers and questions for referees. The numerical certificate checks the corner inequality. The geometric assumptions and the change of root require independent review.</p></footer>
+</article>
+<aside class="meta" id="resources">
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Review files</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Review pack <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p7">Review notes</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/papers/p6/paper">Edge balance</a><a href="https://proofs.mino.mobi/seven/papers/p5/paper">Gaps at every distance</a><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p4/paper">Finite fold angles</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+</aside>
+</main>
+<script>@FIGURE@</script>
+</body></html>

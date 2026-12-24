@@ -67,3 +67,11 @@ seven/papers/p6/*.mjs
 seven/papers/p6/*.css
 seven/papers/p6/*.in
 seven/papers/p6/*.md
+# The packing bound bundles its interval check and review notes.
+seven/papers/p7/*.py
+seven/papers/p7/*.js
+seven/papers/p7/*.mjs
+seven/papers/p7/*.css
+seven/papers/p7/*.in
+seven/papers/p7/*.md
+seven/papers/p7/*.txt
