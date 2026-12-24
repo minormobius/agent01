@@ -1,0 +1,261 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A sharper packing bound}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge A sharper packing bound\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 11 \hfill Research draft $\cdot$ 24 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+We obtain a computer-assisted bound $d<0.259464695$ on the uniform local upper box dimension of the vertices of an injective equilateral seven-around sheet in three dimensions, assuming folds stay uniformly away from complete reversal. We certify a single face inequality using a five-term rule due to Claude. Sorting edge projections gives rectangular coordinates. A differential identity removes a singularity at a polar ray. Exact counterexamples and positive interval bounds locate two thresholds of this particular rule to within $10^{-9}$. The geometric deduction uses the earlier change-of-root and angular arguments. The existence question remains open.
+\end{abstract}
+
+\secname{A bound and two thresholds}
+
+Consider the oriented simply connected triangular tiling with seven triangles at every vertex. Suppose it is placed injectively in $\R^3$, affinely and isometrically on every face of side one. Let $M(t)$ be the supremum, over Euclidean unit balls, of the number of vertex images one can select in a ball at mutual distances at least $t$. Put
+\[
+ d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)}.
+\]
+
+\begin{theorem}
+If every signed fold $\theta$ satisfies $|\theta|\le \pi-\delta$ for one fixed $\delta>0$, then $d<0.259464695$.
+\end{theorem}
+
+This is a research draft for independent audit. We give the computational part separately. On a cyclically oriented triangle take three velocities $V_i$ with nonnegative normal components $q_i$ and the same projection at both ends of each unit edge $e_i$ directed from $i$ to $i+1$. Put $R_i=|V_i|$ and $p_i=e_i\cdot V_i$. A face is nonstationary if some $R_i>0$. Let $\phi_i$ denote the angle between the outgoing rays projected perpendicular to $V_i$. Write $\alpha=2\pi/7$.
+
+At the two ends of an edge let $D_i$ be the inclination at the initial end minus the inclination at the final end, each measured using the inward unit perpendicular $n\times e_i$ in the face. For velocity $V$ the inclination is $\operatorname{atan2}((n\times e_i)\cdot V,n\cdot V)$. Section 3 specifies the free choices when a velocity is parallel to an edge. Contributions at zero speed vanish.
+
+Take $m_i=\min(R_i,R_{i+1})$, $N_i=\max(R_i,R_{i+1})$, $x=|p_i|/m_i$, $\rho=m_i/N_i$. We use Claude's \href{https://github.com/minormobius/agent01/blob/674f3bf2e8f7890dd343b206457a44a43ec7e0f6/seven/lab/FACE-CERT.md}{second formula}, called $F_2$ in \href{https://proofs.mino.mobi/seven/papers/p10/paper}{Paper 10}. All decimals in the statements are exact.
+\[
+ \begin{aligned}
+ F(x,\rho)&=0.91x\rho+0.732x^3-x^3\rho+0.594x^4-0.352x^6,\\
+ K_i&=\operatorname{sgn}(p_i)m_i^s F(x,\rho),\\
+ G_s&=\sum_i R_i^s(\phi_i-\alpha)-\sum_i K_i D_i .
+ \end{aligned}
+\]
+Set $K_i=0$ if $m_i=0$. The sign at zero is zero. On the unit square $0\le F\le0.974$ by the Bernstein coefficient check of Paper 10, repeated here.
+
+\begin{theorem}
+For each row the inequality $G_s>\eta\sum_i R_i^s$ holds on every nonstationary face for $b\le s\le1$. For each $0<s\le a$ a face with strictly positive normal components violates even the weak inequality.
+\[
+ \begin{array}{c|cc}
+ \eta & a & b\\ \hline
+ 0&0.259464694&0.259464695\\
+ 0.001&0.261165889&0.261165890
+ \end{array}
+\]
+The failure examples have positive speeds, so they also apply at $s=0$.
+\end{theorem}
+
+The gap in each row is one billionth. Neither row asserts a lower bound on $d$. The thresholds describe one formula. The upper calculation below is independent of the earlier numerical runs of that formula.
+
+\secname{Sorting edges instead of speeds}
+
+Use $h=\sqrt3/2$ and $t_i=p_i/h$. With $f_i=n\times e_i$ the velocity components along $f_i$ at the two ends are $-t_{i-1}-t_i/2$ and $t_{i+1}+t_i/2$, by rotation through $2\pi/3$. Consequently
+\[
+ \begin{aligned}
+ R_i^2&=t_i^2+t_i t_{i-1}+t_{i-1}^2+q_i^2,\\
+ \phi_i&=\operatorname{atan2}(\sqrt3 q_i R_i,R_i^2+3t_i t_{i-1}/2).
+ \end{aligned}
+\]
+The second formula follows from projected area and dot product. With all $t_i=0$ each moving corner has $\phi_i=\pi/3$ and each correction vanishes.
+
+Otherwise label the largest absolute projection first and the next largest second. A cyclic change preserves the sum. Reflection in a line in the triangle plane, applied to the face and velocities with reversed cyclic order, preserves the normal components and negates the corresponding projections and inclination differences. Negating all in-plane velocity components also negates both. These symmetries, followed by scaling velocities, give
+\[
+              (t_0,t_1,t_2)=(1,\sigma r,zr),\qquad
+              0\le r\le1,\quad -1\le z\le1,\quad \sigma\in\{-1,1\}.
+\]
+Poles are carried along with their angle choices.
+
+For $r>0$ write $B=(1,1,r)$, $Q_i=q_i/B_i$ and $w=(rz,\sigma r,\sigma z)$. At each corner the larger absolute incident parameter is $B_i$. Suppressing the index put
+\[
+ d_0=w+1/2,\quad e_0=1+w/2,\quad
+ R=\sqrt{h^2+d_0^2+Q^2},\qquad A=h/R .
+\]
+Then $R_i=B_i R$. In a sign convention with the dominant ray positive the angles are
+\[
+ \begin{aligned}
+ T&=\operatorname{atan2}(-d_0,Q),& U&=\operatorname{atan2}(e_0,Q),\\
+ \phi&=\operatorname{atan2}(\sqrt3 QR,2d_0e_0+Q^2).
+ \end{aligned}
+\]
+The dominant inclination is $T$ and the other is $U$. In cyclic edge order the inclination differences are $T_0+T_1$, $-\!U_1+\sigma T_2$ and $-\!U_0-\sigma U_2$.
+
+For $X=\max(a,b)>0$, $Y=\min(a,b)$, $u=|v|X$ set
+\[
+ J_v(a,b)=vX^{-s}\left[(0.91-u^2)Y+
+        Xu^2(0.732+0.594u-0.352u^3)\right].
+\]
+Write $L=J_1(A_0,A_1)$, $M=J_1(rA_1,A_2)$, $N=J_z(rA_0,A_2)$. These give $K_i/h^s$ equal to $L,\sigma r^s M,r^s N$ respectively. With $\beta=\alpha+\eta$ and $E_i=A_i^{-s}(\phi_i-\beta)$, the quantity to bound below is
+\[
+ \begin{aligned}
+ \frac{G_s-\eta\sum R_i^s}{h^s}
+ &= E_0+E_1-L(T_0+T_1)\\
+ &\quad +r^s\left[E_2+M(\sigma U_1-T_2)+N(U_0+\sigma U_2)\right].
+ \end{aligned}
+\]
+If $r=0$, omit the bracket. The only omitted moving corner can contribute just a nonnegative term with $\phi_2=\pi/3$. The code evaluates the bracket at arbitrary bounded $Q_2$ and multiplies it by zero.
+
+\secname{Poles and large heights}
+
+\begin{lemma}
+In the above coordinates the following differential identity holds away from $Q=d_0=0$ and the difference $\gamma=\phi-T$ extends smoothly through that point.
+\[
+ \begin{aligned}
+ d\phi&=A(dT-w\,dU),\\
+ \gamma&=\operatorname{atan2}(2e_0+Q^2k,Q(1-d_0 k)),
+ \qquad k=3/(\sqrt3 R+3/2).
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Differentiate the angles, using $dT=(-Q\,dw+d_0\,dQ)/(d_0^2+Q^2)$ and $dU=(Q\,dw/2-e_0\,dQ)/(e_0^2+Q^2)$. The squared length of the argument pair for $\phi$ is $4(d_0^2+Q^2)(e_0^2+Q^2)$, giving the identity. For the difference, multiply the complex number with real part $2d_0e_0+Q^2$ and imaginary part $\sqrt3 QR$ by $Q+\mathrm i d_0$. Cancel $d_0^2+Q^2$ using $\sqrt3 R-3/2=k(d_0^2+Q^2)$. The new imaginary part is positive, fixing the branch of $\phi-T$.
+\end{proof}
+
+At a pole allow every $\phi\in[0,\pi]$, with $T=\phi-\pi/2$ and $U=\pi/2$ in these coordinates. This includes the choices in Papers 7 and 8. The coefficient of $T$ after inserting $\phi=\gamma+T$ is nonnegative, since the dominant edge weight in magnitude is at most $0.974 R_i^s$. On a box near a pole one may therefore replace $T$ everywhere for that corner by its interval lower endpoint. Keep it fixed during differentiation and center evaluation. The derivative of $\gamma$ uses
+\[
+       (A-1)dT=\frac{Q\,dw-d_0\,dQ}{R(R+h)},
+       \qquad d\gamma=(A-1)dT-Aw\,dU .
+\]
+This removes the division by a quantity that vanishes at the pole.
+
+\begin{lemma}
+For $1/4\le s\le1$ and $0\le\eta\le0.023$ it suffices to check $0\le Q_i\le4096$ for every active corner.
+\end{lemma}
+
+\begin{proof}
+Vary a single $Q\ge4096$, keeping projections and other heights fixed. Differentiate the unnormalized test with respect to $\log Q$ and divide the derivative by the current $R_i^s$. We have $A\le h/Q$, $d\log R_i/d\log Q=Q^2/R^2>0.99$ and $\phi>1$. For the angle bound the positive ratio in its arctangent exceeds $\sqrt3 Q^2/(Q^2+4.5)>1.7>\tan(1)$, using the alternating sine and cosine series. Thus the speed part contributes at least $0.99(1-\alpha-0.023)/4$. The two inclination derivatives have magnitudes at most $1.5/Q$ each. By Lemma 3 the longitude and inclination changes together cost at most $3(1+A)/Q$.
+
+For the changing edge weights, if this corner is slower then $x\le A$ and the derivative factor with respect to log speed is $sF-xF_x+\rho F_\rho$. Its absolute value is at most $2A$ by substitution. Indeed the linear term is $0.91s x\rho$ and the remaining terms have absolute sum below $20x^3$. If faster, the absolute factor is $|\rho F_\rho|\le 2x\rho\le 2A$. In both cases the weight multiplier $m_i^s/R_i^s$ for the incident edge is at most one. The two differences of inclinations have magnitudes at most $\pi$, so this costs at most $4\pi A$. The derivative remains positive. The weight is continuous through speed ties, so each height can be clipped in turn.
+\end{proof}
+
+\secname{Verification on boxes}
+
+For each sign and each of eight choices of direct or reciprocal height coordinates, take the rectangular domain in $r,z$ and three heights. A direct coordinate lies in $[0,1]$. A reciprocal coordinate $c=1/Q$ lies in $[1/4096,1]$. The large-height formulas multiply both arguments of an angle by the same positive factor to remove division by $c$. In particular $A=hc/\sqrt{1+c^2(h^2+d_0^2)}$. Each of the 16 rectangles is initially bisected in all five coordinates, giving 512 jobs per exponent. No feasible region has to be inferred from samples.
+
+The verifier evaluates the expression in Section 2 in intervals, using the fixed lower inclination of Section 3 on selected near-pole boxes. That substitution is always used when a pole is possible. A positive lower endpoint settles the box. Otherwise form interval slopes in the five coordinates. In the code the corner routines supply $A,T,U$ and their slopes. The longitude slopes use Lemma 3. The edge routine differentiates $J_v$ in each argument, taking the hull of both orders when speeds may tie. The expression in $v$ is continuously differentiable at zero. Separate one-sided slopes suffice across a speed tie since the expression is continuous and piecewise smooth there.
+
+When no inclination has been frozen, a coordinate whose slope has strict sign is fixed at its minimizing endpoint. This reduction follows by integration on coordinate lines and is applied only on the current box. There is no inference from a neighboring box. With $I$ the remaining box, $y$ its computed midpoint and $D_j$ the enclosing slopes, a second lower bound comes from the interval
+\[
+             g(y)+\sum_{j=1}^5 D_j(I_j-y_j).
+\]
+Here $g$ denotes the expression being tested, including the same frozen inclinations where applicable. The bound follows by changing coordinates one at a time. On boxes touching $r=0$ the $r$ derivative is not used for reduction and this midpoint test is skipped. Other coordinate estimates on those boxes follow by continuity. A finite placeholder for the singular slope only guides the split.
+
+Every unsettled box is bisected along a coordinate chosen by width and slope. Both closed halves include the computed split point. A depth or resolution failure, a failed job, an inverted interval or an out-of-range arithmetic input aborts a successful replay. The accompanying run processed 22,283,346 boxes for 16 exponents with no unresolved job. Counts include internal nodes below the initial partition. A count alone is insufficient to verify a bound. The review script runs the calculation again.
+
+\secname{Arithmetic assumptions and error bounds}
+
+The verifier assumes IEEE binary64 round-to-nearest, gradual underflow, correctly rounded basic arithmetic and square root, and the indicated order of operations. The build disables contraction. Constants are rounded to nearest and enclosed when inexact. Inputs to the executable are integers, with exponents in billionths and margins in trillionths. Ordinary interval operations widen each computed endpoint $v$ in the outward direction by
+\[
+                      6\cdot10^{-15}|v|+10^{-85}.
+\]
+Even allowing rounding of this padding and the final addition this covers the basic operation error. Intersections are only with independently known bounds. In particular the bases for powers are in $[0,1]$. No accuracy assumption on a library power or inverse tangent is needed.
+
+Here are details for the two scalar approximations in the verifier. Put $\epsilon=2^{-53}$. For at most $n$ successive rounding factors in a term use $\gamma_n=n\epsilon/(1-n\epsilon)$ for the relative error, then sum absolute errors over terms. For Horner evaluation this counts the rounding of each power factor, coefficient and intervening operation, including the repeated use of a rounded square. In the following estimates any underflow in these scalar routines contributes less than $10^{-250}$ in absolute value. This follows also by adding $2^{-1074}$ per rounding before propagation, with fewer than 256 operations and local amplification at most two after the initial ratio. The initial angle ratio is in $[0,1]$ and its division is rounded directly.
+
+For the angle, separate signs and swap arguments to form a ratio $t\in[0,1]$. If $t>1/2$ use $(t-1)/(t+1)$ and add $\pi/4$. This gives an argument $z$ of absolute value at most $0.501$, with absolute error below $8\epsilon$. The first 28 alternating terms for $\arctan z$ leave error at most $0.501^{57}/57$. The polynomial rounding cost is at most $\gamma_{150}\,0.501/(1-0.501^2)$ since a monomial sees at most 27 rounded squares, 27 multiplications by those squares, 28 additions, coefficient rounding and the final product. The inverse tangent is 1-Lipschitz. Restoring the quadrant costs less than $20\epsilon$. The code allows $10^{-13}$ absolute error. At the argument origin the interval routine permits the entire angle range.
+
+For $x^s$ handle zero exactly. Otherwise require $2^{-80}\le x\le1$ and $0.24<s<1.01$. Write $x=2^k a$, $1\le a<2$, by exact binary scaling. With $z=(a-1)/(a+1)$ use
+\[
+ \log a=2\sum_{j=0}^{19}\frac{z^{2j+1}}{2j+1}+\mathcal E,\qquad
+ |\mathcal E|\le \frac{2(1/3)^{41}}{41(1-1/9)} .
+\]
+The input error in $z$ is below $3\epsilon$. The derivative of $2\operatorname{arctanh} z$ is below 3 here. The 20-term evaluation costs at most $\gamma_{110}\,2(0.334)/(1-0.334^2)$. Together these bound the log error by $2\cdot10^{-14}$.
+
+Take $j$ to be truncation of the computed $ks$ toward zero and form $b=(ks-j)\log 2+s\log a$. The same integer is used in the final scaling. Since $|k|\le80$, the product error is below $82\epsilon$. With the rounded constant for $\log 2$ and the preceding log bound the error in $b$ is below $5\cdot10^{-14}$, with $|b|<0.71$. Evaluate the degree 20 exponential polynomial by descending recurrence $v\leftarrow1+bv/i$, starting with one. Its truncation error is below $3(0.71)^{21}/21!$ and its rounding error at most $\gamma_{65}\exp(0.71)$. Exact rescaling by $2^j$ preserves relative error. Since $\exp(-0.71)>0.49$, the relative allowance $10^{-12}$ suffices.
+
+\secname{Covering all intermediate exponents}
+
+Here are the endpoint margins. A pair $(s,m)$ means the strict inequality of Theorem 2 with margin $m$ at $s$.
+\[
+ \begin{array}{cc|cc}
+ s&m&s&m\\ \hline
+ 0.259464695&0.000000000005&0.35&0.023\\
+ 0.261165890&0.00100000001&0.41&0.023\\
+ 0.2612&0.001015&0.48&0.023\\
+ 0.2720&0.006&0.56&0.023\\
+ 0.2834&0.010&0.65&0.023\\
+ 0.2952&0.013&0.75&0.023\\
+ 0.3075&0.016&0.87&0.023\\
+ 0.3201&0.019&1&0.023
+ \end{array}
+\]
+The first two margins deliberately leave little slack. To use unequal endpoint margins we refine the interpolation argument of Paper 10.
+
+Normalize the fastest speed to one and sort speeds as $1\ge p\ge q\ge0$. Assign each edge term to its slower endpoint, breaking ties arbitrarily. After subtracting the target margin $\eta$ times the sum of speed powers the expression is $g(s)=a+b p^s+c q^s$, with coefficients independent of $s$. A zero speed contributes zero. Since each corner receives at most two corrections,
+\[
+             c\le(1-2/7+2(0.974))\pi .
+\]
+If $c\le0$ there is no strict interior minimum. For $b\le0$ the expression increases weakly. For $b>0$ the positive part of the derivative coming from $q$ decays at least as fast as the negative part from $p$. If $b\ge0$ and $c>0$ the expression decreases weakly. Constant, zero or tied powers reduce directly to the endpoints.
+
+For $b<0<c$ and $l\le s\le u$ with $l>0$, one has $g''(s)\le4c/(l^2\exp(2))$ by maximizing $x^2\exp(-x)$ for $x\ge0$. With $s=(1-t)l+tu$ the chord exceeds $g(s)$ by at most
+\[
+               2.27\left(\frac{u-l}{l}\right)^2 t(1-t).
+\]
+This follows by subtracting a quadratic with the given second derivative bound. Let $A,B$ be the two endpoint margins in the table minus $\eta$. The chord is at least $(1-t)A+tB$ since the sum of powers is at least one. This is at least $(\sqrt A+\sqrt B)^2 t(1-t)$ by completing the square. Thus it suffices that
+\[
+              2.27((u-l)/l)^2<(\sqrt A+\sqrt B)^2 .
+\]
+The rational script checks this on all 15 consecutive intervals with $\eta=0$ on the first and $\eta=0.001$ thereafter. The larger margin also gives the smaller one. This proves the positive part of Theorem 2.
+
+\secname{Two faces just below the thresholds}
+
+In the notation of Section 2 choose $t_0=1$ and $q_1=10^{-15}$. Use the two rows
+\[
+ \begin{array}{c|rrrr}
+ \eta&t_1&t_2&q_0&q_2\\ \hline
+ 0&-0.11963664&0.08420087&9.00761217&0.01188104\\
+ 0.001&-0.12039700&0.08474981&8.96922756&0.01196921 .
+ \end{array}
+\]
+The speeds obey $R_0>R_1>R_2>0$. Again assign corrections to the slower endpoint and subtract the margin. Now divide by the middle speed to the power $s$. The expression is
+\[
+                 a(R_0/R_1)^s+b+c(R_2/R_1)^s .
+\]
+The rational checker verifies $a>0>c$ and an upper bound below $-10^{-9}$ at each corresponding left number in Theorem 2. Thus it is negative throughout the claimed range. This completes the proof of Theorem 2.
+
+The negative checks use rational intervals alone. Square roots are bracketed on a grid of step $10^{-32}$ by integer square roots. Arctangents use the alternating expansions of Paper 10. For powers, reduce the base by powers of two and use 24 terms of the logarithm series in Section 5, with error below $10^{-23}$ per reduced log. Round the argument of the exponential outwards on a grid of step $10^{-21}$. Its absolute value is at most one, so the degree 24 sum with allowance $3/25!$ suffices.
+
+\secname{Returning to a sheet}
+
+\paragraph{Proof of Theorem 1.}
+Suppose $d\ge0.259464695$. By the ordering, variation and transport arguments of \href{https://proofs.mino.mobi/seven/papers/p6/paper}{Paper 6} as extended under the fold assumption in \href{https://proofs.mino.mobi/seven/papers/p8/paper}{Paper 8}, we have $d\le1$ and the positive-exponent law on marked limiting placements and velocities. We use only the existence and transformation properties of this law and the angle conclusions, without using the old exponent cutoff. A marked oriented face has root $o$ with $R_o=1$. Each velocity is in the nonnegative normal half-space of every incident face and satisfies the edge equations. For a flag change $g$, the new state $T_g Z$ is normalized at $go$. The identity for bounded Borel tests is
+\[
+ \mathbb E[\mathbf1_{\{R_{go}>0\}}R_{go}^d f(T_g Z)]
+       =\mathbb E[\mathbf1_{\{R_{g^{-1}o}>0\}}f(Z)] .
+\]
+In particular $\mathbb E R_{go}^d\le1$.
+
+Take $s=d$. Give each moving corner its own longitude term and subtract for each outgoing ray its signed edge weight times its inclination. Denote the result by $H_i$ and take zero at stationary corners. These three terms sum to $G_s$ since the axial sign reverses. Around a moving root the longitudes sum to at most $2\pi$ and the two inclinations at a ray sum to its signed fold, including the polar choices of Paper 8. Hence
+\[
+                 \sum_{F\ni o}H_o(F)\le-\sum_{j\sim o}\theta_{oj}K_{oj}.
+\]
+The product on each ray reverses sign on exchanging its ends, is homogeneous of degree $d$, and vanishes if either speed is zero. Its absolute value is at most $0.974\pi\min(R_o,R_j)^d$. Defining the weight by zero at a stationary end makes it Borel and bounded on normalized states. The half-turn exchanging endpoints therefore gives zero expectation by the displayed identity. Invariance under changes of marking at the root gives $\mathbb E H_o(F)\le0$.
+
+Let $N$ count moving corners on the face. Apply the three cyclic changes of flag to the bounded test $H_o(F)/N$ as in \href{https://proofs.mino.mobi/seven/papers/p7/paper}{Paper 7}. The inverse indicators sum to $N$, so homogeneity gives $\mathbb E[G_d/N]=\mathbb E H_o(F)$. Integrability follows from the speed moment bound. The left side is strictly positive by Theorem 2. This contradiction proves Theorem 1.
+
+The result leaves open all smaller packing exponents as well as placements with folds arbitrarily close to complete reversal. The negative examples constrain this formula even when no sheet is assumed.
+% END BODY
+\end{document}

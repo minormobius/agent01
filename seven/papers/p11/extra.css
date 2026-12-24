@@ -1,0 +1,44 @@
+#figure,#paper,.body section,#resources,.claim{scroll-margin-top:76px}
+.fighead,.knobs,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fighead{padding:10px 16px;gap:12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.fighead button{padding:5px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--accent);background:var(--paper)}
+.knobs{padding:12px 19px 0;gap:16px}
+.knobs label{flex:0 0 98px}
+.knobs input{flex:1;min-width:56px;cursor:pointer;accent-color:#157073}
+.knobs output{min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+#comment{padding:12px 18px 15px;line-height:1.55;background:var(--panel);color:#514636;border-top:1px solid var(--rule)}
+.display math{font-size:1em}
+@media(max-width:560px){
+ .bar nav{gap:10px}.brand{font-size:18px}
+ .lab{font-size:13px}.fighead{padding:9px 10px}.knobs{padding:12px 10px 0;gap:4px}
+ .knobs label{flex-basis:86px}.knobs output{min-width:48px}
+}
+@media(max-width:355px){.demo{display:none}}
+@media print{.knobs input,.fighead button{display:none}}
+.pick{padding:10px 18px 0;font-size:13px;color:var(--soft)}
+.lab button{cursor:pointer;background:var(--paper);border:1px solid var(--rule);color:var(--accent);padding:6px 9px}
+.lab button[aria-pressed=true]{color:white;background:#146c68;border-color:#146c68}
+.switches{display:flex;gap:4px;font-size:12px}
+.plot{padding:18px 18px 14px;font-variant-numeric:tabular-nums}
+.labels,.ends,.runHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.labels{font-size:13px;font-weight:600;color:#9e4423}
+.labels span:last-child{color:#146c68;text-align:right}
+.range{height:24px;border-radius:4px;position:relative;background:linear-gradient(90deg,#c97751 0% 40%,transparent 40% 60%,#329188 60% 100%),repeating-linear-gradient(120deg,#f7f3ed,#f7f3ed 4px,#e7ded1 4px,#e7ded1 5px);margin:9px 1px}
+.range:after{content:"";position:absolute;left:var(--pin);background:#182e42;width:2px;top:-5px;bottom:-5px;transform:translateX(-1px);box-shadow:0 0 0 1px #ffffff9c}
+.ends button{border:0;font-size:13px;padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.ends button:hover{color:var(--accent)}
+.plot .knobs{padding:12px 0 0;gap:10px}
+.plot .knobs label{flex-basis:80px}
+.plot .knobs output{min-width:110px}
+#comment{border-bottom:1px solid var(--rule);min-height:64px}
+.runs{padding:16px 18px 18px}
+.runHead span{color:var(--soft);font-size:12px}
+#grid,.stats{display:grid;gap:5px}
+#grid{margin:12px 0 16px;grid-template-columns:repeat(8,minmax(0,1fr))}
+#grid button{padding:6px 0;font-size:12px;font-variant-numeric:tabular-nums}
+.stats{grid-template-columns:1fr 1.3fr 1fr;font-size:14px;font-variant-numeric:tabular-nums}
+.stats small,.stats strong{display:block}
+.stats small{color:var(--soft);margin-bottom:5px}
+.stats strong{font-weight:550}
+@media(max-width:690px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}.fighead{flex-wrap:wrap}.runs,.plot{padding:13px}.stats{font-size:12px}}
+@media(max-width:500px){.stats{grid-template-columns:1fr}.stats>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.stats small{font-size:12px}.plot .knobs{display:grid;grid-template-columns:1fr 1fr}.plot input{grid-column:1/-1;grid-row:2;width:100%}.plot .knobs output{min-width:105px}.labels,.ends button{font-size:12px}.runHead span{display:none}.lab .fighead{gap:8px}.lab .fighead button{padding:6px}.switches{flex-wrap:wrap}}

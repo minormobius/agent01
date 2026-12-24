@@ -96,3 +96,11 @@ seven/papers/p10/*.css
 seven/papers/p10/*.in
 seven/papers/p10/*.txt
 seven/papers/p10/*.md
+seven/papers/p11/*.py
+seven/papers/p11/*.js
+seven/papers/p11/*.mjs
+seven/papers/p11/*.css
+seven/papers/p11/*.in
+seven/papers/p11/*.txt
+seven/papers/p11/*.md
+seven/papers/p11/*.cpp
