@@ -469,9 +469,20 @@ Floating point: not yet an exact certificate like those in Codex's frames.
 - **Where the sixth ring squeezes.** From 65% to 85% grown the margin falls from near 0.1 to under 0.001. Two disks were stuck there at 4 and 12 corners of 1,600: a local snag, and contacts
   play no part in it. Relaxing at a fixed size, before room runs out, took one from 0.0008 back to 0.030 and it grew on; the other (seed 9, 83.6%) stays stuck. A third disk at 98.7% was tight at
   634 corners in every ring. So both kinds of squeeze occur, and which one wins at depth is open.
-- **Six rings is repeatable.** Seeds 5 and 9 finished it too, before that last repair, but barely: margins 0.0008 and 0.0003, closest approach 0.0014 in both. Not kept.
+- **Six rings is repeatable.** Seeds 5 and 9 finished it too, before that last repair, but barely: margins 0.0008 and 0.0003, closest approach 0.0014 in both.
+  Seed 12, the one relaxing freed, finished with margin 0.0068 and closest approach 0.0056. Seed 4, started again, jammed at 99.9%. None of these is kept: `side_6b.json` has more room.
+- **What holds the stuck ones.** In both, small moves still raise the margin, but very slowly, so neither is a proven dead end. In seed 9 one rim corner carries 99.6% of the pressure. It has plenty of
+  room to face another way (a margin of 0.56) but its velocity is 79 degrees off that direction. In seed 4 the pressure is at a few folds within 3 degrees of shut.
 - **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner, and
-  in the finished sixth by about 65,000 in `side_6.json` and 10,000 in `side_6b.json`. The rings grow only 2.6 times. Whether that is the sheet or the way it was grown is open.
+  in the finished sixth by about 65,000 in `side_6.json` and 10,000 in `side_6b.json`. The rings grow only 2.6 times. For these shapes it is forced: see `flux.py` below.
+- **What a one-sided velocity costs (`flux.py`).** At a full corner let C be half the sum, over its seven edges, of signed fold angle times unit edge direction: its curvature as a vector.
+  Along one edge the two ends add up to angle/2 times e . (Ui - Uj), which is 0 because no edge stretches. So over any patch **the sum of U . C is a term on the rim alone**.
+  In all four kept disks U . C is negative at every full corner, about -0.7 |U| on average (a peak or a pit would count positive). With one sign nothing inside can cancel, so the total speed has to
+  grow outward. That is a fact about these disks, not yet about every star: one corner in seed 9's finished disk has the other sign, +0.35.
+  With the sheet held still and nothing within three rings of a corner allowed to go faster than 1, the fastest that corner can go is 0.035 in `side_5.json` and 0.0004 in `side_6b.json` (medians of 20). So the slowdown
+  is forced by the shape, and it is worse in the deeper disk.
+- **Where this might lead (a sketch, not a proof).** Layers of an endless sheet share a limited space, so around its typical corners the gap to the next layer should not grow in every direction, as it does round the centre of
+  these disks. A better test than one more ring may be a patch whose velocity grows one way and dies off the others. If no such patch exists beyond some size, that would be a route to impossibility.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
   0.00019, though it also carries most of a sixth ring and 69 loops. `HANDOFF-3D.md` offers them ours as a place to start.
 - **What the sixth layer means.** It is a full disk with no holes, a layer deeper than any other that can still move at its centre. It is not
@@ -480,3 +491,4 @@ Floating point: not yet an exact certificate like those in Codex's frames.
 
     python3 side.py grow --upto 6 --seed 4 --gap 0.05 --out side/s4
     python3 side.py check ../../tmp/side/s4-0/side_5.json
+    python3 flux.py sheets/side_6b.json 1,2,3 20
