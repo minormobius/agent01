@@ -284,7 +284,7 @@ What it found on 2026-12-19, first day:
 | 7 | 0.083 (0.090) | 0.722 (the R^3 sheet lifted and opened on a runner until it stopped gaining; 0.707 from another start). Grown from 3 layers with the gap free: stuck at 70 to 75% grown, gap 0.62 to 0.64, in two runner rounds | 0.350; held at 0.5: 0.4995 |
 | 8 | none | | **0.348, 0.350, 0.349** on three runner chains (seeds 0, 1, 2), 69 moves for the layer; 0.2496 held at 0.25. **Held at 0.5: 0.498** (finished in `four-4`, 0 of 1,703,957 pairs meeting, 8.7 edge lengths thick along w). **Held at 0.6: 0.597** (finished in `four-6`, 0 of 1,291,413 pairs meeting, 9.1 edge lengths thick along w; its steps fell to 0.014 in `four-4` and came back) |
 | 9 | none | | **Held at 0.25: 0.249** (grown in round `four-9`, about 37 hours of runner time on the layer, and widened in `four-10` in six moves; 40,432 triangles on 29,261 corners, **0 of 10,819,296 pairs meeting**, edges unit to 2.9e-15, 9.08 edge lengths thick along w). As first grown, before widening, it stood at 0.242 (0 of 10,921,976). **Held at 0.35: 0.356** (seed 2, finished in `four-12`; **0 of 8,248,806 pairs meeting**, edges unit to 8.9e-16, 9.41 edge lengths thick along w), and 0.351 on the fast chain (0 of 8,669,247; not kept). **Held at 0.5: 0.503** (0 of 5,398,124 pairs meeting, 10.7 edge lengths thick along w) and **held at 0.55: 0.552** (0 of 4,644,584, 11.2 thick; the chain that was held at 0.6), both finished in `four-14`. Seeds 0 and 1 of held-at-0.35 were dropped at 34% and 32% after `four-8` |
-| 10 | | | not finished; 105,875 triangles on 76,616 corners. After `four-14`: **52% grown** over seed 2's sheet, held at 0.25 (gap 0.251; budded in `four-13`); 25% over the sheet held at 0.25 (gap 0.230), set aside. `four-15` goes on with the first and starts one over the sheet held at 0.55, capped at 0.35 |
+| 10 | | | not finished; 105,875 triangles on 76,616 corners. After `four-15`: **75% grown** over seed 2's sheet, held at 0.25 (gap 0.251), and 33% over the sheet held at 0.55, capped at 0.35 (gap 0.349); 25% over the sheet held at 0.25 (gap 0.230), set aside. The first two go on in `side-2` |
 
 Kept in `sheets/`, each passing `verify4.py`: `four_unzipped_6.json` (0.80898, 0 of 81,973 pairs meeting),
 `four_lifted_7.json` (0.70686, 0 of 333,083; runner round `four-1`), `four_lifted_7b.json` (0.72226, 0 of 323,481;
@@ -299,7 +299,7 @@ a gap of 0.8 cannot last past layer 12, 0.5 past 15, 0.35 past 17. **These are f
 about for ever in R^4.**
 
 Cost: the linear programme at 8 layers (44,692 unknowns) takes 100 to 270 s a move and about 800 s at 9 layers, so
-layers 8 and up are runner work (`four-1` to `four-14` done, `four-15` in the queue: two chains on layer 10). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
+layers 8 and up are runner work (`four-1` to `four-15` done; two chains on layer 10 go on in `side-2`). "Held at 0.35" names the target: the eight-layer sheets reach 0.348 to 0.350. Unzip in R^4 at 7 layers and more did
 not get going on the runners in 5.5 hours (the fanned copies are all within reach of each other) and is dropped. A least-squares move without the programme exists (`--push`);
 it is quicker a move and holds the gap worse, and is off by default.
 
@@ -438,28 +438,33 @@ side of every triangle. A patch with no such velocity is *locked*: two copies of
 meeting (the argument is Codex's, `THREE.md` section 3 on `claude/seven-three-codex`, audited by Astra). So the size of a disk is
 the wrong score. What counts is how many full layers a disk can have and not be locked.
 
-| Sheet | Full layers it can have and still be pushed |
+| Sheet | Full layers at which its centre can still move to one side |
 | --- | --- |
-| `grown_7.json`, and Codex's 13,266 triangles | 2 (locked at 3) |
-| `grown_5.json`, `grown_7b.json`, `unzipped_3.json`, `unzipped_4.json` | locked at 3 (2 not tried) |
-| Codex's repeating frame (`claude/seven-frame-refit`) | 5, and most of the sixth |
-| `side.py`, from a random corner, distant parts allowed to cross | 5 from each of three starts in under a minute, the sixth 98% grown on one |
-| `side.py`, no crossings, gap held at 0.05 | 5, from two starts in about a minute and a half each |
+| `grown_5`, `grown_6`, `grown_7`, `grown_7b`, `unzipped_3`, `unzipped_4`, and Codex's 13,266 triangles | 2. **Locked at 3** |
+| Codex's repeating frame (`claude/seven-frame-refit`) | 5, and 91% of the sixth ring at 2,112 faces |
+| `side.py`, no crossings: `sheets/side_5.json`, `side_5b.json` | 5, in about a minute and a half each |
+| `side.py`, no crossings: **`sheets/side_6.json`** | **6, complete: 2,240 triangles**, in about half an hour on one core |
 
-The first three rows are linear programmes in floating point (tolerance 1e-7), not proofs. The last row passes `side.py check` and
-`check.mjs`: 847 triangles, no crossing, gap 0.053 and 0.050, and every triangle at least 0.098 (as the sine of the angle) on the right side of the
-velocity.
+The first row is `locked.py`: weights on edges and faces that prove no one-sided velocity moves the centre. They are at most 7 in size and
+balance to 3e-14, and speeds too small to see cannot hide from them. The other rows carry the velocity itself. (The size of a velocity can span
+ten powers of ten, too much for a solver that looks for one, so "none found" is not evidence. The certificate is.)
+
+`side_6.json`: edges to 6.7e-16, the velocity's equations to 1.1e-15, margin 0.055, no crossing, closest approach of parts that share no corner 0.0089.
+Three checks that share little code agree: `side.py check`, `check.mjs`, and a separate test of every pair of triangles, shared corners included.
+Floating point: not yet an exact certificate like those in Codex's frames.
 
 - **Locks near one corner do not settle it.** If every disk of some size were locked for local reasons, there would be no endless sheet.
   With crossings allowed the grower shows no sign of jamming, so an obstruction has to come from distant parts of the sheet getting in each other's way.
 - **A jam in the tool, not in the sheet.** The first sixth ring stopped at 94%. Four in five of its tightest contacts were between
   parts one step apart along the sheet, held 0.05 apart like distant ones, so no fold could be sharper than that. Such parts now need only a tenth of `--gap`
-  (the margin already keeps every star embedded). From the same point it went on past 99%.
-- **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner. The rings grow only 2.6 times.
+  (the margin already keeps every star embedded). From the same point it went on to 99.8% and jammed with a margin of 0.0003; started again from
+  five rings with the new rule, it finished.
+- **The centre slows down fast.** With each layer the centre's speed falls by about 10 to 80 times against the fastest corner, and
+  in the finished sixth by about 80,000. The rings grow only 2.6 times. Whether that is the sheet or the way it was grown is open.
 - **Room.** The two finished disks are kept as `sheets/side_5.json` and `side_5b.json`. On the same 847 triangles Codex's frame has a margin of 0.0000097 and a gap of
   0.00019, though it also carries most of a sixth ring and 69 loops. `HANDOFF-3D.md` offers them ours as a place to start.
-- **What a sixth layer would mean.** It would be a full disk with no holes, a layer deeper than the frame's. It would not
-  be an endless sheet: that also needs the disks to join up, and a finite frame without holes is impossible
+- **What the sixth layer means.** It is a full disk with no holes, a layer deeper than any other that can still move at its centre. It is not
+  an endless sheet: that also needs the disks to join up, and a finite frame without holes is impossible
   (`audit3d/README.md`, E3; Astra's audit passed it on 2026-12-24).
 
     python3 side.py grow --upto 6 --seed 4 --gap 0.05 --out side/s4

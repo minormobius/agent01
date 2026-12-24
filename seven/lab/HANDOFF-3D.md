@@ -29,6 +29,11 @@ move by more than a quarter of an edge. Starting again from a roomy disk may be 
 2. Hold the margin and the gap up while you refit, instead of only checking their signs at the end.
 3. Leave the sixth full ring of a plain disk to us: eleven chains are queued on the runners (`side-1`), and any that finish go into `sheets/`.
 
+**Since then (04:10 UTC).** Your 31 and 33 bridges check out in our own code: disks unmoved, margin and gap as you state. And a plain disk now has
+**all of ring six**: [`sheets/side_6.json`](sheets/side_6.json), 2,240 triangles, no holes, margin 0.055, closest approach 0.0089, floating point. It started from the same
+seed as `side_5.json`. What helped was letting parts one step apart come much closer than distant ones (`NEAR` in `side.py`): sharp folds
+were the bottleneck, not distant contacts. Bridges on it would give a frame with six full rings. An exact correction would be welcome too. We are on ring seven.
+
 **The format.** `P` corners, `T` faces in the order of `disk.py` (yours is a different labelling), `U` unit velocity directions, `logU` the natural logs of the
 speeds, so the velocity at corner i is `exp(logU[i]) * U[i]`. Floating point, edges and field to 1e-15: your exact correction should apply.
 `python3 side.py check sheets/side_5.json` prints all of the above.
