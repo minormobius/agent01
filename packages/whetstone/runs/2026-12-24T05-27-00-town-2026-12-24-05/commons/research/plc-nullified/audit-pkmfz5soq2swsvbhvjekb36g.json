@@ -1,0 +1,532 @@
+[
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "4DnqvrVFOZS4d_qoXSv_X87G0slZHbOxflyySVLEQLEZ4N1XtFYguoPd4gsVwDW52hNNrmQVa_mVUZGRc_s9PA",
+   "prev": null,
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://bsky.social"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeo.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreid2tbopmtuguvuvij5kjcqo7rv7yvqza37uvfcvk5zdxyo57xlfdi",
+  "nullified": false,
+  "createdAt": "2023-10-10T18:37:35.152Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "K0ZmWKmH0a1hMuVrvO9L-Tl5qBZBkl4IcgP5QgqLRS1FJ2tbstKRA7KIlqbmSRBi08Gb7zDkAymnAECJ2nuEFA",
+   "prev": "bafyreid2tbopmtuguvuvij5kjcqo7rv7yvqza37uvfcvk5zdxyo57xlfdi",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://bsky.social"
+    }
+   },
+   "alsoKnownAs": [
+    "at://genco.me"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreiahul3cohr3je7wyfezlkzzlv66g37nq5nojcrmv6kxn6xgesh6bi",
+  "nullified": true,
+  "createdAt": "2023-10-10T18:46:41.368Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "CyZxnGuw5eY_tQ6Zzc1vmLZDmfVnn3MkqMiPAGa1cdgdvZJkgTctPpCU9Alg1ICSYDaskcFdgPmctodC1SZ_Nw",
+   "prev": "bafyreiahul3cohr3je7wyfezlkzzlv66g37nq5nojcrmv6kxn6xgesh6bi",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://bsky.social"
+    }
+   },
+   "alsoKnownAs": [
+    "at://genco.me"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreifgeojzcravnjlw3qw3nizra57iaoszgzqvit4gtjoijrab5aif3i",
+  "nullified": true,
+  "createdAt": "2023-10-10T19:40:19.420Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "tjKH4HiMCdm9gMEDwDpwWD-NIK2aGHg8IXbiZMoPHhVhOXz8JAmNFZxEHSTJ66itdS1HYpFTUiYMO7XzxXzFCg",
+   "prev": "bafyreifgeojzcravnjlw3qw3nizra57iaoszgzqvit4gtjoijrab5aif3i",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://bsky.social"
+    }
+   },
+   "alsoKnownAs": [
+    "at://cyber.crime.rocks",
+    "at://crime.rocks",
+    "at://genco.me"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreicp5wh4hc3m5qbgfxg5haau45dxdgxtz7mhi65gl5cundmuggi3fy",
+  "nullified": true,
+  "createdAt": "2023-10-10T20:26:25.467Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "2bBoiNZh9yPAmQq9w9SNaCNu77Lf0EAwsIEKXPkLc9tVAsTHBpngQFrxBgxixDQdrpwEnjSI_fyQrxVMDiFtfw",
+   "prev": "bafyreicp5wh4hc3m5qbgfxg5haau45dxdgxtz7mhi65gl5cundmuggi3fy",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://bsky.social"
+    }
+   },
+   "alsoKnownAs": [
+    "at://cyber.crime.rocks"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreihsp7jfyteidzz2im4nxncmdyxdiqucakx45or2i63vhhslxddhrm",
+  "nullified": true,
+  "createdAt": "2023-10-10T20:34:23.366Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "wdTABQB7wYnOxQ4UwigC-JAlm0kCtPHpXdMWGX3ff10ptsDCIZcImEfBnvEET4Iiw9Nc41IKQXTArzAlXEhkPw",
+   "prev": "bafyreid2tbopmtuguvuvij5kjcqo7rv7yvqza37uvfcvk5zdxyo57xlfdi",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://bsky.social"
+    }
+   },
+   "alsoKnownAs": [
+    "at://genco.me",
+    "at://crime.rocks",
+    "at://cyber.crime.rocks"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreiafe2tt3xhvufat3peri6qjqkjrv55fuxbnwtrjbfce5zdnbsdisy",
+  "nullified": false,
+  "createdAt": "2023-10-10T20:39:50.484Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "O3a3AeWIZu-nxR_MWhFmrO2FbQ2aemtrAAHG0PwhUj1uAQGvQjdSzUz9SwczVNqgcGd45eIx-22QUfEnG-YM0g",
+   "prev": "bafyreiafe2tt3xhvufat3peri6qjqkjrv55fuxbnwtrjbfce5zdnbsdisy",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://bsky.social"
+    }
+   },
+   "alsoKnownAs": [
+    "at://genco.me",
+    "at://crime.rocks",
+    "at://cyber.crime.rocks",
+    "at://drugu.se",
+    "at://recreational.drugu.se"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreifq7bmpm3kqenrxeibkzhcbxefnsu4zilphnmijb6tk2epsvxizre",
+  "nullified": false,
+  "createdAt": "2023-10-10T20:56:34.318Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "2KGcOfxB069VkpB1kIRkBWsOScClMmJXcYvADvanosRxczx9HPeM3v4fb2kCAD6ShVwQhDta_JjRTt0DdJB11g",
+   "prev": "bafyreifq7bmpm3kqenrxeibkzhcbxefnsu4zilphnmijb6tk2epsvxizre",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://bsky.social"
+    }
+   },
+   "alsoKnownAs": [
+    "at://genco.me",
+    "at://crime.rocks",
+    "at://cyber.crime.rocks",
+    "at://drugu.se",
+    "at://recreational.drugu.se",
+    "at://very.international"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreicfmqgjbbu2he4fdq4lzcr75ugylje2dleirxyfexbbfbqbqxbrhe",
+  "nullified": false,
+  "createdAt": "2023-10-11T08:46:35.540Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "GLmekzwd_tyjRaKx-_le0VyxtLLi3dGLmevl-neg7UhTS1TAHSXdipyP9Q2y-ryrWKmy4iwThxO-uCvzBIozCA",
+   "prev": "bafyreicfmqgjbbu2he4fdq4lzcr75ugylje2dleirxyfexbbfbqbqxbrhe",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://genco.me",
+    "at://crime.rocks",
+    "at://cyber.crime.rocks",
+    "at://drugu.se",
+    "at://recreational.drugu.se",
+    "at://very.international"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shoNWrZN1RSMKagL3KnJDRjYEHHZ1i6ZccBgd3UrfpNrDt"
+   }
+  },
+  "cid": "bafyreidubsc3chwv7g5llgaplaozxkp42sa2qtun6ezs27qvkkhhv5hbu4",
+  "nullified": false,
+  "createdAt": "2023-11-13T02:16:47.444Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "VIOOp2JllcDjy5h2E6Z5wrK_Wg9FssAKPv6sLvNklQRt9IkdeFL6L7qqU-XTx1Sx59b80lfvFA0qciDj7Tovlg",
+   "prev": "bafyreidubsc3chwv7g5llgaplaozxkp42sa2qtun6ezs27qvkkhhv5hbu4",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeoeo.bsky.social",
+    "at://crime.rocks",
+    "at://cyber.crime.rocks",
+    "at://drugu.se",
+    "at://recreational.drugu.se",
+    "at://very.international"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shoNWrZN1RSMKagL3KnJDRjYEHHZ1i6ZccBgd3UrfpNrDt"
+   }
+  },
+  "cid": "bafyreia57xtiqjyp6pkhvm3ygu2qfvh7drvodlmbnbn7ximqifkzrsyuzu",
+  "nullified": false,
+  "createdAt": "2024-01-23T15:42:07.787Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "ElTbA7E7UJWgGZrpikHsvOsxDpmZgvHPXi5ZdUeQKq8h03uh9gPIVYczFAY7fY32SjS2Ll2viL6ZGM_pcGYQjw",
+   "prev": "bafyreia57xtiqjyp6pkhvm3ygu2qfvh7drvodlmbnbn7ximqifkzrsyuzu",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeoeo.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreibncy6ybrhrdvtf6khzl4huqcwoup3u7aay6duxfeulmpfjtrpjd4",
+  "nullified": false,
+  "createdAt": "2024-01-23T15:44:09.488Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "02ZKz7OG3Un9dEdVuunnGhoKuNDytNhMVLmm2pUusAxJXsEDdTn3Ho72aSwDbzzlFfZ04Ok_DsOiWLj6ajIblA",
+   "prev": "bafyreibncy6ybrhrdvtf6khzl4huqcwoup3u7aay6duxfeulmpfjtrpjd4",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeo.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreidla66ol2bfnfce5bct4pszeeldqdw5basx7vdf5zfoakbvtupcie",
+  "nullified": false,
+  "createdAt": "2024-01-23T15:45:58.027Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "pXfg5UUZDe6TvZG-nuM0U7Lhh1UuJR-xP3nh8CglxERO8B5-MzZiZwi6oSWu965S9um-uP2jiweRP9-_oaD-CA",
+   "prev": "bafyreidla66ol2bfnfce5bct4pszeeldqdw5basx7vdf5zfoakbvtupcie",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeoeo.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreif5vqevgtqq75nigsxpgf22ab22wwscb5pcdfxlrd6dqxchmy4icu",
+  "nullified": false,
+  "createdAt": "2024-01-24T12:33:09.478Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "067eMCFEjZXDErmbiGtmgn-dPXIOzndQQvOI0YG81ZsquMnat34PXrUC8om020JFZD7D5GC2tjWuuZZikRs5iQ",
+   "prev": "bafyreif5vqevgtqq75nigsxpgf22ab22wwscb5pcdfxlrd6dqxchmy4icu",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeo.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+   }
+  },
+  "cid": "bafyreib3qkyyk7pjev5jmfgqs72ijud52uiposfnwf246mgbejqujnmuvu",
+  "nullified": false,
+  "createdAt": "2024-01-24T12:34:16.441Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "NnrpcJuv1cWVsJaKFqCuTuxIrVJEl5XxenAZKEKJvZpkjhi3IpasN19_Ev41fjQcfl1H7VICGVUVJwfbr5fyEQ",
+   "prev": "bafyreib3qkyyk7pjev5jmfgqs72ijud52uiposfnwf246mgbejqujnmuvu",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeoeo.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shoNWrZN1RSMKagL3KnJDRjYEHHZ1i6ZccBgd3UrfpNrDt"
+   }
+  },
+  "cid": "bafyreid5fsoaqf6utrqr7f3oyqd7kym6dnb2ha264in3mhf6bsp4xqsrim",
+  "nullified": false,
+  "createdAt": "2024-01-24T12:34:47.171Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "QceN7rRgWREpRPcChJNomt5SVTFxkck2_ZzCAl1FisRdgoWBdELLN5217Uy0m0XGG8PQ410KozNORL0IlxT8LA",
+   "prev": "bafyreid5fsoaqf6utrqr7f3oyqd7kym6dnb2ha264in3mhf6bsp4xqsrim",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeo1.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shoNWrZN1RSMKagL3KnJDRjYEHHZ1i6ZccBgd3UrfpNrDt"
+   }
+  },
+  "cid": "bafyreifzsayjsfxjwjhhljavy5tsbkm7por34lkkldppm5heyji4ii3k6u",
+  "nullified": false,
+  "createdAt": "2024-01-30T20:41:54.367Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "sQugizkvp6wbngY3rpMkdOwwX-egkkROPfGQjmNL62x83Geit2OVXSBQ0tnArpu74ai48jWzZ88MN4QmJaHuSQ",
+   "prev": "bafyreifzsayjsfxjwjhhljavy5tsbkm7por34lkkldppm5heyji4ii3k6u",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://amanita.us-east.host.bsky.network"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeo.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg",
+    "did:key:zQ3shpKnbdPx3g3CmPf5cRVTPe1HtSwVn5ish3wSnDPQCbLJK"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shoNWrZN1RSMKagL3KnJDRjYEHHZ1i6ZccBgd3UrfpNrDt"
+   }
+  },
+  "cid": "bafyreia6oqjm7fci5luqskzgi6zd3dckxs6gncf4moraiinslnogtqck64",
+  "nullified": false,
+  "createdAt": "2024-01-30T20:42:03.755Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "3bocPwTp9Z1KXnesWKZni0lLzIz4vFYD89yTtLotvT9WbcfPGaKzAd2McmACmqFM0vZO2XV3wQ8ngK8an5RixQ",
+   "prev": "bafyreia6oqjm7fci5luqskzgi6zd3dckxs6gncf4moraiinslnogtqck64",
+   "type": "plc_operation",
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://goeo.lol"
+    }
+   },
+   "alsoKnownAs": [
+    "at://goeoeo.bsky.social"
+   ],
+   "rotationKeys": [
+    "did:key:zDnaepbLeZpNrs4jp24Rio9CumZzws9avgn8MDxgt63d8hPeY"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shoNWrZN1RSMKagL3KnJDRjYEHHZ1i6ZccBgd3UrfpNrDt"
+   }
+  },
+  "cid": "bafyreidifsxv2nqst2so6tdajaaiur3dsfm2olwoxcbnrbawvtwi3v7wky",
+  "nullified": false,
+  "createdAt": "2024-03-05T04:49:17.116Z"
+ },
+ {
+  "did": "did:plc:pkmfz5soq2swsvbhvjekb36g",
+  "operation": {
+   "sig": "WZHRGMyDAjORhzgwgL_DvHoWc3wD3B4lZHcFtQc7TJhcdoLsTYXbWVc_H4LwnopdaAo5dasLGhRt3qlyZ5TeDQ",
+   "prev": "bafyreidifsxv2nqst2so6tdajaaiur3dsfm2olwoxcbnrbawvtwi3v7wky",
+   "type": "plc_tombstone"
+  },
+  "cid": "bafyreiffflgoag5fasdw3x3zagw7wsalqaskzpp5j4cw34ohuax6r2a6te",
+  "nullified": false,
+  "createdAt": "2024-03-05T04:50:02.819Z"
+ }
+]
