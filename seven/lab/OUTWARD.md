@@ -121,7 +121,27 @@ Then it is enough to have one inequality for a single triangle, with five number
 Most breaks found lie near a pole, where the velocity points almost along an edge. There the inclinations and the longitude swing with the direction of approach, and only the angle between the two velocities, seen along the edge, can follow it. The basis had no such term, and the search hardly sampled there.
 `triangle.py` now has both; results to come. (Paper 2's theorem is about whole corners and is not touched by this: what failed is a rule of ours for single triangles.)
 
-A triangle rule, if there is one, is the kind of statement interval arithmetic can settle. Proved for all s in [c, 1], such a rule would show that a sheet as in the claim has s0 < c. Small s is the hard end, and needs more than one corner.
+### All three corners of a triangle
+
+Codex's [Paper 7](https://proofs.mino.mobi/seven/papers/p7/paper) removes the difficulty: the mean over a marked face does not care which of its three corners is the root, so the three corner terms may be **added**, and a surplus at one pays for a deficit at another. With A(t) = 0.938 |t|^s and nothing else, that gives an interval proof for every s in [4/5, 1], hence d < 4/5 for its packing exponent d, given Papers 5 and 6. My own code, from raw vectors, finds no counterexample to its Lemma 2 or Lemma 3 in about 9 million random triangles, and its integer check reproduces. Paper 6 also proves the cancellation without the assumption of finitely many corners in every ball.
+
+`face.py` looks for the best rule of that kind with more terms: A and B may depend on the neighbour's speed, and H on the far velocity seen from the ray. A face has 5 numbers. Margins are per sum of |coefficients| = 1 and of the three r_i^s, so compare them within a row only.
+
+| s | terms | best rule under the search | separate attack (`face_check.py`) |
+| --- | --- | --- | --- |
+| 0.8 | 20, edge projections only | 0.0023 | not run |
+| 0.7 to 0.3 | 20, edge projections only | none | |
+| 1/2 | 16 | 0.0034 | 0.00008, hardly there |
+| 1/2 | 78 | 0.028 | 0.028 |
+| 1/4 | 207 | 0.0071 | 0.0028 |
+| 0.15 | 207 | none so far (-0.0004) | |
+| 0.1 | 207 | none | |
+
+`face_check.py` also confirms on 900 real corners that the seven faces' terms add up to edge terms that change sign from end to end (worst gap 2e-12).
+
+**What this suggests.** A rule for one triangle probably exists for all s from about 1/4 to 1. Proved on that range it would give d < 1/4 in place of 4/5. The rules at s = 1/2 and 1/4 are in `sheets/face_rule_*.npz`.
+Projections alone stop between 0.8 and 0.7; below that the speeds are needed, and an interval proof has 5 numbers instead of 2. The margin at 1/2 is comfortable.
+**What it does not reach.** Below about 0.15 no one-triangle rule was found, so d between 0 and there, and d = 0 itself, need more of the sheet at once, or another argument. Paper 7's other assumption, uniformly simple stars, stays too.
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 

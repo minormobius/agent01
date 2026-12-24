@@ -1,15 +1,38 @@
 {
  "run": "out-8",
- "why": "Runs after out-7. (1) corner.py: is there a rule on one corner of seven triangles (13 numbers) that OUTWARD.md's edge flows can use, at s = 1 down to 0.15? (2) triangle.py: does it split into one inequality per triangle (5 numbers), which a computer could settle rigorously? s = 19/12 is Codex's proved case, as a check. (3) The clean seventh rings and the two four-dimensional chains go on from where out-7 leaves them. Queued again on 24 December with a triangle.py that samples near the poles and has terms for them: the first version's rules all broke there.",
+ "why": "Runs after out-7. (1) face.py: after Codex's Paper 7 (d < 4/5), rules that add the three corners of one triangle, with more terms, at powers from 0.7 down to 0.1. How low do they go, and how small can the rule be? (2) corner.py: the same question for one whole corner at small powers. (3) The clean seventh rings and the two four-dimensional chains go on from where out-7 leaves them.",
  "minutes": 330,
  "groups": [
   {
-   "name": "corner-a",
+   "name": "face-a",
    "cmds": [
-    "python seven/lab/corner.py 1 240 1",
-    "python seven/lab/corner.py 0.5 240 1",
-    "python seven/lab/corner.py 0.25 240 1",
-    "python seven/lab/corner.py 0.15 240 1 big"
+    "python seven/lab/face.py 0.7 120 1 flat",
+    "python seven/lab/face.py 0.65 120 1 flat",
+    "python seven/lab/face.py 0.7 240 1 small",
+    "python seven/lab/face.py 0.4 240 1 small"
+   ]
+  },
+  {
+   "name": "face-b",
+   "cmds": [
+    "python seven/lab/face.py 0.5 240 2 mid",
+    "python seven/lab/face.py 0.35 240 1 mid",
+    "python seven/lab/face.py 0.25 240 1 mid",
+    "python seven/lab/face.py 0.2 240 1 mid"
+   ]
+  },
+  {
+   "name": "face-c",
+   "cmds": [
+    "python seven/lab/face.py 0.25 240 3 big",
+    "python seven/lab/face.py 0.2 240 1 big"
+   ]
+  },
+  {
+   "name": "face-d",
+   "cmds": [
+    "python seven/lab/face.py 0.15 240 2 big",
+    "python seven/lab/face.py 0.12 240 1 big"
    ]
   },
   {
@@ -19,24 +42,6 @@
     "python seven/lab/corner.py 0.35 240 2",
     "python seven/lab/corner.py 0.25 240 2 big",
     "python seven/lab/corner.py 0.2 240 2 big"
-   ]
-  },
-  {
-   "name": "triangle-a",
-   "cmds": [
-    "python seven/lab/triangle.py 1.58333333 240 1",
-    "python seven/lab/triangle.py 1 240 1",
-    "python seven/lab/triangle.py 0.95 240 1",
-    "python seven/lab/triangle.py 0.9 240 1"
-   ]
-  },
-  {
-   "name": "triangle-b",
-   "cmds": [
-    "python seven/lab/triangle.py 1 240 2",
-    "python seven/lab/triangle.py 0.8 240 2",
-    "python seven/lab/triangle.py 0.7 240 2",
-    "python seven/lab/triangle.py 0.6 240 2"
    ]
   },
   {
