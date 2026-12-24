@@ -2,6 +2,7 @@
 import { writeFileSync } from 'node:fs';
 import { history } from '../../../public/vent/sea/neighborhoods/snapshot.mjs';
 import { spring, grow, at } from '../../../public/vent/sea/neighborhoods/mouth/engine.mjs';
+import { withoutTiers } from '../../../public/vent/sea/neighborhoods/mouth/radial.mjs';
 import { interception } from '../../../public/vent/sea/neighborhoods/mouth/branch.mjs';
 import { flow } from '../../../public/vent/sea/neighborhoods/plumes.mjs';
 import { lineage, horizon } from '../../../public/vent/sea/neighborhoods/mouth/selection.mjs';
@@ -124,3 +125,34 @@ for (const weather of ['swift', 'quiet']) {
   );
 }
 save('transplant', checks);
+
+// Replay each selected lineage with only the new tier initiations
+// disabled. Both treatments pay for their actual growth from day zero.
+const tiers = [];
+for (const efficiency of [0.18, 0.03, 0])
+  for (const row of rows) {
+    for (const genes of [row.genes, withoutTiers(row.genes)]) {
+      const f = at(grow(s, { ...options, form: 'evolve', genes, efficiency }), horizon);
+      const params = new URLSearchParams({
+        form: 'evolve',
+        site: s.code,
+        weather: options.weather,
+        day: horizon,
+        uptake: Math.round(efficiency * 100),
+        genes,
+      });
+      tiers.push({
+        seed: row.seed,
+        uptake: efficiency,
+        tiers: genes === row.genes ? 'inherited' : 'suppressed',
+        shoots: f.tree?.buds || 0,
+        whorls: f.tree?.levels || 0,
+        height_mm: f.h,
+        work_W: f.work,
+        import_used_umol_s: f.used,
+        spare_gC: score(f),
+        replay: 'https://eu.mino.mobi/vent/sea/neighborhoods/mouth/?' + params,
+      });
+    }
+  }
+save('tiers', tiers);

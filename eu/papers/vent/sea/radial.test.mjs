@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { history } from '../../../public/vent/sea/neighborhoods/snapshot.mjs';
 import { spring, at, grow, availability } from '../../../public/vent/sea/neighborhoods/mouth/engine.mjs';
 import { horizon, rounds, size, lineage } from '../../../public/vent/sea/neighborhoods/mouth/selection.mjs';
-import { founder, valid } from '../../../public/vent/sea/neighborhoods/mouth/radial.mjs';
+import { founder, valid, withoutTiers } from '../../../public/vent/sea/neighborhoods/mouth/radial.mjs';
 import { geometry, interception } from '../../../public/vent/sea/neighborhoods/mouth/branch.mjs';
 import { flow } from '../../../public/vent/sea/neighborhoods/plumes.mjs';
 import { experiment } from '../../../public/vent/sea/neighborhoods/mouth/settings.mjs';
@@ -37,6 +37,17 @@ assert.ok(
 const ratios = rows.map((r) => r.root_umol_s / r.aligned_umol_s).sort((a, b) => a - b);
 close((ratios[5] + ratios[6]) / 2, 2.066327, 0.00001);
 assert.equal(rows.filter((r) => +r.outlets === 2 * s.count).length, 9);
+const tiers = table('tiers');
+assert.equal(tiers.length, 72);
+for (let i = 0; i < tiers.length; i += 2) {
+  const a = tiers[i],
+    b = tiers[i + 1];
+  const genes = (r) => new URL(r.replay).searchParams.get('genes');
+  assert.equal(a.seed, b.seed);
+  assert.equal(genes(b), withoutTiers(genes(a)));
+  assert.equal(+b.whorls, 0);
+  assert.ok(+a.uptake ? +a.spare_gC > +b.spare_gC : +a.spare_gC < +b.spare_gC);
+}
 const moves = table('transplant');
 assert.equal(moves.length, 164);
 assert.ok(moves.every((r) => r.site !== 'B04'));

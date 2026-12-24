@@ -1,5 +1,5 @@
 import { family } from './family.mjs';
-import { valid } from './radial.mjs';
+import { valid, withoutTiers } from './radial.mjs';
 import { forms } from './branch.mjs';
 import { grow, at, duration, availability, bore } from './engine.mjs';
 import { jets } from './jets.mjs';
@@ -62,8 +62,12 @@ function render() {
   const evolved = form === 'evolve';
   const show = Object.keys(forms);
   if (evolved) show.push('evolve');
-  function calc(goal, mode = 'collar', morph = form) {
-    const genes = morph === 'evolve' ? settings.genes : undefined;
+  function calc(
+    goal,
+    mode = 'collar',
+    morph = form,
+    genes = morph === 'evolve' ? settings.genes : undefined,
+  ) {
     const days = day <= 1095 ? 1095 : duration;
     const key = [head, weather, goal, mode, morph, spread, efficiency, genes, days].join('/');
     if (!cache.has(key)) {
@@ -157,6 +161,14 @@ function render() {
     compareForms ? calc(goal, 'collar', t) : calc(t, 'collar', 'collar'),
     compareForms ? t === form : !bare && t === goal,
   ]);
+  const control = evolved && compareForms && s.strain >= 0 ? withoutTiers(settings.genes) : null;
+  $('matched').hidden = !control || control === settings.genes;
+  if (!$('matched').hidden) {
+    const paired = new URLSearchParams(params);
+    paired.set('genes', control);
+    $('controlLink').href = '?' + paired;
+    rows.push(['No tiers', calc(goal, 'collar', form, control), false]);
+  }
   say('target', compareForms ? 'Growth' : 'Target');
   $('compare').innerHTML = rows
     .map(

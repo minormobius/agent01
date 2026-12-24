@@ -5,6 +5,15 @@ const { sin, cos, atan2, hypot, PI, max, min, round, floor } = Math;
 
 export const founder = 'a43ca41259838c52962098af6489578596ac74695686';
 export const valid = (g) => typeof g === 'string' && g.length === founder.length && /^[0-9a-f]+$/.test(g);
+// Matched intervention: suppress new whorls but keep the original
+// pioneer's timing, shoot architecture, hot bends and bridge rules.
+export function withoutTiers(genes = founder) {
+  if (!valid(genes)) throw RangeError('Growth program');
+  const loci = genes.match(/../g);
+  loci[5] = '00'; // initial density
+  loci[7] = '00'; // no positive density gradient
+  return loci.join('');
+}
 export function traits(genes = founder) {
   if (!valid(genes)) throw RangeError('Growth program');
   const v = genes.match(/../g).map((x) => parseInt(x, 16) / 255);
