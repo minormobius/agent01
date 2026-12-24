@@ -69,6 +69,14 @@ An edge leaving the ball costs at most C phi_y^s with y in the next sphere, in a
 *Limits.* The averages bound the speeds at every fixed distance in probability, and the shapes are compact (Paper 5, section 1), so the laws of (P recentred, D/phi_o) have a limit along n, then along s up to s0. In it D becomes a one-sided field (Paper 5, Lemma 3), J' becomes J, the sum in 2 is bounded by 7C and
 continuous, so its expectation passes to the limit and is 0. In 1 only an inequality survives, because mass may escape. QED
 
+**For an auditor: where it could break.**
+
+1. *Matching.* Paper 5 counts broken pairs in a finite list. Here the list is every copy of the whole sheet in a cell, finite because the sheet does not pile up. Is "next copy" the same relation seen from both ends of an edge, outside O(n^3) corners?
+2. *Good balls.* Do the two conditions on n hold together infinitely often, with g(s) only a limsup?
+3. *Edges.* J' must be exactly antisymmetric for the pairs that do match, although D meets the edge equation only to first order. Is the cut-off harmless in the limit, also where phi_y/phi_o tends to 0?
+4. *The rim.* The cost of the edges that leave the ball is bounded with W(n + 1) - W(n). The ball grows exponentially, so nothing weaker would do.
+5. *The assumptions.* Can "finitely many corners in every ball" be dropped, as Paper 5 drops it for the averages? Can s0 be 0?
+
 So with s = s0, for any b_k >= 0 and any such J,
 
     E [ sum_y J(o, y) + sum_k b_k ( mean over distance k of (phi_y/phi_o)^s - 1 ) ]  <=  0.
@@ -83,12 +91,12 @@ Tests (`combine.py`), two rings only: patches from finished sheets, then patches
 
 | s | with averages at distance 1 and 2: attacks, least bracket left | one corner and its seven neighbours only (`local`) |
 | --- | --- | --- |
-| 1 | about 320, 0.50, level | 18, 0.51 |
-| 1/2 | about 320, 0.33, level | 22, 0.37 |
-| 1/4 | about 340, 0.08, nearly level | 22, 0.06 |
-| 1/10 | not run | none survives (4) |
+| 1 | about 320, 0.50, level | about 240, 0.45 |
+| 1/2 | about 320, 0.33, level | about 260, 0.21, still falling slowly |
+| 1/4 | about 340, 0.08, nearly level | broken after 28 in all |
+| 1/10 | not run | broken after 4 |
 
-Every run starts from the patches that broke earlier choices. The `local` runs lasted under a minute each, so expect them to fall. If one of these one-corner rules is true it is a finite question about eight corners, the kind Paper 2 settles by interval subdivision.
+Every run starts from the patches that broke earlier choices. The longer `local` runs were cut short after about ten minutes. If one of these one-corner rules is true it is a finite question about eight corners, the kind Paper 2 settles by interval subdivision.
 Proved for all s in [c, 1], it would show that a sheet as in the claim has s0 < c. Small s is the hard end.
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
