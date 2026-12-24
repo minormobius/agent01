@@ -1,0 +1,263 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={How fast must the layers separate?}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge How fast must the\\[2pt] layers separate?\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 5 \hfill Research draft $\cdot$ 24 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+An injective sheet of equilateral triangles with seven at each vertex has exponentially many vertices competing for space. We study how the separation of nearby copies changes along the sheet. For uniformly simple stars the vertex set has local upper box dimension at most one in a uniform sense. If this dimension is positive, it gives an exponent for which a single probability law on infinite limit placements and one-sided motions controls the mean separation at every distance. The argument orders finite samples and counts how often matching can fail. It needs no nearest layer, even for a dense stack. A separate integer calculation gives lower bounds for the amplification of gaps on two six-ring disks. The general existence problem remains open.
+\end{abstract}
+
+\secname{An outward test at every distance}
+
+Let $X$ be the simply connected triangular surface of valence seven, with an orientation and the graph distance on its vertices. A placement is affine and isometric on each closed unit equilateral triangle. We ask for injectivity on all points in $\R^3$, with no properness assumption. A flag is a marked face, a positively ordered triple of triangle vertices with its first vertex the root. Such a marking identifies $X$ uniquely with the standard marked tiling. Write $o$ for its root and $S_k$ for its graph sphere of radius $k$. The growth rate is $\lambda=(3+\sqrt5)/2$. The sphere sizes start at $7,21$ and satisfy $s_{k+2}=3s_{k+1}-s_k$ for $k\ge1$, by the boundary substitution $2\mapsto223$, $3\mapsto23$ on incident face counts.
+
+A star consists of the seven closed triangles at one vertex. Its link is the spherical polygon of seven successive unit directions joined by shorter arcs. We assume throughout that the injective placement $P$ has uniformly simple stars. This means that all limits of translated marked stars with center zero have simple links. It gives a compact family of embedded stars, since a star is a truncated cone over its link.
+
+Let $M(t)$ be the supremum, over all Euclidean unit balls, of the size of a $t$-separated subset of the vertex images in that ball. Put
+\[
+ d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)}.
+\]
+The supremum comes before the limit. In particular $d>0$ if for some $a,b>0$ and arbitrarily large $n$ one can select $\exp(an)$ vertices in an intrinsic ball of radius $n$ with mutual distances at least $\exp(-bn)$ in space. Cover the Euclidean ball of radius $n$ by $O((1+n)^3)$ unit balls to see that $d\ge a/b$. If $d=0$, for every fixed $b>0$ only $\exp(o(n))$ balls of radius $\exp(-bn)$ suffice to cover the vertices of any intrinsic ball of radius $n$.
+
+Recenter $P$ at any marked face by subtracting its first vertex and identifying the marking with the standard one. Let $\mathcal L$ be the closure of these placements in pointwise convergence. It is compact by diagonal extraction since each vertex is a bounded number of unit steps from zero. Its members may have distant self-intersections.
+
+For $Y\in\mathcal L$ use the oriented normal $n_F=(Y_j-Y_i)\times(Y_l-Y_i)$ on a positive triangle $F=ijl$. All these normals have length $\sqrt3/2$. A one-sided field $U$ satisfies
+\[
+ (Y_j-Y_i)\cdot(U_j-U_i)=0,\qquad n_F\cdot U_i\ge0
+\]
+on every edge and at every incident face corner respectively. Write
+\[
+ H_i=\sum_{F\ni i}n_F,\qquad \phi_i=H_i\cdot U_i,\qquad
+ A_k(s)=\frac1{|S_k|}\sum_{i\in S_k}\phi_i^s.
+\]
+The gap $\phi_i$ differs from the average of the seven unit-normal velocities by a fixed factor. Ratios of gaps use the same convention as Claude's outward test.
+
+\begin{theorem}
+We have $d\le1$. If $d>0$, there exists a probability law on pairs $(Y,U)$ with $Y\in\mathcal L$, a one-sided field on all of $X$, and $\phi_o=1$, such that
+\[
+                    \mathbb E\, A_k(d)\le1\qquad(k=1,2,\ldots).
+\]
+In particular for each finite list of positive weights summing to one there is a normalized field on an infinite limit placement with the corresponding weighted average at most one.
+\end{theorem}
+
+The same law works at all distances. This does not assert that a single field meets every inequality with constant one. It does give a single infinite pair with $A_k(d)\le 2k^2$ for every $k$, since the sum of the exceptional probabilities is at most $\sum_{k\ge1}1/(2k^2)<1$. No actual finite motion of a limit placement is asserted.
+
+\paragraph{A quantitative version.}
+For a positive integer $R$, a local field assigns velocities on the ball through $S_R$. Impose all internal edge equations and all the corner inequalities at these vertices, using the full incident faces through radius $R+1$.
+
+\begin{theorem}
+Fix $s>0$, positive weights $p_1,\ldots,p_R$ of sum one, and $q>1$. Suppose on every $Y\in\mathcal L$ every nonzero local field satisfies
+\[
+                \sum_{k=1}^R p_k A_k(s)>q\phi_o^s.
+\]
+Then
+\[
+                d\le \frac{s\log\lambda}{\log\lambda+(\log q)/R}.
+\]
+The same conclusion holds with some weights zero if the displayed strict inequality still holds for all nonzero local fields, including those with $\phi_o=0$.
+\end{theorem}
+
+For instance a continuous nonconstant curve in the closure of the vertex positions gives $d\ge1$ by projecting a bounded subarc on a line. The gain condition in Theorem 2 with $s=1$ precludes such a curve. An auxiliary real parameter alone does not guarantee a curve of attained or limiting positions.
+
+\secname{Order on a small stack}
+
+We use actual positions in space when comparing two markings. Distance between marked faces or stars means maximum corresponding vertex distance. Stars are marked by the incident face and orientation. Correspondence at any other vertex is induced by the marked isomorphism of $X$.
+
+\begin{lemma}
+There is a fixed small face tolerance for which any finite list of distinct marked faces within that diameter is strictly ordered across their interiors. The pair orders agree on sublists and under cyclic permutation of the marked triangle. For two sufficiently close marked stars the order agrees at all incident faces. If the second is above the first and $D$ is its center minus the first center, then for some uniform $a>0$
+\[
+                 H_{\rm first}\cdot D\ge a|D|.
+\]
+Moreover along any sequence of such pairs with star distances tending to zero, every limit of $D/|D|$ is weakly positive on the corresponding limiting normals.
+\end{lemma}
+
+\begin{proof}
+Two sufficiently close marked faces with distinct markings have disjoint root stars. Indeed, centers at graph distance one are a unit apart. At distance two they are distinct neighbors of one vertex and have a uniform separation by compact simplicity. If the centers coincide, close markings must agree for the same reason. These observations also apply after re-marking by any fixed change of flag, which is a bijection on markings.
+
+Project along the normal of one face to its plane. Nearby triangles give graphs over a common neighborhood of its centroid. They are disjoint there, so their heights order them strictly. The sign between two is the side of the first oriented plane containing the second centroid, since this centroid projects inside the first triangle. This description is independent of the reference chosen in the list. For adjacent faces use projection along the sum of their unit normals. The normals are never opposite, uniformly by compactness. The reference pair projects to a strictly convex rhombus split by its diagonal. Both nearby pairs are graphs over convex quadrilaterals. Their common interior is connected and contains the projected centroids for the comparisons on both faces. This propagates order around a star.
+
+For the limiting sign let $h$ be the star distance. In a matched face compare the two points at fraction $32|D|$ from the respective centers toward the face centroids. Their difference is $D+O(h|D|)$. In projection to the first face each has boundary margin at least $8|D|$ for small $h$, and their projections differ by at most $2|D|$. The second graph has slope $O(h)$, giving $n_F\cdot D\ge-O(h|D|)$. These are the nearby-face estimates of Paper 2.
+
+The seven normals span space. Otherwise for a common perpendicular all seven spherical arcs lie on meridians through its poles. With a simple link one cannot reverse direction or change meridian away from a pole. Such a closed link consists of two pole-to-pole semicircles and has length $2\pi$, whereas the link has length $7\pi/3$. Thus a weakly positive unit direction has strictly positive sum of normal products. Compactness gives the uniform estimate, and also $\phi_i\ge a|U_i|$ for one-sided fields after decreasing $a$ if needed.
+\end{proof}
+
+Cover the stars centered in a unit ball by a bounded number of small cells in the space of ordered tuples, using cells of diameter small enough for the lemma. In a cell one may use one fixed $H$ from a representative in the cell and obtain the lower bound with $a/2$, by continuity. The scalar $H\cdot P_i$ therefore increases in face order and controls the center distance. Each cell contributes $O(1/t)$ separated centers. This proves $d\le1$.
+
+\secname{The corner between two others}
+
+The next step addresses the difficulty that a third layer could enter between two matched faces with a different triangulation.
+
+\begin{lemma}
+There is a fixed $\rho>0$ with the following property. For any $\epsilon>0$ there is $\sigma>0$ such that if the marked stars of $A,B$ are within $\sigma$, and the marked face of $C$ is within $\rho$ of that of $A$ and strictly between the two faces in order, then the marked star of $C$ is within $\epsilon$ of that of $A$.
+\end{lemma}
+
+\begin{proof}
+Choose $\rho$ well inside the face tolerance, less than $1/100$, and less than a tenth of the uniform separation of distinct rays in one link, measured by chord length. Suppose the conclusion fails as $\sigma$ tends to zero. Center $A$ at zero. Pass to limits of all three stars, the first two tending to the same embedded star $S$ and the third to an embedded star $T$ with center $y$, $|y|\le\rho$.
+
+Inside the ball of radius $1/2$ about zero the first two stars are pieces of complete cones, since the opposite edges are at distance $\sqrt3/2$ from their centers. Each cone has two sides labeled by orientation, using the two regions of its spherical link. The third star scaled about its own center by $1/3$ lies inside this ball and is connected. It misses both cones there by disjointness of stars. It lies on opposite labeled sides of them. Indeed, take a point of its marked face with barycentric weights $4/5,1/10,1/10$ in the unscaled triangle. Its projection is interior to the other two marked faces with room to spare for sufficiently small fixed $\rho$. The face order gives the two side signs.
+
+Off the limiting cone the two labels at a given point eventually agree, also for points approaching it. To see this, join the point's radial direction on the sphere to a direction just to one chosen side of an interior link arc, by a path missing the link. This path has positive clearance, and the nearby oriented arcs give the same side label there. Thus the inner third of $T$ lies on $S$.
+
+If $y\ne0$, the intrinsic surface of $S$ near $y$ is flat, including at an interior point of a crease. Unfolding the at most two incident planes gives a planar neighborhood. A sufficiently small star about $y$ from $T$ would put seven disjoint angular interiors of size $\pi/3$ there. The unfolding preserves angles of the sectors, as is seen by splitting at the crease if necessary. This is impossible. Hence $y=0$. The two links are now embedded circles with one contained in the other, and so equal. A change of great circle on the link marks a corner of both polygons. At least one exists by the length. Stepping by arclength $\pi/3$ recovers all seven rays. The original face closeness identifies the marked pair of rays, hence the entire marked stars coincide in the limit, a contradiction.
+\end{proof}
+
+\secname{Counting broken matches}
+
+Start with any finite list of distinct flags whose root stars are in a sufficiently small cell, sorted in face order. A pair will mean two consecutive flags on this list. For each vertex of the standard tiling choose a shortest path from the root. At each new vertex mark the triangle on a fixed side of the entering edge with the new vertex first. This choice, transported to each copy, is the same re-marking bijection on the whole list. At a step the triangle used for entry belongs to the preceding star.
+
+Fix a small star tolerance $\tau$. It may be decreased arbitrarily. Choose it below the $\sigma$ of Lemma 4 for $\epsilon$ small enough to make the preceding star's incoming face within $\rho$ and to allow order transport throughout that star. Also take $\tau$ much smaller than $\rho$ and the face tolerance. Use initial cells of diameter below $\tau$. Say a pair survives at radius $r$ if at every vertex within that radius its two corresponding stars are within $\tau$.
+
+\begin{lemma}
+Uniformly in the finite list and in $r\ge1$, at most
+\[
+                    C(1+r)^3\lambda^r
+\]
+pairs fail to survive. For every fixed target vertex $v$ at distance at most $r$, write $D_v$ for the difference of corresponding positions for a pair. For every $s>d$ we have
+\[
+                \sum_{\text{surviving pairs}}|D_v|^s\le C_s(1+r)^3.
+\]
+Constants can depend on the chosen tolerances.
+\end{lemma}
+
+\begin{proof}
+Consider one path of length $j\le r$ and the pairs close on each of its stars before the final one. At the end their incoming faces are within $\tau$. They lie in a ball of radius $j+O(1)$ about a fixed point. Cover these face pairs by $O((1+j)^3)$ face cells of diameter smaller than $\rho$, with both members in the same cell. For example take overlapping boxes of fixed small size for the first position and two unit directions, with $\tau$ chosen small in comparison. Assign each pair to one box.
+
+Within a box the ordered intervals of the transported pairs have disjoint interiors. Indeed, suppose the endpoint of another pair were strictly between the two members. At the preceding vertex, cyclically mark this same entering face with that vertex first. The outer two stars there are within $\tau$. Lemma 4 makes the intervening star close, and Lemma 3 preserves the intervening order on the preceding incoming face. Repeat back to the start. We would have an original list element strictly between consecutive elements. Endpoints cannot coincide except for a shared list element, by bijectivity. This proves the interval assertion. For the trivial path it is immediate.
+
+To count failures at the last star, cover its possible lower endpoints within the box by finitely many even smaller star cells. Use diameter below $\tau/2$ and below the threshold of Lemma 4 for $\epsilon=\tau/2$. Two failing pairs cannot have lower endpoints in the same small cell. Otherwise the upper endpoint of the earlier pair either equals the later lower endpoint or lies between the two lower endpoints. In either case its star is within $\tau$ of the earlier lower star. Thus a bounded number of pairs per box can first fail there. Every nonsurviving pair has a nearest failing vertex, and all preceding stars on its chosen path are close. Summing over the ball proves the count.
+
+For surviving pairs, subdivide by a bounded number of small star cells containing both endpoints at the target, as in the proof of $d\le1$. This is possible by selecting $\tau$ smaller than a fixed fraction of the required cell diameter. Within each such cell, the intervals in the scalar coordinate $H\cdot P_i$ have disjoint interiors and lengths at least $(a/2)|D_v|$. Among pairs with $|D_v|\ge t$, their lower endpoints are therefore separated in space by at least a constant times $t$. They lie in a bounded region per box. For any $d<u<s$, there are at most $O_u(t^{-u})$ such pairs per box for $0<t\le1$, by the definition of $M$. Sum the powers over dyadic scales and then over boxes to obtain the second estimate.
+\end{proof}
+
+\secname{From local gain to a dimension bound}
+
+\begin{proof}[Proof of Theorem 2]
+First assume $s>d$. For two close copies define $m_i=|H_i\cdot D_i|$, with $H_i$ from the first copy. This is comparable to $|D_i|$ by Lemma 3. For all sufficiently small $\tau$ the assumed local inequality gives
+\[
+             \sum_{k=1}^R\frac{p_k}{|S_k|}\sum_{i\in S_k} m_i^s
+                         \ge q m_o^s
+\]
+whenever the stars match within $\tau$ through radius $R$.
+
+Otherwise take failing comparisons with $\tau$ tending to zero. Translate the first copy to the origin and take a limit in $\mathcal L$. On the ball through $S_R$ divide the differences by their maximum norm and pass to a limit. The maximum is positive before division because two close distinct flags have different centers. Subtracting squared lengths gives the exact equation
+\[
+ \left(Y_j-Y_i+\tfrac12(D_j-D_i)\right)\cdot(D_j-D_i)=0
+\]
+with $Y$ here denoting the first copy before passage to the limit. The limit field preserves the edges to first order. Choose the common sign of the order using Lemma 3 along the connected ball, reversing the field if necessary. At a vertex with nonzero limiting velocity the limiting direction has all normal products nonnegative. Zero velocities satisfy the same inequalities. The resulting nonzero local field violates the strict hypothesis. No comparison of speeds at adjacent vertices was needed.
+
+Now start a walk at the root which chooses $k$ with probability $p_k$ and jumps uniformly to the sphere of radius $k$ about its current vertex. After $l$ jumps its law $\mu_l$ is supported within radius $r=Rl$. All surviving pairs satisfy the last inequality at every vertex where a jump is to be made. Iterating and summing only over these pairs gives
+\[
+ q^l \sum_{\text{survivors}}m_o^s
+ \le \sum_v\mu_l(v)\sum_{\text{survivors}} m_v^s
+ \le C_s(1+r)^3.
+\]
+The last estimate is for one fixed target at a time. Averaging avoids a factor for the number of possible targets.
+
+Choose $t$-separated vertex images in a unit ball and mark one face at each. Sort separately in the bounded number of starting cells. Every pair has $m_o\ge at$. Add the number of failed pairs from Lemma 5 and one per nonempty cell. We get
+\[
+ M(t)\le C_s'(1+Rl)^3\left(\lambda^{Rl}+t^{-s}q^{-l}\right).
+\]
+Taking $l$ to be the integer part of $s\log(1/t)/(R\log\lambda+\log q)$ proves the bound.
+
+If $d\ge s$, take any $z>d$. By the power mean inequality the same strict hypothesis holds at exponent $z$ with factor $q^{z/s}$. The case just proved yields
+\[
+             d\le\frac{z\log\lambda}{\log\lambda+(z/s)(\log q)/R}.
+\]
+Letting $z$ decrease to $d$ contradicts $d\ge s>0$. Thus only the first case is possible.
+\end{proof}
+
+\secname{One law for all radii}
+
+\begin{proof}[Proof of Theorem 1]
+We already proved the dimension upper bound. Assume $d>0$. Fix $R$ and strictly positive weights of sum one. There is some local field over a member of $\mathcal L$ with $\phi_o=1$ and
+\[
+                      \sum_{k=1}^R p_k A_k(d)\le1 .
+\]
+If this fails, the left side before normalization is strictly greater than $\phi_o^d$ on every nonzero field. Indeed, when the root gap is zero, some other gap must be positive by the spanning argument, and every sphere has positive weight. Normalize the maximum speed to one. This gives a compact set of placements and local fields. The strict inequality persists with factor $q>1$ by compactness, also vacuously if the set is empty. Theorem 2 at $s=d$ gives a contradiction.
+
+Let $B$ consist of the vectors $(A_1(d),\ldots,A_R(d))$ from local fields normalized at the root. The closed convex hull of $B$ meets the cube $[0,1]^R$. Otherwise strict separation from the compact cube gives a linear functional with infimum on $B$ above its maximum on the cube. All entries of $B$ are nonnegative, so replacing negative coefficients by zero preserves this gap. Adding sufficiently small positive coefficients and normalizing contradicts the preceding paragraph.
+
+Thus for each $R$ a finite mixture has $\mathbb E A_k(d)\le 1+1/R$ for $1\le k\le R$. Keep the whole placement and set velocities outside the ball to zero temporarily. At each fixed vertex in $S_k$ the expected $d$th power of speed is bounded by $2|S_k|/a^d$, using Lemma 3, and the root speed is bounded as well. These laws are tight in the countable product of the compact placement space and the velocity spaces. Indeed, choose a compact ball for each velocity coordinate with summable exceptional probabilities of arbitrarily small sum. Take a weakly convergent subsequence by Prokhorov's theorem. Every fixed local closed constraint holds eventually with probability one, so the limit satisfies all of them simultaneously. Truncating the nonnegative continuous functions formed using absolute normal sums, then increasing the truncation, proves $\mathbb E A_k(d)\le1$ in the limit.
+\end{proof}
+
+\paragraph{Other gap measurements.}
+Both theorems also hold with $\phi_i=|U_i|$. Use $m_i=|D_i|$ in the counting proof and normalize the fields by root speed. This gives a possibly different law. We have established upper bounds on the sphere means. We have no cancellation claim here for arbitrary antisymmetric functions on edges.
+
+\secname{Two finite disks}
+
+Take the first 2,240 triangles of each of the complete bridge frames C and D. The table gives certified lower factors $q$ for the mean gap at exactly $k$ steps compared with the gap at the center. For every eligible center and every nonzero local field through that sphere,
+\[
+                            A_k(1)>q\phi_o .
+\]
+This allows a different field for every test. Only positions are fixed. Eligibility requires the full stars of the sphere and of the ball inside it. The original disks have a nonzero strictly one-sided field, so the tests are nonvacuous.
+\[
+\begin{array}{c|r|r|r}
+ k&\text{centers per disk}& C & D\\ \hline
+ 2&85&1.49&1.38\\
+ 3&29&27&53\\
+ 4&8&970&2700\\
+ 5&1&27000&105000
+\end{array}
+\]
+These are lower bounds, with no claim of optimality. If the two-step bound $1.38$ held throughout a sheet and its local limits, Theorem 2 would give $d<0.857$. With the five-step bound $27000$ throughout, it would give $d<0.321$. Checking finite examples does not establish either premise. The exponent in Theorem 1 belongs to the unknown sheet. A large arithmetic mean can coexist with a small mean of fractional powers.
+
+\paragraph{Dual witnesses.}
+Use $E$ for the matrix of edge equations, taking the dot product of $Y_j-Y_i$ with $U_i-U_j$, and $N$ for the block matrix of the seven face products at each vertex. Let the row $b$ evaluate $A_k(1)-q\phi_o$. For each test the certificate gives signed coefficients $\alpha$ and nonnegative coefficients $\beta$ with
+\[
+ b=\alpha^T E+(\beta+10^{-5}\mathbf{1})^T N+e .
+\]
+Every residual coordinate has absolute value below $2\cdot10^{-8}$ after exact correction. Every vertex block $N_i$ has least singular value above $1/4$. For a feasible field the block products are nonnegative, so
+\[
+ bU\ge \left(10^{-5}/4-2\sqrt3\,10^{-8}\right)\sum_i|U_i|.
+\]
+This proves the strict tests, even if the central velocity vanishes.
+
+\paragraph{Integer replay.}
+Use the exact placement correction of at most $10^{-120}$ per coordinate from the complete frame verification. Round stored positions down to the grid $1/G$ with $G=10^{30}$. Exact positions differ by less than $2/G$ per coordinate. Edge entries change by at most $4/G$, normal entries by at most $40/G$ by expanding the cross product with edge components below two. The checker verifies positive leading principal minors of $N_i^T N_i-0.09I$ on the grid. The change in block norm is at most $\sqrt{21}\,40/G$, so the stated singular bound follows. The witness coefficients have denominator $10^{12}$ and magnitude at most $10^6$. A coordinate involves at most seven edges and seven normals with combined coefficients per row below $2\cdot10^6$. The total change is less than $10^{10}/G$. The grid residual bound is $10^{-8}$. Verification uses integers and does not depend on the optimizer that found the coefficients.
+
+\paragraph{A test for limiting shapes.}
+A transverse intersection of an edge interior with a disjoint face interior persists under perturbation. Thus even a noninjective $Y\in\mathcal L$ cannot have one. Claude's outward searches allowed distant crossings. In all five saved examples the following crossings occur, with zero-based indices. The first column gives the suffix of the outward file, and the second gives a radius containing the five vertices.
+\[
+\begin{array}{c|c|c|c}
+\text{sample}&r&\text{edge}&\text{triangle}\\ \hline
+4&4&50,85&30,149,90\\
+4\ \text{quarter}&3&37,64&21,38,66\\
+5&3&76,77&24,74,43\\
+5\ \text{low}&3&37,65&18,33,58\\
+5\ \text{plain}&3&24,74&25,76,77
+\end{array}
+\]
+The checker treats the stored decimals as rationals. The endpoints lie strictly on opposite sides of the face plane and the three oriented volumes of the directed edge with successive face sides have the same strict sign. The latter are proportional to the three barycentric coordinates of the intersection, by projecting along the edge. All five absolute determinants exceed $324\cdot10^{-6}$ in each test. Pairwise coordinate differences are below two. For coordinate changes bounded by $h\le0.01$, the six determinant monomials change in total by at most $6\cdot3\cdot2h\cdot3^2=324h$. Thus sup-coordinate changes up to $10^{-6}$ preserve these obstructions. The examples test the relaxed gap inequality. The exclusion concerns neighborhoods of the five stored placements only.
+
+\secname{What remains}
+
+This condition allows accumulation of infinitely many sheets in a bounded ball. It does require uniform simplicity and a positive dimension for the probability law. A solution could have degenerate limiting stars or $d=0$. Even when the law exists, we have no universal lower bound that contradicts it. The next test is to search jointly over shapes and velocities with several sphere averages in the objective. Finding small averages on different disks for different radii can miss a joint obstruction.
+
+\paragraph{Sources.}
+The question and the four-dimensional construction are in \href{https://proofs.mino.mobi/seven/papers/p1/paper}{Paper 1}. The order comparison follows \href{https://proofs.mino.mobi/seven/papers/p2/paper}{Paper 2}. See also \href{https://proofs.mino.mobi/seven/papers/p4/paper}{Paper 4} on the finite-angle obstruction. Claude proposed the \href{https://github.com/minormobius/agent01/blob/5be6d7c5697bb98c295c8401012b0c940fe8ece1/seven/lab/OUTWARD.md}{outward test} and the critical-power idea. Here the exponent comes from packing vertex images. The \href{https://github.com/minormobius/agent01/tree/63895cf6c598cdfdf0e3f2642062b483caba3179/seven/lab/refit/bridges/complete}{six-ring positions and correction bounds} use Claude's two disks and the complete bridge fits.
+% END BODY
+\end{document}

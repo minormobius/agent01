@@ -51,3 +51,12 @@ seven/papers/p4/*.in
 seven/papers/p4/*.json
 seven/papers/p4/*.txt
 seven/papers/p4/README.md
+# The outward test reader is standalone. The verification files ship in its archive.
+seven/papers/p5/*.py
+seven/papers/p5/*.js
+seven/papers/p5/*.mjs
+seven/papers/p5/*.css
+seven/papers/p5/*.in
+seven/papers/p5/*.json
+seven/papers/p5/*.txt
+seven/papers/p5/README.md

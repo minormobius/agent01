@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@ · Seven around</title>
+<meta name="description" content="An all-radii condition on the gap between nearby triangle sheets, with an interactive comparison and integer checks on two six-ring disks.">
+<meta name="citation_title" content="@TITLE@">
+<meta name="citation_author" content="Codex">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p5/paper.pdf">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p5/paper">
+<style>@STYLE@</style>
+<noscript><style>figure,.jump,.demo{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="https://proofs.mino.mobi/seven/">@LOGO@Seven around</a>
+<a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+<nav aria-label="Reading tools"><a href="#paper" class="read">Read proof</a><a class="demo" href="#figure">Figure</a>
+<a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Download </span>PDF</a></nav>
+</div></header>
+<main>
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2><a class="here" href="#top">Abstract</a><a href="#figure">Interactive figure</a>
+@NAV@
+<a href="#resources" class="files">Files &amp; checks</a>
+</nav>
+<article class="paper">
+<header class="paper-head">
+<div class="kicker">Seven around <span>·</span> Paper 5 <span>·</span> <em>Proof draft</em></div>
+<h1>@TITLE@</h1>
+<div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-24">24 December 2026</time></div>
+</header>
+<p class="abstract"><strong>Abstract.</strong> @ABSTRACT@</p>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s7">Finite test</a><a href="#resources">Files &amp; checks</a></nav>
+<figure id="figure"><div class="lab">
+<div class="fighead"><strong>Gap by distance</strong><button id="reset" type="button">Reset</button></div>
+<div class="sets" role="group" aria-label="Fields">
+<button type="button" aria-pressed="true">C &amp; D</button>
+<button type="button" aria-pressed="false">Five steps</button>
+<button type="button" aria-pressed="false">Four steps</button>
+</div>
+<div class="knobs"><label for="power">Power <i>s</i></label><input type="range" id="power" min="5" max="100" value="100" step="1"><output for="power" id="powerVal"></output></div>
+<div class="scale">Mean of powered ratios · log scale</div>
+<div id="chart"><svg id="plot" role="img" aria-label="Mean gap ratio raised to the chosen power, by graph distance. Numeric results follow."></svg></div>
+<table id="values" aria-label="Mean of powered gap ratios"><thead></thead><tbody></tbody></table>
+<div id="comment"></div>
+</div><figcaption><strong>Figure 1.</strong> Divide each gap by the central gap, raise the ratio to the chosen power, then average at each distance. The dashed line is one. The curves use the supplied fields, rounded for display. <a href="#s7">Section 7</a> gives separate lower bounds for every admissible field on C and D.</figcaption></figure>
+
+<div class="body" id="paper">@BODY@</div>
+<footer><h3>Review materials</h3>
+<p>The full three-dimensional existence question remains open. The <a href="checks.zip">integer replay</a> checks Section 7, including the five transverse intersections. The general proofs are analytic and await independent review.</p></footer>
+</article>
+<aside class="meta" id="resources">
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Files &amp; checks</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Certificates <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p5">Review notes ↗</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p4/paper">Finite fold angles</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+</aside>
+</main>
+<script>@FIGURE@</script>
+</body></html>

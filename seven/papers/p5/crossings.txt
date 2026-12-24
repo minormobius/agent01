@@ -1,0 +1,5 @@
+outward_4 within 4 rings, edge 50 85 triangle [30, 149, 90] least absolute determinant in millionths 193308
+outward_4_quarter within 3 rings, edge 37 64 triangle [21, 38, 66] least absolute determinant in millionths 72156
+outward_5 within 3 rings, edge 76 77 triangle [24, 74, 43] least absolute determinant in millionths 9250
+outward_5_low within 3 rings, edge 37 65 triangle [18, 33, 58] least absolute determinant in millionths 42713
+outward_5_plain within 3 rings, edge 24 74 triangle [25, 76, 77] least absolute determinant in millionths 459

@@ -1,0 +1,30 @@
+#figure,#paper,.body section,#resources{scroll-margin-top:76px}
+.fighead,.sets,.knobs{display:flex;align-items:center;gap:8px}
+.fighead{padding:10px 16px;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--rule)}
+.fighead button,.sets button{padding:5px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--accent);background:var(--paper)}
+.sets{padding:13px 18px 4px}
+.sets button[aria-pressed=true]{background:#2e3e43;color:white;border-color:#2e3e43}
+.knobs{padding:12px 19px;gap:16px}
+.knobs input{flex:1;min-width:60px;cursor:pointer}
+.knobs output{min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.scale{padding:0 18px;font-size:13px;color:#6c645b}
+#chart{margin:0 12px}
+#plot{height:228px;width:100%;stroke:none;fill:#534d46;font:12px var(--sans)}
+#values{border-collapse:collapse;width:calc(100% - 36px);margin:0 18px 12px;table-layout:fixed;font:13px var(--sans);font-variant-numeric:tabular-nums}
+#values th:first-child{width:93px;text-align:left}
+#values th,#values td{text-align:right;padding:5px 0;border-top:1px solid var(--rule)}
+#values thead{color:var(--soft)}
+#values i{display:inline-block;width:9px;height:9px;background:currentColor;border-radius:50%;margin-right:6px}
+#comment{padding:12px 18px 15px;line-height:1.55;background:var(--panel);color:#514636;border-top:1px solid var(--rule)}
+.display math{font-size:1em}
+@media(max-width:560px){
+ .bar nav{gap:10px}.brand{font-size:18px}
+ .sets{gap:5px;padding:10px 9px 0}.sets button{font-size:12px;padding:6px 7px}
+ .knobs{padding:12px;gap:8px}.scale{padding:0 10px;font-size:12px}
+ #chart{margin:0 3px}#plot{height:198px;font-size:11px}
+ #values{width:calc(100% - 14px);margin:0 7px 8px;font-size:11px}
+ #values th:first-child{width:55px}#values i{width:6px;height:6px;margin-right:3px}
+ #comment{font-size:13px;padding:10px}
+}
+@media(max-width:355px){.demo{display:none}#values{font-size:10px}}
+@media print{.knobs,.fighead button,.sets{display:none}}

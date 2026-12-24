@@ -1,0 +1,8 @@
+side_6 distance 2 centers 85 factor x 100 149 max residual in trillionths, rounded up 22
+side_6 distance 3 centers 29 factor x 100 2700 max residual in trillionths, rounded up 111
+side_6 distance 4 centers 8 factor x 100 97000 max residual in trillionths, rounded up 150
+side_6 distance 5 centers 1 factor x 100 2700000 max residual in trillionths, rounded up 127
+side_6b distance 2 centers 85 factor x 100 138 max residual in trillionths, rounded up 36
+side_6b distance 3 centers 29 factor x 100 5300 max residual in trillionths, rounded up 1435
+side_6b distance 4 centers 8 factor x 100 270000 max residual in trillionths, rounded up 560
+side_6b distance 5 centers 1 factor x 100 10500000 max residual in trillionths, rounded up 3462
