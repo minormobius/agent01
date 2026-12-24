@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growing ring six · Seven Around</title>
+<style>
+@STYLE@
+a{color:var(--teal);text-underline-offset:3px}
+canvas{height:clamp(310px,41vh,496px)}
+figcaption span:first-child:before{background:#e9772d}
+#facts{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:12px 0 24px}
+#facts div{border-top:1px solid var(--line);padding:8px 0 0;color:var(--muted);font-size:.92rem}
+#facts b{display:block;color:var(--teal);font-size:1.4rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);margin:10px 0}
+#legend i{display:inline-block;margin-right:6px;width:11px;height:11px;border-radius:2px}
+#map button{color:#122f33;font-size:.79rem}
+#map button.seven{color:white}
+#map button.up{box-shadow:inset 0 -3px #ed792c}
+#map button.six{background:#85c5ba}
+#map button.partial{background:#d8e2eb}
+#key span:nth-child(3):before{background:#d8e2eb}
+#notes{font-weight:600;font-size:.91rem}
+#map{margin-bottom:22px}
+#rim{margin-top:24px}
+#focusTitle{flex-wrap:wrap}
+#active{font-weight:600;margin-left:auto}
+#tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tools select{max-width:50vw}
+#step{display:flex;gap:6px}
+nav{gap:6px}#room{margin-left:12px}
+@media(max-width:890px){#room{margin-left:0}nav button{padding:7px 9px;font-size:.86rem}}
+@media(max-width:730px){
+ #facts{grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+ #facts b{font-size:1.2rem}
+ #facts div{font-size:.875rem}
+ #frames{grid-template-columns:1fr}
+ .choose{grid-template-columns:1fr 1fr;width:100%}
+ canvas{height:62vw;max-height:324px}
+ figcaption span+span{width:auto}
+ #map button{font-size:.7rem}
+ #legend{gap:10px;font-size:.82rem}
+ #step{flex:1}#step select{flex:1}
+ #active{width:100%;margin:3px 0}
+ header .eyebrow,.divider{display:none}
+}
+</style></head><body>
+<header>@LOGO@<a class="bridges" href="bridges.html">Bridges</a><a id="notes" href="https://proofs.mino.mobi/seven/frame/">1094</a></div></header>
+<main class="wrap">
+<div class="intro"><div>
+<div class="eyebrow">REPEATING FRAMES</div>
+<h1>Growing ring six</h1>
+<p>Two five-ring disks, each refitted with every bridge still attached.</p></div>
+<div class="progress"><strong id="total"></strong> / 1,393 faces
+<div class="track"><div id="fill"></div></div></div></div>
+<nav aria-label="Choose a disk and detail">
+<button id="a">Disk A · 31 bridges</button><button id="b">Disk B · 33 bridges</button>
+<button id="room">Full margin</button><button id="reach">More faces</button>
+<div class="choose"><button id="gap">Closest pair</button><button id="fan">Inspect a fan</button></div></nav>
+<section id="frames" aria-label="Linked three-dimensional views">
+<figure><figcaption><span id="whole"></span><span id="size"></span></figcaption>
+<canvas tabindex="0" id="mesh" aria-label="Whole frame. Tap a rim face to inspect it."></canvas>
+<output id="overview"></output></figure>
+<figure><figcaption><span id="focus"></span><span id="length"></span></figcaption>
+<canvas tabindex="0" id="oldmesh" aria-label="Selected pair of disjoint parts or triangles at a rim vertex"></canvas>
+<output id="ends"></output></figure>
+</section>
+<div id="legend"><span><i style="background:#849fb8"></i>Five-ring disk</span><span><i style="background:#138f82"></i>Bridges</span><span><i style="background:#ee792c"></i>New triangles</span><span><i style="background:#873a74"></i>Selected</span></div>
+<div class="tools"><button id="disk">Disk</button><button id="links">Bridges</button>
+<button id="addedFaces">New triangles</button><button id="labels">Labels</button><button id="reset">Reset view</button>
+<span>Drag either view to rotate · Scroll to zoom</span></div>
+<div id="facts" aria-live="polite">
+<div>Gap before<b id="before"></b></div><div>Gap after<b id="after"></b></div>
+<div>Normal margin<b id="normal"></b></div><div>Closed fans on rim<b id="closed"></b></div></div>
+<article><div><h2 id="gain"></h2><p id="change"></p></div>
+<div><p id="bound"></p><p>Each fit preserves the starting gap. The gap is measured between parts with no shared vertex. Each edge has length one. The margin is the smallest dot product between a unit face normal and the direction of motion at a corner.</p></div></article>
+<section id="rim"><h2>Walk the fifth rim</h2>
+<p>Follow the 385 vertices in boundary order, reading across each row. The number in each square counts triangles at that vertex. Seven closes a fan. Pick a square or tap a rim face in the full view.</p>
+<div id="key"><span>Seven</span><span>One short</span><span>Two or more short</span><span style="border-bottom:3px solid #ed792c">More triangles here than in the other fit</span></div>
+<div id="map" aria-label="Triangles around each vertex"></div>
+<div id="tools"><div id="step"><button id="prev" aria-label="Previous vertex">←</button>
+<select id="site" aria-label="Rim vertex"></select><button id="next" aria-label="Next vertex">→</button></div>
+<button id="missing">Next open fan</button><button id="zoom">See in 3D ↑</button>
+<span id="active"></span></div></section>
+<footer><p>Both fits retain the original gap. Full margin also preserves the starting normal margin. More faces allows a smaller margin and can close different fans. Each bridge already contributed four sixth-ring faces. Its middle lies outside the six-ring target. The positions and motions were free to change during growth. Both frames still have boundary. The infinite three-dimensional problem remains open.</p>
+<a href="bridges.html">Inspect the starting bridges</a> · <a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/bridges/six">Proof notes and integer checks</a></footer>
+</main><script>
+const data=@SCENES@
+@RENDER@
+let reach=false,name,s,selected,mode,overview,detail,indices,annotations,counts,lines=[]
+const layers=[true,true,true],buttons=['disk','links','addedFaces']
+let labels=true
+const fmt=n=>n.toLocaleString('en-US'),dec=n=>(n/1e6).toFixed(6)
+const text=(id,v)=>el(id).textContent=v
+const press=(id,value)=>el(id).setAttribute('aria-pressed',String(value))
+const layer=i=>i<847?0:i<s.start?1:2
+const colors=[[137,166,191],[20,153,137],[241,121,39]],purple=[143,49,122]
+function render(cv,view,fast){
+ if(!s)return
+ const left=draw(cv,overview,view,null,fast),pane=el('oldmesh')
+ const r=draw(pane,detail,{...view,zoom:view.zoom*.85},null,fast)
+ if(r){
+  const ctx=pane.getContext('2d')
+  for(const [a,b,c,w] of lines){
+   const [x,y]=r.p[a],[u,v]=r.p[b]
+   ctx.strokeStyle=c;ctx.lineWidth=w*r.px;ctx.lineCap='round'
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()
+  }
+  if(labels)label(pane,r,annotations)
+ }
+ if(left&&labels&&mode==='fan')label(cv,left,[[selected,String(selected),'#76285e']])
+ return left
+}
+function prepare(){
+ const {P,T,rim,sites,weights}=s
+ const chosen=new Set(),faces=[],shades=[]
+ let extra=[]
+ indices=[];lines=[]
+ if(mode==='fan'){
+  T.forEach((f,i)=>{if(f.includes(selected))chosen.add(i)})
+  const part=[...chosen]
+  detail=model(P,part.map(i=>T[i]),part.map(i=>colors[layer(i)]))
+  annotations=[[selected,String(selected),'#76285e']]
+  text('focus','Rim vertex '+selected)
+  text('length',part.length+' / 7 triangles')
+  text('ends',part.length===7?'Complete fan · all seven triangles meet here.':(7-part.length)+' more needed to close this fan.')
+  extra=[selected]
+ }else{
+  const points=P.slice(),supports=[]
+  for(const sign of [1,-1]){
+   const ids=sites.filter((v,i)=>weights[i]*sign>0)
+   const index=T.findIndex((f,k)=>ids.every(v=>f.includes(v))&&!chosen.has(k))
+   chosen.add(index)
+   supports.push(ids)
+   points.push(sites.reduce((q,v,i)=>add(q,mul(P[v],Math.max(sign*weights[i],0)/1e9)),[0,0,0]))
+  }
+  const a=P.length,b=a+1
+  detail=model(points,[...chosen].map(i=>T[i]),[purple,[26,151,142]],[a,b])
+  const kind=x=>['','Vertex','Edge','Face'][x.length]
+  annotations=[[a,kind(supports[0]),'#702056'],[b,kind(supports[1]),'#07544e']]
+  const line=(i,j)=>lines.push([i,j,'#fff',5],[i,j,'#351432',2])
+  for(const f of supports)if(f.length===2)lines.push([f[0],f[1],'#214353',2])
+  line(a,b)
+  text('focus','Clearance witness')
+  text('length','≈ '+dec(s.gap+1))
+  text('ends',kind(supports[0])+' '+supports[0].join('–')+' to '+kind(supports[1]).toLowerCase()+' '+supports[1].join('–'))
+  extra=sites
+ }
+ T.forEach((f,i)=>{
+  const hit=chosen.has(i)
+  if(layers[layer(i)]||hit){faces.push(f);shades.push(hit?purple:colors[layer(i)]);indices.push(i)}
+ })
+ overview=model(P,faces,shades,extra)
+ text('size',fmt(T.length)+' total faces')
+ text('whole','Disk '+name.toUpperCase()+' · '+s.bridges+' bridges')
+ text('overview',fmt(s.sixth)+' faces in ring six · '+fmt(1393-s.sixth)+' missing')
+ for(const id of ['a','b','gap','fan'])press(id,id===name||id===mode)
+ buttons.forEach((id,k)=>press(id,layers[k]));press('labels',labels)
+ for(const [i,b] of [...el('map').children].entries())b.setAttribute('aria-current',String(mode==='fan'&&selected===rim[i]))
+ el('site').value=String(selected)
+ text('active',mode==='fan'?'Vertex '+selected+' · '+counts[selected]+' of 7':'Showing the closest pair')
+ const hash='#'+name+'-'+(mode==='fan'?selected:'gap')+(reach?'-reach':'')
+ if(location.hash!==hash)history.replaceState(null,'',hash)
+ orbit.change()
+}
+function home(){
+ if(mode==='fan'){
+  const h=detail.T.map(([i,j,k])=>unit(cross(sub(s.P[j],s.P[i]),sub(s.P[k],s.P[i]))))
+  const d=unit(h.reduce(add,[0,0,0]))
+  orbit.home(Math.atan2(d[0],d[1]),Math.asin(clamp(d[2],-1,1)))
+ }else{
+  const [a,b]=detail.P.slice(-2),d=unit(sub(a,b))
+  const v=unit(cross(d,Math.abs(d[2])>.82?[0,1,0]:[0,0,1]))
+  orbit.home(Math.atan2(v[0],v[1])+.23,Math.asin(clamp(v[2],-1,1))+.3)
+ }
+}
+function choose(i){
+ mode=i==='gap'?'gap':'fan'
+ if(mode==='fan')selected=i
+ prepare();home()
+}
+function openDisk(id,site){
+ name=id;s=data[id][+reach];press("room",!reach);press("reach",reach);counts=Array(s.P.length).fill(0)
+ for(const f of s.T)for(const v of f)counts[v]++
+ const other=Array(617).fill(0)
+ for(const f of data[id][+!reach].T)for(const v of f)if(v<617)other[v]++
+ el('map').replaceChildren();el('site').replaceChildren()
+ for(const i of s.rim){
+  const n=counts[i],b=document.createElement('button')
+  b.className=n===7?'seven':n===6?'six':'partial'
+  if(n>other[i])b.classList.add('up')
+  b.textContent=n;b.title='Vertex '+i+' · '+n+' of 7 · other fit '+other[i]
+  b.setAttribute('aria-label',b.title);b.onclick=()=>choose(i)
+  el('map').append(b);el('site').append(new Option('Vertex '+i,i))
+ }
+ text('total',fmt(s.sixth));el('fill').style.width=100*s.sixth/1393+'%'
+ text('before','≈ '+dec(s.initial));text('after','≈ '+dec(s.gap+1))
+ text('closed',s.closed+' / 385');text('normal','> '+dec(s.margin))
+ const diff=(s.gap+1)/(s.initial+.5)*100-100
+ text('gain',Math.abs(diff).toFixed(1)+'% '+(diff>=0?'more':'less')+' clearance')
+ text('change','The '+s.bridges+' bridges supplied '+s.bridges*4+' sixth-ring faces. The fit added '+fmt(s.sixth-s.bridges*4)+', bringing the count through six rings to '+fmt(s.sixth+847)+' of 2,240.')
+ text('bound','The grown frame’s gap lies between '+dec(s.gap)+' and '+dec(s.gap+2)+'. The marked segment gives the upper bound.')
+ selected=s.rim.includes(site)?site:s.rim.find(i=>counts[i]===7)
+ choose(s.rim.includes(site)?site:'gap')
+}
+const orbit=camera('mesh',render,k=>{
+ const f=s.T[indices[k]]
+ if(f){const i=f.find(v=>s.rim.includes(v));if(i!==undefined)choose(i)}
+})
+for(const id of ['a','b'])el(id).onclick=()=>openDisk(id,mode==='fan'?selected:null)
+buttons.forEach((id,k)=>el(id).onclick=()=>{layers[k]=!layers[k];prepare()})
+for(const id of ['room','reach'])el(id).onclick=()=>{reach=id==='reach';openDisk(name,mode==='fan'?selected:null)}
+el('labels').onclick=()=>{labels=!labels;prepare()}
+el('reset').onclick=home
+el('fan').onclick=()=>choose(selected);el('gap').onclick=()=>choose('gap')
+el('site').onchange=e=>choose(+e.target.value)
+function step(d,missing=false){
+ const i=s.rim.indexOf(selected)
+ for(let j=1;j<=385;j++){
+  const v=s.rim[(i+j*d+385)%385]
+  if(!missing||counts[v]<7){choose(v);return}
+ }
+}
+el('next').onclick=()=>step(1);el('prev').onclick=()=>step(-1)
+el('missing').onclick=()=>step(1,true)
+el('zoom').onclick=()=>el('frames').scrollIntoView({block:'center'})
+function route(){
+ const [,id,vertex,variant]=location.hash.match(/^#([ab])-(gap|\d{3})(-reach)?$/)||[]
+ reach=!!variant
+ openDisk(id||'a',+vertex)
+}
+window.addEventListener('hashchange',route);route()
+</script></body></html>

@@ -28,7 +28,7 @@ a{color:var(--teal)}
  .tools button{font-size:.85rem}
 }
 </style></head><body>
-<header>@LOGO@<a id="notes" href="https://proofs.mino.mobi/seven/frame/">Disk 1094</a></div></header>
+<header>@LOGO@<a class="bridges" href="growth.html">Ring six</a><a id="notes" href="https://proofs.mino.mobi/seven/frame/">Disk 1094</a></div></header>
 <main class="wrap">
 <div class="intro"><div>
 <div class="eyebrow">REPEATING FRAMES</div>

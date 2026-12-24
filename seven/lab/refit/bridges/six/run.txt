@@ -1,0 +1,64 @@
+Through ring six 971 of 2240, with 124 in ring six
+V E F 851 2024 1143 free rank 31 rims [168, 451]
+Based circuits 31 longest 16 edges
+Grown V E F 1628 3735 2077 rims [337, 902]
+Parent retained by elementary collapse. Cuts intact. Free rank 31
+Through six 1905 in sixth 1058 missing 335
+Fifth rim {2: 11, 3: 11, 4: 25, 5: 73, 6: 108, 7: 157} complete stars in frame 389
+Growth base 1378 / 1000
+Predecessor counts {0: 17, 1: 164, 2: 770, 3: 677} right inverse bound 1295198650903427288456
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths -10852578
+Max displacement up to rounding, disk and bridge interiors in millionths 621772 651612
+Normal margin above 98471 millionths
+Gap below 53109 millionths at [224, 597, 964, 1612] with signed billionths [281175375, 718824625, -770319941, -229680059]
+Gap above 53107 millionths and above 53107 for added pairs. Nearby pairs 17932 separations 33085
+six side_5 PASS
+Through ring six 979 of 2240, with 132 in ring six
+V E F 861 2050 1157 free rank 33 rims [22, 27, 77, 78, 139, 286]
+Based circuits 33 longest 16 edges
+Grown V E F 1598 3661 2031 rims [39, 46, 141, 162, 282, 559]
+Parent retained by elementary collapse. Cuts intact. Free rank 33
+Through six 1853 in sixth 1006 missing 387
+Fifth rim {2: 10, 3: 25, 4: 30, 5: 65, 6: 118, 7: 137} complete stars in frame 369
+Growth base 1388 / 1000
+Predecessor counts {0: 24, 1: 168, 2: 725, 3: 681} right inverse bound 3609578378741564882
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 5669671
+Max displacement up to rounding, disk and bridge interiors in millionths 627523 956563
+Normal margin above 102337 millionths
+Gap below 50381 millionths at [1258, 90, 246, 403] with signed billionths [1000000000, -39505236, -189989530, -770505234]
+Gap above 50379 millionths and above 50379 for added pairs. Nearby pairs 17654 separations 32410
+six side_5b PASS
+Through ring six 971 of 2240, with 124 in ring six
+V E F 851 2024 1143 free rank 31 rims [168, 451]
+Based circuits 31 longest 16 edges
+Grown V E F 1668 3831 2133 rims [343, 920]
+Parent retained by elementary collapse. Cuts intact. Free rank 31
+Through six 1961 in sixth 1114 missing 279
+Fifth rim {2: 9, 3: 7, 4: 14, 5: 70, 6: 112, 7: 173} complete stars in frame 405
+Growth base 1378 / 1000
+Predecessor counts {0: 17, 1: 156, 2: 810, 3: 685} right inverse bound 16588889465090611333
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 733899
+Max displacement up to rounding, disk and bridge interiors in millionths 651183 712854
+Normal margin above 60998 millionths
+Gap below 53119 millionths at [87, 390, 232, 379] with signed billionths [369373664, 630626336, -840402028, -159597972]
+Gap above 53117 millionths and above 53117 for added pairs. Nearby pairs 18726 separations 34332
+reach side_5 PASS
+Through ring six 979 of 2240, with 132 in ring six
+V E F 861 2050 1157 free rank 33 rims [22, 27, 77, 78, 139, 286]
+Based circuits 33 longest 16 edges
+Grown V E F 1638 3756 2086 rims [40, 47, 142, 163, 284, 578]
+Parent retained by elementary collapse. Cuts intact. Free rank 33
+Through six 1908 in sixth 1061 missing 332
+Fifth rim {2: 8, 3: 15, 4: 25, 5: 63, 6: 122, 7: 152} complete stars in frame 384
+Growth base 1388 / 1000
+Predecessor counts {0: 23, 1: 172, 2: 745, 3: 698} right inverse bound 797688043938724088718
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 6010063
+Max displacement up to rounding, disk and bridge interiors in millionths 556139 924244
+Normal margin above 49998 millionths
+Gap below 50501 millionths at [309, 926, 1097, 1313] with signed billionths [63261550, 936738450, -139404419, -860595581]
+Gap above 50499 millionths and above 50499 for added pairs. Nearby pairs 18390 separations 33597
+reach side_5b PASS

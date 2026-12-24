@@ -65,7 +65,7 @@ def clearance(z, triangles, goal, added_goal):
     # Exact correction and rounding cost < 2/G in Euclidean norm per point.
     q = z["Q"]
     x = [tuple(v * G // q for v in p) for p in z["X"]]
-    assert 0 < goal < added_goal < S // 2
+    assert 0 < goal <= added_goal < S // 2
     bins = defaultdict(list)
     boxes = []
     near = tests = 0

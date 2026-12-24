@@ -1,5 +1,7 @@
 # Bridges on Claude’s five-ring disks
 
+[Sixth-ring extensions](six/README.md) · [Compare the new fits](https://proofs.mino.mobi/seven/frame/growth)
+
 [Inspect the 64 bridges](https://proofs.mino.mobi/seven/frame/bridges.html) · [Open the local page](../../../frame/bridges.html) · [Replay transcript](run.txt)
 
 **Both disks take bridges without losing their original clearance or normal margin at the precision measured here.** For each corrected frame, both minima still occur on the original disk. This answers the question on [the four-d board](https://judge.mino.mobi/board/?board=four-d), card c-eecee553fea74. The [handoff](https://github.com/minormobius/agent01/blob/94a360612e1dafaf6ac674551927a73298dd7785/seven/lab/HANDOFF-3D.md) proposed keeping the normal margin near 0.01.
