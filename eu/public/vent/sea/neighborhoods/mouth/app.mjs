@@ -1,3 +1,5 @@
+import { family } from './family.mjs';
+import { valid } from './radial.mjs';
 import { forms } from './branch.mjs';
 import { grow, at, duration, availability, bore } from './engine.mjs';
 import { jets } from './jets.mjs';
@@ -38,6 +40,9 @@ $('age').value = age;
 $('spread').value = settings.spread * 100;
 $('uptake').value = settings.efficiency * 100;
 let pendingUrl;
+const lab = family(settings, render, () => s);
+const auto = settings.form === 'evolve' && !valid(q.get('genes')) && settings.mode !== 'bare';
+$('breed').disabled = true;
 const stop = () => {
   playing = false;
   say('play', age >= duration ? 'Replay' : 'Grow');
@@ -54,12 +59,16 @@ function render() {
     efficiency = +$('uptake').value / 100;
   const extended = form !== 'collar';
   const compareForms = extended && mode !== 'bare';
+  const evolved = form === 'evolve';
   const show = Object.keys(forms);
+  if (evolved) show.push('evolve');
   function calc(goal, mode = 'collar', morph = form) {
-    const key = [head, weather, goal, mode, morph, spread, efficiency].join('/');
+    const genes = morph === 'evolve' ? settings.genes : undefined;
+    const days = day <= 1095 ? 1095 : duration;
+    const key = [head, weather, goal, mode, morph, spread, efficiency, genes, days].join('/');
     if (!cache.has(key)) {
       if (cache.size >= 12) cache.delete(cache.keys().next().value);
-      cache.set(key, grow(s, { head, weather, goal, mode, form: morph, spread, efficiency }));
+      cache.set(key, grow(s, { head, weather, goal, mode, form: morph, spread, efficiency, genes, days }));
     }
     return at(cache.get(key), day);
   }
@@ -77,6 +86,7 @@ function render() {
       mode,
       goal: Math.round(goal * 100),
       form,
+      ...(evolved && settings.genes ? { genes: settings.genes } : {}),
       spread: Math.round(spread * 100),
       uptake: Math.round(efficiency * 100),
     });
@@ -103,7 +113,8 @@ function render() {
   $('growth').hidden = $('rootsLedger').hidden = !extended;
   $('base').hidden = !diagram;
   if (!diagram && top === 'root') top = false;
-  say('heading', diagram ? 'Roots & crown' : 'A living vent');
+  const slice = lab.update(f);
+  say('heading', evolved ? 'Radial roots' : diagram ? 'Roots & crown' : 'A living vent');
   say('section', diagram ? 'Side' : 'Section');
   $('key').innerHTML = diagram
     ? '<i></i>Chimney<i></i>Roots<i></i>Bridges'
@@ -121,7 +132,9 @@ function render() {
           ? 'Choose an occupied spring to grow roots.'
           : f.dead
             ? 'Only the mineral skeleton remains.'
-            : 'Roots start at 6 cm of duct length. Try the fast current or allow more time.',
+            : evolved
+              ? 'The colony has yet to put out roots.'
+              : 'Roots start at 6 cm of duct length. Try the fast current or allow more time.',
   );
   say('height', cm(f.h));
   say('middle', compareForms ? 'Work' : 'Flow inside');
@@ -136,11 +149,11 @@ function render() {
     base: top === 'root',
     section: !top,
   };
-  for (const key of show) active[key] = form === key;
+  for (const key of Object.keys(forms)) active[key] = form === key;
   for (const id of Object.keys(active)) $(id).setAttribute('aria-pressed', active[id]);
   const targets = compareForms ? show : [...new Set([0, 0.9, 1, goal])].sort((a, b) => a - b);
   const rows = targets.map((t) => [
-    compareForms ? forms[t] : t ? pct(t) : 'Open',
+    compareForms ? forms[t] || 'Radial' : t ? pct(t) : 'Open',
     compareForms ? calc(goal, 'collar', t) : calc(t, 'collar', 'collar'),
     compareForms ? t === form : !bare && t === goal,
   ]);
@@ -251,11 +264,12 @@ function render() {
       (s.radius * 2).toFixed(1) +
       ' mm opening, sized at an assumed 12 mm/s. The top view shows every outlet.',
   );
-  draw(s, f, plume, top);
+  draw(s, f, plume, top, slice);
   document.body.dataset.ready = 'true';
 }
 function select() {
   s = sites[+$('site').value];
+  lab.reset();
   cache = new Map();
   stop();
   render();
@@ -267,18 +281,21 @@ worker.onmessage = ({ data }) => {
   for (const s of sites) $('site').add(new Option(s.code + ' · ' + s.name, s.i));
   $('site').value = (sites.find((s) => s.code === q.get('site')) || sites[19]).i;
   select();
+  if (auto) lab.start(valid(q.get('parent')) ? q.get('parent') : null);
   $('status').hidden = true;
 };
 worker.postMessage({ layout, year, balanced });
 $('site').onchange = select;
 for (const k of ['bare', 'rim', 'seal'])
   $(k).onclick = () => {
+    lab.reset();
     settings.mode = k === 'bare' ? 'bare' : 'collar';
     $('goal').value = k === 'seal' ? 100 : 0;
     render();
   };
 for (const key of Object.keys(forms))
   $(key).onclick = () => {
+    lab.stop();
     settings.form = key;
     if (settings.mode === 'bare') {
       settings.mode = 'collar';
@@ -297,6 +314,7 @@ for (const k of ['age', 'pressure', 'goal', 'current', 'spread', 'uptake'])
       age = +$('age').value;
       stop();
     }
+    if (k !== 'age') lab.reset();
     if (k === 'goal') settings.mode = 'collar';
     clearTimeout(delay);
     if (settings.form !== 'collar' && ['pressure', 'goal', 'spread', 'uptake'].includes(k)) {

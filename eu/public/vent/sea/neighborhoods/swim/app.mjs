@@ -24,6 +24,7 @@ const extra = trial
   ? '&mouth=1&' +
     new URLSearchParams({
       form: trial.form,
+      ...(trial.genes ? { genes: trial.genes } : {}),
       spread: Math.round(100 * trial.spread),
       uptake: Math.round(100 * trial.efficiency),
       mode: trial.mode,
@@ -167,6 +168,18 @@ worker.onmessage = ({ data: m }) => {
       for (const s of sites) {
         s.collar = m.sites[s.i].collar;
         s.tube = { mm: s.collar.h };
+        if (s.collar.tree?.form === 'evolve') {
+          // Frame the full fan, even if it dwarfs the hot ducts.
+          let reach = s.radius + 10,
+            high = s.collar.h;
+          for (const edge of s.collar.tree.edges) {
+            reach = max(reach, hypot(edge.b[0], edge.b[2]));
+            high = max(high, edge.b[1]);
+          }
+          for (const [x, , z] of s.collar.tree.tips) reach = max(reach, hypot(x, z) + 5);
+          s.tube.reach = reach;
+          s.tube.mm = high;
+        }
         s.anchors = [[s.x, s.peak, s.z]];
         if (s.cluster) {
           scene.remove(s.cluster);
@@ -211,7 +224,13 @@ function hud() {
   say(
     'target',
     trial
-      ? (trial.form === 'collar' ? 'MOUTH TRIAL' : trial.form.toUpperCase()) + ' · DAY ' + trial.day
+      ? (trial.form === 'collar'
+          ? 'MOUTH TRIAL'
+          : trial.form === 'evolve'
+            ? 'RADIAL ROOTS'
+            : trial.form.toUpperCase()) +
+          ' · DAY ' +
+          trial.day
       : device.macro
         ? 'TUBE REPLAY · YEAR 3'
         : (device.parked ? 'SELECTED MOUTH · ' : 'NEAREST MOUTH · ') + a.distance.toFixed(1) + ' m',
@@ -262,6 +281,11 @@ function tick(ms) {
     for (const s of sites) {
       s.distance = hypot(s.x - pos.x, s.peak - pos.y, s.z - pos.z);
       s.rock.visible = s.distance < 45;
+      if (trial?.form === 'evolve' && s.distance > 12 && s.cluster) {
+        scene.remove(s.cluster);
+        s.cluster.geometry.dispose();
+        s.cluster = null;
+      }
       if (trial && s.distance < 9 && !s.cluster) {
         s.cluster = new T.Mesh(shell(s), stone);
         scene.add(s.cluster);

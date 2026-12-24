@@ -9,11 +9,13 @@ const norm = (a, b) => hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const radial = (r, a, y) => [r * cos(a), y, r * sin(a)];
 const offset = (p, a, r, y) => [p[0] + r * cos(a), p[1] + y, p[2] + r * sin(a)];
 const interpolate = (a, b, u) => a.map((x, i) => x + (b[i] - x) * u);
-export function span(s, form, spread) {
+export function span(s, form, spread, traits) {
+  const bend = traits?.stem ?? stem,
+    divide = bend + 72;
   const r = s.radius + 4.5,
     n = s.count;
-  const flare = form !== 'roots' && form !== 'collar',
-    fork = form === 'fork' || form === 'web';
+  const flare = traits?.flare ?? (form !== 'roots' && form !== 'collar'),
+    fork = traits?.fork ?? (form === 'fork' || form === 'web');
   // The duct lumen divides into equal areas. All paths have the same arclength
   // and elevation, so parallel flows match even in an asymmetric plan.
   const paths = [],
@@ -39,26 +41,28 @@ export function span(s, form, spread) {
   for (let i = 0; i < n; i++) {
     const theta = (i * turn) / n,
       base = radial(r, theta, 0);
-    // Basal feeder trees. Allocate more length across the current. The
-    // upstream turn is bounded so even the longest roots stay off the axis.
-    const scale = 1 + spread * (0.58 * sin(theta) ** 2 - 0.23 - 0.18 * cos(theta));
-    let a = radial(r, theta, 12 + 3 * (i % 3));
-    const direction = theta + 0.35 * spread * sin(theta);
-    const b = offset(a, direction, 24 * scale, 4);
-    blade(a, b, 4, 60, 'root', 0);
-    for (const side of [-1, 1]) {
-      const psi = direction + side * min(0.36, PI / n);
-      const c = offset(b, psi, 29 * scale, side * 6 + 4);
-      blade(b, c, 3.4, 87, 'root', norm(a, b));
-      for (const k of [-1, 1]) {
-        const phi = psi + k * 0.17;
-        const d = offset(c, phi, 33 * scale, k * 8 + 6);
-        blade(c, d, 2.7, 117, 'root', norm(a, b) + norm(b, c));
-        // Fine lateral pinnae on the distal roots.
-        for (let t = 1; t <= 5; t++) {
-          const x = interpolate(c, d, t / 6),
-            e = offset(x, phi + 0.72 * k, 8 + 4 * sin((PI * t) / 6), side * 3.7);
-          blade(x, e, 1.45, 150, 'feather', norm(a, b) + norm(b, c) + norm(c, x));
+    if (!traits) {
+      // Basal feeder trees. Allocate more length across the current. The
+      // upstream turn is bounded so even the longest roots stay off the axis.
+      const scale = 1 + spread * (0.58 * sin(theta) ** 2 - 0.23 - 0.18 * cos(theta));
+      let a = radial(r, theta, 12 + 3 * (i % 3));
+      const direction = theta + 0.35 * spread * sin(theta);
+      const b = offset(a, direction, 24 * scale, 4);
+      blade(a, b, 4, 60, 'root', 0);
+      for (const side of [-1, 1]) {
+        const psi = direction + side * min(0.36, PI / n);
+        const c = offset(b, psi, 29 * scale, side * 6 + 4);
+        blade(b, c, 3.4, 87, 'root', norm(a, b));
+        for (const k of [-1, 1]) {
+          const phi = psi + k * 0.17;
+          const d = offset(c, phi, 33 * scale, k * 8 + 6);
+          blade(c, d, 2.7, 117, 'root', norm(a, b) + norm(b, c));
+          // Fine lateral pinnae on the distal roots.
+          for (let t = 1; t <= 5; t++) {
+            const x = interpolate(c, d, t / 6),
+              e = offset(x, phi + 0.72 * k, 8 + 4 * sin((PI * t) / 6), side * 3.7);
+            blade(x, e, 1.45, 150, 'feather', norm(a, b) + norm(b, c) + norm(c, x));
+          }
         }
       }
     }
@@ -66,16 +70,16 @@ export function span(s, form, spread) {
       duct(base, theta, 6000, 0, 0);
       continue;
     }
-    let p = duct(base, theta, stem, 0, 0);
+    let p = duct(base, theta, bend, 0, 0);
     const phi = theta + 0.44 * spread * sin(theta);
-    p = duct(p, phi, 30, 0.34, stem);
-    p = duct(p, phi, 42, 0.69, 102);
+    p = duct(p, phi, 30, 0.34, bend);
+    p = duct(p, phi, 42, 0.69, bend + 30);
     for (const k of fork ? [-1, 1] : [0]) {
       // The initial Y opens quickly, then the daughter follows the fan.
-      let q = duct(p, phi + k * 0.97, 12, 0.61, forkAt);
-      q = duct(q, phi + k * min(0.17, 1.65 / n), 54, 0.48, 156);
-      q = duct(q, phi + k * min(0.17, 1.65 / n), 60, 0.23, 210);
-      duct(q, phi + k * min(0.17, 1.65 / n), 6000, 0.037, 270);
+      let q = duct(p, phi + k * 0.97, 12, 0.61, divide);
+      q = duct(q, phi + k * min(0.17, 1.65 / n), 54, 0.48, divide + 12);
+      q = duct(q, phi + k * min(0.17, 1.65 / n), 60, 0.23, divide + 66);
+      duct(q, phi + k * min(0.17, 1.65 / n), 6000, 0.037, divide + 126);
     }
   }
   if (form === 'web') {
@@ -98,19 +102,32 @@ export function span(s, form, spread) {
 // serial interception through overlapping filters with no replenishment.
 // |z| inside the original core belongs to the existing wall allowance.
 export function interception(edges, core, speed, efficiency = 0.18, cell = 1) {
-  const field = new Map();
+  const bank = filters(core, speed, efficiency, cell);
+  for (const edge of edges) bank.add(edge);
+  return bank.flux();
+}
+// Insert each new strip in flow order. Only cells touched by a new
+// collector need updating, including their downstream transport costs.
+export function filters(core, speed, efficiency, cell = 1) {
+  let intercepted = 0,
+    transport = 0;
+  // Rows grow lazily on the two sides of the core. Interleave the signs
+  // to index arrays with nonnegative integers on either side of zero.
+  const field = [];
+  let cells = 0;
+  const index = (x) => (x < 0 ? -2 * x - 1 : 2 * x);
   let area = 0,
     length = 0,
     independent = 0,
     bridges = 0;
-  for (const e of edges) {
+  function add(e) {
     const { a, b, width } = e;
     const dz = abs(b[2] - a[2]);
     const surface = width * e.length;
     area += surface;
     length += e.length;
     if (e.kind === 'bridge') bridges++;
-    if (!dz) continue;
+    if (!dz) return;
     // Subdivide partial cells exactly in z and y. Carry transport cost
     // separately, with longer paths costing more per delivered micromole.
     const l = min(a[2], b[2]),
@@ -124,40 +141,48 @@ export function interception(edges, core, speed, efficiency = 0.18, cell = 1) {
       for (let j = Math.floor((y - width / 2) / cell); j * cell < y + width / 2; j++) {
         const cover =
           ((hi - lo) * (min(y + width / 2, (j + 1) * cell) - max(y - width / 2, j * cell))) / (cell * cell);
-        const key = j * 65536 + z,
+        const key = index(z),
+          row = (field[index(j)] ??= []),
           x = a[0] + t * (b[0] - a[0]);
-        let line = field.get(key);
-        if (!line) {
-          line = [];
-          field.set(key, line);
+        const take = cover * efficiency;
+        independent += take;
+        let prev,
+          node = row[key],
+          left = 1;
+        if (!node) cells++;
+        while (node && node.x <= x) {
+          left *= 1 - node.take;
+          prev = node;
+          node = node.next;
         }
-        line.push({ x, cover, route: e.route });
-        independent += cover * efficiency;
+        const insert = { x, take, cost: 0.04 + 0.00035 * e.route, next: node };
+        if (prev) prev.next = insert;
+        else row[key] = insert;
+        // A new catch displaces part of each later catch. The remaining
+        // increment was formerly passing through the cell uncollected.
+        let gain = left * take;
+        transport += gain * insert.cost;
+        for (; node; node = node.next) {
+          transport -= gain * node.take * node.cost;
+          gain *= 1 - node.take;
+        }
+        intercepted += gain;
       }
     }
   }
-  let intercepted = 0,
-    transport = 0;
-  for (const line of field.values()) {
-    let left = 1;
-    if (line.length > 1) line.sort((a, b) => a.x - b.x);
-    for (const { cover, route } of line) {
-      const caught = left * efficiency * cover;
-      left -= caught;
-      intercepted += caught;
-      transport += caught * (0.04 + 0.00035 * route);
-    }
+  function flux() {
+    const supply = 1030 * speed * cell * cell * 1e-6 * 300;
+    return {
+      area,
+      length,
+      bridges,
+      available: cells * supply,
+      delivery: intercepted * supply,
+      shadow: independent ? max(0, 1 - intercepted / independent) : 0,
+      cost: intercepted ? transport / intercepted : 0,
+    };
   }
-  const supply = 1030 * speed * cell * cell * 1e-6 * 300;
-  return {
-    area,
-    length,
-    bridges,
-    available: field.size * supply,
-    delivery: intercepted * supply,
-    shadow: independent ? 1 - intercepted / independent : 0,
-    cost: intercepted ? transport / intercepted : 0,
-  };
+  return { add, flux };
 }
 export function architecture(s, form, spread, speed, efficiency) {
   const tree = span(s, form, spread);
@@ -179,8 +204,8 @@ export function architecture(s, form, spread, speed, efficiency) {
 }
 export function geometry(s, f) {
   const { form, spread, path, edges } = f.tree;
-  const lines = span(s, form, spread)
-    .paths.filter((p) => p.start < path)
+  const lines = (f.tree.axes ?? span(s, form, spread).paths)
+    .filter((p) => p.start < path)
     .map((p) =>
       p.end <= path
         ? p

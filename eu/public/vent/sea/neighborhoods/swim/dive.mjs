@@ -90,7 +90,11 @@ export function diver(camera, canvas, stick, onChange) {
     const [x, y, z] = focus.anchors[0],
       d = focus.collar
         ? max(
-            focus.collar.tree ? 0.49 / max(0.52, min(1, camera.aspect)) : 0.148,
+            focus.tube.reach
+              ? (0.00305 * focus.tube.reach + 0.028) / max(0.28, min(1, camera.aspect))
+              : focus.collar.tree
+                ? 0.49 / max(0.52, min(1, camera.aspect))
+                : 0.148,
             focus.tube.mm * 0.00215 + 0.042,
           )
         : clamp(focus.tube.mm * 0.0017 + 0.047, 0.075, 0.24);

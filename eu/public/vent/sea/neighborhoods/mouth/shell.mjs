@@ -156,7 +156,7 @@ function branching(s, f, m, add, tint) {
     tie = [1, 0.7, 0.33];
   for (const line of lines) {
     const { a, b, start, end } = line;
-    const daughter = f.tree.fork && start >= forkAt;
+    const daughter = f.tree.fork && start >= (f.tree.forkAt ?? forkAt);
     const R = outer / (daughter ? Math.SQRT2 : 1),
       r = (bore * R) / outer;
     const count = ceil((end - start) / 3),
@@ -198,8 +198,11 @@ function branching(s, f, m, add, tint) {
       dz = b[2] - a[2],
       len = Math.hypot(dx, dz);
     if (!len) return;
-    const steps = max(2, ceil(len / 4)),
-      sides = 6;
+    // Keep every segment of dense root systems. Fewer intermediate
+    // rings suffice on a straight ribbon with submillimetre thickness.
+    const dense = edges.length > 700;
+    const steps = dense ? 2 : max(2, ceil(len / 4)),
+      sides = dense ? 4 : 6;
     for (let i = 0; i <= steps; i++) {
       const t = i / steps,
         bulge = 0.67 + 0.33 * sin(t * PI),
@@ -231,9 +234,10 @@ function branching(s, f, m, add, tint) {
     );
   }
   for (let i = 0; i < f.n; i++) {
+    if (i === f.n - 1 && f.n < s.count) continue;
     const [x, z] = center(s, i),
       [X, Z] = center(s, i + 1);
-    for (let y = 1; y <= (flare ? min(stem, path) : path); y += 12)
+    for (let y = 1; y <= (flare ? min(f.tree.stem ?? stem, path) : path); y += 12)
       ribbon([x, y, z], [X, y, Z], 1, 1, stone, 0);
   }
 }

@@ -501,3 +501,135 @@ summary {
     font-size: 9px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+#breeding {
+  margin-bottom: 16px;
+}
+#breeding .row:first-child {
+  margin-top: 0;
+  gap: 6px;
+}
+#breed,
+#reroll,
+#winner {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+#breed {
+  background: var(--mint);
+  color: #08262d;
+  border-color: var(--mint);
+  font-weight: 600;
+}
+#breed:disabled {
+  opacity: 0.7;
+}
+#runLabel,
+#rank {
+  color: var(--dull);
+  font:
+    12px/1.4 Plex,
+    monospace;
+}
+#growthRule,
+#caption {
+  margin: 9px 0;
+}
+#description:empty {
+  display: none;
+}
+#population {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 24px);
+  border-radius: 8px;
+  background: #041821;
+  margin-top: 12px;
+}
+#population svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#population button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  min-height: 0;
+  padding: 0;
+}
+#population button::before {
+  content: '';
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  background: #58828d;
+  border-radius: 100%;
+  box-shadow: 0 0 0 1.4px #041821;
+}
+#population button.relative::before {
+  background: var(--mint);
+}
+#population button.first::before {
+  background: var(--sun);
+}
+#population button.selected::before,
+#population button:hover::before {
+  outline: 1.5px solid #f5ffff;
+  outline-offset: 2.5px;
+}
+#breeding #scoreline {
+  margin-top: 7px;
+}
+#winner {
+  min-height: 30px;
+  color: var(--sun);
+  padding: 4px 11px;
+}
+#crossSection label {
+  width: auto;
+  font-size: 13px;
+}
+#crossSection output {
+  min-width: 62px;
+}
+#crossSection {
+  margin: 6px 0;
+}
+#caption {
+  color: #8fadb6;
+  font-size: 12px;
+}
+@media (max-width: 365px) {
+  #runLabel,
+  #rank {
+    font-size: 10px;
+  }
+  #breed,
+  #reroll {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+}
+
+#rebuild {
+  font-size: 12px;
+}
+#restore {
+  color: var(--mint);
+  font-size: 13px;
+  padding-inline: 8px;
+}
+#restore:not([hidden]) + #reroll {
+  display: none;
+}
+#breeding:has(#restore:not([hidden])) #runLabel {
+  display: none;
+}

@@ -7,16 +7,19 @@ export function specimen(s, f, jets, view, angle, tools) {
     rootView = view === 'root',
     plan = view !== false;
   const { tips, path } = f.tree;
+  const sliced = tools.slice !== undefined;
   const reach =
     max(
+      s.radius + 9,
       ...[...edges, ...lines]
         .filter((e) => !rootView || e.kind === 'root' || e.kind === 'feather')
         .map((e) => hypot(e.b[0], e.b[2])),
     ) + 6;
+  const height = edges.reduce((h, e) => max(h, e.b[1]), f.h);
   const small = w < 530;
   const k = plan
     ? min(w * 0.405, h * 0.314) / reach
-    : min((w * 0.39) / reach, (h * 0.57) / (f.h + reach * 0.19));
+    : min((w * 0.39) / reach, (h * 0.57) / (height + reach * 0.19));
   const tilt = plan ? PI / 2 : 0.215,
     c = cos(angle),
     d = sin(angle),
@@ -106,7 +109,7 @@ export function specimen(s, f, jets, view, angle, tools) {
   for (const e of rootView ? [] : lines) {
     const a = project(e.a),
       b = project(e.b),
-      r = (4.5 * k) / (f.tree.fork && e.start >= forkAt ? sqrt(2) : 1);
+      r = (4.5 * k) / (f.tree.fork && e.start >= (f.tree.forkAt ?? forkAt) ? sqrt(2) : 1);
     const parts = plan ? 1 : max(1, ceilDiv(e.end - e.start, 18));
     for (let j = 0; j < parts; j++) {
       const t = j / parts,
@@ -124,7 +127,7 @@ export function specimen(s, f, jets, view, angle, tools) {
   }
   for (const e of edges) {
     const bridge = e.kind === 'bridge';
-    if (bridge && rootView) continue;
+    if ((bridge && rootView) || (sliced && e.origin !== tools.slice)) continue;
     const a = project(e.a),
       b = project(e.b);
     items.push({ a, b, r: max(0.7, e.width * k * 0.42), kind: e.kind, depth: (a[2] + b[2]) / 2 });
@@ -208,7 +211,13 @@ export function specimen(s, f, jets, view, angle, tools) {
     '#c9e9e7',
   );
   label(length / 10 + ' cm', xx, yy - 10);
-  const note = rootView ? 'Root intake' : f.tree.fork ? tips.length + ' outlets' : tips.length + ' ducts';
+  const note = sliced
+    ? 'Roots at ' + tools.slice.toFixed(1) + ' mm'
+    : rootView
+      ? 'Root intake'
+      : f.tree.fork
+        ? tips.length + ' outlets'
+        : tips.length + ' ducts';
   label(note, w * 0.94, yy, '#bbf8e6', 'right');
   label('Drag to rotate', w * 0.94, h * 0.95, '#90b2b8', 'right', small ? 9 : 12);
   const t0 = w * 0.5,
@@ -249,7 +258,7 @@ export function specimen(s, f, jets, view, angle, tools) {
       for (let i = 0; i < rays.length; i++) {
         const { a, b, type } = rays[i],
           u = (noise(i, 12) + time * (0.52 + 0.54 * noise(i, 7))) % 1;
-        if (type && (!f.used || i % 2 === 0)) continue;
+        if (type && (!f.used || i % Math.max(2, Math.ceil(rays.length / 500)) !== 1)) continue;
         const [x, y] = mix(a, b, u);
         point(x, y, type ? 0.93 : 1.16, type ? '#b7ecff9f' : '#ffad528d');
       }

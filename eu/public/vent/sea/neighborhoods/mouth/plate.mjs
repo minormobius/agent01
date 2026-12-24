@@ -134,7 +134,7 @@ export function illustration(canvas) {
     paint(...last);
     dirty = true;
   };
-  function paint(s, f, jets, top) {
+  function paint(s, f, jets, top, slice) {
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     r = min(2, devicePixelRatio);
@@ -154,6 +154,7 @@ export function illustration(canvas) {
     for (let i = 0; i < w; i += 36) for (let j = 18; j < h; j += 36) circle(i, j, 0.65, '#c9ffff48');
     if (f.tree) {
       drawMotion = specimen(s, f, jets, top, angle, {
+        slice,
         g,
         ctx,
         w,

@@ -75,13 +75,36 @@
           </div>
         </div>
         <div class="config">
+          <div id="breeding">
+            <div class="row">
+              <button id="breed">Evolve roots</button>
+              <span id="runLabel">9 generations · 3 years each</span>
+              <button id="restore" hidden>Radial</button><button id="reroll" hidden>Reroll</button>
+            </div>
+            <div id="pedigree" hidden>
+              <div
+                id="population"
+                role="group"
+                aria-label="Family tree. Each column is one generation."
+              ></div>
+              <div class="row" id="scoreline"><span id="rank"></span><button id="winner">Best</button></div>
+              <p id="caption"></p>
+              <a id="rebuild" href="./">Replay this search ↗</a>
+            </div>
+            <p id="growthRule" hidden></p>
+            <div id="crossSection" class="row" hidden>
+              <label for="slice">Root level</label>
+              <input id="slice" type="range" min="0" max="1" value="0" />
+              <output id="sliceHeight">All</output>
+            </div>
+          </div>
           <div id="forms" role="group" aria-label="Colony architecture">
             <button id="collar">Collar</button><button id="roots">Roots</button><button id="fan">Fan</button
             ><button id="fork">Forks</button><button id="web">Web</button>
           </div>
           <div id="growth" hidden>
             <p id="description"></p>
-            <div class="row">
+            <div class="row" id="asymmetry">
               <label for="spread">Asymmetry</label
               ><input type="range" min="0" max="100" step="5" id="spread" /><output id="bias"></output>
             </div>
@@ -132,7 +155,46 @@
             <div id="collection"></div>
             <p id="collectorNote"></p>
             <details>
-              <summary>Across the terrace</summary>
+              <summary>Why grow roots up the column?</summary>
+              <p>
+                Give every duct a chance to put out roots. Some grow while the first ring is still open.
+                Others turn up in spirals or tiers, even on both arms of a fork. Blue shoots collect carbon
+                from passing water. The green ducts get heat from the center.
+              </p>
+              <p>
+                Each colony inherits 22 traits. They govern where to bud, which way to turn, how far to
+                reach, when to branch, bridge or pause, and how to build the hot crown. Carbon and mineral
+                have to pay for each step. If too much of the catch goes unused, a colony can skip the next
+                tier.
+              </p>
+              <p>
+                Each dot is a colony grown from two ducts. The most spare carbon after three years wins.
+                Each generation keeps the winner, adds an immigrant and breeds seven offspring by crossover
+                and mutation. Tap any dot to see its ancestors. Grow replays its life. Breed on puts it
+                among eight new founders. Swim here plants the selected program across the terrace.
+              </p>
+              <p>
+                At B04 in fast water selection beat both random inheritance and the best of 73 random draws
+                in all 12 paired searches. Each method had the same number of trials. Nine winners forked
+                their hot ducts. We then moved each root intact to the same attachment height in open water,
+                omitting bridges. The original spacing caught a median 2.07 times as much carbon with
+                exactly the same root area.
+              </p>
+              <p>
+                This last test measures interception alone. The current cannot bend around a dense crown or
+                tear it apart. Branches can pass through each other. The searches share one invented spring,
+                30 Pa of head, full sealing and 18% uptake. Stored carbon is a scoring choice. Reproduction
+                itself is outside this model.
+              </p>
+              <a href="radial.csv" download>Download 12 paired searches ↓</a>
+              <p>
+                We also moved the first winner to the other 82 occupied springs without further selection.
+                It beat Web at all 82 in fast water. In slow water it won at 63 and tied at 19.
+              </p>
+              <a href="transplant.csv" download>Download 164 transplants ↓</a>
+            </details>
+            <details>
+              <summary>Fixed shapes across the terrace</summary>
               <p>
                 Does the shape itself help? With the same total filter area, mature roots at 80% asymmetry
                 intercepted a median 4.3% more carbon than round ones across the 83 sites. This test changes
@@ -152,7 +214,7 @@
               <a href="branches.csv" download>Download 2,656 trial rows ↓</a>
             </details>
             <details>
-              <summary>How roots, forks and bridges work</summary>
+              <summary>How the five fixed shapes work</summary>
               <p>
                 As the colony pays for new tissue, cold-water filters spread over the rock. These “roots”
                 collect dissolved inorganic carbon. Hot fluid runs up the chimney, where the temperature
@@ -166,9 +228,10 @@
                 0% control.
               </p>
               <p>
-                At 6 cm of duct length, the first roots can grow. Fan ducts bend out at 7.2 cm. At 14.4 cm
-                each fork divides its flow and bore area equally. This adds wall surface and resistance.
-                Bridges span reachable neighbors and filter water between them. They carry no hot flow.
+                In the fixed shapes, roots start at 6 cm of duct length. Fan ducts bend out at 7.2 cm. At
+                14.4 cm each fork divides its flow and bore area equally. This adds wall surface and
+                resistance. Bridges span reachable neighbors and filter water between them. They carry no
+                hot flow.
               </p>
               <p>
                 Each comparison prescribes a different growth pattern. Available carbon, carbonate and tip

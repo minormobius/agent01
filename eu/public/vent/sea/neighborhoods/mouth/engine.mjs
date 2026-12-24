@@ -1,6 +1,7 @@
 // One hot plenum under an advancing ring. Lengths in mm, rates in g/s,
 // power in W, calcite in mg, carbon in micromoles and pressure in Pa.
 import { architecture, forms, stem, forkAt } from './branch.mjs';
+import { radial } from './radial.mjs';
 import { water, code, names } from '../../../field/field.mjs';
 import { exchange, extent, start, rho, mol, L } from '../../../descent/builders/network.mjs';
 import library from '../../responses.mjs';
@@ -50,7 +51,7 @@ function discharge(dp, r, length, K) {
     b = (0.5 * density * K) / (A * A);
   return (1000 * density * 2 * dp) / (a + sqrt(a * a + 4 * b * dp));
 }
-export function hydraulics(s, n, h, closure, head, split = false) {
+export function hydraulics(s, n, h, closure, head, split = false, divide = forkAt) {
   const aperture = s.radius * sqrt(1 - closure);
   let lo = 0,
     hi = head,
@@ -63,7 +64,7 @@ export function hydraulics(s, n, h, closure, head, split = false) {
     bypass = discharge(p, aperture, roof, 2.6);
     // Two half-area paths double the downstream viscous loss
     // at a fixed parent flow. Allow an extra 0.6 velocity heads for the Y.
-    each = n ? discharge(p, bore, split ? h + (h - forkAt) : h, split ? 2.6 : 2) : 0;
+    each = n ? discharge(p, bore, split ? h + (h - divide) : h, split ? 2.6 : 2) : 0;
     q = bypass + n * each;
     if (q > s.free * (1 - p / head)) hi = p;
     else lo = p;
@@ -72,14 +73,14 @@ export function hydraulics(s, n, h, closure, head, split = false) {
   return { p, q, each, aperture, bypass, t, input: 4 * q * (t - cold), captured: (n * each) / q };
 }
 function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = null) {
-  const f = hydraulics(s, n, h, closure, head, tree?.fork);
+  const f = hydraulics(s, n, h, closure, head, tree?.fork, tree?.forkAt);
   const { p, chem } = wall;
   const count = n ? h / L : 0;
   const speed = flow[weather];
   const access = sqrt(speed / 0.0084);
   // A fixed footprint around each flute limits fresh water. Lengthening
   // the wall divides that supply over a greater area.
-  const split = tree?.fork ? (h - forkAt) / L : 0;
+  const split = tree?.fork ? (h - (tree.forkAt ?? forkAt)) / L : 0;
   const areaBands = count + split * (Math.SQRT2 - 1);
   const coldKg = min(0.094 * access * skin * 1e-6 * areaBands, p.bath * 0.001 * access);
   const imported = dead ? 0 : tree?.delivery || 0;
@@ -114,6 +115,9 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = nu
       carbon: dead ? 0 : 6 * patch * scale,
     };
     exchange(wall, b, false);
+    // The last heat iteration can raise Q after the pickup fraction
+    // was set. Spill any excess to the bath instead of fixing extra C.
+    b.work = min(b.work, 0.48 * ((300 * kg) / day + b.importC));
     const fixed = (b.work * day) / 0.48;
     const cost = dead ? 0 : patch * scale * (0.36 + 0.03 * max(0, b.T - 52 - p.shift) + 0.099 * 6) * upkeep;
     // As in the Atlas, maintenance respiration cannot exceed fixation.
@@ -144,6 +148,7 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = nu
     Math.abs(budget - f.input) < 1e-6 &&
     output <= transfer + 1e-7 &&
     used <= imported + 1e-7 &&
+    output <= 0.48 * (300 * n * coldKg + used) + 1e-7 &&
     Math.abs(f.q - s.free * (1 - f.p / head)) < 1e-7
   ))
     throw Error('Mouth inventory');
@@ -187,6 +192,7 @@ export function grow(
     mode = 'collar',
     days = duration,
     form = 'collar',
+    genes,
     spread = 0.8,
     efficiency = 0.18,
   } = {},
@@ -208,13 +214,23 @@ export function grow(
     stone = 0,
     spent = 0,
     built = 0;
-  if (!(Object.hasOwn(forms, form) && spread >= 0 && spread <= 1 && efficiency >= 0 && efficiency <= 1))
+  if (!(
+    (Object.hasOwn(forms, form) || form === 'evolve') &&
+    spread >= 0 &&
+    spread <= 1 &&
+    efficiency >= 0 &&
+    efficiency <= 1
+  ))
     throw RangeError('Canopy settings');
   const build =
-    seed && form !== 'collar' ? architecture(s, form, spread, flow[weather], efficiency) : () => null;
+    seed && mode === 'collar' && form === 'evolve'
+      ? radial(s, genes, flow[weather], efficiency)
+      : seed && mode === 'collar' && form !== 'collar'
+        ? architecture(s, form, spread, flow[weather], efficiency)
+        : () => null;
   const events = [];
   for (;;) {
-    const tree = build(h);
+    const tree = build(h, n);
     const f = evaluate(s, n, h, closure, head, weather, wall, false, tree);
     const frame = { ...f, time, carbonBank: carbon, stoneBank: stone, spent, built };
     events.push(frame);
@@ -228,7 +244,11 @@ export function grow(
       price;
     if (n < s.count && mode !== 'pair') {
       nextN++;
-      price = expense(h * wallArea * rho, 2 * PI * outer * h);
+      const arc = build(h, nextN, f);
+      price = expense(
+        h * wallArea * rho + (arc?.mg ?? 0) - (tree?.mg ?? 0),
+        2 * PI * outer * h + (arc?.area ?? 0) - (tree?.area ?? 0),
+      );
       frame.phase = 'Wrapping the rim';
     } else if (closure < goal && mode === 'collar') {
       nextC = min(goal, round(closure * 40 + 1) / 40);
@@ -236,7 +256,7 @@ export function grow(
       frame.phase = 'Closing the throat';
     } else {
       nextH += L;
-      const nextTree = build(nextH);
+      const nextTree = build(nextH, n, f);
       const leafArea = nextTree?.fork ? Math.SQRT2 : 1;
       const extra = (nextTree?.mg || 0) - (tree?.mg || 0);
       const tissue = (nextTree?.area || 0) - (tree?.area || 0);
@@ -246,7 +266,7 @@ export function grow(
           ? 'Building collectors'
           : tree?.fork
             ? 'Extending forks'
-            : tree?.flare && h > stem
+            : tree?.flare && h > (tree.stem ?? stem)
               ? 'Spreading the fan'
               : 'Extending the wall';
       if (f.tip <= 0) price = null;
@@ -274,7 +294,8 @@ export function grow(
       frame.phase = 'Tip below upkeep';
       break;
     }
-    const ties = (tree?.flare && h >= stem ? 0 : bridges(nextN, nextH) - bridges(n, h)) * rho;
+    const ties =
+      (tree?.flare && h >= (tree.stem ?? stem) ? 0 : bridges(nextN, nextH) - bridges(n, h)) * rho;
     price.mg += ties;
     price.umol += (0.16 * ties) / mol;
     const wait = max(0, (price.mg - stone) / f.mineral, (price.umol - carbon) / f.carbon);
