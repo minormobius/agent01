@@ -1,0 +1,2 @@
+x<=y accepted 6627 discarded 19 depth 19 minimum lower endpoint [0.0025004318333560 +/- 1.62e-17]
+y<=x accepted 1189699 discarded 0 depth 23 minimum lower endpoint [0.0025000001082394 +/- 2.85e-17]
