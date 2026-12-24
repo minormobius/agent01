@@ -1,8 +1,26 @@
 {
- "run": "out-4",
- "why": "Must the gap to the next layer grow outward? seven/lab/OUTWARD.md: an endless sheet in ordinary space needs, for some power s in (0,1] and every k, patches whose mean of (gap k steps out / gap at the centre)^s is at most 1. outward.py builds patches ring by ring, shape and velocity searched together, distant parts allowed to cross, and pushes that mean down. So far it met the condition at k = 5 for s = 1/4 and below, not at s = 1, and that row has not settled. Out to k = 6: eight random starts at s = 1, four at s = 1/2, and four that go on from the best patches at k = 5. It replaces out-1 to out-3, which never started: searches started at small s end far higher than those started at s = 1, so none do now. The two four-dimensional chains go on beside them.",
+ "run": "out-5",
+ "why": "Two questions about endless sheets in ordinary space. (1) A clean seventh ring: side.py grows sheets with no crossing that can still be pushed to one side; six full rings are done, and the seventh stalled because restoring exact edge lengths after each step turned thin new triangles over. That clean-up now holds the margins, and a sixth ring grows many times faster. near: eight new starts, out to eight rings. (2) Must the gap to the next layer grow outward? seven/lab/OUTWARD.md, outward.py, out to six steps: four starts at s = 1, four at s = 1/2, four from the best patches at five steps. Replaces out-1 to out-4, which never started. The two four-dimensional chains go on beside them.",
  "minutes": 330,
  "groups": [
+  {
+   "name": "near-a",
+   "cmds": [
+    "python seven/lab/side.py grow --upto 8 --seed 33 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix33",
+    "python seven/lab/side.py grow --upto 8 --seed 34 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix34",
+    "python seven/lab/side.py grow --upto 8 --seed 35 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix35",
+    "python seven/lab/side.py grow --upto 8 --seed 36 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix36"
+   ]
+  },
+  {
+   "name": "near-b",
+   "cmds": [
+    "python seven/lab/side.py grow --upto 8 --seed 37 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix37",
+    "python seven/lab/side.py grow --upto 8 --seed 38 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix38",
+    "python seven/lab/side.py grow --upto 8 --seed 39 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix39",
+    "python seven/lab/side.py grow --upto 8 --seed 40 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix40"
+   ]
+  },
   {
    "name": "one",
    "cmds": [
@@ -10,15 +28,6 @@
     "python seven/lab/outward.py chain --seed 2 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-2",
     "python seven/lab/outward.py chain --seed 3 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-3",
     "python seven/lab/outward.py chain --seed 4 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-4"
-   ]
-  },
-  {
-   "name": "one-b",
-   "cmds": [
-    "python seven/lab/outward.py chain --seed 9 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-9",
-    "python seven/lab/outward.py chain --seed 10 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-10",
-    "python seven/lab/outward.py chain --seed 11 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-11",
-    "python seven/lab/outward.py chain --seed 12 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-12"
    ]
   },
   {

@@ -51,6 +51,11 @@ class Side:
     def margins(self, x, U):
         a, b, n = self.dets(x, U); u = U[self.ci]
         return (n * u).sum(1) / (np.linalg.norm(n, axis=1) * np.linalg.norm(u, axis=1))
+    def tilts(self, x, U):
+        """the margins and their Jacobian in (dx, dv): |U| may change and so may the size of a triangle, only the turns count"""
+        ci, cj, ck = self.ci, self.cj, self.ck; a, b, n = self.dets(x, U); u = unit(U)[ci]; N = np.linalg.norm(n, axis=1)[:, None]; nh = n / N; now = (nh * u).sum(1); q = len(ci); k = np.repeat(np.arange(q), 3); w = u - now[:, None] * nh
+        ga = np.cross(b, w) / N; gb = np.cross(w, a) / N; col = lambda v: (3 * v[:, None] + np.arange(3)).ravel(); o = 3 * self.V
+        return now, sp.csr_matrix((np.concatenate([ga.ravel(), gb.ravel(), -(ga + gb).ravel(), (nh - now[:, None] * u).ravel()]), (np.concatenate([k] * 4), np.concatenate([col(cj), col(ck), col(ci), o + col(ci)]))), shape=(q, 2 * o))
     def turns(self, x, U):
         """how often the triangles at each corner go round its velocity: (full corners all once, open corners all short of once)"""
         a, b, n = self.dets(x, U); u = unit(U)[self.ci]
@@ -95,9 +100,28 @@ def near(M, I):
     edge = adj(0, 1) & ~adj(1, 2) | ~adj(1, 3)                          # two edges, or a corner and a triangle (then 1, 2, 3 are joined)
     return adj(0, 2) | adj(0, 3) | adj(1, 2) & edge | adj(1, 3) & edge | adj(0, 1) & ~edge
 
+def settle_kept(M, x, U, L, q, keep, its=25):
+    """settle, but a margin about to fall under `keep` is held there as one more equation: on a thin new triangle the smallest repair of an edge can turn the
+    face right over. (Contacts are not held: in tight places that took moves larger than the step itself.)"""
+    held = np.zeros(len(M.ci), bool)
+    for _ in range(its):
+        A, r, b = M.resid(x, U, L, q); now, G = M.tilts(x, U)
+        if np.abs(b).max() < 1e-13: break
+        held &= now < keep + .02
+        for again in range(6):
+            h = np.where(held)[0]; K = sp.vstack([A, G[h]]).tocsr(); S = (K @ K.T + 1e-12 * sp.identity(K.shape[0])).tocsc()
+            try: z = K.T @ splu(S).solve(np.concatenate([b, keep - now[h]]))
+            except RuntimeError: return None
+            low = (now + G @ z < keep - 1e-6) & ~held
+            if not low.any(): break
+            held |= low
+        if not np.isfinite(z).all() or np.abs(z).max() > .5: return None
+        x = x + z[:3 * M.V].reshape(-1, 3); U = U + r[:, None] * z[3 * M.V:].reshape(-1, 3)
+    return (x, U) if np.abs(M.resid(x, U, L, q)[2]).max() < 1e-10 else None
+
 def programme(M, x, U, L, q, rho, cap, gap=0.0, limit=600, wide=False):
     """one linear programme: the move (dx, dU), at most rho a coordinate, that meets the new lengths and field and leaves
-    the largest margin, up to cap; or, with wide, the largest gap, the margins kept"""
+    the largest margin, up to cap; or, with wide, the largest gap, the margins kept."""
     A, r, b = M.resid(x, U, L, q); o = 3 * M.V; ci, cj, ck = M.ci, M.cj, M.ck; a, bb, n = M.dets(x, U); u = U[ci] / r[ci][:, None]
     N = np.linalg.norm(n, axis=1); now = (n * u).sum(1) / N; q3 = len(ci); k = np.repeat(np.arange(q3), 3); col = lambda v: (3 * v[:, None] + np.arange(3)).ravel()
     ga = np.cross(bb, u) / N[:, None]; gb = np.cross(u, a) / N[:, None]; gu = n / N[:, None]
@@ -141,18 +165,21 @@ def gap_of(M, x, reach=.5, plain=False):
     return float(d.min()) if len(d) else reach
 
 def step(M, x, U, L, q, rho, cap, need, gap=0.0, wide=False):
-    y, m = programme(M, x, U, L, q, rho, cap, gap, wide=wide)
+    """one programme, settled and tested. Where the plain settle spoils a margin or the clearance, settle again with those held"""
+    y, m = programme(M, x, U, L, q, rho, cap, gap, wide=wide); why = m
     if y is None: return None, m
-    y = settle(M, *y, L, q)
-    if y is None: return None, 'does not settle'
-    mm = M.margins(*y).min(); t = M.turns(*y)
-    if mm < need: return None, 'margin %.1e under %.1e' % (mm, need)
-    if not all(t): return None, 'a corner goes round twice'
-    if gap:
-        g0, g1 = gap_of(M, x), gap_of(M, y[0])
-        if g1 < (1.01 if wide else .85) * min(gap, g0): return None, 'gap %.1e after %.1e' % (g1, g0)
-        if M.mesh.crossings(y[0]): return None, 'a crossing'
-    return y, mm
+    g0 = gap_of(M, x) if gap else 0; least = (1.01 if wide else .85) * min(gap, g0)
+    for kept in (False, True):
+        if kept and not wide: least *= .6                               # a little clearance may go: `grow` wins it back after each move
+        z = settle_kept(M, *y, L, q, min(1.1 * need, max(1.02 * need, .9 * M.margins(*y).min()))) if kept else settle(M, *y, L, q); why = 'does not settle'
+        if z is None: continue
+        mm = M.margins(*z).min(); t = M.turns(*z); g1 = gap_of(M, z[0]) if gap else 0
+        if mm < need: why = 'margin %.1e under %.1e' % (mm, need)
+        elif not all(t): why = 'a corner goes round twice'
+        elif gap and g1 < least: why = 'gap %.1e after %.1e' % (g1, g0)
+        elif gap and M.mesh.crossings(z[0]): why = 'a crossing'
+        else: return z, mm
+    return None, why
 
 def bud(x, U, L, eps):
     """one more layer, small: a new corner just outside every rim edge, the rest fanned round each rim corner"""
