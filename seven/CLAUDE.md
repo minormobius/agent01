@@ -188,3 +188,11 @@ node seven/seven.selftest.mjs    # ~17 s, 217 checks
 - `4D`, the other modes: the five-layer D4 witness as a shadow (a rotation in the plane of w and the
   body diagonal, then drop w), and the knotted corners of 7 and 6 drawn as their loop
   on S³ under stereographic projection.
+
+## Disk 1094 frame viewer
+
+The static page at [frame/](frame/index.html) ships at `proofs.mino.mobi/seven/frame/`.
+To update it, run `python3 -S build_site.py` and `node test.mjs` in
+`seven/lab/refit/rim` on `claude/seven-frame-refit`. Copy the generated
+`seven/frame/index.html` here and check the links in the About tab.
+The proofs deployment stages this tree under `/seven/`.

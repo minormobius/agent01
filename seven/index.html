@@ -65,6 +65,8 @@ html, body {
 h1 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
 .tagline { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: auto; }
 
+.preprint { color: var(--accent); font: 0.78rem var(--mono); text-underline-offset: 3px; }
+@media (max-width: 545px) { .tagline { display: none; } .preprint { margin-left: auto; } }
 .stage { position: relative; flex: 1 1 0; min-height: 0; background: var(--stage); }
 canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 canvas:active { cursor: grabbing; }
@@ -174,6 +176,7 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
       <a class="crumb" href="https://math.mino.mobi/">← math</a>
       <h1>seven around</h1>
       <span class="tagline">7 triangles at every corner</span>
+      <a class="preprint" href="frame/">3D frame</a>
     </div>
     <div class="stage">
       <canvas id="gl"></canvas>
@@ -344,6 +347,10 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
           <li><strong>Two lattice surfaces go on forever.</strong> An exhaustive search of the smallest repeating box found exactly two, up to symmetry. I did not check them against the published catalogues of infinite polyhedra, so I make no claim that they are new.</li>
           <li><strong>A mason that never stops.</strong> Greedy masons die within about 200 triangles, even looking a move ahead. The one that works thinks first. It works out a short list of triangles that closes up on itself, then only ever lays triangles from that list. That is a proof as well as a habit, since a closed list always has a next triangle. It joins the sheet to itself, so it answers the first case above and not the open one. I did not find a mason that never rejoins and provably never stops. Nobody has.</li>
         </ul>
+
+        <h2>Can a frame repeat while its folds change?</h2>
+        <p>On disk 1094 we let a sheet revisit the same frame with slightly different folds. The finite frame has 69 return loops and 12 boundary components. So far it covers 2,112 of the 2,240 target triangles through the sixth ring. The infinite case is open.</p>
+        <p>In the <a href="frame/">interactive frame viewer</a>, rotate two stages together, <a href="frame/#gain-262">see the new triangle at 262</a> or <a href="frame/#crossing-251">inspect both collisions at 251</a>.</p>
 
         <h2>Four dimensions</h2>
         <ul>
