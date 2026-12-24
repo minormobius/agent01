@@ -5,6 +5,10 @@ claude/europa. The deploy job provisions the proxied DNS record, deploys the
 plain route and checks the Atlas pages and the compiled terrain module. No runtime API,
 credentials, npm build or database. Run a static HTTP server in public/.
 
+## Publishing Europa results
+
+Follow [AGENTS.md](AGENTS.md) for the owner's standing delivery preference. Publish results and field notes on eu.mino.mobi, link them from the relevant experiment, verify the live route and send its public URL. Private chat artifacts have been inaccessible to the owner.
+
 ## Sources and refresh
 
 Use Python 3.12 with rasterio, pyproj, pyshp, numpy, requests and Pillow.

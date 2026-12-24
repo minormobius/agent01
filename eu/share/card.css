@@ -194,3 +194,7 @@ main > * {
 :is(.swim,.mouth) h1 {font:90px/1.01 Georgia,serif;letter-spacing:-.048em}
 :is(.swim,.mouth) .brand {display:flex;align-items:center}
 :is(.swim,.mouth) footer::before {background:#89f1c4}
+.insulation main {background:radial-gradient(ellipse 55% 90% at 70% 43%,#143c48,#041722)}
+.insulation main img {position:absolute;width:618px;top:129px;right:8px}
+.insulation h1 {font: 95px/1 Georgia,serif;letter-spacing:-.05em}
+.insulation footer::before {background:#ffb570}

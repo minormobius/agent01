@@ -163,6 +163,10 @@ async function evolution() {
 
 async function art(key) {
   const main = document.querySelector('main');
+  if (key === 'insulation') {
+    main.append(await load('/vent/sea/neighborhoods/mouth/insulation/duct.svg'));
+    return;
+  }
   if (key === 'feeding') {
     const { world } = await import('/vent/sea/map.mjs');
     main.innerHTML = '<div hidden><input id="reach" value="2000"><i id="rad"></i><i id="local"></i></div><canvas id="world"></canvas>';

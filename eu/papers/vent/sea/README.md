@@ -95,3 +95,7 @@ Run `node papers/vent/sea/radial.mjs` from eu to regenerate [the searches](../..
 * Transplant the seed 976 winner to the other 82 occupied springs without reselecting. It beats Web at all 82 in fast water and at 63 in slow water, tying at the remaining 19. The invented springs share a terrace and assumptions. Replicates quantify search variability and transfer inside the simulator.
 
 The open-water filter calculation does not resolve wake mixing, flow diverted around a dense crown, collisions, mechanical failure or the cost of long-distance redistribution within a duct. The chamber's competing flows are solved, but external velocity is imposed. Hot topology, growth timing and branch depth are bounded by the developmental rules. Reproduction and heredity are algorithmic. These local trials leave the existing ecological and krill budgets unchanged.
+
+## Can an older mineral trunk keep feeding the colony?
+
+[Heat in the living trunk](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/insulation/) compares 12 evolved lineages at B04 under five wall rules and three water supplies. [Methods and reproduction](INSULATION.md) cover the growth histories and the local temperature needed to pay skin upkeep.

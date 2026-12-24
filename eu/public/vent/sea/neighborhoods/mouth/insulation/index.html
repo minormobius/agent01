@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Heat in the living trunk · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/insulation/" />
+    <meta name="description" content="Can an old mineral trunk keep feeding a vent colony? Trace heat from fluid to skin and compare twelve simulated lineages on Europa." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/insulation/" />
+    <meta property="og:title" content="Heat in the living trunk · Europa Atlas" />
+    <meta property="og:description" content="Can an old mineral trunk keep feeding a vent colony? Trace heat from fluid to skin and compare twelve simulated lineages on Europa." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/insulation.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A hot duct with a thin growing crown, an insulated stem and blue lateral roots." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Heat in the living trunk · Europa Atlas" />
+    <meta name="twitter:description" content="Can an old mineral trunk keep feeding a vent colony? Trace heat from fluid to skin and compare twelve simulated lineages on Europa." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/insulation.jpg" />
+    <meta name="twitter:image:alt" content="A hot duct with a thin growing crown, an insulated stem and blue lateral roots." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">Europa Atlas</a><a href="../?form=evolve&amp;seed=978">← Grow a vent</a></nav>
+      <div class="intro">
+        <div>
+          <div class="tag">Rook Rift &nbsp; / &nbsp; B04 &nbsp; / &nbsp; Simulation</div>
+          <h1>Heat in the living trunk</h1>
+          <p>
+            Even an old mineral wall can keep a colony fed. Hot water runs up the bore. A living layer in
+            the wall draws power as heat crosses into the 4 °C ocean. Can thicker walls keep the skin cool
+            enough to work?
+          </p>
+        </div>
+        <img
+          class="duct"
+          width="354"
+          height="210"
+          src="duct.svg"
+          alt="Section through a parent duct with a 2 mm wall at the crown and an extra half millimetre around the older stem."
+        />
+      </div>
+      <p id="status" role="status">Loading the B04 trials…</p>
+      <noscript
+        >The insulating wall experiments require JavaScript.
+        <a href="wall-runs.csv">Download the results</a>.</noscript
+      >
+      <div id="lab" hidden>
+        <div class="panel">
+          <div class="controls">
+            <label
+              >Water supply<select id="env">
+                <option value="0">Atlas</option>
+                <option value="1">Add buoyancy</option>
+                <option value="2">Buoyancy + renewal</option>
+              </select></label
+            >
+            <label
+              >Wall treatment<select id="wall">
+                <option value="1">Thick from the start</option>
+                <option value="2" selected>Leave 15 cm thin</option>
+                <option value="3">Leave 30 cm thin</option>
+                <option value="4">15 cm · thermal control</option>
+              </select></label
+            >
+            <label>Lineage<select id="seed"></select></label>
+            <label
+              >Colony age<select id="age">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option selected>6</option>
+              </select></label
+            >
+          </div>
+
+          <div class="instrument">
+            <div class="switchrow">
+              <h2>Along the duct</h2>
+              <div class="segment" role="group" aria-label="Wall to inspect">
+                <button id="original" aria-pressed="false">Original</button
+                ><button id="test" aria-pressed="true">Treatment</button>
+              </div>
+            </div>
+            <div class="metrics">
+              <div>Heat through old trunk<strong id="oldHeat"></strong></div>
+              <div>Work from old trunk<strong id="oldWork"></strong></div>
+              <div>Share of colony work<strong id="fraction"></strong></div>
+            </div>
+            <p class="explain" id="oldNote"></p>
+            <div class="instrumentBody">
+              <div>
+                <div class="legend" id="series">
+                  <span class="warm"><i></i>Fluid</span><span class="gold"><i></i>Collector</span
+                  ><span class="ice"><i></i>Skin</span><span>ΔT above ocean</span>
+                </div>
+                <div id="trace">
+                  <svg
+                    id="profile"
+                    viewBox="0 0 520 235"
+                    role="img"
+                    aria-label="Temperature above the ocean along the duct. Use the distance slider to read a band."
+                  ></svg>
+                </div>
+                <label class="cursor" for="position"
+                  >From base<input type="range" min="0" value="3" step="1" id="position" /><output
+                    id="distance"
+                  ></output
+                ></label>
+              </div>
+              <div id="detail">
+                <div class="line"><small id="zone"></small><span id="state"></span></div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Layer</th>
+                      <th>ΔT now</th>
+                      <th>Break-even</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reading"></tbody>
+                </table>
+                <p id="bandNote"></p>
+              </div>
+            </div>
+            <details class="why">
+              <summary>How much ΔT does it need?</summary>
+              <p>
+                A mineral skeleton conducts heat even if every cell dies. Only living tissue can make
+                chemical energy here. This imaginary organism has a working range of 9–71 °C at the outer
+                skin. Its temperature response is strongest at 31–52 °C. The collector sits deeper in the
+                wall, so it can be much hotter than the skin.
+              </p>
+              <p>
+                ΔT is each temperature minus the 4 °C ocean. Break-even is the coldest point where the
+                selected band pays for its own skin. The browser varies incoming fluid temperature while
+                holding geometry, flow and carbon supply fixed. Each row shows a different part of the same
+                band at that point. Shared pumping, roots and construction are charged separately to the
+                colony.
+              </p>
+              <p>
+                The model assigns every surviving band living tissue, even when its local output falls below
+                upkeep. The open question is whether real tissue could stay connected to an aging mineral
+                wall. The model has no measurements of life on Europa.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div class="switchrow results">
+          <h2>Does insulation help?</h2>
+          <div class="segment" role="group" aria-label="Growth comparison">
+            <button id="median" aria-pressed="true">Median of 12</button
+            ><button id="one" aria-pressed="false">Selected</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="legend">
+            <span class="ice"><i></i>Original wall</span
+            ><span class="warm"><i></i><span id="which">Thick stem</span></span>
+          </div>
+          <div class="graphs">
+            <div>
+              <div class="row">
+                <h3>Height</h3>
+                <small id="yh"></small>
+              </div>
+              <div class="pair" id="height"></div>
+              <svg class="chart" id="hchart" viewBox="0 0 424 190"></svg>
+            </div>
+            <div>
+              <div class="row">
+                <h3>Stored carbon</h3>
+                <small id="yc"></small>
+              </div>
+              <div class="pair" id="carbon"></div>
+              <svg class="chart" id="cchart" viewBox="0 0 424 190"></svg>
+            </div>
+          </div>
+          <div class="info" aria-live="polite">
+            <p id="result"></p>
+            <p id="envNote"></p>
+            <p id="rule"></p>
+          </div>
+        </div>
+        <div class="split">
+          <section>
+            <h2>What limits growth?</h2>
+            <p>
+              Under the original Atlas assumptions at three and six years, all 12 original colonies had
+              surplus carbon and working tips. Every one was waiting for enough carbonate to build the next
+              section.
+            </p>
+            <p>
+              Leaving the last 15 cm thin and thickening the older stem left all 12 with more carbon at year
+              six. Their median height fell by about four centimetres. With buoyancy and stronger water
+              renewal, thickening made every colony taller, but only one stored more carbon.
+            </p>
+            <p>
+              Try changing the water supply above. The reversal tells us how much depends on the assumed
+              delivery of minerals and cooling water.
+            </p>
+          </section>
+          <section>
+            <h2>Inside the ducts</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th id="time"></th>
+                  <th class="ice">Original</th>
+                  <th class="warm">Test</th>
+                </tr>
+              </thead>
+              <tbody id="stats"></tbody>
+            </table>
+            <p id="limit"></p>
+          </section>
+        </div>
+        <details>
+          <summary>Methods, controls and limits</summary>
+          <p>
+            Each of 12 lineages selected for spare carbon at year three grew again from two seed sectors. We
+            used the same synthetic spring, B04 on the 180 m terrace at year 250, with 30 Pa source head,
+            fast current, 18% uptake and a full seal. No further selection took place. Each line joins
+            annual samples. The median is taken separately for each quantity and year. The duct profile
+            always follows the selected lineage. The thermal break-even values are specific to its assigned
+            metabolism.
+          </p>
+          <p>
+            Above the founding 9 mm collar, thick sections grow outward from 4.5 to 5.0 mm radius around a
+            2.5 mm bore. The 15 and 30 cm rules measure distance along the duct back from the growing end.
+            Each lift can also thicken one older band. The normal wall, new mineral and added surface tissue
+            are charged once. Daughter radii scale by 1/√2. The wider wall costs 34% more mineral per unit
+            length and has 18% more radial conductive resistance. The thermal control increases conductivity
+            to hold resistance per length at its original value while keeping the new outside diameter and
+            price.
+          </p>
+          <p>
+            Atlas limits direct wall supply to about 0.42 g/s per parent duct in this current. Buoyancy adds
+            the integrated pressure from the modeled density deficit of the hot column after sealing. We use
+            1.315 m/s², 1,030 kg/m³ and a constant expansion coefficient of 0.00015 per kelvin. This
+            extrapolates the linear source curve where chamber pressure falls below the surrounding
+            pressure. Renewal raises the wall allowance when 10% of the current through the reserved central
+            strip exceeds the original supply. The area-based uptake limit still applies. Collectors outside
+            that strip follow the original flow-depletion rule.
+          </p>
+          <p>
+            These are paired scenarios at one fictional vent. The assumed conductivity of 0.52 W/(m·K)
+            describes an effective composite. Mineral precipitation, thermal conversion and uptake are
+            speculative. No gain in mechanical strength is credited. Collapse, permeability, interference
+            between ducts, turbulence and long-term changes to the spring are unresolved. Stored carbon is a
+            proxy for fitness.
+          </p>
+        </details>
+      </div>
+      <footer>
+        <b>180 growth histories · 1,080 annual records</b>
+        <p>
+          <a href="wall-runs.csv" download>Annual results ↓ CSV</a> &nbsp; · &nbsp;
+          <a href="insulation.zip" download>Model, methods and data ↓ ZIP</a>
+        </p>
+        <a href="../?form=evolve&amp;seed=978">Run the original search ↗</a> &nbsp; · &nbsp;
+        <a href="../../">Explore the terrace ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

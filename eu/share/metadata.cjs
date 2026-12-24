@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  insulation: {
+    path: 'vent/sea/neighborhoods/mouth/insulation',
+    heading: 'Heat in the<br>living trunk',
+    caption: 'Rook Rift · Insulation trials',
+    title: 'Heat in the living trunk · Europa Atlas',
+    description: 'Can an old mineral trunk keep feeding a vent colony? Trace heat from fluid to skin and compare twelve simulated lineages on Europa.',
+    alt: 'A hot duct with a thin growing crown, an insulated stem and blue lateral roots.',
+  },
   mouth: {
     path: 'vent/sea/neighborhoods/mouth',
     heading: 'A living<br>vent',

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 210" role="img" aria-label="Schematic of one hot duct. The thin growing tip exchanges heat and the older wall has a thicker mineral sleeve.">
+<style>text{font:13px monospace;fill:#abc6cf}</style><defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#f9c383" stop-opacity=".1"/><stop offset="1" stop-color="#ff8235" stop-opacity=".93"/></linearGradient><linearGradient id="skin"><stop stop-color="#47a49c"/><stop offset=".6" stop-color="#9fe8c8"/><stop offset="1" stop-color="#318579"/></linearGradient><pattern id="ribs" width="9" height="5" patternUnits="userSpaceOnUse"><path d="M0 3H9" stroke="#062837" opacity=".45"/></pattern><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffd391"/></marker><g id="half"><path d="M46 33H64V185H46Z" fill="url(#skin)"/><path d="M37 100H47V185H37Z" fill="#ffd092"/><path d="M37 100H47V185H37Z M46 33H64V185H46Z" fill="url(#ribs)"/>
+<g stroke="#72d6fb" stroke-linecap="round" fill="none" stroke-width="2"><path d="M46 54L15 43L1 30M15 43L2 49M46 80L26 68L10 67M37 126L5 110M37 164L18 147L1 142M18 147L9 153"/></g>
+<g stroke="#ffda92" stroke-width="1.8" marker-end="url(#arrow)"><path d="M72 43L34 43M72 64L34 64M72 90L34 90"/><path d="M72 139L31 139" opacity=".5"/></g></g></defs>
+<path d="M64 186V34Q42 8 97 1Q83 16 109 33V186Z" fill="url(#water)"/><use href="#half"/><use href="#half" transform="translate(173 0) scale(-1 1)"/>
+<path d="M86 164V119M86 98V53" stroke="#ffe0ab" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M8 186H170" stroke="#729c9b" stroke-width="4"/>
+<path d="M117 35H191M132 113H191" stroke="#89afbd" fill="none" stroke-dasharray="3 3"/>
+<text x="199" y="35" style="fill:#8ee5c6">Thin crown</text><text x="199" y="54">2 mm wall</text>
+<text x="199" y="113" style="fill:#ffbd7e">Insulated stem</text><text x="199" y="132">+0.5 mm outside</text>
+<text x="199" y="181">Parent duct</text><text x="199" y="199">Schematic</text></svg>

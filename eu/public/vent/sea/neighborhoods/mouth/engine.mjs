@@ -51,9 +51,9 @@ function discharge(dp, r, length, K) {
     b = (0.5 * density * K) / (A * A);
   return (1000 * density * 2 * dp) / (a + sqrt(a * a + 4 * b * dp));
 }
-export function hydraulics(s, n, h, closure, head, split = false, divide = forkAt) {
+export function hydraulics(s, n, h, closure, head, split = false, divide = forkAt, draft = 0) {
   const aperture = s.radius * sqrt(1 - closure);
-  let lo = 0,
+  let lo = -draft,
     hi = head,
     q,
     bypass,
@@ -61,10 +61,10 @@ export function hydraulics(s, n, h, closure, head, split = false, divide = forkA
     p;
   for (let k = 0; k < 58; k++) {
     p = (lo + hi) / 2;
-    bypass = discharge(p, aperture, roof, 2.6);
+    bypass = discharge(max(0, p), aperture, roof, 2.6);
     // Two half-area paths double the downstream viscous loss
     // at a fixed parent flow. Allow an extra 0.6 velocity heads for the Y.
-    each = n ? discharge(p, bore, split ? h + (h - divide) : h, split ? 2.6 : 2) : 0;
+    each = n ? discharge(p + draft, bore, split ? h + (h - divide) : h, split ? 2.6 : 2) : 0;
     q = bypass + n * each;
     if (q > s.free * (1 - p / head)) hi = p;
     else lo = p;
@@ -72,8 +72,51 @@ export function hydraulics(s, n, h, closure, head, split = false, divide = forkA
   const t = q ? cold + s.source * exp(-s.cooling / q) : cold;
   return { p, q, each, aperture, bypass, t, input: 4 * q * (t - cold), captured: (n * each) / q };
 }
-function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = null) {
-  const f = hydraulics(s, n, h, closure, head, tree?.fork, tree?.forkAt);
+export function createWall(strain, material = {}) {
+  const wall = start({ ...library.strains[max(0, strain)], engineGain: 10 });
+  wall.supply = 1;
+  wall.material = material;
+  const { p } = wall;
+  wall.upkeep =
+    1 +
+    0.1 * p.valve ** 2 +
+    0.08 * p.coat ** 2 +
+    0.04 * (p.shift / 16) ** 2 +
+    0.03 * ((p.threshold - 30) / 18) ** 2;
+  return wall;
+}
+// A single 3 mm band. The profile reader varies only the inlet to locate
+// the point where this band can first support its own skin.
+export function wallBand(wall, supply, j, inlet) {
+  const { p, upkeep } = wall;
+  const { radius = outer, resistance = 1 } = wall.material;
+  const { count, split, to, areaBands, coldKg, each, imported, n, dead } = supply;
+  const paths = j >= count - split ? 2 : 1,
+    jacket = j * L >= initial && (j + 1) * L <= to,
+    scale = (jacket ? radius / outer : 1) / sqrt(paths);
+  const kg = (coldKg * day * scale) / areaBands;
+  const b = {
+    A: skin * scale,
+    access: coldKg / (areaBands * skin * 1e-6 * 0.094),
+    R: outer * scale,
+    r: bore / sqrt(paths),
+    thermalMultiplier: jacket ? resistance : 1,
+    flow: each / paths,
+    inlet,
+    importC: (imported * scale) / (n * areaBands),
+    carbon: dead ? 0 : 6 * patch * scale,
+  };
+  exchange(wall, b, false);
+  // The last heat iteration can raise Q after the pickup fraction
+  // was set. Spill any excess to the bath instead of fixing extra C.
+  b.work = min(b.work, 0.48 * ((300 * kg) / day + b.importC));
+  const fixed = (b.work * day) / 0.48;
+  const cost = dead ? 0 : patch * scale * (0.36 + 0.03 * max(0, b.T - 52 - p.shift) + 0.099 * 6) * upkeep;
+  return { b, kg, fixed, cost, paths };
+}
+function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = null, draft = 0, iter = 0) {
+  const { radius = outer, lag = 0, alpha = 0 } = wall.material;
+  const f = hydraulics(s, n, h, closure, head, tree?.fork, tree?.forkAt, draft);
   const { p, chem } = wall;
   const count = n ? h / L : 0;
   const speed = flow[weather];
@@ -81,16 +124,19 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = nu
   // A fixed footprint around each flute limits fresh water. Lengthening
   // the wall divides that supply over a greater area.
   const split = tree?.fork ? (h - (tree.forkAt ?? forkAt)) / L : 0;
-  const areaBands = count + split * (Math.SQRT2 - 1);
-  const coldKg = min(0.094 * access * skin * 1e-6 * areaBands, p.bath * 0.001 * access);
+  const to = h - lag;
+  const insulated = max(0, to - initial) / L;
+  const high = tree?.fork ? max(0, to - (tree.forkAt ?? forkAt)) / L : 0;
+  const areaBands =
+    count + split * (Math.SQRT2 - 1) + (radius / outer - 1) * (insulated + high * (Math.SQRT2 - 1));
+  // Supply test. Credit a share of throughflow in the y-z projection
+  // reserved from lateral filters. Never add to the previous allowance.
+  const gross = 1030 * speed * (tree?.height ?? h) * 2 * (s.radius + 9) * 1e-6;
+  const cap = max(p.bath * 0.001 * access, ((wall.material.renew ?? 0) * gross) / Math.max(1, n));
+  const coldKg = min(0.094 * access * skin * 1e-6 * areaBands, cap);
   const imported = dead ? 0 : tree?.delivery || 0;
   let used = 0;
-  const upkeep =
-    1 +
-    0.1 * p.valve ** 2 +
-    0.08 * p.coat ** 2 +
-    0.04 * (p.shift / 16) ** 2 +
-    0.03 * ((p.threshold - 30) / 18) ** 2;
+  const supply = { count, split, to, areaBands, coldKg, each: f.each, imported, n, dead };
   let inlet = f.t,
     work = 0,
     heat = 0,
@@ -100,26 +146,14 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = nu
     tip = 0,
     live = 0;
   const bands = [];
+  let buoy = 0;
+  const withDraft = alpha && n && closure === 1;
+  // Equal elevation on every hot path, including daughters. Use the slope
+  // of an actual hot axis, and height, not arclength, in the head integral.
+  const axis = withDraft ? tree?.axes : null;
+  let k = 0;
   for (let j = 0; j < count; j++) {
-    const paths = j >= count - split ? 2 : 1,
-      scale = 1 / sqrt(paths);
-    const kg = (coldKg * day * scale) / areaBands;
-    const b = {
-      A: skin * scale,
-      access: coldKg / (areaBands * skin * 1e-6 * 0.094),
-      R: outer * scale,
-      r: bore * scale,
-      flow: f.each / paths,
-      inlet,
-      importC: (imported * scale) / (n * areaBands),
-      carbon: dead ? 0 : 6 * patch * scale,
-    };
-    exchange(wall, b, false);
-    // The last heat iteration can raise Q after the pickup fraction
-    // was set. Spill any excess to the bath instead of fixing extra C.
-    b.work = min(b.work, 0.48 * ((300 * kg) / day + b.importC));
-    const fixed = (b.work * day) / 0.48;
-    const cost = dead ? 0 : patch * scale * (0.36 + 0.03 * max(0, b.T - 52 - p.shift) + 0.099 * 6) * upkeep;
+    const { b, kg, fixed, cost, paths } = wallBand(wall, supply, j, inlet);
     // As in the Atlas, maintenance respiration cannot exceed fixation.
     // Use the local allowance first. Only local draw changes carbonate
     // saturation in this band. Imported substrate is never counted twice.
@@ -137,7 +171,16 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = nu
     bands.push({ inlet, skin: b.T, out: b.out, profit: tip, work: b.work });
     work += b.work * paths;
     heat += b.power * paths;
+    if (withDraft) {
+      while (axis && axis[k].end <= j * L) k++;
+      const dy = axis ? (L * (axis[k].b[1] - axis[k].a[1])) / (axis[k].end - axis[k].start) : L;
+      buoy += 1030 * 1.315 * alpha * ((inlet + b.out) / 2 - 4) * dy * 0.001;
+    }
     inlet = b.out;
+  }
+  if (withDraft && Math.abs(buoy - draft) > 1e-4) {
+    if (iter >= 32) throw Error('draft did not converge');
+    return evaluate(s, n, h, closure, head, weather, wall, dead, tree, buoy, iter + 1);
   }
   const direct = 4 * f.bypass * (f.t - cold),
     exhaust = 4 * f.each * n * (inlet - cold);
@@ -156,6 +199,7 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = nu
   return {
     ...f,
     dead,
+    draft,
     head,
     n,
     h: n ? (tree?.height ?? h) : 0,
@@ -167,6 +211,7 @@ function evaluate(s, n, h, closure, head, weather, wall, dead = false, tree = nu
     live: live * L,
     closure,
     bands,
+    supply,
     tip,
     exit: inlet,
     direct,
@@ -193,14 +238,27 @@ export function grow(
     days = duration,
     form = 'collar',
     genes,
+    material = {},
     spread = 0.8,
     efficiency = 0.18,
   } = {},
 ) {
   if (!(head > 0 && goal >= 0 && goal <= 1 && flow[weather] > 0 && days >= 0))
     throw RangeError('Mouth settings');
-  const wall = start({ ...library.strains[max(0, s.strain)], engineGain: 10 });
-  wall.supply = 1;
+  if (
+    (material.lag ?? 0) % L ||
+    material.lag < 0 ||
+    (material.radius ?? outer) < outer ||
+    (material.resistance ?? 1) <= 0 ||
+    material.alpha < 0 ||
+    material.renew < 0 ||
+    material.renew > 1 ||
+    (material.alpha && form !== 'evolve')
+  )
+    throw RangeError('Wall study settings');
+  const wall = createWall(s.strain, material);
+  const { radius = outer, lag = 0 } = material;
+  const sleeve = PI * (radius ** 2 - bore ** 2);
   // Mineral ribs bridge adjacent flutes. A one mm deep tie every
   // 12 mm of height, with an extra seam when the last sector joins.
   const gap = 2 * (s.radius + outer) * sin(PI / s.count) - 2 * outer;
@@ -260,7 +318,13 @@ export function grow(
       const leafArea = nextTree?.fork ? Math.SQRT2 : 1;
       const extra = (nextTree?.mg || 0) - (tree?.mg || 0);
       const tissue = (nextTree?.area || 0) - (tree?.area || 0);
-      price = expense(n * L * wallArea * rho + extra, n * skin * leafArea + tissue);
+      // One lift can also thicken one previously paid band behind the tip.
+      const here = nextH - lag;
+      const addJacket = here > initial && radius > outer;
+      const addedScale = nextTree?.fork && here > (nextTree.forkAt ?? forkAt) ? Math.SQRT2 : 1;
+      const mass = wallArea + (addJacket ? sleeve - wallArea : 0);
+      const newArea = leafArea + (addJacket ? (radius / outer - 1) * addedScale : 0);
+      price = expense(n * L * mass * rho + extra, n * skin * newArea + tissue);
       frame.phase =
         extra > 0
           ? 'Building collectors'
@@ -299,6 +363,12 @@ export function grow(
     price.mg += ties;
     price.umol += (0.16 * ties) / mol;
     const wait = max(0, (price.mg - stone) / f.mineral, (price.umol - carbon) / f.carbon);
+    frame.next = {
+      ...price,
+      wait,
+      stoneWait: (price.mg - stone) / f.mineral,
+      carbonWait: (price.umol - carbon) / f.carbon,
+    };
     if (time + wait > days) break;
     time += wait;
     carbon = max(0, carbon + wait * f.carbon - price.umol);

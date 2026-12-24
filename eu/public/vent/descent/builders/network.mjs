@@ -94,7 +94,7 @@ function exchange(w,s,update){
   const h=115+235*access+3900*.094*access;
   const kg=.094*access*A*day*dt; // kg per step
   const cap=4*s.flow;
-  const wall=.001*s.R*log(s.R/s.r)/.52;
+  const wall=.001*s.R*log(s.R/s.r)/.52*(s.thermalMultiplier??1);
   const down=1/h+p.depth*wall;
   const coverage=clip(s.carbon/(6*s.A/patch));
   const eta=.0053*coverage*(p.engineGain??1)*(1-.23*sq(p.breadth)-.05*sq(p.shift/16));
