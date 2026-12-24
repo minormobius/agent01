@@ -60,3 +60,10 @@ seven/papers/p5/*.in
 seven/papers/p5/*.json
 seven/papers/p5/*.txt
 seven/papers/p5/README.md
+# Edge balance ships its reader, PDF, TeX and review archive.
+seven/papers/p6/*.py
+seven/papers/p6/*.js
+seven/papers/p6/*.mjs
+seven/papers/p6/*.css
+seven/papers/p6/*.in
+seven/papers/p6/*.md
