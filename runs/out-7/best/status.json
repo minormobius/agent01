@@ -1,0 +1,33 @@
+{
+ "group": "best",
+ "status": [
+  {
+   "cmd": "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5_plain.json --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/best-one",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 12971
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5.json --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/best-half",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 10330
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5.json --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/best-quarter",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 15916
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --start seven/lab/sheets/outward_5_low.json --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/best-tenth",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18618
+  }
+ ]
+}

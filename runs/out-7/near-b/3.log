@@ -1,0 +1,50 @@
+$ python seven/lab/side.py grow --upto 8 --seed 40 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix40
+start 0, seed 40
+a random corner, margin 0.483
+LAYERS 1: 7 triangles, margin 4.833e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.8e-01
+  move 10 layer 2 grown 0.7189 margin 1.22e-01 gap 2.848 step 1.0e-01 (4s)
+LAYERS 2: 35 triangles, margin 1.070e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.4, centre 10^-0.4 of the largest, 13 moves (5s)
+  budded layer 3 at 0.05, margin 1.1e-01
+  move 20 layer 3 grown 0.4189 margin 1.27e-01 gap 0.408 step 1.0e-01 (9s)
+LAYERS 3: 112 triangles, margin 1.029e-01, gap 0.082 (all parts 0.0821), |U| over 10^1.5, centre 10^-1.4 of the largest, 26 moves (11s)
+  budded layer 4 at 0.05, margin 2.9e-02
+  move 30 layer 4 grown 0.1421 margin 1.12e-01 gap 0.058 step 7.7e-02 (18s)
+LAYERS 4: 315 triangles, margin 1.029e-01, gap 0.057 (all parts 0.0574), |U| over 10^2.9, centre 10^-2.9 of the largest, 43 moves (27s)
+  budded layer 5 at 0.05, margin 6.2e-02
+  move 50 layer 5 grown 0.4189 margin 1.03e-01 gap 0.051 step 1.0e-01 (50s)
+  move 60 layer 5 grown 0.8702 margin 3.45e-02 gap 0.058 step 6.7e-02 (83s)
+LAYERS 5: 847 triangles, margin 1.031e-01, gap 0.047 (all parts 0.0470), |U| over 10^5.0, centre 10^-4.9 of the largest, 68 moves (111s)
+  budded layer 6 at 0.03, margin 2.0e-02
+  move 70 layer 6 grown 0.0480 margin 4.93e-02 gap 0.056 step 3.9e-02 (168s)
+  move 80 layer 6 grown 0.5879 margin 5.50e-02 gap 0.059 step 6.9e-02 (362s)
+  move 90 layer 6 grown 0.7484 margin 5.57e-02 gap 0.056 step 3.2e-02 (517s)
+  move 100 layer 6 grown 0.8404 margin 4.32e-02 gap 0.056 step 1.5e-02 (726s)
+  move 110 layer 6 grown 0.9306 margin 2.60e-02 gap 0.032 step 2.0e-02 (1074s)
+  move 130 layer 6 grown 0.9867 margin 1.45e-02 gap 0.017 step 2.3e-03 (2048s)
+LAYERS 6: 2240 triangles, margin 8.882e-03, gap 0.014 (all parts 0.0127), |U| over 10^10.7, centre 10^-10.7 of the largest, 136 moves (2557s)
+  cannot bud layer 7: margin -2.5e-02, turns (True, True)
+start 1, seed 1040
+a random corner, margin 0.415
+LAYERS 1: 7 triangles, margin 4.152e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.2, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 4.2e-01
+  move 10 layer 2 grown 0.7189 margin 1.87e-01 gap 0.490 step 1.0e-01 (4s)
+LAYERS 2: 35 triangles, margin 1.249e-01, gap 4.881 (all parts 0.4881), |U| over 10^0.3, centre 10^-0.3 of the largest, 13 moves (5s)
+  budded layer 3 at 0.05, margin 1.2e-01
+  move 20 layer 3 grown 0.4189 margin 1.26e-01 gap 0.341 step 1.0e-01 (9s)
+LAYERS 3: 112 triangles, margin 1.009e-01, gap 0.106 (all parts 0.1062), |U| over 10^1.6, centre 10^-1.5 of the largest, 26 moves (11s)
+  budded layer 4 at 0.05, margin 5.2e-02
+  move 30 layer 4 grown 0.1421 margin 1.05e-01 gap 0.069 step 7.7e-02 (16s)
+LAYERS 4: 315 triangles, margin 9.813e-02, gap 0.055 (all parts 0.0555), |U| over 10^3.2, centre 10^-3.1 of the largest, 46 moves (30s)
+  budded layer 5 at 0.05, margin 3.8e-02
+  move 50 layer 5 grown 0.1421 margin 1.01e-01 gap 0.063 step 7.7e-02 (48s)
+  move 60 layer 5 grown 0.4737 margin 1.02e-01 gap 0.056 step 1.7e-02 (78s)
+  move 90 layer 5 grown 1.0000 margin 8.92e-02 gap 0.056 step 3.9e-02 (163s)
+LAYERS 5: 847 triangles, margin 1.007e-01, gap 0.052 (all parts 0.0524), |U| over 10^5.3, centre 10^-5.1 of the largest, 90 moves (165s)
+  budded layer 6 at 0.03, margin 3.0e-02
+  move 110 layer 6 grown 0.7217 margin 8.39e-02 gap 0.042 step 6.5e-02 (539s)
+  move 130 layer 6 grown 0.8742 margin 3.60e-02 gap 0.055 step 1.4e-02 (1024s)
+LAYERS 6: 2240 triangles, margin 2.536e-02, gap 0.021 (all parts 0.0214), |U| over 10^10.8, centre 10^-10.7 of the largest, 156 moves (2343s)
+  budded layer 7 at 0.01, margin 2.0e-02
+  move 170 layer 7 grown 0.0141 margin 1.61e-02 gap 0.009 step 3.3e-03 (12705s)
+out of time on layer 7 at 0.0149

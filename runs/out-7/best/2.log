@@ -1,0 +1,12 @@
+$ python seven/lab/outward.py chain --start seven/lab/sheets/outward_5.json --s 0.25 --floor 0.001 --upto 6 --minutes 310 --out outward/best-quarter
+k 5 s 0.25 floor 0.01: J -0.122 -> -0.122 in 0 moves, 53s; least margin 7.4e-04; mean gap over the centre's: s=1 2.533, 1/4 0.756, 1/10 0.479
+k 5 s 0.25 floor 0.001: J -0.122 -> -0.254 in 99 moves, 2206s; least margin 6.2e-04; mean gap over the centre's: s=1 2.323, 1/4 0.557, 1/10 0.214
+resuming at layer 6, 1.0000 grown, after 0 moves
+LAYERS 6: 2240 triangles, margin 1.191e-02, gap 0.000 (all parts 0.0001), |U| over 10^10.3, centre 10^-3.6 of the largest, 0 moves (1s)
+  budded layer 7 at 0.1, margin 2.5e-03
+  move 10 layer 7 grown 0.1720 margin 1.93e-02 step 7.4e-02 (330s)
+  move 30 layer 7 grown 0.7444 margin 1.76e-02 step 8.4e-03 (966s)
+  move 50 layer 7 grown 0.9478 margin 7.08e-03 step 1.5e-02 (1766s)
+LAYERS 7: 5887 triangles, margin 7.971e-03, gap 0.000 (all parts 0.0000), |U| over 10^11.5, centre 10^-4.9 of the largest, 58 moves (2115s)
+k 6 s 0.25 floor 0.01: J 1.650 -> 0.264 in 51 moves, 5057s; least margin 6.6e-03; mean gap over the centre's: s=1 8.886, 1/4 1.835, 1/10 0.833
+k 6 s 0.25 floor 0.001: J 0.264 -> 0.100 in 91 moves, 6456s; least margin 6.5e-04; mean gap over the centre's: s=1 7.142, 1/4 1.260, 1/10 0.403

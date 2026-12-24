@@ -1,0 +1,22 @@
+$ python seven/lab/outward.py chain --start seven/lab/sheets/outward_5_low.json --s 0.1 --floor 0.001 --upto 6 --minutes 310 --out outward/best-tenth
+k 5 s 0.1 floor 0.01: J -0.314 -> -0.314 in 0 moves, 75s; least margin 6.5e-04; mean gap over the centre's: s=1 9.527, 1/4 1.156, 1/10 0.485
+k 5 s 0.1 floor 0.001: J -0.314 -> -1.736 in 446 moves, 8818s; least margin 6.4e-04; mean gap over the centre's: s=1 7.020, 1/4 0.432, 1/10 0.018
+resuming at layer 6, 1.0000 grown, after 0 moves
+LAYERS 6: 2240 triangles, margin 1.008e-02, gap 0.000 (all parts 0.0001), |U| over 10^24.7, centre 10^-7.4 of the largest, 0 moves (1s)
+  budded layer 7 at 0.1, margin 5.1e-03
+  move 30 layer 7 grown 0.2049 margin 8.53e-03 step 4.2e-03 (1186s)
+  move 40 layer 7 grown 0.2089 margin 4.61e-03 step 7.0e-04 (1690s)
+  move 50 layer 7 grown 0.2176 margin 1.36e-02 step 2.6e-03 (2356s)
+  move 60 layer 7 grown 0.2843 margin 6.00e-03 step 2.7e-02 (2756s)
+  move 70 layer 7 grown 0.7116 margin 6.24e-03 step 9.6e-02 (3047s)
+  move 80 layer 7 grown 0.7413 margin 8.55e-03 step 2.1e-03 (3345s)
+  move 90 layer 7 grown 0.7595 margin 2.31e-02 step 7.6e-03 (3606s)
+  move 100 layer 7 grown 0.8306 margin 1.57e-02 step 3.6e-03 (3817s)
+  move 110 layer 7 grown 0.8355 margin 2.38e-03 step 6.0e-04 (4013s)
+  move 120 layer 7 grown 0.8409 margin 1.57e-02 step 2.2e-03 (4376s)
+  move 130 layer 7 grown 0.9218 margin 1.20e-02 step 2.3e-02 (4580s)
+  move 140 layer 7 grown 0.9379 margin 3.68e-03 step 1.4e-03 (4889s)
+  move 150 layer 7 grown 0.9410 margin 1.09e-03 step 6.5e-04 (5416s)
+  move 160 layer 7 grown 0.9569 margin 8.19e-03 step 6.7e-03 (5877s)
+LAYERS 7: 5887 triangles, margin 1.020e-02, gap 0.000 (all parts 0.0000), |U| over 10^24.7, centre 10^-9.0 of the largest, 164 moves (6001s)
+k 6 s 0.1 floor 0.01: J 2.194 -> -0.286 in 56 moves, 3601s (out of time); least margin 6.4e-03; mean gap over the centre's: s=1 1258.543, 1/4 5.425, 1/10 0.518

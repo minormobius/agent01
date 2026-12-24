@@ -1,0 +1,30 @@
+$ python seven/lab/side.py grow --upto 8 --seed 37 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix37
+start 0, seed 37
+a random corner, margin 0.570
+LAYERS 1: 7 triangles, margin 5.703e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.05, margin 5.7e-01
+  move 10 layer 2 grown 0.7189 margin 1.30e-01 gap 3.069 step 1.0e-01 (4s)
+LAYERS 2: 35 triangles, margin 1.467e-01, gap 0.382 (all parts 0.3730), |U| over 10^0.4, centre 10^-0.4 of the largest, 13 moves (5s)
+  budded layer 3 at 0.05, margin 1.5e-01
+  move 20 layer 3 grown 0.4189 margin 1.10e-01 gap 0.100 step 1.0e-01 (9s)
+LAYERS 3: 112 triangles, margin 1.104e-01, gap 0.095 (all parts 0.0948), |U| over 10^1.7, centre 10^-1.6 of the largest, 28 moves (12s)
+  budded layer 4 at 0.05, margin 3.5e-02
+  move 30 layer 4 grown 0.0480 margin 1.00e-01 gap 0.082 step 3.9e-02 (17s)
+  move 40 layer 4 grown 0.9189 margin 4.06e-02 gap 0.048 step 1.0e-01 (23s)
+LAYERS 4: 315 triangles, margin 9.893e-02, gap 0.055 (all parts 0.0553), |U| over 10^3.3, centre 10^-3.0 of the largest, 43 moves (27s)
+  budded layer 5 at 0.03, margin 5.1e-02
+  move 50 layer 5 grown 0.4189 margin 7.45e-02 gap 0.048 step 1.0e-01 (54s)
+  move 70 layer 5 grown 0.8701 margin 4.48e-02 gap 0.057 step 1.1e-02 (125s)
+  move 80 layer 5 grown 1.0000 margin 3.03e-02 gap 0.057 step 4.2e-02 (163s)
+LAYERS 5: 847 triangles, margin 8.719e-02, gap 0.045 (all parts 0.0453), |U| over 10^5.4, centre 10^-5.1 of the largest, 80 moves (174s)
+  budded layer 6 at 0.03, margin 4.3e-02
+  move 90 layer 6 grown 0.3596 margin 4.92e-02 gap 0.061 step 7.0e-02 (479s)
+  move 120 layer 6 grown 0.8655 margin 3.95e-02 gap 0.046 step 1.5e-02 (1138s)
+  move 130 layer 6 grown 0.9169 margin 3.57e-02 gap 0.056 step 7.0e-03 (1340s)
+  move 140 layer 6 grown 0.9750 margin 2.42e-02 gap 0.030 step 9.2e-03 (1839s)
+LAYERS 6: 2240 triangles, margin 1.642e-02, gap 0.022 (all parts 0.0162), |U| over 10^10.3, centre 10^-10.0 of the largest, 146 moves (2229s)
+  budded layer 7 at 0.01, margin 1.8e-02
+  move 150 layer 7 grown 0.0025 margin 1.85e-02 gap 0.000 step 3.5e-03 (6010s)
+  move 160 layer 7 grown 0.0056 margin 2.52e-02 gap 0.000 step 1.7e-03 (13222s)
+  stuck at 0.0074, margin 2.53e-02 (last: does not settle); loosened to 2.60e-02
+out of time on layer 7 at 0.0074

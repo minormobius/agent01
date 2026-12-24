@@ -1,0 +1,20 @@
+$ python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --seed 2 --out four/a-cap35-s2
+resuming at 0.86905 grown after 85 moves, step 6.3e-03, room 8.00
+  move    86 l grown 0.87539 gap 2.538e-01 step 6.3e-03 contacts 527036 room 8.00 (754s)
+  move    87 l grown 0.88205 gap 2.503e-01 step 6.7e-03 contacts 526540 room 8.00 (1198s)
+  move    88 l grown 0.88904 gap 2.504e-01 step 7.0e-03 contacts 518886 room 8.00 (1612s)
+  move    89 l grown 0.89637 gap 2.586e-01 step 7.3e-03 contacts 522162 room 8.00 (2465s)
+  move    90 l grown 0.90408 gap 2.529e-01 step 7.7e-03 contacts 524859 room 8.00 (3259s)
+  move    91 l grown 0.91217 gap 2.495e-01 step 8.1e-03 contacts 523513 room 8.00 (3975s)
+  move    92 l grown 0.92066 gap 2.558e-01 step 8.5e-03 contacts 525837 room 8.00 (4638s)
+  move    93 l grown 0.92958 gap 2.546e-01 step 8.9e-03 contacts 525747 room 8.00 (5255s)
+  move    94 failed at step 9.4e-03, room 8.00: the programme ran out of its 45 minutes, 526396 contacts (9281s)
+  move    95 l grown 0.93427 gap 2.636e-01 step 4.7e-03 contacts 526396 room 8.00 (9845s)
+  move    96 failed at step 5.9e-03, room 8.00: the programme ran out of its 45 minutes, 523159 contacts (13857s)
+  move    97 l grown 0.93722 gap 2.511e-01 step 3.0e-03 contacts 523159 room 8.00 (14286s)
+  move    98 l grown 0.94093 gap 2.560e-01 step 3.7e-03 contacts 511221 room 8.00 (14694s)
+  move    99 l grown 0.94484 gap 2.595e-01 step 3.9e-03 contacts 512110 room 8.00 (15072s)
+  move   100 l grown 0.94893 gap 2.566e-01 step 4.1e-03 contacts 512003 room 8.00 (15498s)
+  move   101 failed at step 4.3e-03, room 8.00: the programme ran out of its 45 minutes, 508751 contacts (18542s)
+  move   102 l grown 0.95109 gap 2.553e-01 step 2.2e-03 contacts 508751 room 8.00 (18982s)
+out of time at 0.95109 grown

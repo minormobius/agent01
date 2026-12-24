@@ -1,0 +1,49 @@
+$ python seven/lab/outward.py chain --seed 2 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-2
+a random corner, margin 0.504
+LAYERS 1: 7 triangles, margin 5.045e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.1, centre 10^-0.1 of the largest, 0 moves (1s)
+  budded layer 2 at 0.1, margin 4.9e-01
+  move 10 layer 2 grown 0.7189 margin 1.21e-01 step 1.0e-01 (2s)
+LAYERS 2: 35 triangles, margin 1.132e-01, gap 0.500 (all parts 0.5000), |U| over 10^0.3, centre 10^-0.3 of the largest, 13 moves (3s)
+  budded layer 3 at 0.1, margin 8.1e-02
+  move 20 layer 3 grown 0.4189 margin 1.10e-01 step 1.0e-01 (5s)
+LAYERS 3: 112 triangles, margin 4.658e-02, gap 0.015 (all parts 0.0147), |U| over 10^1.6, centre 10^-1.4 of the largest, 26 moves (6s)
+k 2 s 1.0 floor 0.01: J 0.326 -> -0.872 in 27 moves, 5s; least margin 6.9e-03; mean gap over the centre's: s=1 0.134, 1/4 0.126, 1/10 0.125
+k 2 s 1.0 floor 0.001: J -0.872 -> -0.905 in 10 moves, 3s; least margin 1.1e-03; mean gap over the centre's: s=1 0.124, 1/4 0.116, 1/10 0.114
+resuming at layer 3, 1.0000 grown, after 0 moves
+LAYERS 3: 112 triangles, margin 1.284e-02, gap 0.041 (all parts 0.0413), |U| over 10^3.2, centre 10^-2.2 of the largest, 0 moves (0s)
+  budded layer 4 at 0.1, margin 1.3e-02
+  move 10 layer 4 grown 0.3279 margin 1.75e-02 step 6.9e-02 (4s)
+  move 20 layer 4 grown 0.7354 margin 1.02e-02 step 9.0e-02 (7s)
+LAYERS 4: 315 triangles, margin 3.087e-02, gap 0.000 (all parts 0.0002), |U| over 10^3.4, centre 10^-3.3 of the largest, 33 moves (11s)
+k 3 s 1.0 floor 0.01: J 1.381 -> -0.487 in 42 moves, 32s; least margin 7.3e-03; mean gap over the centre's: s=1 0.326, 1/4 0.246, 1/10 0.233
+k 3 s 1.0 floor 0.001: J -0.487 -> -0.542 in 26 moves, 19s; least margin 7.1e-04; mean gap over the centre's: s=1 0.287, 1/4 0.217, 1/10 0.206
+resuming at layer 4, 1.0000 grown, after 0 moves
+LAYERS 4: 315 triangles, margin 1.068e-02, gap 0.003 (all parts 0.0027), |U| over 10^4.0, centre 10^-3.1 of the largest, 0 moves (0s)
+  budded layer 5 at 0.1, margin 6.3e-03
+  move 10 layer 5 grown 0.5389 margin 9.91e-03 step 9.8e-02 (12s)
+  move 20 layer 5 grown 0.7876 margin 1.63e-02 step 3.4e-02 (23s)
+  move 30 layer 5 grown 0.9517 margin 1.22e-02 step 1.6e-02 (37s)
+LAYERS 5: 847 triangles, margin 2.030e-02, gap 0.000 (all parts 0.0000), |U| over 10^4.7, centre 10^-4.5 of the largest, 37 moves (51s)
+k 4 s 1.0 floor 0.01: J 2.368 -> 0.025 in 52 moves, 193s; least margin 6.7e-03; mean gap over the centre's: s=1 1.060, 1/4 0.807, 1/10 0.758
+k 4 s 1.0 floor 0.001: J 0.025 -> -0.030 in 19 moves, 75s; least margin 6.9e-04; mean gap over the centre's: s=1 0.933, 1/4 0.713, 1/10 0.670
+resuming at layer 5, 1.0000 grown, after 0 moves
+LAYERS 5: 847 triangles, margin 1.201e-02, gap 0.000 (all parts 0.0002), |U| over 10^5.0, centre 10^-4.3 of the largest, 0 moves (1s)
+  budded layer 6 at 0.1, margin 3.5e-03
+  move 10 layer 6 grown 0.1004 margin 1.95e-02 step 2.6e-02 (50s)
+  move 20 layer 6 grown 0.7377 margin 6.16e-03 step 7.0e-02 (95s)
+  move 30 layer 6 grown 0.9234 margin 6.39e-03 step 1.2e-02 (166s)
+LAYERS 6: 2240 triangles, margin 1.715e-02, gap 0.000 (all parts 0.0000), |U| over 10^5.9, centre 10^-5.9 of the largest, 39 moves (222s)
+k 5 s 1.0 floor 0.01: J 3.420 -> 0.523 in 70 moves, 1084s; least margin 6.7e-03; mean gap over the centre's: s=1 3.335, 1/4 2.165, 1/10 1.964
+k 5 s 1.0 floor 0.001: J 0.523 -> 0.415 in 52 moves, 925s; least margin 6.7e-04; mean gap over the centre's: s=1 2.600, 1/4 1.720, 1/10 1.567
+resuming at layer 6, 1.0000 grown, after 0 moves
+LAYERS 6: 2240 triangles, margin 1.264e-02, gap 0.000 (all parts 0.0000), |U| over 10^6.2, centre 10^-5.2 of the largest, 0 moves (1s)
+  budded layer 7 at 0.1, margin 9.8e-03
+  move 10 layer 7 grown 0.5689 margin 6.24e-03 step 7.0e-02 (321s)
+  move 20 layer 7 grown 0.8034 margin 1.97e-02 step 3.3e-02 (687s)
+  move 50 layer 7 grown 0.9984 margin 1.99e-03 step 1.2e-03 (1962s)
+  move 60 layer 7 grown 0.9997 margin 3.33e-04 step 2.1e-04 (2301s)
+  stuck at 0.9998, margin 2.05e-04 (last: does not settle); loosened to 2.26e-04
+  stuck at 0.9998, margin 2.26e-04 (last: does not settle); loosened to 4.91e-03
+LAYERS 7: 5887 triangles, margin 1.740e-02, gap 0.000 (all parts 0.0000), |U| over 10^7.2, centre 10^-7.0 of the largest, 71 moves (2693s)
+k 6 s 1.0 floor 0.01: J 4.269 -> 0.994 in 96 moves, 7552s; least margin 6.9e-03; mean gap over the centre's: s=1 9.852, 1/4 5.542, 1/10 4.810
+k 6 s 1.0 floor 0.001: J 0.994 -> 0.877 in 30 moves, 2417s; least margin 6.3e-04; mean gap over the centre's: s=1 7.539, 1/4 4.454, 1/10 3.898

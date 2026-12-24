@@ -1,0 +1,33 @@
+{
+ "group": "combine",
+ "status": [
+  {
+   "cmd": "python seven/lab/combine.py 1 300 11",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18002
+  },
+  {
+   "cmd": "python seven/lab/combine.py 0.5 300 11",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18001
+  },
+  {
+   "cmd": "python seven/lab/combine.py 0.25 300 11",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18001
+  },
+  {
+   "cmd": "python seven/lab/combine.py 0.15 300 11",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 318
+  }
+ ]
+}

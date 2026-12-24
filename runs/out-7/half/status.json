@@ -1,0 +1,33 @@
+{
+ "group": "half",
+ "status": [
+  {
+   "cmd": "python seven/lab/outward.py chain --seed 5 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-5",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 14236
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --seed 6 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-6",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 15557
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --seed 7 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-7",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 15363
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --seed 8 --s 0.5 --floor 0.001 --upto 6 --minutes 310 --out outward/half-8",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 11443
+  }
+ ]
+}

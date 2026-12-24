@@ -1,0 +1,33 @@
+{
+ "group": "one",
+ "status": [
+  {
+   "cmd": "python seven/lab/outward.py chain --seed 1 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18604
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --seed 2 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-2",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 15312
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --seed 3 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-3",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 16874
+  },
+  {
+   "cmd": "python seven/lab/outward.py chain --seed 4 --s 1 --floor 0.001 --upto 6 --minutes 310 --out outward/one-4",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 10611
+  }
+ ]
+}
