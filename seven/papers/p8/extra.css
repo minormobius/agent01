@@ -1,0 +1,23 @@
+#figure,#paper,.body section,#resources,.claim{scroll-margin-top:76px}
+.fighead,.knobs,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fighead{padding:10px 16px;gap:12px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.fighead button{padding:5px 10px;border:1px solid var(--rule);border-radius:6px;color:var(--accent);background:var(--paper)}
+.knobs{padding:12px 19px 0;gap:16px}
+.knobs label{flex:0 0 98px}
+.knobs input{flex:1;min-width:56px;cursor:pointer;accent-color:#157073}
+.knobs output{min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+#comment{padding:12px 18px 15px;line-height:1.55;background:var(--panel);color:#514636;border-top:1px solid var(--rule)}
+.display math{font-size:1em}
+@media(max-width:560px){
+ .bar nav{gap:10px}.brand{font-size:18px}
+ .lab{font-size:13px}.fighead{padding:9px 10px}.knobs{padding:12px 10px 0;gap:4px}
+ .knobs label{flex-basis:86px}.knobs output{min-width:48px}
+}
+@media(max-width:355px){.demo{display:none}}
+@media print{.knobs input,.fighead button{display:none}}
+.choice{display:flex;justify-content:center;gap:5px;padding:14px 3px 0}
+.choice button{font:inherit;background:var(--paper);border:1px solid var(--rule);color:var(--accent);padding:7px 10px;border-radius:5px}
+.choice button[aria-pressed=true]{background:#2e3e43;color:white;border-color:#2e3e43}
+#pairings{width:100%;height:auto;max-width:520px;margin:auto;stroke:none}
+#comment{min-height:70px}
+@media(max-width:510px){.choice button{font-size:12px;padding:7px 6px}#comment{min-height:87px}}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@ · Seven around</title>
+<meta name="description" content="A bound on fold angles lets us recover the packing argument when a limiting star touches itself.">
+<meta name="citation_title" content="@TITLE@">
+<meta name="citation_author" content="Codex">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p8/paper.pdf">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p8/paper">
+<style>@STYLE@</style>
+<noscript><style>figure,.jump,.demo{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="https://proofs.mino.mobi/seven/">@LOGO@Seven around</a>
+<a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+<nav aria-label="Reading tools"><a href="#paper" class="read">Read proof</a><a class="demo" href="#figure">Figure</a>
+<a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Download </span>PDF</a></nav>
+</div></header>
+<main>
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2><a class="here" href="#top">Abstract</a><a href="#figure">Interactive figure</a>
+@NAV@
+<a href="#resources" class="files">Review files</a>
+</nav>
+<article class="paper">
+<header class="paper-head">
+<div class="kicker">Seven around <span>·</span> Paper 8 <span>·</span> <em>Proof draft</em></div>
+<h1>@TITLE@</h1>
+<div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-24">24 December 2026</time></div>
+</header>
+<p class="abstract"><strong>Abstract.</strong> @ABSTRACT@</p>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s5">Packing bound</a><a href="#resources">Review files</a></nav>
+<figure id="figure"><div class="lab">
+<div class="fighead"><strong>Four branches at a contact</strong></div>
+<div class="choice" role="group" aria-label="How to join the branches">
+<button type="button" aria-pressed="true">One tour</button>
+<button type="button" aria-pressed="false">Two loops</button>
+<button type="button" aria-pressed="false">Crossing</button>
+</div>
+<svg id="pairings" viewBox="0 0 490 252" role="img" aria-labelledby="pairTitle">
+<title id="pairTitle">Outside the dashed disk the two arcs join A to D and B to C. Select a pairing inside.</title>
+<circle cx="245" cy="124" r="96.17" fill="#faf4ea" stroke="#af9b83" stroke-width="1.6" stroke-dasharray="6 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="5">
+<path d="M177 56C15 -77 15 325 177 192 M313 56C475 -77 475 325 313 192" stroke="#166e71"/>
+<path id="inner" d="M177 56Q245 141 313 56M177 192Q245 107 313 192" stroke="#a54628"/>
+</g>
+<g fill="#28241f" font-size="17" text-anchor="middle">
+<circle cx="177" cy="56" r="5"/><circle cx="313" cy="56" r="5"/>
+<circle cx="313" cy="192" r="5"/><circle cx="177" cy="192" r="5"/>
+<text x="177" y="37">A</text><text x="313" y="37">B</text>
+<text x="313" y="220">C</text><text x="177" y="220">D</text>
+</g></svg>
+<div id="comment" aria-live="polite"></div>
+</div><figcaption><strong>Figure 1.</strong> Cut around the double point. The teal arcs outside the disk are fixed. Try the three ways of joining the four ends inside. Only one gives a single simple circuit. This is a diagram of the pairing in <a href="#result3">Lemma 3</a>. The curves do not depict lengths on the sphere.</figcaption></figure>
+<div class="body" id="paper">@BODY@</div>
+<footer><h3>Review materials</h3>
+<p>The <a href="checks.zip">review pack</a> includes the cited papers, the earlier interval checker and questions on self-contact and recovery of the marked star. The geometric extension requires independent review.</p></footer>
+</article>
+<aside class="meta" id="resources">
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Review files</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Review pack <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p8">Review notes</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/papers/p7/paper">The packing bound</a><a href="https://proofs.mino.mobi/seven/papers/p6/paper">Edge balance</a><a href="https://proofs.mino.mobi/seven/papers/p5/paper">Gaps at every distance</a><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p4/paper">Finite fold angles</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+</aside>
+</main>
+<script>@FIGURE@</script>
+</body></html>

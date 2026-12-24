@@ -1,0 +1,22 @@
+<figure id="figure"><div class="lab">
+<div class="fighead"><strong>Four branches at a contact</strong></div>
+<div class="choice" role="group" aria-label="How to join the branches">
+<button type="button" aria-pressed="true">One tour</button>
+<button type="button" aria-pressed="false">Two loops</button>
+<button type="button" aria-pressed="false">Crossing</button>
+</div>
+<svg id="pairings" viewBox="0 0 490 252" role="img" aria-labelledby="pairTitle">
+<title id="pairTitle">Outside the dashed disk the two arcs join A to D and B to C. Select a pairing inside.</title>
+<circle cx="245" cy="124" r="96.17" fill="#faf4ea" stroke="#af9b83" stroke-width="1.6" stroke-dasharray="6 5"/>
+<g fill="none" stroke-linecap="round" stroke-width="5">
+<path d="M177 56C15 -77 15 325 177 192 M313 56C475 -77 475 325 313 192" stroke="#166e71"/>
+<path id="inner" d="M177 56Q245 141 313 56M177 192Q245 107 313 192" stroke="#a54628"/>
+</g>
+<g fill="#28241f" font-size="17" text-anchor="middle">
+<circle cx="177" cy="56" r="5"/><circle cx="313" cy="56" r="5"/>
+<circle cx="313" cy="192" r="5"/><circle cx="177" cy="192" r="5"/>
+<text x="177" y="37">A</text><text x="313" y="37">B</text>
+<text x="313" y="220">C</text><text x="177" y="220">D</text>
+</g></svg>
+<div id="comment" aria-live="polite"></div>
+</div><figcaption><strong>Figure 1.</strong> Cut around the double point. The teal arcs outside the disk are fixed. Try the three ways of joining the four ends inside. Only one gives a single simple circuit. This is a diagram of the pairing in <a href="#result3">Lemma 3</a>. The curves do not depict lengths on the sphere.</figcaption></figure>
