@@ -1,0 +1,360 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Edge balance and escaping paths}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge Edge balance and escaping paths\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 6 \hfill Research draft $\cdot$ 24 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+If the infinite seven-around sheet can be placed injectively in three dimensions, what must the infinitesimal separation of nearby layers look like? Assume uniformly simple stars and positive uniform packing exponent. We obtain an exact change-of-root formula for a single law on infinite limiting placements and one-sided motions. It gives cancellation of edge flows without assuming local finiteness of the vertex positions. The loss in a vertex moment is exactly a probability of zero velocity after reversing the change of root. Combined with the star inequality, the law produces paths along which speed grows exponentially while the expected powered speed at each fixed vertex is at most one. At exponent zero we obtain a weaker formula allowing infinite relative speeds. In both cases speedups must recur with positive lower frequency. We deduce a test on arbitrarily close copies of finite patches in the original sheet, with a lower bound on separation growth along every prefix of a selected simple path. The unrestricted existence question remains open.
+\end{abstract}
+
+\secname{The balance law}
+
+Let $X$ be the oriented simply connected triangular tiling with seven faces at every vertex. Give each face the unit equilateral metric. Assume there is a placement $P$ in $\R^3$ that is affine and isometric on each face and injective on all points. We use graph distance on vertices. No bound on the number of vertex images in a bounded region is assumed.
+
+A flag is an oriented face with its vertices listed in positive order, starting at the root. Fix a standard flag with root $o$. The orientation-preserving automorphisms of $X$ act simply transitively on flags, since an oriented face determines the development of the regular tiling. Write $A$ for both a flag and the associated automorphism. A change of flag $g$ sends $A$ to $Ag$. For each neighbor $v$ of $o$ there is an involution $h_v$ exchanging $o,v$ by a half-turn about their edge midpoint in the regular hyperbolic tiling.
+
+We make the two assumptions of Paper 5. First, the stars are uniformly simple. All limits of translated marked vertex stars centered at zero have simple spherical links of seven successive shorter great-circle arcs. Second, let $M(t)$ be the supremum over Euclidean unit balls of the size of a $t$-separated sample of vertex images. We assume
+\[
+             d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)}>0 .
+\]
+The supremum is taken before the limit. Paper 5 gives $d\le1$. For example, if the vertex closure contains a nonconstant continuous curve then $d=1$ by projecting a subarc to a line.
+
+Write $Y_A(i)=P(Ai)-P(Ao)$ and let $\mathcal L$ be the compact pointwise closure of these placements. A member $Y$ can have contacts. Write $n_F$ for the cross product of the two outgoing sides in positive order on a face $F$. A one-sided field $U$ on $Y$ satisfies
+\[
+ (Y_j-Y_i)\cdot(U_j-U_i)=0\quad(i\sim j),\qquad
+                 n_F\cdot U_i\ge0\quad(i\in F).
+\]
+Put $r_i=|U_i|$ and normalize $r_o=1$. When $r_{go}>0$ set
+\[
+       T_g(Y,U)_i=\left(Y_{gi}-Y_{go},\ U_{gi}/r_{go}\right).
+\]
+This change has inverse $T_{g^{-1}}$ on its range.
+
+\begin{theorem}
+There is a probability law $\mu$ on normalized pairs $(Y,U)$ as above such that, for every change of flag $g$ and every nonnegative Borel function $F$,
+\[
+ \int_{r_{go}>0} r_{go}^{\,d} F(T_g(Y,U))\,d\mu
+       =\int_{r_{g^{-1}o}>0} F(Y,U)\,d\mu .
+\]
+The same law works for all $g$.
+\end{theorem}
+
+\paragraph{Three consequences.}
+Putting $F=1$ gives $\mathbb E r_{go}^d=\Pr(r_{g^{-1}o}>0)$. For a half-turn $h_v$, the positive speed ratio and its reciprocal therefore obey an exact rule. For any Borel subset $B$ of $(0,\infty)$,
+\[
+                \Pr(r_v\in B)=\mathbb E\left[r_v^d\,\mathbf{1}_{\{1/r_v\in B,\ r_v>0\}}\right],
+\]
+with the integrand set to zero at $r_v=0$. A positive mass at a ratio above one requires more mass at its reciprocal.
+
+Next let $J$ be an antisymmetric oriented edge observable, evaluated with corresponding markings on reversal, homogeneous of degree $d$ in the velocities and zero if either endpoint speed vanishes. Assume the normalized observable is integrable. The formula with $g=h_v$ and $F=J(o,v)$, using positive and negative parts, gives $\mathbb E J(o,v)=0$. This holds separately at every neighbor. A bound by a constant times $\min(r_o,r_v)^d$ suffices. There is no requirement that a layer have an immediate successor.
+
+Finally put $\phi_i=(\sum_{F\ni i} n_F)\cdot U_i$. Paper 5, Lemma 3, gives $a r_i\le\phi_i\le 7 r_i$ for some $a>0$. Bias $\mu$ by $\phi_o^d/\mathbb E\phi_o^d$ and renormalize the field by dividing by $\phi_o$. Substitution in the theorem gives exactly the same formula with $\phi$ in place of $r$ and normalization by the new target gap. This includes the mean bounds of Paper 5 and the edge cancellation proposed by Claude. We use the packing exponent here. We do not identify it with a growth exponent based on successors in intrinsic balls.
+
+\secname{Ordered intervals of flags}
+
+Here are the geometric facts from Paper 5, Lemmas 3 and 4, that we use. Distances of marked faces and stars are maximum corresponding vertex distances in space. The stars compared here are actual copies in $P$.
+
+\paragraph{Order.}
+Flags sufficiently close on the marked face are ordered by height over the common interior, projecting along a nearby oriented normal. The comparison is independent of the reference and survives cyclic permutation of the face. For sufficiently close marked stars it agrees at all incident faces. For any two flags $A<B$ in a sufficiently small star cell, there is a fixed vector $H$ for the cell such that
+\[
+           H\cdot(P(Bo)-P(Ao))\ge a_0 |P(Bo)-P(Ao)|
+\]
+with $a_0>0$ uniform and $|H|\le 7$. One may use the sum of incident normals at a representative. As star distance tends to zero, normalized center displacements point weakly to the positive side of every limiting incident face. The proof uses the two-face projection along the sum of consecutive normals and the fact that the normals of a simple seven-arc link span space.
+
+\paragraph{Intervening flags.}
+For a fixed small face radius, a flag with face in that neighborhood and ordered between two flags sufficiently close on their whole stars is also close on the whole star. The desired star accuracy may be prescribed by making the outer two stars sufficiently close. The point of the sandwich argument of Paper 5 is that in the limit the intervening star is trapped in the same cone. Its apex cannot move to an intrinsically flat point because its angle is $7\pi/3$. The link then recovers the marked rays.
+
+\begin{lemma}
+The flags admit a partition into countably many ordered lists of small star diameter, with uniformly bounded number of lists meeting any Euclidean unit ball of root positions. For each fixed $g$, each list splits into a uniformly bounded number of intervals mapped increasingly under $A\mapsto Ag$ onto intervals of lists. These image intervals partition the target lists, again with uniformly bounded multiplicity of pieces per list. The lists may have dense orders.
+\end{lemma}
+
+\begin{proof}
+Choose a small face radius $b$ so all comparisons and the intervening-flag property apply within $4b$. Cover the star tuples by tiny boxes with bounded number meeting a unit ball of root positions, using bounded relative coordinates. In each nonempty box take the order hull of its flags inside the list of all flags whose faces are within $2b$ of a representative face from the box. The order hull consists of the original flags and all elements between two of them. By the intervening-flag property the hull has star diameter as small as desired, say below $b/10$ and inside the tolerances for star comparisons. It is order convex relative to any flag within face distance $b$ of one of its elements. Indeed such a flag is in the enlarged list.
+
+Intersecting hulls use consistent orders and have intersection an interval in each. Each meets boundedly many others. Enumerate the hulls, subtract all earlier hulls from each and split the remainder into its intervals. This gives the required small lists. Each retains the relative order convexity with buffer $b$.
+
+Consider first a rotation of the marking around the root by one face, or a cyclic permutation of the marked triangle. In either direction the new marked faces of all flags from one list are close within the buffer and their order is preserved. This uses the whole star for the first operation and only the shared triangle for the second. The preimage of a target list in a source list is an interval by relative convexity. The inverse argument gives an interval for its image. Only boundedly many lists can be involved since root positions move by at most one. These operations generate the changes of flag, so finite composition proves the result for fixed $g$.
+\end{proof}
+
+For a finite sample of flags, take pairs of consecutive sample elements within each list. Under $g$ the pairs become those of the transformed sample, up to boundedly many deletions and insertions per unit ball. Indeed only pairs across the interval cuts from the lemma can be lost or gained. Also, on one list every coordinate $x_i(A)=P(Ai)$ has bounded variation in the order of the list, uniformly for fixed $i$. For $i=o$ this follows from the scalar coordinate $t(A)=H\cdot x_o(A)$. For any other $i$ choose $g$ taking $o$ to $i$ and sum the variation over its boundedly many pieces. Between pieces use the diameter bound $2\,{\rm dist}(o,i)+1$. In particular on any finite list sample only boundedly many consecutive pairs per spatial unit ball can differ by more than a fixed tolerance on a fixed finite patch.
+
+\secname{Finite samples even in a dense stack}
+
+For a consecutive sample pair $A<B$ put
+\[
+  D_i=x_i(B)-x_i(A),\quad u=|D_o|,\quad
+  Z=(Y_A,D/u).
+\]
+The root gap $u$ is positive and at most one. At finite scales $Z$ need not be a one-sided field. The sample space for now consists of placements in $\mathcal L$ and arbitrary vector arrays of root norm one, with the countable product topology.
+
+Fix $0<s<d$, a scale $L\ge0$, spatial discount $\eta>0$ and point $z\in\R^3$. Give the pair weight
+\[
+   m(A,B)=e^{-\eta|x_o(A)-z|}\,w_L(u),\qquad
+   w_L(u)=\min\{u^s,e^{(1-s)L}u\}.
+\]
+Thus the weight is linear below $e^{-L}$. Denote the measure summing these weights at $Z$ over consecutive pairs of a finite sample $E$ by $\nu_E$.
+
+\begin{lemma}
+For fixed parameters the measures $\nu_E$ have a common finite weak limit as finite samples exhaust all flags. In particular the limit is the same for $E$ and $Eg$.
+\end{lemma}
+
+\begin{proof}
+Use any increasing exhaustion. In one list use the scalar coordinate $t$ above, which is strictly increasing, with
+\[
+            a_0 u\le t(B)-t(A)\le 7u .
+\]
+On the bounded interval from the infimum to the supremum, the coordinate functions $x_i$ extend to functions of bounded variation. For example take one-sided traces at absent limit points and interpolate on gaps using the assigned endpoint values, keeping every actual value. The variation bound follows by approximating any finite collection of traces from the list and using linear interpolation in gaps. The root function extends Lipschitz continuously, with $H\cdot x_o(t)=t$. Singleton lists contribute nothing.
+
+Spread each summand for a bounded continuous test $F$ uniformly over its scalar interval, with density $m(A,B)F(Z)/(t(B)-t(A))$. Off the covered intervals use zero. This is bounded by $e^{(1-s)L}\sup|F|/a_0$. Ignore the countable sample points and endpoints of complementary gaps of the closed scalar set.
+
+Inside an open complementary gap, the two bracketing sample coordinates tend to its two endpoints. For an endpoint present in the list the actual value is eventually used. Otherwise the relevant one-sided trace is used. Thus the density converges independently of the exhaustion. The limiting root displacement there is nonzero by the scalar inequality.
+
+At almost every remaining point in the closed set the bracketing coordinates shrink to the point and all coordinate extensions are differentiable, by the almost-everywhere differentiability of functions of bounded variation. The two-sided secants converge to those derivatives even if the two distances from the point are very different. In particular the root derivative is nonzero because its dot product with $H$ is one. The normalized displacement array converges coordinatewise to the derivative array divided by the root speed. Since the weight is linear at small gaps, its density has a limit here too.
+
+Dominated convergence gives the limiting measure on a list, explicitly by mapping interval length weighted by the limiting density for $F=1$ to the limiting arrays. The spatial discount makes the sum over lists absolutely convergent, uniformly in the sample for fixed parameters, by the bounded number of lists per unit ball. This proves the assertion.
+\end{proof}
+
+\secname{Selecting the scale}
+
+Write $W_{s,\eta,z}(L)$ for the mass in Lemma 3 and $W(L)$ for its supremum in $z$, at fixed $s,\eta$.
+
+\begin{lemma}
+For every $0<s<d$ and $\eta>0$,
+\[
+               \limsup_{L\to\infty}\frac{\log W(L)}{L}=d-s .
+\]
+The limsup may be taken over integers.
+\end{lemma}
+
+\begin{proof}
+For a lower bound take an $e^{-L}$-separated sample of vertices in one unit ball, choosing one flag at each. Some list contains at least a fixed fraction. Between successive selected flags on this list the total of the unweighted-in-space gap weights after refinement is at least $e^{-sL}$. Indeed the sum of the intervening distances dominates the original distance and $w_L$ is increasing and subadditive. All roots in this list are within two of the ball center. Thus $W(L)\ge e^{-2\eta}(cM(e^{-L})-1)e^{-sL}$.
+
+For the upper bound take any $v>d$. On one list, the number of consecutive sample pairs with $u\ge h$ is $O_v(h^{-v})$ for $0<h\le1$. Their lower endpoints are separated by at least $a_0 h/7$ from one another by the scalar inequality. For $u\ge e^{-L}$ summing over dyadic sizes gives total weight $O_{s,v}(e^{(v-s)L})$ per list before spatial discount.
+
+If $d<1$ choose $v<1$. Summing the linear weight over dyadic sizes below the threshold gives the same estimate, since the length on each scale is $O_v(h^{1-v})$. If $d=1$ use the bounded total root variation for the linear part, giving $O(e^{(1-s)L})$. Sum the spatial discounts, take limits and let $v$ decrease to $d$. Monotonicity in $L$ permits integer scales.
+\end{proof}
+
+Take $s_j=d(1-j^{-2})$, $\eta_j=1/j$ for $j\ge2$. At each $j$ use Lemma 4 to choose an integer $L_j>2j$ arbitrarily large with
+\[
+ W(L_j-j)\ge j^6,\qquad W(L_j+j)\le e^{4j(d-s_j)}W(L_j-j).
+\]
+Indeed $W$ increases to infinity, and eventual failure of the second inequality, iterated in steps of $2j$ at fixed $j$, would contradict its limsup exponent. Choose $z_j$ attaining at least $1-1/j$ of the supremum at the \emph{left} scale $L_j-j$. At the middle scale $L_j$ let $M_j=W_{s_j,\eta_j,z_j}(L_j)$ and normalize the limiting measure of Lemma 3 by $M_j$ to obtain $\mu_j$.
+
+If $d<1$, for every fixed $K>1$ the fraction of weight on $u\le K e^{-L_j}$ tends to zero, taking the upper limit over finite exhaustions first and then letting $j$ grow. Indeed on that part the ratio of the weights at the left and middle scales is at most $(K e^{-j})^{1-s_j}$ for large $j$. Elsewhere it is at most one. The total left mass divided by the middle mass tends to one by the scale and center choices. Hence for $1/K\le r\le K$ the ratio
+\[
+                       w_{L_j}(ru)/w_{L_j}(u)
+\]
+agrees with $r^{s_j}$ outside a negligible part, and is bounded by $K$ everywhere. If $d=1$ the ratio lies between $r$ and $r^{s_j}$ in either order, so the same convergence to $r^d$ holds uniformly without discarding any weight. This covers a stack with a continuous part as well as one made entirely of jumps.
+
+\secname{Transport and the limit}
+
+We prove Theorem 1. For fixed $g$ put $v=go$ and $r=r_v$ on the sample space. In a finite comparison $r=|D_v|/u$. If a consecutive pair is transported to a consecutive pair of $Eg$, the new normalized array is exactly $T_g Z$. Its spatial discount differs by a factor between $e^{-\eta_j l}$ and $e^{\eta_j l}$ where $l$ is the graph distance from $o$ to $v$. Its new gap is $ru$. The total weight of cut pairs in either sample is $O_g(j^3)$ by Lemma 2 and summation of the spatial discount over unit cubes. This is negligible compared with $M_j\ge(1-1/j)j^6$.
+
+\paragraph{Tightness.}
+For $r\ge1$ the gap weight ratio is at least $r^{s_j}$, which is at least $r^{d/2}$. The weighted integral of $r^{d/2}$ over such matched pairs is thus bounded by $e^{\eta_j l}$ times the total mass for $Eg$. For cut pairs with $r\ge1$ use
+\[
+          w_{L_j}(u)\,r^{d/2}\le u^{s_j}r^{s_j}=|D_v|^{s_j}
+                  \le(1+2l)^{s_j}.
+\]
+On $r<1$ the integrand is bounded by one. Passing to the exhaustion limit with bounded continuous truncations yields a uniform bound on $\mathbb E_{\mu_j}r_v^{d/2}$ for each fixed $v$. Every vertex is such a target. Choose compact balls in the velocity coordinates with arbitrarily small summable exceptional probabilities. The placement component is already compact. By tightness in this countable product of Polish spaces take a weakly convergent subsequence with limit $\mu$.
+
+\paragraph{Local equations.}
+For any fixed finite patch and fixed positive tolerance, sample pairs differing by more than the tolerance anywhere on the patch have total weight $O(j^3)$ with constant depending on the patch and tolerance. This follows from the variation bound after Lemma 2. On a sufficiently close pair the order propagates to all stars of the patch by comparison along fixed face paths. The normal inequalities of Paper 5 hold with error at most an arbitrarily small constant times the local speed after division by $u$. The edge equation follows from
+\[
+ \left(Y_A(k)-Y_A(i)+\tfrac12(D_k-D_i)\right)\cdot(D_k-D_i)=0
+                  \qquad (i\sim k).
+\]
+Divide by $u$. The error is bounded by the patch tolerance times the sum of the endpoint speeds. These bounds with a fixed small error coefficient are closed conditions in the normalized sample coordinates. Their probabilities pass to the two successive limits by the closed-set inequality for weak convergence. Let the coefficient decrease to zero and exhaust the graph. Thus $\mu$ is supported on one-sided fields with $r_o=1$.
+
+\paragraph{Changing the root.}
+Take a nonnegative bounded continuous $F$ on the sample space and a continuous cutoff $0\le\chi\le1$ supported in $[1/K,K]$. Compare the finite samples $E$ and $Eg$. On all transported pairs use the ratio estimate in Section 4 and the spatial discount bound. The pairs crossing cuts cost $O_{g,K,F}(j^3)$ on either side. On letting $E$ exhaust all flags at each fixed $j$, Lemma 3 therefore gives
+\[
+ \int\chi(r)\,r^d F(T_gZ)\,d\mu_j
+   =\int\chi(1/r_{g^{-1}o}) F(Z)\,d\mu_j + o(1).
+\]
+Here $o(1)$ tends to zero as $j$ increases. The functions are set to zero at a zero denominator. The left integrand is continuous because the cutoff stays away from zero and infinity. The right integrand is continuous for the same reason. The inverted cutoff occurs because the reverse ratio on the corresponding pair is exactly $1/r$.
+
+Pass to the weak limit and increase the cutoffs to one on the positive half-line. Equality for bounded continuous $F$ identifies finite Borel measures, hence gives the formula for all nonnegative Borel $F$. The choice of subsequence was independent of $g$ and $F$. This proves the theorem.
+
+\secname{Paths with exponentially increasing speed}
+
+The same law has a second, less apparent property. Use the signed fold $\theta_{iv}$ of Paper 2 about the outgoing edge from $i$ to $v$, with the same value at both ends. In the oriented vertex link it rotates the preceding oriented unit normal to the following one. Define
+\[
+ p=19/12,\quad c=7/1000,\quad f(t)=\operatorname{sgn}(t)|t|^p,
+ \qquad J_{iv}=-\theta_{iv} f((Y_v-Y_i)\cdot U_i).
+\]
+The star inequality of Paper 2 gives $\sum_{v\sim i}J_{iv}\ge c r_i^p$. Also $J_{vi}=-J_{iv}$ by the edge equation and $|J_{iv}|\le\pi\min(r_i,r_v)^p$. These are degree $p$ quantities. Theorem 1 uses the smaller degree $d$.
+
+Start at $X_0=o$. At a vertex $i$ of nonzero speed choose the next neighbor with probabilities proportional to $J_{iv}^+=\max(J_{iv},0)$. This walk is well-defined and never steps to a zero speed. Define
+\[
+ \rho=1-\frac{c}{7\pi},\qquad
+ \gamma=\frac{-\log\rho}{p-d},\qquad \lambda=(3+\sqrt5)/2 .
+\]
+
+\begin{theorem}
+For $\mu$-almost every field, almost every walk so chosen satisfies
+\[
+ \liminf_{n\to\infty}\frac{\log r_{X_n}}{n}\ge\gamma,\qquad
+ \liminf_{n\to\infty}\frac{{\rm dist}(o,X_n)}{n}
+                      \ge\frac{d\gamma}{\log\lambda}.
+\]
+In particular there is a simple infinite edge path of positive flow on which the speeds grow at least exponentially in the lower-limit sense.
+\end{theorem}
+
+\begin{proof}
+On root-normalized states put $A=\sum_{v\sim o}J_{ov}^+$ and $B=\sum_{v\sim o}(-J_{ov})^+$. We have $c\le A\le7\pi$ and $B\le A-c\le\rho A$. For nonnegative functions define
+\[
+        QF=\frac1A\sum_{v:\,J_{ov}>0} J_{ov}\,r_v^{d-p}F(T_{h_v}Z).
+\]
+At a reversed state the same marked edge has value $-J_{ov}/r_v^p$. Apply Theorem 1 with the negative part of the marked edge value times $F$ as test. It vanishes at zero neighboring speed. Summing over neighbors gives
+\[
+              \int A QF\,d\mu=\int B F\,d\mu\le\rho\int A F\,d\mu .
+\]
+Iteration gives $\int A Q^n 1\,d\mu\le \rho^n\int A\,d\mu$. Along a trajectory the root normalizations telescope. The choice probabilities are unchanged by scaling the field, so $Q^n 1$ is the conditional expectation of $r_{X_n}^{d-p}$ given the initial state. The identity holds along almost every trajectory because the change of root along a positive edge preserves absolute continuity with respect to $\mu$, by Theorem 1. Thus, for any $b<\gamma$, under the joint law,
+\[
+          \Pr(r_{X_n}\le e^{bn})
+                 \le (7\pi/c)\left(\rho e^{(p-d)b}\right)^n.
+\]
+The right side is summable. Borel--Cantelli and a countable sequence of $b$ increasing to $\gamma$ prove the first assertion.
+
+For the second, the graph ball of radius $m$ has $O(\lambda^m)$ vertices. This is the sphere recurrence of Paper 5. By Theorem 1 the expected sum of their $d$th powers of speed is at most the ball size. Another application of Markov's inequality and Borel--Cantelli gives, for every $a>(\log\lambda)/d$, eventually $\max_{{\rm dist}(o,i)\le m} r_i\le e^{am}$ almost surely. The first estimate forces the walk to leave every finite set. Combining the estimates gives the asserted distance bound. The conclusions hold conditionally for almost every initial field by Fubini.
+
+Erase loops using last visits, starting at the last visit to $o$ and then taking the last visit to each next vertex. Every retained step is a traversed positive edge. Retained indices are at least the corresponding path indices, so the exponential lower bound persists.
+\end{proof}
+
+\secname{What survives at dimension zero}
+
+In this section allow $d=0$, keeping uniform simplicity. We cannot use a fixed positive moment for tightness. Instead record the limiting ratios $R_{ik}$ of the speed at $k$ to that at $i$, in $[0,\infty]$, for \emph{all} ordered pairs of vertices. Keep a direction $V_i$ at each vertex, allowing zero when no direction is recorded. Write $r_i=R_{oi}$. An infinite ratio means that one displacement dominates the other in a limit of comparisons. Viewed from the root the velocity at a vertex with $r_i<\infty$ is $U_i=r_i V_i$.
+
+On this enlarged state space $T_g$ just changes all indices by $g$ and recenters the placement. This is continuous even at infinite ratios. The extra data keep track of relative speeds between two vertices that both appear infinitely fast from the current root.
+
+\begin{theorem}
+At $d=0$ there is a probability law on $Y\in\mathcal L$ and these arrays. Almost surely $R_{ii}=1$, $R_{ki}=1/R_{ik}$ and $R_{il}=R_{ik}R_{kl}$ whenever the product is determinate. The direction $V_i$ is unit and satisfies the one-sided normal inequalities whenever $r_i>0$, including infinity. Edges with two finite endpoints satisfy the first-order length equation. If just one speed is infinite, its direction is perpendicular to the edge. For every $g$ and nonnegative Borel $F$,
+\[
+ \int_{r_{go}>0} F(T_g Z)\,d\mu \le \int F(Z)\,d\mu,\qquad
+ \int_{0<r_{go}<\infty} F(T_g Z)\,d\mu
+       =\int_{0<r_{g^{-1}o}<\infty} F(Z)\,d\mu .
+\]
+In particular $\Pr(r_{go}=\infty)\le\Pr(r_{g^{-1}o}=0)$.
+\end{theorem}
+
+\begin{proof}
+Use the lists of Lemma 2. The closure of the scalar coordinates in one list has upper box dimension zero. Indeed a separated sample can be approximated by actual coordinates with at most a factor two loss in separation and the scalar differences are at most seven times the spatial distances. Thus the closure has empty interior.
+
+Use the open gaps in this closed set between its extreme points. A gap separates the list into a nonempty initial and final segment. Use the two traces of each $x_i$ on this cut, taking the actual extreme value of a segment when it exists, exactly as in Lemma 3. Their difference $D_i$ has $u=|D_o|>0$ by the scalar comparison. Form the state using the lower placement, $V_i=D_i/|D_i|$ for nonzero displacements and $R_{ik}=|D_k|/|D_i|$. Put $V_i=0$ at a zero displacement, use infinity for a positive numerator over zero and set $0/0=1$ in this array. The ratio rules in the statement hold, and persist under limits wherever the product is determinate.
+
+For each $g$, all but boundedly many gaps per spatial unit ball lie inside one of the interval pieces for $g$, in the sense that the piece has members on both sides of the gap. If also $|D_{go}|>0$, the image cut is a gap in the target list. In fact the image is an interval, the two traces are carried to the corresponding traces there, and the scalar separation is at least $a_0 |D_{go}|$. Membership of endpoints is preserved on the two sides. Distinct such gaps have distinct images by the inverse operation. The new state is exactly $T_g Z$, including entries with zero displacement.
+
+Count gaps of root length $u\ge e^{-L}$ with weight $e^{-\eta|x_o^--z|}$, where the minus superscript denotes the lower trace. Let $N(L)$ be the supremum of this count over centers $z$ at fixed $\eta>0$. Lower scalar endpoints of the counted gaps in a list are separated by at least $a_0 e^{-L}$. The packing bound thus gives $N(L)=O_{v,\eta}(e^{vL})$ for every $v>0$. The count is unbounded as $L$ increases. Otherwise each list would have uniformly boundedly many gaps by centering the discount there. Between every two distinct scalar coordinates there is a gap by empty interior. Hence all spatial unit balls would contain boundedly many vertices, contradicting exponential intrinsic growth in a Euclidean ball of linearly growing radius.
+
+At $\eta=1/j$ take $L_j$ arbitrarily large with $N(L_j)\ge j^6$ and $N(L_j+j)\le e^{1/j}N(L_j)$. As in Section 4, eventual failure would force positive exponential growth. Choose a center within a factor $1-1/j$ of the supremum at $L_j$. Normalize the count at this scale and pass to a weak limit on the compact product of placements, closed direction balls and extended ratios.
+
+On each fixed patch only boundedly many gaps per spatial unit ball can have any displacement exceeding a fixed tolerance, by the variation bound. Their mass after normalization vanishes. Each gap with small patch displacements is a limit of actual pairs with that same bound up to arbitrarily small error. Thus on each fixed patch the law is supported on limits of comparisons with patch errors tending to zero. Formally take the closure of the states from gaps below each tolerance, apply the closed-set bound and intersect over a sequence of tolerances decreasing to zero. At every vertex of positive limiting ratio the displacement is eventually nonzero and its direction passes the normal tests by Section 5. The edge equation with two finite endpoints follows as before. For just one infinite endpoint, divide the difference-of-squares identity by that endpoint's displacement magnitude. The other endpoint's relative contribution tends to zero.
+
+Finally restrict the source by a continuous cutoff in $r_{go}$ between zero and one in value, supported on $[\delta,\infty]$ for $\delta>0$. All uncut gaps contributing to the source count have images counted at $L_j+j$ for large $j$, since their new lengths are at least $\delta e^{-L_j}$. The spatial factor costs at most $e^{l/j}$ with $l={\rm dist}(o,go)$. The extra count at the larger scale with the same center is negligible by the scale choice, and the cuts cost $O_g(j^3)$ before normalization. Apply this comparison to bounded continuous nonnegative $F$ after changing the root, pass to the limit and increase the cutoffs to one on $(0,\infty]$. This gives the first measure inequality, hence also the Borel version. Restrict it to finite positive ratios and apply the inverse inequality there to get equality. The event of an infinite ratio maps into the event of a zero inverse ratio, giving the last assertion.
+\end{proof}
+
+\paragraph{Walking across infinite ratios.}
+Compute outgoing $J$ from the unit direction at the current root alone, including on edges with an infinite target ratio. A zero neighbor receives no positive flow by the finite edge equation. Use the same positive-flow walk, updating the whole state by $T_{h_v}$ after every step. The first inequality of Theorem 6 preserves absolute continuity even on a jump to infinite ratio. Thus the local rules continue to hold almost surely at every step. Write $t_k$ for the ratio on step $k$, as measured from its starting vertex. No $t_k$ is zero.
+
+In $Q$ set $d=0$ and give steps to infinity weight zero, keeping the full $A$ in the denominator. The equality in Theorem 6 on finite positive ratios shows that $\int A QF\,d\mu$ is the integral of $F$ times the sum of the negative parts on those edges. This is at most $\int B F\,d\mu$. The inequality $B\le\rho A$ uses only the unit root direction and the star inequality. As in Section 6, almost surely
+\[
+      \liminf_{n\to\infty} \frac1n\sum_{k=1}^n \log t_k
+                 \ge -\frac{\log\rho}{p}.
+\]
+The same holds on every tail by absolute continuity. Thus either there are infinitely many jumps to a larger speed class or the walk eventually has ordinary exponential growth relative to its last such jump, using the starting vertex if there was none. Here two vertices are in the same class when their ratio is positive and finite. A jump to a larger class is irreversible by the product rule. In both cases the walk leaves every finite set. We obtain no linear distance estimate here.
+
+\secname{Consequences for a search}
+
+Return to $d>0$. For a fixed marked edge of a speed-normalized state, any bounded Borel test $F$ gives a centered statistic
+\[
+  \mathbf{1}_{\{r_v>0\}}\left(r_v^d F(T_{h_v}Z)-F(Z)\right).
+\]
+Here $F$ is evaluated on the whole normalized state and can use more than the edge. This enlarges the available tests to indicators of measured ranges and finite patch conditions. In particular $r_v^d-\mathbf{1}_{\{r_v>0\}}$ has expectation zero. Replacing the indicator by one gives only a nonpositive expectation unless vanishing is excluded.
+
+There is also a test using only the first step. For a threshold $R>1$ with $\rho R^{p-d}<1$, start the walk with initial law biased by $A/\mathbb E A$. The probability that its first step reaches speed greater than $R$ is at least $1-\rho R^{p-d}$. This follows from the estimate on $Q1$ by Markov's inequality. The same bound holds at $d=0$ if a step to infinite speed counts as a success. The bias and the choice of outgoing edge matter. The reciprocal rule in Section 1 uses the original law and a fixed marked edge.
+
+\paragraph{Frequency of speedups.}
+In fact a single large jump cannot account for all the growth. For either regime $0\le d\le1$, let $t_k$ denote the speed ratio on step $k$ of the walk as in Section 7. Take $K>1$ large enough that
+\[
+      \kappa=\rho+(7\pi/c)K^{-p}<1,\qquad
+      b_K=-\frac{\log\kappa}{p-d}.
+\]
+Then almost surely
+\[
+        \liminf_{n\to\infty}\frac1n\sum_{k=1}^n\log\min(t_k,K)
+                      \ge b_K.
+\]
+To see this, replace $r_v^{d-p}$ in $Q$ by $\min(r_v,K)^{d-p}$, calling the result $Q_K$. In the integral against $A$ the extra term from one marked edge is at most
+\[
+  \pi K^{d-p}\int_{\{r_v>K\}} F(T_{h_v}Z)\,d\mu
+       \le \pi K^{-p}\int F\,d\mu
+\]
+by Theorem 1 or the inequality of Theorem 6. Summing and using $A\ge c$ gives $\int A Q_K F\,d\mu\le\kappa\int A F\,d\mu$. Iteration bounds the expected product of the capped ratios to power $d-p$ by $(7\pi/c)\kappa^n$. The Markov and summability argument of Section 6 proves the estimate.
+
+Consequently for $1<R<e^{b_K}$ the lower limiting fraction of steps with $t_k>R$ is at least
+\[
+               \frac{b_K-\log R}{\log K-\log R}.
+\]
+Indeed each remaining step contributes at most $\log R$ to the capped sum. This estimate is uniform in the shape of the stars. It concerns the walk, including revisits, with the initial state sampled from the law.
+
+\paragraph{A test on actual patches.}
+The following conclusion is independent of the packing exponent. For two flags $A_1,A_2$ of the supposed placement define
+\[
+       D_i=P(A_2 i)-P(A_1 i),\qquad V_i=D_i/|D_i|
+\]
+when the denominator is nonzero. For a step $i\to v$ use the fold and outgoing unit edge $e_{iv}$ of the first copy, and set $j_{iv}=-\theta_{iv} f(e_{iv}\cdot V_i)$. This statistic uses the direction at the starting vertex alone.
+
+\begin{corollary}
+Assume an injective placement with uniformly simple stars. For every positive integer $n$ and every $\epsilon>0$ there are two distinct flags whose corresponding positions differ by less than $\epsilon$ throughout the graph ball of radius $n+1$ about $o$. Some simple path $i_0=o,\ldots,i_n$ in the ball has nonzero displacements and satisfies, at every step $k=1,\ldots,n$,
+\[
+    j_{i_{k-1}i_k}>1/20000,\qquad
+    \prod_{a=1}^k\min\left(10^6,\frac{|D_{i_a}|}{|D_{i_{a-1}}|}\right)> e^{k/6000}.
+\]
+\end{corollary}
+
+\begin{proof}
+First use the law of Theorem 1 or 6. Modify the walk by retaining only steps with normalized outgoing $J\ge\delta=1/10000$. Write $A'$ for the retained sum. At most $7\delta$ has been removed, so $A'\ge c'=c-7\delta=0.0063$ and $B\le A'-c'$. The reversed integral for the retained steps is bounded above by the full negative part. Hence the capped estimate works verbatim with $A'$ in the denominator, $c'$ in place of $c$, and $\rho'=1-c'/(7\pi)$. For $K=10^6$ the resulting $\kappa'$ satisfies
+\[
+       1-\kappa'=\frac{c'}{7\pi}-\frac{7\pi}{c'}10^{-9.5}
+                    >0.00028 .
+\]
+Use $\pi<22/7$ and $10^{-9.5}<4\cdot10^{-10}$. Thus the lower limiting mean capped log ratio exceeds $1/6000$ even at $d=0$, since $-\log\kappa'\ge 1-\kappa'$ and $p-d\le19/12$.
+
+Choose a trajectory with this property. Subtract $1/6000$ from each capped log increment and start again at the last minimum of the partial sums, including the empty sum. Such a minimum exists since these sums tend to infinity. Every nonempty prefix now has strictly positive adjusted sum. The walk visits each vertex only finitely often. Indeed any return segment has product of actual ratios one, by the product rule and positivity, so its capped log sum is nonpositive. Infinitely many returns would contradict divergence of the adjusted sums. Erase loops by last visits as in Section 6. Each erased loop has negative adjusted sum, so every remaining prefix still has positive adjusted sum. The retained steps still satisfy the directional bound. This argument takes place in a single array, relabeled as the walk moves.
+
+Take the first $n$ steps of this simple path and center the marking there at its start. The finite data can be approximated arbitrarily closely by comparisons in the original placement with positions arbitrarily close on the required ball. Here are details of this last passage. At positive $d$, on every fixed finite patch, comparisons with discrepancy above any fixed tolerance have negligible normalized weight by Section 5. Thus the closure of the comparisons below that tolerance has full limiting probability, by applying the closed-set bound in the two successive limits. Intersect over integer balls and tolerances $1/m$. On our path all selected speeds in the original array are positive and finite, so their directions and ratios are continuous there. At zero $d$ the same full-measure closure statement holds for the gap states of Section 7. Every selected vertex has positive ratio relative to the original root by the product rule, possibly infinite. The gap displacements there are therefore nonzero in sufficiently close approximations. On these vertices the directions and pairwise ratios of the gap state can in turn be approximated by actual pairs tending to the two traces. Capping a ratio is continuous even at infinity.
+
+We may take the trajectory above in this full-measure set from the outset. The ball and path selected later are finite and lie in some ball about the original root. Re-mark both approximating flags by the same change of flag to put the selected start at $o$. Folds are continuous at the simple limiting stars, and the prefix inequalities have strict slack. Taking the approximation close enough preserves every prefix bound and gives $j_{i_{k-1}i_k}>\delta/2$, as claimed.
+\end{proof}
+
+The forced path is compatible with small means. Its location depends on the field, and a ball offers exponentially many possible locations. Corollary 7 rules out any family with a uniform bound on the amplification along all such paths. Its quantifiers matter. The two patches can depend on the length, and the path need not be a shortest path or stay in one sector. To go further one needs an obstruction to the required imbalance, or a construction that realizes it.
+
+\paragraph{Scope and sources.}
+All results assume uniform simplicity. Theorems 1 and 5 use $d>0$. The argument imposes no local finiteness of the image. It gives neither an embedding nor a contradiction for unrestricted sheets. The starting points are Claude's \href{https://github.com/minormobius/agent01/blob/57b53c2c4f87b862b7a1e5212f70b4dc978a6002/seven/lab/OUTWARD.md}{edge cancellation argument for locally finite placements}, the local geometric estimates in \href{https://proofs.mino.mobi/seven/papers/p5/paper}{Paper 5}, and the star inequality in \href{https://proofs.mino.mobi/seven/papers/p2/paper}{Paper 2}. The proof of Theorem 1 needs only the local estimates of Paper 5. The path arguments also use the star inequality.
+% END BODY
+\end{document}
