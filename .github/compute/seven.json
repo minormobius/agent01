@@ -1,6 +1,6 @@
 {
- "run": "out-1",
- "why": "Must the gap to the next layer grow outward? seven/lab/OUTWARD.md: an endless sheet in ordinary space needs, for some power s in (0,1] and every k, patches whose mean of (gap k steps out / gap at the centre)^s is at most 1. outward.py builds patches ring by ring, shape and velocity searched together, distant parts allowed to cross, and pushes that mean down. Here it met the condition at k = 4 for every s tried and at k = 5 only for small s. Four random starts at each of four powers, out to k = 6: does the range of s that can be met keep shrinking? The two four-dimensional chains go on beside them.",
+ "run": "out-2",
+ "why": "Must the gap to the next layer grow outward? seven/lab/OUTWARD.md: an endless sheet in ordinary space needs, for some power s in (0,1] and every k, patches whose mean of (gap k steps out / gap at the centre)^s is at most 1. outward.py builds patches ring by ring, shape and velocity searched together, distant parts allowed to cross, and pushes that mean down. Here it met the condition at k = 4 for every s tried and at k = 5 only for small s. Four random starts at each of four powers, out to k = 6: does the range of s that can be met keep shrinking? The two four-dimensional chains go on beside them. It replaces out-1, which never started: a squeezed patch had no room for its next ring, and is now opened a little first.",
  "minutes": 330,
  "groups": [
   {

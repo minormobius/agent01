@@ -10,7 +10,7 @@
 import argparse, json, os, time
 import numpy as np, scipy.sparse as sp
 import side
-from side import ROOT, Side, disk, grow, programme, save, settle
+from side import ROOT, Side, disk, grow, programme, save, settle, step
 
 real = side.linprog
 
@@ -48,12 +48,27 @@ class Patch:
 
 def load(f): m = json.load(open(f)); return np.array(m['P']), np.array(m['U']) * np.exp(np.array(m['logU']))[:, None], m
 
-def ring(out, X, W, n, seed, minutes):
-    """one more ring by side.py, parts allowed to cross, the shape inside left as it is"""
-    os.makedirs(os.path.join(ROOT, out), exist_ok=True); ck = os.path.join(ROOT, out, 'side.npz')
-    if X is not None and not os.path.exists(os.path.join(ROOT, out, f'side_{n}.json')): np.savez(ck, by='angles', x=X, U=W, tau=1.0, h=.02, moves=0, tried=0, L0=np.zeros(0), q0=np.zeros(0), L=n)
-    grow(argparse.Namespace(out=out, seed=seed, minutes=minutes, upto=n + 1, cap=.02 if X is not None else .1, gap=0., least=1e-4, widen=0, starts=1, loud=False))
-    f = os.path.join(ROOT, out, f'side_{n + 1}.json'); return load(f)[:2] if os.path.exists(f) else (None, None)
+def opened(X, W, n, want):
+    """the disk with every margin back to `want`, by small moves: a new ring has no place on a squeezed one"""
+    M = Side(disk(n)[1], len(X)); one = np.ones(len(M.E)); nil = np.zeros(len(M.E)); rho = .05; g = M.margins(X, W).min()
+    while g < want and rho > 1e-3:
+        y, m = step(M, X, W, one, nil, rho, 1.2 * want, 1.02 * g)
+        if y is None: rho /= 2; continue
+        X, W = y; g = m
+    return X, W
+
+def ring(out, X, W, n, seed, end):
+    """one more ring by side.py, parts allowed to cross; where it jams, once more from the disk opened further"""
+    for i, want in enumerate((.01, .03, .08) if X is not None else (0,)):
+        if time.time() > end: break
+        d = os.path.join(ROOT, f'{out}-{i}'); os.makedirs(d, exist_ok=True); f = os.path.join(d, f'side_{n + 1}.json'); st = os.path.join(d, 'status.json')
+        if os.path.exists(f): return load(f)[:2]
+        if os.path.exists(st) and json.load(open(st))['state'] in ('jammed', 'no bud'): continue
+        if X is not None and not os.path.exists(os.path.join(d, 'side.npz')):
+            x, w = opened(X, W, n, want); np.savez(os.path.join(d, 'side.npz'), by='angles', x=x, U=w, tau=1.0, h=.02, moves=0, tried=0, L0=np.zeros(0), q0=np.zeros(0), L=n)
+        grow(argparse.Namespace(out=f'{out}-{i}', seed=seed, minutes=(end - time.time()) / 60, upto=n + 1, cap=.02 if X is not None else .1, gap=0., least=1e-4, widen=0, starts=1, loud=False))
+        if os.path.exists(f): return load(f)[:2]
+    return None, None
 
 if __name__ == '__main__':
     q = argparse.ArgumentParser(); q.add_argument('do', choices=('push', 'chain')); q.add_argument('disk', nargs='?'); q.add_argument('--start'); q.add_argument('--out', default='outward/a')
@@ -64,10 +79,10 @@ if __name__ == '__main__':
     if have:
         X, W, m = load(at(max(have))); stage = m['stage'] + m['done']; print(f'resuming at k {max(have)}, stage {stage}', flush=True)
     elif a.disk or a.start: X, W, m = load(a.disk or a.start)
-    else: X, W = ring(a.out + '/grow2', None, None, 2, a.seed, a.minutes)
+    else: X, W = ring(a.out + '/grow2', None, None, 2, a.seed, end)
     while X is not None:
         p = Patch(X, W, a.s); k = p.n - 1; path = at(k); fl = (10 * a.floor, a.floor)
         while stage < 2 and p.push(fl[stage], end, path, stage): stage += 1
         if stage < 2 or a.do == 'push' or k >= a.upto: break
-        X, W = ring(f'{a.out}/grow{p.n}', p.X, p.W, p.n, a.seed, (end - time.time()) / 60); stage = 0
+        X, W = ring(f'{a.out}/grow{p.n}', p.X, p.W, p.n, a.seed, end); stage = 0
         if X is None: print('no further ring', flush=True)
