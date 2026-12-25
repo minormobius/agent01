@@ -1,41 +1,34 @@
 {
- "run": "out-9",
- "why": "Runs after out-8. (1) still_fit.py: whole-corner rules fitted against neighbours that stand still or move a million times faster, which corner.py missed, with and without the growth of the {3,7} graph (Codex's Paper 12). Does the margin at s = 0 survive a long attack? If so all small powers may fall together. (2) The best clean seventh rings and the second ten-layer chain go on.",
+ "run": "out-10",
+ "why": "Runs after out-9. still_fit.py with `cap`: the same whole-corner rules, now for the capped masses of Codex's Paper 12, where a neighbour's weight is min(1, k min(1,g)^s) with one common k >= 1. That is what a proof with the growth of the graph needs at powers above 0. The best clean seventh rings go on.",
  "minutes": 330,
  "groups": [
   {
-   "name": "still-a",
+   "name": "cap-a",
    "cmds": [
-    "python seven/lab/still_fit.py 0 300 1 2 grow",
-    "python seven/lab/still_fit.py 0 300 2 2 grow"
+    "python seven/lab/still_fit.py 0 300 21 2 grow cap",
+    "python seven/lab/still_fit.py 0.02 300 21 2 grow cap"
    ]
   },
   {
-   "name": "still-b",
+   "name": "cap-b",
    "cmds": [
-    "python seven/lab/still_fit.py 0.02 300 1 2 grow",
-    "python seven/lab/still_fit.py 0.05 300 1 2 grow"
+    "python seven/lab/still_fit.py 0.05 300 21 2 grow cap",
+    "python seven/lab/still_fit.py 0.1 300 21 2 grow cap"
    ]
   },
   {
-   "name": "still-c",
+   "name": "cap-c",
    "cmds": [
-    "python seven/lab/still_fit.py 0.1 300 1 2 grow",
-    "python seven/lab/still_fit.py 0.17 300 1 2 grow"
+    "python seven/lab/still_fit.py 0.17 300 21 2 grow cap",
+    "python seven/lab/still_fit.py 0.25 300 21 2 grow cap"
    ]
   },
   {
-   "name": "still-d",
+   "name": "cap-d",
    "cmds": [
-    "python seven/lab/still_fit.py 0.25 300 1 2 grow",
-    "python seven/lab/still_fit.py 0 300 3 2"
-   ]
-  },
-  {
-   "name": "still-e",
-   "cmds": [
-    "python seven/lab/still_fit.py 0.1 300 2 2",
-    "python seven/lab/still_fit.py 0.05 300 2 2"
+    "python seven/lab/still_fit.py 0 300 22 2 grow cap",
+    "python seven/lab/still_fit.py 0.05 300 22 2 grow cap"
    ]
   },
   {
@@ -45,12 +38,6 @@
     "python seven/lab/side.py grow --upto 8 --seed 39 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix39",
     "python seven/lab/side.py grow --upto 8 --seed 40 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix40",
     "python seven/lab/side.py grow --upto 8 --seed 33 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix33"
-   ]
-  },
-  {
-   "name": "ten-b",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --seed 2 --out four/a-cap35-s2"
    ]
   }
  ]

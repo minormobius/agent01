@@ -2,15 +2,16 @@
 # As s -> 0 a still neighbour's weight min(1,g)^s can be anything from 0 to 1 (g = exp(-1/s)), so s = 0 here is the honest limit problem: weight 1 for every moving neighbour, 0 or 1 for a still one.
 # `grow` adds one more column, sqrt5 - sum_j (1 - z_j): the {3,7} graph has edge expansion sqrt5, so there is a flow through its edges with |flow| <= 1 and sqrt5 leaving every corner, and the
 # mean of that column is <= 0 wherever Codex's Paper 12 applies (folds away from pi, and its symmetry condition). Without `grow` only the mean-0 terms of corner.py are used.
+# `cap`: Paper 12's masses are capped, so the weight of a neighbour is min(1, k min(1,g)^s) with one k >= 1 shared by all seven. Then every k is tried, not only k = 1.
 # Cutting planes: best rule on the corners so far (sum |coefficients| = 1), then walks downhill from new corners, unit lengths and signs kept exactly. A search, not a proof.
-#   python3 still_fit.py <s> <minutes> <seed> <workers> [grow]
+#   python3 still_fit.py <s> <minutes> <seed> <workers> [grow] [cap]
 import sys,os,time; os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
 import numpy as np, multiprocessing as mp
 from scipy.optimize import linprog
-s=float(sys.argv[1]); mins=float(sys.argv[2]); seed=int(sys.argv[3]); nw=int(sys.argv[4]); GROW='grow' in sys.argv; HERE=os.path.dirname(os.path.abspath(__file__)); EPS=1e-10
+s=float(sys.argv[1]); mins=float(sys.argv[2]); seed=int(sys.argv[3]); nw=int(sys.argv[4]); GROW='grow' in sys.argv; CAP='cap' in sys.argv; HERE=os.path.dirname(os.path.abspath(__file__)); EPS=1e-10
 src=open(HERE+'/corner.py').read(); h=np.sqrt(3)/2; LAST=[None]*3; big=FACE=True; ZW=[None]; rng=np.random.default_rng(seed)
 code=src[src.index('def rot('):src.index('def draw(')]
-for a,b in (("m=np.minimum(1,g); z=m**s;","m=np.minimum(1,g); z=ZW[0];"),("z={j:m[j]**s for j in (1,2)}","z={1:ZW[0],2:np.roll(ZW[0],-1,1)}")): assert code.count(a)==1; code=code.replace(a,b)
+for a,b in (("m=np.minimum(1,g); z=m**s;","m=np.minimum(1,g); z=ZW[0];"),("z={j:m[j]**s for j in (1,2)}","z={1:ZW[0],2:np.roll(ZW[0],-1,1)}"),("np.abs(t)**q*g**((s-q)/2))","np.abs(t)**q*g**(-q/2)*np.exp(s*np.abs(rho)/2)*z)")): assert code.count(a)==1; code=code.replace(a,b)
 exec(code)
 def rand():
     while True:
@@ -25,7 +26,7 @@ def proj(q,S):
         if np.abs(r[0]).max()<1e-13: return np.r_[x[:4],q[4],x[4:]]
         x=x-np.linalg.lstsq((r[1:8]-r[8:]).T/2e-6,r[0],rcond=1e-9)[0]
     return None
-def full(q,V,S,zs):
+def full(q,V,S,zs,k=1.):
     """(features, V) with V moved onto the edge equations, or None if the corner is not allowed. Still neighbours move at EPS in a free direction."""
     if np.abs(q[:4]).max()>3.05: return None
     ok,th,t=star(q[None,:4],q[4:5],q[None,5:])
@@ -38,8 +39,8 @@ def full(q,V,S,zs):
     if np.abs(A@v-y).max()>1e-8*(1+np.abs(v).max()): return None
     V=v.reshape(7,3); r=np.linalg.norm(V,axis=1)
     if ((N*V).sum(1)<-1e-9*r).any() or ((Np*V).sum(1)<-1e-9*r).any(): return None
-    g=np.maximum(r,1e-14); t=t.copy(); z=np.minimum(1,g)**s
-    for k,j in enumerate(S): t[0,j]=V[j]@b_[j]; z[j]=zs[k]
+    g=np.maximum(r,1e-14); t=t.copy(); z=np.minimum(1,k*np.minimum(1,g)**s)
+    for i,j in enumerate(S): t[0,j]=V[j]@b_[j]; z[j]=zs[i]
     if any(g[j]<1e-7 for j in range(7) if j not in S): return None
     LAST[:]=[b_[None],u[None],V[None]]; ZW[0]=z[None]; F=basis(th,t,g[None])[0]
     return (np.r_[F,np.sqrt(5)-(1-z).sum()] if GROW else F),V
@@ -57,21 +58,21 @@ def start(gen):
             if z.status!=0: break
             V=z.x.reshape(7,3)
             for j in S: V[j]=N[j]+Np[j]+.3*rng.normal(size=3)
-            r=full(q,V,S,zs)
-            if r: out.append((q,r[1],S,zs,r[0]))
+            kk=float(np.exp(abs(rng.normal())*rng.choice([.1,1,4])*max(s,.01)*2)) if CAP and rng.random()<.6 else 1.; r=full(q,V,S,zs,kk)
+            if r: out.append((q,r[1],S,zs,r[0],kk))
         if out: return out
 def walk(x,c,steps,cut):
-    q,V,S,zs,F=x; v=F@c; sz=.1
+    q,V,S,zs,F,kk=x; v=F@c; sz=.1
     for it in range(steps):
         p=q.copy(); m=rng.integers(3)
         if m!=1:
             p[:4]+=sz*rng.normal(size=4)*(rng.random(4)<.6); p[5:]+=sz*rng.normal(size=3)*(rng.random()<.7); p[5:]/=np.linalg.norm(p[5:]); p=proj(p,S) if S else p
             if p is None: sz*=.8; continue
-        W=V+(sz*np.linalg.norm(V,axis=1)[:,None]*rng.normal(size=(7,3))*(rng.random((7,1))<.6) if m else 0); W=W*np.exp(sz*rng.normal()) if m==2 else W; r=full(p,W,S,zs)
-        if r and r[0]@c<v: F,V=r; v=F@c; q=p; sz=min(sz*1.5,1)
+        W=V+(sz*np.linalg.norm(V,axis=1)[:,None]*rng.normal(size=(7,3))*(rng.random((7,1))<.6) if m else 0); W=W*np.exp(sz*rng.normal()) if m==2 else W; k2=max(1.,kk*float(np.exp(sz*2*max(s,.01)*rng.normal()))) if CAP and rng.random()<.4 else kk; r=full(p,W,S,zs,k2)
+        if r and r[0]@c<v: F,V=r; v=F@c; q=p; kk=k2; sz=min(sz*1.5,1)
         else: sz=max(sz*.93,1e-5)
         if it==120 and v>cut: break
-    return q,V,S,zs,F
+    return q,V,S,zs,F,kk
 def work(a):
     global rng
     sd,c,old,sec,cut=a; rng=np.random.default_rng(sd); gen=rand(); out=[]; t0=time.time()
@@ -87,6 +88,6 @@ if __name__=='__main__':
         if len(X)>14000: v=np.array([x[4]@cc for x in X]); X=[X[i] for i in np.argsort(v)[:9000]]
         A=np.array([x[4] for x in X]); m=len(A); z=linprog(np.r_[np.zeros(2*n),-1],A_ub=np.vstack([np.hstack([-A,A,np.ones((m,1))]),np.r_[np.ones(2*n),0][None]]),b_ub=np.r_[np.zeros(m),1],bounds=[(0,None)]*(2*n-1)+[(0,0 if GROW else None),(None,None)],method='highs')
         c=z.x[:n]-z.x[n:2*n]; mu=z.x[-1]
-        if it%10==1 or time.time()-t0>60*mins: print('s %g%s round %d: %d corners, ceiling %.5f, last rule attacked to %.5f (%.0fs)%s'%(s,' grow' if GROW else '',it,m,mu,w,time.time()-t0,'  growth coefficient %.3f'%c[-1] if GROW else ''),flush=True); k=np.argsort(A@c)[:2000]; np.savez(OUT+'/still_%g_%d_%d.npz'%(s,GROW,seed),c=c,q=np.array([X[i][0] for i in k]),V=np.array([X[i][1] for i in k]),S=np.array([sum(1<<j for j in X[i][2]) for i in k]),F=A[k])
+        if it%10==1 or time.time()-t0>60*mins: print('s %g%s round %d: %d corners, ceiling %.5f, last rule attacked to %.5f (%.0fs)%s'%(s,' grow'*GROW+' cap'*CAP,it,m,mu,w,time.time()-t0,'  growth coefficient %.3f'%c[-1] if GROW else ''),flush=True); k=np.argsort(A@c)[:2000]; np.savez(OUT+'/still_%g_%d_%d.npz'%(s,GROW+2*CAP,seed),c=c,q=np.array([X[i][0] for i in k]),V=np.array([X[i][1] for i in k]),S=np.array([sum(1<<j for j in X[i][2]) for i in k]),F=A[k])
         if mu<1e-6: break
-    print('END s %g%s rounds %d: ceiling %.5f, last attacks %s'%(s,' grow' if GROW else '',it,mu,np.round(hist[-5:],5)),flush=True)
+    print('END s %g%s rounds %d: ceiling %.5f, last attacks %s'%(s,' grow'*GROW+' cap'*CAP,it,mu,np.round(hist[-5:],5)),flush=True)

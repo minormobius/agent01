@@ -220,7 +220,7 @@ G is the set of changes g taking o to a neighbour (each neighbour 7 times), and 
 *Questions for an auditor.*
 1. Are steps 2 and 3 right for labels whose orbit has a nontrivial stabilizer, where several changes g can give the same label?
 2. Do our edge terms and face moves really survive the passage to gap labels? They depend on folds and on the limiting directions of the displacements, not only on the gaps.
-3. **The cap.** With capped masses the factor between neighbours is not always min(1, r_j)^s. If x is capped then m_xg/m_x = min(1, k r_j^s) with one common k >= 1. A rule has to hold for every such k. `still_fit.py` only tests k = 1. At s = 0 the two agree, except for still neighbours of unequal speeds. For s well above 0 this is an open hole in our use, not in the claim.
+3. **The cap.** With capped masses the factor between neighbours is not always min(1, r_j)^s. If x is capped then m_xg/m_x = min(1, k r_j^s) with one common k >= 1. A rule has to hold for every such k. `still_fit.py` tested only k = 1 when this was sent for audit; since then `cap` tries every k. At s = 0 the two agree, except for still neighbours of unequal speeds. This is about our use, not the claim.
 4. If a rule with a strict margin exists at s = 0, with weights anywhere in [0,1] on still neighbours, does it settle every small s, and d = 0, under Paper 12's hypotheses?
 5. Can the symmetry condition of Paper 12 be removed here?
 
@@ -233,7 +233,15 @@ G is the set of changes g taking o to a neighbour (each neighbour 7 times), and 
 | 0.05 | yes | 0.247 | 0.12 to 0.21 |
 | 0 | no | 0.033 and falling | -0.14 to 0.01 |
 
-These are short searches and the ceilings were still falling. Longer ones run in out-9. Still neighbours are treated as equally slow among themselves, with weight exactly 0 or 1 at the ends of the range. Rules that let the neighbours move independently of each other fail even with the column.
+With `cap` as well (every k >= 1 of question 3 above is tried), 10 minutes on one core each:
+
+| s | ceiling | last five attacks |
+| --- | --- | --- |
+| 0.05 | 0.275 | 0.11 to 0.29 |
+| 0.1 | 0.263 | 0.10 to 0.23 |
+| 0.25 | 0.294 | 0.09 to 0.29 |
+
+These are short searches and the ceilings were still falling. Longer ones run in out-9, and with `cap` in out-10. Still neighbours are treated as equally slow among themselves, with weight exactly 0 or 1 at the ends of the range. Rules that let the neighbours move independently of each other fail even with the column.
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 
