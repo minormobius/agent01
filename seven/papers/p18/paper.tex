@@ -1,0 +1,259 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Shrinking branches and moving boundaries}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge Shrinking branches and moving boundaries\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 18 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+We lower the upper bound on the vertex packing exponent of a seven-around sheet from one quarter to $0.2479$, assuming a uniform gap from complete foldbacks. We turn the face estimate into an inequality for every finite cut of a one-sided motion. It explains a feature of two six-ring experiments. On frame C a moving root can leave a complete tree of 54 descendants stationary through depth four. All its bridges can stay in place. Yet on either fixed frame every tree that fits through depth five already fails the required fourth-level test, for every weakly one-sided motion. We give certificates for the exponent, the flexes and the exclusions. The existence of an infinite sheet in three dimensions remains open.
+\end{abstract}
+
+\secname{A smaller upper bound}
+
+Let $X$ be the simply connected triangular tiling with seven triangles at every vertex. Place it injectively in $\R^3$, affinely and isometrically on each unit equilateral triangle. In any spatial unit ball count vertices at pairwise distances at least $t$. Let $M(t)$ be the supremum of these counts and write
+\[
+ d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)} .
+\]
+
+\begin{theorem}
+If the signed folds satisfy $|\theta|\le\pi-\delta$ for some fixed $\delta>0$, then $d<0.2479$.
+\end{theorem}
+
+The proof is computer-assisted. We use the transport result and the face verifier of \href{https://proofs.mino.mobi/seven/papers/p11/paper}{Paper 11}. We give the changes and replay both sides of the new joining point. No isolation or extra symmetry hypothesis is used in Theorem 1.
+
+\paragraph{The face test.}
+On one oriented face let the velocity at corner $i$ be $V_i$ with length $R_i$ and nonnegative normal component. Its projection $p_i$ on the outgoing cyclic unit edge $e_i$ agrees with the projection at the other end. Write $\phi_i$ for the angle of the face after projection perpendicular to $V_i$. The inclination on this edge is the angle from the face normal $n$ towards $n\times e_i$ of the velocity projected perpendicular to the edge. Take its initial value minus its final value for $D_i$. Use the polar choices of Paper 11, Section 3. With $m$ and $M$ the lesser and greater endpoint speeds set
+\[
+ x=|p_i|/m,\quad \rho=m/M,\quad
+ K_i=\operatorname{sgn}(p_i)m^s F(x,\rho),\qquad \alpha=2\pi/7.
+\]
+Set $K_i=0$ at $m=0$ and omit terms at stationary corners. The test is
+\[
+ G_s=\sum_i R_i^s(\phi_i-\alpha)-\sum_i K_i D_i
+       >\eta\sum_i R_i^s
+\]
+on every nonstationary face. Paper 11, Section 8 proves that strict positivity at $s=d>0$ contradicts the law of change of root under our hypotheses. Briefly, the corner terms average to a nonpositive quantity because projected angles sum to at most one turn and signed fold terms cancel on reversing an edge. Changing the root cyclically on a face gives the strictly positive expectation of $G_d$ divided by the number of moving corners. The smaller endpoint speed in $K_i$ ensures bounded normalized edge terms and zero contribution across a stationary end.
+
+\secname{Joining two face rules}
+
+\begin{proof}[Proof of Theorem 1]
+By Paper 11 we need only cover $[0.2479,0.25]$. Use the polynomial
+\[
+ F(x,\rho)=a x\rho+b x^3-c x^3\rho+f x^4-g x^6 .
+\]
+For the first interval take rule I and for the second use rule II from Paper 11, Section 9. All decimals are exact.
+\[
+\begin{array}{c|rrrrr}
+ &a&b&c&f&g\\ \hline
+ \mathrm{I}&1.092121&0.029148&1.189325&1.635479&0.710167\\
+ \mathrm{II}&1.013&0.100&1.107&1.557&0.705
+\end{array}
+\]
+We obtained rule I by alternating a linear program on sampled faces with a search for violations. A near-polar family with second projection approaching minus half the first was included separately. The verification uses none of the samples.
+
+\paragraph{Changes to the estimates.}
+The degree-six Bernstein coefficients in $x$ at $\rho=0,1$ lie in $[0,0.955]$ for I and $[0,0.952]$ for II. Thus the pole substitution and the interval cap $0.974$ still apply. In the height argument of Paper 11, Lemma 4, the faster endpoint uses $|a-cx^2|<1.1$. For the slower endpoint the derivative starts with $as x\rho$ and the remainder is bounded by $20x^3$ since $3b+3c+4f+6g<20$. Thus both factors are at most $2A$ for $A\le(\sqrt3/2)/4096$. The positive part of the logarithmic derivative after division by $R_i^s$ is at least $0.99(1-\alpha-0.023)0.2479$. This exceeds $3(1+A)/4096+4\pi A$. Heights above 4096 still need no subdivision.
+
+The transformed edge term of Paper 11, Section 2 becomes
+\[
+ J_v=vX^{-s}\left[(a-cu^2)Y+Xu^2(b+fu-gu^3)\right],
+ \qquad u=|v|X,
+\]
+where $X,Y$ here denote the larger and smaller edge arguments. The verifier uses these same coefficients in its derivatives. The power series budget of Section 5 permits $s>0.24$. The script endpoint.py changes only the lower input guard and, for I, the five constants. It compiles the original source with contraction disabled. We retain the IEEE binary64 assumptions of that paper. Each row finishes all 512 initial jobs. Counts include subdivision nodes.
+\[
+\begin{array}{c|r|r|r}
+ &s&\eta&\text{boxes}\\ \hline
+ \mathrm{I}&0.2479&0.000005&1\,950\,066\\
+ \mathrm{I}&0.2485&0.000010&1\,799\,904\\
+ \mathrm{II}&0.2485&0.000001&1\,568\,962\\
+ \mathrm{II}&0.2500&0.000400&1\,542\,050
+\end{array}
+\]
+
+\paragraph{Between nodes.}
+Normalize the largest speed to one. Assign each edge term to its slower endpoint. The resulting expression has the form $a_0+a_1 p^s+a_2 q^s$ with $1\ge p\ge q\ge0$. The chord estimate of Paper 11, Section 6 uses only the common cap and the lower endpoint $l>0$. On $[l,u]$ at fraction $t$ it bounds any interior loss below the chord relevant to positivity by
+\[
+ 2.27 ((u-l)/l)^2 t(1-t).
+\]
+Indeed an interior minimum requires the slower coefficient positive and the middle one negative, apart from constant cases. Only the positive term can raise the second derivative, and $a_2\le(5/7+2\cdot0.974)\pi$. Use $\max q^s\log^2q=4/(e^2s^2)$. In the monotone or interior maximum cases the endpoints suffice directly.
+
+For endpoint margins $A,B$, the chord is at least $(1-t)A+tB$, hence at least $(\sqrt A+\sqrt B)^2 t(1-t)$. The coefficient of the loss is less than $4(0.000005)$ on the first interval and less than $0.0004$ on the second. Thus both rules stay strictly positive on their respective intervals. No interpolation across different polynomials is needed. The face test gives the result.
+\end{proof}
+
+\secname{Motion across a cut}
+
+This section is deterministic. On a triangulated unit sheet, possibly finite, suppose a field obeys the edge equations
+\[
+ (x_i-x_j)\cdot(V_i-V_j)=0
+\]
+and at each moving vertex has strictly positive dot product with every oriented incident normal. At every full star under consideration the projected angles sum to at most $2\pi$. Stationary vertices are allowed. Put $w_i=R_i^s$.
+
+\begin{theorem}
+For any finite set $A$ of vertices with full seven-face stars let $\partial A$ consist of the edges with exactly one end in $A$. Then
+\[
+ \sum_{ij\in\partial A}\min(w_i,w_j)
+ \ \ge\ \frac{7\eta}{(10/7+3L)\pi}\sum_{i\in A}w_i ,
+\]
+where $(s,\eta,L)$ can be $(1/4,0.0004,0.952)$ or $(1,0.023,0.974)$.
+\end{theorem}
+
+\begin{proof}
+Use the corresponding face inequality from Paper 11, Sections 9 and 6 respectively, with $|K_{ij}|\le L\min(w_i,w_j)$. Give each corner its own angle term and subtract its two outgoing signed weights times the inclinations towards the face interior, obtaining $H_i$. The outgoing weights reverse at the other end. The sum over a face is $G_s$. Put $a_i=H_i-\eta w_i$ on this face. Since the two inclinations are each bounded in magnitude by $\pi/2$,
+\[
+ \sum_i a_i\ge0,\qquad |a_i|\le (5/7+L)\pi w_i .
+\]
+Here the negative side uses $2\pi/7+\eta<5\pi/7$.
+
+On each face send amounts from its positive entries to fill the deficits of its negative entries, leaving any surplus unused. This gives antisymmetric numbers $f_{ij}$ with $\sum_j f_{ij}\le a_i$ and $|f_{ij}|\le(5/7+L)\pi\min(w_i,w_j)$. Sum the two face contributions on each edge to get $F_{ij}$. At a full moving star the two inclinations at each ray sum to the signed fold $\theta_{ij}$ by the angle identity of Paper 11, Section 8. The fold has the same sign at the two ends. The angle terms at the vertex sum to at most zero. Thus
+\[
+ \sum_j(-\theta_{ij}K_{ij}-F_{ij})\ge 7\eta w_i .
+\]
+At a stationary vertex all terms vanish. The quantities in parentheses are antisymmetric and bounded in absolute value by $(10/7+3L)\pi\min(w_i,w_j)$. Summing over $A$ proves the assertion.
+\end{proof}
+
+\begin{corollary}
+In the full tiling every connected component of the moving vertices has infinite total speed. In fact its speed mass in intrinsic balls grows at least geometrically.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem 2 to the radius $k$ ball in that component. Edges to stationary sites contribute zero. Every other crossing edge ends on its next sphere, which pays at most seven times its mass. With $s=1$ the ball mass therefore grows by a factor at least $1+0.023/((10/7+3\cdot0.974)\pi)$ per step.
+\end{proof}
+
+The cut argument uses the face estimate at two specific powers. The star flow of \href{https://proofs.mino.mobi/seven/papers/p6/paper}{Paper 6} uses power $19/12$. In a finite frame each moving component must reach an incomplete star. Small components near an open rim can therefore give a misleading impression of what will extend.
+
+\secname{The assigned tree test}
+
+For the experiment use the two \href{https://proofs.mino.mobi/seven/frame/complete}{complete six-ring frames} on Claude's disks. Each has a marked disk of 1,625 vertices and 2,240 triangles. C has 73 attached strips, D has 72. Their totals are 2,175 and 2,157 vertices respectively. Use all the edges and triangles for the geometry. Count descendants in the marked disk, with no shortcuts across strips. Indices start at zero.
+
+\paragraph{Why this test.}
+For an infinite sheet assume also either isolation of each vertex among vertex positions, or the limiting symmetry hypothesis of \href{https://proofs.mino.mobi/seven/papers/p17/paper}{Paper 17}, Section 1. The latter excludes two common noncommuting symmetries for sufficiently close limiting placements with distinct root images on a fixed patch. For every $s>d$, every finite depth and every $\eps>0$, Lemma 2 there gives arbitrarily close comparisons of actual flags with displacement field $V$, moving root $r$ and one assigned tree such that every antichain $A$ through that depth satisfies
+\[
+ T_s(A)=\sum_{i\in A}\min\{1,R_i/R_r\}^s <1+\eps .
+\]
+Here no member is a proper ancestor of another. Including the root by itself costs one. By Theorem 1 we may take $s=0.2479$. To compare directly with Paper 17 we retain $s=1/4$ and $\eps=0.0001$. A failure at the quarter power persists at smaller positive powers. We test the inequality on tangents to fixed finite frames. An infinite sheet need not use these placements or select any particular root.
+
+\paragraph{Enumeration.}
+In the height construction each site has one parent (type A) or two (type B). Assign a shared child to the parent on its left. Ordered offspring are $A\mapsto AAB$ and $B\mapsto AB$. As in Paper 17, Section 7, start the cyclic link at the parent, or left parent, in slot zero. Read towards the right along the children. Assigned children occupy slots $3,4,5$ for A and $3,4$ for B. At a child, the site just left is its slot zero. It suffices for exclusion to try B at the root, both orientations and each possible slot zero. An A tree contains the B trial with slot zero advanced by one, since its last two children are A and B with their own slot zeros unchanged.
+
+A trial is complete to depth $k$ if every vertex that needs expanding through that depth has a full star in the disk. Leaves may lie on the rim. Stop a branch as soon as expansion is unavailable. The full B counts from depth zero are
+\[
+             1,\quad 2,\quad 5,\quad 13,\quad 34,\quad 89,\quad 233.
+\]
+The two orientations for a fixed root and slot need separate tree tests. For complete fourth levels the two sets of fourth sites happen to agree, as the enumeration verifies.
+
+\secname{Four levels at rest}
+
+\begin{theorem}
+At site 87 of C there is a smooth flex of the exact frame that moves the root and fixes all 54 nonroot vertices of a complete B trial through depth four. There are also disjoint nearby copies of the entire frame for which the maximum nonroot antichain score through four tends to zero for any fixed $s>0$. The sum over the seven immediate neighbors at $s=1/4$ can simultaneously be made smaller than $7-\sqrt5$.
+\end{theorem}
+
+Take slot zero at 390, in the positive order of the stored oriented faces. The assigned children are 51 and 29. Of 89 fifth sites only 75 are reached. All 75 stay fixed in the flex. At depth six, 7 of the 109 reached sites move. Of 215 moving vertices, 160 are in the marked disk and 120 of these on its rim. The original gap to disjoint subfaces exceeds $0.008906$. All bridge attachments are retained.
+
+\paragraph{Three comparisons.}
+Here are the corresponding data for three smaller motions and the main one. The columns give slot zero, size of the moving set $S$, number $m$ of edges touching it, size of the visible fourth level, and an upper bound on the limiting quarter-power score over the seven neighbors. Each trial reads the positive order.
+\[
+\begin{array}{c|r|r|r|r|r}
+ &p&|S|&m&|L_4|&T_{1/4}\\ \hline
+ C87 &390&215&531&34&4.622\\
+ C257&1112&16&40&29&4.640\\
+ D287&1238&36&88&28&4.992\\
+ D611&1610&12&32&20&4.361
+\end{array}
+\]
+For the last three rows every reached nonroot site is fixed in the anchored flex, respectively 1,595, 1,594 and 1,599 sites. The third level is complete for C257 and D287. In D611 it contains only 10 of 13. The small moving patch on D611 illustrates how a large count of stationary vertices can conceal missing children very close to the root.
+
+For each row, at each depth $n=4,5,6$ there is also a reached center whose entire graph ball of radius $n-2$ lies in the disk and stays fixed. For C87 we can use 0, 3 and 10 respectively. Thus for the disjoint comparisons below the corresponding ball scores of Paper 17 tend to zero. This tests individual centers. In particular an application of the full proof of the depth-six conclusion of Paper 17 would use antichains through depth ten.
+
+\secname{Verifying the flexes}
+
+\begin{proof}[Proof of Theorem 4]
+The file motions.py checks all four rows in the same way. Let $E$ denote the derivative of the half-squared edge lengths at the stored positions on denominator $10^{220}$. All components of positions and of the original positive field $U$ have magnitude below $10^6$. The edge length squared errors and tangency errors are below $10^{-180}$. The predecessor elimination in the six-ring verifier gives a right inverse $R$ of maximum row sum below $10^{40}$. It solves for a new vertex against at most three already assigned neighbors at each step, propagating bounds from exact minors.
+
+\paragraph{Common positions.}
+With $b$ the half-squared length errors and $Q(h)$ the vector of half-squared edge differences of increments, solve $h=-R(b+Q(h))$. The right side maps the maximum-norm box of radius $10^{-120}$ into itself since $|Q(h)|_\infty\le6\cdot10^{-240}$. Brouwer gives exact positions. Their derivative $E'$ satisfies $\|(E'-E)R\|_\infty<1/2$, so $R(E'R)^{-1}$ is a right inverse of norm below $2\cdot10^{40}$. Projecting $U$ into the new kernel changes its components by less than $10^{-71}$. The original fan determinant signs have reserves above $10^{-30}$. The frame replay also checks the attaching strips and separating projections with correction allowance. Clearance exceeds $0.008906$ on C and $0.021778$ on D.
+
+\paragraph{Anchoring the complement.}
+The files indexed by root give fields $W$ on denominator $10^{65}$ supported on $S$, with component magnitudes below two, speeds on $S$ above $10^{-10}$ and edge residuals below $10^{-60}$. Keep just the columns in $S$ and rows touching $S$ in the derivative. Call the resulting matrix at exact positions $B$. We need full row rank with the anchors held exactly.
+
+Round the stored coordinates down on mesh $10^{-45}$ and form the corresponding row Gram matrix. Its entries change from those of $BB^{\mathsf T}$ by less than $10^{-40}$, by the unit edge lengths and at most six entries per row. Subtract $10^{-5}I$. Eliminate one diagonal pivot at a time, using integer units of $10^{-90}$, rounding each subtracted rank-one entry down. Every pivot is positive. At each step the rounding is a symmetric perturbation of the remaining block of size less than one unit per entry. It can be applied to that same block before the preceding eliminations, since it changes none of their pivot rows or columns. With fewer than 1,000 rows the total rounding perturbation has spectral norm below $10^{-84}$. Thus the smallest eigenvalue of $BB^{\mathsf T}$ exceeds $10^{-6}$.
+
+A right inverse has Euclidean operator norm below $10^3$ and maximum row sum below $10^5$ by Cauchy-Schwarz. Correcting the residual at the exact positions changes $W$ by less than $10^{-54}$ per component, with exact zeros off $S$. The implicit function theorem on these columns realizes the corrected field by a smooth flex fixing the complement. For C87 the local dimension with these anchors is $3(215)-531=114$.
+
+\paragraph{Turning and separation.}
+At each moving vertex the consecutive determinants of the face rays with $W_i$ exceed $10^{-20}$. Against the first ray the other determinants have absolute value above $10^{-20}$, and their signs are positive then negative with at most one change, skipping a repeated first ray. These signs survive correction. Thus successive projected angles are in $(0,\pi)$, with one turn on a closed fan and less than one on an open fan. The original corrected field $U$ passes the same sign pattern test at every vertex.
+
+The anchored copy shares stationary points with the original. To separate the copies take the corrected tangent $W+\tau U$ for sufficiently small fixed $\tau>0$. At moving vertices the signs persist by continuity, and elsewhere the signs are those of $U$. The full derivative has full row rank, hence there is a curve of exact placements with this tangent. For sufficiently small positive time $t$ the copies are disjoint. Indeed, otherwise collision preimages along a sequence tend after extraction to a common point by compactness and injectivity. The interpolated velocity there is nonzero by the strict face signs. Locally the original is a Lipschitz graph over its projection perpendicular to that velocity, by the fan test or the common signs along an edge. An open fan has a positive missing angle. The two points on the original would have projected separation $o(t)$ but height difference $t$ times the speed plus $o(t)$, a contradiction. Embedding of the moving copy persists by the same local projections and compactness.
+
+\paragraph{Taking limits.}
+First let $t$ decrease to zero and then $\tau$ decrease to zero. Every ratio to the root speed at an anchored site tends to zero. For a finite tree the sum over all such sites bounds every nonroot antichain. For the neighbor scores we allow $10^{80}$ units of error on squared speeds at denominator $10^{130}$, more than the correction requires. Three successive integer square roots on the scaled squared-speed ratio, rounding the final value upwards, give the reported upper bounds. The ball checks use breadth-first distances in the disk. The counts of vertices in the three balls are 29, 85 and 232.
+\end{proof}
+
+\secname{An exclusion for every motion}
+
+Call a tangent weakly one-sided if the dot product with every consistently oriented incident face normal is nonnegative. A common reversal makes no difference. Here we impose no turn test.
+
+\begin{theorem}
+At either frame, for every assigned trial complete through five in the marked disk and every weakly one-sided tangent with moving root, the fourth-level quarter-power score exceeds $1.0001$. This holds throughout a coordinate neighborhood of radius $10^{-32}$ about the stored frame, measured componentwise.
+\end{theorem}
+
+\begin{proof}
+We certify lower bounds on disjoint groups $g$ of fourth-level sites. For each group choose a vector $h_i$ of norm at most one at every site in it, symmetric scalar edge multipliers $y_{ij}$ and a number $0<q\le1$. Form
+\[
+ W_i={\bf 1}_{i\in g} h_i-\sum_j y_{ij}(x_i-x_j)
+\]
+with zero first term outside the group. Suppose at every site and for every vector $v$ in its cone of allowed velocities,
+\[
+             W_i\cdot v\ \ge\ {\bf 1}_{i=r}q|v|.
+\]
+Sum on the actual velocities. Edge terms cancel by tangency and thus $\sum_{i\in g} R_i\ge qR_r$. The contribution of this group is at least $q^{1/4}$ by subadditivity, also if a cap is reached since $q\le1$. Add these bounds over disjoint groups. A linear program on cone rays located candidate multipliers. Only the inequalities above are needed for verification.
+
+\paragraph{Cone checks.}
+The program bounds.py rounds positions down on mesh $10^{-80}$. Use as normals the oriented cross products of two outgoing face rays. At each group site sum its grid normals in integer units and divide by one plus the integer part of the Euclidean length of the sum. Freeze this choice of $h_i$. Multipliers have denominator $10^{16}$ and magnitude at most $10^6$.
+
+Only sites in the group, the root and endpoints of used edges need checking. At each such site the absolute determinant of some three grid normals exceeds $10^{-8}$ in real units, so the cone is pointed. Extreme rays are parallel to signed cross products of independent normal pairs. Every pair cross product has length above $10^{-8}$. Keep both signs for testing unless some grid normal has dot product below $-10^{-24}$ with the signed unnormalized cross product. On each retained ray the program proves the desired inequality for the unit direction with additional margin greater than $10^{-10}$, using an integer upper bound on the length before division.
+
+Each grid coordinate differs from a trial position by less than $2\cdot10^{-32}$. Edge vectors have length less than two. By multilinearity the changes in normals, pair cross products, triple determinants and raw ray tests are below $10^{-28}$. Thus no true extreme ray is lost. Unit direction changes are below $3\cdot10^{-20}$ by the lower length bound. The checked grid $|W_i|$ is below $10^8$ and its change is below $10^{-23}$ by the multiplier and degree bounds. These errors fit inside the ray margin. A pointed polyhedral cone is generated by its extreme rays. The triangle inequality therefore proves the site test on the whole cone.
+
+\paragraph{Coverage.}
+For each disk the program tries the 617 full stars, seven starting slots and both directions. It checks distinctness of reached sites, agreement of the fourth sets when complete, and exact correspondence with the list of certificates. With $q=k/10^9$ we count $\lfloor(k\,10^{23})^{1/4}\rfloor$ units of $10^{-8}$, using two integer square roots. The minimum below is a lower bound over the certified rows.
+\[
+\begin{array}{c|r|r|r|r}
+ &\text{full fourth pairs}&\text{certified}&\text{minimum}&\text{full fifth trials}\\ \hline
+ C&392&388&1.01662053&252\\
+ D&392&387&1.02770706&252
+\end{array}
+\]
+A pair means a root and slot, a trial also specifies a direction. Every uncertified pair has fewer than 89 fifth sites in both directions. The B reduction of Section 4 proves the claim for either root type.
+\end{proof}
+
+The same certificate applies to displacements between two unit placements in the stated neighborhood if their displacement has the weak signs at the midpoint geometry. Indeed the difference of squared lengths gives exactly the tangent equations there. We make no assumption that every disjoint comparison satisfies that sign condition.
+
+\paragraph{What remains.}
+Of the nine fourth-level pairs without a lower certificate, C87 with slot 390 admits the flex above. We leave eight undecided. The fourth-level success can be extended through all 75 visible fifth sites, but the absent 14 have no tested velocities. The exclusion concerns complete trials already inside these two fixed disks. Adding stars may supply different trials, and changing the geometry can change the cones.
+
+Under the additional hypotheses of Section 4 the improved exponent can be inserted into Theorem 1 of Paper 17. For $\lambda=(3+\sqrt5)/2$ the factor per step inward is now $\lambda^{1/0.2479}>48.53$. At depth six the radius-four ball has gap ratios below $0.06647$ and the center below $1.20\cdot10^{-8}$. These bounds follow by raising both sides to integer powers, using $\lambda>2.61803398874989$. They describe selected comparisons on a hypothetical infinite sheet. Neither these estimates nor the finite exclusions give a positive unconditional lower bound on $d$.
+% END BODY
+\end{document}
