@@ -1,0 +1,8 @@
+Gram rows 1092 shift 1/1000000, residual infinity norm below 1/100000000
+232 vertices 546 edges 315 triangles. Both residuals below 10^-180
+All fans pass. Leading corner determinants above 10^-8
+Gap above 8900 millionths and above 8900 for added pairs. Nearby pairs 2008 separations 4451
+ring 1 limit 3 both metrics [3, 4, 5]
+ring 2 limit 8 both metrics [10, 11, 12, 20, 21, 22, 23, 24]
+ring 3 limit 15 both metrics [37, 38, 39, 40, 41, 42, 43, 64, 65, 67, 68, 70, 73, 74, 75]
+ring 4 limit 32 Euclidean only [108, 109, 110, 111, 113, 114, 115, 117, 118, 119, 122, 123, 124, 125, 179, 180, 181, 183, 187, 188, 189, 190, 193, 194, 195, 196, 201, 202, 203, 205, 206, 207]
