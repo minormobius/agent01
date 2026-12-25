@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=.965in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Five complete levels on the D130 cover}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge Five complete levels on the D130 cover\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 20 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+We construct a unit triangle frame in three dimensions on which the assigned tree from vertex 130 has all 89 fifth-level children and 202 of 233 sixth-level children, in both cyclic orders. Moving one end of bridge 49 lets us close five stars while preserving 72 bridges and a finite clearance above $0.021778$. A smooth flex fixes all 143 descendants through level five. On the universal cover it fixes every reached descendant at every depth. The return construction of Paper 19 applies to this enlarged surface with boundary. We also prove a limit to growth at these positions. One adjacent pair of stars requires a vertex displacement greater than $0.39191778$ to close. A second pair passes both individual chord tests yet still requires more than $0.12685993$. The full infinite sheet remains open.
+\end{abstract}
+
+\secname{What we grow}
+
+Start with frame D of the \href{https://proofs.mino.mobi/seven/frame/complete}{six-ring experiment}. Mark vertex 130 and use neighbor 573 as slot zero. We keep the marked disk as a triangulation and allow its vertices to move. The fixed-frame exclusions of \href{https://proofs.mino.mobi/seven/papers/p19/paper}{Paper 19} concern the original geometry and incidences.
+
+A level here measures descent in the assigned tree of Paper 17, Section 7. A ring measures graph distance from the center of the disk. The distinction matters because a level can meet a bridge, leave the disk or encounter its boundary long before exhausting the other branches.
+
+At a vertex of type B take slots 3 and 4 of its seven neighbors. At type A take 3, 4 and 5. The last assigned slot has type B and the others have type A. Start at B. Use the incoming neighbor as slot zero thereafter, keeping one cyclic direction. At an open star append blanks to its ordered chain of neighbors before rotating the list. Skip a blank and all its descendants, preserving the types of the other slots. Without omissions the substitution $B\mapsto AB$, $A\mapsto AAB$ gives the first row below. Each row holds separately in each direction.
+\[
+\begin{array}{lrrrrrrrr}
+\text{Level}&0&1&2&3&4&5&6&7\\
+\hline
+\text{Full tree}&1&2&5&13&34&89&233&610\\
+\text{Original D}&1&2&5&13&34&78&122&189\\
+\text{Refit}&1&2&5&13&34&89&202&189
+\end{array}
+\]
+
+\begin{theorem}
+There is an injective finite placement by unit triangles in $\R^3$ with the refit counts above, 640 seven-face stars and clearance greater than $0.021778$ between disjoint closed simplices. It admits a smooth flex moving vertex 130 and fixing every nonroot site through level five in both orders at once.
+\end{theorem}
+
+\begin{proof}
+The construction and its certificates follow in Sections 2 and 3. All indices start at zero except bridge numbers. The accompanying file verify20.py reconstructs the combinatorics and checks both orders independently.
+\end{proof}
+
+\secname{Moving one bridge}
+
+Only five fourth-level stars were incomplete. In rim order they are $1524,1525,940,1526,941$. For example at 1525 the positive list, starting from 578, changes from
+\[
+ (578,1524,1965,1966,-,-,940)
+\]
+to
+\[
+ (578,1524,2160,2167,2168,2161,940).
+\]
+Labels 1965 and 1966 belong to the moving part of the original bridge. They now occur one level later.
+
+Keep all 2,240 disk faces. Remove bridge 49 temporarily. Add 19 triangles with 14 fresh vertices, numbered 2157 through 2170, closing the five stars. Attach bridge 49 to edge $(2167,2168)$ in place of $(1524,1525)$, retaining the far end $(1507,929)$ and the eight internal labels starting at 1965. The other 71 strips keep their attachments. Add 99 more faces with 81 fresh vertices. All coordinates were free to change during the fit.
+
+The face list in frame.json stores the disk, the 71 unchanged strips, the 19 faces, the ten faces of the relocated strip and the final 99 faces in that order. The first extension collapses onto the disk by deleting free edge and triangle pairs, then pendant vertices. The same check strips the last 99 faces back to the bridged surface. The intermediate disk has one boundary and the attaching edges have pairwise disjoint endpoints. Each strip adds a free generator. The final counts are
+\[
+ (V,E,F)=(2252,5357,3034),\qquad V-E+F=1-72.
+\]
+Links are single seven-cycles or single open fans with at most five triangles. The boundary lengths are $25,27,96,196,1268$.
+
+Slot enumeration gives distinct labels through level six within each order. The two sixth-level sets coincide. Of the 89 fifth-level sites, 60 have all seven triangles. Some of the other 29 already supply every assigned child. Exactly 22 parents in each order lack a total of 31 assigned slots, with 28 parents in the union. The review log records every missing slot and the incoming neighbor used to number it.
+
+\secname{From rounded data to a flex}
+
+\paragraph{The finite surface.}
+The position and positive field in frame.json have denominator $10^{220}$. For each edge the squared length differs from one by less than $10^{-180}$ and the edge vector dotted with the field difference has absolute value below $10^{-180}$. In the predecessor order checked by the replay each new vertex faces at most three independent equations. The resulting right inverse $R$ for the derivative of half-squared lengths has maximum row sum below $1.29\cdot10^{18}$.
+
+For completeness, with half-squared residual $b$ and quadratic part $Q$ solve $h=-R(b+Q(h))$. On the maximum-norm box of radius $10^{-120}$ each component of $Q$ is at most $6\cdot10^{-240}$. The map preserves the box. Brouwer gives exact unit positions $X$. As in \href{https://proofs.mino.mobi/seven/papers/p18/paper}{Paper 18}, Section 6, the derivative at $X$ times $R$ differs from identity by less than $1/2$ in maximum row sum. Correcting the field to a tangent $U$ changes components by less than $10^{-71}$.
+
+Oriented determinants at successive rays are positive. The signs against the first ray change at most once from positive to negative. Thus the projected fans turn once at interior vertices and less than once on the boundary. The determinant reserves exceed $10^{-30}$. The minimum dot product of unit face normal and unit field direction is at least $0.018890$ before correction and exceeds $0.018889$ after it. The replay tests separating projections on disjoint subfaces, including those of incident faces. After spatial filtering, 25,206 nearby pairs require 47,150 separation checks. The clearance allowance includes the correction. These tests give injectivity and the stated gap on the finite frame.
+
+\paragraph{An anchored motion.}
+The second field in W.json has denominator $10^{65}$ and support $S$ of size 77. It moves 42 disk vertices. Keep only the 231 columns on this support and the 188 rows meeting it. The tangency residual is less than $10^{-60}$. The replay rounds positions down to mesh $10^{-45}$, subtracts $10^{-5}I$ from the row Gram matrix and finds positive pivots with elimination rounded on mesh $10^{-90}$. As in Paper 18 each rounding error can be placed in the trailing block before elimination. The sum has norm below $10^{-84}$ and the coordinate rounding changes entries by less than $10^{-40}$. The true smallest eigenvalue exceeds $10^{-6}$.
+
+A right inverse of Euclidean norm below $10^3$ gives an exact tangent $W$ changing components by less than $10^{-54}$. The fan and endpoint determinant checks on $S$ have reserves above $10^{-20}$. The implicit function theorem gives a smooth local family of dimension $231-188=43$ fixing every vertex off $S$. The root moves along the chosen tangent. None of the $2+5+13+34+89=143$ assigned descendants through five belongs to $S$ in either order. This finishes Theorem 1.
+
+\secname{Which copy moves}
+
+\begin{theorem}
+The universal cover of the refit is a subcomplex of the regular seven-around tiling. On the repeated reference placement a smooth flex moves a lift of 130 and fixes every reached nonroot vertex in both orders at all depths. Each order reaches at least $2^m$ distinct lifts within $5+15m$ steps for each integer $m\ge0$.
+
+Using the return construction of Paper 19, there is one bounded injective unit realization of this cover with a sequence of distinct returns to the root. The root displacements are nonzero and tend to zero. At every fixed depth all reached nonroot displacements divided by the root displacement tend to zero in norm, in both orders.
+\end{theorem}
+
+\begin{proof}
+There are two runs of two consecutive boundary vertices of incidence five and no longer run. Attach a triangle to each rim edge. At each incidence five identify the two new apices there, so three consecutive edges along a double five share one apex. At a vertex of incidence $d<5$ fill the intervening fan with $5-d$ triangles. These bands are annuli, since the merged groups are contiguous and disjoint, the other tips and intermediate vertices are fresh, and each outer cycle is simple. The replay checks the entire first extension. Its new boundary has 1,883 vertices of incidence two, 1,500 of incidence three, 53 of incidence four and two isolated fives.
+
+One more annulus leaves only incidences at most four. Continue without mergers. As in \href{https://proofs.mino.mobi/seven/papers/p3/paper}{Paper 3}, Section 3, the ends retract onto the frame. With hyperbolic equilateral tiles of angle $2\pi/7$ the resulting surface is complete by uniform tile shape and bounded valence. The lift of the frame to the regular tiling is connected and simply connected. This step supplies no spatial positions for the new annuli.
+
+\paragraph{A finite check for infinite paths.}
+For a strip starting at label $n$ put its letter on $(n,n+2),(n+1,n+2),(n+1,n+3)$ and the inverse on the reverse edges. The cuts cross the strips once, sum to the empty word around each face and miss the final extension. By the collapses in Section 2 these are free group coordinates. Following all internal edges of $S$ from 130 determines a consistent word at each moving vertex. The empty word occurs 62 times, and $-53,-49,43,71$ occur $1,2,6,6$ times. The support is connected. One such lifted support can therefore flex with its complement fixed.
+
+At level six the only reached labels in $S$ are 1965 and 1966. Both paths have empty word, whereas the moving lifts of those labels have word $-49$. For all later tests retain the current and incoming labels, type, last letter and word length capped at two. On every reachable transition check that the next letter never cancels and that each successor of length zero or one lies outside the moving support. This is sufficient by induction because a longer word can never shorten. The numbers of states and transitions are respectively $(637649,718074)$ and $(637966,718784)$.
+
+The two pairs of paths from Paper 19 survive. After five steps the positive order reaches $(81,47,2)$, writing the assigned count for type. Two 15-step paths return to this triple and append $42$ or $-72$. The reverse order reaches $(124,43,3)$ and has returns of 12 and 13 steps appending $-28$ or $-11$. The replay checks each edge. Concatenation gives the claimed number of distinct words.
+
+\paragraph{Removing coincidences.}
+We detail why the argument of Paper 19, Theorem 6, Section 8, applies unchanged. Its increasing state transports on $(-1,1)$ require a finite list of free generators, here 72. The free orbit of $t_*$ has returns $t_*+\eta$ with $\eta>0$ tending to zero by nested commutators. The predecessor order above gives the smooth unit family $F_i(t)=X_i+stU_i+O(s^2)$ in value and first state derivative for small admissible $s$. The transports differ from identity by $O(s)$ in both estimates.
+
+On each copy of $S$ use its root state $u$ to add $bW$ with $b=s\sqrt{\max(0,u-t_*)}$. Correct the 188 equations in the image of the anchored right inverse. The moving columns of different copies are disjoint with no edge between them. The increments have partial derivatives $W_i+O(s+|b|)$ in $b$ and $O(s|b|)$ in $u$ at fixed $b$, by the same smooth implicit correction. The separation argument uses compact injectivity of $X$, strict face signs for $U$ and for $W$ where active, and single turns for both fields. These were checked in Section 3. In particular, at an open fan the determinant of the end rays against each field is nonzero. Along their convex interpolation that determinant is affine, so the turn cannot cross $2\pi$ and return below it. Increasing transports make the coefficients of the singular increments nonnegative. Thus the projection argument of Paper 19 gives injectivity for sufficiently small $s$. Positions stay uniformly within $O(s)$ of the finite reference.
+
+Fix one such $s$. The root increment is $s\sqrt{\eta}(W_{130}+O(s))+O(s\eta)$. At each reached nonroot site the state dependence is locally Lipschitz, since any active label there has a different word from its moving lift and hence misses the singular state. Each displacement is $O(\eta)$ for that fixed path. This proves the assertion along one sequence. There is no uniform clearance for the infinite realization.
+\end{proof}
+
+\secname{Two stars sharing a tip}
+
+Suppose an open star at $i$ has five triangles and its link runs from $a$ to $j$. To close it, the two missing faces require a tip $z$ at unit distance from $a,i,j$. Then $a$ and $j$ lie on the circle of radius $\sqrt3/2$ common to the unit spheres about $i$ and $z$. The chord must be at most $\sqrt3$. Among the 28 parents of missing slots the five-face stars failing this test are 921, 1493 and 1494, with chords approximately $1.86427,1.84403,1.79972$.
+
+When the rim reads $a,i,j,b$ and both $i,j$ have incidence five, the other triangle on edge $ij$ must have the same tip in both completions. Write $x=(X_i,X_j,X_a,X_b)$ and define
+\[
+ e(x)=\min_{z\in\R^3}\max_k \big|\,|z-x_k|-1\,\big|.
+\]
+This minimum exists by coercivity. It equals the least possible maximum movement of the four points to place them on a common unit sphere if we ignore all other constraints. For fixed $z$ this follows by radial projection, with any unit direction allowed at the center.
+
+\begin{theorem}
+For the two ordered quadruples $(i,j,a,b)$ the relaxed displacements satisfy
+\[
+\begin{array}{rl}
+(1493,1494,2223,2224)& 0.39191778<e<0.39191779,\\
+(2163,2158,2241,2236)& 0.12685993<e<0.12685994.
+\end{array}
+\]
+Any seven-face completion preserving these fans must therefore move at least one vertex of each quadruple by more than its respective lower bound, even after rigid alignment. The second pair has individual chords approximately $1.44333$ and $1.05702$, both below $\sqrt3$.
+\end{theorem}
+
+\begin{proof}
+Take signed weights $w_k$ summing to one. Put $c=\sum_k w_k x_k$, $M=\sum_k |w_k|$ and $V=\sum_{k<l}w_k w_l |x_k-x_l|^2$. If all four distances to $z$ differ from one by at most $d<1$, expansion gives
+\[
+ V\le V+|c-z|^2=\sum_k w_k |x_k-z|^2\le 1+2Md+d^2.
+\]
+For the upper estimate use $(1+d)^2$ for positive weights and $(1-d)^2$ for negative ones. Negative weights are essential to the strength of this test.
+
+For each row limits.py supplies four integer numerators on denominator $10^{12}$. At the stored positions the program verifies the strict reverse inequality with $d$ equal to the proposed lower endpoint plus $10^{-12}$. For an upper witness take $z=c$ with the same weights. All four squared distances lie strictly between $(1-d)^2$ and $(1+d)^2$ for $d$ equal to the proposed upper endpoint minus $10^{-12}$. These are integer comparisons after clearing denominators. By the reverse triangle inequality $e$ changes by at most the maximum point displacement, below $2\cdot10^{-120}$ in the exact correction. The bounds follow.
+\end{proof}
+
+\secname{Where to refit}
+
+A common sphere is only a necessary condition. Its upper bound says nothing about preserving the edges, avoiding intersections or continuing the flex. The lower bounds do apply on any lift of these fans at the repeated reference coordinates. An arbitrarily small adjustment there cannot finish the sheet. A direct next construction can introduce each shared tip at the start of a larger refit, or replace one of the existing faces of each pair.
+
+The assigned tree also omits some immediate neighbors of 130. For the anchored tangent the separate capped score
+\[
+ \sum_{i\sim130}\min\left(1,\left(\frac{|W_i|}{|W_{130}|}\right)^{1/4}\right)
+\]
+lies between $4.877812$ and $4.877814$ by integer eighth roots of squared speed ratios with correction allowances. This exceeds $7-\sqrt5$. The motion still depends heavily on the boundary. Of the 77 moving vertices, 64 lie on the rim and 60 of these move faster than the root. Vertex 2144 moves between 2,304 and 2,305 times as fast. Every moving interior vertex has speed below eight times the root speed. Summing the same capped terms over the entire support gives less than $75.63$, of which more than $62.80$ comes from the rim.
+
+The improved tree does not clear that separate comparison or change the conditional packing bound of Paper 18. The infinite realization in Theorem 2 still has boundary.
+% END BODY
+\end{document}

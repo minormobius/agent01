@@ -1,0 +1,7 @@
+Missing slots occur at 28 parents in the union
+Long chord 921 2210 1495 floor in 1e-8 186427293
+Long chord 1493 2223 1494 floor in 1e-8 184402857
+Long chord 1494 1493 2224 floor in 1e-8 179972498
+Shared apex [1493, 1494, 2223, 2224] shell radius error between 39191778 39191779 in 1e-8
+Individual chords floor in 1e-8 144332974 105701663
+Shared apex [2163, 2158, 2241, 2236] shell radius error between 12685993 12685994 in 1e-8

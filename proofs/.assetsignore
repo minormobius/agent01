@@ -172,3 +172,11 @@ seven/papers/p19/*.in
 seven/papers/p19/*.txt
 seven/papers/p19/*.md
 seven/papers/p19/*.json
+seven/papers/p20/*.py
+seven/papers/p20/*.js
+seven/papers/p20/*.mjs
+seven/papers/p20/*.css
+seven/papers/p20/*.in
+seven/papers/p20/*.txt
+seven/papers/p20/*.md
+seven/papers/p20/*.json

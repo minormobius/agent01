@@ -1,0 +1,25 @@
+V E F 2252 5357 3034 full stars 640 rims [25, 27, 96, 196, 1268]
+Consecutive pairs of fives 2 next rim incidences {3: 1500, 4: 53, 5: 2, 2: 1883}
+Predecessor counts {0: 49, 1: 193, 2: 866, 3: 1144} right inverse bound 1287482456589877574
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 4968180
+Normal margin, millionths 18890
+Gap above 21778 millionths and above 21778 for added pairs. Nearby pairs 25206 separations 47150
+W slot 573 live 77 live in disk 42 rows 188 free 43
+Marked rim 29 descendants 1551 moving by depth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Stationary levels [2, 5, 13, 34, 75, 109, 164, 253, 376, 520] first-ring upper bound in millionths 4877814
+Stationary balls at depths 4, 5 and 6 {4: [219, 133, 80, 47, 27, 7, 0, 5, 24, 43, 75, 126, 209, 127, 210, 211], 5: [81, 82, 48, 28, 14, 1, 2, 3, 4, 11, 23, 42, 73, 74], 6: [15, 16, 8, 17, 18, 9, 19, 20, 10, 21, 22]}
+Support by word Counter({(): 62, (43,): 6, (71,): 6, (-49,): 2, (-53,): 1})
+First-ring score, millionths 4877812 4877814
+Boundary and total scores, millionths (62801929, 62801933) (75629412, 75629420)
+64 active rim sites, 60 faster than root, 2144 between 2304 and 2305 times root speed
+Direction 1 levels [1, 2, 5, 13, 34, 89, 202, 189] missing at 22 parents
+Missing [site, incoming, slots] [[2166, 1524, [3]], [2167, 1525, [4]], [2168, 1525, [4]], [2161, 1525, [3]], [2163, 940, [5]], [2162, 1526, [3, 4]], [1528, 579, [3, 4, 5]], [1531, 356, [3, 4]], [944, 356, [4]], [1532, 581, [3, 4]], [1535, 582, [4]], [1536, 357, [5]], [947, 357, [3, 4]], [1538, 583, [4]], [949, 358, [3]], [917, 346, [3]], [918, 346, [4]], [1490, 565, [3, 4, 5]], [920, 347, [3]], [1493, 566, [5]], [921, 566, [4]], [1495, 567, [3, 4]]]
+Base support at level six [1965, 1966]
+Direction 1 returns (81, 47, 2) letters [42, -72] lengths 15 15
+Direction 1 states 637649 transitions 718074 no cancellation or support hit
+Direction -1 levels [1, 2, 5, 13, 34, 89, 202, 189] missing at 22 parents
+Missing [site, incoming, slots] [[1495, 567, [3, 4, 5]], [1494, 566, [5]], [920, 566, [3]], [1491, 565, [5]], [1490, 565, [3, 4, 5]], [917, 346, [4]], [949, 358, [4]], [1538, 583, [3]], [1537, 583, [5]], [947, 583, [3, 4]], [1535, 582, [3]], [1532, 581, [3, 4, 5]], [1531, 356, [3, 4]], [942, 580, [4]], [1528, 579, [3, 4]], [2164, 941, [5]], [2162, 941, [3]], [2158, 1526, [4]], [2161, 940, [3]], [2168, 1525, [3]], [2167, 1525, [3]], [2166, 1524, [4]]]
+Base support at level six [1965, 1966]
+Direction -1 returns (124, 43, 3) letters [-28, -11] lengths 12 13
+Direction -1 states 637966 transitions 718784 no cancellation or support hit
