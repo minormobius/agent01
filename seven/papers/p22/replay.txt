@@ -133,3 +133,40 @@ triple 20 circumradius exclusions, perturbation units of 1e-8 per point 120
 third second-order tests 22
 second second-order tests 20
 secondB second-order tests 20
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Order 1 quiet at depth 4 34
+Order -1 quiet at depth 4 34
+Sites checked against Theorem 4 6
+Active by ring [1, 5, 14, 22, 42]
+Active counts 1 5 14 22 66 176 462, extra fourth-ring changes 24, both orders quiet
+Exhausted unit centers on ring 3 by anchor count [4, 18, 0]
+Exhausted unit centers on ring 3 by anchor count [4, 18, 0]
+Exhausted unit centers on ring 4 by anchor count [48, 0, 18]
+Exhausted unit centers on ring 5 by anchor count [158, 0, 18]
+Order 1 quiet at depth 4 34
+Order -1 quiet at depth 4 34
+Sites checked against Theorem 4 6
+Active by ring [1, 5, 14, 22, 42]
+Four common placements, 284 pairwise changes, 333 quiet, marked block determinants above 0.02
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Order 1 quiet at depth 4 34
+Order -1 quiet at depth 4 34
+Sites checked against Theorem 4 6
+Active by ring [1, 5, 14, 22, 42]
+Active counts 1 5 14 22 66 176 462, extra fourth-ring changes 24, both orders quiet
+Ring five, path 1 error units of 1e-18 349344661313 reference distance below 0.0007
+Ring five, path 2 error units of 1e-18 349345273235 reference distance below 0.0007
+Ring five, path 3 error units of 1e-18 349342001261 reference distance below 0.0007
+Ring five, path 4 error units of 1e-18 349323944312 reference distance below 0.0007
+Ring five, path 5 error units of 1e-18 349362711315 reference distance below 0.0007
+Ring five, path 6 error units of 1e-18 349336257900 reference distance below 0.0007
+Ring five, path 7 error units of 1e-18 349327742560 reference distance below 0.0007
+Ring five, path 8 error units of 1e-18 349304939782 reference distance below 0.0007
+Ring five, path 9 error units of 1e-18 349398305201 reference distance below 0.0007
+64 separated midpoints, nine lifts, separation above 0.003

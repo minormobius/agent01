@@ -8,6 +8,12 @@
 * On a separately fitted complete disk with 85 sites and 112 triangles, the seven pins stay fixed throughout an analytic motion. Exactly 1, 5, 14 and 22 sites on the successive rings change position between endpoints. The other 36 unpinned sites move and return to their starting positions. Disjoint simplices in each placement keep separation above 0.03. In Figure 1 choose the wide sweep and compare 931, R60 and 576.
 * The short sweep in Figure 1 attains 14 returns while holding 29 sites fixed and retaining clearance above 0.03. Two limiting fits also admit arbitrarily short sweeps with 29 pins and second-order excursions at the remaining 14 quiet sites. Theorem 5 proves 14 is the minimum for these families. The lower bound also holds at the endpoints of Figure 1. The wide sweep uses 36 returns. At these limiting positions and at the endpoints of Figure 1, keeping all 43 quiet sites fixed would lock the root. The fits lose the one-sided condition for separating nearby copies. The literal five-rule flex and the infinite sheet remain open.
 
+## Through five rings
+
+[Explore the extension](https://proofs.mino.mobi/seven/explore/#five). Sections 12 and 13 retain the Section 9 disk and all nine paths. Starting on ring three, every outward neighbor of a changing site changes. The counts on rings four and five are 66 and 176. These are necessary for the respective inner placements. The resulting five-ring quartet forces 462 changes on ring six. We have no sixth ring for this quartet.
+
+The grid in collar.json supplies the four marked placements. The script collar.py checks the order, the unit-center exclusions, the marked corrections and the rounded viewer data. The script carry.py checks the entire interval for all nine paths. Review the indicator of the quiet children in the shared case, the uniqueness ball at the marks and the coefficient bounds shared across all nine predictors.
+
 ## Three poses
 
 Section 7 adds a new local result to the same paper. The data in `second.json` solve the equations through second order. The obstruction now occurs in the cubic term. An implicit-function reduction and three applications of Rolle’s theorem give a sharp local maximum of three distinct configurations of the 34-site core for fixed quiet positions. The 29-pin correction gives small analytic motions returning the quiet sites twice with excursions of order at most three. The separate data in `triple.json` specify three exact placements, with no connecting motion claimed for that finite example.
@@ -52,14 +58,14 @@ cd seven/papers/p21
 python3 -S verify21.py > replay.log
 diff -u replay.txt replay.log
 cd ../p22
-for script in verify22 arc minimum triple quartet sweep supports nine fourth; do
+for script in verify22 arc minimum triple quartet sweep supports nine fourth collar carry; do
   python3 -S "$script.py"
 done > replay.log
 diff -u replay.txt replay.log
 python3 -S view.py --check
 ```
 
-The first replay verifies the inherited finite frame. The nine Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
+The first replay verifies the inherited finite frame. The eleven Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
 
 In the full research checkout, `node build.mjs --check` compares the HTML with the source and `python3 -S package.py --check` compares the archive with the input files.
 
