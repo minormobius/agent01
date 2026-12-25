@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seven · Lattice Lab</title>
+<meta name="description" content="Generate a periodic base and see how far a sheet of seven equilateral triangles at each vertex grows in 3D.">
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><img src="./mark.svg" width="34" height="34" alt="">Seven <em></em><span>Lattice Lab</span></div>
+ <nav>
+ <a class="flexlink" href="./stars.html" title="Disk 1094 star browser" aria-label="Disk 1094 star browser"><i data-i="network"></i><span>Disk 1094</span></a>
+ <a class="flexlink" href="./crystals.html" title="Crystal builder" aria-label="Crystal builder"><i data-i="cube"></i><span>Crystals</span></a>
+ <a class="flexlink" href="./flex.html" title="Explore the four flex paths" aria-label="Flex paths"><i data-i="grow"></i><span>Flex paths</span></a>
+ <button class="tint" id="archive" title="Scan archive" aria-label="Scan archive"><i data-i="archive"></i><span>Scan archive</span></button>
+ <button class="quiet" id="guide" title="How it works" aria-label="How it works"><i data-i="guide"></i><span>How it works</span></button>
+ <button class="quiet" id="saved" title="Saved trials" aria-label="Saved trials"><i data-i="save"></i><span>Saved</span><small>0</small></button>
+ <button class="line" id="export" title="Export trial" aria-label="Export trial"><i data-i="download"></i><span>Export</span></button>
+ </nav>
+</header>
+<main>
+<section class="work">
+ <div id="stage">
+  <div class="viewbar">
+   <div class="group" id="modes" role="group" aria-label="Display">
+    <button data-mode="sheet" aria-pressed="true"><i data-i="sheet"></i>Sheet</button>
+    <button data-mode="cell" aria-pressed="false"><i data-i="cube"></i>Base cell</button>
+    <button data-mode="lattice" aria-pressed="false"><i data-i="network"></i>Lattice</button>
+   </div>
+   <div class="tools">
+    <button id="ghost" title="Nearby lattice sites" aria-label="Nearby lattice sites" aria-pressed="true"><i data-i="network"></i></button>
+    <button id="spin" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false"><i data-i="spin"></i></button>
+    <button id="fit" title="Reset view" aria-label="Reset view"><i data-i="fit"></i></button>
+    <button id="expand" title="Expand viewer" aria-label="Expand viewer" aria-pressed="false"><i data-i="expand"></i></button>
+   </div>
+  </div>
+  <canvas id="model" tabindex="0" aria-label="Rotatable 3D surface. Drag to rotate, use the wheel or plus and minus to zoom, use the arrow keys to turn."></canvas>
+  <canvas id="axes" width="180" height="180" aria-hidden="true"></canvas>
+  <div class="zoom"><button id="plus" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button><button id="minus" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button></div>
+  <div id="playback">
+   <button id="play" aria-label="Replay growth" title="Replay growth"><i data-i="play"></i></button>
+   <button id="prev" aria-label="Previous full fan" title="Previous full fan"><i data-i="prev"></i></button>
+   <div class="timeline"><input type="range" id="time" min="1" max="203" value="203" aria-label="Faces shown"><button id="rmark" hidden aria-label="Jump to the first base return"></button></div>
+   <button id="next" aria-label="Next full fan" title="Next full fan"><i data-i="next"></i></button>
+   <span id="frame">203 / 203</span>
+  </div>
+  <div id="basebar" hidden><div id="basecaption"></div><button class="line" id="lockmap" aria-pressed="false" hidden>Locks</button><button class="line" id="trace" aria-pressed="false" title="Follow one locked chain over 12 edges" hidden>Trace</button><button id="tile" class="line" aria-pressed="false">Tile 2 × 2</button></div>
+  <div id="legend" hidden><span class="amber">Locked</span><span class="aqua">No lock found</span><span class="empty">Empty</span></div>
+  <div id="busy" hidden role="status">Solving cell…</div>
+  <div id="warning" hidden></div>
+ </div>
+ <section class="history">
+  <div class="row"><button id="trials" title="View all trials"><h2>Trials</h2><small>0</small><i data-i="chevron"></i></button>
+   <div class="scanbox"><span id="scanprogress" role="status"></span><button id="scan" class="tint"><i data-i="scan"></i>Scan 24 seeds</button></div>
+  </div>
+  <div id="strip"></div>
+ </section>
+</section>
+<aside>
+ <section class="controls">
+  <div class="row"><h2>Generator</h2><button class="quiet" id="random" title="Generate a new repeat and seed"><i data-i="shuffle"></i>Randomize</button></div>
+  <div class="two">
+   <label for="type">Stacking pattern</label><label for="seed">Seed</label>
+   <div class="select"><select id="type"><option value="0">Mixed stack</option><option value="1">Hexagonal</option><option value="2">Cubic</option><option value="3">Long hexagonal</option><option value="4">Split stack</option><option value="5">Custom</option></select><i data-i="chevron"></i></div>
+   <div id="seedbox"><input type="number" min="0" max="999999" id="seed" inputmode="numeric" aria-label="Seed"><button id="dice" title="New seed" aria-label="New seed"><i data-i="dice"></i></button></div>
+  </div>
+  <div class="row"><label for="word">Layer sequence</label><button id="edit" title="Edit repeating cell"><i data-i="edit"></i>Edit</button></div>
+  <div id="sequence"></div>
+  <p id="archivenote" hidden></p>
+  <div id="custom" hidden>
+   <input id="word" type="text" spellcheck="false" maxlength="12" autocomplete="off" placeholder="ABCACB" aria-label="Layer sequence">
+   <div class="dims"><label>Width<input id="a" type="number" min="1" max="18"></label><label>Depth<input id="b" type="number" min="1" max="18"></label><label>Shift<input id="skew" type="number" min="0" max="17"></label></div>
+   <p>Use 2–12 letters from A, B, C. Neighbors must differ across the wrap. Use sides up to 6 or area up to 18.</p>
+  </div>
+  <div class="row"><label for="spread">Fold variation</label><output for="spread" id="angle"></output></div>
+  <input id="spread" aria-label="Fold variation in degrees" type="range" min="0" max="90" value="32">
+  <p id="error" hidden role="alert"></p>
+  <button class="primary" id="go"><i data-i="grow"></i>Generate &amp; grow</button>
+ </section>
+ <section class="report">
+  <div class="row">
+   <h2>Trial <span id="id"></span></h2><button id="pin" aria-label="Save trial" title="Save trial" aria-pressed="false"><i data-i="save"></i></button>
+  </div>
+  <div class="numbers">
+   <div><strong id="faces">–</strong><label>Triangles</label></div>
+   <div><strong id="stars">–</strong><label>Full stars</label></div>
+   <div><strong id="rings">–</strong><label>Rings</label></div>
+  </div>
+  <div class="stop" id="stopbox"><i data-i="stop"></i><span id="stop"></span><button id="inspect">Inspect</button></div>
+  <div id="facts"></div>
+  <button id="breakTest" class="tint" hidden>Test a chain break</button><button id="detail">View diagnostics <i data-i="info"></i></button>
+ </section>
+</aside>
+</main>
+<dialog id="panel"><div class="row dialogtop"><h2 id="dtitle"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<script type="module" src="./app.mjs"></script>
+</body></html>

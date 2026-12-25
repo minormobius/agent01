@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Explorers · Seven around</title>
+<meta name="description" content="Rotate the folded sheet, play both three-ring motions and track a single vertex. Browse every experiment in the seven-triangle search.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="fetch" href="tracks.json" crossorigin>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="34" height="34" alt="">Seven around</a>
+ <a href="#library" class="browse"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>All explorers</a>
+ <a class="read" href="../papers/p22/paper.html">Paper 22</a>
+</nav></header>
+<main class="wrap">
+<div class="intro" id="motion">
+ <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Motion on three rings</h1></div>
+ <div class="choice" role="group" aria-label="Choose a disk">
+  <button id="wide" aria-pressed="true">Wide sweep</button>
+  <button id="triple" aria-pressed="false">Three poses</button>
+  <button id="short" aria-pressed="false">Short sweep</button>
+ </div>
+</div>
+<div class="work">
+<section class="sheet" aria-label="Folding motion">
+ <div id="stage">
+  <canvas id="mesh" tabindex="0" aria-label="85 vertices and 112 unit triangles. Drag or use the arrow keys to rotate. Tap a vertex to select it."></canvas>
+  <span class="hud">85 vertices &nbsp;·&nbsp; 112 faces</span>
+  <button id="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button>
+  <div class="stageFoot">
+   <span>Drag to rotate · Tap a vertex</span>
+   <button id="dots" aria-pressed="false">All points</button>
+  </div>
+  <p id="status" role="status">Loading both motions…</p>
+ </div>
+ <div id="poses" hidden role="group" aria-label="Three separate unit placements">
+  <button data-pose="0">Pose A</button><button data-pose="1">Pose B</button><button data-pose="2">Pose C</button>
+ </div>
+ <div class="playback">
+  <button id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 3L17 10 5 17Z"/></svg><span>Play</span></button>
+  <input type="range" min="0" max="80" step="1" value="0" id="scrub" aria-label="Sweep position">
+  <output id="percent" for="scrub">0%</output>
+ </div>
+ <div class="legend"><span class="pin" id="pinned">7 fixed</span><span class="return" id="back">36 return</span><span class="move">42 displaced</span></div>
+</section>
+<section class="inspect" aria-label="Vertex inspector">
+ <div class="topline"><h2>Track a vertex</h2><div class="select"><select id="vertex" aria-label="Choose any vertex"></select></div></div>
+ <div class="examples" role="group" aria-label="Examples">
+  <button class="move" id="far" data-v="9">931</button><button class="return" data-v="60">R60</button>
+  <button class="pin" data-v="43">576</button><button data-v="0">Root</button>
+ </div>
+ <div class="reading">
+  <span id="metric">Distance from start</span>
+  <strong id="value">0.0000000</strong>
+  <svg id="plot" viewBox="0 0 330 106" role="img" aria-label="Distance from start by sweep position">
+   <path class="grid" d="M7 6H323M7 52H323M7 98H323M165 6V98"/>
+   <path id="fill"/><path id="curve"/><path id="needle"/><circle id="dot" r="5" cy="98" cx="7"/>
+  </svg>
+  <div class="ticks"><button data-time="0">Start</button><button data-time="40">Middle</button><button data-time="80">End</button></div>
+ </div>
+ <p id="explain"></p>
+ <p class="fine">Unit edge length. The graph rescales for each vertex. Markers show through folds.</p>
+</section>
+</div>
+<div class="note"><div><strong id="claim">The same 42 vertices change position in both sweeps.</strong>
+<p id="context">The seven pins stay fixed throughout. The other 36 quiet vertices return exactly. The three rings keep more than 0.03 units of clearance.</p></div>
+<a href="../papers/p22/paper.html#result5">Read the proof</a></div>
+<details id="forever">
+ <summary>What would prove that the sheet goes on forever?</summary>
+ <div>
+ <p><strong>The goal.</strong> Place the full triangular tiling with seven faces at every vertex into three dimensions. All edges must have length one, and distinct parts may meet only as prescribed by the tiling.</p>
+ <p><strong>The missing construction.</strong> Find complete disks of arbitrarily large radius. For each fixed inner radius, give a positive lower bound on the distance between disjoint simplices in that inner disk that survives every later refit. The bound may get smaller as the radius grows.</p>
+ <p><strong>Why that would suffice.</strong> Hold one triangle still. Each vertex stays within its graph distance of the root. Successively take subsequences converging on each larger disk, then take a diagonal subsequence. Unit edges and each fixed inner separation bound survive in the limit. Any two simplices lie in some finite disk.</p>
+ <p><strong>Where the experiments fit.</strong> The <a href="../frame/complete.html">six-ring frames</a> test growth. The <a href="../papers/p21/paper.html#candidate">five rules</a> prescribe which sites change. The <a href="../papers/p22/paper.html#s7">three-pose result</a> limits a local motion. A static construction could succeed even if its disks are rigid.</p>
+ </div>
+</details>
+<section id="library">
+ <div class="libhead"><h2>All explorers <span id="total"></span></h2>
+ <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search by name or paper" aria-label="Search explorers"></label></div>
+ <nav id="filters" aria-label="Filter explorers"></nav>
+ <div id="results"></div><p id="none" hidden>No matches. <button id="clear">Clear search</button></p>
+ <noscript><p><a href="../papers/p22/paper.html">Read the paper</a>. Enable JavaScript to use the explorers.</p></noscript>
+</section>
+<footer><a href="../">Seven around</a><span>Research drafts · The infinite 3D sheet remains open.</span></footer>
+</main>
+<script type="module" src="library.js"></script>
+<script type="module" src="motion.js"></script>
+</body></html>

@@ -49,3 +49,16 @@ arc 1 240 full column tests, 0 quadratic obstructions
 short -1 240 full column tests, 0 quadratic obstructions
 short 1 240 full column tests, 0 quadratic obstructions
 At least 14 extra movers required in all six placements.
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Gap above 49000 millionths and above 49000 for added pairs. Nearby pairs 657 separations 1504
+second 458 independent rows, gap above 0.049, 29 pins, cubic obstruction at column 204
+Gap above 59000 millionths and above 59000 for added pairs. Nearby pairs 658 separations 1505
+secondB 458 independent rows at scaled threshold, gap above 0.059
+Gap above 36000 millionths and above 36000 for added pairs. Nearby pairs 646 separations 1493
+Gap above 36000 millionths and above 36000 for added pairs. Nearby pairs 646 separations 1493
+Gap above 36000 millionths and above 36000 for added pairs. Nearby pairs 647 separations 1494
+triple 458 independent rows, three isolated cores, gap above 0.036 at each pose
+All pairs differ on 42 sites, first to third displacement above 0.0035 at the root and 0.149 at local 68.

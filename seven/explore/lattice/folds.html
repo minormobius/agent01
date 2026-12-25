@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fold test · Seven</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./stars.css">
+<link rel="stylesheet" href="./folds.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="./index.html"><img src="./mark.svg" width="32" height="32" alt="">Seven <span>Lattice Lab</span></a>
+ <nav><a href="./index.html">Generator</a><a href="./separation.html">Growth</a><a href="./stars.html">Disk 1094</a><strong>Fold test</strong></nav>
+</header>
+<main>
+ <div class="heading">
+  <div><div class="kicker">SEVEN TRIANGLES IN 3D</div><h1>The fold test</h1></div>
+  <div class="datasets">
+   <button id="special">Escape star</button>
+   <button id="disk">Disk 1094</button>
+   <select id="vertex" aria-label="Choose a vertex in disk 1094"></select>
+  </div>
+ </div>
+ <p id="intro">This seven-star defeats the old test. Move the gold dot to change the direction of motion and watch the two sums.</p>
+ <div class="explore">
+  <div class="visual">
+   <div class="stage">
+    <div class="tools">
+     <div class="choice"><button id="orbit">Orbit</button><button id="face">Along motion</button></div>
+     <div class="choice"><button id="less" aria-label="Zoom out"><i data-i="minus"></i></button><button id="more" aria-label="Zoom in"><i data-i="plus"></i></button><button id="reset" aria-label="Fit view"><i data-i="fit"></i></button></div>
+    </div>
+    <canvas id="model" aria-label="3D star. Drag to rotate the model or use the arrow keys." tabindex="0"></canvas>
+    <canvas id="axes" width="180" height="180" aria-hidden="true"></canvas>
+    <div class="caption"><div id="legend"><span style="--tint:#ffc183">Motion</span><span style="--tint:#73efe5">Selected spoke</span></div><span id="size">Drag to orbit</span></div>
+   </div>
+   <div class="spokes">
+    <div class="spread"><strong>Seven spokes</strong><span id="edgeInfo"></span></div>
+    <div id="spokeButtons" role="group" aria-label="Select a spoke"></div>
+    <div id="terms"></div>
+   </div>
+  </div>
+  <aside>
+   <div class="spread"><h2>Allowed motion</h2><button id="restore">Restore</button></div>
+   <p>Every point inside the polygon moves to the positive side of all seven faces. Its edges allow tangency.</p>
+   <canvas id="pad" tabindex="0" aria-label="Direction polygon. Move the gold dot by touch, click or arrow keys."></canvas>
+   <div class="padfoot"><span id="key"></span><span id="passed"></span></div>
+   <div class="results">
+    <div><label>Old sum</label><output id="old"></output></div>
+    <div><label>New sum</label><output id="new"></output></div>
+   </div>
+   <p id="message" aria-live="polite"></p>
+   <div class="spread"><button id="center">Center dot</button><button id="example">Escape direction</button></div>
+  </aside>
+ </div>
+ <section class="finding">
+  <div><div class="kicker">PROOF DRAFT</div><h2>Why a repeating pattern gets stuck</h2>
+   <p>Each spoke contributes a signed amount. The two ends of an edge cancel when the motion preserves its length to first order. Yet every simple seven-star with a nonzero motion to one side has a positive new sum.</p>
+   <p>On a finite repeat there is nowhere for that excess to go. The draft extends this argument to an infinite sheet whose signed folds stay sufficiently close to one fixed periodic pattern with simple stars. The allowed tolerance depends on the pattern.</p>
+   <p>The general 3D problem is still open. Aperiodic folds and limits where stars collapse remain candidates.</p>
+  </div>
+  <div class="equation">
+   <div class="spread"><span>Exponent</span><strong>19 / 12</strong></div>
+   <div class="spread"><span>Lower bound for unit motion</span><strong>0.007</strong></div>
+   <div class="spread"><span>Verified parameter boxes</span><strong>184,238</strong></div>
+   <div><a href="./folds.pdf">Read the proof draft</a><br><a href="./folds.zip" download>Download source and checks</a></div>
+  </div>
+ </section>
+ <details><summary>What the two sums mean</summary>
+  <p>For each unit spoke, take its dot product h with the chosen unit motion. The old rule multiplies h by a weight from the 1094 study. The new rule multiplies sign(h) × |h|<sup>19/12</sup> by the negative signed fold angle in radians. The two scales differ. Compare their signs.</p>
+  <p>The polygon is a planar slice of the cone cut out by the seven face normals. The highlighted wedge contains motions where the old sum goes negative. The new lower bound comes from an integer interval proof covering every possible equilateral sector. The numerical readouts here illustrate that proof.</p>
+  <p>A simple star has a spherical link with no crossings or repeated points apart from closing the loop. The direction controls test one star locally. An admissible direction here does not guarantee that neighboring stars can move compatibly.</p>
+ </details>
+ <footer><a href="./stars.html">Compare periodic matches</a><a href="./separation.html">See the 1094 sheets</a><a href="./folds.pdf">Proof PDF</a></footer>
+ <output id="error" hidden></output>
+</main>
+<script type="module" src="./folds.mjs"></script>
+</body>
+</html>

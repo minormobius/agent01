@@ -1,0 +1,39 @@
+@import url(./lab-nav.css);
+body,p{font-size:1rem}
+label,.controls>div>span,.metrics div,.choice button,#sites button,summary,#save,.shortcuts button{font-size:.875rem}
+p{line-height:1.45}
+.kicker,.note{font-size:.75rem}
+#profile{gap:1px;margin-top:12px}
+#profile b{min-width:0}
+#profile b.selected{box-shadow:0 0 0 1px var(--gold);z-index:1}
+#sample{margin:3px 0}
+.controls{display:grid;grid-template-columns:minmax(100px,1fr) minmax(84px,.7fr) auto minmax(130px,1.5fr);gap:16px;margin-top:12px;align-items:end}
+.controls>div>span{color:#bac2d5}
+.controls .choice{margin-top:6px;height:38px}
+.controls .choice button{height:30px}
+#slide{height:38px;margin-top:6px}
+#offset,#name{color:var(--cyan)}
+#restore,#mix,details a{color:var(--accent);font-size:.875rem}
+#depth{display:inline-block;width:65px;margin:0 0 0 7px}
+#family{margin-bottom:8px}
+aside>section,.intro{padding-block:16px}
+.metrics{margin-bottom:12px}
+details+details{margin-top:14px}
+details a{display:block;margin-top:10px;text-decoration:underline}
+select{appearance:none;background:#202432 url("data:image/svg+xml,%3Csvg width='14' height='9' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 6 6 6-6' stroke='%23b8bfd6' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center no-repeat;padding-right:28px}
+@media(max-width:1050px){.controls{gap:9px}.timeline{padding-inline:14px}}
+@media(max-width:600px){
+ .controls{grid-template-columns:1fr 1fr;gap:7px 16px}
+ .workspace{min-height:640px;height:89svh}
+ #profile{margin-top:8px}
+ #mesh{max-width:142px}
+ #value,#restore,.note{font-size:.75rem}
+ #restore{padding-inline:0}
+ .controls .choice button{flex:1}
+}
+.discovery{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;color:var(--cyan);margin-top:14px;font-weight:570}
+.discovery:hover{text-decoration:underline}
+#clear{color:var(--accent)}
+.shortcuts button[aria-pressed=true]{background:#37335a;border-color:#958bdd;color:white}
+@media(max-width:360px){.tools{left:6px;right:6px}.choice button{font-size:12px;padding-inline:4px}.playback{gap:0}.legend{gap:5px;left:7px;font-size:10px}}
+@media(min-width:821px) and (max-width:880px){.controls{grid-template-columns:1fr 1fr}}

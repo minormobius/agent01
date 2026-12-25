@@ -43,3 +43,5 @@
 .paths button{flex:1}
 #dist{font-size:17px}
 @media(max-width:400px){#dist{font-size:14px}.track div{max-width:50%}#site{max-width:100%}}
+
+.explore-links{font:600 1rem/1.8 var(--sans)}.explore-links a{color:#006965}#paper math:not([display=block]){max-width:100%;overflow:auto}

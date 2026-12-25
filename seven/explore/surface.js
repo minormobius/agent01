@@ -1,0 +1,68 @@
+// Paper 3 rasterizer with a fixed camera bound for the Paper 22 motions.
+const sub=(a,b)=>a.map((x,i)=>x-b[i])
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+const unit=a=>a.map(x=>x/Math.hypot(...a))
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+function project(s,view,w,h){
+ const ct=Math.cos(view.theta),st=Math.sin(view.theta),cp=Math.cos(view.phi),sp=Math.sin(view.phi)
+ function turn(p){
+  const [x,y,z]=sub(p,s.center),f=st*x+ct*y
+  return [ct*x-st*y,sp*f-cp*z,cp*f+sp*z]
+ }
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
+ const rotated=s.P.map(turn)
+ for(const [x,y] of s.u?[...rotated,turn(s.u)]:s.stable.map(turn)){
+  left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)
+ }
+ const scale=view.zoom*Math.min(.89*w/(right-left+.03),.893*h/(bottom-top+.03))
+ const place=([x,y,z])=>[w/2+scale*(x-(left+right)/2)+w*view.dx,h/2+scale*(y-(top+bottom)/2)+h*view.dy,scale*z]
+ return {p:rotated.map(place),tip:s.u?place(turn(s.u)):null,scale}
+}
+function shade(s,i,a,b,c,scale,hit){
+ const [x,y,z]=unit(cross(sub(b,a),sub(c,a))),sign=Math.sign(z)
+ const diffuse=sign*(-.42*x-.61*y+.63*z)
+ const shine=Math.max(0,sign*(-.28*x-.38*y+.88*z))**8
+ const depth=clamp((a[2]+b[2]+c[2])/(3*scale),-3.5,3.5)
+ const gain=.74+.33*diffuse+.048*depth
+ const rgb=s.colors[i]
+ return rgb.map(k=>clamp(k*gain+shine*52+6,0,255))
+}
+export function draw(canvas,s,view,hit,quick=false){
+ const W=canvas.clientWidth,H=canvas.clientHeight
+ if(!W||!H)return
+ const px=Math.min(quick?.95:Math.max(1.8,window.devicePixelRatio),Math.sqrt((quick?750000:4100000)/(W*H)))
+ const w=Math.round(W*px),h=Math.round(H*px)
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const ctx=canvas.getContext('2d'),image=ctx.createImageData(w,h),out=image.data
+ const zbuf=new Float32Array(w*h).fill(-Infinity),faces=new Int32Array(w*h).fill(-1)
+ const {p,tip,scale}=project(s,view,w,h)
+ const line=quick?.48:clamp(.44+scale/px*.007,.55,1.1)
+ for(let i=0;i<s.T.length;i++){
+  const [a,b,c]=s.T[i].map(v=>p[v])
+  const [bx,by,bz]=sub(b,a),[cx,cy,cz]=sub(c,a)
+  const det=bx*cy-by*cx
+  if(Math.abs(det)<1e-7)continue
+  const [red,green,blue]=shade(s,i,a,b,c,scale,hit)
+  const x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],c[0])))
+  const y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])))
+  const alt=Math.abs(det)/px,ha=alt/Math.hypot(cx-bx,cy-by),hb=alt/Math.hypot(cx,cy),hc=alt/Math.hypot(bx,by)
+  const dx=cy/det,dy=-by/det
+  for(let y=y0;y<=y1;y++){
+   const xx=x0+.5-a[0],yy=y+.5-a[1]
+   let B=(xx*cy-yy*cx)/det,C=(yy*bx-xx*by)/det
+   for(let x=x0,k=y*w+x;x<=x1;x++,k++,B+=dx,C+=dy){
+    const A=1-B-C
+    if(A<0||B<0||C<0)continue
+    const z=a[2]+B*bz+C*cz
+    if(z<zbuf[k])continue
+    faces[k]=i;zbuf[k]=z
+    const q=k*4,d=Math.min(A*ha,B*hb,C*hc)
+    const border=clamp((line-d)*1.5,0,.84)
+    const value=(1-border)*(.96+.13*B-.05*C-.095*Math.max(0,1-d/6))
+    out[q]=red*value+border*243;out[q+1]=green*value+border*236;out[q+2]=blue*value+border*210;out[q+3]=255
+   }
+  }
+ }
+ ctx.putImageData(image,0,0)
+ return {p,px,w,h,faces,scale}
+}

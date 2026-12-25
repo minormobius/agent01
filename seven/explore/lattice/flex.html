@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flex paths · Seven</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./flex.css">
+<link rel="stylesheet" href="./lab-nav.css">
+</head>
+<body>
+<header>
+ <a class="wordmark" href="./index.html"><img src="./mark.svg" alt="" width="30" height="30">Seven <span>Lattice Lab</span></a>
+ <nav><a href="./index.html">Generator</a><a href="./pairs.html">Paired cells</a><strong>Flex paths</strong><a href="./crystals.html">Crystals</a></nav>
+</header>
+<main>
+ <section class="workspace">
+  <div class="viewport">
+   <canvas id="model" tabindex="0" aria-label="3D triangle surface. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+   <div class="tools">
+    <div class="choice"><button id="base" aria-pressed="true">Periodic base</button><button id="sheet" aria-pressed="false">Grown sheet</button></div>
+    <div class="choice"><button id="less" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button><button id="more" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button><button id="reset" aria-label="Reset camera" title="Reset camera"><i data-i="fit"></i></button></div>
+   </div>
+   <div class="legend"><span id="key"><em></em> Locked center</span><span id="mesh"></span></div>
+   <canvas width="180" height="180" id="axes" aria-hidden="true"></canvas>
+  </div>
+  <div class="timeline" id="alternate" hidden>
+   <div class="spread"><h2>Alternate hinges</h2><button id="normal">Back to paths</button></div>
+   <div class="params">
+    <label>Even layers <output id="angA"></output><input id="even" type="range" min="0" max="1000" value="0"></label>
+    <label>Odd layers <output id="angB"></output><input id="odd" type="range" min="0" max="1000" value="1000"></label>
+   </div>
+   <div class="spread note"><span>All pairs in this range stay embedded.</span><button id="swap">Swap angles</button></div>
+  </div>
+  <div class="timeline" id="standard">
+   <div class="spread"><div class="paths" role="group" aria-label="Path through crossing"><button data-path="0">Hinge</button><button data-path="1">Path 1</button><button data-path="2">Path 2</button><button data-path="3">Path 3</button></div><output id="value"></output></div>
+   <div class="rail">
+    <div class="playback"><button id="prev" aria-label="Previous sample"><i data-i="prev"></i></button><button id="play" aria-label="Play samples"><i data-i="play"></i></button><button id="next" aria-label="Next sample"><i data-i="next"></i></button></div>
+    <div class="track"><div id="profile" aria-hidden="true"></div><input type="range" id="sample" aria-label="Sample along selected path" min="0"></div>
+   </div>
+   <div class="spread note"><span>Bar height shows locked centers</span><button id="cross">Jump to crossing</button></div>
+  </div>
+ </section>
+ <aside>
+  <div class="intro">
+   <div class="kicker">TRIAL #31296 &nbsp; / &nbsp; 3D</div>
+   <h1>Four paths, one crossing</h1>
+   <p>A hinge reaches a special angle at 15.793°. Three more ways to flex open there. Follow the same 12 sites as the repeat changes shape.</p>
+   <div class="shortcuts"><button id="few">Fewest locks</button><button id="best">Longest run</button><button id="start">Original</button><button id="mix">Alternate hinges</button></div>
+  </div>
+  <section>
+   <div class="metrics">
+    <div><span>Locked centers</span><strong id="count"></strong></div>
+    <div><span id="metric">Best of 72 runs</span><strong id="largest"></strong></div>
+   </div>
+   <div class="spread"><h2>Starting site</h2><span id="which"></span></div>
+   <div id="sites" role="group" aria-label="Choose an initial wheel"></div>
+   <p id="why"></p>
+  </section>
+  <section>
+   <div class="spread"><h2>Grow a sheet</h2><button id="replay">Replay best</button></div>
+   <div class="params">
+    <label>Fold variation<select id="spread"><option>16°</option><option>25°</option><option selected>32°</option><option>40°</option><option>55°</option><option>75°</option></select></label>
+    <label>Seed<input id="seed" type="number" value="31296" min="0" max="999999" step="1"></label>
+   </div>
+   <button class="primary" id="grow"><i data-i="grow"></i>Grow from this site</button>
+   <p id="out" role="status"></p>
+   <div id="scrubber" hidden><label for="fan">Complete fans <output id="fanNumber"></output></label><input type="range" id="fan" min="0" value="0"></div>
+  </section>
+  <section class="below">
+   <details><summary>What’s proved</summary>
+    <p>The fixed 12-site repeat has exactly four local flex paths through the crossing, up to rigid motion. Each of the 155 sampled bases has an embedded exact unit-edge realization. The three new paths are traced numerically between checked samples. The original hinge has a lock at every angle.</p>
+    <p>Amber marks a wheel with a force certificate against separating two sufficiently close copies. A clear wheel excludes this particular certificate. This test covers more weights than the archive filter. All samples still have at least four locked centers.</p>
+    <p>In Alternate hinges, even and odd refer to integer levels across the six moving edges. Every level can independently choose any angle from 0° to arccos(1/3). Only the four guaranteed locks per twelve sites are marked here. The starting sites use one set of representatives. Swap angles to inspect the other set.</p>
+    <p>Growth explores the simply connected sheet. Each trial varies folds, then checks lengths and collisions numerically. The 72 runs per shape use all 12 starts and six seed and variation pairs. The infinite problem remains open. These results await independent review.</p>
+   </details>
+   <button id="save"><i data-i="download"></i>Export current geometry</button>
+  </section>
+ </aside>
+</main>
+<script type="module" src="./flex.mjs"></script>
+</body></html>

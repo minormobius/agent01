@@ -169,6 +169,8 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
   .top { flex: 1 1 auto; }
   .panel { flex: 0 0 min(52%, 22rem); border-top: none; border-left: 1px solid var(--rule); }
 }
+.explorers{background:var(--accent);color:var(--bg);font-weight:600;border-radius:5px;padding:.46rem .62rem;text-decoration:none}
+@media(max-width:545px){.head .preprint:not(.explorers){display:none}.head{gap:.4rem}.explorers{padding:.55rem .65rem}.head .crumb{font-size:.6rem}}
 </style>
 </head>
 <body>
@@ -179,6 +181,7 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
       <a class="crumb" href="https://math.mino.mobi/">← math</a>
       <h1>seven around</h1>
       <span class="tagline">7 triangles at every corner</span>
+      <a class="preprint explorers" href="explore/">Explorers</a>
       <a class="preprint" href="frame/">3D frame</a>
       <a class="preprint" href="papers/p2/paper.html">3D preprint ↗</a>
     </div>
@@ -333,6 +336,8 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
       </div>
 
       <div class="pane prose" id="pane-about">
+        <h2>Explorers</h2>
+        <p><a href="explore/">Play the two third-ring motions</a>, compare the 14 and 36 returning vertices, or <a href="explore/#library">browse the full collection</a> of frames, growth experiments and paper figures.</p>
         <h2>The question</h2>
         <p>Robert Fathauer <a href="https://bsky.app/profile/robertfathauer.bsky.social/post/3n4xfeiq5x225">posted a viewer</a> for a simple game: join equilateral triangles edge to edge with seven at every corner, and never let one pass through another. In the replies he was asked whether it can go on forever. His guess was no, because large pieces curl over onto themselves.</p>
 
@@ -396,7 +401,7 @@ table.facts td:first-child, table.facts th:first-child { text-align: left; color
 
         <p><a href="papers/p21/paper.html">Shared tips and the growth of a moving set</a> closes five more stars, reaching 205 of 233 sixth-level sites in both orders. <a href="papers/p21/paper.html#figure">Rotate the repaired stars</a> or <a href="papers/p21/paper.html#pattern">step through the infinite graph pattern</a>. Three rules attain the sharp growth rate for a set with five active neighbors per site. <a href="papers/p21/paper.html#s5">The anchor edges rule out that motion in space</a>. A continuous 3D flex needs a growth rate of at least 1.775 per ring. <a href="papers/p21/paper.html#candidate">Try the five replacement rules</a> that avoid this obstruction.</p>
 
-        <p><a href="papers/p22/paper.html">Seven fixed sites and a returning third ring</a> keeps seven sites still on <a href="papers/p22/paper.html#s2">the original frame</a>. On a separately fitted disk, <a href="papers/p22/paper.html#figure">watch 36 vertices move and return</a> while exactly the 42 five-rule sites change position between the endpoints. Two families of shorter motions need <a href="papers/p22/paper.html#result5">exactly 14 returns</a>.</p>
+        <p><a href="papers/p22/paper.html">Seven fixed sites and a returning third ring</a> keeps seven sites still on <a href="papers/p22/paper.html#s2">the original frame</a>. On a separately fitted disk, <a href="papers/p22/paper.html#figure">watch 36 vertices move and return</a> while exactly the 42 five-rule sites change position between the endpoints. Two families of shorter motions need <a href="papers/p22/paper.html#result5">exactly 14 returns</a>. <a href="explore/#triple">Compare three placements</a> with the same 43 quiet sites and read the <a href="papers/p22/paper.html#result6">sharp local bound</a>.</p>
 
         <h2>Four dimensions</h2>
         <ul>

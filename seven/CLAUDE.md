@@ -211,3 +211,7 @@ node seven/seven.selftest.mjs    # ~17 s, 217 checks
 - `4D`, the other modes: the five-layer D4 witness as a shadow (a rotation in the plane of w and the
   body diagonal, then drop w), and the knotted corners of 7 and 6 drawn as their loop
   on S³ under stereographic projection.
+
+## Explorer collection
+
+The header links to `seven/explore/`. Its directory is in `library.js`. The two motion tracks and three individual poses are exact copies of `papers/p22/view.json` and `papers/p22/poses.json` on the research branch. Regenerate them with `python3 -S view.py` and `python3 -S triple.py --write` in Paper 22, copy both into `explore/` as `tracks.json` and `poses.json`, and run `node seven/mirror/explorers.selftest.mjs`. The three individual poses have no interpolation. The two sweeps use 81 samples each. The historic views and Lattice Lab are self-contained under `explore/history/` and `explore/lattice/`.
