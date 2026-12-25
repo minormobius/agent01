@@ -1,0 +1,54 @@
+32 states, 482 transitions, 74 tight. No negative slack.
+Lambda in trillionths 1754877666246 1754877666247
+Potential triples in lexicographic bit order
+00000 1 1 -2
+00001 1 1 -2
+00010 0 0 0
+00011 0 0 0
+00100 1 1 -2
+00101 1 1 -2
+00110 0 0 0
+00111 0 0 0
+01000 0 0 0
+01001 1 -1 -2
+01010 1 1 -2
+01011 1 2 -4
+01100 0 0 0
+01101 0 0 -2
+01110 0 0 0
+01111 0 1 -2
+10000 1 1 -2
+10001 1 1 -2
+10010 0 0 0
+10011 0 0 0
+10100 1 1 -2
+10101 1 1 -2
+10110 0 0 0
+10111 0 0 0
+11000 0 0 0
+11001 1 1 -4
+11010 1 1 -2
+11011 0 1 -3
+11100 2 2 -4
+11101 0 0 -2
+11110 0 0 0
+11111 0 1 -2
+AAAAA -> AABA...AB..BAA
+AB -> AABA
+AABA -> AABA...BAA
+BAA -> AB..BAA
+Run substitution matrix [[0, 1, 0], [0, 1, 1], [1, 0, 1]]
+Ring 2 runs [1, 1, 1] active 9
+Ring 3 runs [1, 2, 2] active 16
+Ring 4 runs [2, 3, 4] active 28
+Ring 5 runs [4, 5, 7] active 49
+Ring 6 runs [7, 9, 12] active 86
+Ring 7 runs [12, 16, 21] active 151
+Ring 8 runs [21, 28, 37] active 265
+Ring 9 runs [37, 49, 65] active 465
+Ring 10 runs [65, 86, 114] active 816
+Ring 11 runs [114, 151, 200] active 1432
+Ring 12 runs [200, 265, 351] active 2513
+Ring 13 runs [351, 465, 616] active 4410
+Ring 14 runs [616, 816, 1081] active 7739
+Ring 15 runs [1081, 1432, 1897] active 13581

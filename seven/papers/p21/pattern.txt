@@ -1,0 +1,4 @@
+Order 1 stationary tree at depth 8 1597
+Order -1 stationary tree at depth 8 1597
+Active by ring [1, 5, 9, 16, 28, 49, 86, 151, 265]
+All sites [1, 7, 21, 56, 147, 385, 1008, 2639, 6909]

@@ -1,0 +1,31 @@
+<figure id="figure"><span id="sixth"></span><span id="pattern"></span>
+ <div class="lab">
+  <div class="fighead">
+   <div class="switches modes" role="group" aria-label="View">
+    <button id="pairs">Shared tips</button><button id="six">Level six</button><button id="patternTab">Pattern</button>
+   </div>
+   <div class="switches chooser">
+    <button id="prev" aria-label="Previous case">←</button><select id="trial" aria-label="Select a star, pair or ring"></select><button id="next" aria-label="Next case">→</button>
+   </div>
+  </div>
+  <div class="stage13">
+   <canvas id="sheet" tabindex="0" aria-label="Three-dimensional frame. Drag or use arrow keys to rotate the folded sheet."></canvas>
+   <div class="badge" id="overview"></div>
+   <div class="buttons"><button id="all">Full frame</button><button id="reset">Reset view</button></div>
+   <div class="hint" id="hint">Drag to rotate</div>
+  </div>
+  <div class="chart13">
+   <div id="tip"></div>
+   <div class="row13"><strong id="score" aria-live="polite"></strong>
+    <div class="switches">
+     <div class="switches" id="switchFrame" role="group" aria-label="Compare placements"><button id="old">Before</button><button id="new">Repaired</button></div>
+     <button id="reverse">Reverse</button>
+    </div>
+   </div>
+   <div id="slots"></div>
+   <div id="detail"></div>
+  </div>
+  <div id="comment"></div>
+ </div>
+ <figcaption><strong>Figure 1.</strong> The repaired frame and the abstract moving set. Marks are visible through folds. The ring diagram shows adjacency only. Coordinates in the drawing are rounded.</figcaption>
+</figure>

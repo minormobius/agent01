@@ -1,0 +1,25 @@
+V E F 2255 5368 3042 full stars 645 rims [25, 27, 95, 195, 1268]
+Consecutive pairs of fives 0 next rim incidences {3: 1506, 4: 52, 2: 1881}
+Tip 2252 old labels [1493, 1494, 2223, 2224] movement floors in millionths [67703, 52709, 887009, 1621514]
+Tip 2253 old labels [2163, 2158, 2241, 2236] movement floors in millionths [99943, 39421, 1954570, 963905]
+Predecessor counts {0: 49, 1: 191, 2: 868, 3: 1147} right inverse bound 3223148738007246075968615914
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 4835077
+Normal margin, millionths 20999
+Gap above 27999 millionths and above 27999 for added pairs. Nearby pairs 25723 separations 47749
+W slot 573 live 77 live in disk 42 rows 188 free 43
+Marked rim 29 descendants 1551 moving by depth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Stationary levels [2, 5, 13, 34, 75, 109, 164, 253, 376, 520] first-ring upper bound in millionths 4873975
+Stationary balls at depths 4, 5 and 6 {4: [219, 133, 80, 47, 27, 7, 0, 5, 24, 43, 75, 126, 209, 127, 210, 211], 5: [81, 82, 48, 28, 14, 1, 2, 3, 4, 11, 23, 42, 73, 74], 6: [15, 16, 8, 17, 18, 9, 19, 20, 10, 21, 22]}
+Moving labels by word Counter({(): 62, (43,): 6, (71,): 6, (-49,): 2, (-53,): 1})
+Fixed neighbors of the root [45, 78]
+Direction 1 levels [1, 2, 5, 13, 34, 89, 205, 189] missing at 19 parents
+Tips reached from [(2254, 2161), (2253, 2163), (2252, 1493)]
+Missing [site, incoming, slots] [[2166, 1524, [3]], [2167, 1525, [4]], [2168, 1525, [4]], [2162, 1526, [3, 4]], [1528, 579, [3, 4, 5]], [1531, 356, [3, 4]], [944, 356, [4]], [1532, 581, [3, 4]], [1535, 582, [4]], [1536, 357, [5]], [947, 357, [3, 4]], [1538, 583, [4]], [949, 358, [3]], [917, 346, [3]], [918, 346, [4]], [1490, 565, [3, 4, 5]], [920, 347, [3]], [921, 566, [4]], [1495, 567, [3, 4]]]
+Direction 1 returns (81, 47, 2) letters [42, -72] lengths 15 15
+Direction 1 states 638499 transitions 718924 no cancellation or support hit
+Direction -1 levels [1, 2, 5, 13, 34, 89, 205, 189] missing at 19 parents
+Tips reached from [(2252, 1494), (2253, 2158), (2254, 2161)]
+Missing [site, incoming, slots] [[1495, 567, [3, 4, 5]], [920, 566, [3]], [1491, 565, [5]], [1490, 565, [3, 4, 5]], [917, 346, [4]], [949, 358, [4]], [1538, 583, [3]], [1537, 583, [5]], [947, 583, [3, 4]], [1535, 582, [3]], [1532, 581, [3, 4, 5]], [1531, 356, [3, 4]], [942, 580, [4]], [1528, 579, [3, 4]], [2164, 941, [5]], [2162, 941, [3]], [2168, 1525, [3]], [2167, 1525, [3]], [2166, 1524, [4]]]
+Direction -1 returns (124, 43, 3) letters [-28, -11] lengths 12 13
+Direction -1 states 638818 transitions 719636 no cancellation or support hit
