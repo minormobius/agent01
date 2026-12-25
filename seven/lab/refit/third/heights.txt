@@ -1,0 +1,8 @@
+base words 8 centers 144
+1 2 2 4 charge 14
+1 2 3 6 charge 18
+1 2 4 4 charge 18
+2 2 2 3 charge 15
+2 2 2 6 charge 18
+2 2 3 4 charge 18
+2 2 3 5 charge 19
