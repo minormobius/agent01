@@ -1,43 +1,186 @@
 {
- "run": "out-10",
- "why": "Runs after out-9. One inequality without any power in it covers every power up to S and every cap (OUTWARD.md). short_loop.py fits the shortest such rule it can and attacks it with random walks and constrained descents. Is there a short rule that nothing breaks for hours, for S = 0.33 (which would meet the certificate for one triangle) or even S = 1? The best clean seventh rings go on.",
- "minutes": 330,
+ "run": "out-11",
+ "why": "The corner inequality at S = 0.25 as a box proof (OUTWARD.md, 'A box proof for the corner'): corner_box.cpp over every legal corner, cut into 80 parts by a hash of the height grid. All 80 parts PROVED would show the inequality for every power up to 1/4 and every cap, up to rounding that is padded, not directed.",
+ "minutes": 335,
  "groups": [
   {
-   "name": "short-a",
+   "name": "corner-00",
    "cmds": [
-    "python seven/lab/short_loop.py 0.33 0.1 300 61 2 short/edge33.npz edge seven/lab/sheets/hard_corners.npz",
-    "python seven/lab/short_loop.py 0.33 0.1 300 62 2 short/any33.npz seven/lab/sheets/hard_corners.npz"
+    "python seven/lab/corner_prove.py 0.25 0.005 0 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 20 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 40 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 60 80 318 seven/lab/sheets/corner_box.rule corner"
    ]
   },
   {
-   "name": "short-b",
+   "name": "corner-01",
    "cmds": [
-    "python seven/lab/short_loop.py 0.33 0.06 300 63 2 short/four33.npz four seven/lab/sheets/hard_corners.npz",
-    "python seven/lab/short_loop.py 0.33 0.2 300 64 2 short/any33-wide.npz seven/lab/sheets/hard_corners.npz"
+    "python seven/lab/corner_prove.py 0.25 0.005 1 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 21 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 41 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 61 80 318 seven/lab/sheets/corner_box.rule corner"
    ]
   },
   {
-   "name": "short-c",
+   "name": "corner-02",
    "cmds": [
-    "python seven/lab/short_loop.py 0.26 0.1 300 65 2 short/edge26.npz edge seven/lab/sheets/hard_corners.npz",
-    "python seven/lab/short_loop.py 0.26 0.1 300 66 2 short/any26.npz seven/lab/sheets/hard_corners.npz"
+    "python seven/lab/corner_prove.py 0.25 0.005 2 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 22 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 42 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 62 80 318 seven/lab/sheets/corner_box.rule corner"
    ]
   },
   {
-   "name": "short-d",
+   "name": "corner-03",
    "cmds": [
-    "python seven/lab/short_loop.py 1 0.08 300 67 2 short/edge1.npz edge seven/lab/sheets/hard_corners.npz",
-    "python seven/lab/short_loop.py 1 0.08 300 68 2 short/any1.npz seven/lab/sheets/hard_corners.npz"
+    "python seven/lab/corner_prove.py 0.25 0.005 3 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 23 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 43 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 63 80 318 seven/lab/sheets/corner_box.rule corner"
    ]
   },
   {
-   "name": "near-a",
+   "name": "corner-04",
    "cmds": [
-    "python seven/lab/side.py grow --upto 8 --seed 35 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix35",
-    "python seven/lab/side.py grow --upto 8 --seed 39 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix39",
-    "python seven/lab/side.py grow --upto 8 --seed 40 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix40",
-    "python seven/lab/side.py grow --upto 8 --seed 33 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix33"
+    "python seven/lab/corner_prove.py 0.25 0.005 4 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 24 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 44 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 64 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-05",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 5 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 25 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 45 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 65 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-06",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 6 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 26 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 46 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 66 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-07",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 7 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 27 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 47 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 67 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-08",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 8 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 28 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 48 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 68 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-09",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 9 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 29 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 49 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 69 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-10",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 10 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 30 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 50 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 70 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-11",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 11 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 31 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 51 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 71 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-12",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 12 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 32 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 52 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 72 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-13",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 13 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 33 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 53 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 73 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-14",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 14 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 34 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 54 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 74 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-15",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 15 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 35 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 55 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 75 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-16",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 16 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 36 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 56 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 76 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-17",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 17 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 37 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 57 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 77 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-18",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 18 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 38 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 58 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 78 80 318 seven/lab/sheets/corner_box.rule corner"
+   ]
+  },
+  {
+   "name": "corner-19",
+   "cmds": [
+    "python seven/lab/corner_prove.py 0.25 0.005 19 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 39 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 59 80 318 seven/lab/sheets/corner_box.rule corner",
+    "python seven/lab/corner_prove.py 0.25 0.005 79 80 318 seven/lab/sheets/corner_box.rule corner"
    ]
   }
  ]

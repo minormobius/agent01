@@ -318,6 +318,31 @@ These are estimates on a grid, not bounds. Random stars also rarely come near a 
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 
+### A box proof for the corner
+
+What is to be shown, at S = 0.25 and growth coefficient 1: at every legal corner, for all neighbour velocities, `sqrt5 - 7 + sum_j min(K_j, min(1,g_j)^S K_j) > 0`, with K_j = P(t_j,g_j) + th_j Q(t_j,g_j). Such an inequality covers every power up to S and every cap.
+
+**A corner is seven heights.** Let t_j be the height of ray j over the horizontal plane, h = sqrt(3)/2, C_j^2 = 1 - t_j^2. The heights fix the faces, the folds and the longitudes between neighbouring rays, which add to 2 pi. One number per face is left, its spin z_j. With m_j = (t_j + t_j+1)/(4h) and r_j^2 = g_j^2 - t_j^2, the velocity of neighbour j makes angles al, be with its two faces, where
+
+    r_j cos al = m_j + z_j,   r_j cos be = m_j-1 - z_j-1,   al + be = pi - th_j.
+
+So for given heights the least value over all velocities is a closed chain of seven steps, one spin to the next. Checked against 1577 stored corners: agreement to 7.5e-8.
+
+**The prover** is `corner_box.cpp`. It cuts the box of heights (six free numbers) and bounds the chain on each piece. What made it feasible, each found by looking at boxes that would not close:
+
+- heights are cut again inside the chain, where two neighbouring faces share them (10^10 boxes down to 10^8);
+- the cost of a speed cell is read from a fine table, and its least value is concave in the fold, so a chord is a valid bound (the terms of the rule have opposite signs; bounding them one by one lost up to 0.4 per ray, on boxes of any size);
+- r^2 sin^2 th = x^2 + y^2 + 2 x y cos th, with x and y the two projections, pins the speed;
+- the folds at two or three near-vertical rays are tied together by the angle sum;
+- the multiplier on the angle sum had been moving the wrong way next to a vertical ray;
+- the slowest and the fastest speeds reach to 0 and to infinity and need cells of their own.
+
+**The rule** is `sheets/corner_box.rule`, 17 coefficients in still_fit.py's columns, tuned against the prover and an attacker together. Its least value found is about 0.09, with a ray straight up and the four opposite rays level and at rest. Four rules tried on the way were false, two of them by about 1: the attackers did not know that a level ray at rest still has a free ratio of height to speed, nor that a ray can move straight along itself. The prover got stuck exactly there, which is how it was noticed. The short rules of out-10 (five or six terms) fail the same way, by 0.04 to 0.07, so the margins given for them there are too high.
+
+**Soundness check.** `check` puts boxes of four widths round real corners, whose values come from separate code, and asks that no bound exceeds the value: 24,292 boxes, 0 failures, 0 corners lost, including resting neighbours, huge speeds and two near-vertical rays.
+
+This is arithmetic in double precision with padding, not directed rounding, and nobody else has checked the code. Run it with `corner_prove.py` (it repeats a part of the soundness check on the machine it runs on, and goes on where it stopped). Estimated work: 20 to 150 core hours. **The whole run has not finished yet; until it says PROVED for every part, this is not proved.**
+
 ## What is missing
 
 - **A lower bound.** Every number above is an upper bound on the least mean. A better patch may exist. A proof needs a bound over all shapes, and the problem is not convex.
