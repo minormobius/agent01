@@ -1,0 +1,38 @@
+$ python seven/lab/still_fit.py 0 300 3 2
+s 0 round 1: 16 corners, ceiling 6.96368, last rule attacked to -1.39177 (8s)
+<string>:16: RuntimeWarning: divide by zero encountered in divide
+<string>:16: RuntimeWarning: invalid value encountered in multiply
+s 0 round 11: 240 corners, ceiling 0.31861, last rule attacked to -0.00044 (76s)
+s 0 round 21: 646 corners, ceiling 0.09025, last rule attacked to -0.03691 (162s)
+<string>:16: RuntimeWarning: divide by zero encountered in divide
+<string>:16: RuntimeWarning: invalid value encountered in multiply
+s 0 round 31: 2024 corners, ceiling 0.02326, last rule attacked to -0.07621 (427s)
+s 0 round 41: 2954 corners, ceiling 0.01062, last rule attacked to -0.01986 (700s)
+s 0 round 51: 3730 corners, ceiling 0.00643, last rule attacked to -0.03271 (985s)
+s 0 round 61: 4474 corners, ceiling 0.00399, last rule attacked to 0.00109 (1273s)
+s 0 round 71: 5226 corners, ceiling 0.00293, last rule attacked to 0.00129 (1564s)
+s 0 round 81: 5990 corners, ceiling 0.00228, last rule attacked to -0.00486 (1868s)
+s 0 round 91: 6766 corners, ceiling 0.00173, last rule attacked to -0.00049 (2185s)
+s 0 round 101: 7510 corners, ceiling 0.00122, last rule attacked to -0.00203 (2514s)
+s 0 round 111: 8342 corners, ceiling 0.00107, last rule attacked to 0.00098 (2851s)
+s 0 round 121: 9102 corners, ceiling 0.00083, last rule attacked to -0.00286 (3182s)
+s 0 round 131: 9862 corners, ceiling 0.00068, last rule attacked to -0.00085 (3513s)
+s 0 round 141: 10590 corners, ceiling 0.00051, last rule attacked to -0.00087 (3854s)
+s 0 round 151: 11390 corners, ceiling 0.00038, last rule attacked to 0.00038 (4214s)
+s 0 round 161: 12246 corners, ceiling 0.00033, last rule attacked to -0.00165 (4588s)
+s 0 round 171: 13032 corners, ceiling 0.00027, last rule attacked to -0.00020 (4962s)
+s 0 round 181: 13802 corners, ceiling 0.00021, last rule attacked to -0.00155 (5350s)
+s 0 round 191: 9540 corners, ceiling 0.00015, last rule attacked to -0.00045 (5697s)
+s 0 round 201: 10308 corners, ceiling 0.00011, last rule attacked to -0.00051 (6038s)
+s 0 round 211: 11060 corners, ceiling 0.00007, last rule attacked to -0.00083 (6384s)
+s 0 round 221: 11908 corners, ceiling 0.00007, last rule attacked to -0.00087 (6751s)
+s 0 round 231: 12648 corners, ceiling 0.00006, last rule attacked to -0.00007 (7112s)
+s 0 round 241: 13452 corners, ceiling 0.00006, last rule attacked to -0.00026 (7489s)
+s 0 round 251: 9266 corners, ceiling 0.00005, last rule attacked to 0.00005 (7856s)
+s 0 round 261: 10014 corners, ceiling 0.00004, last rule attacked to 0.00004 (8200s)
+s 0 round 271: 10852 corners, ceiling 0.00002, last rule attacked to 0.00002 (8549s)
+s 0 round 281: 11632 corners, ceiling 0.00002, last rule attacked to 0.00002 (8896s)
+s 0 round 291: 12406 corners, ceiling 0.00002, last rule attacked to -0.00013 (9256s)
+s 0 round 301: 13162 corners, ceiling 0.00001, last rule attacked to 0.00001 (9613s)
+s 0 round 311: 13912 corners, ceiling 0.00001, last rule attacked to -0.00035 (9984s)
+END s 0 rounds 319: ceiling -0.00000, last attacks [ 1.0e-05 -1.0e-05 -1.0e-05 -2.2e-04 -2.6e-04]

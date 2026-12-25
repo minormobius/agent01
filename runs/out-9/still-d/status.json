@@ -1,0 +1,19 @@
+{
+ "group": "still-d",
+ "status": [
+  {
+   "cmd": "python seven/lab/still_fit.py 0.25 300 1 2 grow",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18023
+  },
+  {
+   "cmd": "python seven/lab/still_fit.py 0 300 3 2",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 10251
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+$ python seven/lab/still_fit.py 0 300 2 2 grow
+s 0 grow round 1: 28 corners, ceiling 4.95001, last rule attacked to -1.28653 (7s)  growth coefficient 0.000
+s 0 grow round 11: 272 corners, ceiling 0.68923, last rule attacked to 0.38809 (73s)  growth coefficient 0.226
+s 0 grow round 21: 748 corners, ceiling 0.51232, last rule attacked to -0.12986 (160s)  growth coefficient 0.266
+s 0 grow round 31: 2886 corners, ceiling 0.30513, last rule attacked to 0.15670 (432s)  growth coefficient 0.247
+<string>:16: RuntimeWarning: divide by zero encountered in divide
+<string>:16: RuntimeWarning: invalid value encountered in multiply
+s 0 grow round 41: 5178 corners, ceiling 0.21303, last rule attacked to 0.18728 (713s)  growth coefficient 0.181
+<string>:16: RuntimeWarning: divide by zero encountered in divide
+<string>:16: RuntimeWarning: invalid value encountered in multiply
+s 0 grow round 51: 7444 corners, ceiling 0.16704, last rule attacked to 0.11957 (1007s)  growth coefficient 0.200
+s 0 grow round 61: 9790 corners, ceiling 0.15545, last rule attacked to 0.09713 (1328s)  growth coefficient 0.206
+s 0 grow round 71: 12348 corners, ceiling 0.14711, last rule attacked to 0.11448 (1684s)  growth coefficient 0.193
+s 0 grow round 81: 9668 corners, ceiling 0.14462, last rule attacked to 0.14082 (2047s)  growth coefficient 0.207
+s 0 grow round 91: 12216 corners, ceiling 0.14289, last rule attacked to 0.14282 (2380s)  growth coefficient 0.196
+s 0 grow round 101: 9756 corners, ceiling 0.13920, last rule attacked to 0.13920 (2723s)  growth coefficient 0.198
+s 0 grow round 111: 12254 corners, ceiling 0.13823, last rule attacked to 0.13504 (3057s)  growth coefficient 0.193
+s 0 grow round 121: 10076 corners, ceiling 0.13691, last rule attacked to 0.12867 (3436s)  growth coefficient 0.187
+s 0 grow round 131: 12662 corners, ceiling 0.13539, last rule attacked to 0.12061 (3787s)  growth coefficient 0.201
+s 0 grow round 141: 10128 corners, ceiling 0.13164, last rule attacked to 0.13110 (4139s)  growth coefficient 0.196
+s 0 grow round 151: 12640 corners, ceiling 0.12924, last rule attacked to 0.12924 (4477s)  growth coefficient 0.192
+s 0 grow round 161: 10316 corners, ceiling 0.12737, last rule attacked to 0.12737 (4825s)  growth coefficient 0.208
+s 0 grow round 171: 12836 corners, ceiling 0.12609, last rule attacked to 0.12609 (5173s)  growth coefficient 0.211
+s 0 grow round 181: 10624 corners, ceiling 0.12462, last rule attacked to -0.51597 (5522s)  growth coefficient 0.205
+s 0 grow round 191: 13070 corners, ceiling 0.11686, last rule attacked to 0.08317 (5882s)  growth coefficient 0.156
+s 0 grow round 201: 10514 corners, ceiling 0.11368, last rule attacked to 0.10775 (6233s)  growth coefficient 0.157
+s 0 grow round 211: 12712 corners, ceiling 0.11186, last rule attacked to 0.10782 (6575s)  growth coefficient 0.150
+s 0 grow round 221: 10002 corners, ceiling 0.10995, last rule attacked to 0.10523 (6949s)  growth coefficient 0.170
+s 0 grow round 231: 12410 corners, ceiling 0.10844, last rule attacked to 0.10713 (7307s)  growth coefficient 0.141
+s 0 grow round 241: 9776 corners, ceiling 0.10712, last rule attacked to 0.10478 (7677s)  growth coefficient 0.140
+s 0 grow round 251: 12092 corners, ceiling 0.10655, last rule attacked to 0.09329 (8005s)  growth coefficient 0.136
+s 0 grow round 261: 9236 corners, ceiling 0.10606, last rule attacked to 0.10245 (8349s)  growth coefficient 0.135
+s 0 grow round 271: 11952 corners, ceiling 0.10504, last rule attacked to 0.09652 (8697s)  growth coefficient 0.138
+s 0 grow round 281: 9838 corners, ceiling 0.10465, last rule attacked to 0.10383 (9071s)  growth coefficient 0.143
+s 0 grow round 291: 12498 corners, ceiling 0.10431, last rule attacked to 0.10124 (9427s)  growth coefficient 0.148
+s 0 grow round 301: 9960 corners, ceiling 0.10406, last rule attacked to 0.09668 (9769s)  growth coefficient 0.153
+s 0 grow round 311: 12450 corners, ceiling 0.10328, last rule attacked to 0.09568 (10104s)  growth coefficient 0.145
+s 0 grow round 321: 9754 corners, ceiling 0.10267, last rule attacked to 0.10099 (10432s)  growth coefficient 0.143
+s 0 grow round 331: 12340 corners, ceiling 0.10162, last rule attacked to 0.10089 (10782s)  growth coefficient 0.135
+s 0 grow round 341: 9842 corners, ceiling 0.10121, last rule attacked to 0.10074 (11138s)  growth coefficient 0.133
+s 0 grow round 351: 12570 corners, ceiling 0.10106, last rule attacked to 0.10032 (11466s)  growth coefficient 0.132
+s 0 grow round 361: 9834 corners, ceiling 0.10050, last rule attacked to 0.10036 (11814s)  growth coefficient 0.131
+s 0 grow round 371: 12314 corners, ceiling 0.10031, last rule attacked to 0.09991 (12144s)  growth coefficient 0.131
+s 0 grow round 381: 9838 corners, ceiling 0.09995, last rule attacked to 0.09995 (12500s)  growth coefficient 0.128
+s 0 grow round 391: 12302 corners, ceiling 0.09978, last rule attacked to 0.09978 (12824s)  growth coefficient 0.129
+s 0 grow round 401: 9808 corners, ceiling 0.09969, last rule attacked to 0.09669 (13155s)  growth coefficient 0.127
+s 0 grow round 411: 12390 corners, ceiling 0.09904, last rule attacked to 0.09799 (13483s)  growth coefficient 0.120
+s 0 grow round 421: 9742 corners, ceiling 0.09880, last rule attacked to 0.09870 (13819s)  growth coefficient 0.125
+s 0 grow round 431: 12260 corners, ceiling 0.09867, last rule attacked to 0.09852 (14151s)  growth coefficient 0.128
+s 0 grow round 441: 9880 corners, ceiling 0.09813, last rule attacked to 0.09773 (14498s)  growth coefficient 0.127
+s 0 grow round 451: 12386 corners, ceiling 0.09795, last rule attacked to 0.09742 (14832s)  growth coefficient 0.120
+s 0 grow round 461: 9932 corners, ceiling 0.09779, last rule attacked to 0.09779 (15161s)  growth coefficient 0.127
+s 0 grow round 471: 12702 corners, ceiling 0.09778, last rule attacked to 0.09774 (15497s)  growth coefficient 0.126
+s 0 grow round 481: 9970 corners, ceiling 0.09766, last rule attacked to 0.09684 (15823s)  growth coefficient 0.130
+s 0 grow round 491: 12594 corners, ceiling 0.09759, last rule attacked to 0.09759 (16146s)  growth coefficient 0.132
+s 0 grow round 501: 10164 corners, ceiling 0.09743, last rule attacked to 0.09712 (16481s)  growth coefficient 0.125
+s 0 grow round 511: 12814 corners, ceiling 0.09700, last rule attacked to -1.99810 (16832s)  growth coefficient 0.128
+s 0 grow round 521: 10238 corners, ceiling 0.09649, last rule attacked to 0.05137 (17161s)  growth coefficient 0.114
+s 0 grow round 531: 12928 corners, ceiling 0.09618, last rule attacked to 0.09618 (17497s)  growth coefficient 0.115
+s 0 grow round 541: 10326 corners, ceiling 0.09585, last rule attacked to 0.06482 (17830s)  growth coefficient 0.114
+s 0 grow round 547: 11856 corners, ceiling 0.09568, last rule attacked to 0.09568 (18020s)  growth coefficient 0.114
+END s 0 grow rounds 547: ceiling 0.09568, last attacks [0.09511 0.08301 0.09521 0.09516 0.09568]
