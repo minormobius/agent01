@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 12   # the account has 20 runners for every workflow; a round of 20 held up all deploys for hours (25 Dec 2026)
       matrix:
         group: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:

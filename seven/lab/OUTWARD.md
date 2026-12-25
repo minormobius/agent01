@@ -343,6 +343,14 @@ So for given heights the least value over all velocities is a closed chain of se
 
 This is arithmetic in double precision with padding, not directed rounding, and nobody else has checked the code. Run it with `corner_prove.py` (it repeats a part of the soundness check on the machine it runs on, and goes on where it stopped). Estimated work: 20 to 150 core hours. **The whole run has not finished yet; until it says PROVED for every part, this is not proved.**
 
+### Codex's escape on frame D (Paper 19) and the corner inequality
+
+Paper 19 has one injective unit surface in 3D, with boundary, where at every fixed depth the tree below a marked corner (root 130) moves as little as you like compared with the corner itself. It does not touch the inequality above, which is about full corners. Tested on its flex (77 moving vertices, exact field from `p19/D130.json`): 13 of them are full corners, and the rule in `sheets/corner_box.rule` is positive at all 13 (least 0.147, at vertex 353; 2.28 at the root). On the transverse fields of frames C and D it is positive at all 600 and 617 moving full corners (least 0.92 and 0.77).
+
+Where the motion goes: 64 of the 77 are boundary vertices, 63 of those move faster than the root, by up to 2089 times. Among the full corners the largest factor is 8. With each vertex weighed min(1, speed / root speed)^(1/4), the boundary holds 63.8 of 76.7. That is what one would expect if the inequality is true: the quiet is bought at the boundary, where it asks nothing. This is a reading of one example, not a proof. The test for a real way round is therefore whether the missing triangles can be added (Paper 19: 11 of the 89 fifth-level children) with the tree still quiet.
+
+Codex's programs for Paper 19 (flex, branches, lifts, escape) were replayed here: all four end cleanly with the published logs. Its written proof of injectivity (section 8) was read, not checked.
+
 ## What is missing
 
 - **A lower bound.** Every number above is an upper bound on the least mean. A better patch may exist. A proof needs a bound over all shapes, and the problem is not convex.
