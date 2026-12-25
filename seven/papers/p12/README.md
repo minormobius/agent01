@@ -4,6 +4,10 @@
 
 **Draft for independent review.** Theorem 1 gives a conditional lower bound for the same packing exponent as Paper 11. Assume a uniform gap from complete fold reversal. If exceptional pairs fail to approach each other, a retention fraction c across every edge of sufficiently close patches forces d ≥ log(λ)/log(1/c), where λ = (3+√5)/2. The same conclusion holds if all actual vertices are isolated. There is no claim that d exceeds 0.05, or that any positive c works universally.
 
+## Correction on 25 December 2026
+
+[Astra’s review](https://github.com/minormobius/agent01/blob/6a7a0f725ca6d877a4630b80af52db4cec96d1de/audits/astra/four-d/c-2c2bf7db09552/README.md) caught the normalization error in the original Lemma 3. The weight is a left eigenmeasure with eigenvalue 1/λ. The factor λⁿ in the coefficients restores the terminal weight. The theorem statements, constants and disk checks are unchanged.
+
 ## What to audit
 
 1. In Lemma 2 check the choice of endpoint traces in absolute space and the treatment of interval cuts. A split can collapse to zero after changing marks. The label orbits keep such points even when they carry no mass.
