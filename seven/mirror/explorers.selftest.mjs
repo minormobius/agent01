@@ -14,7 +14,7 @@ for(const [href] of routes){
  const html=read(dest)
  if(anchor&&(!path||path.includes('papers/')))assert.ok(html.includes('id="'+anchor+'"'),href)
 }
-for(const [path,source] of [['tracks.json','view.json'],['poses.json','poses.json'],['sweep.json','sweep.json'],['patterns.json','patterns.json']]){
+for(const [path,source] of [['tracks.json','view.json'],['poses.json','poses.json'],['sweep.json','sweep.json'],['patterns.json','patterns.json'],['radii.json','radii.json']]){
  const p=new URL('../papers/p22/'+source,root)
  if(existsSync(p)) assert.equal(read(path),read(p))
 }
@@ -78,4 +78,28 @@ for(let k=0;k<9;k++){
  }
 }
 assert.equal(supports.size,9)
-console.log(routes.length+' explorer links, 1375 frames, 9 supports, shared marks and unit edges pass.')
+const radii=JSON.parse(read('radii.json'))
+const difference=(a,b)=>a.map((v,j)=>v-b[j])
+const norm=v=>Math.hypot(...v)
+function radius(a,b,c){
+ const l=difference(b,a),r=difference(c,a)
+ const cross=l.map((_,i)=>l[(i+1)%3]*r[(i+2)%3]-r[(i+1)%3]*l[(i+2)%3])
+ return norm(l)*norm(r)*norm(difference(b,c))/(2*norm(cross))
+}
+let comparisons=0
+for(const [name,scene] of [['nine',reference],['four',four],['triple',three]]){
+ const marks=name==='triple'?[0,1,2]:[0,40,80,120]
+ for(const [site,values] of Object.entries(radii[name])){
+  const pts=marks.map(m=>scene.P[m][site].map(x=>name==='nine'?x:x/1e12))
+  const triples=pts.length===3?[pts]:[3,2,1,0].map(i=>pts.filter((_,k)=>i!==k))
+  assert.equal(triples.length,values.length)
+  for(const [j,t] of triples.entries()){
+   const r=radius(...t)
+   assert(Math.abs(r-values[j]/1e6)<.0001, name+' '+site+' '+r+' vs '+values[j]/1e6)
+   assert(radii.neighbors[site].length===1?r>1:Math.abs(r-Math.sqrt(.75))>.01)
+   comparisons++
+  }
+ }
+}
+assert.equal(comparisons,196)
+console.log(routes.length+' explorer links, 196 circumradii, 1375 frames, 9 supports, shared marks and unit edges pass.')

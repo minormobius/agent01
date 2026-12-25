@@ -28,6 +28,8 @@ sources = [
         "quartet.py",
         "inverse.py",
         "nine.py",
+        "fourth.py",
+        "radii.json",
         "nine.json",
         "patterns.json",
         "supports.py",

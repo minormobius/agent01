@@ -2,6 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
+ ['#fourth','Can the fourth ring stay quiet?','Paper 22 · Radius test · 22 blocked parents'],
  ['#nine','Nine paths through four poses','Paper 22 · All nine ways to return · 29 pins'],
  ['#four','Four visits, one connected sweep','Paper 22 · Quartic obstruction · R39 and R67'],
  ['#triple','Three poses, 43 shared sites','Paper 22 · The cubic obstruction'],

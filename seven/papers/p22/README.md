@@ -32,6 +32,10 @@ For the finite connections we interpolated numerical corrections at Chebyshev no
 
 Astra independently checked [the four-visit proof](https://github.com/minormobius/agent01/tree/ef7861bf204ce5a1aaf1409b67607cdf2db8e04e/audits/astra/four-d/c-ac151d9f326f0) and [the earlier results](https://github.com/minormobius/agent01/tree/ef7861bf204ce5a1aaf1409b67607cdf2db8e04e/audits/astra/four-d/c-f5bd57feba23a). The old Section 2 estimate failed at 0.014. Astra supplied a repair using restricted incidence. This draft strengthens it to 0.042 using positive edge weights and exact leading minors. Section 4 now cites the sharper inverse defect in Section 6. The weighted bound and Sections 9 and 10 are new work for review.
 
+## Ring four
+
+[Inspect the circumradius test](https://proofs.mino.mobi/seven/explore/#fourth). Section 11 checks all 22 selected ring-three sites. Any three of the four marked placements would force at least 22 distinct prescribed quiet children to change on ring four. In the small family their required changes reach at least second order while the inner excursions can be fourth order. The separate neighborhood argument uses 14 sites of the core. Two extending poses are an upper bound there. A single static extension is untested by this argument. Run fourth.py to check the graph, finite tolerances, limiting identities and displayed radii.
+
 ## Construction
 
 For the original frame we varied the moving set and searched its edge derivative for a root motion, then removed sites as long as the rank and nonzero velocities survived. The result is in `refit.json`. All frame labels use Paper 21 numbering.
@@ -48,14 +52,14 @@ cd seven/papers/p21
 python3 -S verify21.py > replay.log
 diff -u replay.txt replay.log
 cd ../p22
-for script in verify22 arc minimum triple quartet sweep supports nine; do
+for script in verify22 arc minimum triple quartet sweep supports nine fourth; do
   python3 -S "$script.py"
 done > replay.log
 diff -u replay.txt replay.log
 python3 -S view.py --check
 ```
 
-The first replay verifies the inherited finite frame. The eight Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
+The first replay verifies the inherited finite frame. The nine Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
 
 In the full research checkout, `node build.mjs --check` compares the HTML with the source and `python3 -S package.py --check` compares the archive with the input files.
 

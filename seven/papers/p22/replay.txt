@@ -118,3 +118,18 @@ Choice 60 62 65 verified, residual below 1e-19, inverse norm below 120000, defec
 Choice 60 64 65 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
 Choice 60 64 67 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
 Choice 60 65 67 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Order 1 quiet at depth 4 34
+Order -1 quiet at depth 4 34
+Sites checked against Theorem 4 6
+Active by ring [1, 5, 14, 22, 42]
+22 disjoint groups of quiet children on ring four, 20 adjacent anchor pairs and 2 single anchors
+four 88 circumradius exclusions, perturbation units of 1e-8 per point 700
+nine 88 circumradius exclusions, perturbation units of 1e-8 per point 80
+triple 20 circumradius exclusions, perturbation units of 1e-8 per point 120
+third second-order tests 22
+second second-order tests 20
+secondB second-order tests 20
