@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-Suppose an infinite seven-around sheet exists in three dimensions under the hypotheses of Paper 12. We find arbitrarily close copies for which the gaps shrink on entire nested graph balls. At depth $n$ the ball of radius $n-2$ has gaps below 6.8 percent of the gap at the starting point. Each step inward improves the bound by a factor exceeding 46. One comparison works through any prescribed finite depth. The proof selects a tree on which all antichains share a single bound, then controls the edges omitted by the tree. We give new tangent fields on both six-ring frames that realize the ball inequalities at depths six and seven. These examples are finite.
+Suppose an infinite seven-around sheet exists in three dimensions under the hypotheses of Paper 12. We find arbitrarily close copies for which the gaps shrink on entire nested graph balls. At depth $n$ the ball of radius $n-2$ has gaps below 6.8 percent of the gap at the starting point. Each step inward improves the bound by a factor exceeding 46. One comparison works through any prescribed finite depth. The proof selects a tree on which all antichains share a single bound, then controls the edges omitted by the tree. We give new tangent fields on both six-ring frames that realize the ball inequalities at depths six and seven. A stronger test from the same proof excludes every full-star depth-six hit for these two motions.
 \end{abstract}
 
 \secname{A ball in every chosen direction}
@@ -231,6 +231,28 @@ The squared speeds in integer units exceed $10^{412}$ and their changes are belo
 \paragraph{Nearby copies.}
 Full row rank gives a smooth local curve of exact unit placements with the corrected tangent by the implicit function theorem. The finite frame remains embedded for small time. A collision with its original copy at arbitrarily small positive times would have both preimages tending along a subsequence to the same point. Near that point the original is a Lipschitz graph in projection perpendicular to the interpolated velocity there, by the fan test at a vertex or the common sign on incident faces elsewhere. Even an open sector has a positive missing angle. As in Paper 13, Section 5, the two original points would have projected separation $o(t)$ and height difference $t|U|+o(t)$, impossible. Dividing the gaps by time recovers the tangent scores in the limit, so all strict tests persist.
 \end{proof}
+
+\secname{Why the tree test is harder}
+
+The proof of Theorem 1 supplies more than the displayed ball inequalities. For the same pair and selected centers it supplies the tree of Lemma 2 with $\eps=10^{-4}$. In particular the center is an assigned descendant and the sum of capped quarter powers on the fourth assigned level is below $1.0001$ when $s=1/4$. A test on this level differs from the full fourth-ring count in \href{https://proofs.mino.mobi/seven/papers/p16/paper}{Paper 16}.
+
+\begin{corollary}
+For the two replacement fields, none of the 139 passing pairs at depth six with a full-star root can realize this additional conclusion. Every compatible assignment costs more than $1.29$ on C and more than $2.04$ on D on its fourth level, even counting only certain sites already present in the disk. This obstruction concerns these fields.
+\end{corollary}
+
+\begin{proof}
+Fix a pair $(r,c)$. In a link read toward the right along the children. Starting at the parent of an A, or the left parent of a B, index the neighbors from zero. Slot one is the left lateral neighbor, slot two the shared child on the left. The assigned children therefore occupy slots $3,4,5$ for A and $3,4$ for B. Only the last is B. On entering a child, the site we just left serves as slot zero again. Try both cyclic directions, both root types and all seven starting slots. These 28 trials include every possibility.
+
+Develop the assigned tree four steps in the disk. Stop expanding a vertex with incomplete star. Retain a trial only if some reached fourth-level vertex has graph distance two from $c$. This filter is necessary. The assigned geodesic to $c$ stays inside the first five rings about the disk origin, as both endpoints do. Indeed a highest excursion would have a plateau of $j$ lateral edges, with a step up and down at the ends. The two outer parents can be joined in at most $j+1$ steps along the parent line, because consecutive children have a common parent and a child's parents are adjacent or equal. This shortens the path. Thus the required four-step prefix has no missing expansion.
+
+On the retained fourth-level vertices $i$ sum
+\[
+                   \min\{1,(|U_i|^2/|U_r|^2)^{1/8}\}.
+\]
+Missing branches can only increase the sum when filled. The program sector.py bounds each term using the squared-speed allowance in Section 6. For a positive rational $b$ three successive integer square roots of $\lfloor10^{96} b\rfloor$ give $\lfloor10^{12}b^{1/8}\rfloor$. Round the upper endpoint up one unit and apply the cap. The smallest retained partial sums over the pairs and trials are in $(1.29208,1.29210)$ for C and $(2.04401,2.04402)$ for D. This proves the claim, including the strict separation needed for sufficiently close copies along these motions.
+\end{proof}
+
+As a separate comparison, summing the same terms over the seven immediate neighbors gives a value below $7-\sqrt5$ for six of the C pairs and seven of the D pairs. Thus even combining the first-ring test with a passing depth-six ball can miss the obstruction. The first-ring test can use another comparison in an infinite sheet. The tree and its selected centers in Theorem 1 have to work together.
 
 The new motions leave the frame geometries and all bridges in place. The finite tests do not supply a repeating rule for the surrounding stars. In particular the boundary roots have no certified completion here. The sharp ring bounds in Papers 15 and 16 and the present theorem can call for different comparisons. The three-dimensional existence question and the lower end of the packing interval remain open.
 % END BODY
