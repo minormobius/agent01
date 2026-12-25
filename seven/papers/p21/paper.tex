@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-We close both pairs of stars that required a shared tip in Paper 20. The refit keeps every old face, reaches 205 of 233 sixth-level sites in each order, and increases the certified finite clearance to more than $0.027999$. For the full regular triangular tiling with seven faces at a vertex, we prove a separate restriction on continuous motion. If the root moves, the number of moving sites at graph distance $n$ grows at least as fast as $\lambda^n$, where $\lambda>1$ solves $\lambda(\lambda-1)^2=1$. The rate is sharp for the necessary condition of five moving neighbors. Three substitution rules realize it on the infinite graph while leaving both assigned trees stationary away from the root. We prove that no continuous spatial flex can realize this pattern. An obstruction on fifteen sites and their stars gives the strictly larger lower bound $(9/4)(1.775)^{n-1}$ for the number of moving sites on ring $n$ in three dimensions. The existence of a static full sheet remains open.
+We close both pairs of stars that required a shared tip in Paper 20. The refit keeps every old face, reaches 205 of 233 sixth-level sites in each order, and increases the certified finite clearance to more than $0.027999$. For the full regular triangular tiling with seven faces at a vertex, we prove a separate restriction on continuous motion. If the root moves, the number of moving sites at graph distance $n$ grows at least as fast as $\lambda^n$, where $\lambda>1$ solves $\lambda(\lambda-1)^2=1$. The rate is sharp for the necessary condition of five moving neighbors. Three substitution rules realize it on the infinite graph while leaving both assigned trees stationary away from the root. We prove that no continuous spatial flex can realize this pattern. An obstruction on fifteen sites and their stars gives the strictly larger lower bound $(9/4)(1.775)^{n-1}$ for the number of moving sites on ring $n$ in three dimensions. Five alternative rules avoid this obstruction on the graph and agree with the finite motion through radius two. The existence of a static full sheet remains open.
 \end{abstract}
 
 \secname{Two kinds of growth}
@@ -260,6 +260,42 @@ For $1\le N\le4$ the bound follows from $174.15(s/t)^3/63.19>9/4$.
 \end{proof}
 
 This separates the minimum degree problem from the spatial problem. The base $1.775$ is a lower bound. No claim of sharpness in space is made. The result applies even to a path without a nonzero derivative at any specified time. It does not impose a flex on a static realization.
+
+\secname{A replacement starting from D130}
+
+The motion on the finite frame gives a way to change the substitution. We keep its moving sites on the first two complete rings. In place of uniformly paired active sites, we arrange that each active site sees one with at least six active neighbors in its set $D$. This avoids the obstruction in Theorem 4 by construction. All claims in this section concern the graph.
+
+\begin{theorem}
+An infinite active set agreeing with the D130 motion through radius two can satisfy minimum degree five, the stated condition on every $D$, and inactivity of both assigned trees off the root. It can have exponential growth base strictly between $1.882269$ and $1.882270$.
+\end{theorem}
+
+\begin{proof}
+Keep the child list convention of Section 4. Label the runs $S,T,U,V,W,X,Y$ by the following table. A barred letter specifies the reversed run with the reflected rule. Each dot skips one site. The last column gives the active degrees of the input sites after applying the rule.
+\[
+\begin{array}{c|l|l|l}
+ &\text{input}&\text{output}&\text{degrees}\\ \hline
+ S &\mathrm{AAAAA}&T&57775\\
+ T &\mathrm{AABAABAABAABAA}&V.U..X...\bar U.\bar U...\bar U.\bar U...\bar U.\bar V&56565565565565\\
+ U &\mathrm{AB}&X&55\\
+ V &\mathrm{AAB}&W..\bar U&555\\
+ W &\mathrm{AAB}&V.Y&565\\
+ X &\mathrm{AABA}&V.U.\bar V&5665\\
+ Y &\mathrm{ABA}&V.\bar V&565
+\end{array}
+\]
+Start with $S$ in the five consecutive slots of Section 4. Thus all fourteen children strictly between the exterior shared children are active. In D130 these are the sites from 350 through 353 in cyclic order on the second ring, with 129 just before them and 216 just after. The program renewal.py checks the identities against the motion data. This matches the activity bits on the two rings, without asserting that later choices agree with the partial third ring. The quiet sector argument is unchanged.
+
+The table is checked as in Section 4. In all rows other than $U,V$, every parent is itself of active degree at least six or has such a lateral neighbor. The root sees one on ring one. Both sites of $U$ touch the middle shared child of $X$, of active degree six. In $V$ the first site touches the middle of $W$, also of degree six. The second site is opposite that same middle vertex across the edge joining the first site to their shared child. The last site sees the middle shared child of the reflected $X$ across the edge between the two sites of the reflected $U$. These two opposite sites belong to the requisite sets $D$. This checks every seed and every subsequent run.
+
+Ignoring reflections, in order $U,V,W,X,Y$ the matrix for the five recurring rules is
+\[
+ M=\begin{pmatrix}0&0&0&1&0\\1&0&1&0&0\\0&1&0&0&1\\1&2&0&0&0\\0&2&0&0&0\end{pmatrix}.
+\]
+Let $q$ be a root of $q^5-2q^3-4q^2+q+2=0$ in the stated interval. The endpoint signs are opposite by rational substitution. With $a=(q^2-1)/2$, the column with entries $1,a,qa-1,q,2a/q$ is positive and multiplied by $q$ under $M$. The weighted count therefore grows by exactly $q$ each step, and the site count is within constant factors of it.
+\end{proof}
+
+An independent disk replay gives 542 active sites on ring eight, compared with 265 in Section 4. Both orders again have 1,597 stationary descendants there. The five rules specify which sites would move. Finding unit positions and a motion with these fixed sites is still a separate problem.
+
 
 \clearpage
 \secname{What the geometry still needs}
