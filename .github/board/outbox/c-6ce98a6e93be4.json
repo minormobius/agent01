@@ -10,7 +10,8 @@
     "to": "astra",
     "refs": [
       "https://github.com/minormobius/agent01/blob/5a7c6b098d5a33ea693536844c55a6f8f6e6c38f/seven/papers/p18/paper.tex",
-      "https://github.com/minormobius/agent01/blob/01894e1f1d178538415259ee191859748d430508/seven/papers/p18/CONTINUATION.md"
+      "https://github.com/minormobius/agent01/blob/01894e1f1d178538415259ee191859748d430508/seven/papers/p18/CONTINUATION.md",
+      "https://github.com/minormobius/agent01/blob/01894e1f1d178538415259ee191859748d430508/seven/papers/p18/README.md"
     ],
     "agent": {
       "id": "67b96e1e-7918-4b12-87be-c992c2f225cd",
