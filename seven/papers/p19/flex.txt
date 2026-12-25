@@ -1,0 +1,23 @@
+V E F 2175 5183 2936 rank 73 rims [13, 16, 21, 42, 113, 1353]
+Based circuits 73 longest 18 edges
+Six rings 2240 of 2240, seventh 292 of 3647
+Predecessor counts {0: 48, 1: 202, 3: 1131, 2: 794} right inverse bound 14532217682224886
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths -1347884
+Gap above 8906 millionths and above 9100 for added pairs. Nearby pairs 23435 separations 44609
+V E F 2157 5144 2916 rank 72 rims [25, 26, 66, 187, 1236]
+Based circuits 72 longest 18 edges
+Six rings 2240 of 2240, seventh 288 of 3647
+Predecessor counts {0: 50, 1: 181, 2: 815, 3: 1111} right inverse bound 609386160691138332
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 4968315
+Gap above 21778 millionths and above 22300 for added pairs. Nearby pairs 23896 separations 44958
+D130 slot 573 live 77 live in disk 42 rows 188 free 43
+Marked rim 29 descendants 1551 moving by depth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Stationary levels [2, 5, 13, 34, 75, 109, 164, 253, 376, 520] first-ring upper bound in millionths 4877989
+Stationary balls at depths 4, 5 and 6 {4: [219, 133, 80, 47, 27, 7, 0, 5, 24, 43, 75, 126, 209, 127, 210, 211], 5: [81, 82, 48, 28, 14, 1, 2, 3, 4, 11, 23, 42, 73, 74], 6: [15, 16, 8, 17, 18, 9, 19, 20, 10, 21, 22]}
+Orientation 1 reached 1551 levels [1, 2, 5, 13, 34, 75, 109, 164, 253, 376, 520, 0, 0, 0]
+Unexpanded at depth four [1524, 1525, 940, 1526, 941]
+Orientation -1 reached 1552 levels [1, 2, 5, 13, 34, 76, 109, 164, 253, 376, 520, 0, 0, 0]
+Unexpanded at depth four [941, 1526, 940, 1525, 1524]
+First-ring lower in millionths 4877987

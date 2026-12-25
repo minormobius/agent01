@@ -1,0 +1,326 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=.965in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={What the bridges force and what the cover frees}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge What the bridges force and what the cover frees\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 19 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+A branch of the seven-around tiling can leave a marked disk through an unfinished star. Some of its children are already known. Counting them closes the last seven cases of the fourth-level search on two six-ring frames in three dimensions. All 784 choices of frame, root and starting slot with four complete levels fail the required inequality by depth seven, in both cyclic directions. The certificates apply to every weakly one-sided tangent and to pairs of sufficiently close disjoint unit copies, even with unbounded ratios of speeds. On the universal covers, 778 certificates still apply. One of the other six cases admits a different answer. On the cover of frame D we construct a bounded injective unit realization with returns in which every reached nonroot displacement is asymptotically negligible compared with the root displacement, at every fixed depth. The reached set grows at least exponentially. The surface has boundary, so the full infinite problem remains open.
+\end{abstract}
+
+\secname{The finite question}
+
+Take the two \href{https://proofs.mino.mobi/seven/frame/complete}{six-ring frames} C and D. Each consists of a disk of 2,240 triangles on 1,625 vertices in the regular seven-around tiling, with strips attached along pairs of rim edges. There are 73 strips on C and 72 on D. We use the whole assembly as an oriented triangular surface with boundary. It has 617 interior vertices. Each such vertex has seven incident triangles. The coordinates and indices, starting at zero, are those of the review files. Use the exact nearby unit placements of \href{https://proofs.mino.mobi/seven/papers/p18/paper}{Paper 18}, Section 6, as reference placements $X$.
+
+For a field $V$ let $R_i=|V_i|$. At a moving root $r$ the cost of a set of sites $A$ is
+\[
+                 T_s(A)=\sum_{i\in A}\min(1,R_i/R_r)^s .
+\]
+We count a reached vertex at most once per tested level. Different levels need not be disjoint. For a tangent at unit positions $x$ the equations are
+\[
+ (x_i-x_j)\cdot(V_i-V_j)=0\qquad(ij\text{ an edge}).
+\]
+Call the tangent weakly one-sided when its dot products with the oriented normals of all incident faces are nonnegative, up to a common sign. No assumption on projected turns is made in the exclusion.
+
+\begin{theorem}
+On C or D take any B trial of Section 2 complete through four, in either direction. For every weakly one-sided tangent with $R_r>0$ there is a level $h\le7$ at which the reached sites alone have
+\[
+                         T_{1/4}>1.016 .
+\]
+The same conclusion holds for $V=Z-Y$ for any two disjoint embedded unit placements $Y,Z$ of the frame. In this assertion both placements, or the base placement for a tangent, must be within $10^{-48}$ per coordinate of the corresponding stored positions. The level can be chosen independently of the field or pair.
+\end{theorem}
+
+This also excludes every smaller positive exponent. The bound $10^{-48}$ is a convenient allowance for a local result. We make no claim about the largest neighborhood. The displacement assertion requires no sign assumption and no lower bound on the relative size of the root displacement.
+
+\paragraph{Connection to the search.}
+Under the uniform fold gap and the isolation or limiting symmetry hypothesis of \href{https://proofs.mino.mobi/seven/papers/p17/paper}{Paper 17}, its Lemma 2 gives comparisons of actual flags on a hypothetical infinite injective sheet. For each finite depth and $\eps>0$, arbitrarily close comparisons exist with every assigned antichain through that depth costing less than $1+\eps$ at any prescribed power above the packing exponent. A level is an antichain. The upper bound in Paper 18 permits the quarter power. We take $\eps=0.0001$. We test the resulting condition on the frames. Nothing requires the selected comparisons to occupy either frame, to assign identical velocities to different lifts of a vertex, or to start where four full levels fit.
+
+\secname{Continuing through an open star}
+
+An assigned tree has types $A\mapsto AAB$ and $B\mapsto AB$, from left to right. The rule comes from orienting lateral lines in a height structure and assigning a shared child to the parent on the left. We use the slot description in Paper 17, Section 7. At the root choose a neighbor $p$ as slot zero and fix one of the two cyclic directions. For A use slots $3,4,5$ and for B use $3,4$. Only the last child is B. At the next site the parent just left is slot zero. Use the same cyclic direction throughout. A trial starts with B at an interior root. An A trial contains the B trial obtained by advancing the starting slot by one and keeping the last two children.
+
+\paragraph{What is known.}
+At a boundary vertex with $d$ faces the neighbors in its link form a chain of $d+1$ vertices. Complete its list to length seven by appending blanks. When the rule selects a blank, drop that child and its subtree. When it selects an existing neighbor, continue, even on a strip. Keep the type given by the original slot, including when a sibling is absent. All known entries and their cyclic separations are forced in any seven-face completion retaining the fan. This applies also when following a lifted path. Counting distinct labels of a level only decreases its cost if several paths represent the same frame vertex with the same velocity.
+
+The complete level sizes starting at zero are
+\[
+                    1,\ 2,\ 5,\ 13,\ 34,\ 89,\ 233,\ 610 .
+\]
+For each frame the verifier tries $617\cdot7\cdot2$ trials. Exactly 784 oriented trials on that frame have 34 paths at level four. They are the two orientations of 392 pairs $(r,p)$. In these trials all paths through four agree with the earlier construction in the marked disk. This agreement is checked, not assumed. On later levels we can gain vertices by continuing at the rim.
+
+\paragraph{The seven outstanding pairs.}
+Paper 18 supplies fourth-level certificates for 775 of the 784 pairs across both frames. Its \href{https://github.com/minormobius/agent01/blob/01894e1f1d178538415259ee191859748d430508/seven/papers/p18/CONTINUATION.md}{supplement} excludes C55 and D126 on reached levels six and five. Here are the new certificates. The two counts give the sizes of the reached sets at the tested level. Each lower bound is rounded down.
+\[
+\begin{array}{c|r|r|r|r|r}
+ &p&h&+&-&\text{lower bound}\\ \hline
+ C49&140&7&169&169&1.02980116\\
+ C87&390&7&239&239&1.02689038\\
+ C94&421&4&34&34&1.02259740\\
+ D49&140&4&34&34&1.02504342\\
+ D59&166&7&168&168&1.02247114\\
+ D94&421&5&76&76&1.02980116\\
+ D130&573&7&189&189&1.02980116
+\end{array}
+\]
+The level is a sufficient witness. We have not proved it is the earliest possible one. In C87 only sites 1085 and 668 are needed. In D130 only sites 1970 and 1969 are needed. For C49 all five sites used are on bridges.
+
+\secname{Making an edge certificate}
+
+\begin{lemma}
+Fix a group $g$ of sites on one reached level, a number $0<q\le1$ and symmetric scalar multipliers $y_{ij}$ on edges. At the reference positions put
+\[
+ B_i=\sum_j y_{ij}(X_i-X_j),\qquad
+ K_i=\{v:n_F\cdot v\ge0\ \text{for }F\ni i\},
+\]
+where $n_F$ is the oriented area normal given by a cross product of two sides. Suppose $r\notin g$, $|B_i|\le1$ on $g$, and at every other site $B_i\cdot v\ge {\bf1}_{i=r}q|v|$ for $v\in K_i$. Then every tangent at $X$ with $V_i\in K_i$ satisfies $\sum_{i\in g}R_i\ge qR_r$.
+\end{lemma}
+
+\begin{proof}
+The sum of $B_i\cdot V_i$ over vertices vanishes by the edge equations. Each site in $g$ contributes at least $-R_i$. The other sites together contribute at least $qR_r$.
+\end{proof}
+
+Use several disjoint groups at the same level. If any site in a group hits its cap then the group costs at least one. Otherwise subadditivity gives the lower bound $q^{1/4}$ on its cost. Thus we can sum the group bounds, even if the fields achieving the individual infima differ. Every new group is present in both directions.
+
+\paragraph{Earlier certificates.}
+Paper 18 uses the same cancellation in a slightly different form. At the group sites it adds a fixed vector $h_i$ of norm at most one to the signed edge sum and tests the result on the cone. Take $h_i=0$ outside the group and change the sign of the stored edge coefficients to match our convention. The effect is a lower bound $-R_i$ with a strict reserve at group sites too. The programs replay all earlier bounds, including the two in the supplement.
+
+\paragraph{Search.}
+A useful numerical problem minimizes the sum of absolute multipliers with inequalities on the cone rays outside the group. At group sites one may impose $|B_i|\le1$ by second-order cones, or put the three components in a box of radius less than $1/\sqrt3$. Scaling each edge variable by an estimate of the larger endpoint speed helped when speeds varied by many orders of magnitude. We then restricted to active sites, solved again with slack, and rounded the coefficients. The certificates consist only of the resulting rational weights, groups and thresholds.
+
+\secname{The line in a boundary cone}
+
+At an interior site, and at many rim sites, the incident normals span space. Then the cone is pointed. To check a linear lower bound by a nonnegative multiple of $|v|$, it suffices to check its extreme rays by the triangle inequality. Each is parallel to the cross product of two incident normals. An open fan of just two faces is different. Its cone contains a whole line. Dropping these sites can make a feasible certificate disappear.
+
+\begin{lemma}
+Suppose the two faces at $i$ have link $a,b,c$ in order and nonparallel normals. Let $e=X_b-X_i$. Then $K_i$ contains the line $\R e$ and
+\[
+ B_i\cdot e=0
+ \quad\Longleftrightarrow\quad
+                    2y_{ib}+y_{ia}+y_{ic}=0 .
+\]
+Under this equality, checking $B_i\cdot v\ge m|\operatorname{proj}_{e^\perp} v|$ for $v\in K_i$ and $m\ge0$ requires only the two boundary rays of the planar cone $K_i\cap e^\perp$.
+\end{lemma}
+
+\begin{proof}
+Both normals are perpendicular to $e$. Unit equilateral triangles give dot products $1/2$ with $e$ for the other two outgoing edges. This proves the equivalence. The cone is the sum of the line and the planar wedge, and the functional vanishes on the line. Test its restriction to the wedge by positive combinations of the two rays.
+\end{proof}
+
+We eliminate the middle multiplier before rounding and impose the equality exactly afterwards. At a group site the norm bound alone suffices. At every two-face site tested by the lemma the middle neighbor $b$ is a full star touched by the same certificate. This last fact will control nearly axial motions in Section 6.
+
+\paragraph{Arithmetic.}
+Use the grid of mesh $10^{-80}$ obtained by flooring the stored coordinates. For the seven new rows the weights have denominator $2\cdot10^{24}$, magnitude at most $10^6$, and $q=k/10^9$. The program branches.py checks $|B_i|<1-10^{-10}$ at group sites. At every other touched site it checks the desired inequality on unit rays with an additional $10^{-14}$ of slack. For a two-face site the rays are obtained by crossing the middle direction with the normals. For a pointed site the program checks a spanning determinant greater than $10^{-12}$ in magnitude. Every cross product used has length above $10^{-12}$. Both signs are tried unless a normal product with the raw ray is less than $-10^{-32}$. The positive dot product test is squared to compare with the squared length using integers.
+
+All these tests transfer to the exact reference positions. Their grid errors are below $2\cdot10^{-80}$ per coordinate. Changes in normals, cross products and raw tests are less than $10^{-76}$ by multilinearity, so no true extreme ray is omitted. Unit directions change by less than $10^{-62}$. The grid edge sums have length below $10^8$ and change by less than $10^{-70}$. The line equality holds at the exact unit positions by Lemma 3. Thus the reserves, including those of the earlier checks with their own explicit error allowances, exceed $10^{-15}$ on the relevant unit rays. The lower bound per group in units of $10^{-8}$ is $\lfloor(k\,10^{23})^{1/4}\rfloor$ by two integer square roots.
+
+\secname{The flex that exposed the missing test}
+
+\begin{theorem}
+On D there is a smooth anchored flex moving site 130 and fixing all nonroot descendants reached by the disk-only stopping rule at slot 573, in both directions. The counts are 1,551 and 1,552. With open stars read as in Section 2, two sites already present at level five each move more than 140 times as fast as the root in its initial tangent.
+\end{theorem}
+
+\begin{proof}
+The file D130.json specifies a field $W$ with 77 moving vertices, 42 on the marked disk and 35 in strips. Of the 42, 29 lie on the sixth rim. The 188 edge equations touching this support have full row rank on the 231 moving columns. The anchored solution manifold has dimension 43 locally. Here and below the paths have no role in choosing which edges to test. All 72 bridges are retained.
+
+The program flex.py runs the rank, residual and fan checks of Paper 18, Section 6 on this data. In detail, speeds on the support exceed $10^{-10}$, the tangency errors are below $10^{-60}$, and the row Gram matrix on moving columns has least eigenvalue above $10^{-6}$ by the rounded elimination there. After the common position correction the velocity correction costs less than $10^{-54}$ per component. The determinant reserves above $10^{-20}$ certify strict face signs at moving vertices and a single turn or an open sector. The implicit function theorem gives the flex fixing all other sites. The anchored motion alone leaves shared points with the original. Adding a sufficiently small positive multiple of the original transverse field before integrating gives disjoint nearby copies, as in Paper 18. For them all the indicated disk-only nonroot ratios can be made arbitrarily small.
+
+The disk-only trial with positive orientation has counts
+\[
+                2,\ 5,\ 13,\ 34,\ 75,\ 109,\ 164,\ 253,\ 376,\ 520.
+\]
+The reverse has 76 at depth five. Neither reaches any moving descendant. The separate sum over the seven neighbors in the tangent lies between $4.877987$ and $4.877989$, above $7-\sqrt5$. The two tests need not select the same comparison on an infinite sheet.
+
+Now consider the five boundary vertices of the fourth level. These are 1524, 1525, 940, 1526 and 941. In positive order the first two have known chains
+\[
+             (1965,1525,578,939),\qquad
+             (940,578,1524,1965,1966).
+\]
+Both receive the tree from 578. In the first chain slot five gives 1965, and in the second slot three gives 1966. Reversing direction retains both sites, now from 1525. The new fifth count is 78 in either direction. Only these two sites move on that level. Allowing $10^{80}$ units of squared-speed error on denominator $10^{130}$ gives
+\[
+ 142<R_{1965}/R_{130}<143,\qquad
+ 157<R_{1966}/R_{130}<158 .
+\]
+Each therefore contributes one at every positive power. The next two levels continue down the same strip to 1967 and 1968, then 1969 and 1970.
+\end{proof}
+
+For this particular field the new fifth-level cost is exactly two. For an arbitrary one-sided field we use the seventh level instead. The two singleton groups there each have $q=0.07029$. Their contributions sum to at least $1.02980116$. This explains the difference between the example and the exclusion.
+
+\secname{From tangents to disjoint copies}
+
+\begin{proof}[Proof of Theorem 1]
+We detail the error allowance because displacements can have very different scales. Work at the exact unit reference $X$. At every vertex there is a unit vector $u_i$ whose dot product with every incident area normal exceeds $0.001$. Indeed the verifier checks a bound above $0.002$ on the grid using the direction of the original stored field. Passing to $X$ preserves the weaker bound.
+
+Let $\delta=10^{-47}$. Each placement in Theorem 1 differs from $X$ by less than $\delta$ in Euclidean distance per vertex. For a tangent use $V$ after any necessary common reversal. For a pair use $V=Z-Y$, possibly exchanging the copies. In either case
+\[
+ |(X_i-X_j)\cdot(V_i-V_j)|\le 2\delta(R_i+R_j).
+\]
+For the pair this follows by subtracting the squared lengths, which gives exact orthogonality on the midpoint edge.
+
+\paragraph{A common side.}
+We claim that $n_F\cdot V_i\ge-10^{-42}R_i$ on every incident face of $X$. For a tangent this follows at once by changing normals. For disjoint copies use the nearby-face comparison of \href{https://proofs.mino.mobi/seven/papers/p5/paper}{Paper 5}, Lemma 3. We give the local argument since our surface has a boundary.
+
+On each face of $Y$ the sign of the oriented height of the corresponding centroid of $Z$ is nonzero. Its projection lies in the face. This sign is the same for adjacent faces. Indeed project their union along the normalized sum of the two oriented unit normals in $Y$. The projection has incidence cosine above $0.0005$ on both faces by the common positive direction above. It is a convex rhombus with the shared side as diagonal. The corresponding pair in $Z$ projects to a nearby convex quadrilateral, also split by the shared diagonal. To see stability, all four consecutive corner cross products in the projected rhombus have magnitude above $0.0004$, changing by at most $20\delta$. The projected face centroids have distance above $10^{-5}$ from the sides of their triangles by the area bound. The two graphs are disjoint over the connected intersection of the quadrilaterals, so their height order there is constant. Comparing at each projected centroid of $Z$ recovers the respective face sign. Face adjacency is connected. Choose the common positive order.
+
+On one such face take the point of $Z$ a fraction $t=32R_i$ of the way from vertex $i$ to the face centroid, and the point of $Y$ with the same barycentric coordinates. Their difference differs from $V_i$ by at most $4t\delta$. The point of $Y$ has in-plane boundary margin $t\sqrt3/6>8R_i$. The projection of the point of $Z$ to the face plane of $Y$ therefore lies inside. Its signed height is positive by comparison along the segment to the centroid, whose entire projection stays inside. Passing from the unit normal of $Y$ to the area normal of $X$ proves the claim, since unit normals change by less than $10\delta$. This uses only the incident face and its neighbors, even at a rim vertex.
+
+\paragraph{Absorbing the errors.}
+Put $\widehat V_i=V_i+10^{-38}R_i u_i$. By the sign estimate $\widehat V_i\in K_i$. Consider one certificate. Let $I$ consist of the endpoints of its nonzero edges, its targets and its root. For a site tested by Lemma 3 put $P_i$ equal to orthogonal projection off the middle direction. For all other sites let $P_i$ be the identity. The exact reserves of Section 4 give
+\[
+ B_i\cdot V_i \ \ge\
+ ({\bf1}_{i=r}q-{\bf1}_{i\in g})R_i
+ +10^{-15}|P_i V_i|-10^{-28}R_i
+ \qquad(i\in I).
+\]
+Indeed apply the cone bound to $\widehat V_i$ and change back using $|B_i|<10^9$. For earlier certificates move the added group vector to the other side using its norm bound. At a new group site use the strict norm reserve directly.
+
+Let $M=\max_{i\in I}R_i$. Then $\sum_{i\in I}|P_i V_i|\ge M/2$. The only case to check is a maximizing two-face site with projected speed below $M/2$. Its axial speed exceeds $0.8M$. The middle neighbor lies in $I$ and has full star. Its speed is at least $0.8M-4\delta M$ by the edge estimate, and is counted without projection.
+
+On summing, cancellation of the edge terms is accurate to at most $14\cdot10^6\delta\sum_{i\in I}R_i$ since degrees are at most seven. There are fewer than 2,200 sites. Hence the reserve of at least $10^{-15}M/2$ pays for both errors. This proves $\sum_{i\in g}R_i\ge qR_r$ for every group without dividing errors by a possibly tiny root speed.
+
+Finally the program checks the enumeration of Section 2, inclusion of each group in both orientations, disjointness within each level certificate and coverage of every pair. The smallest earlier lower bound is $1.01662053$. Every new lower bound also exceeds $1.016$. Lemma 2's group argument completes the proof.
+\end{proof}
+
+\secname{Separate lifts}
+
+Cut each strip once across its width. The disk and the remaining half strips form a simply connected piece. Gluing copies along paired cuts in a tree gives the universal cover. Use one free letter per strip, with inverse denoted by a minus sign. Explicitly, if the consecutive new vertices of a strip start at $n$, the directed edges
+\[
+        (n,n+2),\quad(n+1,n+2),\quad(n+1,n+3)
+\]
+carry its letter. Reverse edges carry the inverse and other edges read nothing. These labels cancel around faces. Starting with empty word at the root, append and freely reduce on every step. The resulting word and vertex label specify the lift. We can allow different lifts to have different velocities.
+
+\paragraph{Where the cover sits.}
+The universal cover is a subcomplex of the regular seven-around tiling. Indeed the verified rim incidences are at most five, adjacent fives are absent and every rim has length at least nine. As in \href{https://proofs.mino.mobi/seven/papers/p3/paper}{Paper 3}, Section 3, add one triangle on each boundary edge. At incidence five identify the two new apices there. Otherwise join the apices by a fan of $5-d$ triangles at the old vertex of incidence $d$. Only disjoint consecutive pairs merge. The new rims have incidences at most four, and further such annuli require no mergers. These ends retract onto the original frame. Giving faces hyperbolic angles $2\pi/7$ gives a complete surface by the uniform tile shape and bounded valence. Its universal cover is the regular tiling, in which the preimage of the original frame is connected and simply connected. This completion is combinatorial. No spatial realization of the added faces is used.
+
+\begin{corollary}
+For 778 of the 784 pairs, the conclusion of Theorem 1 holds on this cover, in both directions. Test on the sites reached from one lifted root. For the displacement version take two disjoint injective unit realizations of the cover, with the same coordinate tolerance on every lift. One may also compare a single such injective realization to itself after a nonidentity deck transformation.
+\end{corollary}
+
+\begin{proof}
+For each group take the graph of the listed edges. Include also the edge to the middle neighbor for each use of Lemma 3. Keep only the component containing the root. Summing on this component alone still gives the bound, since no nonzero coefficient leaves it. Targets outside the component can be dropped. In the component assign a word to every site by following edges from the root. Require consistency even on edges closing a cycle. Then require that the word at each retained target be the word given by its assigned tree path. If both tests hold, use the multipliers at exactly these lifts. The local cone checks use all incident normals there, including those from faces outside the component. The maximum-speed estimate still has its middle neighbors. For disjoint copies the common-side argument propagates along any finite chain of adjacent faces. For a deck transformation this uses only disjointness of corresponding lifts of each chart of one or two adjacent faces. These are distinct lifts of a simply connected patch, so injectivity gives precisely this disjointness. Thus Section 6 applies to the lifted component. Different groups can use different components and the target sets are still disjoint.
+
+The program lifts.py checks both directions. The only exceptions to this transport are C49, C59, C87, D59, D94 and D130, at slots $140,166,390,166,421,573$ respectively. A failed transport alone gives no converse.
+\end{proof}
+
+\paragraph{D130 changes the answer.}
+In D the two moving fifth sites in Section 5 have labels 1965 and 1966. Their assigned paths have empty word. Follow the motion instead, keeping to the 77 moving vertices starting at 130. This reaches both labels with word $(-49)$. In the cover the motion belongs to another copy of the strip.
+
+\begin{theorem}
+On the universal cover of D with its repeated reference positions, a smooth flex moves a lift of 130 while fixing every nonroot site reached from slot 573 in either direction, to all depths. In each direction at least $2^m$ distinct lifted sites are reached within $5+15m$ steps for every integer $m\ge0$. Furthermore there is one bounded injective realization of this infinite surface by unit triangles in three dimensions with the following property.
+
+There is a sequence of comparisons between the marked root and distinct returns to it in that realization. The root displacements are nonzero and tend to zero. For each fixed depth, in both directions, every reached nonroot displacement divided by the root displacement tends to zero in norm. The realization can be taken arbitrarily close to the repeated reference positions.
+\end{theorem}
+
+The repeated reference by itself has coincidences. The second assertion is about actual pairs of patches in one injective realization. In particular, for any fixed positive exponent and finite depth the total nonroot cost tends to zero. The depth is fixed before taking this limit. The theorem uses only known children. It supplies no completion of the open stars.
+
+\begin{proof}[Proof of the flex and the count]
+Let $S$ be the moving support in Section 5. The program escape.py follows all edges with both ends in $S$. The support is connected and the word $w_i$ obtained at each of its sites is independent of the path. The empty word occurs 62 times. The other words are the single letters $-53,-49,43,71$ with counts $1,2,6,6$. Thus one copy of the support can move by the anchored flex while every other vertex stays fixed. Each edge meeting it has the prescribed other endpoint or a fixed anchor with the correct label.
+
+To exclude every return to this copy, keep a finite state. It consists of the current and preceding labels, the number of assigned children, the last letter if any, and the word length capped at two. Start at $(130,573,2)$ with empty word. Generate all transitions of Section 2. On every reached transition with a letter, the letter is never inverse to the last one. Thus by induction there is no cancellation and length at least two is permanent. At every successor of length zero or one the program checks that its label and word are outside the lifted support. This test includes transitions back to previously visited states. Exhaustion takes 610,777 states and 691,181 transitions in positive order, 611,089 states and 691,889 transitions in reverse.
+
+For positive order a five-step path reaches state $(81,47,2)$ with no letters. Two paths of length 15 return to this same triple, one appending $42$, the other $-72$. In reverse order use $(124,43,3)$ and append $-28$ or $-11$ in 12 or 13 steps. The explicit paths are listed and checked in escape.py. Concatenating any $m$ choices gives distinct reduced words. All sites counted this way are stationary.
+\end{proof}
+
+\secname{Making the escape injective}
+
+\begin{proof}[Proof of the realization in Theorem 6]
+We use the construction of \href{https://proofs.mino.mobi/seven/papers/p3/paper}{Paper 3}, Sections 5 and 6, with a change in the dependence of the motion on the state. The anchored motion will have a square-root singularity at just one root state. At every reached nonroot lift the dependence will be locally Lipschitz at the state being compared.
+
+\paragraph{States and returns.}
+Here $s$ denotes a small construction parameter, unrelated to the cost exponent. Take $s=\exp(1)/m$ for a sufficiently large positive integer $m$. Use the same matrices as in Paper 3 with 72 letters,
+\[
+ L=\begin{pmatrix}1&s\\0&1\end{pmatrix},\quad
+ R=\begin{pmatrix}1&0\\s&1\end{pmatrix},\quad
+ G_j=L^jRL^{-j}.
+\]
+Act on projective angles by increasing lifts near the identity, and compress the angle $a$ to $t=(2/\pi)\arctan a$. Write $h_w$ for transport along a word $w$ in traversal order. These are increasing diffeomorphisms on $(-1,1)$. Each fixed finite transport is identity plus $O(s)$ in value and first derivative uniformly. Indeed on angles the increment and its derivative are periodic and $O(s)$, and the ratio of compression derivatives is $1+O(s)$.
+
+Take $t_*$ from the angle of the line of slope $\sqrt[3]{2}$. Distinct reduced words take $t_*$ to distinct states. To recall the argument, a nontrivial word fixing that slope gives a polynomial identity in the transcendental $s$ with algebraic coefficients. The degree in the slope is at most two, so the matrix would be scalar identically. At $s=3$ any nonzero power of $L$ sends $|x|\le |y|$ strictly into $|x|>|y|$ for nonzero vectors. Powers of $R$ interchange the roles. Combining consecutive equal generators in a reduced word gives alternating nonzero powers of $L$ and $R$ upon expansion, which send $(1,1)$ into a strict cone. This is impossible for a scalar.
+
+There are returns $t_j>t_*$ tending to $t_*$. Start with $B_0=G_2$ and take $B_{j+1}=G_1 B_j G_1^{-1} B_j^{-1}$. They are nontrivial words. In a free group only powers of the first generator commute with it, as is seen by stripping initial and final powers. Each commutator has zero exponent sums and so, if nontrivial, is no such power. The matrices tend to identity since
+\[
+ |B_{j+1}-I|\le 2|G_1-I|\,|B_j-I|\,|G_1^{-1}|\,|B_j^{-1}|
+\]
+in operator norm, with contraction factor below $1/2$ for small $s$. Their angle lifts also tend to identity. At each step the four small angle increments compose within less than half a period of identity, hence select the small lift of the new matrix, whose increment is bounded by a constant times its distance to identity. Use inverses when necessary and take a subsequence.
+
+\paragraph{A smooth family before the change.}
+Let $U$ be the exact corrected original field and $W$ the exact anchored tangent. First place each label $i$ at a function $F_i(t)$ as in Paper 3. For each oriented edge with transport $h_{ij}$ require
+\[
+ |F_i(t)-F_j(h_{ij}(t))|=1,\qquad
+ F_i(t)=X_i+stU_i+O(s^2).
+\]
+The expansion holds also in first state derivative. In predecessor order, correct the proposed point in the span of its reference edges to predecessors. Their independence is checked in the frame replay and persists at $X$. The squared-length equations have invertible derivative on that span. Errors before correction are $O(s^2)$ also in first derivative by tangency and the transport estimate. Smooth implicit solution gives these uniform expansions by finite induction.
+
+For an occurrence of the support based at state $u$ put label $i\in S$ at state $h_{w_i}(u)$. Consistency on internal edges makes the 188 equations the same equations in moving columns as in Section 5, with the anchors supplied by the appropriate edge transports. Different occurrences have disjoint moving vertices and there is no edge between their moving vertices. An anchor shared by several occurrences remains at its prescribed position.
+
+Introduce a parameter $b$ for this occurrence. Starting from the smooth placement add $bW$ on the moving columns, then correct in a fixed right-inverse image for the 188 equations at $X$. By full row rank this gives smooth increments $D_i(u,b)$ vanishing at $b=0$. Uniformly for small $s,b$,
+\[
+ \partial_bD_i=W_i+O(s+|b|),\qquad
+ \partial_uD_i=O(s|b|).
+\]
+Indeed the derivative in $b$ at the reference is $W$ by tangency. The initial coordinates and anchors have state derivative $O(s)$. The correction depends smoothly on those data and the increment vanishes identically at zero parameter for the exact initial family. Differentiate in both variables and integrate from zero. There are only finitely many transports involved in a support.
+
+Now set
+\[
+ b(u)=s\sqrt{\max(0,u-t_*)}.
+\]
+At a moving label with state $t$, use the increment at $u=h_{w_i}^{-1}(t)$ and $b=b(u)$. Every occurrence uses one common parameter, so all edges are unit. Each position changes from $X$ by $O(s)$ uniformly. No derivative of the square root at the threshold is required.
+
+\paragraph{Separation with a nonsmooth parameter.}
+Place the cover using the orbit of $t_*$. Suppose there are collisions along a sequence $s\to0$. By compactness and injectivity of $X$ the projected points $p,q$ in the finite frame tend after extraction to the same point $p_*$. Pass to fixed incident closed faces $F,G$ containing $p,q$. Use a common vertex of their intersection for the local state. The local affine charts agree on shared subfaces by cancellation around triangles. The two states can be ordered $t\ge r$ by interchanging the points and their faces. Write $H(p,t)$ for the resulting point in a chart.
+
+Put $d$ equal to the intrinsic distance between $p,q$ in the finite frame. At fixed state the spatial increment differs from that of $X$ by $O(sd)$, by the uniform vertex errors and the finite local sectors. At fixed $p$ the state increment from $r$ to $t$ is
+\[
+ A(U(p_*)+o(1))+\sum_{i\in F\cap S} c_i(W_i+O(s)),
+ \qquad A=s(t-r).
+\]
+Here $U$ is affinely interpolated and $i\in F$ denotes a vertex of $F$. The coefficient $c_i$ is the barycentric weight at $p$ times the increase in $b$ at the transported support state. It is nonnegative because every transport is increasing. For this formula change $b$ at fixed support state and then change the state at fixed $b$. The second change costs $O(s^2(t-r))$ by the two derivative estimates, even for extremely close states.
+
+Any vertex outside $G$ has barycentric weight $O(d)$, by the Lipschitz piecewise affine vertex function vanishing on $G$. Its term is $O(sd)$. Thus collision implies
+\[
+ X(q)-X(p)=A U(p_*)+
+ \sum_{i\in F\cap G\cap S}c_i W_i+o(A+B+d),
+ \qquad B=\sum_{i\in F\cap G\cap S}c_i .
+\]
+All vectors on the right have strictly positive product with the normal of every face incident to the common subface $F\cap G$. In particular their positive combinations have norm bounded below by a fixed multiple of the coefficient sum. Since $X$ is locally bi-Lipschitz, $A+B$ and $d$ are comparable for a nontrivial collision. If both vanish then the same base point and state specify the same lifted point.
+
+After normalization and passage to a subsequence, the combination on the right divided by $A+B$ tends to a nonzero vector $v$. We claim that projection perpendicular to $v$ is locally bi-Lipschitz on the chosen faces of $X$ at $p_*$. In a face or on an edge this follows from strict face signs. At a vertex where the common subface is just that vertex, $v$ is a convex combination of the original direction there and, if present, the anchored one. Both project the fan without overlap. Along the segment of directions every successive projected turn stays strictly between zero and $\pi$. On a closed fan the turn count is constant. On an open fan the total starts and ends below $2\pi$. Reaching $2\pi$ requires a zero determinant of the two end rays with the direction. That determinant is affine in the mixing parameter and nonzero at both ends by the fan checks. At an interior zero where the rays coincide in projection it changes sign and the total crosses $2\pi$. Returning below would require a second zero. Thus the fan projects with an open gap throughout.
+
+There is one qualification when $p_*$ is a vertex and the common subface contains an edge or face. In that case $v$ need not project the entire star without overlap. Only the two chosen faces are needed. They coincide or have a shared edge, so the same strict signs give the local estimate on their union. Likewise if $p_*$ is on an edge and the common subface is a face, only that face is used. In all cases the inverse on the projected sectors is Lipschitz by the finite angles and nonsingular face restrictions. Projecting the collision equation now bounds a positive multiple of $d$ by $o(d)$, a contradiction. Distinct lifts of a chart have distinct states by the free orbit. This proves injectivity for sufficiently small $s$.
+
+\paragraph{The ratios.}
+Fix such an $s$. Compare the patch based at $t_*$ with the one at $t_j$, following the same paths in each. Write $\eta_j=t_j-t_*$. At the root the displacement is
+\[
+ s\sqrt{\eta_j}\,(W_{130}+O(s))+O(s\eta_j).
+\]
+The coefficient of the leading term stays away from zero for small $s$. At a reached nonroot site outside $S$ the position is smooth in the starting state. At one with label in $S$ its word differs from $w_i$ by the avoidance check. The transported support state at the starting value is therefore different from $t_*$ by freeness. The square root is locally Lipschitz there. In both cases displacement is $O(\eta_j)$, with constant allowed to depend on the path. This proves the ratio claim at every fixed finite depth along the same sequence.
+\end{proof}
+
+\secname{The remaining search}
+
+Keeping a single displacement per label excludes every complete four-level start on these two frames. Allowing different lifts to move separately leaves six exceptions to the present certificates. D130 gives an actual escape in that setting. Its assigned paths already form an infinite set, but only 78 of the 89 fifth sites are present. The main construction question is whether one can supply the missing children while keeping the root free and their relative motion small.
+
+Even on the present surface the estimates at individual paths give no uniform bound over an infinite antichain. The separate first-ring condition can call for a different comparison. The upper bound on the packing exponent remains $0.2479$ with the fold hypothesis. No general lower bound or decision of three-dimensional existence is claimed here.
+% END BODY
+\end{document}

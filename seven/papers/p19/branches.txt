@@ -1,0 +1,19 @@
+C complete fourth levels 392 certified 388 minimum in units of 10^-8 101662053
+Uncertified root and slot [(49, 140), (55, 156), (87, 390), (94, 421)]
+All complete fifth-level orientations covered 252
+C 55 156 depth 6 sites [144, 143] lower in 1e-8 units 102770706
+C 49 140 depth 7 sites [169, 169] paid 5 lower in 1e-8 units 102980116
+C 94 421 depth 4 sites [34, 34] paid 10 lower in 1e-8 units 102259740
+C 87 390 depth 7 sites [239, 239] paid 2 lower in 1e-8 units 102689038
+C 392 pairs, 784 directions, no exceptions
+D complete fourth levels 392 certified 387 minimum in units of 10^-8 102770706
+Uncertified root and slot [(49, 140), (59, 166), (94, 421), (126, 557), (130, 573)]
+All complete fifth-level orientations covered 252
+D 126 557 depth 5 sites [76, 75] lower in 1e-8 units 102770706
+D 49 140 depth 4 sites [34, 34] paid 7 lower in 1e-8 units 102504342
+D 94 421 depth 5 sites [76, 76] paid 41 lower in 1e-8 units 102980116
+D 130 573 depth 7 sites [189, 189] paid 2 lower in 1e-8 units 102980116
+D 59 166 depth 7 sites [168, 168] paid 43 lower in 1e-8 units 102247114
+D130 known levels 1 [1, 2, 5, 13, 34, 78, 122, 189] two capped sites on level five
+D130 known levels -1 [1, 2, 5, 13, 34, 78, 122, 189] two capped sites on level five
+D 392 pairs, 784 directions, no exceptions

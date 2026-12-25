@@ -1,0 +1,5 @@
+Moving vertices by transport [((), 62), ((-53,), 1), ((-49,), 2), ((43,), 6), ((71,), 6)]
+Direction 1 returns (81, 47, 2) letters [42, -72] lengths 15 15
+Direction 1 states 610777 transitions 691181 no cancellation or support hit
+Direction -1 returns (124, 43, 3) letters [-28, -11] lengths 12 13
+Direction -1 states 611089 transitions 691889 no cancellation or support hit
