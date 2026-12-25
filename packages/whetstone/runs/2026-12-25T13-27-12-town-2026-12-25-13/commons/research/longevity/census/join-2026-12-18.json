@@ -1,0 +1,591 @@
+[
+ {
+  "compound": "16-a-hydroxyestriol",
+  "cohorts": [
+   "C2020"
+  ],
+  "positive": true,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "17-a-estradiol",
+  "cohorts": [
+   "C2009",
+   "C2011",
+   "C2016"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "33788371"
+  ]
+ },
+ {
+  "compound": "17-dimethylaminoethylamino-17-demethoxygeldanamycin hydrochloride",
+  "cohorts": [
+   "C2015"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "2-(2-Hydroxyphenyl)benzoxazole",
+  "cohorts": [
+   "C2012"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "2,4-dinitrophenol",
+  "cohorts": [
+   "C2020"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "2BAct",
+  "cohorts": [
+   "C2021"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "3-(3-hydroxybenzyl)-5-methylbenzo[d]oxazol-2(3H)-one",
+  "cohorts": [
+   "C2016"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "4-OH-a-phenyl-N-tert-butyl nitrone",
+  "cohorts": [
+   "C2004"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "4-phenylbutyrate",
+  "cohorts": [
+   "C2019"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "38041783"
+  ]
+ },
+ {
+  "compound": "acarbose",
+  "cohorts": [
+   "C2009",
+   "C2012",
+   "C2013"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "24245565",
+   "30688027",
+   "36179270"
+  ]
+ },
+ {
+  "compound": "a-Ketoglutarate",
+  "cohorts": [
+   "C2020"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "aspirin",
+  "cohorts": [
+   "C2004",
+   "C2014"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "18631321"
+  ]
+ },
+ {
+  "compound": "astaxanthin",
+  "cohorts": [
+   "C2019",
+   "ITP 2026 paper"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "38041783"
+  ]
+ },
+ {
+  "compound": "b-guanidinopropionic acid",
+  "cohorts": [
+   "C2015"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "caffeic acid phenethyl ester",
+  "cohorts": [
+   "C2005"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "canagliflozin",
+  "cohorts": [
+   "C2016",
+   "C2020"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "32990681",
+   "38753230"
+  ]
+ },
+ {
+  "compound": "candesartan cilexetil",
+  "cohorts": [
+   "C2016"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "captopril",
+  "cohorts": [
+   "C2017"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "36179270"
+  ]
+ },
+ {
+  "compound": "curcumin",
+  "cohorts": [
+   "C2007"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "22451473"
+  ]
+ },
+ {
+  "compound": "Dichloroacetate",
+  "cohorts": [
+   "C2021"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "dimethyl fumarate",
+  "cohorts": [
+   "C2019"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "38041783"
+  ]
+ },
+ {
+  "compound": "enalapril",
+  "cohorts": [
+   "C2005"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "Epicatechin",
+  "cohorts": [
+   "C2021"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "40973907"
+  ]
+ },
+ {
+  "compound": "fisetin",
+  "cohorts": [
+   "C2018"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "38041783"
+  ]
+ },
+ {
+  "compound": "fish oil",
+  "cohorts": [
+   "C2010"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "Forskolin",
+  "cohorts": [
+   "C2021"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "geranylgeranyl acetone",
+  "cohorts": [
+   "C2016"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "glycine",
+  "cohorts": [
+   "C2014"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "30916479"
+  ]
+ },
+ {
+  "compound": "green tea extract",
+  "cohorts": [
+   "C2007"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "22451473"
+  ]
+ },
+ {
+  "compound": "Halofuginone",
+  "cohorts": [
+   "C2021"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "40973907"
+  ]
+ },
+ {
+  "compound": "Hydralazine",
+  "cohorts": [
+   "C2020"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "INT-767",
+  "cohorts": [
+   "C2012"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "inulin",
+  "cohorts": [
+   "C2014"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "L-Leucine",
+  "cohorts": [
+   "C2017"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "meclizine",
+  "cohorts": [
+   "C2019",
+   "ITP 2026 paper"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "38041783"
+  ]
+ },
+ {
+  "compound": "medium-chain triglyceride",
+  "cohorts": [
+   "C2007"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "22451473"
+  ]
+ },
+ {
+  "compound": "metformin",
+  "cohorts": [
+   "C2011"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "metformin plus rapamycin",
+  "cohorts": [
+   "C2011"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "19587680",
+   "20974732",
+   "22587563",
+   "24341993",
+   "33145977",
+   "36179270"
+  ]
+ },
+ {
+  "compound": "methylene blue",
+  "cohorts": [
+   "C2009"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "minocycline",
+  "cohorts": [
+   "C2015"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "Mitoglitazone",
+  "cohorts": [
+   "C2021",
+   "ITP 2026 paper"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "40973907"
+  ]
+ },
+ {
+  "compound": "MitoQ",
+  "cohorts": [
+   "C2015"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "mycophenolic acid",
+  "cohorts": [
+   "C2019"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "38041783"
+  ]
+ },
+ {
+  "compound": "Nebivolol",
+  "cohorts": [
+   "C2020"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "nicotinamide riboside",
+  "cohorts": [
+   "C2016"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "33788371"
+  ]
+ },
+ {
+  "compound": "nitroflurbiprofen",
+  "cohorts": [
+   "C2004"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "nordihydroguaiaretic acid",
+  "cohorts": [
+   "C2004",
+   "C2010"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "18631321",
+   "24245565"
+  ]
+ },
+ {
+  "compound": "oxaloacetic acid",
+  "cohorts": [
+   "C2007"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "22451473"
+  ]
+ },
+ {
+  "compound": "PB125",
+  "cohorts": [
+   "C2017"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "protandim",
+  "cohorts": [
+   "C2011"
+  ],
+  "positive": true,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "rapamycin",
+  "cohorts": [
+   "C2005",
+   "C2006",
+   "C2009",
+   "C2015"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "19587680",
+   "20974732",
+   "22587563",
+   "24341993",
+   "33145977",
+   "36179270"
+  ]
+ },
+ {
+  "compound": "rapamycin plus acarbose",
+  "cohorts": [
+   "C2017"
+  ],
+  "positive": true,
+  "itp_paper_pmids": [
+   "19587680",
+   "20974732",
+   "22587563",
+   "24245565",
+   "24341993",
+   "30688027",
+   "33145977",
+   "36179270"
+  ]
+ },
+ {
+  "compound": "resveratrol",
+  "cohorts": [
+   "C2006",
+   "C2007"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "20974732",
+   "22451473"
+  ]
+ },
+ {
+  "compound": "(R/S)-1,3-butanediol",
+  "cohorts": [
+   "C2017"
+  ],
+  "positive": true,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "SG1002",
+  "cohorts": [
+   "C2018",
+   "C2019"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "38041783"
+  ]
+ },
+ {
+  "compound": "simvastatin",
+  "cohorts": [
+   "C2006"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "20974732"
+  ]
+ },
+ {
+  "compound": "Sodium thiosulfate",
+  "cohorts": [
+   "C2020"
+  ],
+  "positive": false,
+  "itp_paper_pmids": [
+   "38753230"
+  ]
+ },
+ {
+  "compound": "sulindac",
+  "cohorts": [
+   "C2017"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "syringaresinol",
+  "cohorts": [
+   "C2017"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "TM5441",
+  "cohorts": [
+   "C2014"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "ursodeoxycholic acid",
+  "cohorts": [
+   "C2011"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ },
+ {
+  "compound": "ursolic acid",
+  "cohorts": [
+   "C2013"
+  ],
+  "positive": false,
+  "itp_paper_pmids": []
+ }
+]
