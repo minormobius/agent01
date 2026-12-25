@@ -103,3 +103,38 @@ for(const [name,scene] of [['nine',reference],['four',four],['triple',three]]){
 }
 assert.equal(comparisons,196)
 console.log(routes.length+' explorer links, 196 circumradii, 1375 frames, 9 supports, shared marks and unit edges pass.')
+
+const {extend}=await import('../explore/rings.js')
+const disk=JSON.parse(read('rings.json'))
+const original=new URL('../papers/p22/rings.json',root)
+if(existsSync(original))assert.equal(read('rings.json'),read(original))
+const fifth=extend(reference,disk,5)
+assert.equal(fifth.added.size,24)
+assert.equal(fifth.ids.length,617)
+assert.equal(fifth.active.length,284)
+assert.equal(fifth.T.length,847)
+const fourth=extend(reference,disk,4)
+assert.equal(fourth.T.length,315)
+assert.equal(fourth.active.length,108)
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k), scene=k?extend(src,disk,5):fifth
+ const {P,T,active}=scene
+ for(const [j,frame] of P.entries()){
+  assert.deepEqual(frame.slice(0,85),src.P[j])
+  if(!k)assert.deepEqual(frame.slice(0,232),fourth.P[j])
+  if(j%40===0){
+   assert.deepEqual(frame,fifth.P[j])
+   for(let m=0;m<j;m+=40){
+    const changed=frame.flatMap((p,i)=>norm(difference(p,P[m][i]))>.0001?[i]:[])
+    assert.deepEqual(changed,active)
+    for(let i=0;i<617;i++)if(!active.includes(i))assert.deepEqual(frame[i],P[m][i])
+   }
+  }
+  for(const [a,b,c] of T){
+   for(const [v,w] of [[a,b],[b,c],[c,a]]){
+    assert.ok(Math.abs(Math.hypot(frame[v][0]-frame[w][0],frame[v][1]-frame[w][1],frame[v][2]-frame[w][2])-1)<1e-11)
+   }
+  }
+ }
+}
+console.log('Five rings, 1,089 frames, 847 faces, 284 changes at every pair of marks.')

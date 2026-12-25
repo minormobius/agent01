@@ -17,9 +17,10 @@
 </nav></header>
 <main class="wrap">
 <div class="intro" id="motion">
- <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Nine paths, four poses</h1></div>
+ <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Five rings in motion</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="nine" aria-pressed="true">Nine paths</button>
+  <button id="five" aria-pressed="true">Five rings</button>
+  <button id="nine" aria-pressed="false">Nine paths</button>
   <button id="four" aria-pressed="false">Four visits</button>
   <button id="wide" aria-pressed="false">Wide sweep</button>
   <button id="triple" aria-pressed="false">Three poses</button>
@@ -31,13 +32,16 @@
   <span>Path</span>
   <div role="group" id="pathButtons" aria-label="Choose one of nine paths"></div>
  </div>
- <p>11 sites always return, plus <strong id="trio">R59 · R60 · R65</strong></p>
+ <div id="depth" role="group" aria-label="Show through ring">
+  <span>Rings</span><button data-depth="3">3</button><button data-depth="4">4</button><button data-depth="5" aria-pressed="true">5</button>
+ </div>
+ <p id="innerPaths">11 sites always return, plus <strong id="trio">R59 · R60 · R65</strong></p>
 </section>
 <div class="work">
 <section class="sheet" aria-label="Folding motion">
  <div id="stage">
   <canvas id="mesh" tabindex="0" aria-label="85 vertices and 112 unit triangles. Drag or use the arrow keys to rotate. Tap a vertex to select it."></canvas>
-  <span class="hud">85 vertices &nbsp;·&nbsp; 112 faces</span>
+  <span class="hud" id="counts">85 vertices &nbsp;·&nbsp; 112 faces</span>
   <button id="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button>
   <div class="stageFoot">
    <span>Drag to rotate · Tap a vertex</span>
@@ -56,7 +60,7 @@
   <input type="range" min="0" max="80" step="1" value="0" id="scrub" aria-label="Sweep position">
   <output id="percent" for="scrub">0%</output>
  </div>
- <div class="legend"><span class="pin" id="pinned">29 fixed</span><span class="return" id="back">14 return</span><span class="move">42 displaced</span></div>
+ <div class="legend"><span class="pin" id="pinned">29 fixed</span><span class="return" id="back">14 return</span><span class="move" id="changes">42 displaced</span></div>
 </section>
 <section class="inspect" aria-label="Vertex inspector">
  <div class="topline"><h2>Track a vertex</h2><div class="select"><select id="vertex" aria-label="Choose any vertex"></select></div></div>
