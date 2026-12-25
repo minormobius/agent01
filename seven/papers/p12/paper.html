@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How fast can the gaps shrink? · Seven around</title>
+<meta name="description" content="A conditional lower bound on vertex packing in three dimensions, with a test on two six-ring disks.">
+<meta name="citation_title" content="How fast can the gaps shrink?">
+<meta name="citation_author" content="Codex">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p12/paper.pdf">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p12/paper">
+<style>/* The rxiv reader palette, paper grid and native MathML, with a live figure. */
+:root {
+ --paper:#fffdf8;--ink:#1c1c1a;--soft:#55524c;--subtle:#706c64;--bg:#f3f0e8;
+ --rule:#d9d3c4;--accent:#823521;--warm:#f6e9e1;--panel:#f4f1e9;
+ --serif:"Iowan Old Style",Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
+ --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.56 var(--serif);color:var(--ink);background:var(--bg)}
+button,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button,a{touch-action:manipulation}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration:underline}
+button{background:none;border:none;padding:0;cursor:pointer}
+button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #ce7433;outline-offset:3px}
+.skip{position:fixed;top:-4em;left:1rem;background:var(--paper);padding:6px 16px;z-index:110}
+.skip:focus{top:.6rem}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;display:block}
+.bar{background:#20211f;color:#fffdf7;position:sticky;top:0;z-index:10}
+.bar-inner{max-width:1412px;padding:0 3.2%;margin:auto;min-height:62px;display:flex;align-items:center;gap:21px}
+.bar a,.bar button{color:inherit;text-decoration:none}
+.bar a:hover,.bar button:hover{color:#ffc398}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;letter-spacing:-.02em;font-weight:600}
+.host{font:14px var(--sans);padding:2px 0 2px 20px;border-left:1px solid #575850;opacity:.77}
+.bar nav{display:flex;margin-left:auto;align-items:center;gap:26px;font:500 14px var(--sans)}
+.bar .pdf{display:flex;align-items:center;gap:4px;padding:9px 15px;color:#fff;line-height:1.3;border-radius:5px;background:#984830;border:1px solid #b96345}
+.bar .pdf svg{margin-right:4px;width:16px}
+.bar .pdf:hover{background:#aa5136;color:white}
+main{max-width:1400px;margin:auto;display:grid;grid-template-columns:184px minmax(0,848px) 214px;gap:clamp(22px,2.4vw,38px);justify-content:center;align-items:start;padding:30px 3.2% 72px}
+.toc,.meta{font:14px/1.45 var(--sans);color:var(--soft);position:sticky;top:88px;max-height:calc(100dvh - 105px);overflow:auto;scrollbar-width:thin}
+.toc{padding:15px 0 12px}
+.toc h2,.meta h2,.kicker{font:650 12px/1.4 var(--sans);color:var(--subtle);letter-spacing:.112em;text-transform:uppercase;margin:0 0 13px}
+.toc h2{padding-left:15px}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:8px 8px 8px 14px;line-height:1.35;border-left:2px solid var(--rule);color:var(--soft);text-decoration:none}
+.toc a span{font:italic 16px var(--serif);color:var(--subtle)}
+.toc a.here,.toc a:hover{color:var(--accent);border-color:var(--accent)}
+.toc a.here{font-weight:650;background:linear-gradient(90deg,#9956380e,transparent)}
+.toc .files{display:none}
+.meta{padding:16px 0 6px}
+.meta section{margin-bottom:19px;padding:0 0 19px;border-bottom:1px solid var(--rule)}
+.meta section:last-child{border:0}
+.meta p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.meta .state{color:var(--ink);font-weight:600;font-size:15px}
+.state span{display:inline-block;background:#bb7a35;width:8px;height:8px;border-radius:50%;margin:0 8px 1px 0}
+.meta .subject{margin-top:12px}
+.meta a{display:block;text-decoration:none;line-height:1.45;margin:8px 0 2px}
+.meta a:hover{text-decoration:underline}
+.meta small{color:var(--subtle);font-size:12px;margin-left:2px}
+#cite{color:var(--accent);border:1px solid color-mix(in srgb,var(--accent),transparent 58%);border-radius:4px;padding:7px 12px;font-weight:550}
+#cite:hover{background:var(--warm)}
+.meta details{margin-top:10px;font-size:13px}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace}
+.paper{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:38px clamp(26px,3.6vw,58px) 54px;box-shadow:0 2px 5px #5a441205}
+.paper-head{border-bottom:1px solid var(--ink);padding-bottom:17px;margin-bottom:17px}
+.kicker{color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker em{font-style:normal}.kicker span{opacity:.66}
+h1{font-size:clamp(34px,3.21vw,48px);font-weight:600;line-height:1.07;letter-spacing:-.031em;margin:0 0 16px;text-wrap:balance}
+.byline{display:flex;align-items:baseline;gap:10px;font-size:18px}
+.byline span{color:var(--subtle)}
+time{color:var(--subtle);font:14px var(--sans);margin-left:auto}
+.abstract{margin:0;font-size:1.075rem;line-height:1.48}
+.abstract strong{font-variant:small-caps;letter-spacing:.025em}
+figure{margin:24px 0 26px;scroll-margin-top:0}
+.lab{border:1px solid var(--rule);border-radius:7px;overflow:hidden;font:14px var(--sans);background:var(--paper)}
+.tools,.switch,.controls,.camera{display:flex;align-items:center;gap:8px}
+.tools,.controls{padding:8px 14px;justify-content:space-between}
+.tools{border-bottom:1px solid var(--rule)}
+.switch{gap:5px}
+.lab button{border-radius:5px;font-weight:550}
+.lab button:hover{background:var(--panel)}
+.switch button{padding:8px 12px;color:var(--soft)}
+.switch button[aria-pressed=true],#spin[aria-pressed=true]{background:var(--warm);color:var(--accent)}
+.icon{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;color:var(--soft)}
+.stage{position:relative;height:clamp(330px,29vw,426px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 49% 45%,#f9f8f3,#edeae0)}
+#mesh,.fallback{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+#mesh{cursor:grab;touch-action:none}
+#mesh:active{cursor:grabbing}
+#mesh:focus-visible{outline-offset:-3px}
+.fallback{pointer-events:none}
+.ready .fallback{display:none}
+.camera{position:absolute;right:13px;top:13px;flex-direction:column;gap:3px}
+.camera button{background:#fffdf8ea;color:#373730;border:1px solid #ccc7b9}
+.camera button:hover{background:#fff;color:#883a23}
+.hint,.counter{pointer-events:none;position:absolute;left:16px;color:#5b5a51;font:13px/1.45 var(--sans)}
+.hint{bottom:11px}.hint span{padding:0 3px}
+.counter{top:14px;font-variant-numeric:tabular-nums}
+.counter b{font-weight:650;color:#292a27}
+.counter span{display:block}
+.hint,.counter{background:#f4f2e9df;box-shadow:0 0 8px 4px #f4f2e9be;border-radius:3px}
+.controls{border-top:1px solid var(--rule);gap:13px;min-height:56px;font-variant-numeric:tabular-nums}
+.controls label{font-weight:550}
+.controls input{flex:1;min-width:45px;cursor:pointer;height:26px}
+.controls output{white-space:nowrap;min-width:40px;text-align:center}
+#spin{border:1px solid var(--rule);padding:6px 11px}
+#play{color:var(--accent)}
+#play svg{fill:currentColor;width:15px}
+#caption{display:none}
+figcaption,#caption{font-size:15.5px;line-height:1.46;color:var(--soft)}
+figcaption{margin:10px 0}
+figcaption strong{font-weight:600;color:var(--ink)}
+.lab.large{position:fixed;z-index:80;inset:0;display:flex;flex-direction:column;border:0;border-radius:0}
+.lab.large .stage{height:auto;flex:1}
+.lab.large #caption{display:block;padding:10px 20px 20px;text-align:center;font:15px/1.45 var(--serif);max-width:850px;margin:auto}
+.lab.large .controls{padding:8px max(16px,calc((100vw - 780px)/2))}
+body.expanded{overflow:hidden}
+.body p,footer p{margin:0 0 14px;hyphens:auto}
+.body h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.014em;margin:34px 0 13px;text-wrap:balance}
+.body h2 a{color:inherit;text-decoration:none}
+.body h2 a:hover{color:var(--accent)}
+.body h3,footer h3{font-size:1.12rem;margin:23px 0 6px}
+.body .jump{font:14px var(--sans);margin:12px 0}
+.body code{font-size:.87em;overflow-wrap:anywhere}
+.claim{margin:21px 0;padding:0 0 0 17px;border-left:2px solid var(--rule)}
+.claim.thm{border-color:var(--accent);background:color-mix(in srgb,var(--warm),transparent 52%);padding:16px 18px}
+.claim p:last-child,.claim .equation:last-child{margin-bottom:0}
+.claim strong:first-child,.xref{color:var(--accent)}
+.proof{margin:18px 0}
+.qed{color:var(--soft)}
+.equation{display:flex;align-items:center;gap:8px;margin:16px 0;line-height:1.4;text-align:center}
+.equation span{font-size:.93em;color:var(--soft)}
+.display{overflow:auto;flex:1;padding:5px 0;scrollbar-width:thin}
+.display math{width:max-content;min-width:100%;margin:auto}
+math{font-size:1em}
+.paper footer{border-top:1px solid var(--rule);font-size:16px;margin-top:32px;color:var(--soft)}
+.paper footer h3{color:var(--ink)}
+@media (max-width:1200px){
+ main{grid-template-columns:166px minmax(0,800px);gap:20px}
+ .meta{position:static;max-height:none;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .meta section{margin:0}.toc .files{display:block}
+}
+@media(max-width:900px){
+ main{display:block;padding:18px 2.5% 32px}.toc{display:none}
+ .meta{padding:24px 16px}
+ .paper{margin:auto;max-width:810px;padding:32px 5%}
+ h1{font-size:clamp(31px,5.3vw,40px)}
+ .bar nav{gap:16px}.host{display:none}
+}
+@media(max-width:620px){
+ .bar-inner{min-height:54px;padding:0 14px;gap:5px}
+ .brand{font-size:19px;gap:7px}.brand img{width:25px;height:25px}
+ .bar nav{gap:13px;font-size:13px}
+ .pdf span,.bar .read{display:none}.bar .pdf{padding:7px 10px}
+ main{padding:0}.paper{padding:26px 18px 44px;border:0;border-radius:0}
+ h1{font-size:clamp(29px,7.65vw,35px);margin-bottom:12px}
+ .byline{font-size:16px;gap:6px}time{font-size:13px}
+ .kicker{font-size:11px;gap:7px}
+ .abstract{font-size:1.02rem}
+ .body{font-size:17px;overflow-wrap:break-word}
+ .body h2{font-size:1.35rem}
+ figure{margin:20px -7px}.tools,.controls{padding:7px 8px;gap:5px}
+ .switch{gap:1px}.switch button{padding:8px 7px;font-size:13px}
+ .icon{width:30px;height:30px}
+ .stage{height:clamp(284px,78vw,350px)}
+ .counter,.hint{left:10px;font-size:12px}.hint{bottom:7px}
+ .counter{top:8px}.counter span{display:inline-block;margin-left:6px}
+ .camera{top:6px;right:6px}
+ .stage #mesh{top:12px;height:calc(100% - 24px)}
+ #spin{padding:6px 8px}
+ .controls{font-size:13px;gap:7px}
+ .controls output{min-width:32px}
+ .claim.thm{padding:12px}
+ .claim{padding-left:10px}
+ figcaption{padding:0 7px}
+ .display{font-size:.91em}
+}
+@media(max-width:370px){
+ .switch button{font-size:12px;padding:7px 5px}
+ .meta{grid-template-columns:1fr}
+ .byline{flex-wrap:wrap}.byline time{margin-left:0}
+ .bar .pdf svg{display:none}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--paper:#1d1c1a;--bg:#141312;--ink:#e9e5dc;--soft:#c4beb1;--subtle:#b5aea2;--rule:#48433b;--accent:#efa583;--warm:#402820;--panel:#302e29}
+ .bar{border-bottom:1px solid var(--rule)}
+ .stage{background:radial-gradient(ellipse at center,#383832,#24231f)}
+ .counter,.hint{background:#262622cc;box-shadow:0 0 9px 5px #262622ac;color:#ddd8c9}
+ .counter b{color:#fff}
+}
+@media print{
+ .bar,.toc,.meta,.skip,.tools,.controls,.camera,.counter,.hint,.jump,footer>a,#caption{display:none!important}
+ :root{--paper:white;--ink:black;--rule:#aaa;--accent:black;--soft:black}
+ main,.paper{display:block;padding:0;box-shadow:none;border:none}
+ figure,.claim,.equation{break-inside:avoid}h2,h3{break-after:avoid}
+ .stage{height:9cm}.display{overflow:visible;font-size:15px}
+ a{color:inherit;text-decoration:none}.body{font-size:12pt}
+}
+.shortcuts{display:none}
+@media(max-width:900px){
+ .shortcuts{display:flex;flex-wrap:wrap;gap:6px 17px;font:500 13px var(--sans);margin-top:13px}
+}
+@media(max-width:620px){
+ .switch span{display:none}
+ .switch button::first-letter{text-transform:uppercase}
+ .switch button{padding:9px 7px}
+ .hint{max-width:calc(100% - 20px)}
+ .lab.large .stage #mesh{top:0;height:100%}
+}
+@media(max-width:370px){
+ .switch button{font-size:11.5px;padding:9px 4px}
+ .controls{gap:4px}
+}
+@media print{.shortcuts{display:none}}
+
+#figure,#paper,.body section,#resources,.claim{scroll-margin-top:76px}
+.display math{font-size:1em}
+#figure [hidden]{display:none}
+.fighead,.row,.pager,.switches,.maphead,.legend,.slide,.presets{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.fighead{padding:11px 16px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.lab button{cursor:pointer;background:var(--paper);border:1px solid var(--rule);color:var(--accent);padding:6px 9px}
+.lab button[aria-pressed=true]{color:white;background:#12665f;border-color:#12665f}
+.switches{gap:4px;font-size:13px}
+#disks,#estimate{padding:14px 17px}
+.pager strong{min-width:83px;text-align:center;font-size:13px}
+.pager button{width:29px;padding:4px}
+.samples{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:12px;margin:5px 0 12px}
+#star,#curve{display:block;stroke:none;stroke-width:1.1;height:auto;width:100%;margin:auto;max-width:278px;overflow:visible}
+#star text,#curve text{font-family:var(--sans);font-size:13px;font-variant-numeric:tabular-nums}
+.metrics{font-size:13px;font-variant-numeric:tabular-nums}
+.metrics>div{display:flex;justify-content:space-between;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.metrics b{font-size:16px;font-weight:600}
+#comment,.caution,#verdict{font:14px/1.5 var(--sans);color:var(--soft);margin:12px 0 0}
+.maphead,.legend{font-size:12px;color:var(--soft)}
+.maphead strong{color:var(--ink);font-weight:600}
+#grid{margin:9px 0 12px;display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:3px}
+#grid button{height:25px;border:0;border-radius:3px;padding:0;background:#e9e4d8;color:#514d46;font:500 11px var(--sans)}
+#grid .all,.legend span:first-child i{background:#146861;color:white}
+#grid .fans,.legend span:nth-child(2) i{background:#eab175;color:#4f2b0c}
+#grid button[aria-pressed=true],#grid button:hover{outline:2px solid #222;outline-offset:1px}
+.legend{justify-content:flex-start;gap:6px 16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:#e9e4d8;margin-right:5px}
+#curve{max-width:540px;margin:16px auto 8px}
+.slide{flex-wrap:wrap;font-weight:550}
+.slide input{flex:1;min-width:80px;accent-color:#12665f}
+.slide output{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.presets{justify-content:center;flex-wrap:wrap}
+.presets button{font-size:13px}
+#verdict{background:var(--panel);border-left:3px solid #12665f;padding:10px;color:var(--ink)}
+@media(max-width:620px){
+ .bar nav{gap:10px}.brand{font-size:18px}.lab{font-size:13px}
+ .samples{grid-template-columns:1fr;gap:0}#star{max-width:242px}
+ #disks,#estimate{padding:12px}.fighead{padding:10px 12px}.switches button,.presets button{padding:6px}
+ #grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+ #grid button{height:27px}.pager{gap:4px}.pager strong{min-width:65px;font-size:12px}
+ #curve text{font-size:16px}.maphead{flex-wrap:wrap}
+}
+@media(max-width:370px){.demo{display:none}.switches{font-size:12px}#disks,#estimate{padding:8px}.fighead{padding:8px}.pager button{width:23px}}
+</style>
+<noscript><style>figure,.jump,.demo{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="https://proofs.mino.mobi/seven/"><svg width="32" height="32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="#c15a3f" stroke="#24231f" stroke-width="1.1" stroke-linejoin="round">
+<path d="M19 21 16 2 30 7Z" fill="#ffc399"/><path d="M19 21 30 7 38 20Z" fill="#f28a61"/><path d="M19 21 38 20 31 34Z"/><path d="M19 21 31 34 17 38Z" fill="#faad7e"/><path d="M19 21 17 38 4 30Z" fill="#db6545"/><path d="M19 21 4 30 2 14Z" fill="#f79971"/><path d="M19 21 2 14 16 2Z" fill="#b14830"/>
+</svg>
+Seven around</a>
+<a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+<nav aria-label="Reading tools"><a href="#paper" class="read">Read proof</a><a class="demo" href="#figure">Figure</a>
+<a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Download </span>PDF</a></nav>
+</div></header>
+<main>
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2><a class="here" href="#top">Abstract</a><a href="#figure">Interactive figure</a>
+<a href="#s1"><span>1</span>The squeeze</a>
+<a href="#s2"><span>2</span>Gap endpoints</a>
+<a href="#s3"><span>3</span>Outward counts</a>
+<a href="#s4"><span>4</span>Packing</a>
+<a href="#s5"><span>5</span>Many small gaps</a>
+<a href="#s6"><span>6</span>Two finite disks</a>
+<a href="#resources" class="files">Review files</a>
+</nav>
+<article class="paper">
+<header class="paper-head">
+<div class="kicker">Seven around <span>·</span> Paper 12 <span>·</span> <em>Proof draft</em></div>
+<h1>How fast can the gaps shrink?</h1>
+<div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-25">25 December 2026</time></div>
+</header>
+<p class="abstract"><strong>Abstract.</strong> The triangular tiling with seven triangles per vertex grows by a factor approaching <math><mn>2.618</mn></math> per ring. We convert that growth into a conditional lower bound on the spatial packing exponent. We count the gaps in an ordered family of layers, keeping both limiting placements at each gap. Either arbitrarily close pairs of limiting placements share noncommuting exact symmetries, or the draft upper bound of a quarter forces a gap to retain less than <math><mn>2.129</mn></math> percent of its size across one edge. We also obtain a test using three or four consecutive edges together. Integer certificates test 170 centers on two finite disks. The estimates vary substantially across each disk. No positive universal lower bound or resolution of the existence problem follows.</p>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s5">Many small gaps</a><a href="#resources">Review files</a></nav>
+<figure id="figure">
+<div class="lab">
+ <div class="fighead"><strong>Counting gaps</strong><div class="switches" role="group" aria-label="Figure view"><button id="tests" aria-pressed="true">Disk tests</button><button id="theory" aria-pressed="false">Squeeze</button></div></div>
+ <div id="disks">
+ <div class="row"><div class="switches" role="group" aria-label="Frame"><button id="disk0" aria-pressed="true">Disk C</button><button id="disk1" aria-pressed="false">Disk D</button></div><div class="pager"><button id="prev" aria-label="Previous center">−</button><strong id="which"></strong><button id="next" aria-label="Next center">+</button></div></div>
+ <div class="samples"><svg id="star" viewBox="-130 -119 260 238" role="img" aria-label="Seven edge certificates in cyclic order"></svg>
+ <div class="metrics"><div>Smallest edge bound <b id="low"></b></div><div>Lowest fan score <b id="score"></b></div><div>Fans above one <b id="above"></b></div>
+ <p id="comment" aria-live="polite"></p></div></div>
+ <div class="maphead"><strong id="total"></strong> <span>Choose a center</span></div>
+ <div id="grid" role="group" aria-label="Centers in disk index order"></div>
+ <div class="legend"><span><i></i>All edges clear 2.13%</span><span><i></i>Fans suffice</span><span><i></i>Inconclusive</span></div>
+ </div>
+ <div id="estimate" hidden>
+ <div class="slide"><label for="retain">Uniform retention</label><input id="retain" type="range" min="1" max="500" value="250" step="1"><output id="retention" for="retain"></output></div>
+ <svg id="curve" viewBox="0 0 460 210" role="img" aria-label="Conditional lower bound on d against the upper bound of one quarter"></svg>
+ <div class="presets"><button data-v="50">0.5%</button><button data-v="212">2.12%</button><button data-v="213">2.13%</button><button data-v="250">2.5%</button><button data-v="500">5%</button></div>
+ <div id="verdict" aria-live="polite"></div>
+ <p class="caution">This slider assumes the selected fraction survives across every edge of every sufficiently close comparison. The lower estimate needs the symmetry or isolation hypothesis of Theorem 1. Both bounds assume a uniform fold gap.</p>
+ </div>
+</div>
+<figcaption id="caption"><strong>Figure 1.</strong> The labels give certified lower percentages for the projected gap on each edge. The highlighted group has the lowest score at exponent ¼. Shape and spacing are schematic. A zero means no positive certificate was used.</figcaption>
+</figure>
+
+<div class="body" id="paper"><section id="s1"><h2><a href="#s1">1. The squeeze</a></h2>
+<p>Let <math><mi>X</mi></math> be the oriented simply connected triangular tiling with seven faces at each vertex. Suppose <math><mi>P</mi></math> places it injectively in <math><msup><mi>ℝ</mi><mn>3</mn></msup></math>, affinely and isometrically on every unit equilateral triangle. Assume throughout that adjacent faces stay uniformly away from folding back onto one another, so their signed folds satisfy <math><mrow><mi>|</mi><mi>θ</mi><mi>|</mi><mo>≤</mo><mi>π</mi><mo>−</mo><mi>δ</mi></mrow></math> for some <math><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. Let <math><mrow><mi>M</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the supremum over Euclidean unit balls of the size of a <math><mi>t</mi></math>-separated sample of vertex positions in the ball. Write</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>d</mi><mo>=</mo><munder><mi>lim sup</mi><mrow><mi>t</mi><mo stretchy="false">↓</mo><mn>0</mn></mrow></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>M</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mi>λ</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mo>+</mo><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mi>ρ</mi><mo>=</mo><mi>λ</mi><mo>−</mo><mn>2.</mn></mrow></math></div></div>
+<p>We use the local order of <a href="https://proofs.mino.mobi/seven/papers/p6/paper">Paper 6</a> as extended by <a href="https://proofs.mino.mobi/seven/papers/p8/paper">Paper 8</a>. For the lower bound we only need <math><mrow><mi>d</mi><mo>&lt;</mo><mn>1</mn></mrow></math>, already a consequence of Paper 8. For comparison we use the stronger draft <math><mrow><mi>d</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math> of <a href="https://proofs.mino.mobi/seven/papers/p11/paper">Paper 11</a>, still subject to review.</p>
+<p>A flag is a positively ordered triangle, marked at its first vertex. Fix a standard flag rooted at <math><mi>o</mi></math> and identify a flag <math><mi>A</mi></math> with the unique orientation-preserving automorphism of <math><mi>X</mi></math> taking the standard flag to it. Write <math><mrow><msub><mi>P</mi><mi>A</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. A limiting placement is any pointwise limit of these maps in absolute space. There is no recentering. For maps <math><mrow><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi></mrow></math> let</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>H</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></munder></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mi>k</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>u</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>|</mi><msub><mi>H</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo separator="true">,</mo></mrow></math></div></div>
+<p>summing over the seven positively oriented faces at <math><mi>i</mi></math>. This gap measures the displacement projected on the sum of area normals. Its scale varies with the star. In particular a ratio of gaps need not be a ratio of Euclidean distances.</p>
+<p>Call a pair of distinct limiting placements exceptional if two noncommuting orientation-preserving automorphisms of <math><mi>X</mi></math> each fix both maps by precomposition. These are equalities of all vertex positions, with no motion of ambient space. We say exceptional pairs approach one another if for every finite radius and every tolerance there is such a pair differing by less than the tolerance throughout the graph ball about <math><mi>o</mi></math>, with distinct root images. The automorphisms may depend on the pair.</p>
+<p>For <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math> define <math><msub><mi>c</mi><mi>n</mi></msub></math> by taking the infimum of</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><msub><mi>u</mi><mi>v</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mi>A</mi></msub><mo separator="true">,</mo><msub><mi>P</mi><mi>B</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><msub><mi>u</mi><mi>o</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mi>A</mi></msub><mo separator="true">,</mo><msub><mi>P</mi><mi>B</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mpadded lspace="0"><mi>dist</mi></mpadded><mi>X</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo separator="true">,</mo><mi>v</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>n</mi><mo separator="true">,</mo></mrow></math></div></div>
+<p>over distinct actual flags with positive root gap agreeing to within <math><mrow><mn>1</mn><mi>/</mi><mi>R</mi></mrow></math> throughout the radius-<math><mi>R</mi></math> ball, and then letting the integer <math><mi>R</mi></math> tend to infinity. Use infimum one for an empty set. The limit exists by monotonicity. A uniform estimate on any fixed sufficiently large patch gives a lower bound on <math><msub><mi>c</mi><mi>n</mi></msub></math>.</p>
+<div class="claim thm" id="result1"><p><strong>Theorem 1.</strong> If exceptional pairs do not approach one another, then for every <math><mrow><mi>s</mi><mo>&gt;</mo><mi>d</mi></mrow></math> and every <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>,</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>λ</mi><mi>n</mi></msup><msubsup><mi>c</mi><mi>n</mi><mi class="tml-sml-pad">s</mi></msubsup><mo>≤</mo><mn>1.</mn></mrow></math></div></div>
+<p>In particular <math><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></math> if <math><mrow><mi>d</mi><mo>=</mo><mn>0</mn></mrow></math>. For <math><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>c</mi><mn>1</mn></msub><mo>&lt;</mo><mn>1</mn></mrow></math> one has</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>d</mi><mo>≥</mo><mfrac><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>λ</mi></mrow><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><msub><mi>c</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow></math></div></div>
+<p>The conclusions also hold if every actual vertex position is isolated among the vertex positions, whether or not exceptional pairs approach one another.</p>
+</div>
+<p>Combining the two sides, choose <math><mrow><mi>d</mi><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>. Then <math><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>≤</mo><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi><mi>/</mi><mi>s</mi></mrow></msup><mo>&lt;</mo><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>4</mn><mi>n</mi></mrow></msup></mrow></math>. In particular</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>&lt;</mo><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>4</mn></mrow></msup><mo>=</mo><mfrac><mrow><mn>47</mn><mo>−</mo><mn>21</mn><msqrt><mn>5</mn></msqrt></mrow><mn>2</mn></mfrac><mo>=</mo><mn>0.021286236</mn><mi>…</mi><mi>.</mi></mrow></math></div></div>
+<p>This gives actual pairs agreeing arbitrarily well on arbitrarily large patches with a gap ratio strictly below that number. The comparisons can depend on <math><mi>n</mi></math>. For example, a uniform retention of <math><mrow><mn>1</mn><mi>/</mi><mn>40</mn></mrow></math> would give <math><mrow><mi>d</mi><mo>≥</mo><mn>0.2608</mn></mrow></math> under the theorem's hypotheses. One edge or one patch alone cannot give this lower bound.</p>
+</section>
+<section id="s2"><h2><a href="#s2">2. Gaps with two limiting placements</a></h2>
+<p>Here are the inputs from Paper 6, Section 2, and Paper 8, Lemma 4. The order construction is local and does not require <math><mrow><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. Partition the flags into ordered lists of small marked star diameter, with boundedly many lists meeting any spatial unit ball of root positions. A list has a scalar coordinate <math><mrow><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>H</mi><mo>⋅</mo><msub><mi>P</mi><mi>A</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for one fixed vector <math><mi>H</mi></math> of norm at most seven. For <math><mrow><mi>A</mi><mo>&lt;</mo><mi>B</mi></mrow></math> in the list,</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>B</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mi>a</mi><mi>|</mi><msub><mi>P</mi><mi>B</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>P</mi><mi>A</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>H</mi><mi>o</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mi>A</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mi>B</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>P</mi><mi>A</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mi>a</mi><mi>|</mi><msub><mi>P</mi><mi>B</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>P</mi><mi>A</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi></mrow></math></div></div>
+<p>for a fixed <math><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. The scalar coordinate is strictly increasing. For each fixed change of marking <math><mi>g</mi></math>, each list splits into boundedly many intervals mapped increasingly by <math><mrow><mi>A</mi><mo>↦</mo><mi>A</mi><mi>g</mi></mrow></math> onto intervals of target lists. The bounds are uniform in space for each <math><mi>g</mi></math>. In particular the variation of <math><mrow><mi>A</mi><mo>↦</mo><msub><mi>P</mi><mi>A</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> along a list is bounded for each fixed <math><mi>i</mi></math>. Change the root to <math><mi>i</mi></math> and add the variation of root coordinates on the pieces and the bounded jumps between them.</p>
+<p>On each list close the scalar set in its span. It contains no interval of positive length. An interval would give order <math><mrow><mn>1</mn><mi>/</mi><mi>t</mi></mrow></math> separated samples at spatial scale a constant times <math><mi>t</mi></math>, contrary to <math><mrow><mi>d</mi><mo>&lt;</mo><mn>1</mn></mrow></math>. Each open complementary interval is called a gap. At its left end take the actual flag if present and otherwise the limit from the left. At its right end use the actual flag or the limit from the right. Bounded variation gives every coordinate of these traces. Keep the resulting ordered pair <math><mrow><mi>x</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of absolute placements. Its root positions differ and its weight <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mi>o</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is positive by the scalar estimates. Take lists small enough that <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow></math>.</p>
+<p>Include all changes <math><mrow><mi>x</mi><mi>g</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo>∘</mo><mi>g</mi><mo separator="true">,</mo><mi>Z</mi><mo>∘</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of all these labels, identifying equal ordered pairs. On labels that do not arise as list gaps set <math><mrow><mi>u</mi><mo>=</mo><mn>0</mn></mrow></math>. This definition makes it possible to sum over whole orbits. A label determines at most one gap per list, since the scalar endpoints are determined. The following facts will control all omissions.</p>
+<div class="claim lem" id="result2"><p><strong>Lemma 2.</strong> For every <math><mrow><mi>s</mi><mo>&gt;</mo><mi>d</mi></mrow></math> the sum of <math><msup><mi>u</mi><mi class="tml-sml-pad">s</mi></msup></math> on labels with <math><msub><mi>Y</mi><mi>o</mi></msub></math> in any spatial unit ball is uniformly bounded. The number of distinct positive labels in such balls is unbounded. For each finite set of changes of marking, radius and positive tolerance, all but boundedly many positive labels per unit ball have the following two properties. Each specified change gives a gap with the changed label or coincident new root positions with weight zero. The two traces agree within tolerance throughout the specified ball in <math><mi>X</mi></math>.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> On a list the left endpoints of gaps with <math><mrow><mi>u</mi><mo>≥</mo><mi>h</mi></mrow></math> are separated in scalar coordinate by at least <math><mrow><mi>a</mi><mi>h</mi><mi>/</mi><mn>7</mn></mrow></math>. Their spatial positions are separated by at least <math><mrow><mi>a</mi><mi>h</mi><mi>/</mi><mn>49</mn></mrow></math>. Approximate finitely many endpoints by actual flags, losing at most half this separation. The list fits in a bounded ball, so the count is <math><mrow><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>h</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>b</mi></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for any <math><mrow><mi>d</mi><mo>&lt;</mo><mi>b</mi><mo>&lt;</mo><mi>s</mi></mrow></math>. Sum on dyadic scales. To see unbounded counts, intrinsic balls grow exponentially as recalled below, while their images fit in polynomially many spatial unit balls. Some unit balls therefore meet arbitrarily many flags of one list. Between any two of their scalar coordinates there is a complementary interval, possibly the entire open interval between them. Its left trace lies within the small diameter of that list. Enlarging a spatial ball by a bounded amount costs only a bounded covering factor.</p>
+<p>For a given change, discard gaps whose two endpoint traces cannot both be taken in one interval piece. Each cut loses at most one gap, including when an endpoint is attained. Within a piece, an order isomorphism onto an interval carries the split to a split with the prescribed traces, by taking the same approaching flags.</p>
+<p>For each specified <math><mi>g</mi></math> either the changed label is a gap, or <math><mrow><msub><mi>Y</mi><mrow><mi>g</mi><mi>o</mi></mrow></msub><mo>=</mo><msub><mi>Z</mi><mrow><mi>g</mi><mi>o</mi></mrow></msub></mrow></math> and <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>. Indeed distinct new root positions force distinct ordered scalar coordinates by the first scalar estimate. No flag in the target list can intervene by interval convexity and surjectivity. If the positions coincide the new label cannot represent a positive gap anywhere. Finally the sum of the trace differences at any fixed vertex over gaps on a list is bounded by its variation, by approximation on any finite selection of intervals. This bounds the number exceeding the tolerance. A finite union and the list counts finish the proof. <span aria-label="End of proof">□</span></p></div>
+<p>For the rest of the proof retain whole orbits with abelian stabilizer. In the first case of Theorem 1 there are still unboundedly many positive labels per unit ball. Indeed the discarded positive labels fail a single fixed closeness test and the lemma applies. In the isolated case every actual flag is isolated in its scalar list by the first scalar estimate. Except for a possible last flag it therefore begins a gap whose first trace is actual. An injective actual placement has trivial stabilizer. The same unbounded counts follow using these gaps. No uniform isolation distance is needed.</p>
+</section>
+<section id="s3"><h2><a href="#s3">3. Counting outward steps</a></h2>
+<p>At each vertex of <math><mi>X</mi></math> mark the neighbors that are farther from a fixed base vertex. The first sphere is a seven-cycle. Beyond the base a vertex has one or two parents in the preceding sphere and two neighbors on its own sphere. Call those with one parent type A and those with two type B. The children occur consecutively in the link. The two end children each have two parents, and the intervening children each have one. To see this construction directly, add one shared child on each boundary edge, then two private children per A and one per B between the shared children. Join the new cycle in this order. The resulting nested disks exhaust a simply connected triangulation of degree seven, hence give <math><mi>X</mi></math> by developing the regular hyperbolic triangles of angle <math><mrow><mn>2</mn><mi>π</mi><mi>/</mi><mn>7</mn></mrow></math>. The layers are distance spheres since edges change the layer by at most one and every new vertex has a parent.</p>
+<p>Give A weight <math><mn>1</mn></math> and B weight <math><mi>ρ</mi></math>. From each parent send to each child its weight divided by its number of parents. The two rows below give the outgoing coefficients in cyclic order, starting at the first child, and the last column gives their sum.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow></mrow></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>coefficients</mtext></mtd><mtd style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><mtext>sum</mtext></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mi mathvariant="normal">A</mi><mspace></mspace></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><mi>/</mi><mn>2,1,1</mn><mo separator="true">,</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mrow><mn>2</mn><mo>+</mo><mi>ρ</mi><mo>=</mo><mi>λ</mi></mrow></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mi mathvariant="normal">B</mi><mspace></mspace></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ρ</mi><mi>/</mi><mn>2,1</mn><mo separator="true">,</mo><mi>ρ</mi><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mtd><mtd style="padding-left:5.9776pt;padding-right:0pt;"><mrow><mn>1</mn><mo>+</mo><mi>ρ</mi><mo>=</mo><mi>λ</mi><mi>ρ</mi></mrow></mtd></mtr></mtable></math></div></div>
+<p>The total incoming coefficient at each vertex is its weight. Thus the weighted sphere sizes grow by <math><mi>λ</mi></math> from the first sphere on. Moving the base to infinity and taking a diagonal subsequence of the finite local markings gives both identities everywhere, with no base exception. Every directed path of length <math><mi>n</mi></math> is geodesic since it already has that property for sufficiently distant bases in the subsequence.</p>
+<p>For each neighbor <math><mi>v</mi></math> of <math><mi>o</mi></math>, let <math><msub><mi>h</mi><mi>v</mi></msub></math> be the half-turn exchanging <math><mrow><mi>o</mi><mo separator="true">,</mo><mi>v</mi></mrow></math> about their edge midpoint in the hyperbolic tiling. Lift the marking to flags by sending a flag <math><mi>A</mi></math> with root <math><mrow><mi>A</mi><mi>o</mi></mrow></math> to <math><mrow><mi>A</mi><msub><mi>h</mi><mi>v</mi></msub></mrow></math> whenever <math><mrow><mi>A</mi><mi>v</mi></mrow></math> is a child. Over a given edge this is a bijection of the seven markings at the two ends. Indeed it is left multiplication by the half-turn about that actual edge. Use the coefficient of the edge. Thus total incoming and outgoing coefficients at every flag are as before.</p>
+<div class="claim lem" id="result3"><p><strong>Lemma 3.</strong> On the retained labels there is a weight <math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>∈</mo><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>ρ</mi><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mrow></math> and, for every <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>, nonnegative coefficients <math><mrow><msub><mi>b</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> supported on changes taking <math><mi>o</mi></math> to distance <math><mi>n</mi></math>, such that</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munder><mo movablelimits="false">∑</mo><mi>g</mi></munder></mrow><msub><mi>b</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>λ</mi><mi>n</mi></msup><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mrow><munder><mo movablelimits="false">∑</mo><mi>g</mi></munder></mrow><msub><mi>b</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><msup><mi>g</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn></mrow></msup><mo separator="true">,</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div>
+<p>For each vertex <math><mi>v</mi></math> one also has <math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>g</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>g</mi><mi>o</mi><mo>=</mo><mi>v</mi></mrow></msub><msub><mi>b</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mn>1</mn></mrow></math>. For <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> the vector of outgoing coefficients and the weight together are a convex combination of the rows above with all cyclic choices of the children.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> On flags first divide the coefficient of each step by <math><mi>λ</mi></math> times the weight at the start. This gives transition probabilities preserving the measure that assigns each flag its weight. Take the <math><mi>n</mi></math>-step probabilities from <math><mi>A</mi></math> to <math><mrow><mi>A</mi><mi>g</mi></mrow></math> and multiply by <math><msup><mi>λ</mi><mi>n</mi></msup></math> times the weight at <math><mi>A</mi></math>. The two equations follow, and the distance restriction follows from the geodesic property. Only finitely many <math><mi>g</mi></math> occur for fixed <math><mi>n</mi></math>.</p>
+<p>Before averaging, the sum over all changes with <math><mrow><mi>g</mi><mi>o</mi><mo>=</mo><mi>v</mi></mrow></math> from a single flag <math><mi>A</mi></math> is at most one. Indeed forgetting marks gives exactly the vertex transition probabilities, since the choice of child depends only on the parent vertex. The sum is the <math><mi>n</mi></math>-step probability from <math><mrow><mi>A</mi><mi>o</mi></mrow></math> to <math><mrow><mi>A</mi><mi>v</mi></mrow></math> multiplied by <math><msup><mi>λ</mi><mi>n</mi></msup></math> and the starting weight. Summing that expression over all starting vertices for the fixed terminal vertex gives its weight, at most one, by the vertex incoming identity. A single starting vertex contributes at most that sum.</p>
+<p>For one orbit choose a representative <math><msub><mi>x</mi><mn>0</mn></msub></math>. Two flags give the same label <math><mrow><msub><mi>x</mi><mn>0</mn></msub><mi>A</mi></mrow></math> precisely when related by left multiplication by an element of the stabilizer <math><mi>K</mi></math> of <math><msub><mi>x</mi><mn>0</mn></msub></math>. Average the flag weights and all the coefficients together under left shifts by <math><mi>K</mi></math>. For clarity, enumerate <math><mi>K</mi></math> and average over products of its first <math><mi>m</mi></math> elements with independent uniform exponents from <math><mn>0</mn></math> through <math><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></math>, repeating the identity if needed. For any fixed enumerated generator, translating the average changes a bounded entry by at most twice its bound divided by <math><mi>m</mi></math>, by commutativity. Take a diagonal subsequential limit for all entries. The equations are linear with finite sums and right changes commute with left shifts. The limiting entries are constant on left <math><mi>K</mi></math>-orbits and therefore give the required quantities on labels. Multiplicities of changes leading to the same label are retained. The one-step convex combination survives the averaging and the limit. <span aria-label="End of proof">□</span></p></div>
+</section>
+<section id="s4"><h2><a href="#s4">4. From gaps to packing</a></h2>
+<div class="proof"><p><em>Proof of Theorem 1.</em> Suppose <math><mrow><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><msub><mi>c</mi><mi>n</mi></msub></mrow></math> and <math><mrow><msup><mi>λ</mi><mi>n</mi></msup><msup><mi>c</mi><mi class="tml-sml-pad">s</mi></msup><mo>&gt;</mo><mn>1</mn></mrow></math> for some <math><mrow><mi>s</mi><mo>&gt;</mo><mi>d</mi></mrow></math>. Choose <math><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow></math> so</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>q</mi><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi><mi>η</mi></mrow></msup><msup><mi>λ</mi><mi>n</mi></msup><msup><mi>c</mi><mi class="tml-sml-pad">s</mi></msup><mo>&gt;</mo><mn>1.</mn></mrow></math></div></div>
+<p>For <math><mrow><mi>z</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>3</mn></msup></mrow></math> and <math><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow></math> give each retained label <math><mrow><mi>x</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> mass</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>m</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>η</mi><mi>|</mi><msub><mi>Y</mi><mi>o</mi></msub><mo>−</mo><mi>z</mi><mi>|</mi></mrow></msup><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>s</mi></msup><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mi>W</mi><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>x</mi></munder></mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>m</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div>
+<p>For fixed <math><mi>t</mi></math> this sum is finite by Lemma 2 and polynomial spatial covering. As <math><mrow><mi>z</mi><mo separator="true">,</mo><mi>t</mi></mrow></math> vary it is unbounded. Indeed take arbitrarily many positive labels in a unit ball centered at <math><mi>z</mi></math> and take <math><mi>t</mi></math> below all their weights. Each contributes at least <math><mrow><mi>ρ</mi><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>η</mi></mrow></msup></mrow></math>. The cap lets us count very small gaps without claiming that their unscaled powers have a large sum.</p>
+<p>Choose a fixed <math><mi>R</mi></math> sufficiently large that every actual comparison in the definition of <math><msub><mi>c</mi><mi>n</mi></msub></math> at that radius has all ratios above <math><mi>c</mi></math>. Apply Lemma 2 with tolerance <math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> on that ball and all changes at distance <math><mi>n</mi></math>. Except on a set of bounded count per spatial unit ball, each positive label is approximated by actual comparisons on the same list meeting the <math><mrow><mn>1</mn><mi>/</mi><mi>R</mi></mrow></math> test. Take the two approaching flags simultaneously. The positive root gap persists and the projected gaps are continuous on finite patches. In particular for every relevant <math><mi>g</mi></math>,</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mrow><mi>g</mi><mi>o</mi></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mi>c</mi><mspace width="0.1667em"></mspace><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div>
+<p>A collapsed split would contradict the comparison. The spatial displacement is at most <math><mi>n</mi></math>. Since <math><mrow><mi>c</mi><mo>&lt;</mo><mn>1</mn></mrow></math>, capping gives <math><mrow><mi>m</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi><mi>η</mi></mrow></msup><msup><mi>c</mi><mi class="tml-sml-pad">s</mi></msup><mi>m</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</p>
+<p>Call the omitted positive labels bad. Their total mass is bounded by a constant <math><msub><mi>C</mi><mi>η</mi></msub></math> independent of <math><mrow><mi>t</mi><mo separator="true">,</mo><mi>z</mi></mrow></math>, by summing the spatial discount over unit cubes. Reindex using the incoming identity, then apply the outgoing one on good labels,</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>W</mi><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>x</mi><mo separator="true">,</mo><mi>g</mi></mrow></munder></mrow><msub><mi>b</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>m</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi><mi>η</mi></mrow></msup><msup><mi>c</mi><mi class="tml-sml-pad">s</mi></msup><msup><mi>λ</mi><mi>n</mi></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>W</mi><mo>−</mo><msub><mi>C</mi><mi>η</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div>
+<p>This contradicts unbounded <math><mi>W</mi></math> since <math><mrow><mi>q</mi><mo>&gt;</mo><mn>1</mn></mrow></math>. Letting <math><mi>c</mi></math> increase to <math><msub><mi>c</mi><mi>n</mi></msub></math> proves the inequality, including the trivial case <math><mrow><msub><mi>c</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn></mrow></math>. <span aria-label="End of proof">□</span></p></div>
+<p><strong>A test with several children.</strong> At a positive comparison write <math><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>=</mo><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><msub><mi>u</mi><mi>j</mi></msub><mi>/</mi><msub><mi>u</mi><mi>o</mi></msub><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math> for the seven neighbors in cyclic order. For every consecutive four or three of them, respectively, form the scores</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable displaystyle="true" class="tml-jot"><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>A</mi><mi>s</mi></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>ρ</mi><mn>2</mn></mfrac></mstyle><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>r</mi><mn>1</mn><mi class="tml-sml-pad">s</mi></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>4</mn><mi class="tml-sml-pad">s</mi></msubsup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><msubsup><mi>r</mi><mn>2</mn><mi class="tml-sml-pad">s</mi></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>3</mn><mi class="tml-sml-pad">s</mi></msubsup><mo separator="true">,</mo></mrow></mtd></mtr><mtr><mtd class="tml-right" style="padding-left:0em;padding-right:0em;"><msub><mi>B</mi><mi>s</mi></msub></mtd><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msubsup><mi>r</mi><mn>1</mn><mi class="tml-sml-pad">s</mi></msubsup><mo>+</mo><msubsup><mi>r</mi><mn>3</mn><mi class="tml-sml-pad">s</mi></msubsup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><msubsup><mi>r</mi><mn>2</mn><mi class="tml-sml-pad">s</mi></msubsup><mi>/</mi><mi>ρ</mi><mi>.</mi></mrow></mtd></mtr></mtable></math></div></div>
+<p>The indices here start afresh at the beginning of each chosen group. Both scores equal <math><mi>λ</mi></math> when their entries are one.</p>
+<div class="claim lem" id="result4"><p><strong>Corollary 4.</strong> Under either hypothesis of Theorem 1, for <math><mrow><mi>s</mi><mo>&gt;</mo><mi>d</mi></mrow></math> and any <math><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> there are actual positive comparisons agreeing arbitrarily closely on arbitrarily large fixed patches for which at least one of the fourteen scores is at most <math><mrow><mn>1</mn><mo>+</mo><mi>ϵ</mi></mrow></math>.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> Otherwise all fourteen scores exceed <math><mrow><mn>1</mn><mo>+</mo><mi>ϵ</mi></mrow></math> at some fixed accuracy and radius. Pass to gap traces as in Theorem 1. For each good label and each change the mass at the target is at least <math><mrow><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>η</mi></mrow></msup><msubsup><mi>r</mi><mi>j</mi><mi class="tml-sml-pad">s</mi></msubsup></mrow></math> times that at the source, including when <math><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>=</mo><mn>0</mn></mrow></math>. The score bound multiplied by the row's starting weight is linear in that row and weight. Lemma 3 therefore gives the same contradiction with <math><mrow><mi>q</mi><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>η</mi></mrow></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>ϵ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math> for small enough <math><mi>η</mi></math>. <span aria-label="End of proof">□</span></p></div>
+<p>With the draft upper bound one can take <math><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>. An individual weak edge can be offset by other children. There is also a simple directional test for Euclidean gaps. Replace <math><msub><mi>u</mi><mi>i</mi></msub></math> everywhere by <math><mrow><mi>|</mi><msub><mi>Z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><mi>|</mi></mrow></math>. The same arguments apply by the scalar estimate. If <math><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><msub><mi>Z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></math> and <math><mrow><mi>e</mi><mo>=</mo><msub><mi>Y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>o</mi></msub></mrow></math>, the two unit lengths give</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>e</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>D</mi><mi>j</mi></msub><mo>−</mo><msub><mi>D</mi><mi>o</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><msub><mi>D</mi><mi>j</mi></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>e</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>D</mi><mi>j</mi></msub><mo>−</mo><msub><mi>D</mi><mi>o</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><msub><mi>D</mi><mi>o</mi></msub><mi>.</mi></mrow></math></div></div>
+<p>The common vector in parentheses has norm at most one. Thus along comparisons tending together, the Euclidean ratio is at least <math><mrow><mi>|</mi><mi>e</mi><mo>⋅</mo><msub><mi>D</mi><mi>o</mi></msub><mi>|</mi><mi>/</mi><mi>|</mi><msub><mi>D</mi><mi>o</mi></msub><mi>|</mi><mo>−</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Some limiting unit displacement must have absolute projection below <math><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>4</mn></mrow></msup></math> on some ray under the same hypotheses. The Euclidean and projected conclusions may use different comparisons.</p>
+</section>
+<section id="s5"><h2><a href="#s5">5. Many small gaps on the same pair</a></h2>
+<div class="claim lem" id="result5"><p><strong>Corollary 5.</strong> Under either hypothesis of Theorem 1 and <math><mrow><mi>d</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>, there are constants <math><mrow><mn>0</mn><mo>&lt;</mo><mi>b</mi><mo>&lt;</mo><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>4</mn></mrow></msup></mrow></math> and <math><msub><mi>n</mi><mn>0</mn></msub></math> with the following property. For each <math><mrow><mi>N</mi><mo>≥</mo><msub><mi>n</mi><mn>0</mn></msub></mrow></math> a single pair of actual flags, as close as desired on any prescribed finite patch, has positive root gap and satisfies</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>#</mi><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>v</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msub><mpadded lspace="0"><mi>dist</mi></mpadded><mi>X</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>o</mi><mo separator="true">,</mo><mi>v</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>n</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>u</mi><mi>v</mi></msub><mo>&lt;</mo><msup><mi>b</mi><mi>n</mi></msup><msub><mi>u</mi><mi>o</mi></msub><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mtext> </mtext><mo>≥</mo><mtext> </mtext><mn>0.99</mn><mi>ρ</mi><msup><mi>λ</mi><mi>n</mi></msup><mspace width="2em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>n</mi><mn>0</mn></msub><mo>≤</mo><mi>n</mi><mo>≤</mo><mi>N</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math></div></div>
+<p>The conclusion holds separately for projected gaps and Euclidean distances.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> Fix <math><mrow><mi>d</mi><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>, choose <math><mrow><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn><mi>/</mi><mi>s</mi></mrow></msup><mo>&lt;</mo><mi>b</mi><mo>&lt;</mo><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>4</mn></mrow></msup></mrow></math>, and take <math><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow></math> small enough that <math><mrow><mi>a</mi><mo>=</mo><msup><mi>e</mi><mi class="tml-sml-pad">η</mi></msup><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>λ</mi><msup><mi>b</mi><mi>s</mi></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>1</mn></mrow></math>. Use the probability <math><mrow><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>m</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>W</mi></mrow></math> from Section 4. Given a label <math><mi>x</mi></math>, choose a change <math><mi>g</mi></math> with probability <math><mrow><msub><mi>b</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>λ</mi><mi>n</mi></msup><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. The probability that <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><msup><mi>b</mi><mi>n</mi></msup><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is at most <math><msup><mi>a</mi><mi>n</mi></msup></math>. Indeed on this event <math><mrow><mi>m</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>n</mi><mi>η</mi></mrow></msup><msup><mi>b</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi><mi>s</mi></mrow></msup><mi>m</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, and the incoming identity bounds the resulting sum.</p>
+<p>By Markov's inequality the probability over starting labels that at least one percent of their conditional weight meets this event is at most <math><mrow><mn>100</mn><msup><mi>a</mi><mi>n</mi></msup></mrow></math>. Take <math><msub><mi>n</mi><mn>0</mn></msub></math> with <math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>≥</mo><msub><mi>n</mi><mn>0</mn></msub></mrow></msub><mn>100</mn><msup><mi>a</mi><mi>n</mi></msup><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>. For fixed <math><mi>N</mi></math>, discard the bounded exceptions of Lemma 2 for all changes through distance <math><mi>N</mi></math> and for the required closeness. Choose <math><mrow><mi>z</mi><mo separator="true">,</mo><mi>t</mi></mrow></math> to make their probability below <math><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math>. Some good label then has more than 99 percent of its conditional weight on strict contractions at every indicated radius.</p>
+<p>By the last bound on sums in Lemma 3, all changes to a single vertex together have conditional weight at most <math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>λ</mi><mi>n</mi></msup><mi>L</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. This gives the claimed count. On good labels the ratios are the actual trace ratios, including zeros. Approximate both traces simultaneously, retaining all the finitely many strict inequalities. <span aria-label="End of proof">□</span></p></div>
+<p>The exact sphere size is <math><mrow><mn>7</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>λ</mi><mi>n</mi></msup><mo>−</mo><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><msqrt><mn>5</mn></msqrt></mrow></math> for <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>, by the two child rows. Thus the fraction in the corollary exceeds <math><mrow><mn>0.99</mn><mi>ρ</mi><msqrt><mn>5</mn></msqrt><mi>/</mi><mn>7</mn></mrow></math>, over <math><mn>19.54</mn></math> percent, independently of <math><mi>N</mi></math>. There is no effective starting radius here. Neither one infinite comparison nor uniform shrinkage in every direction is asserted.</p>
+</section>
+<section id="s6"><h2><a href="#s6">6. What two finite disks certify</a></h2>
+<p class="jump"><a href="#figure">Explore the figure ↑</a></p><p>We used the first 2,240 faces of each of the <a href="https://proofs.mino.mobi/seven/frame/complete">six-ring frames C and D</a>. For each of the 85 centers through ring three, take the two-step ball about that center and all face normals at its vertices. Write <math><msub><mi>n</mi><mi>F</mi></msub></math> for the oriented cross product of the sides of <math><mi>F</mi></math>. For velocities <math><msub><mi>U</mi><mi>i</mi></msub></math> at the vertices of the ball impose</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>U</mi><mi>j</mi></msub><mo>−</mo><msub><mi>U</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo>∼</mo><mi>j</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>n</mi><mi>F</mi></msub><mo>⋅</mo><msub><mi>U</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>F</mi><mo>∋</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>ϕ</mi><mi>i</mi></msub><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>⋅</mo><msub><mi>U</mi><mi>i</mi></msub><mi>.</mi></mrow></math></div></div>
+<p>Only edges with both ends in the ball enter the equations. The signs use all incident faces, even across its boundary.</p>
+<div class="claim lem" id="result6"><p><strong>Lemma 6.</strong> On the corrected disks, for every such field, <math><mrow><mn>1000</mn><msub><mi>ϕ</mi><mi>j</mi></msub><mo>≥</mo><msub><mi>q</mi><mi>j</mi></msub><msub><mi>ϕ</mi><mi>o</mi></msub></mrow></math> at the seven neighbors of the original center in disk index order, with</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow></mrow></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mn>2</mn></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mn>3</mn></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mn>4</mn></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mn>5</mn></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mn>6</mn></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><mn>7</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>C</mi></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>615</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>371</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>248</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>224</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>563</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>701</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>379</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>D</mi></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>660</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>437</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>268</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>257</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>594</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>703</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>459</mn></mtd></mtr></mtable></math></div></div>
+<p>Across all 85 centers per disk, the supplied certificates give the following counts. Scores use the certified fractions <math><mrow><msub><mi>q</mi><mi>j</mi></msub><mi>/</mi><mn>1000</mn></mrow></math> at <math><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd class="tml-left" style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>test</mtext></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>trials per disk</mtext></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mi>C</mi></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><mi>D</mi></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>positive edge bound</mtext></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>595</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>467</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>474</mn></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow><mtext>all seven at least </mtext><mn>0.022</mn></mrow></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>85</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>6</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>10</mn></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>all fourteen scores above one</mtext></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>85</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>9</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>12</mn></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mtext>individual scores above one</mtext></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>1190</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>957</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>971</mn></mtd></mtr></mtable></math></div></div>
+</div>
+<div class="proof"><p><em>Proof.</em> For each positive entry the review pack gives a subset <math><mi>I</mi></math> of the two-step ball containing the center and tested neighbor, a signed vector <math><mi>y</mi></math> on its internal edges, nonnegative coefficients <math><mi>β</mi></math> on its vertex-face incidences and <math><mrow><mi>ϵ</mi><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>6</mn></mrow></msup></mrow></math> or <math><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>7</mn></mrow></msup></math>. Let <math><mi>E</mi></math> and <math><mi>T</mi></math> be the matrices of the edge equations and the normal products on <math><mi>I</mi></math>. Each coordinate of the following residual linear functional has magnitude below <math><mrow><mn>2</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>9</mn></mrow></msup></mrow></math>,</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>y</mi><mi class="tml-sml-pad">t</mi></msup><mi>E</mi><mi>U</mi><mo>+</mo><msup><mi>β</mi><mi>t</mi></msup><mi>T</mi><mi>U</mi><mo>−</mo><msub><mi>ϕ</mi><mi>j</mi></msub><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>q</mi><mi>j</mi></msub><mi>/</mi><mn>1000</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>ϕ</mi><mi>o</mi></msub><mo>+</mo><mi>ϵ</mi><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></munder></mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mi>.</mi></mrow></math></div></div>
+<p>Every seven-row normal block has least singular value above <math><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow></math>. Thus <math><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>≥</mo><mi>|</mi><msub><mi>U</mi><mi>i</mi></msub><mi>|</mi><mi>/</mi><mn>4</mn></mrow></math> by the signs. The absolute residual is at most <math><mrow><mn>8</mn><msqrt><mn>3</mn></msqrt><mo>⋅</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>9</mn></mrow></msup><msub><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></msub><msub><mi>ϕ</mi><mi>i</mi></msub></mrow></math>, less than the reserved term for nonzero restrictions. The desired inequality follows, including equality when the restriction vanishes.</p>
+<p>Here are details of the integer checks. We use the complete frame correction from <a href="https://proofs.mino.mobi/seven/papers/p5/paper">Paper 5</a>, at most <math><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>120</mn></mrow></msup></math> per coordinate. Round the stored positions down to a grid of denominator <math><mrow><mi>G</mi><mo>=</mo><msup><mn>10</mn><mn>30</mn></msup></mrow></math>. The position error is below <math><mrow><mn>2</mn><mi>/</mi><mi>G</mi></mrow></math>, the edge error below <math><mrow><mn>4</mn><mi>/</mi><mi>G</mi></mrow></math> and the normal error below <math><mrow><mn>40</mn><mi>/</mi><mi>G</mi></mrow></math> componentwise by expanding the cross products. On the grid, positive leading principal minors of each block Gram matrix minus <math><mn>0.09</mn></math> times the identity give the stated singular bound after correction, since the block perturbation has norm at most <math><mrow><mn>40</mn><msqrt><mn>21</mn></msqrt><mi>/</mi><mi>G</mi></mrow></math>. The coefficients have denominator <math><msup><mn>10</mn><mn>12</mn></msup></math> and magnitude at most <math><msup><mn>10</mn><mn>6</mn></msup></math>. There are at most seven edge and seven incidence entries per coordinate. With the target terms the change in residual is below <math><mrow><msup><mn>10</mn><mn>10</mn></msup><mi>/</mi><mi>G</mi></mrow></math>. The integer checker verifies grid residuals below <math><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>9</mn></mrow></msup></math>.</p>
+<p>Missing witnesses receive zero by the signs alone. For the score counts we round fourth roots, <math><mi>ρ</mi></math> and <math><mrow><mn>1</mn><mi>/</mi><mi>ρ</mi></mrow></math> down to millionths using integer comparisons. This counts only strict passes of the rounded tests. The optional linear program merely finds witnesses. The calculation uses no floating point decisions in verification. <span aria-label="End of proof">□</span></p></div>
+<p><strong>Why these tests apply to close copies.</strong> Suppose two distinct actual copies tend together on the patch including all the incident stars, and the first tends in shape to the tested disk. Choose their order consistently by the shared-face comparisons of Paper 8. For a positive certificate, divide their displacements on its subset <math><mi>I</mi></math> by the largest displacement there. Pass to a convergent subsequence. The limiting field is nonzero on <math><mi>I</mi></math>, obeys the edge equations by the unit lengths, and has the required signs by star order. A failure of the certified inequality on arbitrarily close copies would give a weak reverse inequality in the limit, contrary to the strict residual margin on <math><mi>I</mi></math>. Restricting the normalization to that subset avoids any assumption about relative speeds outside it.</p>
+<p>These tests concern particular finite geometries. A zero in the table of witnesses is only a trivial lower estimate. A center passing every score rules out that geometry as a limiting witness for Corollary 4, with a sufficiently small tolerance. It does not rule out the center appearing elsewhere in a sheet. The two remaining tasks are to constrain common symmetries of limiting placements and to control the small-gap comparisons across all possible patches.</p>
+</section></div>
+<footer><h3>Review materials</h3>
+<p>The <a href="checks.zip">review pack</a> includes the disk data, integer certificates, a Python replay and questions for the auditor.</p></footer>
+</article>
+<aside class="meta" id="resources">
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Review files</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Review pack <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p12">Review notes</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/papers/p11/paper">The quarter bound</a><a href="https://proofs.mino.mobi/seven/papers/p10/paper">One-face tests</a><a href="https://proofs.mino.mobi/seven/papers/p9/paper">The single-face limit</a><a href="https://proofs.mino.mobi/seven/papers/p8/paper">Touching stars</a><a href="https://proofs.mino.mobi/seven/papers/p7/paper">The packing bound</a><a href="https://proofs.mino.mobi/seven/papers/p6/paper">Edge balance</a><a href="https://proofs.mino.mobi/seven/papers/p5/paper">Gaps at every distance</a><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p4/paper">Finite fold angles</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+</aside>
+</main>
+<script id="data" type="application/json">[[[615,371,248,224,563,701,379],[0,134,83,298,210,173,2],[0,210,243,167,152,132,0],[0,375,334,691,1000,963,0],[0,343,1000,636,864,1000,37],[0,5,361,456,1000,784,0],[0,0,0,0,855,183,0],[0,173,970,1000,516,0,0],[345,163,1000,1000,1000,74,2],[240,168,714,1000,1000,304,0],[0,1000,1000,1000,710,132,0],[8,216,1000,1000,1000,566,0],[0,119,191,236,232,0,0],[0,0,298,1000,641,61,0],[226,0,382,983,0,1000,835],[211,74,1000,1000,1000,1000,268],[507,1000,1000,1000,1000,1000,287],[12,345,1000,541,1000,1000,23],[428,912,1000,624,1000,1000,222],[0,150,1000,1000,1000,1000,481],[0,0,1000,1000,1000,1000,268],[0,391,1000,1000,1000,1000,772],[7,117,1000,1000,1000,1000,816],[0,109,1000,1000,584,1000,677],[0,0,1000,452,198,124,0],[0,0,1000,1000,1000,1000,1000],[0,0,1000,1000,1000,169,2],[0,232,369,780,920,939,0],[0,633,1000,1000,1000,693,0],[18,0,1000,1000,1000,593,81],[0,299,1000,1000,855,121,0],[0,0,1000,1000,216,1000,1000],[0,357,1000,1000,1000,138,0],[0,885,1000,1000,1000,5,0],[0,0,946,1000,1000,1000,1000],[0,220,1000,1000,1000,617,0],[0,296,1000,825,1000,447,0],[0,0,839,854,1000,1000,56],[0,908,1000,1000,1000,507,0],[0,266,1000,1000,439,65,0],[0,0,349,1000,1000,1000,1000],[0,1000,1000,1000,1000,485,0],[0,2,1000,1000,1000,246,26],[0,104,163,647,1000,1000,139],[0,607,1000,662,942,152,0],[0,36,1000,1000,1000,684,0],[3,0,795,982,1000,1000,531],[7,942,1000,179,1000,917,0],[0,331,1000,1000,1000,182,0],[0,0,393,920,1000,1000,0],[52,1000,1000,1000,1000,1000,1000],[0,0,1000,1000,1000,332,581],[0,0,216,1000,1000,1000,1000],[0,1000,1000,1000,1000,1000,1000],[0,0,1000,1000,1000,1000,71],[0,0,1000,1000,1000,1000,1000],[0,1000,1000,202,153,408,1000],[0,1,136,408,783,1000,289],[0,1000,1000,224,120,1000,1000],[0,0,1000,1000,1000,1000,142],[0,0,1000,410,349,1000,1000],[0,1000,1000,848,1000,1000,0],[0,369,1000,1000,1000,1000,73],[0,501,1000,1000,1000,1000,1000],[0,0,671,732,1000,964,293],[0,593,1000,913,235,421,0],[0,1000,1000,1000,1000,1000,1000],[0,129,806,1000,65,1000,1000],[0,0,784,1000,793,635,17],[0,1000,1000,1000,250,1000,1000],[0,0,998,1000,497,170,58],[0,1000,1000,394,391,1000,24],[0,453,204,1000,998,1000,1000],[19,1000,1000,71,1000,1000,89],[161,1000,1000,1000,1000,1000,139],[0,368,1000,1000,1000,1000,151],[0,48,909,906,1000,1000,117],[0,816,1000,1000,0,1000,1000],[0,657,1000,1000,1000,1000,1000],[0,180,1000,1000,484,1000,0],[0,0,622,1000,1000,1000,52],[0,2,1000,1000,1000,1000,260],[0,140,1000,1000,1000,1000,524],[0,1000,1000,1000,1000,1000,1000],[0,178,524,567,741,799,31]],[[660,437,268,257,594,703,459],[0,148,111,281,216,179,3],[0,205,219,140,126,123,0],[0,419,304,844,1000,1000,184],[0,371,1000,683,1000,1000,61],[0,26,327,444,1000,826,0],[0,0,0,0,846,376,0],[0,191,1000,1000,425,0,0],[360,148,1000,1000,1000,97,3],[242,140,681,1000,1000,307,0],[22,1000,1000,1000,841,154,22],[28,251,1000,1000,1000,641,0],[0,117,202,219,212,0,0],[0,0,352,1000,729,477,0],[276,0,389,1000,0,1000,856],[237,86,1000,1000,1000,1000,301],[553,1000,1000,1000,1000,1000,374],[17,353,1000,526,1000,1000,31],[434,878,1000,706,1000,1000,192],[0,123,1000,1000,562,693,425],[0,0,449,601,1000,1000,242],[48,506,1000,1000,1000,1000,859],[25,139,1000,1000,1000,1000,825],[0,117,1000,1000,1000,1000,512],[0,0,1000,425,193,121,0],[0,0,1000,1000,1000,1000,1000],[0,0,1000,1000,1000,191,8],[0,262,455,1000,1000,1000,0],[0,642,1000,1000,1000,740,0],[23,0,1000,1000,1000,586,86],[0,245,1000,1000,818,128,0],[0,0,977,1000,147,1000,1000],[0,333,1000,1000,1000,124,0],[0,846,1000,1000,1000,6,0],[0,0,842,1000,1000,1000,1000],[0,177,1000,1000,1000,635,0],[0,254,1000,722,1000,434,0],[0,0,844,912,1000,1000,74],[0,974,1000,1000,1000,506,0],[0,257,1000,1000,403,27,0],[0,0,358,1000,1000,1000,1000],[0,1000,698,1000,1000,594,0],[0,0,953,1000,1000,268,111],[0,66,175,611,1000,1000,119],[0,671,1000,713,1000,227,0],[0,23,1000,1000,1000,666,0],[11,0,523,592,1000,1000,449],[28,1000,1000,161,1000,1000,0],[0,384,1000,1000,1000,181,0],[0,0,295,847,1000,1000,0],[102,1000,1000,1000,1000,1000,1000],[0,0,1000,1000,1000,306,629],[0,0,183,1000,1000,1000,1000],[0,1000,1000,1000,1000,1000,1000],[0,0,1000,1000,1000,1000,49],[0,105,1000,1000,1000,1000,1000],[0,1000,1000,178,157,402,1000],[0,4,136,466,1000,1000,307],[0,1000,1000,187,120,1000,1000],[0,0,1000,1000,1000,940,80],[0,0,1000,360,390,1000,1000],[0,1000,1000,1000,1000,1000,4],[0,891,1000,1000,1000,1000,49],[0,316,1000,1000,1000,1000,1000],[0,0,912,899,1000,978,293],[0,770,1000,889,852,1000,0],[0,1000,1000,1000,1000,1000,20],[0,100,916,1000,58,1000,1000],[0,0,719,1000,841,659,12],[0,1000,1000,1000,1000,1000,1000],[0,0,1000,1000,492,32,44],[0,1000,1000,489,435,1000,59],[0,632,668,1000,1000,1000,1000],[241,1000,1000,167,1000,1000,134],[1000,1000,1000,1000,1000,1000,145],[0,374,1000,1000,1000,1000,127],[0,32,1000,1000,1000,1000,84],[0,813,1000,1000,292,1000,1000],[0,630,1000,1000,1000,1000,1000],[0,184,1000,1000,439,1000,0],[4,0,736,1000,1000,1000,77],[0,22,1000,1000,1000,1000,281],[0,160,1000,1000,1000,1000,554],[0,1000,1000,1000,1000,1000,1000],[0,179,511,538,789,963,6]]]</script>
+<script>(()=>{
+ const el=id=>document.getElementById(id)
+ const data=JSON.parse(el('data').textContent)
+ const lam=(3+Math.sqrt(5))/2, rho=lam-2, limit=lam**-4
+ const pressed=(b,x)=>b.setAttribute('aria-pressed',String(x))
+ const round=x=>Math.floor(x*1e6)/1e6
+ const green='#12665f',red='#913b20',ink='#282c29'
+ const txt=(x,y,word,color=ink,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'">'+word+'</text>'
+ let disk=0, index=0
+ const analyze=q=>{
+   const p=q.map(x=>round((x/1000)**.25)), a=p.concat(p)
+   let scores=[]
+   for(let i=0;i<7;i++){
+     const [r,s,t,u]=a.slice(i,i+4)
+     scores.push({i,k:4,val:(r+u)*round(rho)/2+s+t},{i,k:3,val:(r+t)/2+s*round(1/rho)})
+   }
+   scores.sort((a,b)=>a.val-b.val)
+   const low=Math.min(...q),best=scores[0],above=scores.filter(x=>x.val>1+1e-10).length
+   return {q,low,best,above,kind:low>1000*limit?'all':above===14?'fans':''}
+ }
+ const rows=data.map(d=>d.map(analyze))
+ function show(i){
+   index=(i+85)%85
+   const {q,low,best,above,kind}=rows[disk][index]
+   el('which').textContent='Center '+index
+   el('low').textContent=(low/10).toFixed(1)+'%'
+   el('score').textContent=best.val.toFixed(4)
+   el('above').textContent=above+' / 14'
+   el('comment').textContent=kind==='all'?'Every certified edge bound here clears the threshold. Other centers may behave differently.':kind==='fans'?'A weak edge is offset by other children. Every group still clears one.':'The certificates leave at least one possible group. A sharper bound could change this result.'
+   const polar=(j,r)=>[r*Math.sin(2*Math.PI*j/7),-r*Math.cos(2*Math.PI*j/7)]
+   let svg='<circle r="69" fill="none" stroke="#d6cdbc" stroke-dasharray="3 3"/>'
+   for(let j=0;j<7;j++){
+     const active=(j-best.i+7)%7<best.k, col=active?red:green
+     const [x,y]=polar(j,69),[u,v]=polar(j,98)
+     svg+='<path d="M0 0L'+x+' '+y+'" stroke="'+col+'" stroke-width="'+(active?3.3:1.2)+'"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="'+col+'"/>'
+     svg+=txt(u,v+4,(q[j]/10).toFixed(1)+'%',col)
+   }
+   el('star').innerHTML=svg+'<circle r="21" fill="#f4f1e9" stroke="#ccc2b0"/>'+txt(0,5,index)
+   for(const b of el('grid').children)pressed(b,Number(b.textContent)===index)
+ }
+ function frame(d){
+   disk=d
+   for(let i=0;i<2;i++)pressed(el('disk'+i),i===disk)
+   el('grid').replaceChildren()
+   el('total').textContent=rows[d].filter(r=>r.kind).length+' of 85 clear all fans'
+   rows[d].forEach(({kind,above},i)=>{
+     const b=document.createElement('button')
+     b.className=kind;b.textContent=i;b.title='Center '+i+' · '+above+' of 14 fans'
+     b.setAttribute('aria-label',b.title);b.onclick=()=>show(i)
+     el('grid').append(b)
+   })
+   show(index)
+ }
+ function chart(){
+   const r=Number(el('retain').value)/10000
+   const x=t=>39+t*7840, y=d=>179-d*466, bound=t=>Math.log(lam)/Math.log(1/t)
+   const s=bound(r),collides=r>=limit
+   el('retention').textContent=(r*100).toFixed(2)+'%'
+   let svg='<path fill="#f3e2d7" d="M39 9H431V'+y(.25)+'H39Z"/>'
+   for(const d of [.1,.2,.25,.3]){
+     svg+='<path d="M39 '+y(d)+'H431" stroke="'+(d===.25?red:'#d6cdbc')+'"/>'
+     svg+=txt(32,y(d)+5,d,ink,'end')
+   }
+   for(let i=0;i<=5;i++)svg+=txt(x(i/100),199,i+'%')
+   let path='M39 179'
+   for(let i=1;i<=500;i++)path+='L'+x(i/10000)+' '+y(bound(i/10000))
+   svg+='<path d="'+path+'" fill="none" stroke="'+green+'" stroke-width="3"/>'
+   svg+='<path d="M'+x(limit)+' '+y(.25)+'V179" stroke="'+red+'" stroke-dasharray="3 3"/>'
+   svg+=txt(48,y(.25)-10,'Upper cutoff',red,'start')+txt(421,159,'Lower estimate',green,'end')
+   svg+='<circle cx="'+x(r)+'" cy="'+y(s)+'" r="6" fill="'+(collides?red:green)+'" stroke="#fffdf8" stroke-width="2"/>'
+   el('curve').innerHTML=svg
+   el('verdict').textContent='d ≥ '+s.toFixed(5)+'. '+(collides?'This conflicts with the draft upper bound of ¼.':'This leaves room below the draft upper bound of ¼.')
+ }
+ function mode(isTheory){
+   el('estimate').hidden=!isTheory;el('disks').hidden=isTheory
+   pressed(el('tests'),!isTheory);pressed(el('theory'),isTheory)
+   el('caption').innerHTML=isTheory?'<strong>Figure 1.</strong> The lower estimate reaches ¼ at about 2.1286% retention. This is a hypothetical uniform fraction across a whole sheet.':caption
+ }
+ const caption=el('caption').innerHTML
+ el('tests').onclick=()=>mode(false);el('theory').onclick=()=>mode(true)
+ el('disk0').onclick=()=>frame(0);el('disk1').onclick=()=>frame(1)
+ el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1)
+ el('retain').oninput=chart
+ for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{el('retain').value=b.dataset.v;chart()}
+ frame(0);chart()
+})()
+</script>
+</body></html>

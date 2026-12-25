@@ -104,3 +104,11 @@ seven/papers/p11/*.in
 seven/papers/p11/*.txt
 seven/papers/p11/*.md
 seven/papers/p11/*.cpp
+seven/papers/p12/*.py
+seven/papers/p12/*.js
+seven/papers/p12/*.mjs
+seven/papers/p12/*.css
+seven/papers/p12/*.in
+seven/papers/p12/*.txt
+seven/papers/p12/*.md
+seven/papers/p12/*.json

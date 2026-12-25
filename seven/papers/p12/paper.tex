@@ -1,0 +1,261 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={How fast can the gaps shrink?}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge How fast can the gaps shrink?\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 12 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+The triangular tiling with seven triangles per vertex grows by a factor approaching $2.618$ per ring. We convert that growth into a conditional lower bound on the spatial packing exponent. We count the gaps in an ordered family of layers, keeping both limiting placements at each gap. Either arbitrarily close pairs of limiting placements share noncommuting exact symmetries, or the draft upper bound of a quarter forces a gap to retain less than $2.129$ percent of its size across one edge. We also obtain a test using three or four consecutive edges together. Integer certificates test 170 centers on two finite disks. The estimates vary substantially across each disk. No positive universal lower bound or resolution of the existence problem follows.
+\end{abstract}
+
+\secname{The squeeze}
+
+Let $X$ be the oriented simply connected triangular tiling with seven faces at each vertex. Suppose $P$ places it injectively in $\R^3$, affinely and isometrically on every unit equilateral triangle. Assume throughout that adjacent faces stay uniformly away from folding back onto one another, so their signed folds satisfy $|\theta|\le\pi-\delta$ for some $\delta>0$. Let $M(t)$ be the supremum over Euclidean unit balls of the size of a $t$-separated sample of vertex positions in the ball. Write
+\[
+ d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)},\qquad
+ \lambda=\frac{3+\sqrt5}{2},\qquad \rho=\lambda-2.
+\]
+We use the local order of \href{https://proofs.mino.mobi/seven/papers/p6/paper}{Paper 6} as extended by \href{https://proofs.mino.mobi/seven/papers/p8/paper}{Paper 8}. For the lower bound we only need $d<1$, already a consequence of Paper 8. For comparison we use the stronger draft $d<1/4$ of \href{https://proofs.mino.mobi/seven/papers/p11/paper}{Paper 11}, still subject to review.
+
+A flag is a positively ordered triangle, marked at its first vertex. Fix a standard flag rooted at $o$ and identify a flag $A$ with the unique orientation-preserving automorphism of $X$ taking the standard flag to it. Write $P_A(i)=P(Ai)$. A limiting placement is any pointwise limit of these maps in absolute space. There is no recentering. For maps $Y,Z$ let
+\[
+ H_i(Y)=\sum_{(i,j,k)}(Y_j-Y_i)\times(Y_k-Y_i),\qquad
+ u_i(Y,Z)=|H_i(Y)\cdot(Z_i-Y_i)| ,
+\]
+summing over the seven positively oriented faces at $i$. This gap measures the displacement projected on the sum of area normals. Its scale varies with the star. In particular a ratio of gaps need not be a ratio of Euclidean distances.
+
+Call a pair of distinct limiting placements exceptional if two noncommuting orientation-preserving automorphisms of $X$ each fix both maps by precomposition. These are equalities of all vertex positions, with no motion of ambient space. We say exceptional pairs approach one another if for every finite radius and every tolerance there is such a pair differing by less than the tolerance throughout the graph ball about $o$, with distinct root images. The automorphisms may depend on the pair.
+
+For $n\ge1$ define $c_n$ by taking the infimum of
+\[
+             \min\{1,u_v(P_A,P_B)/u_o(P_A,P_B)\},
+              \qquad {\rm dist}_X(o,v)=n ,
+\]
+over distinct actual flags with positive root gap agreeing to within $1/R$ throughout the radius-$R$ ball, and then letting the integer $R$ tend to infinity. Use infimum one for an empty set. The limit exists by monotonicity. A uniform estimate on any fixed sufficiently large patch gives a lower bound on $c_n$.
+
+\begin{theorem}
+If exceptional pairs do not approach one another, then for every $s>d$ and every $n\ge1$,
+\[
+                     \lambda^n c_n^s\le 1 .
+\]
+In particular $c_1=0$ if $d=0$. For $0<c_1<1$ one has
+\[
+               d\ge \frac{\log\lambda}{\log(1/c_1)} .
+\]
+The conclusions also hold if every actual vertex position is isolated among the vertex positions, whether or not exceptional pairs approach one another.
+\end{theorem}
+
+Combining the two sides, choose $d<s<1/4$. Then $c_n\le \lambda^{-n/s}<\lambda^{-4n}$. In particular
+\[
+           c_1<\lambda^{-4}=\frac{47-21\sqrt5}{2}
+                      =0.021286236\ldots .
+\]
+This gives actual pairs agreeing arbitrarily well on arbitrarily large patches with a gap ratio strictly below that number. The comparisons can depend on $n$. For example, a uniform retention of $1/40$ would give $d\ge 0.2608$ under the theorem's hypotheses. One edge or one patch alone cannot give this lower bound.
+
+\secname{Gaps with two limiting placements}
+
+Here are the inputs from Paper 6, Section 2, and Paper 8, Lemma 4. The order construction is local and does not require $d>0$. Partition the flags into ordered lists of small marked star diameter, with boundedly many lists meeting any spatial unit ball of root positions. A list has a scalar coordinate $t(A)=H\cdot P_A(o)$ for one fixed vector $H$ of norm at most seven. For $A<B$ in the list,
+\[
+ t(B)-t(A)\ge a|P_B(o)-P_A(o)|,\qquad
+ H_o(P_A)\cdot(P_B(o)-P_A(o))\ge a|P_B(o)-P_A(o)|
+\]
+for a fixed $a>0$. The scalar coordinate is strictly increasing. For each fixed change of marking $g$, each list splits into boundedly many intervals mapped increasingly by $A\mapsto Ag$ onto intervals of target lists. The bounds are uniform in space for each $g$. In particular the variation of $A\mapsto P_A(i)$ along a list is bounded for each fixed $i$. Change the root to $i$ and add the variation of root coordinates on the pieces and the bounded jumps between them.
+
+On each list close the scalar set in its span. It contains no interval of positive length. An interval would give order $1/t$ separated samples at spatial scale a constant times $t$, contrary to $d<1$. Each open complementary interval is called a gap. At its left end take the actual flag if present and otherwise the limit from the left. At its right end use the actual flag or the limit from the right. Bounded variation gives every coordinate of these traces. Keep the resulting ordered pair $x=(Y,Z)$ of absolute placements. Its root positions differ and its weight $u(x)=u_o(Y,Z)$ is positive by the scalar estimates. Take lists small enough that $u(x)\le1$.
+
+Include all changes $xg=(Y\circ g,Z\circ g)$ of all these labels, identifying equal ordered pairs. On labels that do not arise as list gaps set $u=0$. This definition makes it possible to sum over whole orbits. A label determines at most one gap per list, since the scalar endpoints are determined. The following facts will control all omissions.
+
+\begin{lemma}
+For every $s>d$ the sum of $u^s$ on labels with $Y_o$ in any spatial unit ball is uniformly bounded. The number of distinct positive labels in such balls is unbounded. For each finite set of changes of marking, radius and positive tolerance, all but boundedly many positive labels per unit ball have the following two properties. Each specified change gives a gap with the changed label or coincident new root positions with weight zero. The two traces agree within tolerance throughout the specified ball in $X$.
+\end{lemma}
+
+\begin{proof}
+On a list the left endpoints of gaps with $u\ge h$ are separated in scalar coordinate by at least $ah/7$. Their spatial positions are separated by at least $ah/49$. Approximate finitely many endpoints by actual flags, losing at most half this separation. The list fits in a bounded ball, so the count is $O(h^{-b})$ for any $d<b<s$. Sum on dyadic scales. To see unbounded counts, intrinsic balls grow exponentially as recalled below, while their images fit in polynomially many spatial unit balls. Some unit balls therefore meet arbitrarily many flags of one list. Between any two of their scalar coordinates there is a complementary interval, possibly the entire open interval between them. Its left trace lies within the small diameter of that list. Enlarging a spatial ball by a bounded amount costs only a bounded covering factor.
+
+For a given change, discard gaps whose two endpoint traces cannot both be taken in one interval piece. Each cut loses at most one gap, including when an endpoint is attained. Within a piece, an order isomorphism onto an interval carries the split to a split with the prescribed traces, by taking the same approaching flags.
+
+For each specified $g$ either the changed label is a gap, or $Y_{go}=Z_{go}$ and $u(xg)=0$. Indeed distinct new root positions force distinct ordered scalar coordinates by the first scalar estimate. No flag in the target list can intervene by interval convexity and surjectivity. If the positions coincide the new label cannot represent a positive gap anywhere. Finally the sum of the trace differences at any fixed vertex over gaps on a list is bounded by its variation, by approximation on any finite selection of intervals. This bounds the number exceeding the tolerance. A finite union and the list counts finish the proof.
+\end{proof}
+
+For the rest of the proof retain whole orbits with abelian stabilizer. In the first case of Theorem 1 there are still unboundedly many positive labels per unit ball. Indeed the discarded positive labels fail a single fixed closeness test and the lemma applies. In the isolated case every actual flag is isolated in its scalar list by the first scalar estimate. Except for a possible last flag it therefore begins a gap whose first trace is actual. An injective actual placement has trivial stabilizer. The same unbounded counts follow using these gaps. No uniform isolation distance is needed.
+
+\secname{Counting outward steps}
+
+At each vertex of $X$ mark the neighbors that are farther from a fixed base vertex. The first sphere is a seven-cycle. Beyond the base a vertex has one or two parents in the preceding sphere and two neighbors on its own sphere. Call those with one parent type A and those with two type B. The children occur consecutively in the link. The two end children each have two parents, and the intervening children each have one. To see this construction directly, add one shared child on each boundary edge, then two private children per A and one per B between the shared children. Join the new cycle in this order. The resulting nested disks exhaust a simply connected triangulation of degree seven, hence give $X$ by developing the regular hyperbolic triangles of angle $2\pi/7$. The layers are distance spheres since edges change the layer by at most one and every new vertex has a parent.
+
+Give A weight $1$ and B weight $\rho$. From each parent send to each child its weight divided by its number of parents. The two rows below give the outgoing coefficients in cyclic order, starting at the first child, and the last column gives their sum.
+\[
+ \begin{array}{c|c|c}
+ &\text{coefficients}&\text{sum}\\ \hline
+ {\rm A}&(\rho/2,1,1,\rho/2)&2+\rho=\lambda\\
+ {\rm B}&(\rho/2,1,\rho/2)&1+\rho=\lambda\rho
+ \end{array}
+\]
+The total incoming coefficient at each vertex is its weight. Thus the weighted sphere sizes grow by $\lambda$ from the first sphere on. Moving the base to infinity and taking a diagonal subsequence of the finite local markings gives both identities everywhere, with no base exception. Every directed path of length $n$ is geodesic since it already has that property for sufficiently distant bases in the subsequence.
+
+For each neighbor $v$ of $o$, let $h_v$ be the half-turn exchanging $o,v$ about their edge midpoint in the hyperbolic tiling. Lift the marking to flags by sending a flag $A$ with root $Ao$ to $Ah_v$ whenever $Av$ is a child. Over a given edge this is a bijection of the seven markings at the two ends. Indeed it is left multiplication by the half-turn about that actual edge. Use the coefficient of the edge. Thus total incoming and outgoing coefficients at every flag are as before.
+
+\begin{lemma}
+On the retained labels there is a weight $L(x)\in[\rho,1]$ and, for every $n\ge1$, nonnegative coefficients $b_n(x,g)$ supported on changes taking $o$ to distance $n$, such that
+\[
+ \sum_g b_n(x,g)=\lambda^n L(x),\qquad
+ \sum_g b_n(xg^{-1},g)=L(x).
+\]
+For each vertex $v$ one also has $\sum_{g:go=v} b_n(x,g)\le1$. For $n=1$ the vector of outgoing coefficients and the weight together are a convex combination of the rows above with all cyclic choices of the children.
+\end{lemma}
+
+\begin{proof}
+On flags first divide the coefficient of each step by $\lambda$ times the weight at the start. This gives transition probabilities preserving the measure that assigns each flag its weight. Take the $n$-step probabilities from $A$ to $Ag$ and multiply by $\lambda^n$ times the weight at $A$. The two equations follow, and the distance restriction follows from the geodesic property. Only finitely many $g$ occur for fixed $n$.
+
+Before averaging, the sum over all changes with $go=v$ from a single flag $A$ is at most one. Indeed forgetting marks gives exactly the vertex transition probabilities, since the choice of child depends only on the parent vertex. The sum is the $n$-step probability from $Ao$ to $Av$ multiplied by $\lambda^n$ and the starting weight. Summing that expression over all starting vertices for the fixed terminal vertex gives its weight, at most one, by the vertex incoming identity. A single starting vertex contributes at most that sum.
+
+For one orbit choose a representative $x_0$. Two flags give the same label $x_0 A$ precisely when related by left multiplication by an element of the stabilizer $K$ of $x_0$. Average the flag weights and all the coefficients together under left shifts by $K$. For clarity, enumerate $K$ and average over products of its first $m$ elements with independent uniform exponents from $0$ through $m-1$, repeating the identity if needed. For any fixed enumerated generator, translating the average changes a bounded entry by at most twice its bound divided by $m$, by commutativity. Take a diagonal subsequential limit for all entries. The equations are linear with finite sums and right changes commute with left shifts. The limiting entries are constant on left $K$-orbits and therefore give the required quantities on labels. Multiplicities of changes leading to the same label are retained. The one-step convex combination survives the averaging and the limit.
+\end{proof}
+
+\secname{From gaps to packing}
+
+\begin{proof}[Proof of Theorem 1]
+Suppose $0<c<c_n$ and $\lambda^n c^s>1$ for some $s>d$. Choose $\eta>0$ so
+\[
+                         q=e^{-n\eta}\lambda^n c^s>1.
+\]
+For $z\in\R^3$ and $t>0$ give each retained label $x=(Y,Z)$ mass
+\[
+      m(x)=e^{-\eta |Y_o-z|}\min\{1,(u(x)/t)^s\},
+      \qquad W=\sum_x L(x)m(x).
+\]
+For fixed $t$ this sum is finite by Lemma 2 and polynomial spatial covering. As $z,t$ vary it is unbounded. Indeed take arbitrarily many positive labels in a unit ball centered at $z$ and take $t$ below all their weights. Each contributes at least $\rho e^{-\eta}$. The cap lets us count very small gaps without claiming that their unscaled powers have a large sum.
+
+Choose a fixed $R$ sufficiently large that every actual comparison in the definition of $c_n$ at that radius has all ratios above $c$. Apply Lemma 2 with tolerance $1/(2R)$ on that ball and all changes at distance $n$. Except on a set of bounded count per spatial unit ball, each positive label is approximated by actual comparisons on the same list meeting the $1/R$ test. Take the two approaching flags simultaneously. The positive root gap persists and the projected gaps are continuous on finite patches. In particular for every relevant $g$,
+\[
+                 u(xg)=u_{go}(Y,Z)\ge c\,u(x).
+\]
+A collapsed split would contradict the comparison. The spatial displacement is at most $n$. Since $c<1$, capping gives $m(xg)\ge e^{-n\eta}c^s m(x)$.
+
+Call the omitted positive labels bad. Their total mass is bounded by a constant $C_\eta$ independent of $t,z$, by summing the spatial discount over unit cubes. Reindex using the incoming identity, then apply the outgoing one on good labels,
+\[
+ W=\sum_{x,g} b_n(x,g)m(xg)
+            \ge e^{-n\eta}c^s\lambda^n(W-C_\eta).
+\]
+This contradicts unbounded $W$ since $q>1$. Letting $c$ increase to $c_n$ proves the inequality, including the trivial case $c_n=0$.
+\end{proof}
+
+\paragraph{A test with several children.}
+At a positive comparison write $r_j=\min\{1,u_j/u_o\}$ for the seven neighbors in cyclic order. For every consecutive four or three of them, respectively, form the scores
+\[
+ \begin{aligned}
+ A_s&=\tfrac{\rho}{2}(r_1^s+r_4^s)+r_2^s+r_3^s,\\
+ B_s&=\tfrac12(r_1^s+r_3^s)+r_2^s/\rho .
+ \end{aligned}
+\]
+The indices here start afresh at the beginning of each chosen group. Both scores equal $\lambda$ when their entries are one.
+
+\begin{corollary}
+Under either hypothesis of Theorem 1, for $s>d$ and any $\epsilon>0$ there are actual positive comparisons agreeing arbitrarily closely on arbitrarily large fixed patches for which at least one of the fourteen scores is at most $1+\epsilon$.
+\end{corollary}
+
+\begin{proof}
+Otherwise all fourteen scores exceed $1+\epsilon$ at some fixed accuracy and radius. Pass to gap traces as in Theorem 1. For each good label and each change the mass at the target is at least $e^{-\eta} r_j^s$ times that at the source, including when $r_j=0$. The score bound multiplied by the row's starting weight is linear in that row and weight. Lemma 3 therefore gives the same contradiction with $q=e^{-\eta}(1+\epsilon)>1$ for small enough $\eta$.
+\end{proof}
+
+With the draft upper bound one can take $s=1/4$. An individual weak edge can be offset by other children. There is also a simple directional test for Euclidean gaps. Replace $u_i$ everywhere by $|Z_i-Y_i|$. The same arguments apply by the scalar estimate. If $D_i=Z_i-Y_i$ and $e=Y_j-Y_o$, the two unit lengths give
+\[
+       (e+(D_j-D_o)/2)\cdot D_j=(e+(D_j-D_o)/2)\cdot D_o .
+\]
+The common vector in parentheses has norm at most one. Thus along comparisons tending together, the Euclidean ratio is at least $|e\cdot D_o|/|D_o|-o(1)$. Some limiting unit displacement must have absolute projection below $\lambda^{-4}$ on some ray under the same hypotheses. The Euclidean and projected conclusions may use different comparisons.
+
+\secname{Many small gaps on the same pair}
+
+\begin{corollary}
+Under either hypothesis of Theorem 1 and $d<1/4$, there are constants $0<b<\lambda^{-4}$ and $n_0$ with the following property. For each $N\ge n_0$ a single pair of actual flags, as close as desired on any prescribed finite patch, has positive root gap and satisfies
+\[
+ \#\{v:{\rm dist}_X(o,v)=n,\ u_v<b^n u_o\}
+                \ \ge\ 0.99\rho\lambda^n
+                 \qquad (n_0\le n\le N).
+\]
+The conclusion holds separately for projected gaps and Euclidean distances.
+\end{corollary}
+
+\begin{proof}
+Fix $d<s<1/4$, choose $\lambda^{-1/s}<b<\lambda^{-4}$, and take $\eta>0$ small enough that $a=e^\eta/(\lambda b^s)<1$. Use the probability $L(x)m(x)/W$ from Section 4. Given a label $x$, choose a change $g$ with probability $b_n(x,g)/(\lambda^n L(x))$. The probability that $u(xg)\ge b^n u(x)$ is at most $a^n$. Indeed on this event $m(x)\le e^{n\eta}b^{-ns}m(xg)$, and the incoming identity bounds the resulting sum.
+
+By Markov's inequality the probability over starting labels that at least one percent of their conditional weight meets this event is at most $100a^n$. Take $n_0$ with $\sum_{n\ge n_0}100a^n<1/2$. For fixed $N$, discard the bounded exceptions of Lemma 2 for all changes through distance $N$ and for the required closeness. Choose $z,t$ to make their probability below $1/2$. Some good label then has more than 99 percent of its conditional weight on strict contractions at every indicated radius.
+
+By the last bound on sums in Lemma 3, all changes to a single vertex together have conditional weight at most $1/(\lambda^n L(x))$. This gives the claimed count. On good labels the ratios are the actual trace ratios, including zeros. Approximate both traces simultaneously, retaining all the finitely many strict inequalities.
+\end{proof}
+
+The exact sphere size is $7(\lambda^n-\lambda^{-n})/\sqrt5$ for $n\ge1$, by the two child rows. Thus the fraction in the corollary exceeds $0.99\rho\sqrt5/7$, over $19.54$ percent, independently of $N$. There is no effective starting radius here. Neither one infinite comparison nor uniform shrinkage in every direction is asserted.
+
+\secname{What two finite disks certify}
+
+We used the first 2,240 faces of each of the \href{https://proofs.mino.mobi/seven/frame/complete}{six-ring frames C and D}. For each of the 85 centers through ring three, take the two-step ball about that center and all face normals at its vertices. Write $n_F$ for the oriented cross product of the sides of $F$. For velocities $U_i$ at the vertices of the ball impose
+\[
+  (Y_j-Y_i)\cdot(U_j-U_i)=0\quad(i\sim j),\qquad
+   n_F\cdot U_i\ge0\quad(F\ni i),\qquad
+   \phi_i=H_i(Y)\cdot U_i .
+\]
+Only edges with both ends in the ball enter the equations. The signs use all incident faces, even across its boundary.
+
+\begin{lemma}
+On the corrected disks, for every such field, $1000\phi_j\ge q_j\phi_o$ at the seven neighbors of the original center in disk index order, with
+\[
+ \begin{array}{c|rrrrrrr}
+   &1&2&3&4&5&6&7\\ \hline
+ C&615&371&248&224&563&701&379\\
+ D&660&437&268&257&594&703&459
+ \end{array}
+\]
+Across all 85 centers per disk, the supplied certificates give the following counts. Scores use the certified fractions $q_j/1000$ at $s=1/4$.
+\[
+ \begin{array}{l|r|rr}
+ \text{test}&\text{trials per disk}& C&D\\ \hline
+ \text{positive edge bound}&595&467&474\\
+ \text{all seven at least }0.022&85&6&10\\
+ \text{all fourteen scores above one}&85&9&12\\
+ \text{individual scores above one}&1190&957&971
+ \end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For each positive entry the review pack gives a subset $I$ of the two-step ball containing the center and tested neighbor, a signed vector $y$ on its internal edges, nonnegative coefficients $\beta$ on its vertex-face incidences and $\epsilon=10^{-6}$ or $10^{-7}$. Let $E$ and $T$ be the matrices of the edge equations and the normal products on $I$. Each coordinate of the following residual linear functional has magnitude below $2\cdot10^{-9}$,
+\[
+  y^t EU+\beta^t TU-\phi_j+(q_j/1000)\phi_o
+                    +\epsilon\sum_{i\in I}\phi_i .
+\]
+Every seven-row normal block has least singular value above $1/4$. Thus $\phi_i\ge |U_i|/4$ by the signs. The absolute residual is at most $8\sqrt3\cdot10^{-9}\sum_{i\in I}\phi_i$, less than the reserved term for nonzero restrictions. The desired inequality follows, including equality when the restriction vanishes.
+
+Here are details of the integer checks. We use the complete frame correction from \href{https://proofs.mino.mobi/seven/papers/p5/paper}{Paper 5}, at most $10^{-120}$ per coordinate. Round the stored positions down to a grid of denominator $G=10^{30}$. The position error is below $2/G$, the edge error below $4/G$ and the normal error below $40/G$ componentwise by expanding the cross products. On the grid, positive leading principal minors of each block Gram matrix minus $0.09$ times the identity give the stated singular bound after correction, since the block perturbation has norm at most $40\sqrt{21}/G$. The coefficients have denominator $10^{12}$ and magnitude at most $10^6$. There are at most seven edge and seven incidence entries per coordinate. With the target terms the change in residual is below $10^{10}/G$. The integer checker verifies grid residuals below $10^{-9}$.
+
+Missing witnesses receive zero by the signs alone. For the score counts we round fourth roots, $\rho$ and $1/\rho$ down to millionths using integer comparisons. This counts only strict passes of the rounded tests. The optional linear program merely finds witnesses. The calculation uses no floating point decisions in verification.
+\end{proof}
+
+\paragraph{Why these tests apply to close copies.}
+Suppose two distinct actual copies tend together on the patch including all the incident stars, and the first tends in shape to the tested disk. Choose their order consistently by the shared-face comparisons of Paper 8. For a positive certificate, divide their displacements on its subset $I$ by the largest displacement there. Pass to a convergent subsequence. The limiting field is nonzero on $I$, obeys the edge equations by the unit lengths, and has the required signs by star order. A failure of the certified inequality on arbitrarily close copies would give a weak reverse inequality in the limit, contrary to the strict residual margin on $I$. Restricting the normalization to that subset avoids any assumption about relative speeds outside it.
+
+These tests concern particular finite geometries. A zero in the table of witnesses is only a trivial lower estimate. A center passing every score rules out that geometry as a limiting witness for Corollary 4, with a sufficiently small tolerance. It does not rule out the center appearing elsewhere in a sheet. The two remaining tasks are to constrain common symmetries of limiting placements and to control the small-gap comparisons across all possible patches.
+% END BODY
+\end{document}

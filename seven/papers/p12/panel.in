@@ -1,0 +1,22 @@
+<figure id="figure">
+<div class="lab">
+ <div class="fighead"><strong>Counting gaps</strong><div class="switches" role="group" aria-label="Figure view"><button id="tests" aria-pressed="true">Disk tests</button><button id="theory" aria-pressed="false">Squeeze</button></div></div>
+ <div id="disks">
+ <div class="row"><div class="switches" role="group" aria-label="Frame"><button id="disk0" aria-pressed="true">Disk C</button><button id="disk1" aria-pressed="false">Disk D</button></div><div class="pager"><button id="prev" aria-label="Previous center">−</button><strong id="which"></strong><button id="next" aria-label="Next center">+</button></div></div>
+ <div class="samples"><svg id="star" viewBox="-130 -119 260 238" role="img" aria-label="Seven edge certificates in cyclic order"></svg>
+ <div class="metrics"><div>Smallest edge bound <b id="low"></b></div><div>Lowest fan score <b id="score"></b></div><div>Fans above one <b id="above"></b></div>
+ <p id="comment" aria-live="polite"></p></div></div>
+ <div class="maphead"><strong id="total"></strong> <span>Choose a center</span></div>
+ <div id="grid" role="group" aria-label="Centers in disk index order"></div>
+ <div class="legend"><span><i></i>All edges clear 2.13%</span><span><i></i>Fans suffice</span><span><i></i>Inconclusive</span></div>
+ </div>
+ <div id="estimate" hidden>
+ <div class="slide"><label for="retain">Uniform retention</label><input id="retain" type="range" min="1" max="500" value="250" step="1"><output id="retention" for="retain"></output></div>
+ <svg id="curve" viewBox="0 0 460 210" role="img" aria-label="Conditional lower bound on d against the upper bound of one quarter"></svg>
+ <div class="presets"><button data-v="50">0.5%</button><button data-v="212">2.12%</button><button data-v="213">2.13%</button><button data-v="250">2.5%</button><button data-v="500">5%</button></div>
+ <div id="verdict" aria-live="polite"></div>
+ <p class="caution">This slider assumes the selected fraction survives across every edge of every sufficiently close comparison. The lower estimate needs the symmetry or isolation hypothesis of Theorem 1. Both bounds assume a uniform fold gap.</p>
+ </div>
+</div>
+<figcaption id="caption"><strong>Figure 1.</strong> The labels give certified lower percentages for the projected gap on each edge. The highlighted group has the lowest score at exponent ¼. Shape and spacing are schematic. A zero means no positive certificate was used.</figcaption>
+</figure>

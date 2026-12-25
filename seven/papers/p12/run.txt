@@ -1,0 +1,12 @@
+side_6 center factors in thousandths 615 371 248 224 563 701 379
+positive witnesses 467 of 595
+minimum at least .022 6 of 85 centers
+all fans above one 9 of 85 centers
+individual fans above one 957 of 1190
+max grid residual in trillionths, rounded up 7
+side_6b center factors in thousandths 660 437 268 257 594 703 459
+positive witnesses 474 of 595
+minimum at least .022 10 of 85 centers
+all fans above one 12 of 85 centers
+individual fans above one 971 of 1190
+max grid residual in trillionths, rounded up 9
