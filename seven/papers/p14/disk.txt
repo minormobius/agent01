@@ -1,0 +1,5 @@
+Gram rows 2895 shift 1/100000, residual infinity norm below 1/100000000
+617 vertices 1463 edges 847 triangles. Three edge residuals below 10^-180
+All fans pass. Leading corner determinants above 10^-5
+Gap above 25900 millionths and above 25900 for added pairs. Nearby pairs 6258 separations 12887
+Fast on ring two [10, 11, 12, 19, 20, 21, 22, 23, 24] slow 12 limiting scores 9

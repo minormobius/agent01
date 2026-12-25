@@ -1,0 +1,8 @@
+layers 4 5 short 14 long 21 cyclic charge 160/17
+vertices 379 twice internal pairs 3500 mean 3500/379
+layers 5 6 short 35 long 56 cyclic charge 838/89
+vertices 1002 twice internal pairs 9366 mean 1561/167
+layers 6 7 short 91 long 147 cyclic charge 2194/233
+vertices 2633 twice internal pairs 24724 mean 24724/2633
+layers 7 8 short 238 long 385 cyclic charge 2872/305
+vertices 6903 twice internal pairs 64932 mean 21644/2301

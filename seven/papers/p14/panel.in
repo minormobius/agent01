@@ -1,0 +1,18 @@
+<figure id="figure">
+ <div class="lab">
+ <div class="fighead"><strong>One disk, two motions</strong><div class="switches" role="group" aria-label="Number of rings shown">Rings <button id="r2">2</button><button id="r3">3</button><button id="r4">4</button><button id="r5">5</button></div></div>
+ <div class="stage13"><canvas id="sheet" tabindex="0" aria-label="Drag the sheet or use arrow keys to rotate it"></canvas>
+ <div class="badge" id="size"></div>
+ <div class="buttons"><button id="dots" aria-pressed="true">Ring two</button><button id="home">Reset view</button></div>
+ <div class="hint">Drag to rotate</div></div>
+ <div class="chart13">
+ <div class="row13"><div class="switches" role="group" aria-label="Gap measure"><button id="proj">Projected</button><button id="eucl">Euclidean</button></div><strong id="score"></strong></div>
+ <div class="slide13"><label for="power">Power <output id="powerVal"></output></label><input type="range" min="10" max="350" step="1" value="250" id="power"><button id="quarter">¼</button></div>
+ <div class="slide13"><label for="mix">Mix <var>q</var> <output id="mixVal"></output></label><input type="range" min="6" max="160" step="1" value="8" id="mix"><button id="pass">Fit power</button></div>
+ <div class="bars" id="bars" role="group" aria-label="Score contributions in order around ring two"></div>
+ <div class="row13"><span id="value"></span><span id="estimate"></span></div>
+ </div>
+ <div id="comment" aria-live="polite"></div>
+ </div>
+ <figcaption><strong>Figure 1.</strong> The gold dots mark the twelve slow vertices. Blue marks the other nine. Pick a bar to highlight its vertex in orange, even behind a fold. Lower the power, then use <em>Fit power</em> to reduce the share of the second motion until the score is below the graph bound. The geometry stays fixed.</figcaption>
+</figure>

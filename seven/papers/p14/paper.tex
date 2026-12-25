@@ -1,0 +1,213 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The sharp two-ring bound and a five-ring disk}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge The sharp two-ring bound and a five-ring disk\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 14 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+The graph joining vertices two steps apart in the seven-around triangular tiling has maximum finite induced mean degree, in the sense of a supremum, $6\sqrt5-4$. This improves the conditional two-ring test of Paper 13 from $9.6$ to about $9.4164$. We also certify one embedded five-ring disk in three dimensions on which both scores approach nine at every fixed positive power. The same disk works throughout. Only the direction of motion changes. Thus a lower bound on the packing exponent cannot follow by forcing every such local disk above this cutoff.
+\end{abstract}
+
+\secname{How much can ring two retain?}
+
+Let $X$ be the simply connected triangular tiling with seven faces at every vertex. The 21 vertices at distance two from a vertex $o$ form its second ring. Write $G$ for the graph joining exactly the pairs at distance two in $X$. All distances used to define rings and levels are in $X$.
+
+\begin{theorem}
+For finite nonempty sets $A$ of vertices, let $e(A)$ count the unordered edges of $G$ inside $A$. Then
+\[
+ \sup_A \frac{2e(A)}{|A|}=C=6\sqrt5-4=9.41640786\ldots .
+\]
+There are nonnegative charges on the ends of the edges of $G$ summing to two on each edge and to $C$ at each vertex. Equivalently the sharp edge boundary ratio of $G$ is $21-C$.
+\end{theorem}
+
+For any summable nonnegative masses $m_i$, the sum over all ordered edges of the smaller endpoint mass is at most $C\sum_i m_i$. Indeed, multiplying each term by the charge at its first vertex preserves the sum by reversal. Then replace each minimum by the first mass. Indicators of finite sets show sharpness for unrestricted masses.
+
+In the geometric application, the masses come from gaps between nearby pieces of a hypothetical infinite sheet. Section 4 gives the precise assumptions. The sharpness statement above concerns arbitrary masses on the graph. Additional geometric restrictions on those masses could still improve the test.
+
+\paragraph{The example.}
+On a single disk of 847 unit equilateral triangles, 12 of the 21 second-ring vertices can be made arbitrarily slow relative to the center. The other nine keep at least the central speed. This also works for motion measured by projection on the sum of incident normals. Section 5 gives the certificate and explains how to realize the infinitesimal comparison by disjoint copies.
+
+\secname{Rows and runs}
+
+We use the ring construction of \href{https://proofs.mino.mobi/seven/papers/p12/paper}{Paper 12, Section 3}. Center the rings farther and farther from $o$, subtract the height at $o$ and take a diagonal limit on finite balls, retaining the cyclic order as a left-to-right order. Each level consists of lines. Each vertex has two lateral neighbors, and either one parent (type A) or two consecutive parents (type B). The private children of an A form a pair, those of a B a singleton. Each adjacent pair of parents has one shared child. Assign that shared child to the block on its left for purposes of spelling the word. Thus consecutive levels are related by the substitution
+\[
+                         A\mapsto AAB,\qquad B\mapsto AB .
+\]
+Every finite segment has arbitrarily many levels of ancestry. These statements also follow by taking limits of the finite cyclic rings, whose lengths tend to infinity.
+
+A private child of an A is P, one of a B is Q. A shared child of two A's is R, any other shared child is S. There are no consecutive B's. Give the higher end of each edge of $G$ two units and the lower end zero. For ends at equal height give both one unit. The initial totals are the counts of \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Lemma 2}.
+\[
+\begin{array}{c|rrr|r}
+ &-2&-1&0&\text{total}\\ \hline
+ P&1&2&2&8\\
+ Q&2&2&2&10\\
+ R&1&2&4&10\\
+ S&2&2&3&11
+\end{array}
+\]
+The columns count endpoints of $G$ by relative height. They are the distinct grandparents, the two outside neighbors of the parent interval, and the two vertices two lateral steps away together with any other nonadjacent siblings. Two consecutive A's have a common parent. The child blocks give all these counts, since an ascent followed by descent can reach only a neighbor or the starting vertex.
+
+The shared children form a chain in $G$ by their common parents. Index the R's along this chain. A run is the string of S's from one R to the next, excluding the R's. Write
+\[
+             t=(\sqrt5-1)/2,\qquad \alpha=1-t=t^2 .
+\]
+
+\begin{lemma}
+A run has length two or four. On any finite succession of runs the indicators of length four are consecutive digits of $\lfloor(k+1)t\rfloor-\lfloor kt\rfloor$ for nonnegative integers $k$.
+\end{lemma}
+\begin{proof}
+The one-sided fixed word starting at A has B indicator $\lfloor(j+1)\alpha\rfloor-\lfloor j\alpha\rfloor$ starting at $j=0$. Indeed its $k$-th B, counting from one, occurs at index $\lceil k/\alpha\rceil-1=3k-\lfloor k\alpha\rfloor-1$. This is the last index of the first $k$ substituted blocks. Each ends in its only B, proving invariance. Every finite segment of a limiting level occurs in this word. After going back far enough it fits in the images of at most two consecutive letters. All allowed pairs AA, AB, BA occur in the fixed word.
+
+Each R marks the internal AA of an AAB block on the parent level. In the grandparent word the $k$-th A, now counting from zero, occurs at index $\lfloor k/t\rfloor$, since the number of A's in the first $n$ letters is $\lceil nt\rceil$. Consecutive A's there are one or two steps apart. This gives two or four S's respectively, and $1/t=1+t$ gives the claimed digits.
+\end{proof}
+
+\secname{Balancing the charges}
+
+\begin{proof}[Proof of Theorem 1]
+Put $x=C-9=6\sqrt5-13$, $v=1-x$, $T=1+x$ and $h=(3x-1)/2$. Sending $a$ on an edge reduces the charge at the sender by $a$ and raises it at the receiver by $a$.
+
+\paragraph{First transfers.}
+On every level each R sends one to each P two lateral steps away, each S sends one to its unique such P, and each Q sends $v/2$ to each of its two such P's. Every P receives one from a shared child. The resulting shared totals are 8 for R and 10 for S. An R needs $T$ more, and each S has $v$ to send.
+
+The P's and Q's on the level below are arranged in groups for the remaining transfers. Read the parent word from an AA to the next AA. The two possible strings, with the endpoint pairs included, are
+\[
+ \underbrace{A\,A\,B\,A\,A}_{\text{short}},\qquad
+ \underbrace{A\,A\,B\,A\,B\,A\,A}_{\text{long}} .
+\]
+In the short string the second and fourth letters are P's, each needing $x$. They are two lateral steps apart. In the long string letters two, four, six are P, Q, P. The Q is finished and each P needs $h=x-v/2$. These groups partition the private vertices since each AA contributes one to either side.
+
+\paragraph{Provisional split.}
+First budget the full need of each group against its own run. That leaves the following sums to divide between the two R's.
+\[
+              y_i=\begin{cases}2-4x&\text{short},\\5-7x&\text{long}.\end{cases}
+\]
+On a finite stretch choose the indices $k$ from Lemma 2 and let $z_i$ be the fractional part of $kt$. Set
+\[
+             L_i=2x-1+3v z_i,\qquad D_i=y_i-L_i .
+\]
+Here $L_i,D_i$ are the provisional amounts going left and right. Since $3vt=5x-1$, rotation by $t$ gives $L_{i+1}-L_i=T-y_i$. Thus $D_i+L_{i+1}=T$. The same splits exist on the full chain by taking a diagonal subsequential limit on longer stretches. Closed bounds suffice throughout.
+
+A short run has $z_i<1-t$ before taking limits. Its two provisional amounts are each in $[2x-1,3-6x]$. For a long run both are in $[3-6x,2-x]$. Indeed $3v(1-t)=4-8x$ and the bounds for the right amounts follow by subtraction. Two shorts cannot touch since adding $t$ to a short phase takes it into the long interval.
+
+\paragraph{The downward transfers.}
+Number the S's of each run from the left starting at one. In a long run the middle two send $h$ each to letters two and six respectively of the long string below. These are outside neighbors of their parent intervals, hence at distance two.
+
+For a short run put $a=v-L_i$ and $b=v-D_i$. Both lie between zero and one and $a+b=2x$. The last S of the long run on its left sends $a$ down to letter two of the short string. The first S of the long run on its right sends $b$ down to letter four. Again these are outside neighbors of the parent intervals. Letter two sends $a-x$ to letter four, with a negative amount reversing the direction. Its magnitude is at most $x$. Both P's now have exactly their required charge.
+
+\paragraph{Finishing the chain.}
+Each short run sends $v$ to each end, one S per end. This raises the provisional receipts by $a,b$. Reduce the neighboring long receipts at these same ends by $a,b$ respectively, paid for by their downward transfers. Each R still receives $T$. The adjusted long receipt next to a short is $T-v=2x$. At a junction of two longs, each unadjusted receipt is at least $3-6x$ and at most $T-(3-6x)=7x-2$. Hence all endpoint transfers fit the unit capacity.
+
+Inside a long run the signed amounts sent right across its three internal links are
+\[
+                  v-L_i,\qquad 2v-h-L_i,\qquad D_i-v .
+\]
+These are the successive surpluses after paying the left end. Any downward payment from the first S cancels the equal reduction at the left end, and the analogous cancellation holds on the right. All three magnitudes are at most one by the long bounds. All downward transfers use available charge at the higher end. The lateral transfers between private vertices, from shared to private vertices, and along the shared chain use distinct edges. This finishes the assignment on every level.
+
+\paragraph{Sharpness.}
+Take a ball of radius $n$ together with just the B's on ring $n+1$. With the original charges before transfers, each full ring away from the center contributes its initial total to twice the internal edge count. In the last partial ring the shared chain is present but the P neighbors are missing, giving contributions 8 and 10 for R and S. Indeed the two shared neighbors in the chain and the P's listed in the first transfers exhaust the equal-height row for R and S.
+
+The substitution gives limiting A and B frequencies $t,t^2$ and growth factor $1/t^2$ by its two-by-two count matrix. The P,Q,R,S frequencies tend respectively to $p=2t^3,q=t^4,r=t^5,s=2t^4$. For R, count the AA blocks on the preceding ring. The number of B's added is exactly the size of ring $n$. The full ball divided by this same size tends to $1/t$ by the geometric sum. Thus the limiting mean degree is
+\[
+ t(8p+10q+10r+11s)+t^2\frac{8r+10s}{r+s}=6\sqrt5-4 .
+\]
+The finitely many exceptional inner rings have vanishing weight. The upper bound follows from the charges, completing the proof.
+\end{proof}
+
+\secname{A necessary test for an infinite sheet}
+
+Consider an injective placement of the entire tiling in $\R^3$, isometric and affine on each unit equilateral triangle. Let $M(a)$ be the supremum over spatial unit balls of the size of an $a$-separated sample of vertex images in the ball. Write $d=\limsup_{a\downarrow0}\log M(a)/\log(1/a)$. A flag is a positively ordered triangle with a marked first vertex. Identifying a fixed flag at $o$ with another flag gives an orientation-preserving change of root. Compare two such copies $Y,Z$ in their actual spatial positions.
+
+For a field $U$ on $Y$, take either of the following gaps and use it consistently.
+\[
+ u_i=|U_i|\quad\text{or}\quad u_i=|H_i\cdot U_i|,
+ \qquad H_i=\sum_{(i,j,k)}(Y_j-Y_i)\times(Y_k-Y_i),
+ \qquad T_s=\sum_{i\in S_2}\min(1,u_i/u_o)^s .
+\]
+The sum for $H_i$ uses the seven oriented triangles at $i$. Here $S_2$ is the second ring and $u_o>0$. For comparisons put $U=Z-Y$.
+
+\begin{corollary}
+Assume the hypotheses of Papers 12 and 13. Namely $d<1$, all signed folds have absolute value at most $\pi-\delta$ for some $\delta>0$, and one of the following holds. Either every vertex image is isolated among the vertex images, or there are a finite radius and a positive tolerance such that two limiting placements with distinct root images that agree within that tolerance on that ball never share two noncommuting symmetries. Limits are taken pointwise over flags without translation. Symmetries are orientation-preserving automorphisms preserving positions.
+
+For each $s>d$, either choice of gap and every $\epsilon>0$, some actual pair as close as desired on any prescribed finite patch satisfies $u_o>0$ and $T_s\le C+\epsilon$. The choice of pair may depend on the gap.
+\end{corollary}
+\begin{proof}
+Use the gap labels and averaging of \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Sections 2 and 3}. At a flag use the first-end charge from Theorem 1 for each change $g$ of root distance two. Every endpoint occurs seven times. Row sums are $7C$ and reversed charges sum to two. Both identities survive averaging over the abelian stabilizers of the retained labels.
+
+For spatial discount $\eta>0$ the cited construction gives summable masses $m_a$ on labels, with total $W>0$ and arbitrarily small exceptional mass fraction. For each good positive label the shifted masses satisfy $\min(m_a,m_{ag})\ge e^{-2\eta}m_a\min(1,u_{go}/u_o)^s$. Reversal and the row sums give
+\[
+ e^{-2\eta}\sum_{a\ \mathrm{good}}m_a T_s(a)
+ \le \frac17\sum_{a,g}\min(m_a,m_{ag})\le CW .
+\]
+Let the exceptional fraction and $\eta$ be small enough, then approximate a good pair of traces by actual flags as in Paper 13. Positive central gap gives continuity of the score.
+\end{proof}
+
+\secname{One disk for every positive power}
+
+\begin{theorem}
+There is an embedded radius-five disk $Y$ of 617 vertices with unit equilateral faces in $\R^3$ and two length-preserving tangent fields $V,W$ on it. For every $0<q\le10^{-6}$ the field $U=V+qW$ points strictly to one side at every face corner. For every fixed $s>0$, both gap choices satisfy
+\[
+                   9\le T_s\le 9+12(10^4q)^s .
+\]
+In particular the two scores can simultaneously be made strictly smaller than $C$. This strict inequality also holds for disjoint exact copies arbitrarily close to the disk. The clearance between disjoint simplices of the base disk exceeds $0.0259$ edge lengths.
+\end{theorem}
+
+\begin{proof}
+The integer files give approximations to $Y,V,W$ on denominator $Q=10^{220}$. We describe the error control so that verification requires no floating-point solver. Write $I$ for the 17 vertices
+\[
+          1,2,6,7,8,9,13,14,15,16,17,18,25,26,27,28,46 .
+\]
+Fix $V_i=0$ exactly on $I$. Otherwise the field is free. For each of the 1463 edges $ij$ put $e=Y_j-Y_i$. Impose $(|e|^2-1)/2=0$ on every edge and $e\cdot(V_j-V_i)=0$ except on the 31 edges with both ends in $I$, where the second equation is automatic.
+
+\paragraph{A simultaneous correction.}
+Let $s_i$ be the stored positive integer scale divided by 1000. The scales lie between $0.01$ and $10^7$. Measure field increments in units $s_i$ at free vertices and divide each tangent row by the largest free endpoint scale on that edge. Positions and length rows are unscaled. Let $M$ be this joint derivative at the stored arrays, padding fixed field columns with zeros. For instance a tangent row before division has position blocks $\pm(V_j-V_i)$ and free velocity blocks $\pm s_k e$ with the corresponding endpoint signs.
+
+The replay forms the sparse Gram matrix by integer column products. With the supplied column vectors $l_j$ and positive weights $b_j$ on denominator $10^{17}$ it checks the maximum absolute row sum
+\[
+ \left\|MM^{\mathsf T}-10^{-5}\mathrm{Id}-\sum_j b_j l_j l_j^{\mathsf T}\right\|_\infty<10^{-8}.
+\]
+Thus $MM^{\mathsf T}$ has smallest eigenvalue above $9\cdot10^{-6}$ by symmetry and positivity. The minimum norm right inverse $B$ has Euclidean operator norm below 500 and maximum row sum below $500\sqrt{2895}<30000$. Its rows for fixed variables are zero.
+
+All unscaled edge residuals, including those for $W$, are below $10^{-180}$. In scaled coordinates on the box of radius $a=10^{-120}$ the maximum quadratic remainder is at most $12a^2$, since each free endpoint scale divided by its row scale is at most one. Applying $-B$ to the scaled residual plus that remainder maps the closed box into itself. Brouwer gives a zero. Positions change by at most $a$ per coordinate and $V$ by at most $10^7 a$.
+
+Restricting $B$ to inputs on length rows and outputs on positions gives a right inverse for the ordinary length derivative, since those rows do not involve velocities. The corrected length derivative $E$ differs from the stored one in row sum by at most $12a$. By geometric series it has a right inverse of maximum row sum below 60000. Subtracting this inverse applied to $EW$ from the stored $W$ corrects it to an exact tangent. The change is below $10^{-110}$ per coordinate since stored components of $W$ are below two.
+
+\paragraph{Signs and embedding.}
+At a vertex use $W_i$ on $I$ and $V_i$ elsewhere as the leading direction. With the stored data every determinant of consecutive incident rays and that direction exceeds $10^{-5}$. Starting at a selected ray the determinants against all other rays have magnitudes above $10^{-4}$ and signs running from positive to negative with at most one switch. For an open fan the start is the first boundary ray. For a closed fan a transverse starting ray suffices, even when two other rays are antipodal.
+
+These checks persist after correction by multilinearity, using stored position and velocity component bounds 10 and $10^8$. On the free vertices adding $qW_i$ changes a corrected determinant by less than $4q$ because the two rays are unit and $|W_i|<4$. On $I$ the direction is multiplied by a positive number. Each projected angle increment is strictly between zero and $\pi$, so the sign check forces one turn at every interior vertex and less than one at a boundary vertex.
+
+The clearance replay from \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Theorem 6} rounds the positions down on a grid of spacing $10^{-15}$. The total error per point is less than two grid units in Euclidean norm. Bounding boxes or separating directions with four extra grid units certify the claimed gap for disjoint subfaces of every pair of distinct triangles, splitting shared vertices between the two sides in every way. Subfaces of a single equilateral triangle satisfy the bound directly. Canceling common barycentric weights reduces any unintended intersection to one of disjoint subfaces.
+
+\paragraph{Scores and actual copies.}
+The nine other vertices are $10$ through $12$ and $19$ through $24$. For $V$ their squared speeds and projected gaps each exceed the corresponding central quantity by more than $0.01$ in the stored data. Both central quantities exceed $0.01$. The strict comparisons persist for $U$. The replay bounds the stored speeds in the first two rings and at the center by 499. Thus each squared speed here changes by less than $0.0041$. The normal sum has norm at most seven at exact positions. Thus for either measure the central gap exceeds $0.005$ and on $I$ the gaps are at most $28q$. This proves the score bounds.
+
+The full row rank of $E$ gives a smooth curve of exact unit disks tangent to $U$ at $Y$. For fixed $q$ and sufficiently small positive time the new disk is disjoint from $Y$. Indeed any collisions as time tends to zero would limit to the same point of the embedded disk. Near that point the base is a Lipschitz graph perpendicular to its interpolated velocity by the fan check and the positive normal products, as in Paper 13. Two colliding preimages would have base points separated by $o(\tau)$ in that projection but by $\tau$ times a nonzero speed plus $o(\tau)$ in height at time $\tau$, which is impossible. Dividing gaps by time gives the scores in the limit. A strict pass therefore persists.
+\end{proof}
+
+\paragraph{What is left.}
+The sharp constant limits a counting argument. The disk defeats a proposed uniform local obstruction at radius five, even for arbitrarily small positive powers. The copies are separate finite disks. Extending the constrained motion to larger radii, connecting copies through the same sheet and satisfying the required comparisons at many centers remain open.
+% END BODY
+\end{document}

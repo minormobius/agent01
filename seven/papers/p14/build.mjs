@@ -1,0 +1,67 @@
+import { readFileSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
+import temml from '../p2/vendor/temml.mjs'
+
+const root=dirname(fileURLToPath(import.meta.url))
+const read=k=>readFileSync(join(root,k),'utf8')
+const tex=read('paper.tex')
+const title=tex.match(/\\huge (.*?)\\par/)[1].replace('\\\\[2pt]', '')
+const abstract=tex.split('\\begin{abstract}')[1].split('\\end{abstract}')[0].trim()
+const macros={'\\R':'\\mathbb{R}','\\eps':'\\varepsilon','\\norm':'\\lVert #1\\rVert'}
+const math=(s,displayMode=false)=>temml.renderToString(s,{displayMode,macros,strict:true,throwOnError:true})
+const inline=s=>s.split(/\$([^$]+)\$/).map((t,i)=>i%2 ? math(t) :
+ t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  .replace(/\\emph\{([^}]+)\}/g,'<em>$1</em>')
+  .replace(/\\href\{([^}]+)\}\{([^}]+)\}/g,'<a href="$1">$2</a>')).join('')
+const lines=tex.split('\\end{abstract}')[1].split('% END BODY')[0].split('\n')
+const toc=['The bound','Rows and runs','Transfers','Infinite sheets','Five rings']
+let html='',heading='',num=0,section=0
+for(let i=0;i<lines.length;i++){
+ const s=lines[i].trim()
+ if(!s)continue
+ const sec=s.match(/^\\secname\{(.*)\}$/)
+ const env=s.match(/^\\begin\{(\w+)\}(?:\[(.*)\])?$/)
+ const para=s.match(/^\\paragraph\{(.*)\}$/)
+ if(sec){
+  if(section)html+='</section>\n'
+  const id='s'+(++section)
+  html+='<section id="'+id+'"><h2><a href="#'+id+'">'+section+'. '+inline(sec[1])+'</a></h2>\n'
+  if(section===5)html+='<p class="jump"><a href="#figure">Explore the figure ↑</a></p>'
+ }else if(para)heading='<strong>'+inline(para[1])+'</strong> '
+ else if(env){
+  const type=env[1]
+  if(type==='proof'){
+   html+='<div class="proof">'
+   heading='<em>'+(env[2]||'Proof')+'.</em> '
+  }else{
+   if(!['theorem','corollary','lemma'].includes(type))throw Error(s)
+   html+='<div class="claim '+(type==='theorem'?'thm':'lem')+'" id="result'+(++num)+'">'
+   heading='<strong>'+type[0].toUpperCase()+type.slice(1)+' '+num+'.</strong> '
+  }
+ }else if(s.startsWith('\\end{')){
+  if(s==='\\end{proof}')html=html.replace(/<\/p>\s*$/,' <span aria-label="End of proof">□</span></p>')
+  html+='</div>\n'
+ }else if(s==='\\['){
+  const f=[]
+  while(++i<lines.length&&lines[i].trim()!=='\\]')f.push(lines[i])
+  if(i===lines.length)throw Error('Open display')
+  html+='<div class="equation"><div class="display">'+math(f.join('\n'),true)+'</div></div>\n'
+ }else{
+  if(s.startsWith('\\')&&!s.startsWith('\\emph'))throw Error(s)
+  html+='<p>'+heading+inline(s)+'</p>\n'
+  heading=''
+ }
+}
+if(section!==toc.length||num!==4||heading)throw Error('Check numbering')
+const results=JSON.parse(read('view.json'))
+if(results.P.length!==617||results.T.length!==847||results.ring.length!==21)throw Error('Check view.json')
+const pieces={DATA:JSON.stringify(results),PANEL:read("panel.in"),TITLE:title,ABSTRACT:inline(abstract),BODY:html+'</section>',
+ NAV:toc.map((name,i)=>'<a href="#s'+(i+1)+'"><span>'+(i+1)+'</span>'+name+'</a>').join('\n'),
+ LOGO:read('../p2/mark.svg').replace('<svg ','<svg width="32" height="32" aria-hidden="true" '),
+ STYLE:read('../p2/paper.css')+'\n'+read('extra.css'),FIGURE:read('figure.js').replace('/* DRAW */',read('../p3/draw.js'))}
+const built=read('reader.html.in').replace(/@([A-Z]+)@/g,(_,k)=>pieces[k])
+if(process.argv.includes('--check')){
+ if(read('paper.html')!==built)throw Error('Rebuild the reader')
+}else writeFileSync(join(root,'paper.html'),built)
+console.log(section+' sections, '+num+' results, '+(built.match(/<math[ >]/g)||[]).length+' formulas')
