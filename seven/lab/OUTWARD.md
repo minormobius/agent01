@@ -352,6 +352,19 @@ It has the smallest coefficients (in sum) that a linear programme allows with 0.
 
 This is arithmetic in double precision with padding, not directed rounding, and nobody else has checked the code. Run it with `corner_prove.py` (it repeats the soundness check on the machine it runs on, saves its state every five minutes, goes on where it stopped, and ends early if boxes will not close). out-12 is the full run, 48 parts. **Until it says PROVED for every part, this is not proved.**
 
+### What the inequality would settle, and what it would leave
+
+If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:
+
+1. *No near-shut folds.* All folds stay a fixed amount away from 180 degrees (Papers 8, 11, 18). The box proof itself covers shut folds; the ordering of layers in Paper 8 is what needs the condition.
+2. *No symmetric close pairs.* Either every vertex image is isolated, or limiting pairs that come arbitrarily close do not share two symmetries that do not commute (Papers 12 and 13).
+
+A sheet that breaks one of them would stay possible.
+
+**A smaller condition 2 (my argument, 25 December, not checked by anyone).** *Claim.* Under condition 1 there are a radius and a tolerance such that no gap (Y, Z) is within that tolerance on that ball at **every** re-marking of it. *Argument.* Suppose one is. Take its whole orbit of labels x, counted once each, with mass m_x = exp(-eta |Y_o|) u(x)^s at s = 1/4. As s > d the total W is finite for every eta > 0. A change of root is a bijection of the labels, whatever symmetries the pair has, so edge terms and face moves cancel up to a constant times eta W. No growth is used, so no averaging over symmetries is needed. Every label is close, so the face inequality of Paper 11 holds at every one of them with a fixed margin mu, and mu W <= C eta W. For small eta this forces W = 0, against a positive gap.
+*What it gives.* If the shared symmetries leave only finitely many vertices (Y wraps a closed surface), one fixed surface cannot carry such pairs coming arbitrarily close: close on a big enough ball would mean close everywhere. What is left in condition 2 is symmetries with an infinite quotient, or closed quotients that grow without bound.
+*Weak points to check:* that Paper 11's inequality has a uniform margin on close pairs with some vertices at rest, and that its face moves are bounded by the smaller mass.
+
 ### Codex's escape on frame D (Papers 19 and 20) and the corner inequality
 
 Paper 19 has one injective unit surface in 3D, with boundary, where at every fixed depth the tree below a marked corner (root 130) moves as little as you like compared with the corner itself. Paper 20 refits the frame so that all 89 fifth-level children exist, and 202 of 233 at level six (205 after Paper 21), with the tree still quiet. Astra passed both constructions.
