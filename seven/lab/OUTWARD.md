@@ -337,19 +337,28 @@ So for given heights the least value over all velocities is a closed chain of se
 - the multiplier on the angle sum had been moving the wrong way next to a vertical ray;
 - the slowest and the fastest speeds reach to 0 and to infinity and need cells of their own.
 
-**The rule** is `sheets/corner_box.rule`, 17 coefficients in still_fit.py's columns, tuned against the prover and an attacker together. Its least value found is about 0.09, with a ray straight up and the four opposite rays level and at rest. Four rules tried on the way were false, two of them by about 1: the attackers did not know that a level ray at rest still has a free ratio of height to speed, nor that a ray can move straight along itself. The prover got stuck exactly there, which is how it was noticed. The short rules of out-10 (five or six terms) fail the same way, by 0.04 to 0.07, so the margins given for them there are too high.
+**The first rule was false (out-11, 25 December).** A full run with a 17-term rule ended with 0 of 80 parts proved and boxes that would not close in 38 of them. They sit where one fold is almost shut (180 degrees) and the two rays beside it both point nearly along the motion. Corners there were rebuilt as triangles with velocities and scored with older code: its value goes down to -0.18. The attackers had never tried two rays along the motion. (Four rules before it were false too, for other blind spots: resting neighbours with a free ratio of height to speed, and rays moving straight along themselves. The short rules of out-10 fail in the same ways, so the margins given for them are too high.)
 
-**Soundness check.** `check` puts boxes of four widths round real corners, whose values come from separate code, and asks that no bound exceeds the value: 24,292 boxes, 0 failures, 0 corners lost, including resting neighbours, huge speeds and two near-vertical rays.
+**The rule now** is `sheets/corner_box.rule`, seven terms: with rho = log g, tau = t / min(1,g), r = |t| / sqrt g,
 
-This is arithmetic in double precision with padding, not directed rounding, and nobody else has checked the code. Run it with `corner_prove.py` (it repeats a part of the soundness check on the machine it runs on, and goes on where it stopped). Estimated work: 20 to 150 core hours. **The whole run has not finished yet; until it says PROVED for every part, this is not proved.**
+    P = 1 + .9765 tanh(rho/2) + .3444 |tau| tanh(rho/4) - .2204 tau^2 tanh(rho) - .2019 |tau| tanh(3 rho)
+    Q = -sign(t) (.8859 r + .7465 r^(19/12) + .1749 |tau|^3)
 
-### Codex's escape on frame D (Paper 19) and the corner inequality
+It has the smallest coefficients (in sum) that a linear programme allows with 0.06 to spare at some 12,000 bad corners, found by `corner_tune.py`. The attacks now include folds shut once or twice, one or two rays along the motion, level rays at rest, and huge speeds. The least value found is 0.055. Rules with a margin near 0.10 exist too (ten terms), and among rules with coefficients up to 1.5 none was found to beat about 0.17. All 112 boxes sampled from those that stuck in out-11 close with the seven-term rule.
 
-Paper 19 has one injective unit surface in 3D, with boundary, where at every fixed depth the tree below a marked corner (root 130) moves as little as you like compared with the corner itself. It does not touch the inequality above, which is about full corners. Tested on its flex (77 moving vertices, exact field from `p19/D130.json`): 13 of them are full corners, and the rule in `sheets/corner_box.rule` is positive at all 13 (least 0.147, at vertex 353; 2.28 at the root). On the transverse fields of frames C and D it is positive at all 600 and 617 moving full corners (least 0.92 and 0.77).
+**Two repairs to the prover.** A steep ray whose direction is known exactly was counted as nearly vertical, which blurred the angle sum and switched off the splitting of the folds. And next to a shut fold the speed was known only to within a cell; it is now held by r^2 >= x^2, y^2 and, with the fold within d < 1 of shut, r <= |x| / cos d.
 
-Where the motion goes: 64 of the 77 are boundary vertices, 63 of those move faster than the root, by up to 2089 times. Among the full corners the largest factor is 8. With each vertex weighed min(1, speed / root speed)^(1/4), the boundary holds 63.8 of 76.7. That is what one would expect if the inequality is true: the quiet is bought at the boundary, where it asks nothing. This is a reading of one example, not a proof. The test for a real way round is therefore whether the missing triangles can be added (Paper 19: 11 of the 89 fifth-level children) with the tree still quiet.
+**Soundness check.** `check` puts boxes of four widths round real corners, sets the target 0.001, 0.05 and 0.5 above a true value there, and asks that the prover never claims to pass it: 2,820 boxes round the 705 corners of `sheets/corner_check.txt`, half of them with special folds, no false claim and no corner lost. The true values come from `corner_true.cpp`, a separate search over the velocities. With one inequality of the prover made wrong by 5 or 10 per cent on purpose, the same check fails 49 and 33 times.
 
-Codex's programs for Paper 19 (flex, branches, lifts, escape) were replayed here: all four end cleanly with the published logs. Its written proof of injectivity (section 8) was read, not checked.
+This is arithmetic in double precision with padding, not directed rounding, and nobody else has checked the code. Run it with `corner_prove.py` (it repeats the soundness check on the machine it runs on, saves its state every five minutes, goes on where it stopped, and ends early if boxes will not close). out-12 is the full run, 48 parts. **Until it says PROVED for every part, this is not proved.**
+
+### Codex's escape on frame D (Papers 19 and 20) and the corner inequality
+
+Paper 19 has one injective unit surface in 3D, with boundary, where at every fixed depth the tree below a marked corner (root 130) moves as little as you like compared with the corner itself. Paper 20 refits the frame so that all 89 fifth-level children exist, and 202 of 233 at level six (205 after Paper 21), with the tree still quiet. Astra passed both constructions.
+
+Tested on Paper 19's flex: 13 of its 77 moving vertices are full corners, and the rule in `sheets/corner_box.rule` is positive at all 13. **Correction:** the least value there is about 2.15 (vertex 353), not 0.147 as first written here. Codex found the mistake (`p20/corner_demo.py`): neighbours that do not move have height 0 up to rounding, and dividing that by a speed of 1e-300 was read as a real slope. On Paper 20's flex Codex gets 2.17.
+
+Where the motion goes: 64 of the 77 are boundary vertices, 63 of those move faster than the root, by up to 2089 times; in Paper 20 it is 64 on the rim, 60 faster than the root. So the quiet is bought at the boundary in both. This is a reading of two examples, not a proof.
 
 ## What is missing
 
