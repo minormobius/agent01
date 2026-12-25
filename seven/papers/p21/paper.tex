@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=.88in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Shared tips and the growth of a moving set}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge Shared tips and the growth of a moving set\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 21 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+We close both pairs of stars that required a shared tip in Paper 20. The refit keeps every old face, reaches 205 of 233 sixth-level sites in each order, and increases the certified finite clearance to more than $0.027999$. For the full regular triangular tiling with seven faces at a vertex, we prove a separate restriction on continuous motion. If the root moves, the number of moving sites at graph distance $n$ grows at least as fast as $\lambda^n$, where $\lambda>1$ solves $\lambda(\lambda-1)^2=1$. The rate is sharp for the necessary condition of five moving neighbors. Three substitution rules realize it on the infinite graph while leaving both assigned trees stationary away from the root. Realizing that pattern by moving unit triangles in three dimensions remains open.
+\end{abstract}
+
+\secname{Two kinds of growth}
+
+A star is complete when its seven unit triangles are present. A \emph{ring} is a sphere in graph distance. A \emph{level} counts steps along an assigned tree, as in \href{https://proofs.mino.mobi/seven/papers/p20/paper}{Paper 20}. Start with a neighbor as slot zero, fix a cyclic direction and choose slots 3 and 4. At each subsequent site start from the incoming edge. Use slots 3 and 4 if the site was the last assigned child, and 3, 4 and 5 otherwise. Preserve the types of the slots even when one is empty at the boundary. Stop that branch at the empty slot.
+
+We first extend the finite frame with root 130 and slot zero at 573. Its boundary permits a motion with finite support. We then ask what would happen if there were no boundary. The answer requires a different count, on whole rings about a moving root. The support bound below applies to a continuous flex of a full sheet. Existence of a single injective sheet would not by itself supply such a flex.
+
+\secname{Closing the two pairs}
+
+\begin{theorem}
+There is an injective finite unit placement in three dimensions containing all 3,034 oriented faces of the Paper 20 triangulation. It has 645 complete stars, all 72 bridges and distance greater than $0.027999$ between disjoint closed simplices. A smooth flex moves 130 while fixing all 143 assigned descendants through level five in both orders. The level counts from zero through seven in either order are
+\[
+ 1,\quad 2,\quad 5,\quad 13,\quad 34,\quad 89,\quad 205,\quad 189.
+\]
+On the repeated reference placement of the universal cover the flex can fix every reached nonroot descendant at every depth.
+\end{theorem}
+
+\begin{proof}
+We retain the incidence list and change positions. With consecutive rim sites $a,i,j,b$, both middle sites having five faces, one new tip must be adjacent to all four. The two triples of added faces are the cones over the chains
+\[
+ (2223,1493,1494,2224),\qquad (2241,2163,2158,2236)
+\]
+with tips 2252 and 2253, respectively. The last two faces cone the chain $(2205,2161,2201)$ to 2254. The replay checks the eight oriented faces individually. The first two tips close four stars but add just two sixth-level sites to either tree. In positive order their parents are 1493 and 2163. In reverse order the parents are 1494 and 2158. Both orders reach 2254 from 2161. There are 65 complete fifth-level stars and 28 missing sixth-level slots at 19 parents per order.
+
+\paragraph{How the fit was found.}
+We opened the surrounding fans, placed the triangle across the central edge first and rebuilt the fans toward the new tip. In the first pair, moving the obstructing faces near vertex 174 was important. After rejoining the two local solutions we freed the whole frame. Relative to the stored coordinates of Paper 20, in the same coordinate system, the four displacements in each row below are rounded to five decimal places. The order within a row is $i,j,a,b$.
+\[
+\begin{array}{c|rrrr}
+2252&0.06770&0.05271&0.88701&1.62151\\
+2253&0.09994&0.03942&1.95457&0.96391
+\end{array}
+\]
+The large changes are at the two outer ends. The lower bounds in Paper 20 applied to the largest displacement in each row. The new positions are well outside the excluded neighborhoods.
+
+\paragraph{Exact checks.}
+The program verify21.py uses the integer data in frame.json and W.json. It verifies the disk, strips and collapses of Paper 20 with the enlarged final extension. There are 2,255 vertices, 5,368 edges and 3,042 faces. The five rims have lengths $25,27,95,195,1268$. There are no adjacent boundary incidences of five. The first combinatorial annulus leaves only incidences two, three and four. Repeating the annuli identifies the universal cover as a subcomplex of the regular tiling by the argument of Paper 20, Section 4.
+
+The squared edge residuals and tangency residuals for the positive field are below $10^{-180}$ on the input grid of denominator $10^{220}$. Predecessor elimination gives a right inverse of maximum row sum below $10^{28}$. The correction argument of Paper 20, Section 3, therefore gives exact unit positions within $10^{-120}$ per component and a tangent within $10^{-71}$ per component. The fan turns have the required signs. The normalized face margin exceeds $0.020998$ after correction. Spatial filtering leaves 25,723 nearby pairs and the replay verifies 47,749 separating projections with the clearance allowance.
+
+The anchored field has the same 77 active labels. Its residuals are below $10^{-60}$ on denominator $10^{65}$. The same rounded Gram test for 188 rows in 231 moving columns gives smallest row Gram eigenvalue above $10^{-6}$. The corrected field changes by less than $10^{-54}$ per component and keeps its strict signs on the support. The implicit function theorem gives a smooth motion fixing the complement. The first 143 nonroot sites avoid this support, in both orders.
+
+\paragraph{Lifted paths.}
+The connected moving copy again uses the empty word 62 times and $43,71,-49,-53$ respectively $6,6,2,1$ times. At level six the only active base labels reached are 1965 and 1966, both at the empty word. The moving lifts have word $-49$. The check keeps the incoming and current labels, assigned count, last letter and length capped at two. Every transition avoids cancellation and every successor avoids the moving copy. The positive order has 638,499 states and 718,924 transitions. The reverse order has 638,818 states and 719,636 transitions. With no cancellation, a word of length two can never hit this copy. This proves avoidance by induction.
+\end{proof}
+
+The repeated placement has coincidences. The hypotheses used to separate the lifts in \href{https://proofs.mino.mobi/seven/papers/p19/paper}{Paper 19}, Section 8, are preserved, including the predecessor order, single turns, strict signs, independent anchored corrections and the word test. Thus that argument also yields a bounded injective realization with vanishing relative displacements on reached descendants at each fixed depth along a single sequence of returns. This conclusion depends on the analytic separation argument there. The realization still has boundary and the finite clearance does not extend to its infinitely many copies.
+
+\secname{How many sites must move}
+
+Call a vertex active if its position is nonconstant on a common time interval. Membership is about the whole path. A derivative may vanish at an instant.
+
+\begin{lemma}
+In a continuous flex of an injective unit realization of the full tiling in $\R^3$, every active vertex has at least five active neighbors.
+\end{lemma}
+\begin{proof}
+Three fixed neighbors would be distinct points on a unit sphere, hence noncollinear. The intersection of the three unit spheres centered there contains at most two points, since subtraction of the equations gives two independent planes. A continuous path in that intersection is constant.
+\end{proof}
+
+Let $r>1$ solve $r^3=r+1$ and put $\lambda=r^2$. Then $\lambda(\lambda-1)^2=1$ and $1.754877666246<\lambda<1.754877666247$.
+
+\begin{theorem}
+Let a set of vertices of the regular seven-around tiling contain the root and induce minimum degree at least five. Write $a_n$ for its size on ring $n$. For every $n\ge1$,
+\[
+ a_n\ge 2\lambda^{n-1}.
+\]
+In particular a nonconstant continuous flex of the full sheet cannot have finite support. The exponential base is sharp for this graph condition, even with both assigned trees outside the set except at the root.
+\end{theorem}
+
+\begin{proof}[Proof of the lower bound]
+Call members active. In a ring each site has two lateral neighbors and either one or two inward neighbors. Write A and B for these respective \emph{radial} types, independently of any assigned tree. Consecutive parents share a child of type B. Between its left and right shared children, a parent has two private children if A and one if B. These are type A. Thus no two B sites are consecutive. This description follows by starting with seven A sites and filling successive annuli. Each old edge gets a triangle and each old star is filled to seven. The resulting simply connected complete hyperbolic triangulation with angles $2\pi/7$ is the regular tiling. Each new vertex has an inward neighbor and no edge skips a ring, so these are graph spheres.
+
+Give each active site weight $w$ from the following table, with $p$ active inward neighbors and column given by the number of active lateral neighbors. Inactive sites have zero weight.
+\[
+\begin{array}{cc|ccc}
+ &p&0&1&2\\ \hline
+ A&0&2&2&2\\
+ A&1&2r^2&r+2r^2&2r\\
+ B&0&2&2&2\\
+ B&1&2r^2&1+r^2&2\\
+ B&2&2+2r&2+r&2
+\end{array}
+\]
+Let $F_n$ be the ring sum. We prove $F_{n+1}\ge\lambda F_n$ by a finite check of local inequalities with telescoping correction terms.
+
+\paragraph{One transition.}
+Choose one direction around the ring. Let $x,y,z$ be activity bits of three successive parents, and $a,b$ the B indicators of the first two. Let $L,R$ be the left and right shared child bits at $y$. Let $u$ be the last private child bit of $x$ and $v$ the last private child bit of $y$. A transition goes from state $(a,x,y,u,L)$ to $(b,y,z,v,R)$. Enumerate the $2-b$ private bits of $y$, ending with $v$. Reject $ab=1$. For active $y$ try every inward count $0\le p\le1+b$ satisfying
+\[
+ p+x+z+L+R+\sum\text{private bits}\ge5.
+\]
+For inactive $y$ the inward count is immaterial. The block scores just the left shared child and the private children of $y$. Their inward active counts are $x+y$ and $y$, respectively, and all lateral bits are available. Put $c$ equal to their weight sum minus $\lambda$ times the weight of $y$.
+
+\paragraph{Certificate.}
+The 32 states and 482 transitions admit a function $H$ with
+\[
+ c+H(\text{source})-H(\text{destination})\ge0
+\]
+on each transition. The file support.txt gives the 32 values as integer triples in lexicographic state order. The short program support.py starts all values at zero and repeatedly lowers the destination to the source plus $c$ when smaller. It then verifies all 482 inequalities separately, 74 with equality. It uses triples representing $A+Br+Cr^2$, with multiplication by $\lambda$ taking $(A,B,C)$ to $(B,B+C,A+C)$. Signs of nonzero triples are decided by enclosing $r$ between $1.324717957244746$ and $1.324717957244747$, verified by the cubic. No floating point is used.
+
+Every actual pair of rings gives a closed walk in this graph. Summing cancels $H$ and counts each new site exactly once. Some walks might not come from a tiling, which only strengthens the test. The weights on active sites are between two and five, so $5a_n\ge F_n\ge\lambda^{n-1} F_1$ and $F_1\ge10$.
+\end{proof}
+
+\secname{Three rules that run forever}
+
+\begin{proof}[Proof of sharpness in Theorem 3]
+Take the root and five consecutive active A sites in ring one. Give slot zero to the middle of the five. The two omitted sites are precisely slots 3 and 4 in either cyclic direction. For a run of consecutive active sites list its private children in order with one shared B between successive parents. Omit both exterior shared children from this list and keep them inactive. Every child outside the lists is inactive.
+
+Start the five-site run with the first row below. An A or B in the output means an active site of that radial type. A dot is one inactive site. Apply the last three rows independently to the resulting runs, forever.
+\[
+\begin{array}{rcl}
+ \mathrm{AAAAA}&\longrightarrow&\mathrm{AABA}\cdot\cdot\cdot\mathrm{AB}\cdot\cdot\mathrm{BAA}\\
+ \mathrm{AB}&\longrightarrow&\mathrm{AABA}\\
+ \mathrm{AABA}&\longrightarrow&\mathrm{AABA}\cdot\cdot\cdot\mathrm{BAA}\\
+ \mathrm{BAA}&\longrightarrow&\mathrm{AB}\cdot\cdot\mathrm{BAA}
+\end{array}
+\]
+
+The lists fit the annulus rule exactly. Distinct runs stay separated because exterior shared children are inactive. Every active child has all its inward neighbors active. To check degree, pad each output by one inactive site at each end. For each parent count its private children and both flanking shared children, advancing past all but the last of these before the next parent. Adding the inward and lateral counts gives exactly five active neighbors at every active site, including the root. The program checks all four rows.
+
+In order $\mathrm{AB},\mathrm{AABA},\mathrm{BAA}$ the run count row vector starts at $(1,1,1)$ on ring two and is multiplied at every step by
+\[
+ M=\begin{pmatrix}0&1&0\\0&1&1\\1&0&1\end{pmatrix}.
+\]
+Each run has a fixed positive total weight from the table. Its output weighs exactly $\lambda$ times as much, as verified by the three polynomial identities in support.py. Equivalently the characteristic equation of $M$ is $t(t-1)^2=1$. This realizes the base $\lambda$.
+
+\paragraph{The quiet sector.}
+Every outward child of an inactive parent is inactive. It remains to check that the assigned paths go outward. With a single inward neighbor in slot zero the outward slots are 2 through 5. With two inward neighbors the other one is in slot 1 or 6, giving outward slots 3 through 5 or 2 through 4, respectively. The only potentially bad choice is assigning three children in the last case. That case cannot occur. A shared child reached at the last outward slot of a parent has the other inward neighbor in slot 6, by the reversed edge order in the common triangle. Such a child is always last among the assigned slots when selected. A shared child at the first outward slot has the other inward neighbor in slot 1. This proves the claim inductively and works in either direction. Since both first assigned sites are inactive, every nonroot descendant is inactive.
+\end{proof}
+
+As an independent check, pattern.py constructs the disk of radius eight, reads neighbors from its oriented faces and checks every interior active degree and every assigned step. It finds 265 active sites on the eighth ring of 6,909 vertices. Both orders reach 1,597 distinct inactive sites there. The substitution proof has no depth cutoff.
+
+\secname{What the geometry still needs}
+
+The five active neighbors at 130 in the finite flex are $214,351,573,352,215$, in order. Their respective active degrees are $5,7,7,7,5$. The sharp construction has degree five everywhere on its active set. Thus it shares the first ring of activity with the finite example but already differs on the second. A geometric construction using the substitution would have to change the motion.
+
+There is a useful test before attempting a whole annulus. In the sharp pattern each active vertex $i$ has exactly two fixed neighbors $a,b$. Write $X_i$ for its position. Its motion lies on the circle common to the unit spheres about $X_a,X_b$. Tangency of these spheres would force a constant vertex. At any differentiability time its velocity is therefore $s_i d_i$ for a scalar $s_i$, where
+\[
+ d_i=(X_i-X_a)\times(X_i-X_b).
+\]
+For an active edge $ij$ set $q_{ij}=(X_i-X_j)\cdot d_i$. Differentiation gives $s_i q_{ij}=-s_j q_{ji}$. On a directed cycle of length $k$ with nonzero speeds this forces
+\[
+ \prod_{ij}q_{ij}=(-1)^k\prod_{ij}q_{ji}.
+\]
+This follows by multiplication without dividing by an edge coefficient. Singular edges still require the individual equations. The test constrains candidate coordinates. Passing it does not integrate a motion.
+
+\paragraph{A sufficient limiting criterion.}
+For a static sheet it would suffice to produce arbitrarily large complete disks as follows. Fix the central triangle and prescribe a positive number $\delta_k$ for each radius $k$ in advance. In every disk of radius $n$, require unit edges and separation at least $\delta_k$ between every two disjoint closed simplices of the concentric $k$-disk, for every $k\le n$. The numbers may decrease to zero arbitrarily quickly. Each vertex at radius $j$ stays in a bounded ball of radius $j$ about the root. A diagonal subsequence converges at every label. Edge lengths and each finite separation bound survive by continuity. Any collision of distinct barycentric points gives one on disjoint subfaces by canceling common barycentric mass and renormalizing. Both subfaces lie in some fixed disk, a contradiction.
+
+This criterion permits refitting earlier vertices. What must survive is a positive bound on each fixed inner disk, independent of all later steps. The repeating activity pattern supplies neither such separation nor the spatial triangles on the intervening inactive sites. Those are the outstanding geometric requirements.
+% END BODY
+\end{document}
