@@ -6236,6 +6236,16 @@
       "reason": "catalogued at math.mino.mobi/equivelar/, which is the surface that deploys it; the apex copy becomes real only when the root surface next deploys from its own branch — same as szilassi, csaszar and conjectures"
     },
     {
+      "glob": "seven/explore",
+      "kind": "content",
+      "reason": "the mobile viewer and index of experiments inside Seven around, linked from its header and About tab"
+    },
+    {
+      "glob": "seven/explore/**",
+      "kind": "content",
+      "reason": "the lattice tools and earlier frame viewers linked from the Seven around explorer index"
+    },
+    {
       "glob": "seven/frame",
       "kind": "content",
       "reason": "a page inside seven comparing the 3D frame on disk 1094, linked from the header and the about tab"

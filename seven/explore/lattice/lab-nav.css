@@ -1,0 +1,2 @@
+@media(max-width:510px){nav{gap:9px}nav a:nth-child(2){display:none}}
+@media(max-width:390px){.wordmark img{display:none}nav{gap:7px}header{padding-inline:10px}}

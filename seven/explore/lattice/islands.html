@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotated stars · Seven</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./flex.css"><link rel="stylesheet" href="./crystals.css">
+</head>
+<body>
+<header>
+ <a class="wordmark" href="./index.html"><img src="./mark.svg" alt="" width="30" height="30">Seven <span>Lattice Lab</span></a>
+ <nav><a href="./index.html">Generator</a><a href="./crystals.html">Crystals</a><strong>Rotated stars</strong></nav>
+</header>
+<main>
+ <section class="workspace">
+  <div class="viewport">
+   <canvas id="model" tabindex="0" aria-label="3D triangle surface. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+   <div class="tools">
+    <div class="choice"><button id="full" aria-pressed="true">All 85 sites</button><button id="core" aria-pressed="false">Inner 29</button></div>
+    <div class="choice"><button id="less" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button><button id="more" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button><button id="reset" aria-label="Reset camera" title="Reset camera"><i data-i="fit"></i></button></div>
+   </div>
+   <div class="legend"><span id="key">Teal · inner disk</span><span id="mesh"></span></div>
+   <canvas width="180" height="180" id="axes" aria-hidden="true"></canvas>
+  </div>
+  <div class="timeline">
+   <div class="spread"><div class="choice"><button id="first">Disk 240</button><button id="second">Disk 1094</button></div><output id="value"></output></div>
+   <div class="rail">
+    <div class="playback">
+     <button id="prev" aria-label="Previous star"><i data-i="prev"></i></button>
+     <button id="play" aria-label="Play stars"><i data-i="play"></i></button>
+     <button id="next" aria-label="Next star"><i data-i="next"></i></button>
+    </div>
+    <input type="range" min="1" max="29" id="sample" aria-label="Interior star">
+   </div>
+   <div class="spread note"><span>Scrub through 29 interior stars</span><button id="clear">Show whole disk</button></div>
+  </div>
+ </section>
+ <aside>
+  <div class="intro">
+   <div class="kicker">2 HITS IN 5,000 FINITE DISKS</div>
+   <h1>Rotated stars</h1>
+   <p>Each vertex inside the disk has seven unit triangles. Neighboring stars can use different orientations. Both disks pass the strict force test, even with all 196 edges included.</p>
+   <a class="discovery" href="./separation.html"><i data-i="grow"></i>See disk 1094 separate and grow</a>
+   <a class="discovery" href="./stars.html"><i data-i="cube"></i>Browse the stars of disk 1094</a>
+   <a class="discovery" href="./crystals.html"><i data-i="cube"></i>Back to crystal builder</a>
+  </div>
+  <section>
+   <h2>Inspect the evidence</h2>
+   <div class="shortcuts">
+    <button id="motion">Motion</button><button id="pair">Distance</button><button id="weak">Forced tangency</button>
+   </div>
+   <p id="explain" role="status"></p>
+   <p id="detail"></p>
+  </section>
+  <section>
+   <h2>What can separate?</h2>
+   <p>The teal inner disk can move off itself while preserving exact unit lengths. The gold marks in Motion show first-order directions. Every interior star moves toward the same oriented side of its seven faces.</p>
+   <p>The outer ring changes the question. Any first-order motion that stays on the allowed side everywhere must be tangent at some corners. For disk 1094, a small bend lets two copies separate through the whole outer ring. See the growth experiment above. The infinite case remains open.</p>
+  </section>
+  <section>
+   <details><summary>How to read the checks</summary>
+    <p>We searched 5,000 selected radius-three disks with separated vertices. Two had strictly positive normal motion on the inner 29 sites. Integer checks confirm their coordinates, signs, and absence of a strict force lock on any subset. The sample is biased by the search order.</p>
+    <p>Drag to turn the disk. Gold overlays remain visible through the surface. Site numbers here start at one. The JSON export starts at zero and includes the exact integer data.</p>
+    <a href="./crystal-proof.md" download>Download the proof notes</a>
+   </details>
+   <button id="save"><i data-i="download"></i>Export disk and certificates</button>
+  </section>
+ </aside>
+</main>
+<script type="module" src="./islands.mjs"></script>
+</body></html>

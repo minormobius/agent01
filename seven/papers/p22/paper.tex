@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. Extending the construction to the full tiling is open.
+On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. The full tiling remains open.
 \end{abstract}
 
 \secname{Which vertices stay still}
@@ -209,11 +209,61 @@ The replay uses Python integers. The reference frame and its correction within $
 For a row matrix $J$ the routine independent floors its entries at grid step $10^{-40}$, forms the row Gram matrix and subtracts a proposed squared threshold on its diagonal. It eliminates a positive diagonal pivot, rounding the Schur subtraction down in units of $10^{-80}$. Every pivot must be positive. Reversing one step gives the previous matrix up to entrywise errors below $10^{-80}$ in the trailing block. Reversing all steps accumulates these as additions on nested principal blocks with permutations. There are fewer than 1,000 rows. The operator error is below $10^{-74}$. Rounding the sparse input matrix costs less than $10^{-36}$ in operator norm. For a column test transpose first. The smallest threshold used is $10^{-8}$, so reducing any stated test threshold by $10^{-10}$ covers these errors and the coordinate corrections. Thresholds in the code are in units of $10^{-8}$.
 
 \paragraph{Solving the endpoint equations.}
-For each complete disk data file use denominator $10^{100}$ for both $X$ and $V$. Both families of residuals have absolute values below $10^{-90}$. The row test at threshold $10^{-5}$ on the combined Jacobian gives a right inverse $B$ of norm below $2\cdot10^5$. The variables include only the 42 allowed velocity triples. If $G$ is the residual map and $p$ the input, correct by $p+Bz$. On $\norm{z}\le10^{-80}$ the map $z\mapsto z-G(p+Bz)$ has derivative norm at most $10^4\norm{B}^2 10^{-80}$. Here $10^4$ bounds the second derivative directly, since each of the 327 quadratic rows has bilinear norm at most eight. The value at zero has norm below $10^{-88}$. Contraction gives an exact solution within $10^{-70}$ per coordinate. All rank tests on the corrected data survive this change. The entries in the derivative tests, including the squared velocity column, change by less than $10^{-64}$.
+For the two-position data files of Sections 3 and 4 use denominator $10^{100}$ for both $X$ and $V$. Both families of residuals have absolute values below $10^{-90}$. The row test at threshold $10^{-5}$ on the combined Jacobian gives a right inverse $B$ of norm below $2\cdot10^5$. The variables include only the 42 allowed velocity triples. If $G$ is the residual map and $p$ the input, correct by $p+Bz$. On $\norm{z}\le10^{-80}$ the map $z\mapsto z-G(p+Bz)$ has derivative norm at most $10^4\norm{B}^2 10^{-80}$. Here $10^4$ bounds the second derivative directly, since each of the 327 quadratic rows has bilinear norm at most eight. The value at zero has norm below $10^{-88}$. Contraction gives an exact solution within $10^{-70}$ per coordinate. All rank tests on the corrected data survive this change. The entries in the derivative tests, including the squared velocity column, change by less than $10^{-64}$.
 
 \paragraph{Margins.}
 The clearance test is the integer separating projection test used in Paper 21, including the partitions of common vertices. Its grid allowance exceeds the coordinate corrections. For each arc, the right inverse defect at the input is below $10^{-11}$. All predictor and matrix inequalities are strict rational comparisons, with norms squared. Corrections to these products are below $10^{-40}$ by the preceding coordinate bounds, the dimensions and $\norm{R}<15000$. Even adding $10^{-12}$ to each displayed product bound preserves the contraction estimates. At the midpoint the replay uses trial coefficients on a grid of step $10^{-36}$ and checks their final residual directly.
 
 The finite path, the two small-motion arguments and the exclusions are local results. They establish no uniform lower bound on the separation of copies in an infinite sheet.
+\clearpage
+\secname{Three poses and a cubic obstruction}
+
+Ask for three different unit placements that agree at every quiet site. A positive answer would pass a test that the two limiting fits in Section 4 fail locally. Here the word core refers to the 34 sites of Section 5, including the root. We count distinct core configurations because the eight omitted vertices can have freedoms of their own.
+
+\begin{theorem}
+There is an embedded unit disk through three rings with a neighborhood in which any prescribed positions of the 43 quiet sites allow at most three core configurations. This bound is sharp in every sufficiently small neighborhood. Three realizations can differ pairwise at all 42 selected sites and agree at every quiet site. These triples can be taken along an analytic motion with 29 pins and quiet excursions of order at most three in the scale of the motion.
+
+There is also an explicit triple with separation above $0.036$ within each disk. The first and last positions differ by more than $0.149$ at local site 68 and by more than $0.0035$ at the root. With all quiet positions pinned, the core is locally isolated at each of these three placements.
+\end{theorem}
+\begin{proof}
+Seek positions $X+tV+t^2 W$ at $t=-a,0,a$ with both fields zero off $S$. Write $x,v,w$ for the respective differences on an edge. Set $b=a^2$ and solve
+\[
+ (\norm{x}^2-1)/2=0,\quad x\cdot v+b\,v\cdot w=0,\quad
+ x\cdot w+\norm{v}^2/2+b\norm{w}^2/2=0 .
+\]
+The last two equations apply to the 131 edges meeting $S$. These are the odd and even divided differences of the unit equations at the three parameters. At $b=0$ they express compatibility through second order. We have 458 equations in 507 variables.
+
+At $b=0$ the fit in second.json has full row rank, clearance above $0.049$, root speed above $0.01$ and all selected speeds above $0.001$. The implicit function theorem yields analytic $X(b),V(b),W(b)$ locally. The three placements thus agree on all quiet sites and differ pairwise on every selected site for sufficiently small $a>0$. In particular the three cores are distinct. The quiet positions may vary from one triple to the next.
+
+For $-1\le u\le1$ use $t=au$ with those same data. On an edge the residual in half the squared length is
+\[
+ t(t^2-a^2)v\cdot w + t^2(t^2-a^2)\norm{w}^2/2 .
+\]
+As in Section 4, fix the 29 sites and correct the remaining positions in the range of a fixed right inverse at $a=0$. The 156 rows are independent. The correction is uniformly $O(a^3)$, analytic, and zero at $u=-1,0,1$ by local uniqueness. Clearance persists by continuity. This proves the motion statement for the small triples.
+
+\paragraph{The upper bound.}
+At the limiting disk let $M$ be the derivative on the core with anchors fixed, and denote the restrictions of $V,W$ by $v_0,w_0$. On its 111 edges put
+\[
+ B(h,k)=(D_{ij}h\cdot D_{ij}k)_{ij} .
+\]
+We have $Mv_0=0$ and $Mw_0=-B(v_0,v_0)/2$. Replacing column 204 of $M$ in the original zero-based coordinate numbering by $B(v_0,w_0)$ gives 102 independent columns. Thus $M$ has rank 101 and the replacement vector lies outside its image.
+
+Write $F$ for the 111 residuals. Holding coordinate 204 as a free scalar $s$ measured from its initial value, solve 101 independent rows of $F=0$ for the other 101 coordinates, treating the quiet positions as parameters. This is possible by the retained column rank. At the base anchors rescale $s$ by the nonzero component of $v_0$ so that the first derivative is $v_0$. The quadratic coefficient equals $w_0+c v_0$ for some scalar $c$, since both solve the same 101 linear equations at second order.
+
+Choose a linear functional $L$ killing the image of $M$ but nonzero on $B(v_0,w_0)$. The reduced scalar residual $LF$ has zero constant, linear and quadratic coefficients at the base anchors. Its cubic coefficient is
+\[
+ L B(v_0,w_0+c v_0) = L B(v_0,w_0)\ne 0 .
+\]
+Its third derivative remains nonzero throughout a product neighborhood of the base scalar and anchor positions. For each fixed choice of anchors, four distinct scalar zeros in this interval would contradict Rolle's theorem applied three times. Every nearby core solution lies on the solved graph, so at most three distinct cores occur. In particular no continuous motion with all 43 anchors fixed can move the root through this neighborhood.
+
+\paragraph{The finite triple.}
+Use triple.json at $a=1/10$. The replay checks the three clearances, the displacements and full column rank of the core derivative at each placement. The eight peripheral sites may still have freedoms. This finite triple has no claimed connecting path or membership in the neighborhood just proved.
+
+\paragraph{Arithmetic for this section.}
+The file triple.py repeats Section 6 with denominator $10^{100}$. Residuals are below $10^{-94}$ per equation. The two combined Jacobians pass the row test at $2\cdot10^{-8}$. A second compatible point at $b=0$ in secondB.json has clearance above $0.059$ and passes the row test after scaling its Jacobian by 1000, at threshold $5\cdot10^{-8}$. We use this second point only for second-order compatibility. All three unscaled Jacobians admit right inverses of norm below $10^{11}$. On the residual ball of radius $10^{-82}$, the contraction in Section 6 has derivative norm bounded by $10^4(10^{11})^2 10^{-82}$, since each quadratic row again has bilinear norm at most eight. Its value at zero has norm below $10^{-91}$. The resulting change in coordinates is below $10^{-70}$ and all auxiliary rank and strict geometric tests survive.
+\end{proof}
+
+\paragraph{What remains for the infinite sheet.}
+The cubic bound is local to one fit and one choice of quiet sites. A fourth nearby core with the same anchors would require leaving this neighborhood. For the static problem a different sufficient condition is enough. Produce complete disks of unbounded radii with a common positive separation bound on each fixed inner disk, allowed to decrease as the inner radius increases. Fix the central triangle. Every vertex stays in a bounded ball by its graph distance, so diagonal extraction gives a limiting assignment. Unit lengths and each inner separation bound pass to the limit. Every pair of disjoint simplices belongs to some fixed disk. This would give the required injective realization. Producing those disks and bounds is the missing step.
 % END BODY
 \end{document}

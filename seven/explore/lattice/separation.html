@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disk 1094 · Separation</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./flex.css"><link rel="stylesheet" href="./crystals.css">
+<link rel="stylesheet" href="./separation.css">
+</head>
+<body>
+<header>
+ <a class="wordmark" href="./index.html"><img src="./mark.svg" alt="" width="30" height="30">Seven <span>Lattice Lab</span></a>
+ <nav><a href="./index.html">Generator</a><a href="./crystals.html">Crystals</a><a href="./islands.html">Rotated stars</a><strong>Growth</strong></nav>
+</header>
+<main>
+ <section class="workspace">
+  <div class="viewport">
+   <canvas id="model" tabindex="0" aria-label="3D triangle surface. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+   <div class="tools">
+    <div class="choice"><button id="full">Rings</button><button id="split">Two copies</button></div>
+    <div class="choice"><button id="less" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button><button id="more" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button><button id="reset" aria-label="Reset camera" title="Reset camera"><i data-i="fit"></i></button></div>
+   </div>
+   <div class="legend"><span id="key">Teal · inner disk</span><span id="mesh"></span></div>
+   <canvas width="180" height="180" id="axes" aria-hidden="true"></canvas>
+  </div>
+  <div class="timeline">
+   <div class="spread"><span id="setting">Visible rings</span><output id="value"></output></div>
+   <div class="rail">
+    <div class="playback">
+     <button id="prev" aria-label="Decrease"><i data-i="prev"></i></button>
+     <button id="play" aria-label="Play"><i data-i="play"></i></button>
+     <button id="next" aria-label="Increase"><i data-i="next"></i></button>
+    </div>
+    <input type="range" min="0" max="100" id="sample" aria-label="Visible rings">
+   </div>
+   <div class="spread note"><span id="hint"></span><button id="clear">Reset</button></div>
+  </div>
+ </section>
+ <aside>
+  <div class="intro">
+   <div class="kicker">SEVEN TRIANGLES IN 3D</div>
+   <h1>Disk 1094</h1>
+   <p>A small bend lets two copies of the original disk separate through all 85 vertices. Follow the growth into a sixth ring.</p>
+   <a class="discovery" href="./stars.html"><i data-i="cube"></i>Browse 1094 and compare repeats</a>
+   <a class="discovery" href="./islands.html"><i data-i="network"></i>Inspect the original tangencies</a>
+  </div>
+  <section>
+   <h2>Choose a verified example</h2>
+   <div id="steps" role="group" aria-label="Disk geometry">
+    <button id="three">Ring 3</button><button id="four">Ring 4</button><button id="five">Ring 5</button>
+    <button id="outer">Partial ring 6</button><button id="single">Full ring 6</button>
+   </div>
+   <div class="metrics">
+    <div><span>Vertices</span><strong id="largest"></strong></div>
+    <div><span>Triangles per sheet</span><strong id="faces"></strong></div>
+   </div>
+   <p id="out" role="status"></p>
+   <p id="shift"></p>
+  </section>
+  <section id="rim" hidden>
+   <div class="spread"><h2>Sixth-ring map</h2><button id="whole" disabled>Whole disk</button></div>
+   <div id="strip" tabindex="0" role="slider" aria-label="Rim position" aria-valuemin="1" aria-valuemax="385" aria-valuenow="1"></div>
+   <div class="codes"><span>Closed</span><span>Started</span><span>Untouched</span></div>
+   <div class="spread" id="walk">
+    <button id="before" aria-label="Previous fan">←</button><output id="readout"></output><button id="after" aria-label="Next fan">→</button>
+   </div>
+   <div id="runs"><button id="streak">8 closed in a row</button><button id="missing">4 open in a row</button></div>
+   <p id="pattern"></p>
+   <p>Each row follows 55 vertices around one seventh of the rim. Read left to right, then continue on the next row. Use the arrow keys to step through the map.</p>
+  </section>
+  <section>
+   <h2 id="title">Reading the rings</h2>
+   <p id="explain"></p>
+   <p id="detail"></p>
+  </section>
+  <section>
+   <details><summary>What the checks prove</summary>
+    <p>The four paired examples each admit two disjoint unit-edge copies. Every triangle pair is checked, including pairs on the same sheet. For ring three, a separate argument gives pairs arbitrarily close to the original 1094 coordinates.</p>
+    <p>Both copies may move. These examples use different flexes of the original 85 sites. The slider reveals layers of one example at a time. A complete sixth ring is certified for a single sheet. Infinite growth is open.</p>
+    <p>The viewer rounds the coordinates. The integer calculations and analytic argument are documented in the proof draft and await independent review.</p>
+    <a href="./separation.md" download>Download proof notes</a>
+   </details>
+   <button id="save"><i data-i="download"></i>Export example</button>
+  </section>
+ </aside>
+</main>
+<script type="module" src="./separation.mjs"></script>
+</body></html>

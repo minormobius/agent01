@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paired cells · Seven</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./flex.css"><link rel="stylesheet" href="./pairs.css">
+<link rel="stylesheet" href="./lab-nav.css">
+</head>
+<body>
+<header>
+ <a class="wordmark" href="./index.html"><img src="./mark.svg" alt="" width="30" height="30">Seven <span>Lattice Lab</span></a>
+ <nav><a href="./index.html">Generator</a><a href="./flex.html">Flex paths</a><strong>Paired cells</strong><a href="./crystals.html">Crystals</a></nav>
+</header>
+<main>
+ <section class="workspace">
+  <div class="viewport">
+   <canvas id="model" tabindex="0" aria-label="3D triangle surface. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+   <div class="tools">
+    <div class="choice"><button id="base" aria-pressed="true">Periodic base</button><button id="sheet" aria-pressed="false">Grown sheet</button></div>
+    <div class="choice"><button id="less" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button><button id="more" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button><button id="reset" aria-label="Reset camera" title="Reset camera"><i data-i="fit"></i></button></div>
+   </div>
+   <div class="legend"><span id="key"><em></em> Locked center</span><span id="mesh"></span></div>
+   <canvas width="180" height="180" id="axes" aria-hidden="true"></canvas>
+  </div>
+  <div class="timeline" id="standard">
+   <div class="spread"><div class="paths" role="group" aria-label="Path through crossing"><button data-path="1">Pair 1</button><button data-path="2">Pair 2</button><button data-path="3">Pair 3</button></div><output id="value"></output></div>
+   <div class="rail">
+    <div class="playback"><button id="prev" aria-label="Previous sample"><i data-i="prev"></i></button><button id="play" aria-label="Play samples"><i data-i="play"></i></button><button id="next" aria-label="Next sample"><i data-i="next"></i></button></div>
+    <div class="track"><div id="profile" aria-hidden="true"></div><input type="range" id="sample" aria-label="Sample along selected path" min="0"></div>
+   </div>
+   <div class="spread note"><span>Bar height shows locked centers</span><button id="cross">Jump to crossing</button></div>
+  </div>
+ </section>
+ <aside>
+  <div class="intro">
+   <div class="kicker">TRIAL #31296 &nbsp; / &nbsp; 24 SITES</div>
+   <h1>Paired cells</h1>
+   <p>Two copies of the same base can bend differently. Follow a pair through the crossing and compare matching sites.</p>
+   <div class="shortcuts"><button id="diff">Most differences</button><button id="few">Fewest locks</button><button id="best">Longest run</button></div>
+  </div>
+  <section>
+   <div class="metrics"><div><span>Locked centers</span><strong id="count"></strong></div><div><span>Pairs that disagree</span><strong id="disagree"></strong></div></div>
+   <div class="spread"><h2>Starting site</h2><button id="swap">Switch cell</button></div>
+   <div class="halves" role="group" aria-label="Matching sites in cells A and B"><div id="matrix"></div></div>
+   <p id="why"></p>
+  </section>
+  <section>
+   <div class="spread"><h2>Compare growth</h2><span id="setting">75° · seed 31301</span></div>
+   <div class="twins"><button id="aRun"></button><button id="bRun"></button></div>
+   <p id="out" role="status"></p>
+   <div id="scrubber" hidden><label for="fan">Complete fans <output id="fanNumber"></output></label><input id="fan" type="range" min="0"></div>
+  </section>
+  <section class="below">
+   <details><summary>How to read the experiment</summary>
+    <p>Teal and violet show which cell holds most of each triangle’s vertices. Amber marks a certified lock. Choose any numbered site or switch cells to center its counterpart. The white ring marks your selection when visible.</p>
+    <p>The original four local flexes remain. Doubling the first period adds three paired motions, each with two choices of which cell moves which way. Swapping the cell labels exchanges the two versions.</p>
+    <p>All 210 new samples have certified embedded unit-edge realizations. The sliders show individual samples. Connecting portions are traced numerically. Both copies of sites 1 and 10 stay locked in every sample. A clear site rules out one local force obstruction. The infinite problem remains open.</p>
+    <p>Each growth button replays one finite numerical search with up to 99 completed fans. The longest run button extends the best trial beyond that cap. Even tiny rounding differences can change the growth result. Proofs await independent review.</p>
+   </details>
+   <button id="save"><i data-i="download"></i>Export current geometry</button>
+  </section>
+ </aside>
+</main>
+<script type="module" src="./pairs.mjs"></script>
+</body></html>

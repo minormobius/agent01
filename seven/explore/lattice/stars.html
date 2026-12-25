@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disk 1094 · Star browser · Seven</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./stars.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./index.html"><img src="./mark.svg" width="32" height="32" alt="">Seven <span>Lattice Lab</span></a>
+  <nav><a href="./folds.html">Fold test</a><a href="./islands.html">Rotated stars</a><a href="./separation.html">Growth</a><strong>Star browser</strong></nav>
+</header>
+<main>
+  <div class="heading">
+    <div><div class="kicker">STAR BROWSER</div><h1>Disk 1094</h1></div>
+    <div class="datasets" role="group" aria-label="Choose geometry">
+      <button id="original">Original <small>29 stars</small></button>
+      <button id="a">Refit A <small>433 stars</small></button>
+      <button id="b">Refit B <small>433 stars</small></button>
+    </div>
+  </div>
+  <div class="explore" id="viewer">
+    <div class="visual">
+      <div class="stage">
+        <div class="tools">
+          <div class="choice"><button id="fan">Star</button><button id="patch">Neighbors</button><button id="disk">Disk</button></div>
+          <div class="choice"><button id="labels" title="Vertex numbers" aria-label="Show vertex numbers">ID</button><button id="less" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button id="more" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button><button id="reset" title="Fit and face the star" aria-label="Fit and face the star"><i data-i="fit"></i></button></div>
+        </div>
+        <canvas id="model" tabindex="0" aria-label="3D stars. Drag or use arrow keys to rotate. Zoom with plus and minus. Select numbered vertices to explore."></canvas>
+        <canvas width="180" height="180" id="axes" aria-hidden="true"></canvas>
+        <div class="caption"><div id="legend"></div><span id="size"></span></div>
+      </div>
+      <div class="switcher">
+        <div class="spread"><strong id="matchTitle">Compare a repeat</strong><div class="choice"><button id="home">1094</button><button id="compare">Trial</button></div></div>
+        <div id="matchNote"></div>
+      </div>
+    </div>
+    <aside>
+      <div class="spread">
+        <div><div class="kicker" id="shape"></div><h2 id="title">Vertex 0</h2></div>
+        <div class="choice">
+          <button id="prev" title="Previous star" aria-label="Previous star"><i data-i="prev"></i></button>
+          <select id="vertex" aria-label="Jump to vertex"></select>
+          <button id="next" title="Next star" aria-label="Next star"><i data-i="next"></i></button>
+        </div>
+      </div>
+      <div class="scope" id="scope"></div>
+      <div class="folds">
+        <div class="cols headings"><span>To ID</span><span>Fold</span><span>Weight</span><span id="column">Contribution</span></div>
+        <div id="edges" role="group" aria-label="Select a spoke around this vertex"></div>
+      </div>
+      <div class="spread total" id="total"><strong>Star sum</strong><output id="sum"></output></div>
+      <div class="detail">
+        <div class="spread"><b id="join"></b><button id="follow">Follow edge</button></div>
+        <div id="readout" aria-live="polite"></div>
+      </div>
+      <div class="spread foot"><a href="#library" id="find">Find matching repeats</a><button id="copy"><i data-i="save"></i><span id="copyText">Copy star link</span></button></div>
+    </aside>
+  </div>
+  <p><a href="./folds.html">Try the new fold test on a star that escapes the 1094 rule</a></p>
+  <section id="families">
+    <div class="spread"><h2>Ten shapes in the original disk</h2><button id="showAll">All 29 stars</button></div>
+    <p>Choose a shape to step through its occurrences. Each miniature shows the first example in the disk, viewed along its own axis. Mirror images count as the same shape.</p>
+    <div id="shapes"></div><div id="sites"></div>
+  </section>
+  <section id="library">
+    <div class="spread"><h2>Periodic matches</h2><a href="./index.html#archive">Scan archive</a></div>
+    <p>478 of 486 bases use only shapes found in 1094. Just 17 of the disk’s 63 interior edges have the same two stars joined in the same way anywhere in the catalog. Compare a trial to see which neighbors fit at once.</p>
+    <div class="filters">
+      <select id="filter" aria-label="Filter periodic matches"></select>
+      <input id="search" type="search" placeholder="Trial number" aria-label="Trial number" inputmode="numeric">
+      <span id="count"></span>
+    </div>
+    <div id="list"></div>
+    <div class="spread paging"><span id="page"></span><div class="choice"><button id="earlier">Previous</button><button id="later">Next</button></div></div>
+  </section>
+  <section class="finding">
+    <div><div class="kicker">THE REPEAT TEST</div><h2>Where does the motion go?</h2>
+    <p>Every complete star contributes a positive amount for the test motion. The two ends of each interior edge contribute opposite amounts. In 1094, the entire sum survives on spokes leading to the free rim.</p>
+    <button id="rim">Inspect the rim</button></div>
+    <div class="equation">
+      <div class="spread"><span>29 star sums</span><strong id="allSum"></strong></div>
+      <div class="spread"><span>63 interior pairs</span><strong>0</strong></div>
+      <div class="spread"><span>77 exposed spokes</span><strong id="rimSum"></strong></div>
+    </div>
+  </section>
+  <details open><summary>What would happen in a closed repeat?</summary>
+    <p>With fixed periods, there is no free rim. Every term cancels, which forces any compatible motion pointing weakly to one side to vanish. An exact local check gives this conclusion for all 13 packing shapes and all 433 complete stars on each refitted sheet, even if they are mixed and rotated.</p>
+    <p>The proof draft also rules out an injective covering surface uniformly within 10⁻¹³ of such a periodic base at every vertex. The <a href="./folds.html">new fold test</a> studies repeating patterns even when the coordinates drift. The infinite 3D problem remains open.</p>
+  </details>
+  <details><summary>How to read the numbers</summary>
+    <p>IDs start at zero. Drag to turn the model, use the wheel to zoom, or tap a numbered neighbor. Labels and the selected edge show through folds. In a trial comparison, the center and its seven spokes stay fixed. The outer faces come from the periodic trial. Green marks the matching neighbors.</p>
+    <p>The signed fold is the turn between the two oriented face normals, with zero for a flat edge. The weight depends only on that fold. In the original disk, contribution equals the weight times the component of the test velocity along the outgoing spoke, in common scaled units. The test uses only the 29 inner velocities and the 63 edges between them. The refits show weights alone. They use a separate separation certificate.</p>
+    <p>Adjacent pairs and neighborhoods are compared up to rigid motion and reflection. A neighborhood score counts simultaneous matches in one alignment, including all seven faces at each matching neighbor. Trial site counts use the stored periodic cell. The 486 trials sample a larger search space.</p>
+  </details>
+  <footer><a href="./stars.md">Proof draft</a><a href="./star-proof.zip" download>Verification files</a><a href="./disk.json" download>Disk data</a><a href="./repeats.json" download>Match data</a><a href="./separation.html">See both sheets grow</a></footer>
+  <output id="error" hidden></output>
+</main>
+<script type="module" src="./stars.mjs"></script>
+</body>
+</html>

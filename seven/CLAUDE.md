@@ -196,3 +196,7 @@ To update it, run `python3 -S build_site.py` and `node test.mjs` in
 `seven/lab/refit/rim` on `claude/seven-frame-refit`. Copy the generated
 `seven/frame/index.html` here and check the links in the About tab.
 The proofs deployment stages this tree under `/seven/`.
+
+## Explorer collection
+
+The header links to `seven/explore/`. Its directory is in `library.js`. The two motion tracks and three individual poses are exact copies of `papers/p22/view.json` and `papers/p22/poses.json` on the research branch. Regenerate them with `python3 -S view.py` and `python3 -S triple.py --write` in Paper 22, copy both into `explore/` as `tracks.json` and `poses.json`, and run `node seven/mirror/explorers.selftest.mjs`. The three individual poses have no interpolation. The two sweeps use 81 samples each. The historic views and Lattice Lab are self-contained under `explore/history/` and `explore/lattice/`.

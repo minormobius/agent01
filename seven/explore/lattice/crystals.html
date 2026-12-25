@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal builder · Seven</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./flex.css"><link rel="stylesheet" href="./crystals.css">
+</head>
+<body>
+<header>
+ <a class="wordmark" href="./index.html"><img src="./mark.svg" alt="" width="30" height="30">Seven <span>Lattice Lab</span></a>
+ <nav><a href="./index.html">Generator</a><a href="./flex.html">Flex paths</a><a href="./pairs.html">Paired cells</a><strong>Crystals</strong></nav>
+</header>
+<main>
+ <section class="workspace">
+  <div class="viewport">
+   <canvas id="model" tabindex="0" aria-label="3D triangle surface. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+   <div class="tools">
+    <div class="choice"><button id="base" aria-pressed="true">Crystal</button><button id="sheet" aria-pressed="false">Grow sheet</button></div>
+    <div class="choice"><button id="less" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button><button id="more" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button><button id="reset" aria-label="Reset camera" title="Reset camera"><i data-i="fit"></i></button></div>
+   </div>
+   <div class="legend"><span id="key"><em></em> Internal lock</span><span id="mesh"></span></div>
+   <canvas width="180" height="180" id="axes" aria-hidden="true"></canvas>
+  </div>
+  <div class="timeline">
+   <div class="spread">
+    <div class="playback">
+     <button id="prev" aria-label="Previous slab"><i data-i="prev"></i></button>
+     <button id="play" aria-label="Play stack"><i data-i="play"></i></button>
+     <button id="next" aria-label="Next slab"><i data-i="next"></i></button>
+    </div>
+    <output id="value"></output>
+    <button id="restore">Reset slab</button>
+   </div>
+   <div id="profile" aria-hidden="true"></div>
+   <input type="range" min="0" id="sample" aria-label="Selected slab">
+   <div class="spread note"><span>Bar height shows seam offset</span><span id="name"></span></div>
+   <div class="controls">
+    <label>Slab design<select id="type"></select></label>
+    <label>Join shift<select id="shift"></select></label>
+    <div><span>Reflect slab</span><div class="choice"><button id="x">X</button><button id="y">Y</button><button id="z">Z</button></div></div>
+    <label><span class="spread">Seam offset <output id="offset"></output></span><input id="slide" type="range" min="-50" max="50" aria-label="Seam offset in hundredths"></label>
+   </div>
+  </div>
+ </section>
+ <aside>
+  <div class="intro">
+   <div class="kicker">SEVEN TRIANGLES IN 3D</div>
+   <h1>Crystal builder</h1>
+   <p>Stack slabs of 12 sites. Shift the gold seams to change which triangles meet, then try growing a sheet from the result.</p>
+   <a class="discovery" href="./separation.html"><i data-i="grow"></i>See disk 1094 separate and grow</a>
+   <a class="discovery" href="./islands.html"><i data-i="network"></i>Inspect two disks without strict locks</a>
+   <div class="shortcuts"><button id="long">Longest run</button><button id="big">1,024 slabs</button><button id="old">#31296</button></div>
+  </div>
+  <section>
+   <div class="metrics"><div><span>Sites per repeat</span><strong id="largest"></strong></div><div><span>Internal locks</span><strong id="count"></strong></div></div>
+   <div class="spread"><h2>Stack recipe</h2><button id="mix"><i data-i="shuffle"></i>Shuffle</button></div>
+   <label>Compatible designs<select id="family"><option value="0">One design · A</option><option value="1">Two designs · B + C</option><option value="2">Three designs · D + E + F</option></select></label>
+   <div class="params">
+    <label>Slabs per repeat<input type="number" id="size" min="1" max="1024" required></label>
+    <label>Recipe seed<input type="number" id="seed" min="0" max="999999" required></label>
+   </div>
+   <button id="build" class="primary">Build crystal</button>
+   <p id="info"></p>
+  </section>
+  <section>
+   <div class="spread"><h2>Starting site</h2><label>View radius<select id="depth"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label></div>
+   <div id="sites"></div>
+   <button class="primary" id="run">Grow sheet</button>
+   <p id="out" role="status"></p>
+   <div id="scrubber" hidden><label for="fan">Complete fans <output id="fanNumber"></output></label><input id="fan" type="range" min="0"></div>
+  </section>
+  <section>
+   <details open><summary>What survived the search?</summary>
+    <p id="stats"></p>
+    <p>Every design keeps at least six internal locks through every join. Amber dots mark those locks. Unmarked sites can still have other locks. A lock prevents separating two sufficiently close copies of a small patch. It does not limit every possible way to grow.</p>
+    <p>For close-packed layers we also tested 2,488,943 local patterns, allowing arbitrary stacking. Testing pairs of neighboring wheels ruled out the last 8,870 patterns. The proof awaits independent review. The general 3D question remains open.</p>
+    <a href="./crystal-proof.md" download>Download the proof notes</a>
+   </details>
+   <details><summary>How the controls work</summary>
+    <p>Teal marks your slab. Violet and blue mark nearby slabs. The white ring marks your starting site when visible. Drag to rotate and scroll to zoom. Adjust view radius to see more of the crystal.</p>
+    <p>Play moves through the stack. The shift changes which sites are connected across the upper seam. The offset slides that seam sideways while keeping every edge one unit long. Building again replaces manual edits.</p>
+    <p>Growth uses a 75° variation, the recipe seed, up to 180 complete fans and 800 attempts. Each fan closes seven triangles at one vertex. Numerical results may vary slightly by browser.</p>
+   </details>
+   <button id="save"><i data-i="download"></i>Export stack and visible mesh</button>
+  </section>
+ </aside>
+</main>
+<script type="module" src="./crystals.mjs"></script>
+</body></html>
