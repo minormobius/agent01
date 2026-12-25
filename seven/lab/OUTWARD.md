@@ -295,6 +295,27 @@ Rules of this kind exist as far as the searches can tell (S = 0.33, folds up to 
 A lower bound over all corners is then a shortest-path problem, with the angle used so far as a fourth number of the state.
 **The walk must come back to where it started.** If it only has to turn 2 pi, the `line` rule falls to -3.3. A toll on the state, paid at the start and refunded at the end, would mend that, but `toll.py` (270 candidate functions) finds none: two runs ended below 0. So the computation has to remember its starting state, three more numbers.
 
+**Astra's audit (25 Dec).** The growth claim holds with capped weights, under Paper 13's conditions and with multiplicity kept. Papers 13, 14 and 15 pass. The one-triangle certificate passes too: an independent calculation gets the inequality on all of [0.32, 1]. Paper 11's d < 1/4 passes with a uniform fold gap.
+Two warnings for these rules. A column can change sign under the cap, so the caps must be tested (mode `all` allows every weight in [a, 1], which covers them). And a face move depends on how slow the third corner is even when all limiting weights are equal, so testing equal still speeds is not enough. The `line` rule has no face moves, so the second does not touch it.
+With d < 1/4 audited, **S = 0.25 is all that is needed** under those conditions.
+
+**Five hours of fitting at one power (out-9),** with still and very fast neighbours, folds up to pi:
+
+| s | 0 | 0 (second seed) | 0.02 | 0.05 | 0.1 | 0.17 | 0.25 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| with growth | 0.126 | 0.096 | 0.084 | 0.145 | 0.165 | 0.223 | 0.268 |
+| without | 0.000 | | | 0.0005 | 0.017 | | |
+
+These are ceilings on what the 126 terms can do. At 0.02 the rule was still being broken (to -3.4) a few rounds before the end, so do not rely on it. Without growth nothing is left at s = 0.
+
+**How big would a proof be?** Fix the shape of the star (6 numbers). Then each face has one free number, its spin, and each neighbour's velocity follows from the two spins beside it. So the least value over all neighbours is a closed chain of seven steps, which a computer can do exactly on boxes. `box_size.py` estimates it for the `line` rule with powers up to 1/4:
+
+- With the neighbours treated as independent the bound is negative for 20% of legal stars, and a first-order count gives 10^11 to 10^16 boxes. Hopeless.
+- With the chain, the least value on 7874 random stars is 1.79 (1% are below about 2.7), and 394 hard corners give 1.78. First-order count: about 7000 boxes for 99% of the volume.
+- The other 1% dominates the raw count (10^6 to 10^11). Of 78 steep stars, most of the steepest were jumps of the coarse spin grid that shrink with a finer one; a few did not. So the true size is not known yet.
+
+These are estimates on a grid, not bounds. Random stars also rarely come near a vertical ray, where the fitted margin of 0.15 is reached. Those places need their own treatment, as in Paper 11.
+
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 
 ## What is missing
