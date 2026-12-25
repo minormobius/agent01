@@ -30,6 +30,9 @@ sources = [
         "fit.py",
         "view.py",
         "view.json",
+        "sector.py",
+        "sector.txt",
+        "sectors.csv",
     )
 ]
 sources += [
@@ -64,6 +67,7 @@ data["README.md"] = (
     (here / "README.md")
     .read_text()
     .replace("(paper.", "(seven/papers/p17/paper.")
+    .replace("(sectors.csv)", "(seven/papers/p17/sectors.csv)")
     .replace(" · [Offline replay](checks.zip)", "")
     .encode()
 )

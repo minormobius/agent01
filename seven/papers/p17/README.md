@@ -14,11 +14,16 @@ Run with Python 3.10 or later and assertions enabled. From the archive root also
     python3 -S constants.py | diff -u constants.txt -
     python3 -S balls.py | diff -u balls.txt -
     python3 -S replay17.py | diff -u replay.txt -
+    python3 -S sector.py --check | diff -u sector.txt -
     python3 -S view.py --check
 
 The mathematical proof of Theorem 1 uses no search results. The constants script checks strict comparisons with rational bounds. For Theorem 4, balls.py checks distances, score intervals and the full comparison table. The program replay17.py calls the earlier integer checkers to verify the frame structures, both motions, the right inverses and clearance. Only the rounded data for the figure use floating point in this replay.
 
 In a checkout build the PDF twice with pdfLaTeX. Run `node build.mjs --check` and `python3 -S package.py --check`. Omit the flags to regenerate after updating the data. The reader uses the styles and Temml from Paper 2 and the renderer from Paper 3.
+
+## Stronger test on the same pair
+
+Section 7 tests every full-root hit in the new motions. All 139 fail the extra tree condition from the proof, including the 13 pairs below the first-ring threshold. The file [sectors.csv](sectors.csv) gives rigorous intervals for both sums. Its indices start at one in the viewer’s “6 · full” list. Use [C 27](https://proofs.mino.mobi/seven/papers/p17/paper#C-27) or [D 13](https://proofs.mino.mobi/seven/papers/p17/paper#D-13) for the smallest certified partial fourth-level scores. The intervals are for the minimum over the enumerated trials. Some of those trials might not extend to the required center.
 
 ## New fields
 

@@ -1,0 +1,4 @@
+C 56 first ring passes 6 viewer indices [9, 32, 43, 45, 46, 51]
+Smallest level-four sum between 1.292089156530 and 1.292089156550 at index 27
+D 83 first ring passes 7 viewer indices [14, 20, 29, 35, 46, 48, 75]
+Smallest level-four sum between 2.044013964753 and 2.044013964768 at index 13

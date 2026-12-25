@@ -2,6 +2,7 @@
 
 from balls import F, here, source, cases, json, scores, graph
 from math import sqrt
+from sector import rows
 import sys
 
 
@@ -27,7 +28,11 @@ def frame(tag, folder, c, r6, r7, *args):
             for row in w[:1625]
         ]
 
+    show = []
+    list(rows(tag, folder, c, r6, show))
+    assert [[a["center"], a["root"]] for a in show] == pairs["six"]
     return dict(
+        trials=show,
         P=[[round(a / z["Q"], 8) for a in row] for row in z["X"]],
         T=z["T"],
         original=speed(z["V"]),

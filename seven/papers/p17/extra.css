@@ -42,3 +42,6 @@
 #tip span:before{content:'';width:9px;height:9px;background:var(--tone);border-radius:50%;display:inline-block;margin-right:4px}
 @media(max-width:460px){.hint{display:none}.slide13 label{width:64px}.fighead,.switches{gap:3px}.switches button{padding:6px 5px!important}#matrix button{font-size:11px}.lab button{font-size:12px}}
 @media(max-width:420px){.fighead{justify-content:center;gap:6px}.kicker{font-size:9px;letter-spacing:.08em;gap:4px}.lab .buttons{gap:2px;right:6px}}
+[hidden]{display:none!important}
+#more,#warning{font:14px/1.5 var(--sans);padding:12px 17px 14px;background:#faf0e8;border-top:1px solid var(--rule)}
+#more strong{color:#99391d}#more p{margin:4px 0 7px}#what{font-size:13px;color:#8d2052}

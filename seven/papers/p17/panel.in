@@ -25,7 +25,11 @@
   <div id="matrix" role="group" aria-label="Select a nested ball"></div>
   <div id="detail" aria-live="polite"></div>
  </div>
+ <div id="more" hidden><strong>Tree test failed</strong> · <a href="#s7">See Section 7</a>
+  <p id="special"></p><button id="tree">Mark tree sites</button> <span id="what"></span>
+ </div>
+ <div id="warning">The score above tests only the ball. All 139 full-star hits for the refitted motions fail the <a href="#s7">additional tree test</a>.</div>
  <div id="comment">Choose a radius to highlight the corresponding ball. Each bar shows the largest speed ratio in that ball, on the quarter-power scale, relative to its limit. Orange marks an excess. The overall score tests every radius at once.</div>
 </div>
-<figcaption><strong>Figure 1.</strong> Each pair in the selector passes with the new motion. Switch to the original to compare the same two vertices. The line shows one shortest path in the disk. Dots and path are drawn through the surface. Depth seven starts at a boundary vertex of the six-ring disk.</figcaption>
+<figcaption><strong>Figure 1.</strong> Each pair in the selector passes the ball test with the new motion. Switch to the original to compare the same two vertices. The line shows one shortest path in the disk. Dots and path are drawn through the surface. Depth seven starts at a boundary vertex of the six-ring disk.</figcaption>
 </figure>

@@ -15,7 +15,7 @@ const inline=s=>s.split(/\$([^$]+)\$/).map((t,i)=>i%2 ? math(t) :
   .replace(/\\emph\{([^}]+)\}/g,'<em>$1</em>')
   .replace(/\\href\{([^}]+)\}\{([^}]+)\}/g,'<a href="$1">$2</a>')).join('')
 const lines=tex.split('\\end{abstract}')[1].split('% END BODY')[0].split('\n')
-const toc=['Nested balls','Antichains','Graph distance','Directions','All bridges','Motion checks']
+const toc=['Nested balls','Antichains','Graph distance','Directions','All bridges','Motion checks','Tree test']
 let html='',heading='',num=0,section=0
 for(let i=0;i<lines.length;i++){
  const s=lines[i].trim()
@@ -53,7 +53,7 @@ for(let i=0;i<lines.length;i++){
   heading=''
  }
 }
-if(section!==toc.length||num!==4||heading)throw Error('Check numbering')
+if(section!==toc.length||num!==5||heading)throw Error('Check numbering')
 const results=JSON.parse(read('view.json'))
 if(results.C.T.length!==2936||results.D.T.length!==2916)throw Error('Check view.json')
 const pieces={DATA:JSON.stringify(results),PANEL:read("panel.in"),TITLE:title,ABSTRACT:inline(abstract),BODY:html+'</section>',

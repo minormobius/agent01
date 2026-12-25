@@ -8,7 +8,7 @@ const data=JSON.parse(el('data').textContent),canvas=el('sheet')
 const pressed=(id,flag)=>el(id).setAttribute('aria-pressed',String(flag))
 const lambda=(3+Math.sqrt(5))/2
 let view,drag,frame,model,dist,route,highlight,only=false,bridges=true
-let tag='C',kind='seven',motion='refit',index=0,rad=5
+let tag='C',kind='six',motion='refit',index=0,rad=4,showTree=false
 function reset(){view={theta:-.4,phi:.52,zoom:1,dx:0,dy:-.02};paint()}
 function paint(quick=false){
  cancelAnimationFrame(frame)
@@ -29,6 +29,9 @@ function paint(quick=false){
    ctx.strokeStyle='#ce511b';ctx.lineWidth=2.8*px;ctx.stroke()
    for(const i of route)dot(i,'#df5725',3)
    dot(route[0],'#e25a22',6.5)
+  }
+  if(!only&&showTree&&kind==='six'&&motion==='refit'){
+   for(const i of data[tag].trials[index].vertices)dot(i,'#a92760',4)
   }
   dot(highlight,'#d6a71c',8)
   dot(route.at(-1),'#173751',highlight===route.at(-1)?4:6)
@@ -76,6 +79,15 @@ function select(){
  el('score').textContent=(J<3.5?'Pass':'Miss')+' · '+J.toFixed(4)+' / 3.5'
  el('score').classList.toggle('fail',J>=3.5)
  el('score').dataset.value=J
+ const trial=kind==='six'&&motion==='refit'?d.trials[index]:null
+ el('more').hidden=!trial
+ el('warning').hidden=!!trial
+ if(trial){
+  el('tree').disabled=only;pressed('tree',showTree&&!only)
+  el('special').textContent='First ring '+trial.first.toFixed(3)+(trial.passes?' passes':' misses')+' the 4.764 cutoff. The lowest partial sum on tree level four is '+trial.cost.toFixed(3)+'. It must be below 1.0001.'
+  el('tree').textContent=showTree&&!only?'Hide tree sites':'Mark tree sites'
+  el('what').textContent=showTree&&!only?'Pink dots mark '+trial.vertices.length+' sites in a lowest-cost trial.':''
+ }
  for(const id of ['C','D','six','rim','seven','original','refit'])pressed(id,[tag,kind,motion].includes(id))
  pressed('bridges',bridges&&!only);pressed('only',only)
  el('bridges').disabled=only
@@ -125,5 +137,14 @@ canvas.onkeydown=e=>{
  paint()
 }
 new ResizeObserver(()=>paint()).observe(canvas)
-reset();menu()
+el('tree').onclick=()=>{showTree=!showTree;select()}
+function jump(){
+ const m=location.hash.match(/^#([CD])-(\d+)$/)
+ if(!m||+m[2]<1||+m[2]>data[m[1]].pairs.six.length)return
+ tag=m[1];kind='six';motion='refit';only=false;showTree=true
+ menu();index=+m[2]-1;select()
+ el('figure').scrollIntoView({block:'start'})
+}
+reset();menu();jump()
+window.addEventListener('hashchange',jump)
 })()
