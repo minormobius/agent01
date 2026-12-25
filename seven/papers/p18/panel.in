@@ -1,0 +1,24 @@
+<figure id="figure">
+<div class="lab">
+ <div class="fighead">
+  <div class="switches" role="group" aria-label="Motion and root"><button id="C87">C87</button><button id="C257">C257</button><button id="D287">D287</button><button id="D611">D611</button></div>
+  <div class="switches" role="group" aria-label="Projection"><button id="fold">Folded sheet</button><button id="flat">Ring map</button></div>
+ </div>
+ <div class="stage13">
+  <canvas id="sheet" tabindex="0" aria-label="Sheet with assigned tree and moving patch. Drag or use the arrow keys to turn the folded view."></canvas>
+  <div class="badge" id="overview"></div>
+  <div class="buttons"><button id="tree">Tree</button><button id="bridges">Bridges</button><button id="only">Moving patch</button><button id="reset">Reset</button></div>
+  <div class="hint" id="hint">Drag to rotate</div>
+ </div>
+ <div class="chart13">
+  <div id="tip"><span style="--tone:#b94717">Root</span><span style="--tone:#167769">Fixed site</span><span style="--tone:#ea8817">Moving site</span><span style="--tone:#e9a05d">Moving faces</span><span style="--tone:#87639d">Bridges</span></div>
+  <div class="row13"><strong id="score" aria-live="polite"></strong><span id="progress"></span></div>
+  <div id="matrix" role="group" aria-label="Select tree depth"></div>
+  <div id="detail" aria-live="polite"></div>
+  <div class="slide13"><label for="mix">Mix in U</label><input id="mix" type="range" min="-25" max="0" value="-25" step="1"><output id="value" for="mix">Off</output></div>
+  <div id="effect" aria-live="polite"></div>
+ </div>
+ <div id="comment">Each bar shows the fraction of a full level reached in the disk. Choose a depth to see its sites. The slider adds the original field U to the anchored motion after matching their root speeds. Colors always show the anchored motion. The score uses the mix and counts only reached sites.</div>
+</div>
+<figcaption><strong>Figure 1.</strong> The tree is drawn through the surface. The ring map spaces the six rings evenly and omits strips. A face moves if any of its vertices moves. The patch view keeps these faces and hides the tree. Display values use rounded coordinates. See <a href="#s6">Section 6</a> for the exact tests.</figcaption>
+</figure>

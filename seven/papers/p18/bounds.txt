@@ -1,0 +1,6 @@
+C complete fourth levels 392 certified 388 minimum in units of 10^-8 101662053
+Uncertified root and slot [(49, 140), (55, 156), (87, 390), (94, 421)]
+All complete fifth-level orientations covered 252
+D complete fourth levels 392 certified 387 minimum in units of 10^-8 102770706
+Uncertified root and slot [(49, 140), (59, 166), (94, 421), (126, 557), (130, 573)]
+All complete fifth-level orientations covered 252

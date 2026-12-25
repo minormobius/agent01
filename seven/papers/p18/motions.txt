@@ -1,0 +1,30 @@
+V E F 2175 5183 2936 rank 73 rims [13, 16, 21, 42, 113, 1353]
+Based circuits 73 longest 18 edges
+Six rings 2240 of 2240, seventh 292 of 3647
+Predecessor counts {0: 48, 1: 202, 3: 1131, 2: 794} right inverse bound 14532217682224886
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths -1347884
+Gap above 8906 millionths and above 9100 for added pairs. Nearby pairs 23435 separations 44609
+C87 slot 390 live 215 live in disk 160 rows 531 free 114
+Marked rim 120 descendants 1551 moving by depth [0, 0, 0, 0, 0, 7, 40, 45, 0, 3]
+Stationary levels [2, 5, 13, 34, 75] first-ring upper bound in millionths 4621126
+Stationary balls at depths 4, 5 and 6 {4: [149, 90, 8, 2, 0, 6, 13, 27, 48, 83, 84, 140, 141], 5: [18, 9, 3, 4, 5, 12, 25, 26], 6: [19, 20, 10, 21, 22, 11, 24]}
+C257 slot 1112 live 16 live in disk 16 rows 40 free 8
+Marked rim 13 descendants 1595 moving by depth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Stationary levels [2, 5, 13, 29, 41, 83, 130, 198, 287, 431, 376] first-ring upper bound in millionths 4639820
+Stationary balls at depths 4, 5 and 6 {4: [158, 159, 96, 57, 33, 18, 2, 1, 16, 54, 92, 154], 5: [58, 59, 34, 9, 3, 0, 7, 14, 15, 30, 53], 6: [19, 20, 10, 4, 5, 6, 13, 27, 28]}
+V E F 2157 5144 2916 rank 72 rims [25, 26, 66, 187, 1236]
+Based circuits 72 longest 18 edges
+Six rings 2240 of 2240, seventh 288 of 3647
+Predecessor counts {0: 50, 1: 181, 2: 815, 3: 1111} right inverse bound 609386160691138332
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 4968315
+Gap above 21778 millionths and above 22300 for added pairs. Nearby pairs 23896 separations 44958
+D287 slot 1238 live 36 live in disk 15 rows 88 free 20
+Marked rim 12 descendants 1594 moving by depth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Stationary levels [2, 5, 13, 28, 49, 75, 109, 164, 253, 376, 520] first-ring upper bound in millionths 4991905
+Stationary balls at depths 4, 5 and 6 {4: [177, 107, 64, 37, 10, 3, 9, 35, 103, 171, 172], 5: [65, 38, 21, 4, 0, 2, 18, 34, 60], 6: [22, 11, 5, 6, 7, 1, 8, 17]}
+D611 slot 1610 live 12 live in disk 9 rows 32 free 4
+Marked rim 7 descendants 1599 moving by depth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Stationary levels [2, 5, 10, 20, 36, 62, 96, 164, 253, 431, 520] first-ring upper bound in millionths 4360912
+Stationary balls at depths 4, 5 and 6 {4: [231, 140, 49, 14, 7, 27, 82, 137, 227], 5: [50, 29, 15, 1, 0, 6, 13, 47, 81], 6: [16, 8, 2, 3, 4, 5, 12, 25, 26]}
