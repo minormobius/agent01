@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. On adding the fourth ring, three marks of either explicit quartet force at least 22 new changes outside the five rules. The full tiling remains open.
+On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. On adding the fourth ring, three marks of either explicit quartet force at least 22 new changes outside the five rules. For all four marks, every outward neighbor of a changing parent must change. Selecting all these children, we extend the nine analytic paths through five rings, with 284 sites changing and 333 agreeing at the four marks. The full tiling remains open.
 \end{abstract}
 
 \secname{Which vertices stay still}
@@ -459,6 +459,90 @@ For the marked small family of Section 8 all 22 parents have the prescribed cubi
 \end{proof}
 
 The old rule therefore cannot carry these multiple visits through the fourth ring. A search keeping the rule can impose the circle identities before attempting to fill the ring. A different approach is to change the active children. Neither test restricts a single static placement.
+
+\secname{Activating every outward neighbor}
+
+Keep the five rules through ring three. Starting there, a child is selected exactly when at least one of its inward neighbors is selected. Selection means a change across marks. A quiet site can still move between marks.
+
+\begin{theorem}
+The new rule keeps both assigned trees quiet at all positive depths. Its next three counts are 66, 176 and 462. For either explicit quartet in Sections 8 and 9, every one of the 66 is necessary on ring four in an injective unit extension. This includes all 24 children missed by the old rule.
+
+For the quartet of Section 9 there are extensions through five complete rings with exactly the selected sites changing. All nine analytic paths extend through the same four placements. There are 617 vertices, 847 triangles and 284 sites changing between every pair of marks. The other 333 agree at all four. The seven original pins stay fixed throughout. The distance between disjoint simplices stays above $0.003$.
+
+Given the four-ring placements constructed here, all 176 indicated changes on ring five are necessary. Given the five-ring placements, all 462 on ring six are necessary. We do not assert a sixth-ring extension.
+\end{theorem}
+\begin{proof}
+We prove the counts and necessity here and the existence in Section 13.
+
+\paragraph{The two trees and the cost of the rule.}
+The link order of Paper 21, Section 4, makes every assigned step outward. Both orders reach the same thirteen sites of ring three, with each site and both its lateral neighbors quiet, as checked in collar.py. A child of such a site has only quiet parents. Each of its lateral neighbors is also a child of one of those three quiet sites. For a private child the lateral neighbors belong to its own parent's fan. For a shared child the two lateral neighbors are private children of its two parents. This preserves the buffer by induction.
+
+On ring three there are nine runs of selected sites, containing $A=13$ sites with one parent and $B=9$ with two. A site of type $A$ has two private children and a site of type $B$ has one. Consecutive sites share a child. Each gap keeps at least one private quiet child, so runs never merge. Every run gains the shared child at each end. Thus
+\[
+ (A',B')=(2A+B,A+B+9).
+\]
+The counts start with $(35,31),(101,75),(277,185)$. The exponential rate is $(3+\sqrt5)/2$ by the two eigenvalues of the linear part, after translating by its fixed point. This is the growth rate of the whole rim. The saving is in the quiet region and the order in which we can solve the equations.
+
+\paragraph{Why every outward neighbor must change.}
+For four positions $x_1,\ldots,x_4$ of a parent, seek a common unit neighbor $c$. In the absence of an existing quiet neighbor, test the matrix
+\[
+ G_{ij}=1-\norm{x_i-x_j}^2/2.
+\]
+It would be the Gram matrix of the four vectors $x_i-c$ in three dimensions, so its determinant must vanish. With one existing quiet neighbor, test the volume determinant of the three differences from $x_1$. If nonzero, subtracting the squared distance equations gives a unique center, already occupied. With two existing quiet neighbors, three noncollinear positions suffice. Subtraction gives a line of candidate centers meeting a sphere in at most two points. Both points are already occupied. Injectivity prevents reuse in each case.
+
+The replay counts the parents passing each exclusion in order of zero, one and two existing quiet neighbors,
+\[
+\begin{array}{c|rrr|r}
+\text{ring}&0&1&2&\text{distinct children}\\ \hline
+3&4&18&0&66\\
+4&48&0&18&176\\
+5&158&0&18&462
+\end{array}
+\]
+The first row holds for both quartets. Each subsequent row uses the particular preceding extension. On the grids the absolute Gram determinant exceeds $10^{-32}$, the absolute volume determinant exceeds $10^{-18}$ and the cross product length for the first three positions exceeds $10^{-15}$ wherever the respective test is used. The marked corrections below are less than $10^{-45}$ per vertex. On these grids all pair distances for the same site are below two. By product expansion the changes in the three tests are below $10^{-40}$, using at most 24 terms of degree four in entries of absolute value at most two for the determinant of $G$. Each child of a tested parent must therefore vary across the quartet. This argument requires neither a path joining the marks nor any assumptions about other new sites.
+
+\paragraph{An order for each further ring.}
+Process the quiet children before the selected ones, and within each group the shared children before the private ones. Break ties by increasing label. Every new site has between one and three earlier neighbors. A quiet shared child has just two parents at its step. A selected shared child has at most one earlier lateral neighbor, since the private child on the selected parent side is selected too. Each private child has only one parent. No quiet child depends on a selected site. These statements apply at every subsequent radius.
+
+For any separated static extension with independent directions to the earlier neighbors at each step, this gives a local analytic extension of sufficiently small inner motions. Complete the one to three directions to a basis by adding constant linear equations through the point. Solve the three equations by the implicit function theorem and continue in the stated order. With the same auxiliary equations, nearby marks agreeing on the inner quiet sites agree on every new quiet site. For a finite number of rings separatedness persists by continuity. Independence, existence of the starting extension and the size of the neighborhood are separate geometric requirements. The local argument alone gives no common interval for infinitely many rings.
+\end{proof}
+
+\secname{Carrying all nine paths through ring five}
+
+We complete the existence proof. We located the two annuli by sampling the shared children on circles about rim edges and filling each fan with one or two private children. We adjusted the four placements together, sharing the new quiet coordinates and imposing separating projections. This search only supplies data. The replay checks the resulting equations over the whole interval.
+
+\paragraph{A triangular system.}
+Use the Section 9 parameter $-1\le s\le1$ with marks $-1,-1/3,1/3,1$. The file collar.json gives four sets of 532 new positions on a grid of step $10^{-80}$. Use the Section 9 grid rounded down at this precision on the inner disk. Write $Z_i(s)$ for the cubic through these four positions of site $i$. In the preceding order let $b_i$ be the earlier neighbors of $i$. Use the three scalar equations
+\[
+ \frac{\norm{y_i-y_j}^2-1}{2}=0\quad(j\in b_i),\qquad
+ n\cdot(y_i-Z_i(s))=0\quad(n\in N_i).
+\]
+The script collar.py checks that every new edge occurs exactly once. For two earlier neighbors use one fixed normal obtained by normalizing the cross product of the two directions at $Z(0)$, with integer rounding as in the script. For one earlier neighbor use the two coordinate vectors omitting the largest absolute component of the direction. With three earlier neighbors no normal is needed.
+
+\paragraph{The exact marks.}
+On each grid the derivative in $y_i$ has absolute determinant above $0.02$ and squared Frobenius norm below four. The least singular value is at least twice the absolute determinant divided by the squared Frobenius norm, by the arithmetic mean bound on the product of the other two singular values. Thus the inverse norm is below 100. Each squared length error is below $10^{-76}$. The grid cubic makes the linear equations exact there.
+
+Start with the inner error below $10^{-72}$ from Sections 8 and 9. If all earlier errors at a step are at most $e\ge10^{-72}$, the residual at the grid point has norm below $4e$. Freeze the inverse at the grid derivative and subtract its product with the residual from the current point. On the ball of radius $1000e$ the derivative of this iteration has norm below $100\sqrt3(1001e)$ by the change in bar directions. The map contracts the ball into itself. The longest dependency chain has eight steps, so the final bound is $10^{-48}$. This also gives uniqueness there. At each quiet site the earlier inputs and the grid center coincide at all marks, so its exact solution is identical at all four. At each selected site every pair of grid positions has distance above $10^{-4}$. This verifies the marked claims of Section 12.
+
+\paragraph{Uniform correction.}
+For each of the nine paths, carry.py constructs a degree 31 Chebyshev predictor $P$ with coefficients on the $10^{-18}$ grid. It uses 32 approximate cosine nodes and six Newton steps per new vertex per node. The proof uses the resulting polynomials only. The inner polynomials are the Section 9 predictors converted to this basis and rounded down coefficient by coefficient. Their vertex errors are below $10^{-13}$ by Section 9 and $\lvert T_k\rvert\le1$.
+
+For site $i$ let $M_i$ have rows $P_i-P_j$ for the earlier neighbors and the fixed normal rows. The script obtains a lower singular bound $l_i>0.009$ by the determinant estimate at the constant coefficient, subtracting the Frobenius bound for the remaining terms. When needed it uses 16 equal subinterval midpoints and subtracts the derivative bound divided by 16 instead. Sum the absolute coefficients in each component before taking norms, multiplying by $k^2$ for a derivative since $\lvert T_k'\rvert\le k^2$. The test allows $10^{-17}$ for rounding the normal rows.
+
+Use the Chebyshev product identity of Section 9 to bound each residual by the sum of the absolute coefficients. If the earlier vertex error bound is $e_j$, add $2e_j+e_j^2$ to its bar residual bound since $\norm{P_i-P_j}<2$. With $r_i$ an upper bound on the norm of this residual vector after additions, take
+\[
+ e_i=\frac{1.1r_i}{l_i}
+\]
+rounded upwards. All $e_i$ are below $10^{-6}$. At fixed $s$, with the earlier solutions supplied, subtract the residual multiplied by $M_i^{-1}$. The step at the center has length at most $e_i/1.1$. Throughout the ball the iteration derivative has norm bounded by $2\sqrt3\,10^{-6}/0.009<0.001$, again by the changes in the bar rows. This proves contraction and existence there. The solution is analytic by the implicit function theorem and local uniqueness. Indeed the same derivative bound ensures uniqueness even on the ball of radius $10^{-6}$, and the smaller solution is interior to that ball.
+
+At each mark the predictor is within $10^{-11}$ of the marked grid. Thus the exact marked solution is in the larger uniqueness ball. Induction gives the same four exact placements on all nine paths. The classification of the 14 returning sites is on the inner disk. We impose agreement at the marks on the new quiet sites without claiming that all stay fixed in between.
+
+\paragraph{Separation.}
+Each predictor vertex has speed below $0.17$. At equal parameters each is within $0.0007$ of its counterpart on the first predictor by the coefficient test. At 64 equally spaced subinterval midpoints of the first predictor the exact projection tests give a gap above $0.0104$. The argument with fixed barycentric coordinates now gives a uniform lower bound
+\[
+ 0.0104-2(0.17/64+0.0007+10^{-6})>0.003.
+\]
+This completes the proof. The recurrence prescribes sites on arbitrarily many rings. The geometric construction and its uniform estimates here end on ring five.
 
 \paragraph{What remains for the infinite sheet.}
 The three-core and four-core bounds are local to their respective fits. Neither supplies the repeated extension needed for the whole tiling. For the static problem a different sufficient condition is enough. Produce complete disks of unbounded radii with a common positive separation bound on each fixed inner disk, allowed to decrease as the inner radius increases. Fix the central triangle. Every vertex stays in a bounded ball by its graph distance, so diagonal extraction gives a limiting assignment. Unit lengths and each inner separation bound pass to the limit. Every pair of disjoint simplices belongs to some fixed disk. This would give the required injective realization. Producing those disks and bounds is the missing step.

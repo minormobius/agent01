@@ -145,3 +145,10 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 #measured{color:var(--rust)}
 #locate{border-radius:8px;padding:10px 16px;color:#fff;background:var(--sea)}
 @media(max-width:670px){#fourth{padding:16px}.rsettings,.rstats{grid-template-columns:1fr 1fr;gap:10px}.rsettings label:first-child,.rstats div:last-child{grid-column:1/-1}.rstats{padding:10px}.rstats strong{font-size:.96rem}.rsettings select{font-size:.88rem}.rfoot span{font-size:.83rem}}
+#depth{display:flex;align-items:center;gap:4px;font-weight:600;color:var(--dark)}
+#depth span{margin-right:6px}
+#depth button{min-height:40px;min-width:44px;border-radius:9px;border:1px solid #bccfcf;background:white}
+#depth button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}
+#depth[hidden],#innerPaths[hidden]{display:none}
+@media(max-width:670px){.choice #nine{grid-row:auto;height:auto;font-size:inherit}.choice button,.choice #nine{min-height:40px;font-size:.82rem}.legend{flex-wrap:wrap;gap:6px 12px;font-size:.76rem}}
+@media(max-width:385px){.choice button,.choice #nine{font-size:.76rem}.legend{font-size:.7rem}}
