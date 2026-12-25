@@ -1,0 +1,18 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 30 80 318 seven/lab/sheets/corner_box.rule corner
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+3200 boxes round 800 corners: 0 bounds above the value, 0 corners lost, 560 with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.642 0.944 2.098 5.256
+S 0.25 margin 0.005: 132665 boxes of the grid, 1647 in [0.375,0.3875)
+  26 of 1647, 99s, open 0
+  27 of 1647, 1057s, open 0
+  62 of 1647, 1354s, open 0
+  80 of 1647, 1435s, open 0
+  106 of 1647, 1573s, open 0
+  146 of 1647, 2215s, open 0
+  160 of 1647, 5514s, open 0
+  201 of 1647, 5577s, open 0
+  213 of 1647, 5660s, open 0
+  242 of 1647, 5992s, open 0
+CUT SHORT 0.37672498144076849
+  243 of 1647, 19080s, open 0
+END INCOMPLETE: 242 of 1647 grid boxes, visits 10352334, leaves 5176258, open 0, cut short 1, deepest 159, 19080s; complete below 0.37672498144076849

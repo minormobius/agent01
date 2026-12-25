@@ -1,0 +1,9 @@
+source b590b09cece0e725 rule 3523bbcd6f5b1f3c
+S 0.25 margin 0.005: 132665 boxes of the grid, 1676 in [0.6875,0.7)
+  45 of 1676, 343s, open 0
+  108 of 1676, 419s, open 0
+  139 of 1676, 484s, open 0
+  223 of 1676, 555s, open 0
+CUT SHORT 0.68906483051254774
+  225 of 1676, 19080s, open 0
+END INCOMPLETE: 224 of 1676 grid boxes, visits 779981, leaves 390096, open 0, cut short 1, deepest 123, 19080s; complete below 0.68906483051254774
