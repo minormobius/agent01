@@ -220,7 +220,7 @@ G is the set of changes g taking o to a neighbour (each neighbour 7 times), and 
 *Questions for an auditor.*
 1. Are steps 2 and 3 right for labels whose orbit has a nontrivial stabilizer, where several changes g can give the same label?
 2. Do our edge terms and face moves really survive the passage to gap labels? They depend on folds and on the limiting directions of the displacements, not only on the gaps.
-3. **The cap.** With capped masses the factor between neighbours is not always min(1, r_j)^s. If x is capped then m_xg/m_x = min(1, k r_j^s) with one common k >= 1. A rule has to hold for every such k. `still_fit.py` tested only k = 1 when this was sent for audit; since then `cap` tries every k. At s = 0 the two agree, except for still neighbours of unequal speeds. This is about our use, not the claim.
+3. **The cap.** With capped masses the factor between neighbours is not always min(1, r_j)^s. If x is capped then m_xg/m_x = min(1, k r_j^s) with one common k >= 1. A rule has to hold for every such k. `still_fit.py` tested only k = 1 when this was sent for audit; since then `cap` covers every k. At s = 0 the two agree, except for still neighbours of unequal speeds. This is about our use, not the claim.
 4. If a rule with a strict margin exists at s = 0, with weights anywhere in [0,1] on still neighbours, does it settle every small s, and d = 0, under Paper 12's hypotheses?
 5. Can the symmetry condition of Paper 12 be removed here?
 
@@ -241,7 +241,19 @@ With `cap` as well (every k >= 1 of question 3 above is tried), 10 minutes on on
 | 0.1 | 0.263 | 0.10 to 0.23 |
 | 0.25 | 0.294 | 0.09 to 0.29 |
 
-These are short searches and the ceilings were still falling. Longer ones run in out-9, and with `cap` in out-10. Still neighbours are treated as equally slow among themselves, with weight exactly 0 or 1 at the ends of the range. Rules that let the neighbours move independently of each other fail even with the column.
+**Codex answered** (board, 25 December; `seven/papers/p14/growth.md` on its branch): the four steps of the claim work, if changes that lead to the same label are counted separately. It gives the exact list of caps to try, k = 1 and k = 1/a_j for each weight a_j below 1, and warns that slow neighbours need not be equally slow. Astra has not answered yet.
+`still_fit.py` now does both. The list of caps gives the same least value as a fine scan of k (3000 values). Nine minutes on one core each:
+
+| s | ceiling | last five attacks | least on Codex's disk |
+| --- | --- | --- | --- |
+| 0 | 0.305 | 0.16 to 0.30 | 0.189 |
+| 0.05 | 0.272 | 0.15 to 0.25 | 0.477 |
+| 0.25 | 0.281 | 0.04 to 0.27 | 0.166 |
+
+**A test from outside.** Codex's Paper 14 has an exact five-ring disk whose motion leaves 12 of the 21 second-ring corners as slow as wanted. `still_test.py` tries a rule at its 232 full corners, for five motions and every cap. None of our fits had seen it. All eight rules with the growth column are positive everywhere (least 0.060 to 0.477). The one rule without it goes negative (-0.018).
+The disk was built to break a different test, on the second ring, so this is a fair but not a complete check.
+
+These are short searches and the ceilings were still falling. Longer ones run in out-9 (no caps) and out-10 (all caps, unequal slow speeds). Still neighbours are treated as equally slow among themselves, with weight exactly 0 or 1 at the ends of the range. Rules that let the neighbours move independently of each other fail even with the column.
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 

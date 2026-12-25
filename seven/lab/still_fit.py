@@ -2,7 +2,7 @@
 # As s -> 0 a still neighbour's weight min(1,g)^s can be anything from 0 to 1 (g = exp(-1/s)), so s = 0 here is the honest limit problem: weight 1 for every moving neighbour, 0 or 1 for a still one.
 # `grow` adds one more column, sqrt5 - sum_j (1 - z_j): the {3,7} graph has edge expansion sqrt5, so there is a flow through its edges with |flow| <= 1 and sqrt5 leaving every corner, and the
 # mean of that column is <= 0 wherever Codex's Paper 12 applies (folds away from pi, and its symmetry condition). Without `grow` only the mean-0 terms of corner.py are used.
-# `cap`: Paper 12's masses are capped, so the weight of a neighbour is min(1, k min(1,g)^s) with one k >= 1 shared by all seven. Then every k is tried, not only k = 1.
+# `cap`: Paper 12's masses are capped, so the weight of a neighbour is min(1, k min(1,g)^s) with one k >= 1 shared by all seven. The rule is affine in k between k = 1 and k = 1/a_j, so those (at most eight) are all tried: Codex's cap.py.
 # Cutting planes: best rule on the corners so far (sum |coefficients| = 1), then walks downhill from new corners, unit lengths and signs kept exactly. A search, not a proof.
 #   python3 still_fit.py <s> <minutes> <seed> <workers> [grow] [cap]
 import sys,os,time; os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
@@ -26,25 +26,27 @@ def proj(q,S):
         if np.abs(r[0]).max()<1e-13: return np.r_[x[:4],q[4],x[4:]]
         x=x-np.linalg.lstsq((r[1:8]-r[8:]).T/2e-6,r[0],rcond=1e-9)[0]
     return None
-def full(q,V,S,zs,k=1.):
+def full(q,V,S,zs,c):
     """(features, V) with V moved onto the edge equations, or None if the corner is not allowed. Still neighbours move at EPS in a free direction."""
     if np.abs(q[:4]).max()>3.05: return None
     ok,th,t=star(q[None,:4],q[4:5],q[None,5:])
     if not ok[0] or np.abs(th).max()>3.05: return None
     b_=rays(q[None,:4],q[4:5])[1][0]; u=q[5:]; N=np.cross(b_,np.roll(b_,-1,0))/h; Np=np.roll(N,1,0); V=V.copy(); A=np.zeros((14,21)); y=np.zeros(14); fr=[3*j+i for j in range(7) if j not in S for i in range(3)]
-    for j in S: V[j]*=EPS/max(np.linalg.norm(V[j]),1e-30)
+    for j in S: e=max(np.linalg.norm(V[j]),1e-300); V[j]*=min(max(e,EPS/100),EPS*100)/e      # still neighbours need not be equally slow
     for j in range(7): i=(j+1)%7; e=b_[i]-b_[j]; A[j,3*j:3*j+3]=b_[j]; y[j]=b_[j]@u; A[7+j,3*i:3*i+3]=e; A[7+j,3*j:3*j+3]=-e
     v=V.reshape(-1); w=np.maximum(np.linalg.norm(V,axis=1),1e-6).repeat(3)[fr]; B=np.linalg.pinv(A[:,fr]*w,rcond=1e-10)
     for _ in range(3): v[fr]-=w*(B@(A@v-y))
     if np.abs(A@v-y).max()>1e-8*(1+np.abs(v).max()): return None
     V=v.reshape(7,3); r=np.linalg.norm(V,axis=1)
     if ((N*V).sum(1)<-1e-9*r).any() or ((Np*V).sum(1)<-1e-9*r).any(): return None
-    g=np.maximum(r,1e-14); t=t.copy(); z=np.minimum(1,k*np.minimum(1,g)**s)
+    g=np.maximum(r,1e-14); t=t.copy(); z=np.minimum(1,g)**s
     for i,j in enumerate(S): t[0,j]=V[j]@b_[j]; z[j]=zs[i]
     if any(g[j]<1e-7 for j in range(7) if j not in S): return None
-    LAST[:]=[b_[None],u[None],V[None]]; ZW[0]=z[None]; F=basis(th,t,g[None])[0]
-    return (np.r_[F,np.sqrt(5)-(1-z).sum()] if GROW else F),V
-def start(gen):
+    Z=np.array([np.minimum(1,k*z) for k in sorted({1.}|{1/x for x in z if 0<x<1})]) if CAP else z[None]; m=len(Z)          # the rule is affine in k between these values
+    LAST[:]=[np.repeat(b_[None],m,0),np.repeat(u[None],m,0),np.repeat(V[None],m,0)]; ZW[0]=Z; F=basis(np.repeat(th,m,0),np.repeat(t,m,0),np.repeat(g[None],m,0))
+    if GROW: F=np.column_stack([F,np.sqrt(5)-(1-Z).sum(1)])
+    return F[int(np.argmin(F@c))],V
+def start(gen,c):
     """an allowed corner with its velocities, drawn at random"""
     while True:
         q=next(gen); t=star(q[None,:4],q[4:5],q[None,5:])[2][0]; k=int(rng.integers(0,6)); S=[int(i) for i in np.argsort(np.abs(t))[:k]]
@@ -57,31 +59,31 @@ def start(gen):
             R=10**rng.choice([0.1,.3,.7,1.5,3,6]); z=linprog(rng.normal(size=21),A_ub=G,b_ub=np.zeros(14),A_eq=A,b_eq=y,bounds=[(0,0) if (i//3) in S else (-R,R) for i in range(21)],method='highs')
             if z.status!=0: break
             V=z.x.reshape(7,3)
-            for j in S: V[j]=N[j]+Np[j]+.3*rng.normal(size=3)
-            kk=float(np.exp(abs(rng.normal())*rng.choice([.1,1,4])*max(s,.01)*2)) if CAP and rng.random()<.6 else 1.; r=full(q,V,S,zs,kk)
-            if r: out.append((q,r[1],S,zs,r[0],kk))
+            for j in S: V[j]=(N[j]+Np[j]+.3*rng.normal(size=3))*EPS*10**rng.uniform(-2,2)
+            r=full(q,V,S,zs,c)
+            if r: out.append((q,r[1],S,zs,r[0]))
         if out: return out
 def walk(x,c,steps,cut):
-    q,V,S,zs,F,kk=x; v=F@c; sz=.1
+    q,V,S,zs,F=x; v=F@c; sz=.1
     for it in range(steps):
         p=q.copy(); m=rng.integers(3)
         if m!=1:
             p[:4]+=sz*rng.normal(size=4)*(rng.random(4)<.6); p[5:]+=sz*rng.normal(size=3)*(rng.random()<.7); p[5:]/=np.linalg.norm(p[5:]); p=proj(p,S) if S else p
             if p is None: sz*=.8; continue
-        W=V+(sz*np.linalg.norm(V,axis=1)[:,None]*rng.normal(size=(7,3))*(rng.random((7,1))<.6) if m else 0); W=W*np.exp(sz*rng.normal()) if m==2 else W; k2=max(1.,kk*float(np.exp(sz*2*max(s,.01)*rng.normal()))) if CAP and rng.random()<.4 else kk; r=full(p,W,S,zs,k2)
-        if r and r[0]@c<v: F,V=r; v=F@c; q=p; kk=k2; sz=min(sz*1.5,1)
+        W=V+(sz*np.linalg.norm(V,axis=1)[:,None]*rng.normal(size=(7,3))*(rng.random((7,1))<.6) if m else 0); W=W*np.exp(sz*rng.normal()) if m==2 else W; r=full(p,W,S,zs,c)
+        if r and r[0]@c<v: F,V=r; v=F@c; q=p; sz=min(sz*1.5,1)
         else: sz=max(sz*.93,1e-5)
         if it==120 and v>cut: break
-    return q,V,S,zs,F,kk
+    return q,V,S,zs,F
 def work(a):
     global rng
     sd,c,old,sec,cut=a; rng=np.random.default_rng(sd); gen=rand(); out=[]; t0=time.time()
     for x in old: out.append(walk(x,c,200,1e9))
-    while time.time()-t0<sec: z=start(gen); x=min(z,key=lambda r:r[4]@c); out.append(walk(x,c,400,cut)); out+=[z[0]]
+    while time.time()-t0<sec: z=start(gen,c); x=min(z,key=lambda r:r[4]@c); out.append(walk(x,c,400,cut)); out+=[z[0]]
     return out
 if __name__=='__main__':
     t0=time.time(); OUT=os.path.join(os.environ.get('SEVEN_DATA',HERE+'/../../tmp'),'still'); os.makedirs(OUT,exist_ok=True); P=mp.Pool(nw); X=[]; it=0; hist=[]
-    c=None; n=len(start(rand())[0][4])
+    c=None; n=127 if GROW else 126
     while time.time()-t0<60*mins:
         cc=c if c is not None else rng.normal(size=n)*.01; o=[X[i] for i in np.argsort([x[4]@cc for x in X])[:6*nw]] if X else []; sec=6 if it<20 else 25; it+=1
         new=sum(P.map(work,[(int(rng.integers(1<<60)),cc,o[k::nw],sec,(mu if c is not None else 0)+.1) for k in range(nw)]),[]); w=min(x[4]@cc for x in new); hist.append(w); X+=new

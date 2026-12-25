@@ -1,6 +1,6 @@
 {
  "run": "out-10",
- "why": "Runs after out-9. still_fit.py with `cap`: the same whole-corner rules, now for the capped masses of Codex's Paper 12, where a neighbour's weight is min(1, k min(1,g)^s) with one common k >= 1. That is what a proof with the growth of the graph needs at powers above 0. The best clean seventh rings go on.",
+ "why": "Runs after out-9. still_fit.py with `cap`, now with the exact list of caps and unequal slow neighbours: the same whole-corner rules, now for the capped masses of Codex's Paper 12, where a neighbour's weight is min(1, k min(1,g)^s) with one common k >= 1. That is what a proof with the growth of the graph needs at powers above 0. The best clean seventh rings go on.",
  "minutes": 330,
  "groups": [
   {
