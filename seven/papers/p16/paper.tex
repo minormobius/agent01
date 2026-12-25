@@ -1,0 +1,232 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={The sharp fourth-ring bound and 32 forced speeds}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge The sharp fourth-ring bound and 32 forced speeds\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 16 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+In the triangular tiling with seven faces at each vertex, join pairs at graph distance exactly four. We prove that the supremum of the mean degree on finite induced subgraphs is $(9878+142\sqrt5)/389$, about $26.20957$. The extremizing sequence uses groups of ten sites on the last ring. A matching charge assignment moves mass along a level and down one level. In three dimensions we show that a family passing the first three local tests of Paper 15 has fourth-ring Euclidean score at least $32$ for every one-sided motion at its center. This bound is sharp over the family at every positive power. The infinite-sheet application is conditional. Other shapes and centers remain open.
+\end{abstract}
+
+\secname{Why the last ring matters}
+
+Let $X$ be the simply connected triangular tiling with seven faces at each vertex. Write $S_n$ for the vertices at graph distance $n$ from a fixed vertex $o$, and $B_n$ for the closed graph ball. The graph $G$ on these vertices joins pairs at distance exactly four in $X$. It is regular of degree 147. Distances defining pairs are always measured in the entire tiling.
+
+\begin{theorem}
+Let $e(A)$ count unordered edges of $G$ inside a nonempty finite set $A$. Then
+\[
+ \sup_A\frac{2e(A)}{|A|}= C=\frac{9878+142\sqrt5}{389}=26.20956723\ldots .
+\]
+There are nonnegative charges at the ends of each edge of $G$ summing to two per edge and to $C$ at every vertex. Equivalently the sharp edge boundary ratio of $G$ is $147-C$.
+\end{theorem}
+
+A whole ball has limiting mean degree $348-144\sqrt5$, about $26.00621$. The last ring contains sites that contribute less than the mean and others that contribute more. Keeping selected groups of ten while retaining the whole interior raises the limiting mean to $C$. On the upper side, the initial charges of \href{https://proofs.mino.mobi/seven/papers/p15/paper}{Paper 15} have maximum 31. We give an exact redistribution down to $C$. A check with arbitrary nonnegative masses follows by inserting the charge at the first vertex of each ordered edge, pairing reversals and dropping the minimum.
+\[
+          \sum_{(i,j)\ \mathrm{ordered}}\min(m_i,m_j)
+                   \le C\sum_i m_i .
+\]
+Indicators show sharpness. In the application to a hypothetical infinite sheet the masses come from distances between nearby pieces. Section 5 explains the extra hypotheses. Section 6 determines what happens at the center of a particular family of finite disks.
+
+\secname{Four steps in the tiling}
+
+Use the ring description in \href{https://proofs.mino.mobi/seven/papers/p12/paper}{Paper 12, Section 3}. Take centers going to infinity, subtract the distance at $o$ from all distances to the center and take a diagonal limit of these integer heights and the lateral orders. Each level consists of lines. A vertex has two lateral neighbors and either one parent (A) or two consecutive parents (B) on the preceding level. Every consecutive pair of parents has one shared child. Each A also has two private children and each B one. Assign a shared child to its left parent for spelling the next line, retaining both graph edges. Thus
+\[
+        \sigma(A)=AAB,\qquad \sigma(B)=AB,\qquad
+        \alpha=(3-\sqrt5)/2,\qquad \lambda=1/\alpha .
+\]
+Ordinary ring $n$ consists of seven copies of $\sigma^{n-1}(A)$ in cyclic order.
+
+The one-sided fixed word beginning with A has B indicator $\lfloor(k+1)\alpha\rfloor-\lfloor k\alpha\rfloor$ at index $k$ starting at zero. Indeed the $j$-th B from one has index $\lceil j/\alpha\rceil-1=3j-\lfloor j\alpha\rfloor-1$, exactly the last index of the first $j$ substituted blocks. Every finite stretch on a limiting line occurs in this word. Pulling it back sufficiently many levels puts it inside the expansion of at most two consecutive letters. The allowed pairs AA, AB and BA occur in the fixed word.
+
+Write $z=\{k\alpha\}$ for phase, with braces denoting fractional part. Put
+\[
+       L_m=\{\{h\alpha\}:-m\le h\le m\}\cup\{1\}.
+\]
+Use half-open intervals between consecutive points of each sorted grid, including the left endpoint. Initially give the higher endpoint of each edge of $G$ two units and the lower zero, and give tied ends one each.
+
+\begin{lemma}
+On the intervals of $L_8$ the following data can be taken constant. They are the initial charge $c$, the signed offsets $D$ of the tied endpoints, and the offsets $U$ of endpoints one level higher counted from the first private child. Every finite patch can be read with these data on consecutive stretches of the fixed word, respecting the substitution across levels. A lateral offset $j$ has phase $\{z+j\alpha\}$. An upward offset $j$ has phase $\{\alpha z+j\alpha\}$.
+\end{lemma}
+
+\begin{proof}
+The first private child of index $k$ has index $3k-\lfloor k\alpha\rfloor$. Multiplication by $\alpha$ gives $k+\alpha z$ since $\alpha^2=3\alpha-1$. These first children are precisely the sites of phase in $[0,\alpha)$. All other children have phases in $[\alpha,1)$ by the two block lengths. This also gives the unique inverse for a proposed upward offset $j$. Subtract $j$ laterally and test for a first child, then divide its phase by $\alpha$.
+
+Here is the finite enumeration implemented in develop.py and exact.py. Trace the assigned ancestor four levels back and read it with four letters on each side. The ten possible nine-letter windows are all the length-nine factors in the third substitutions of AA, AB and BA. Even the shorter third block has length 13. Develop each window from height $-4$ to height four by eight substitutions, joining consecutive sites laterally and each B to its second parent when present. Use each assigned descendant of the middle base letter at height zero as center, giving 487 cases. Expand the frontier four times, discarding previously seen sites. Each expanded site has all seven neighbors present. The frontier sizes are $7,21,56,147$. On the last frontier record $D,U$ and twice the number below plus $|D|$ for $c$.
+
+For the whole word $w$ at height zero write $b_j$ for the B count in its first $j$ letters. Telescoping the digit formula puts the starting phase in the interval
+\[
+ \left[\max_{0\le j\le |w|}(b_j-j\alpha),\
+       \min_{0\le j\le |w|}(1+b_j-j\alpha)\right).
+\]
+Translate by $i\alpha-b_i$ for a center at index $i$ in $w$. The resulting intervals cover $[0,1)$. On each interval of $L_8$ all intersecting records agree, as checked by exact arithmetic. For simultaneous realization choose the entire ancestral stretch below the patch, extending it enough to include the windows, and substitute it forward from a single occurrence. One may first enlarge to a connected patch and include margins on both sides of every row. This preserves the actual parents and children.
+\end{proof}
+
+\secname{Ten sites at a time}
+
+\begin{proof}[Lower bound in Theorem 1]
+Summing $c$ times interval length on $L_8$ gives
+\[
+              \mu=-84+288\alpha=348-144\sqrt5 .
+\]
+This is the limiting mean initial charge of ordinary rings. Indeed each of the seven copies is a prefix of the fixed word, so the phase intervals have their stated frequencies by irrational rotation. For the ancestry needed by Lemma 2, discard four base letters at each end four generations back and their descendants. The number discarded at each seam is bounded independently of the radius. On a whole ball the sum of the initial charges is exactly twice its internal edge count because all edges leaving it pay zero to the inside. This proves the stated limit for balls too.
+
+In the last ring of $B_n$ start a group at every index of phase in $[1-\delta,1)$ within each copy of the word, where
+\[
+       \delta=21\alpha-8,\qquad
+       K=\{0,1,5,6,7,13,14,15,19,20\}.
+\]
+Keep the ten sites at offsets $K$ from each start. Omit groups crossing a seam. Distinct starts are more than 30 sites apart within a copy since $\delta\le\{h\alpha\}\le1-\delta$ for $1\le h\le30$. Tied offsets have magnitude at most ten. Thus the different groups have no ties between them away from the bounded margins.
+
+The phase at offset $j\in K$ ranges over an interval of length $\delta$ beginning at $\{(j-21)\alpha\}$. Each fits in a single row of Lemma 2. The table lists the number of lower endpoints and the partners retained at the same height, indexed within the group.
+\[
+\begin{array}{r|r|l}
+ j&\mathrm{below}&\mathrm{partners}\\ \hline
+ 0&12&6,7\\
+ 1&12&6,7\\
+ 5&11&13,14,15\\
+ 6&12&0,1,13,14,15\\
+ 7&12&0,1,14,15\\
+ 13&12&5,6,19,20\\
+ 14&12&5,6,7,19,20\\
+ 15&11&5,6,7\\
+ 19&12&13,14\\
+ 20&12&13,14
+\end{array}
+\]
+The ten sites add 118 edges to the whole interior and 16 within the group. Their contribution to twice the edge count is 268. There are asymptotically $\delta |S_n|$ groups. By the substitution, $|B_{n-1}|/|S_n|\to1/(\lambda-1)=1-\alpha$. The required limit is therefore
+\[
+          \frac{(1-\alpha)\mu+268\delta}{1-\alpha+10\delta}
+                    =\frac{10304-284\alpha}{389}=C .
+\]
+\end{proof}
+
+\paragraph{A finite check.}
+A separate traversal in balls.py counts the edges directly. At radius ten the full ball has 76,616 vertices and 1,991,766 ordered edges. The selected set has 39,341 vertices and 1,030,386 ordered edges, giving mean $26.191149\ldots$. Distances within the ball suffice since a shortest path need never rise above its endpoints, by the parent and lateral exchanges of \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Lemma 3}.
+
+\secname{Moving charge down one level}
+
+\begin{proof}[Upper bound in Theorem 1]
+A transfer subtracts its signed value from the first end of an edge and adds it to the second. Use two kinds of edges. For kind zero take each tie to the right, indexed by $j>0$ in $D$, on each source interval of $L_{27}$. For kind one take every offset $j$ in $U$, on each source interval of $L_{12}$. The source is the lower vertex in the second case. Restrict transfer values to $[-1,1]$ on ties and to $[-2,0]$ on upward pairs, so any actual movement on the latter goes down. All other edges retain their initial charges.
+
+The certificate transfers.txt in the review pack specifies an affine function on each source interval. A row of nine integers
+\[
+                 t,\ k,\ j,\ a,\ b,\ n,\ c',\ d,\ m
+\]
+means kind $t$, interval index $k$ counting from zero in the corresponding grid, offset $j$, and endpoint values $(a+b\alpha)/n$ and $(c'+d\alpha)/m$. These values are interpolated linearly. The second value is the left limit at the right endpoint. Absent entries are zero. Of the 438 possible entries, 164 lateral and 23 downward functions are nonzero.
+
+Here are full verification instructions. A source interval $[l,r)$ maps to a target interval
+\[
+       [p,q),\qquad p=\{\gamma l+j\alpha\},\quad
+       q=p+\gamma(r-l),\quad
+       \gamma=\begin{cases}1&t=0,\\ \alpha&t=1.\end{cases}
+\]
+All images have $q\le1$. This is checked before proceeding. At a phase in the target interval there is exactly one source for that offset. For upward pairs this follows by the first-child test in Lemma 2, since the phase after subtracting $j$ is in $[0,\alpha)$. Thus the same endpoint values interpolate the incoming transfer on $[p,q)$. No factor of $\gamma$ multiplies a transfer. We are assigning charges to individual edges.
+
+Sort all source and target endpoints together. They include $L_8$ and give 84 subintervals. On each one start at the constant $c$ and subtract the outgoing functions and add the incoming ones covering that subinterval. Check the sum at both ends using that subinterval's own formulas. The 168 values are all $C$. The capacity bounds hold at both ends of each transfer interval. These tests suffice by affinity. The program exact.py performs the comparisons in the field generated by $\alpha$, using $\alpha^2=3\alpha-1$ and rational arithmetic. Neither numerical optimization nor agreement to a tolerance is used in the certificate.
+
+For each finite ball enlarge the patch to include all incident distance-four pairs and the margins needed to read the rows and their inverse offsets. Apply Lemma 2 there. The transfers obey the bounds and give the required row totals throughout the ball. Extend arbitrarily within the closed capacities elsewhere. A diagonal subsequence on expanding balls gives a global assignment, since each row has finitely many terms. The sum of the final charges over any finite set is at least twice its internal edge count. This proves the upper bound.
+\end{proof}
+
+\secname{Consequences for a hypothetical sheet}
+
+Consider an injective placement of all of $X$ in $\R^3$, affine and isometric on each unit equilateral face. Let $M(a)$ be the supremum over spatial unit balls of the size of an $a$-separated sample of vertex images. Write $d=\limsup_{a\downarrow0}\log M(a)/\log(1/a)$. Compare placements $Y,Z$ obtained by moving a standard positively ordered marked face to two actual marked faces by orientation-preserving automorphisms. Keep their absolute spatial positions.
+
+For a field $V$ use Euclidean gaps $u_i=|V_i|$ and the score
+\[
+              T_s=\sum_{i\in S_4}\min(1,u_i/u_o)^s,\qquad u_o>0 .
+\]
+For comparisons take $V=Z-Y$. Let $u_{(k)}$ denote the $k$-th largest of the 147 outer gaps.
+
+\begin{corollary}
+Assume $d<1$ and all signed folds have absolute value at most $\pi-\delta_0$ for some $\delta_0>0$. Also assume either that each vertex image is isolated among the vertex images, or that there are a finite radius and a tolerance such that two limiting placements with distinct root images agreeing within that tolerance throughout that ball never share two noncommuting symmetries. Limits are pointwise over marked faces without translation. Symmetries are orientation-preserving automorphisms preserving all positions.
+
+For each $s>d$ and each $\eps>0$ there are actual comparisons as close as desired on any prescribed finite patch with $u_o>0$ and $T_s\le C+\eps$. For $k>C+\eps$ the same comparison satisfies
+\[
+               \frac{u_{(k)}}{u_o}\le
+                         \left(\frac{C+\eps}{k}\right)^{1/s}.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply the gap labels of \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Section 2} with all changes $g$ of root distance four. Each endpoint occurs seven times. Give each change the first-end charge from Theorem 1. The row total $7C$ and reversal sum two persist on averaging over the abelian stabilizers, counting changes with multiplicity. For spatial discount $\eta>0$ the cited argument supplies summable masses $m_a$ of positive total $W$ with arbitrarily small exceptional mass fraction. At good positive labels the smaller endpoint mass is at least $e^{-4\eta}m_a\min(1,u_{go}/u_o)^s$. Hence
+\[
+ e^{-4\eta}\sum_{a\ \mathrm{good}}m_a T_s(a)
+       \le \frac17\sum_{a,g}\min(m_a,m_{ag})\le CW .
+\]
+Take the discount and exceptional fraction small enough and approximate a good pair of traces by actual marked faces. The positive central gap ensures continuity. The first $k$ terms in decreasing order contribute at least $k\min(1,u_{(k)}/u_o)^s$, proving the last assertion.
+\end{proof}
+
+In particular if $d<1/4$ as in \href{https://proofs.mino.mobi/seven/papers/p11/paper}{Paper 11}, use $s=1/4$ and sufficiently small tolerance. At most 26 sites can keep the full gap. The 32nd largest gap is less than $0.46$ times the central one. This does not require any gap to vanish. The test also works with projected gaps as in Paper 15 if all seven incident faces are available at the measured vertices.
+
+\secname{All 32 fast sites are forced}
+
+We use the follow-up family rim32 of Paper 15. This is a different geometry from the example with 39 forced speeds in its Theorem 6. The four-ring disk has 232 vertices and 315 triangular faces. Its outer vertices are numbered 85 through 231. A length-preserving tangent $V$ satisfies
+\[
+           (Y_j-Y_i)\cdot(V_j-V_i)=0
+\]
+on every disk edge. By one-sided we mean that after a common choice of sign, all oriented face normals have nonnegative dot products with the velocities at their corners.
+
+\begin{theorem}
+For every member of the rim32 family, every one-sided length-preserving tangent with $V_o\ne0$ satisfies $T_s\ge32$ for every $s>0$. The lower bound holds even for any unit disk within $10^{-18}$ per coordinate of the stored positions. The infimum over the family and these tangents is exactly 32 for each $s>0$.
+\end{theorem}
+
+\begin{proof}
+For a vertex $i$ let $N_i$ have one row per incident disk face, the oriented cross product of two sides. Write $\phi_i$ for the sum of the components of $N_i V_i$. These products are nonnegative. Use the 85 full stars and just two partial stars, 115 and 117, with three faces each. For these vertices we have
+\[
+ \phi_o\ge0.7 |V_o|,\qquad \phi_i\ge0.4 |V_i|\quad(i<85),
+ \qquad \phi_i\ge0.005 |V_i|\quad(i=115,117).
+\]
+To check this, floor the stored positions to a grid of spacing $10^{-30}$. The program speeds.py checks the positive leading principal minors of $N_i^{\mathsf T}N_i-b^2\mathrm{Id}$ on that grid, with $b$ equal to $0.8,0.45,0.006$ respectively. Position errors including the neighborhood are below $2\cdot10^{-18}$ per component. Unit edges give component errors at most $4\cdot10^{-18}$ on edges and $20\cdot10^{-18}$ on normals by expansion of the two products in each minor of the cross product. The perturbation in operator norm is thus below $10^{-15}$. The stated bounds follow since $\phi_i=\norm{N_i V_i}_1$.
+
+For each of the 32 fast outer vertices $j$ listed by rim32.py, all.json gives a neighbor $i$, sign $\sigma$ and set $I$ of the above stars containing $o,i$. Thirty edges come from the third ring. The two exceptions run along the rim from 115 to 190 and from 117 to 194. Let $E_I$ be the length derivative on internal edges of $I$ and $N_I$ the block diagonal matrix of the stars in $I$. With $e=Y_j-Y_i$ the certificate checks the coefficients of
+\[
+ R(V)=y^{\mathsf T}E_IV+\beta^{\mathsf T}N_IV-\sigma e\cdot V_i
+                 +2\phi_o+\epsilon\sum_{k\in I}\phi_k .
+\]
+The signed edge weights $y$, nonnegative normal weights $\beta$ and reserve $\epsilon$ have denominator $10^{17}$. Weight magnitudes are at most $10^6$, with $10^{-8}\le\epsilon\le1$ and $\epsilon\ge10^{-5}$ if any partial star is used. Each grid coefficient of $R$ has absolute value below $10^{-10}$. At most seven edges and seven incident normals enter each coordinate. The change including the signed target is bounded by
+\[
+            \big(7(10^6+4)(4+20)+4\big)10^{-18}<2\cdot10^{-10}.
+\]
+Thus $|R(V)|\le3\sqrt3\cdot10^{-10}\sum_{k\in I}|V_k|$. By the two reserve bounds this is strictly smaller than $\epsilon\sum_{k\in I}\phi_k$ whenever the restriction to $I$ is nonzero. The edge and sign constraints now give
+\[
+      |V_j|\ge \sigma e\cdot V_j=\sigma e\cdot V_i
+                     >2\phi_o\ge1.4|V_o| .
+\]
+Every one of the 32 sites contributes one.
+
+For attainment in the limit, rim32.py replays the construction of \href{https://proofs.mino.mobi/seven/papers/p15/paper}{Paper 15, Theorem 4} with its follow-up data. For clarity, at a fast site use the stored local field and at a slow site multiply by $q$. Before taking $q$ to zero divide the slow-slow tangent equations by $q$. The same 1092 scaled rows pass the Gram check, with shift $10^{-6}$ and error below $10^{-8}$. Both residuals are below $10^{-180}$ at parameter zero. The same correction box and fan checks give exact disks for $0<q\le10^{-50}$ within $10^{-30}$ per position coordinate, with disjoint simplex clearance above $0.0089$. Their one-sided tangents have
+\[
+                   32\le T_s\le32+115(10^8q)^s .
+\]
+The first three scores on those tangents still approach $3,8,15$ together in both measurements. Letting $q$ decrease for fixed $s$ proves the infimum.
+\end{proof}
+
+\paragraph{Scope.}
+The two rim certificates use the signs at partial stars. For applications to actual comparisons one needs these signs in the normalized limit too. If the restrictions to the listed supports have coherent weak one-sided limits, normalize by the largest displacement on each support separately. A failure of the central speed comparison keeps the outer displacement bounded on that scale. The limit satisfies the tangent equations by subtracting the squared lengths. The strict reserve still applies because the support carries a nonzero field, even if its central displacement vanishes. The lower bound then persists. No automatic extension of an arbitrary boundary motion to a full star is assumed.
+
+The graph bound is sharp for unrestricted masses. Its conditional application needs one suitable comparison somewhere. The geometric obstruction only concerns the specified center and neighborhood. The existence problem in three dimensions and the interval for $d$ remain open.
+% END BODY
+\end{document}
