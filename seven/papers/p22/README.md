@@ -4,7 +4,7 @@
 
 **Seven fixed sites and a returning third ring** is a research draft for independent review. The two constructions use the same seven pins from Paper 21. They have different starting positions.
 
-* On D130 all 3,042 triangles and all 72 bridges remain. The root and 135 other sites can move while 576, 1506, 1508, 1509, 1514, 1515 and 1517 stay fixed. Sites 45 and 78 also stay fixed. Eight sites within three rings outside the five-rule set move. Holding 131 fixed too would lock the root, even after any refit within distance 0.014 per vertex.
+* On D130 all 3,042 triangles and all 72 bridges remain. The root and 135 other sites can move while 576, 1506, 1508, 1509, 1514, 1515 and 1517 stay fixed. Sites 45 and 78 also stay fixed. Eight sites within three rings outside the five-rule set move. Holding 131 fixed too would lock the root, even after any refit within Euclidean distance 0.042 per vertex.
 * On a separately fitted complete disk with 85 sites and 112 triangles, the seven pins stay fixed throughout an analytic motion. Exactly 1, 5, 14 and 22 sites on the successive rings change position between endpoints. The other 36 unpinned sites move and return to their starting positions. Disjoint simplices in each placement keep separation above 0.03. In Figure 1 choose the wide sweep and compare 931, R60 and 576.
 * The short sweep in Figure 1 attains 14 returns while holding 29 sites fixed and retaining clearance above 0.03. Two limiting fits also admit arbitrarily short sweeps with 29 pins and second-order excursions at the remaining 14 quiet sites. Theorem 5 proves 14 is the minimum for these families. The lower bound also holds at the endpoints of Figure 1. The wide sweep uses 36 returns. At these limiting positions and at the endpoints of Figure 1, keeping all 43 quiet sites fixed would lock the root. The fits lose the one-sided condition for separating nearby copies. The literal five-rule flex and the infinite sheet remain open.
 
@@ -19,6 +19,18 @@ Section 7 adds a new local result to the same paper. The data in `second.json` s
 The search first fit the 20 selected sites within radius two together with their 21 quiet neighbors. Testing the eight forced outer attachments eliminated many inner solutions. We then varied the core while fitting the remaining faces, using a different placement for the quiet sector around the edge between local 6 and 7. Solving the third-order equations gave the seed for continuation to four separated parameter values. Polynomial interpolation of numerical corrections supplied a predictor for the connecting path.
 
 The independent tests in `quartet.py` use `third.json` for the cubic coefficients at the limit, and `four.json` for four finite placements and the degree-25 predictor. `sweep.py` checks 121 display frames in `sweep.json` against the predictor and the lengths. Each display vertex lies within 0.000003 units of the corresponding point on the exact path. Optional regeneration with NumPy uses `python3 sweep.py --write`. Floating point rounding can differ in the last digit.
+
+## Nine optimal choices
+
+[Compare all nine paths](https://proofs.mino.mobi/seven/explore/#nine). Sections 9 and 10 combine a support classification with a quantitative lower bound. At the **new, smaller** quartet in `nine.json`, all nine choices carry the very same four marks. Eleven of the 14 quiet movers are compulsory at minimum size. The other three are selected together from nine possible triples. All other quiet sites stay pinned. The attainable choices at the larger quartet are local, without a claim that those longer connections can use just 14 returns.
+
+The script `supports.py` uses 549 blocks and 250 quiet triples. For the small family through third.json, at least 14 quiet sites have maximum excursion bounded below by a common positive constant times the fourth power of the mark spacing. The nine small constructions attain this order. The pointwise version additionally requires a nearby pose, pinned H, the specified intermediate scalar and quiet excursions small compared with the spacing.
+
+For the finite connections we interpolated numerical corrections at Chebyshev nodes after dividing out the known zeros at the marks. The polynomial data in `nine.json` and integer checks in `nine.py` and `inverse.py` replace the search for verification. The site evaluates rounded coefficients in `patterns.json`. The general verification command below compares that file. Use `python3 -S nine.py --write` to regenerate it.
+
+### Audit and correction
+
+Astra independently checked [the four-visit proof](https://github.com/minormobius/agent01/tree/ef7861bf204ce5a1aaf1409b67607cdf2db8e04e/audits/astra/four-d/c-ac151d9f326f0) and [the earlier results](https://github.com/minormobius/agent01/tree/ef7861bf204ce5a1aaf1409b67607cdf2db8e04e/audits/astra/four-d/c-f5bd57feba23a). The old Section 2 estimate failed at 0.014. Astra supplied a repair using restricted incidence. This draft strengthens it to 0.042 using positive edge weights and exact leading minors. Section 4 now cites the sharper inverse defect in Section 6. The weighted bound and Sections 9 and 10 are new work for review.
 
 ## Construction
 
@@ -36,12 +48,14 @@ cd seven/papers/p21
 python3 -S verify21.py > replay.log
 diff -u replay.txt replay.log
 cd ../p22
-(python3 -S verify22.py && python3 -S arc.py && python3 -S minimum.py && python3 -S triple.py && python3 -S quartet.py && python3 -S sweep.py) > replay.log
+for script in verify22 arc minimum triple quartet sweep supports nine; do
+  python3 -S "$script.py"
+done > replay.log
 diff -u replay.txt replay.log
 python3 -S view.py --check
 ```
 
-The first replay verifies the inherited finite frame. The six Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
+The first replay verifies the inherited finite frame. The eight Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
 
 In the full research checkout, `node build.mjs --check` compares the HTML with the source and `python3 -S package.py --check` compares the archive with the input files.
 

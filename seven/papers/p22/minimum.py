@@ -5,8 +5,9 @@ from itertools import combinations
 from verify22 import D, disk, independent, norm2, pins, read, row, sub, transpose
 
 
-def blocks(edges, active, pinned):
-    """Every path moving all of active and at most 13 extras hits an isolated block."""
+def blocks(edges, active, pinned, survivors=None):
+    """Branch over moving supports, recording any unblocked sets at budget 14."""
+    budget = 13 if survivors is None else 14
     neighbors = [set() for _ in range(85)]
     for i, j in edges:
         neighbors[i].add(j)
@@ -35,7 +36,7 @@ def blocks(edges, active, pinned):
 
     def search(extra):
         # All sites in extra are assumed to move at some point on the path.
-        assert extra.isdisjoint(pinned | active) and len(extra) <= 13
+        assert extra.isdisjoint(pinned | active) and len(extra) <= budget
         key = frozenset(extra)
         if key in seen:
             return
@@ -51,16 +52,20 @@ def blocks(edges, active, pinned):
                 )
         if forced:
             size, allowed, choices = min(forced, key=lambda t: (t[1], t[0]))
-            if allowed < 0 or len(extra) + size - allowed > 13:
+            if allowed < 0 or len(extra) + size - allowed > budget:
                 return
             for selection in combinations(choices, size - allowed):
                 search(extra | set(selection))
             return
         group = dense(extra, rest) or dense(active, rest) or dense(known, rest)
+        if not group and survivors is not None:
+            assert len(extra) == 14
+            survivors.append(tuple(sorted(extra)))
+            return
         assert group and group <= known
         anchors = set().union(*(neighbors[i] & rest for i in group))
         block(group, anchors)
-        if len(extra) < 13:
+        if len(extra) < budget:
             for i in sorted(anchors - pinned):
                 search(extra | {i})
 
@@ -75,7 +80,9 @@ def blocks(edges, active, pinned):
     for left in starts[0]:
         for right in starts[1]:
             search({left, right})
-    print(len(seen), "subsets of at most 13 extra movers,", len(checks), "blocks")
+    print(
+        len(seen), f"subsets of at most {budget} extra movers,", len(checks), "blocks"
+    )
     return sorted(checks)
 
 

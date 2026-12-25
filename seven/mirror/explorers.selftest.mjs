@@ -1,6 +1,7 @@
 // Run on the Seven source or the release branch. Pure Node, no browser or network.
 import assert from 'node:assert/strict'
 import {readFileSync, existsSync} from 'node:fs'
+import {patternScene} from '../explore/paths.js'
 import {groups} from '../explore/library.js'
 
 const root=new URL('../explore/',import.meta.url)
@@ -13,7 +14,7 @@ for(const [href] of routes){
  const html=read(dest)
  if(anchor&&(!path||path.includes('papers/')))assert.ok(html.includes('id="'+anchor+'"'),href)
 }
-for(const [path,source] of [['tracks.json','view.json'],['poses.json','poses.json'],['sweep.json','sweep.json']]){
+for(const [path,source] of [['tracks.json','view.json'],['poses.json','poses.json'],['sweep.json','sweep.json'],['patterns.json','patterns.json']]){
  const p=new URL('../papers/p22/'+source,root)
  if(existsSync(p)) assert.equal(read(path),read(p))
 }
@@ -49,4 +50,32 @@ for(const i of four.ids.keys())if(!four.fixed.includes(i)&&!four.active.includes
  assert(distance(60,i)>0.00003)
  for(const k of [40,80,120])assert.equal(distance(k,i),0)
 }
-console.log(routes.length+' explorer links, 286 poses, pins, edges and selected sites pass.')
+const patterns=JSON.parse(read('patterns.json'))
+const reference=patternScene(patterns,0)
+const supports=new Set()
+assert.equal(patterns.paths.length,9)
+assert.equal(patterns.common.length,11)
+for(let k=0;k<9;k++){
+ const {P,T,active,ids,fixed,returning,extra}=patternScene(patterns,k)
+ assert.deepEqual(ids,wide.ids)
+ assert.deepEqual(active,wide.active)
+ assert.equal(fixed.length,29)
+ assert.equal(extra.length,3)
+ assert.equal(returning.size,14)
+ supports.add([...returning].sort().join('/'))
+ for(const mark of [0,40,80,120]){
+  assert.deepEqual(P[mark],reference.P[mark])
+  for(const i of returning)assert.deepEqual(P[mark][i],P[0][i])
+  for(let m=0;m<mark;m+=40)for(const i of active)assert.notDeepEqual(P[mark][i],P[m][i])
+ }
+ for(const i of returning)assert.notDeepEqual(P[60][i],P[0][i])
+ for(const frame of P){
+  for(const i of fixed)assert.deepEqual(frame[i],P[0][i])
+  for(const f of T)for(const [k,i] of f.entries()){
+   const d=Math.hypot(...frame[i].map((x,h)=>x-frame[f[(k+1)%3]][h]))
+   assert(Math.abs(d-1)<2e-13)
+  }
+ }
+}
+assert.equal(supports.size,9)
+console.log(routes.length+' explorer links, 1375 frames, 9 supports, shared marks and unit edges pass.')

@@ -127,6 +127,39 @@ def identify(L, link, h):
     return labels
 
 
+def weighted_lock(x, q, C, moving):
+    """Test the edge-weighted incidence inequality by exact leading minors."""
+    assert moving == {215, 353, 574, 575}
+    weights = [427, 212, 35, 430, 26, 41, 17, 19, 33, 1525, 666, 62]
+    coordinates = [(i, k) for i in sorted(moving) for k in range(3)]
+    a = [[0] * 12 for _ in coordinates]
+    for (i, j), w in zip(sorted(C), weights, strict=True):
+        direction = sub(x[i], x[j])
+        for r, (b, h) in enumerate(coordinates):
+            for c, (v, k) in enumerate(coordinates):
+                signs = ((b == i) - (b == j)) * ((v == i) - (v == j))
+                a[r][c] += (
+                    w
+                    * signs
+                    * (
+                        100000**2 * direction[h] * direction[k]
+                        - (h == k) * (8405 * q) ** 2
+                    )
+                )
+    assert a == list(map(list, zip(*a, strict=True)))
+    last = 1
+    for i in range(12):
+        pivot = a[i][i]
+        assert pivot > 0
+        for j in range(i + 1, 12):
+            for k in range(i + 1, 12):
+                value, rem = divmod(a[j][k] * pivot - a[j][i] * a[i][k], last)
+                assert rem == 0
+                a[j][k] = value
+        last = pivot
+    print("12 positive weighted minors, edge threshold 0.08405, vertex radius 0.042")
+
+
 def original(z, labels, active):
     x = z["X"]
     q = z["Q"]
@@ -145,6 +178,8 @@ def original(z, labels, active):
         C = [e for e in E if set(e) <= moving | fixed and set(e) & moving]
         assert len(C) == 12 and len({j for e in C for j in e} - moving) == 6
         independent([row(x, e, moving) for e in C], q, bound)
+        if 215 in moving:
+            weighted_lock(x, q, C, moving)
         print(
             "Block", sorted(moving), "12 independent bars at threshold", bound, "/ 10^8"
         )

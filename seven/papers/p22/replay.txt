@@ -3,6 +3,7 @@ Order -1 quiet at depth 3 13
 Sites checked against Theorem 4 1
 Active by ring [1, 5, 14, 22]
 Block [214, 350, 571, 572] 12 independent bars at threshold 1200000 / 10^8
+12 positive weighted minors, edge threshold 0.08405, vertex radius 0.042
 Block [215, 353, 574, 575] 12 independent bars at threshold 9900000 / 10^8
 D130 136 moving, 363 rows, 45 free parameters. Extra labels [131, 216, 217, 354, 355, 570, 577, 578]
 Disk 4 initial tangent 327 independent rows
@@ -83,3 +84,37 @@ Order -1 quiet at depth 3 13
 Sites checked against Theorem 4 1
 Active by ring [1, 5, 14, 22]
 121 frames, 7 pins, four visits, 42 selected sites, predictor and unit edges checked
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+19724 subsets of at most 14 extra movers, 549 blocks
+203 mixed blocks meet the core, 250 quiet triples transverse
+third 0 549 blocks passed, 9 choices left
+four -3 549 blocks passed, 9 choices left
+four -1 549 blocks passed, 9 choices left
+four 1 549 blocks passed, 9 choices left
+four 3 549 blocks passed, 9 choices left
+nine -3 549 blocks passed, 9 choices left
+nine -1 549 blocks passed, 9 choices left
+nine 1 549 blocks passed, 9 choices left
+nine 3 549 blocks passed, 9 choices left
+All nine supports have 156 independent rows at the limit and local tangents at the four large marks.
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Gap above 15000 millionths and above 15000 for added pairs. Nearby pairs 705 separations 1552
+Gap above 15000 millionths and above 15000 for added pairs. Nearby pairs 705 separations 1552
+Gap above 15000 millionths and above 15000 for added pairs. Nearby pairs 708 separations 1555
+Gap above 15000 millionths and above 15000 for added pairs. Nearby pairs 708 separations 1555
+Common marks, 589 independent rows. A to D above 0.028 at the root and 0.122 at local 39.
+Choice 59 60 65 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Choice 59 62 65 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Choice 59 64 65 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Choice 59 64 67 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Choice 59 65 67 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Choice 60 62 65 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Choice 60 64 65 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Choice 60 64 67 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6
+Choice 60 65 67 verified, residual below 1e-19, inverse norm below 120000, defect below 1/6

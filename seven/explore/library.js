@@ -2,6 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
+ ['#nine','Nine paths through four poses','Paper 22 · All nine ways to return · 29 pins'],
  ['#four','Four visits, one connected sweep','Paper 22 · Quartic obstruction · R39 and R67'],
  ['#triple','Three poses, 43 shared sites','Paper 22 · The cubic obstruction'],
  ['#short','The minimum of 14 returns','Paper 22 · Short sweep · R60'],

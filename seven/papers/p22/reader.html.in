@@ -35,7 +35,7 @@
 </header>
 <p class="abstract"><strong>Abstract.</strong> @ABSTRACT@</p>
 <nav class="shortcuts" aria-label="Paper links"><a href="#figure">Play the motion</a><a href="#s2">D130 refit</a><a href="#s3">Path proof</a><a href="#s5">Why the sites return</a><a href="#resources">Review files</a></nav>
-<p class="explore-links"><a href="../../explore/">Open the mobile viewer</a> · <a href="../../explore/#triple">Compare three poses</a> · <a href="../../explore/#four">Play the four-visit sweep</a> · <a href="#result7">Quartic obstruction</a></p>
+<p class="explore-links"><a href="../../explore/">Open the mobile viewer</a> · <a href="../../explore/#triple">Compare three poses</a> · <a href="../../explore/#four">Play the four-visit sweep</a> · <a href="../../explore/#nine">Compare nine paths</a> · <a href="#s10">Excursion bound</a></p>
 @PANEL@
 <div class="body" id="paper">@BODY@</div>
 <footer><h3>Review materials</h3>

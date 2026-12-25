@@ -22,7 +22,6 @@ from verify22 import (
 )
 
 sites = set(range(85))
-d = 900
 Q = 1000 * D
 
 
@@ -34,15 +33,17 @@ def vectors(a, scale):
         )
 
 
-def data_test(flag, E, T, S):
-    data = read("four" if flag else "third")
+def data_test(flag, E, T, S, n=30):
+    assert n in (30, 200)
+    data = read(("four" if n == 30 else "nine") if flag else "third")
+    d = n * n
     fields = [data[k] for k in "xvwu"]
     vectors(fields, D)
     x, v, w, u = fields
     assert {i for i in sites if any(v[i])} == S
     assert all(not any(a[i]) for a in fields[2:] for i in sites - S)
     # The four rows of the reduction modulo (t^2-q)(t^2-9q),
-    # q = flag/900, multiplied by 900^3.
+    # q = flag/d, multiplied by d^3.
     red = [
         [d**3, 0, 0, 0, -9 * d * flag, 0, -90 * flag],
         [0, d**3, 0, 0, 0, -9 * d * flag, 0],
@@ -97,11 +98,11 @@ def data_test(flag, E, T, S):
         )
         return
     poses = []
-    den = 30**3 * D
+    den = n**3 * D
     for h in (-3, -1, 1, 3):
         z = [
             [
-                sum(h**k * 30 ** (3 - k) * a for k, a in enumerate(tup))
+                sum(h**k * n ** (3 - k) * a for k, a in enumerate(tup))
                 for tup in zip(*point, strict=True)
             ]
             for point in zip(*fields, strict=True)
@@ -111,7 +112,17 @@ def data_test(flag, E, T, S):
         poses.append(z)
     for a, b in combinations(poses, 2):
         assert {i for i in sites if a[i] != b[i]} == S
-        assert min(norm2(sub(a[i], b[i])) for i in S) * 10**6 > den**2
+        assert (
+            min(norm2(sub(a[i], b[i])) for i in S) * (10**6 if n == 30 else 4 * 10**6)
+            > den**2
+        )
+    if n == 200:
+        for i, goal in [(0, 28), (39, 122)]:
+            assert norm2(sub(poses[0][i], poses[-1][i])) * 10**6 > goal**2 * den**2
+        print(
+            "Common marks, 589 independent rows. A to D above 0.028 at the root and 0.122 at local 39."
+        )
+        return poses
     for i, goal in [(0, 180), (39, 796)]:
         assert norm2(sub(poses[0][i], poses[-1][i])) * 10**6 > goal**2 * den**2
     print(
@@ -136,13 +147,13 @@ def polynomial(fixed):
     return P
 
 
-def evaluate(P, h, n):
+def evaluate(P, h, n, scale=Q):
     z = P[-1].copy()
     power = 1
     for a in P[-2::-1]:
         power *= n
         z = [x * h + y * power for x, y in zip(z, a, strict=True)]
-    return [z[i : i + 3] for i in range(0, 255, 3)], power * Q
+    return [z[i : i + 3] for i in range(0, 255, 3)], power * scale
 
 
 def translate(poly, k, n):
