@@ -163,8 +163,40 @@ function jump(){
   $('motion').scrollIntoView({block:'start'})
  }
 }
+function radiusPanel(data){
+ const examples=$('radiusMode'),parent=$('parentSite'),marks=$('marks')
+ function update(){
+  const name=examples.value, key=parent.value
+  const group=data.neighbors[key],required=group.length===1?1:Math.sqrt(.75)
+  const actual=data[name][key][marks.selectedIndex]/1e6
+  const kids=group.filter(i=>i>=85)
+  $('measured').textContent=actual.toFixed(6)
+  $('needed').textContent=group.length===1?'≤ 1':'√3/2 ≈ 0.866025'
+  $('children4').textContent=kids.join(' · ')
+  const rule=group.length===1?'One fixed neighbor forces the three positions onto a unit sphere.':('Quiet neighbors '+group[0]+' and '+group[1]+' share a unit edge. Their unit spheres meet in a circle of radius √3/2.')
+  $('reason').textContent=rule+' The measured radius is too '+(actual>required?'large':'small')+'. '+(kids.length===2?'At least one of the two children must change position.':'Child '+kids[0]+' must change position.')+' Values are shown to six decimals.'
+  $('obstructions').textContent=name==='triple'?'20 blocked parents on this triple.':'22 blocked parents on every triple.'
+ }
+ function fill(){
+  const name=examples.value,last=parent.value
+  parent.replaceChildren()
+  for(const i of Object.keys(data[name]))parent.append(new Option(i+' · '+paths.ids[i],i))
+  parent.value=(last&&data[name][last])?last:(name==='triple'?'39':'33')
+  marks.selectedIndex=0;marks.disabled=name==='triple'
+  update()
+ }
+ examples.onchange=fill;marks.onchange=parent.onchange=update
+ $('locate').onclick=()=>{
+  const j=Number(parent.value)
+  history.replaceState(null,'','#'+examples.value)
+  load(examples.value);track(j)
+  show((triple?1:40)*[0,0,0,1][marks.selectedIndex])
+  $('motion').scrollIntoView({block:'start'})
+ }
+ examples.value='nine';fill()
+}
 function init(data){
- scenes=data;paths=scenes[4]
+ scenes=data;paths=scenes[4];radiusPanel(scenes[5])
  paths.paths.forEach((r,j)=>{
   const b=document.createElement('button')
   b.textContent=j+1;b.dataset.index=j
@@ -224,6 +256,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns])=>init([...tracks,poses,sweep,patterns])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii])=>init([...tracks,poses,sweep,patterns,radii])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })
