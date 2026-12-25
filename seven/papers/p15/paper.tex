@@ -1,0 +1,283 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Three sharp ring bounds and a disk that passes all three}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge Three sharp ring bounds and a disk that passes all three\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 15 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+In the triangular tiling with seven faces at every vertex, join two vertices when their graph distance is exactly three. We prove that the supremum of the mean degree of a finite induced subgraph is $92-34\sqrt5$. This lowers a counting threshold for close comparisons of a hypothetical infinite sheet from $19$ to about $15.97369$. We construct a family of embedded four-ring disks in three dimensions whose first three scores tend to $3,8,15$ together, below all three sharp thresholds, for every fixed positive power. Both Euclidean and projected gaps work on the same comparisons. A separate fixed disk has optimal third score exactly $18$ as an infimum. We then find a fourth-ring obstruction on the passing family, with at least $39$ forced contributions against a ceiling of $31$. We give integer certificates. Infinite extension remains open.
+\end{abstract}
+
+\secname{The third ring}
+
+Let $X$ be the simply connected tiling by triangles with seven at every vertex. Fix a vertex $o$ and write $S_r$ for its ring of vertices at graph distance $r$. For $r=1,2,3$ these rings have sizes $7,21,56$. Let $G_r$ join pairs at distance exactly $r$ in $X$. Let $e_r(A)$ count its unordered edges inside a finite nonempty set $A$.
+
+\begin{theorem}
+The sharp mean degree for the third ring is
+\[
+ C_3=\sup_A\frac{2e_3(A)}{|A|}=92-34\sqrt5=15.97368\ldots .
+\]
+Graph balls in $X$ attain the limit. There are nonnegative charges at the ends of each edge of $G_3$ summing to two on each edge and to $C_3$ at each vertex. The infimum of edge boundary divided by size in $G_3$ is $56-C_3$.
+\end{theorem}
+
+The corresponding constants are $C_1=7-\sqrt5$ and $C_2=6\sqrt5-4$ by the same first-ring calculation below and \href{https://proofs.mino.mobi/seven/papers/p14/paper}{Paper 14}, respectively. End charges imply that for any nonnegative summable masses $m_i$ the sum of $\min(m_i,m_j)$ over ordered edges of $G_r$ is at most $C_r\sum_i m_i$. Indeed inserting the charge at the first end preserves the sum by reversal. Then replace the minimum by the first mass. Indicators give sharpness for unrestricted masses.
+
+\paragraph{Why the numbers matter.}
+The masses in the geometric application measure gaps between nearby parts of a single sheet. Small sums favor strong contraction around the center. Sections 2 and 3 prove the graph bound. Section 4 gives the hypotheses for applying it to an infinite sheet. Sections 5 and 6 show how a change in the geometry of a finite disk can cross this threshold even when every motion on the original disk fails.
+
+\secname{Reading a ring as a rotation}
+
+Use the ring construction of \href{https://proofs.mino.mobi/seven/papers/p12/paper}{Paper 12, Section 3}. Center the rings at vertices escaping to infinity. Subtract the height at $o$ and pass to a diagonal limit of the heights and lateral orders on finite balls. Each level consists of lines, since the cyclic ring lengths tend to infinity. A vertex has two lateral neighbors and either one parent (A) or two consecutive parents (B). An A has two private children and a B has one. Consecutive parents share one further child. Assign that child to the parent on its left when spelling the next ring. The substitution is
+\[
+ \sigma(A)=AAB,\qquad \sigma(B)=AB,\qquad \alpha=(3-\sqrt5)/2.
+\]
+
+The one-sided infinite fixed word starting with A has B indicator $\lfloor(k+1)\alpha\rfloor-\lfloor k\alpha\rfloor$ at index $k$ starting at zero. Indeed the $j$-th B counting from one is at index $\lceil j/\alpha\rceil-1=3j-\lfloor j\alpha\rfloor-1$, the last index of the first $j$ substituted blocks. This proves invariance. Every finite segment on a limiting line occurs in the word. Going back sufficiently many levels places it inside the expansion of at most two consecutive letters. The only possible pairs AA, AB, BA all occur.
+
+Give two units to the higher end of each distance-three pair, zero to the lower, and one to each on a tie. At a vertex of height zero let $c$ be the initial charge, twice the count of lower endpoints plus the number of ties. Let $D$ be the signed lateral offsets of the tied endpoints.
+
+\begin{lemma}
+Any finite stretch of a limiting line can be labeled with consecutive phases $z=\{k\alpha\}$, where braces denote fractional part, so that $c$ and $D$ agree with the following table. Row $b$ denotes the interval starting at the listed phase up to the next start, with final endpoint one. Include the left endpoint only.
+\[
+\begin{array}{r|r|r|l}
+ b & \mathrm{start} & c & D \\ \hline
+ 0&0&14&-3,3,4,5\\
+ 1&2-5\alpha&15&-3,3,4\\
+ 2&3\alpha-1&14&-4,-3,3,4\\
+ 3&1-2\alpha&18&-4,-3,3,4\\
+ 4&6\alpha-2&18&-4,-3,3,4\\
+ 5&\alpha&14&-4,-3,3,4\\
+ 6&2-4\alpha&15&-4,-3,3\\
+ 7&4\alpha-1&14&-5,-4,-3,3\\
+ 8&1-\alpha&18&-5,-4,-3,4,5,6\\
+ 9&3-6\alpha&19&-5,-4,-3,4,5\\
+ 10&2\alpha&14&-5,-4,4,5\\
+ 11&2-3\alpha&19&-5,-4,3,4,5\\
+ 12&5\alpha-1&18&-6,-5,-4,3,4,5
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+We give the finite enumeration, implemented in three.py in the review pack. Take the assigned ancestor three levels back. Read three neighbors on either side of it. There are eight such seven-letter words, obtained as all length-seven factors of the third substitutions of AA, AB and BA. The shortest third block already has length greater than seven.
+
+For each word build the six successive generations up from height $-3$ through height $3$. Within each row join consecutive vertices. Join each new letter to its assigned parent and each B also to the next parent when present. Take each descendant of the middle base letter at height zero in turn, using assigned descent. This gives 144 centers. Beginning with the center, replace the frontier three times by all its neighbors less all previously seen sites. Every site expanded has degree seven in this patch, and the three frontier sizes are $7,21,56$. Thus omitted neighbors at the sides cannot affect the calculation. Count the lower sites and record the offsets of all tied sites in the last frontier.
+
+To assign phases, take the whole word $w$ at height zero in the patch. Write $b_j$ for the number of B's in its first $j$ letters. By telescoping the digit formula, possible starting phases obey
+\[
+       \max_{0\le j\le |w|}(b_j-j\alpha)\le z<
+       \min_{0\le j\le |w|}(1+b_j-j\alpha).
+\]
+Translate this interval by $i\alpha-b_i$ for a center at index $i$. The resulting intervals cover $[0,1)$. On intersecting them with the intervals cut out by $\{h\alpha\}$ for $-6\le h\le6$ and by one, every nonempty intersection gives exactly the entry displayed for its row.
+
+For simultaneous labels, find the entire required stretch of ancestors at height $-3$, including its margins, in the fixed word. Substitute three times there. This keeps the ancestry, so the phases from this one occurrence serve the entire stretch.
+\end{proof}
+
+\secname{Equalizing the charge}
+
+\begin{proof}[Proof of Theorem 1]
+The integral of $c$ over $[0,1)$ is $-10+68\alpha=C_3$ by summing the row lengths times the entries. The issue is whether all sites can be given that amount without overdrawing an edge.
+
+On a tie with positive offset $j$, subtract $f_j(z)$ from the left end and add it to the right end. The four integers $(a,b,g,h)$ in each entry specify $f_j(z)=a+b\alpha+(g+h\alpha)z$. A dash denotes an absent edge. Row indices are those of Lemma 2.
+\[
+\begin{array}{r|rrrr}
+ &3&4&5&6\\ \hline
+0 & (-1,0,4,2)&(1,0,-12,0)&(25,-68,2,-6)&- \\
+1 & (25,-72,22,-14)&(1,4,-28,10)&-&- \\
+2 & (9,-26,2,-6)&(-1,0,0,0)&-&- \\
+3 & (15,-30,-10,-2)&(15,-32,-6,-4)&-&- \\
+4 & (-13,30,12,-14)&(25,-60,-8,0)&-&- \\
+5 & (17,-52,10,-10)&(7,0,-20,8)&-&- \\
+6 & (25,-52,-10,-2)&-&-&- \\
+7 & (11,-22,-2,-10)&-&-&- \\
+8 & -&(11,-18,-2,-8)&(1,0,0,0)&(17,-6,-26,10) \\
+9 & -&(41,-40,-38,8)&(-11,16,10,-6)&- \\
+10 & -&(19,-50,2,-8)&(15,6,-26,12)&- \\
+11 & (25,-46,-6,-4)&(1,0,0,0)&(13,2,-18,8)&- \\
+12 & (25,-46,-6,-4)&(39,-58,-22,12)&(5,24,-16,4)&- \\
+\end{array}
+\]
+Here is an exact check. Refine the intervals by taking all $\{h\alpha\}$ for $-12\le h\le12$ and one. On each resulting $[u,v)$ every shifted phase at offset $d$ with $|d|\le6$ stays in one row and equals $\{u+d\alpha\}+z-u$. Check at $z=u$ and at the left limit at $v$ that each transfer has magnitude at most one and that
+\[
+ c(z)-\sum_{j>0,\ j\in D(z)} f_j(z)
+ +\sum_{j>0,\ -j\in D(z)} f_j(\{z-j\alpha\})=C_3 .
+\]
+The 50 endpoint checks suffice by affinity. They use only $\alpha^2=3\alpha-1$ and integer comparisons, as in three.py and qnum.py. Reversal of the offsets is checked on the same intervals. Apply the formulas on increasing stretches of a line with six extra sites at either end. A diagonal subsequence gives the required transfers everywhere by closedness. Only tied edges change, so this can be done separately on each line. Summing the resulting charges on a finite set gives at least twice its internal edge count.
+
+For sharpness return to ordinary rings around $o$. Ring $n$ consists of seven cyclic copies of $\sigma^{n-1}(A)$. Except for bounded margins at the seams, its entries agree with those in a prefix of the fixed word. Indeed at generation $n-3$ one need only discard the first and last three base letters of each copy and their descendants. Irrational rotation is equidistributed, so the mean initial charge on the ring tends to the displayed integral. For a whole ball the initial sum is exactly twice the number of internal edges. All crossing edges pay zero to the inside. Hence the ball means have the same limit.
+\end{proof}
+
+\paragraph{The first ring and joint counts.}
+At distance one the initial charge is four on A and six on B. The transfer $1-2\{z+\alpha\}$ to the next site gives the constant $4+2\alpha=C_1$ by the digit formula, and the same balls prove sharpness. At distance two the initial charges in Paper 14 are $8,10,10,11$, with every type of positive limiting frequency. Thus balls have limiting mean strictly greater than eight there. In particular for any nonzero nonnegative combination of the three graphs the sharp mean degree is strictly larger than the same combination of $3,8,15$, even if the three separate suprema cannot be approached together.
+
+\secname{What the infinite sheet would require}
+
+Consider an injective placement of all of $X$ in $\R^3$, affine and isometric on each unit equilateral face. Let $M(t)$ be the supremum over spatial unit balls of the size of a $t$-separated sample of vertex images. Put $d=\limsup_{t\downarrow0}\log M(t)/\log(1/t)$. A flag is a positively ordered face with a marked first vertex. Identifying the standard flag at $o$ with any flag gives a change of root. Compare placements $Y,Z$ so obtained in their actual spatial positions, using $U=Z-Y$.
+
+For a field $U$ on $Y$, define the gaps and scores by
+\[
+ H_i=\sum_{(i,j,k)} (Y_j-Y_i)\times(Y_k-Y_i),\qquad
+ u_i=|U_i|\quad\text{or}\quad u_i=|H_i\cdot U_i|,
+\]
+\[
+       T_{r,s}=\sum_{i\in S_r}\min(1,u_i/u_o)^s,\qquad u_o>0.
+\]
+The sum for $H_i$ runs over the seven oriented faces at $i$. Each term of the score is one when the gap reaches the central gap, and decreases to zero with the gap ratio for fixed $s>0$.
+
+\begin{corollary}
+Assume $d<1$ and all signed folds have absolute value at most $\pi-\delta$ for some $\delta>0$. Assume also either that each vertex image is isolated among the vertex images, or that for some finite radius and positive tolerance, two limiting placements with distinct root images agreeing within that tolerance on that ball never share two noncommuting symmetries. Limits are pointwise limits over flags without translations. Symmetries are orientation-preserving automorphisms preserving positions.
+
+For each $s>d$, each choice of gap and every $\eps>0$ some actual pair as close as desired on any prescribed finite patch has $u_o>0$ and $T_{3,s}\le C_3+\eps$. More generally one may replace this inequality by
+\[
+       \sum_{r=1}^3 w_r T_{r,s}\le \sum_{r=1}^3 w_r C_r+\eps
+\]
+for any fixed nonnegative weights. The pair may depend on the weights and measurement.
+\end{corollary}
+
+\begin{proof}
+Use the labels of \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Sections 2 and 3}. For each change $g$ of root distance $r$ use the charge at the first end. Each endpoint occurs seven times. Row sums are $7C_r$, and reversed charges sum to two. Both identities survive averaging over the abelian stabilizers of the retained labels, counting changes with multiplicity.
+
+For spatial discount $\eta>0$ the cited argument gives summable masses $m_a$ on labels with total $W>0$ and arbitrarily small exceptional mass fraction. At each good positive label $\min(m_a,m_{ag})\ge e^{-r\eta}m_a\min(1,u_{go}/u_o)^s$. Reversal and the row sums give, for each radius with the same good labels,
+\[
+ e^{-r\eta}\sum_{a\ \mathrm{good}}m_a T_{r,s}(a)
+ \le \frac17\sum_{a,g:\,go\in S_r}\min(m_a,m_{ag})\le C_r W .
+\]
+Multiply the resulting upper bounds on the weighted averages by $w_r$ and add. Take the discount and exceptional fraction sufficiently small. Approximate a good pair of traces by actual flags as in Paper 13. Positive central gap gives continuity.
+\end{proof}
+
+\secname{A disk that passes all three tests}
+
+\begin{theorem}
+For each $0<q\le10^{-50}$ there is an embedded four-ring disk $Y$ of 315 unit equilateral triangles in $\R^3$ with a length-preserving tangent $U$ strictly on one side at every corner. Its disjoint simplices have clearance greater than $0.0179$. For each $s>0$ and both measurements, with $m_1=3,m_2=8,m_3=15$,
+\[
+ m_r\le T_{r,s}\le m_r+(|S_r|-m_r)(10^8 q)^s,\qquad 1\le r\le3 .
+\]
+Thus for every fixed $s>0$ one can pass all six strict tests $T_{r,s}<C_r$ together. This also holds for arbitrarily close disjoint copies with exact unit faces. The base disk may depend on $q$.
+\end{theorem}
+
+\begin{proof}
+The new feature is a change of scale in the tangent equations. The numerical search suggested two classes of vertices. At a slow vertex $i$ set $U_i=qV_i$, and at a fast vertex set $U_i=V_i$. The center is fast. The fast sets on the first three rings are
+\[
+ \{3,4,5\},\quad\{10,11,12,20,21,22,23,24\},
+\]
+\[
+ \{37,38,39,40,41,42,43,64,65,67,68,70,73,74,75\}.
+\]
+The full assignment, including the outer ring, is in family.json. Write $e=Y_j-Y_i$ on each edge. Require $(|e|^2-1)/2=0$ and $e\cdot(U_j-U_i)=0$, dividing the second equation by $q$ on slow-slow edges. This leaves polynomial equations at $q=0$. Same-class edges use the full difference of $V$, while a mixed edge at zero sees only the fast end. In particular the slow-slow equations still constrain the directions in which the slow points can separate.
+
+\paragraph{Exact correction.}
+The integer data approximate $Y,V$ at zero on denominator $10^{220}$. There are 232 vertices, 546 edges and 1092 rows. The replay family.py checks both residuals on every edge below $10^{-180}$. Component bounds are 10 for positions and $10^8$ for velocities. At a slow vertex $|V_i|<10^4$.
+
+Use the stored positive integer scales divided by 1000, denoted $s_i$ and lying in $[10^{-3},10^7]$. Measure increments of $V_i$ in units $s_i$. Divide each tangent equation by the largest scale of its participating ends at zero. Leave lengths and positions unscaled. For example the tangent row at zero before division has position blocks given by the signed velocity difference with opposite signs, and field blocks $\pm s_i e$ at the participating ends. Let $M$ denote this scaled joint derivative.
+
+Using sparse integer products and the supplied vectors $l_j$ and positive weights $b_j$ on denominator $10^{21}$, the replay checks the maximum absolute row sum
+\[
+ \left\|MM^{\mathsf T}-10^{-6}\mathrm{Id}-\sum_j b_j l_j l_j^{\mathsf T}\right\|_\infty <10^{-8}.
+\]
+Symmetry and positivity put the least eigenvalue of $MM^{\mathsf T}$ above $9\cdot10^{-7}$. The minimum norm right inverse of $M$ $B=M^{\mathsf T}(MM^{\mathsf T})^{-1}$ has Euclidean operator norm below 1100 and maximum row sum below $1100\sqrt{1092}<40000$.
+
+Write $F_q$ for the scaled equations as a function of increments $h$ from the stored arrays. In the box $\norm{h}_\infty\le a=10^{-30}$ the quadratic remainder at parameter zero is bounded by $12a^2$ per row since each participating scale divided by its row scale is at most one. Only mixed edges change with $q$. In this box their extra terms are bounded by $10^8q$, using the slow speed bound, edge length below two and divisor at least $10^{-3}$. Thus
+\[
+ \norm{F_q(h)-Mh}_\infty\le 10^{-177}+12a^2+10^8q .
+\]
+Applying $-B$ to this remainder maps the closed box into itself. Brouwer gives a fixed point, hence an exact zero since $MB=\mathrm{Id}$. Coordinates in $Y,V$ change by at most $10^{-30},10^{-23}$ respectively. Restricting $B$ to length inputs and position outputs gives a right inverse of the original length derivative. The corrected derivative differs by at most $12a$ in row sum and still has a right inverse of row sum below 80000 by geometric series.
+
+\paragraph{Local and global separation.}
+The replay reconstructs the disk and its ordered fans. Every determinant of two consecutive incident rays and the local $V_i$ exceeds $10^{-8}$. From a selected starting ray the determinants against the remaining rays have magnitudes above $10^{-9}$ and signs running from positive to negative with at most one switch. For an open fan the start must be the first boundary ray. These tests persist after correction by multilinearity with the above component bounds. Multiplying a slow direction by $q>0$ preserves its signs. Projecting perpendicular to $U_i$, each angular step is strictly between zero and $\pi$. The sign test forces one turn at each interior site and less than a turn on the boundary.
+
+The clearance check of \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Theorem 6} rounds positions down on a grid of spacing $10^{-15}$. The total Euclidean error per point is below two grid units including the correction. Bounding boxes or separating directions with four extra grid units certify the stated clearance for disjoint subfaces of distinct triangles, splitting shared vertices between the two sides in every way. Subfaces of one triangle satisfy the bound directly. Canceling common barycentric weights would reduce any unintended intersection to one of disjoint subfaces.
+
+\paragraph{Scores and actual copies.}
+For the stored $V$, both $|V_o|^2$ and $H_o\cdot V_o$ exceed $0.01$. At each listed fast site both exceed their central counterparts by more than $0.01$. The correction preserves these comparisons with room to spare. Each central gap exceeds $0.005$, and $\norm{H_i}\le7$ because the rays are unit. Thus each slow ratio is below $10^8q$. This proves the estimates. First fix $s$, then choose $q$ small enough for the strict inequalities.
+
+By full row rank of the length derivative there is a smooth curve of exact unit disks with initial velocity $U$. For fixed $q$, a sufficiently short positive step gives a disk disjoint from the original. Otherwise collisions at times $\tau$ tending to zero would limit to a single point of the embedded base. Near that point the base is a Lipschitz graph perpendicular to its interpolated velocity, by the fan test and positive face products as in Paper 13. The two base preimages would differ by $o(\tau)$ in projection but by $\tau$ times a nonzero speed plus $o(\tau)$ in height. This contradicts the graph bound. Gaps divided by time converge to the tangent gaps, so strict tests persist.
+\end{proof}
+
+\secname{A fixed disk with a sharp obstruction}
+
+\begin{theorem}
+There is another embedded four-ring unit disk of clearance greater than $0.0139$ on which the infimum of $T_{3,s}$ over all strictly one-sided length-preserving tangent fields is exactly $18$ for every $s>0$ in both measurements. The same fields can approach that infimum while passing the first two tests.
+\end{theorem}
+
+\begin{proof}
+Use disk4.json and the same verification as in Theorem 4 with the following changes. Set $V_i=0$ exactly on the slow set. Keep every length equation and all tangent equations for $V$ except the automatic slow-slow ones. These give 969 rows, with zero columns for fixed components. The scales, Gram shift, inverse bounds, component bounds and residual limits are as before. At $q=0$ we can now use the smaller box $a=10^{-120}$, giving changes at most $10^{-120}$ in position and $10^{-113}$ in $V$.
+
+There is a second stored field $W$ with components below two and unscaled edge residuals below $10^{-180}$. Subtract from it the right inverse of the corrected length derivative applied to its new residual. The change is below $10^{-110}$ per component by the derivative bounds above. This makes $W$ an exact tangent on the same disk.
+
+Use $U=V+qW$ for $0<q\le10^{-11}$. Apply the fan test to $W$ on the slow set and $V$ elsewhere. The same determinant thresholds hold. On fast vertices adding $qW$ changes determinants by less than $4q$ since the rays are unit. The clearance replay uses the smaller threshold stated here. Both central gaps exceed $0.005$ and the slow ratios are below $10^4q$. As in Theorem 4, the leading squared speeds and projected gaps at fast sites in the first three rings beat their central values by more than $0.01$. The fast counts are $3,9,18$, giving the required upper limits by capping each fast contribution at one.
+
+\paragraph{Why changing the motion cannot help.}
+Orient any competing tangent $U$ so its corner products are positive. For the 85 full stars let $N_i$ be the seven by three matrix with the seven oriented, unnormalized face normals as rows. Put $\phi_i=H_i\cdot U_i$. We have
+\[
+       \phi_i=\norm{N_i U_i}_1,\qquad
+       0.3|U_i|\le\phi_i\le7|U_i|,\qquad \phi_o\ge0.8|U_o|.
+\]
+Indeed floor positions to the grid $10^{-30}$. The replay check.py verifies positive leading principal minors of $N_i^{\mathsf T}N_i-c\mathrm{Id}$ there for $c=0.81$ at the root and $0.16$ elsewhere. Each normal component changes by less than $40\cdot10^{-30}$ at the exact disk by the unit edge bounds. The resulting operator perturbation of $N_i$ is less than $10^{-26}$. This proves the lower bounds by least singular values.
+
+For each of the 18 fast sites $j$ on ring three, duals.json supplies a subset $I$ of full stars containing $o,j$, signed coefficients $y$ on edges internal to $I$, nonnegative coefficients $\beta$ on their star normals and $\epsilon$ equal to $10^{-6}$ or $10^{-7}$. Let $E_I$ be the length derivative on these internal edges and $N_I$ the block diagonal matrix of all the selected stars. Form the following linear functional on fields on $I$.
+\[
+ R(U)=y^{\mathsf T}E_IU+\beta^{\mathsf T}N_IU-\phi_j+9\phi_o+
+              \epsilon\sum_{i\in I}\phi_i .
+\]
+The coefficients of $y,\beta$ have denominator $10^{15}$ and magnitude at most $10^6$. The replay checks every component of $R$ below $2\cdot10^{-9}$ in absolute value on the grid. For each component at most seven edge differences and seven normals contribute, with errors per component below $4\cdot10^{-30}$ and $40\cdot10^{-30}$ respectively. Thus the bound on the exact disk is $3\cdot10^{-9}$. Consequently
+\[
+       |R(U)|\le 3\sqrt3\cdot10^{-9}\sum_{i\in I}|U_i|
+                  <\epsilon\sum_{i\in I}\phi_i .
+\]
+Since $E_IU=0$ and $N_IU$ is positive, this gives $\phi_j\ge9\phi_o$. In particular $7|U_j|\ge7.2|U_o|$. Every one of these sites contributes one for both measurements. This proves the lower bound for every motion and completes the proof.
+\end{proof}
+
+\secname{The next obstruction is already visible}
+
+The fourth ring has 147 vertices. No fifth ring is needed to measure Euclidean gaps there. We can test the entire family of Theorem 4 against this next requirement.
+
+\begin{theorem}
+The counting argument of Corollary 3 gives $T_{4,s}\le31+\eps$ somewhere for Euclidean gaps under the same assumptions. In contrast, on every disk in Theorem 4, every length-preserving tangent that is one-sided on the full stars and nonzero at the center satisfies $T_{4,s}\ge39$ in this measurement, for all $s>0$.
+\end{theorem}
+
+\begin{proof}
+Use initial height charges at distance four. The enumeration four.py repeats Lemma 2 with nine base letters at height $-4$, eight generations and four steps of breadth-first search. A third substitution block has length at least 13, so the same three substituted pairs cover all length-nine windows. There are ten windows and 487 centers. Each expanded site has degree seven and the frontier sizes are $7,21,56,147$. Twice the number below plus the number tied is at most 31 in every case. This gives a row inequality sufficient for the proof of Corollary 3. We make no sharpness claim at distance four.
+
+Now take any of the corrected shapes of Theorem 4. Orient the competing tangent so that its corner products on the full stars are nonnegative. For the same matrices as in Section 6 the grid check uses $c=0.49$ at the center and $0.16$ elsewhere. Thus $\phi_o\ge0.6|U_o|$ and $\phi_i\ge0.3|U_i|$ on all full stars. These estimates are uniform in $q$. A position component on the grid differs from its corrected value by at most $2\cdot10^{-30}$, so the normal and edge error estimates of Section 6 still apply with weak inequalities.
+
+For each of 39 distinct outer vertices $j$, rays.json gives an inner neighbor $i$ in the third ring and a sign $\sigma$ equal to one or minus one. Put $e=Y_j-Y_i$. On a support $I$ of full stars containing $o,i$ the certificate functional is now
+\[
+ R(U)=y^{\mathsf T}E_IU+\beta^{\mathsf T}N_IU-
+       \sigma e\cdot U_i+2\phi_o+\epsilon\sum_{a\in I}\phi_a .
+\]
+The same integer bounds apply, with one extra unit coefficient on an edge direction. The same residual estimate gives $\sigma e\cdot U_i>2\phi_o$. By the tangent equation on this edge,
+\[
+       |U_j|\ge \sigma e\cdot U_j=\sigma e\cdot U_i>1.2|U_o| .
+\]
+Each such $j$ contributes one. The argument makes no assumption on the missing triangles at $j$.
+\end{proof}
+
+The lower bound also holds eventually for disjoint comparisons converging together to one of these shapes. As in \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Lemma 5}, order the sheets locally and normalize on each certificate support separately. If $|U_j|<|U_o|$ along a sequence of displacement fields, divide by the largest displacement on $I$. The displacement at $j$ stays bounded as well. In a subsequential limit the tangent equations and weak one-sided signs hold, and some field on $I$ is nonzero. The residual estimate is still strict because $\sum_{a\in I}\phi_a>0$, even if the normalized central speed vanishes. This contradicts $|U_j|\le |U_o|$.
+
+\paragraph{What remains open.}
+The third-ring obstruction on the fixed disk disappears after changing the geometry. Its replacement passes all three tests, even against joint graph counts, yet fails the fourth one at the chosen center. The infinite-sheet argument allows other centers. These results give neither a new bound on $d$ nor an infinite placement. The next search can use the outer edge projections to reject a shape before attempting to grow it.
+% END BODY
+\end{document}

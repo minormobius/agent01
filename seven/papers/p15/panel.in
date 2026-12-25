@@ -1,0 +1,20 @@
+<figure id="figure">
+ <div class="lab">
+ <div class="fighead"><strong>Compare the disks</strong><div class="switches" role="group" aria-label="Disk"><button id="family">Passing family</button><button id="fixed">Fixed disk</button></div></div>
+ <div class="stage13"><canvas id="sheet" tabindex="0" aria-label="Drag the sheet or use arrow keys to rotate it"></canvas>
+ <div class="badge" id="size"></div>
+ <div class="buttons"><button id="dots" aria-pressed="true">Markers</button><button id="skin" aria-pressed="true">Outer ring</button><button id="home">Reset</button></div>
+ <div class="hint">Drag to rotate</div></div>
+ <div class="chart13">
+ <div class="row13"><div class="switches" role="group" aria-label="Ring to measure">Ring <button id="r1">1</button><button id="r2">2</button><button id="r3">3</button><button id="r4">4</button></div>
+ <div class="switches" role="group" aria-label="Gap measure"><button id="proj">Projected</button><button id="eucl">Euclidean</button></div></div>
+ <div class="row13 metrics"><span>Score / cutoff</span><strong id="score"></strong></div>
+ <div class="bars" id="bars" role="group" aria-label="Contributions in ring order"></div>
+ <div class="row13"><span id="value"></span><span id="estimate"></span></div>
+ <div class="slide13"><label for="power">Power <output id="powerVal"></output></label><input type="range" min="10" max="350" step="1" value="250" id="power"><button id="quarter">¼</button></div>
+ <div class="slide13"><label for="mix">Scale <var>q</var> <output id="mixVal"></output></label><input type="range" min="50" max="240" step="1" value="50" id="mix"><button id="pass">Smallest q</button></div>
+ </div>
+ <div id="comment" aria-live="polite"></div>
+ </div>
+ <figcaption><strong>Figure 1.</strong> Blue marks the fast sites, gold the slow ones. Select a bar to locate its vertex in orange, even behind a fold. Lower the power and move the scale to the right to slow the gold sites further. The family uses the rounded limiting shape and fields. Its tiny changes of shape are invisible here. The fixed disk mixes two motions. Ring four uses Euclidean gaps because its stars are incomplete. The purple segments and bars on the passing family mark the 39 forced sites from Theorem 6. Scores shown are numerical estimates.</figcaption>
+</figure>

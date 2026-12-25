@@ -130,3 +130,12 @@ seven/papers/p14/*.txt
 seven/papers/p14/*.md
 seven/papers/p14/*.json
 seven/papers/p14/*.npz
+seven/papers/p15/*.py
+seven/papers/p15/*.js
+seven/papers/p15/*.mjs
+seven/papers/p15/*.css
+seven/papers/p15/*.in
+seven/papers/p15/*.txt
+seven/papers/p15/*.md
+seven/papers/p15/*.json
+seven/papers/p15/*.npz
