@@ -1,10 +1,11 @@
 # still_short.py with an opponent: fit a short power-free rule on the corners so far, attack it from fresh corners, add what breaks it, repeat.
 # Two attackers: the random walks of still_fit.py, and constrained descents (SLSQP on all 45 coordinates). The second finds corners with edges folded almost shut and very fast neighbours, which the walks miss.
-#   python3 short_loop.py <s> <margin> <minutes> <seed> <workers> <out.npz> [edge|four|cols=4,5,...] [files.npz ...]
+#   python3 short_loop.py <s> <margin> <minutes> <seed> <workers> <out.npz> [edge|four|line|chain|cols=4,5,...] [files.npz ...]
+# `line`: edge terms linear in the fold. `chain`: those and the moves inside faces. Both split over the seven faces of the corner, so a corner is a walk of seven steps (OUTWARD.md).
 # <out.npz> is relative to $SEVEN_DATA or tmp/. FOLD (default 3.14159) is the sharpest fold allowed. If no rule has the margin, the margin is lowered by 0.7 and it goes on.
 import os,sys,time; os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
 import numpy as np, multiprocessing as mp
-a_=sys.argv[1:]; TOP=a_[0]; M=float(a_[1]); mins=float(a_[2]); FAIL=0; seed=int(a_[3]); nw=int(a_[4]); OUT=os.path.join(os.environ.get('SEVEN_DATA',os.path.dirname(os.path.abspath(__file__))+'/../../tmp'),a_[5]); os.makedirs(os.path.dirname(OUT),exist_ok=True); rest=a_[6:]; SETS=dict(edge='',four='1,6,7,14'); COL=['cols='+(SETS[r] or 'edge') if r in SETS else r for r in rest if r in SETS or r.startswith('cols=')]; FN=[r for r in rest if r not in SETS and not r.startswith('cols=')]
+a_=sys.argv[1:]; TOP=a_[0]; M=float(a_[1]); mins=float(a_[2]); FAIL=0; seed=int(a_[3]); nw=int(a_[4]); OUT=os.path.join(os.environ.get('SEVEN_DATA',os.path.dirname(os.path.abspath(__file__))+'/../../tmp'),a_[5]); os.makedirs(os.path.dirname(OUT),exist_ok=True); rest=a_[6:]; LIN=','.join(map(str,[0,1,2,3,4,5,6,8,10,12,14,16]+list(range(18,48)))); SETS=dict(edge='',four='1,6,7,14',line=LIN,chain=LIN+','+','.join(map(str,range(78,126)))); COL=['cols='+(SETS[r] or 'edge') if r in SETS else r for r in rest if r in SETS or r.startswith('cols=')]; FN=[r for r in rest if r not in SETS and not r.startswith('cols=')]
 sys.argv=['still_short.py',TOP,'0','x']
 import still_short as k; f=k.f
 nx=np.roll(np.arange(7),-1); NE=30

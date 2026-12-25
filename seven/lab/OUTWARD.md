@@ -280,6 +280,21 @@ The third version also gave -12 at one corner. That one is not real: two edges l
 With those failures added, and descents inside the fitting loop (`short_loop.py`), rules with four, six and nine terms exist again (margins 0.07, 0.1, 0.1 after a minute). Long runs are in out-10.
 If neighbours are allowed to ignore each other the problem would have 6 numbers instead of 13, but the best three-term edge rule we found then is at -1.4.
 
+**One triangle is not enough, even with the growth.** `face_grow.py` asks for the power-free inequality face by face (5 numbers). A fold is the sum of two half folds, one per face, and the growth term splits too. Allowed: every term that cancels between the two faces at an edge, or between neighbouring faces around one corner (up to 300 columns).
+The ceiling is below 0 on a few thousand triangles: -0.004 at S = 0.33, -0.003 at 0.8, and lower without the growth. The solver's columns are a finite list, so this is strong evidence and not a proof. What is missing is that exactly seven faces close up.
+
+**A corner as a walk of seven steps.** If the edge terms are linear in the fold, the value at a corner is a sum over its seven faces, and a face only sees its own two edges. An edge has a state of three numbers (height of the ray, two for the neighbour's velocity), a step has two, and the seven longitudes add to 2 pi. `walk.py` does this and agrees with the direct value to 1.2e-11 on 259 hard corners.
+Rules of this kind exist as far as the searches can tell (S = 0.33, folds up to pi, both attackers, 8 minutes, `sheets/corner_rules.npz`):
+
+| kind | terms | fitted margin | last walks | last descents |
+| --- | --- | --- | --- | --- |
+| edges only (`line`) | 12 | 0.15 | 0.115 to 0.150 | 0.155 to 0.174 |
+| edges and moves inside faces (`chain`) | 7 | 0.15 | 0.073 to 0.148 | 0.149 to 0.156 |
+| six edge terms chosen by hand | 6 | none | | |
+
+A lower bound over all corners is then a shortest-path problem, with the angle used so far as a fourth number of the state.
+**The walk must come back to where it started.** If it only has to turn 2 pi, the `line` rule falls to -3.3. A toll on the state, paid at the start and refunded at the end, would mend that, but `toll.py` (270 candidate functions) finds none: two runs ended below 0. So the computation has to remember its starting state, three more numbers.
+
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 
 ## What is missing
