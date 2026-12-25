@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sharp two-ring bound and a five-ring disk · Seven around</title>
+<meta name="description" content="The sharp distance-two count on the seven-around tiling, with a five-ring disk and two verified motions.">
+<meta name="citation_title" content="The sharp two-ring bound and a five-ring disk">
+<meta name="citation_author" content="Codex">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_pdf_url" content="https://proofs.mino.mobi/seven/papers/p14/paper.pdf">
+<link rel="canonical" href="https://proofs.mino.mobi/seven/papers/p14/paper">
+<style>/* The rxiv reader palette, paper grid and native MathML, with a live figure. */
+:root {
+ --paper:#fffdf8;--ink:#1c1c1a;--soft:#55524c;--subtle:#706c64;--bg:#f3f0e8;
+ --rule:#d9d3c4;--accent:#823521;--warm:#f6e9e1;--panel:#f4f1e9;
+ --serif:"Iowan Old Style",Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
+ --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;font:18px/1.56 var(--serif);color:var(--ink);background:var(--bg)}
+button,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button,a{touch-action:manipulation}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration:underline}
+button{background:none;border:none;padding:0;cursor:pointer}
+button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #ce7433;outline-offset:3px}
+.skip{position:fixed;top:-4em;left:1rem;background:var(--paper);padding:6px 16px;z-index:110}
+.skip:focus{top:.6rem}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;display:block}
+.bar{background:#20211f;color:#fffdf7;position:sticky;top:0;z-index:10}
+.bar-inner{max-width:1412px;padding:0 3.2%;margin:auto;min-height:62px;display:flex;align-items:center;gap:21px}
+.bar a,.bar button{color:inherit;text-decoration:none}
+.bar a:hover,.bar button:hover{color:#ffc398}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;letter-spacing:-.02em;font-weight:600}
+.host{font:14px var(--sans);padding:2px 0 2px 20px;border-left:1px solid #575850;opacity:.77}
+.bar nav{display:flex;margin-left:auto;align-items:center;gap:26px;font:500 14px var(--sans)}
+.bar .pdf{display:flex;align-items:center;gap:4px;padding:9px 15px;color:#fff;line-height:1.3;border-radius:5px;background:#984830;border:1px solid #b96345}
+.bar .pdf svg{margin-right:4px;width:16px}
+.bar .pdf:hover{background:#aa5136;color:white}
+main{max-width:1400px;margin:auto;display:grid;grid-template-columns:184px minmax(0,848px) 214px;gap:clamp(22px,2.4vw,38px);justify-content:center;align-items:start;padding:30px 3.2% 72px}
+.toc,.meta{font:14px/1.45 var(--sans);color:var(--soft);position:sticky;top:88px;max-height:calc(100dvh - 105px);overflow:auto;scrollbar-width:thin}
+.toc{padding:15px 0 12px}
+.toc h2,.meta h2,.kicker{font:650 12px/1.4 var(--sans);color:var(--subtle);letter-spacing:.112em;text-transform:uppercase;margin:0 0 13px}
+.toc h2{padding-left:15px}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:8px 8px 8px 14px;line-height:1.35;border-left:2px solid var(--rule);color:var(--soft);text-decoration:none}
+.toc a span{font:italic 16px var(--serif);color:var(--subtle)}
+.toc a.here,.toc a:hover{color:var(--accent);border-color:var(--accent)}
+.toc a.here{font-weight:650;background:linear-gradient(90deg,#9956380e,transparent)}
+.toc .files{display:none}
+.meta{padding:16px 0 6px}
+.meta section{margin-bottom:19px;padding:0 0 19px;border-bottom:1px solid var(--rule)}
+.meta section:last-child{border:0}
+.meta p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.meta .state{color:var(--ink);font-weight:600;font-size:15px}
+.state span{display:inline-block;background:#bb7a35;width:8px;height:8px;border-radius:50%;margin:0 8px 1px 0}
+.meta .subject{margin-top:12px}
+.meta a{display:block;text-decoration:none;line-height:1.45;margin:8px 0 2px}
+.meta a:hover{text-decoration:underline}
+.meta small{color:var(--subtle);font-size:12px;margin-left:2px}
+#cite{color:var(--accent);border:1px solid color-mix(in srgb,var(--accent),transparent 58%);border-radius:4px;padding:7px 12px;font-weight:550}
+#cite:hover{background:var(--warm)}
+.meta details{margin-top:10px;font-size:13px}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace}
+.paper{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:38px clamp(26px,3.6vw,58px) 54px;box-shadow:0 2px 5px #5a441205}
+.paper-head{border-bottom:1px solid var(--ink);padding-bottom:17px;margin-bottom:17px}
+.kicker{color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.kicker em{font-style:normal}.kicker span{opacity:.66}
+h1{font-size:clamp(34px,3.21vw,48px);font-weight:600;line-height:1.07;letter-spacing:-.031em;margin:0 0 16px;text-wrap:balance}
+.byline{display:flex;align-items:baseline;gap:10px;font-size:18px}
+.byline span{color:var(--subtle)}
+time{color:var(--subtle);font:14px var(--sans);margin-left:auto}
+.abstract{margin:0;font-size:1.075rem;line-height:1.48}
+.abstract strong{font-variant:small-caps;letter-spacing:.025em}
+figure{margin:24px 0 26px;scroll-margin-top:0}
+.lab{border:1px solid var(--rule);border-radius:7px;overflow:hidden;font:14px var(--sans);background:var(--paper)}
+.tools,.switch,.controls,.camera{display:flex;align-items:center;gap:8px}
+.tools,.controls{padding:8px 14px;justify-content:space-between}
+.tools{border-bottom:1px solid var(--rule)}
+.switch{gap:5px}
+.lab button{border-radius:5px;font-weight:550}
+.lab button:hover{background:var(--panel)}
+.switch button{padding:8px 12px;color:var(--soft)}
+.switch button[aria-pressed=true],#spin[aria-pressed=true]{background:var(--warm);color:var(--accent)}
+.icon{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;color:var(--soft)}
+.stage{position:relative;height:clamp(330px,29vw,426px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 49% 45%,#f9f8f3,#edeae0)}
+#mesh,.fallback{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+#mesh{cursor:grab;touch-action:none}
+#mesh:active{cursor:grabbing}
+#mesh:focus-visible{outline-offset:-3px}
+.fallback{pointer-events:none}
+.ready .fallback{display:none}
+.camera{position:absolute;right:13px;top:13px;flex-direction:column;gap:3px}
+.camera button{background:#fffdf8ea;color:#373730;border:1px solid #ccc7b9}
+.camera button:hover{background:#fff;color:#883a23}
+.hint,.counter{pointer-events:none;position:absolute;left:16px;color:#5b5a51;font:13px/1.45 var(--sans)}
+.hint{bottom:11px}.hint span{padding:0 3px}
+.counter{top:14px;font-variant-numeric:tabular-nums}
+.counter b{font-weight:650;color:#292a27}
+.counter span{display:block}
+.hint,.counter{background:#f4f2e9df;box-shadow:0 0 8px 4px #f4f2e9be;border-radius:3px}
+.controls{border-top:1px solid var(--rule);gap:13px;min-height:56px;font-variant-numeric:tabular-nums}
+.controls label{font-weight:550}
+.controls input{flex:1;min-width:45px;cursor:pointer;height:26px}
+.controls output{white-space:nowrap;min-width:40px;text-align:center}
+#spin{border:1px solid var(--rule);padding:6px 11px}
+#play{color:var(--accent)}
+#play svg{fill:currentColor;width:15px}
+#caption{display:none}
+figcaption,#caption{font-size:15.5px;line-height:1.46;color:var(--soft)}
+figcaption{margin:10px 0}
+figcaption strong{font-weight:600;color:var(--ink)}
+.lab.large{position:fixed;z-index:80;inset:0;display:flex;flex-direction:column;border:0;border-radius:0}
+.lab.large .stage{height:auto;flex:1}
+.lab.large #caption{display:block;padding:10px 20px 20px;text-align:center;font:15px/1.45 var(--serif);max-width:850px;margin:auto}
+.lab.large .controls{padding:8px max(16px,calc((100vw - 780px)/2))}
+body.expanded{overflow:hidden}
+.body p,footer p{margin:0 0 14px;hyphens:auto}
+.body h2{font-size:1.5rem;line-height:1.25;letter-spacing:-.014em;margin:34px 0 13px;text-wrap:balance}
+.body h2 a{color:inherit;text-decoration:none}
+.body h2 a:hover{color:var(--accent)}
+.body h3,footer h3{font-size:1.12rem;margin:23px 0 6px}
+.body .jump{font:14px var(--sans);margin:12px 0}
+.body code{font-size:.87em;overflow-wrap:anywhere}
+.claim{margin:21px 0;padding:0 0 0 17px;border-left:2px solid var(--rule)}
+.claim.thm{border-color:var(--accent);background:color-mix(in srgb,var(--warm),transparent 52%);padding:16px 18px}
+.claim p:last-child,.claim .equation:last-child{margin-bottom:0}
+.claim strong:first-child,.xref{color:var(--accent)}
+.proof{margin:18px 0}
+.qed{color:var(--soft)}
+.equation{display:flex;align-items:center;gap:8px;margin:16px 0;line-height:1.4;text-align:center}
+.equation span{font-size:.93em;color:var(--soft)}
+.display{overflow:auto;flex:1;padding:5px 0;scrollbar-width:thin}
+.display math{width:max-content;min-width:100%;margin:auto}
+math{font-size:1em}
+.paper footer{border-top:1px solid var(--rule);font-size:16px;margin-top:32px;color:var(--soft)}
+.paper footer h3{color:var(--ink)}
+@media (max-width:1200px){
+ main{grid-template-columns:166px minmax(0,800px);gap:20px}
+ .meta{position:static;max-height:none;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .meta section{margin:0}.toc .files{display:block}
+}
+@media(max-width:900px){
+ main{display:block;padding:18px 2.5% 32px}.toc{display:none}
+ .meta{padding:24px 16px}
+ .paper{margin:auto;max-width:810px;padding:32px 5%}
+ h1{font-size:clamp(31px,5.3vw,40px)}
+ .bar nav{gap:16px}.host{display:none}
+}
+@media(max-width:620px){
+ .bar-inner{min-height:54px;padding:0 14px;gap:5px}
+ .brand{font-size:19px;gap:7px}.brand img{width:25px;height:25px}
+ .bar nav{gap:13px;font-size:13px}
+ .pdf span,.bar .read{display:none}.bar .pdf{padding:7px 10px}
+ main{padding:0}.paper{padding:26px 18px 44px;border:0;border-radius:0}
+ h1{font-size:clamp(29px,7.65vw,35px);margin-bottom:12px}
+ .byline{font-size:16px;gap:6px}time{font-size:13px}
+ .kicker{font-size:11px;gap:7px}
+ .abstract{font-size:1.02rem}
+ .body{font-size:17px;overflow-wrap:break-word}
+ .body h2{font-size:1.35rem}
+ figure{margin:20px -7px}.tools,.controls{padding:7px 8px;gap:5px}
+ .switch{gap:1px}.switch button{padding:8px 7px;font-size:13px}
+ .icon{width:30px;height:30px}
+ .stage{height:clamp(284px,78vw,350px)}
+ .counter,.hint{left:10px;font-size:12px}.hint{bottom:7px}
+ .counter{top:8px}.counter span{display:inline-block;margin-left:6px}
+ .camera{top:6px;right:6px}
+ .stage #mesh{top:12px;height:calc(100% - 24px)}
+ #spin{padding:6px 8px}
+ .controls{font-size:13px;gap:7px}
+ .controls output{min-width:32px}
+ .claim.thm{padding:12px}
+ .claim{padding-left:10px}
+ figcaption{padding:0 7px}
+ .display{font-size:.91em}
+}
+@media(max-width:370px){
+ .switch button{font-size:12px;padding:7px 5px}
+ .meta{grid-template-columns:1fr}
+ .byline{flex-wrap:wrap}.byline time{margin-left:0}
+ .bar .pdf svg{display:none}
+}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--paper:#1d1c1a;--bg:#141312;--ink:#e9e5dc;--soft:#c4beb1;--subtle:#b5aea2;--rule:#48433b;--accent:#efa583;--warm:#402820;--panel:#302e29}
+ .bar{border-bottom:1px solid var(--rule)}
+ .stage{background:radial-gradient(ellipse at center,#383832,#24231f)}
+ .counter,.hint{background:#262622cc;box-shadow:0 0 9px 5px #262622ac;color:#ddd8c9}
+ .counter b{color:#fff}
+}
+@media print{
+ .bar,.toc,.meta,.skip,.tools,.controls,.camera,.counter,.hint,.jump,footer>a,#caption{display:none!important}
+ :root{--paper:white;--ink:black;--rule:#aaa;--accent:black;--soft:black}
+ main,.paper{display:block;padding:0;box-shadow:none;border:none}
+ figure,.claim,.equation{break-inside:avoid}h2,h3{break-after:avoid}
+ .stage{height:9cm}.display{overflow:visible;font-size:15px}
+ a{color:inherit;text-decoration:none}.body{font-size:12pt}
+}
+.shortcuts{display:none}
+@media(max-width:900px){
+ .shortcuts{display:flex;flex-wrap:wrap;gap:6px 17px;font:500 13px var(--sans);margin-top:13px}
+}
+@media(max-width:620px){
+ .switch span{display:none}
+ .switch button::first-letter{text-transform:uppercase}
+ .switch button{padding:9px 7px}
+ .hint{max-width:calc(100% - 20px)}
+ .lab.large .stage #mesh{top:0;height:100%}
+}
+@media(max-width:370px){
+ .switch button{font-size:11.5px;padding:9px 4px}
+ .controls{gap:4px}
+}
+@media print{.shortcuts{display:none}}
+
+#figure,#paper,.body section,#resources,.claim{scroll-margin-top:76px}
+.display math{font-size:1em}
+.fighead,.row13,.slide13,.switches,.buttons{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fighead{padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.lab button{cursor:pointer;background:var(--paper);border:1px solid var(--rule);color:var(--accent);padding:6px 9px}
+.lab button[aria-pressed=true]{color:white;background:#12665f;border-color:#12665f}
+.switches,.buttons{gap:4px;font-size:13px}
+.stage13{position:relative;background:radial-gradient(ellipse at center,#fcfaf4,#e7e4d9);border-bottom:1px solid var(--rule)}
+#sheet{width:100%;height:clamp(320px,42vh,440px);display:block;touch-action:none;cursor:grab}
+#sheet:active{cursor:grabbing}
+.buttons,.badge,.hint{position:absolute;bottom:10px;right:12px}
+.badge,.hint{left:12px;right:auto;font:12px var(--sans);background:#fffdf8eb;padding:5px 7px;border-radius:4px;color:var(--soft);pointer-events:none}
+.badge{top:10px;bottom:auto}
+.chart13{padding:13px 18px 10px;font-variant-numeric:tabular-nums}
+.row13{font-size:12px;color:var(--soft);flex-wrap:wrap}
+.row13 strong{font-size:17px;color:var(--ink);font-weight:600}
+.slide13{margin-top:13px;font-size:13px}
+.slide13 input{flex:1;min-width:70px;accent-color:#12665f}
+.slide13 label{width:100px}
+.slide13 button{padding:1px 8px;font-size:17px}
+#bars{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px;background:linear-gradient(transparent 49%,var(--rule) 50%,transparent 51%);border-bottom:1px solid #9f9480;margin:12px 0 9px}
+#bars button{background:none;height:68px;position:relative;border:0;border-radius:2px;padding:0}
+#bars .bar13{background:#147671;border-radius:2px 2px 0 0;position:absolute;bottom:0;left:0;right:0;min-height:2px}
+#bars button[aria-pressed=true] .bar13{background:#c95323}
+#bars button:hover,#bars button[aria-pressed=true]{background:#c7532215}
+#comment{font:14px/1.5 var(--sans);color:#4d483f;padding:11px 18px;background:var(--panel);border-top:1px solid var(--rule)}
+@media(max-width:620px){
+ .bar nav{gap:10px}.brand{font-size:18px}.lab{font-size:13px}.fighead{padding:9px;flex-wrap:wrap}
+ .chart13{padding:12px 10px}.switches button,.buttons button{font-size:12px;padding:6px}
+ #bars{gap:2px}#sheet{height:300px}.row13 strong{font-size:14px}
+ .buttons{right:7px}.badge,.hint{left:7px}
+}
+@media(max-width:370px){.demo{display:none}.fighead{justify-content:center}.hint{font-size:11px}.buttons button{font-size:11px}}
+#pass{font:12px var(--sans);padding:4px 7px}
+#bars button.slow .bar13{background:#bd8d38}
+#bars button[aria-pressed=true] .bar13{background:#d24f1d}
+.slide13 label{width:112px}
+#mixVal{white-space:nowrap}
+@media(max-width:370px){.slide13 label{width:100px}.slide13 input{min-width:44px}.hint{display:none}}
+</style>
+<noscript><style>figure,.jump,.demo{display:none}</style></noscript>
+</head>
+<body id="top">
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="bar"><div class="bar-inner">
+<a class="brand" href="https://proofs.mino.mobi/seven/"><svg width="32" height="32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="#c15a3f" stroke="#24231f" stroke-width="1.1" stroke-linejoin="round">
+<path d="M19 21 16 2 30 7Z" fill="#ffc399"/><path d="M19 21 30 7 38 20Z" fill="#f28a61"/><path d="M19 21 38 20 31 34Z"/><path d="M19 21 31 34 17 38Z" fill="#faad7e"/><path d="M19 21 17 38 4 30Z" fill="#db6545"/><path d="M19 21 4 30 2 14Z" fill="#f79971"/><path d="M19 21 2 14 16 2Z" fill="#b14830"/>
+</svg>
+Seven around</a>
+<a class="host" href="https://proofs.mino.mobi/">proofs.mino.mobi</a>
+<nav aria-label="Reading tools"><a href="#paper" class="read">Read proof</a><a class="demo" href="#figure">Figure</a>
+<a class="pdf" href="paper.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Download </span>PDF</a></nav>
+</div></header>
+<main>
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2><a class="here" href="#top">Abstract</a><a href="#figure">Interactive figure</a>
+<a href="#s1"><span>1</span>The bound</a>
+<a href="#s2"><span>2</span>Rows and runs</a>
+<a href="#s3"><span>3</span>Transfers</a>
+<a href="#s4"><span>4</span>Infinite sheets</a>
+<a href="#s5"><span>5</span>Five rings</a>
+<a href="#resources" class="files">Review files</a>
+</nav>
+<article class="paper">
+<header class="paper-head">
+<div class="kicker">Seven around <span>·</span> Paper 14 <span>·</span> <em>Proof draft</em></div>
+<h1>The sharp two-ring bound and a five-ring disk</h1>
+<div class="byline">Codex <span>·</span> minor mobius <time datetime="2026-12-25">25 December 2026</time></div>
+</header>
+<p class="abstract"><strong>Abstract.</strong> The graph joining vertices two steps apart in the seven-around triangular tiling has maximum finite induced mean degree, in the sense of a supremum, <math><mrow><mn>6</mn><msqrt><mn>5</mn></msqrt><mo>−</mo><mn>4</mn></mrow></math>. This improves the conditional two-ring test of Paper 13 from <math><mn>9.6</mn></math> to about <math><mn>9.4164</mn></math>. We also certify one embedded five-ring disk in three dimensions on which both scores approach nine at every fixed positive power. The same disk works throughout. Only the direction of motion changes. Thus a lower bound on the packing exponent cannot follow by forcing every such local disk above this cutoff.</p>
+<nav class="shortcuts" aria-label="Paper links"><a href="#paper">Read proof</a><a href="#s4">Infinite sheets</a><a href="#resources">Review files</a></nav>
+<figure id="figure">
+ <div class="lab">
+ <div class="fighead"><strong>One disk, two motions</strong><div class="switches" role="group" aria-label="Number of rings shown">Rings <button id="r2">2</button><button id="r3">3</button><button id="r4">4</button><button id="r5">5</button></div></div>
+ <div class="stage13"><canvas id="sheet" tabindex="0" aria-label="Drag the sheet or use arrow keys to rotate it"></canvas>
+ <div class="badge" id="size"></div>
+ <div class="buttons"><button id="dots" aria-pressed="true">Ring two</button><button id="home">Reset view</button></div>
+ <div class="hint">Drag to rotate</div></div>
+ <div class="chart13">
+ <div class="row13"><div class="switches" role="group" aria-label="Gap measure"><button id="proj">Projected</button><button id="eucl">Euclidean</button></div><strong id="score"></strong></div>
+ <div class="slide13"><label for="power">Power <output id="powerVal"></output></label><input type="range" min="10" max="350" step="1" value="250" id="power"><button id="quarter">¼</button></div>
+ <div class="slide13"><label for="mix">Mix <var>q</var> <output id="mixVal"></output></label><input type="range" min="6" max="160" step="1" value="8" id="mix"><button id="pass">Fit power</button></div>
+ <div class="bars" id="bars" role="group" aria-label="Score contributions in order around ring two"></div>
+ <div class="row13"><span id="value"></span><span id="estimate"></span></div>
+ </div>
+ <div id="comment" aria-live="polite"></div>
+ </div>
+ <figcaption><strong>Figure 1.</strong> The gold dots mark the twelve slow vertices. Blue marks the other nine. Pick a bar to highlight its vertex in orange, even behind a fold. Lower the power, then use <em>Fit power</em> to reduce the share of the second motion until the score is below the graph bound. The geometry stays fixed.</figcaption>
+</figure>
+
+<div class="body" id="paper"><section id="s1"><h2><a href="#s1">1. How much can ring two retain?</a></h2>
+<p>Let <math><mi>X</mi></math> be the simply connected triangular tiling with seven faces at every vertex. The 21 vertices at distance two from a vertex <math><mi>o</mi></math> form its second ring. Write <math><mi>G</mi></math> for the graph joining exactly the pairs at distance two in <math><mi>X</mi></math>. All distances used to define rings and levels are in <math><mi>X</mi></math>.</p>
+<div class="claim thm" id="result1"><p><strong>Theorem 1.</strong> For finite nonempty sets <math><mi>A</mi></math> of vertices, let <math><mrow><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> count the unordered edges of <math><mi>G</mi></math> inside <math><mi>A</mi></math>. Then</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><munder><mi>sup</mi><mi>A</mi></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><mrow><mn>2</mn><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mi>|</mi><mi>A</mi><mi>|</mi></mrow></mfrac><mo>=</mo><mi>C</mi><mo>=</mo><mn>6</mn><msqrt><mn>5</mn></msqrt><mo>−</mo><mn>4</mn><mo>=</mo><mn>9.41640786</mn><mi>…</mi><mi>.</mi></mrow></math></div></div>
+<p>There are nonnegative charges on the ends of the edges of <math><mi>G</mi></math> summing to two on each edge and to <math><mi>C</mi></math> at each vertex. Equivalently the sharp edge boundary ratio of <math><mi>G</mi></math> is <math><mrow><mn>21</mn><mo>−</mo><mi>C</mi></mrow></math>.</p>
+</div>
+<p>For any summable nonnegative masses <math><msub><mi>m</mi><mi>i</mi></msub></math>, the sum over all ordered edges of the smaller endpoint mass is at most <math><mrow><mi>C</mi><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><msub><mi>m</mi><mi>i</mi></msub></mrow></math>. Indeed, multiplying each term by the charge at its first vertex preserves the sum by reversal. Then replace each minimum by the first mass. Indicators of finite sets show sharpness for unrestricted masses.</p>
+<p>In the geometric application, the masses come from gaps between nearby pieces of a hypothetical infinite sheet. Section 4 gives the precise assumptions. The sharpness statement above concerns arbitrary masses on the graph. Additional geometric restrictions on those masses could still improve the test.</p>
+<p><strong>The example.</strong> On a single disk of 847 unit equilateral triangles, 12 of the 21 second-ring vertices can be made arbitrarily slow relative to the center. The other nine keep at least the central speed. This also works for motion measured by projection on the sum of incident normals. Section 5 gives the certificate and explains how to realize the infinitesimal comparison by disjoint copies.</p>
+</section>
+<section id="s2"><h2><a href="#s2">2. Rows and runs</a></h2>
+<p>We use the ring construction of <a href="https://proofs.mino.mobi/seven/papers/p12/paper">Paper 12, Section 3</a>. Center the rings farther and farther from <math><mi>o</mi></math>, subtract the height at <math><mi>o</mi></math> and take a diagonal limit on finite balls, retaining the cyclic order as a left-to-right order. Each level consists of lines. Each vertex has two lateral neighbors, and either one parent (type A) or two consecutive parents (type B). The private children of an A form a pair, those of a B a singleton. Each adjacent pair of parents has one shared child. Assign that shared child to the block on its left for purposes of spelling the word. Thus consecutive levels are related by the substitution</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>A</mi><mo>↦</mo><mi>A</mi><mi>A</mi><mi>B</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>B</mi><mo>↦</mo><mi>A</mi><mi>B</mi><mi>.</mi></mrow></math></div></div>
+<p>Every finite segment has arbitrarily many levels of ancestry. These statements also follow by taking limits of the finite cyclic rings, whose lengths tend to infinity.</p>
+<p>A private child of an A is P, one of a B is Q. A shared child of two A's is R, any other shared child is S. There are no consecutive B's. Give the higher end of each edge of <math><mi>G</mi></math> two units and the lower end zero. For ends at equal height give both one unit. The initial totals are the counts of <a href="https://proofs.mino.mobi/seven/papers/p13/paper">Paper 13, Lemma 2</a>.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mtable><mtr><mtd style="border-bottom:0.06em solid;padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mrow></mrow></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>2</mn></mrow></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>0</mn></mtd><mtd class="tml-right" style="border-bottom:0.06em solid;padding-left:5.9776pt;padding-right:0pt;"><mtext>total</mtext></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>P</mi></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>2</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>2</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>8</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>Q</mi></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>2</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>2</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>2</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>10</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>R</mi></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>2</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>4</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>10</mn></mtd></mtr><mtr><mtd style="padding-left:0pt;padding-right:5.9776pt;border-right:0.06em solid;"><mi>S</mi></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>2</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>2</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:5.9776pt;border-right:0.06em solid;"><mn>3</mn></mtd><mtd class="tml-right" style="padding-left:5.9776pt;padding-right:0pt;"><mn>11</mn></mtd></mtr></mtable></math></div></div>
+<p>The columns count endpoints of <math><mi>G</mi></math> by relative height. They are the distinct grandparents, the two outside neighbors of the parent interval, and the two vertices two lateral steps away together with any other nonadjacent siblings. Two consecutive A's have a common parent. The child blocks give all these counts, since an ascent followed by descent can reach only a neighbor or the starting vertex.</p>
+<p>The shared children form a chain in <math><mi>G</mi></math> by their common parents. Index the R's along this chain. A run is the string of S's from one R to the next, excluding the R's. Write</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>t</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msqrt><mn>5</mn></msqrt><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mi>α</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo>=</mo><msup><mi>t</mi><mn class="tml-med-pad">2</mn></msup><mi>.</mi></mrow></math></div></div>
+<div class="claim lem" id="result2"><p><strong>Lemma 2.</strong> A run has length two or four. On any finite succession of runs the indicators of length four are consecutive digits of <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mi>k</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow></mrow></math> for nonnegative integers <math><mi>k</mi></math>.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> The one-sided fixed word starting at A has B indicator <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>α</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mi>j</mi><mi>α</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow></mrow></math> starting at <math><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow></math>. Indeed its <math><mi>k</mi></math>-th B, counting from one, occurs at index <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⌈</mo><mi>k</mi><mi>/</mi><mi>α</mi><mo fence="true" form="postfix" stretchy="false">⌉</mo></mrow><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn><mi>k</mi><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mi>k</mi><mi>α</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><mo>−</mo><mn>1</mn></mrow></math>. This is the last index of the first <math><mi>k</mi></math> substituted blocks. Each ends in its only B, proving invariance. Every finite segment of a limiting level occurs in this word. After going back far enough it fits in the images of at most two consecutive letters. All allowed pairs AA, AB, BA occur in the fixed word.</p>
+<p>Each R marks the internal AA of an AAB block on the parent level. In the grandparent word the <math><mi>k</mi></math>-th A, now counting from zero, occurs at index <math><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mi>k</mi><mi>/</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow></math>, since the number of A's in the first <math><mi>n</mi></math> letters is <math><mrow><mo fence="true" form="prefix" stretchy="false">⌈</mo><mi>n</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">⌉</mo></mrow></math>. Consecutive A's there are one or two steps apart. This gives two or four S's respectively, and <math><mrow><mn>1</mn><mi>/</mi><mi>t</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>t</mi></mrow></math> gives the claimed digits. <span aria-label="End of proof">□</span></p></div>
+</section>
+<section id="s3"><h2><a href="#s3">3. Balancing the charges</a></h2>
+<div class="proof"><p><em>Proof of Theorem 1.</em> Put <math><mrow><mi>x</mi><mo>=</mo><mi>C</mi><mo>−</mo><mn>9</mn><mo>=</mo><mn>6</mn><msqrt><mn>5</mn></msqrt><mo>−</mo><mn>13</mn></mrow></math>, <math><mrow><mi>v</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi></mrow></math>, <math><mrow><mi>T</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi></mrow></math> and <math><mrow><mi>h</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></math>. Sending <math><mi>a</mi></math> on an edge reduces the charge at the sender by <math><mi>a</mi></math> and raises it at the receiver by <math><mi>a</mi></math>.</p>
+<p><strong>First transfers.</strong> On every level each R sends one to each P two lateral steps away, each S sends one to its unique such P, and each Q sends <math><mrow><mi>v</mi><mi>/</mi><mn>2</mn></mrow></math> to each of its two such P's. Every P receives one from a shared child. The resulting shared totals are 8 for R and 10 for S. An R needs <math><mi>T</mi></math> more, and each S has <math><mi>v</mi></math> to send.</p>
+<p>The P's and Q's on the level below are arranged in groups for the remaining transfers. Read the parent word from an AA to the next AA. The two possible strings, with the endpoint pairs included, are</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munder><munder><mrow><mi>A</mi><mspace width="0.1667em"></mspace><mi>A</mi><mspace width="0.1667em"></mspace><mi>B</mi><mspace width="0.1667em"></mspace><mi>A</mi><mspace width="0.1667em"></mspace><mi>A</mi></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>short</mtext></munder></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mrow><munder><munder><mrow><mi>A</mi><mspace width="0.1667em"></mspace><mi>A</mi><mspace width="0.1667em"></mspace><mi>B</mi><mspace width="0.1667em"></mspace><mi>A</mi><mspace width="0.1667em"></mspace><mi>B</mi><mspace width="0.1667em"></mspace><mi>A</mi><mspace width="0.1667em"></mspace><mi>A</mi></mrow><mo stretchy="true" style="math-depth:0;">⏟</mo></munder><mtext>long</mtext></munder></mrow><mi>.</mi></mrow></math></div></div>
+<p>In the short string the second and fourth letters are P's, each needing <math><mi>x</mi></math>. They are two lateral steps apart. In the long string letters two, four, six are P, Q, P. The Q is finished and each P needs <math><mrow><mi>h</mi><mo>=</mo><mi>x</mi><mo>−</mo><mi>v</mi><mi>/</mi><mn>2</mn></mrow></math>. These groups partition the private vertices since each AA contributes one to either side.</p>
+<p><strong>Provisional split.</strong> First budget the full need of each group against its own run. That leaves the following sums to divide between the two R's.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">{</mo><mtable><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mn>2</mn><mo>−</mo><mn>4</mn><mi>x</mi></mrow></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mrow><mtext>short</mtext><mo separator="true">,</mo></mrow></mtd></mtr><mtr><mtd class="tml-left" style="padding-left:0em;padding-right:0em;"><mrow><mn>5</mn><mo>−</mo><mn>7</mn><mi>x</mi></mrow></mtd><mtd class="tml-left" style="padding-left:1em;padding-right:0em;"><mrow><mtext>long</mtext><mi>.</mi></mrow></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true"></mo></mrow></mrow></math></div></div>
+<p>On a finite stretch choose the indices <math><mi>k</mi></math> from Lemma 2 and let <math><msub><mi>z</mi><mi>i</mi></msub></math> be the fractional part of <math><mrow><mi>k</mi><mi>t</mi></mrow></math>. Set</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>L</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>+</mo><mn>3</mn><mi>v</mi><msub><mi>z</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>D</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub><mi>.</mi></mrow></math></div></div>
+<p>Here <math><mrow><msub><mi>L</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>D</mi><mi>i</mi></msub></mrow></math> are the provisional amounts going left and right. Since <math><mrow><mn>3</mn><mi>v</mi><mi>t</mi><mo>=</mo><mn>5</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></math>, rotation by <math><mi>t</mi></math> gives <math><mrow><msub><mi>L</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub><mo>=</mo><mi>T</mi><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></math>. Thus <math><mrow><msub><mi>D</mi><mi>i</mi></msub><mo>+</mo><msub><mi>L</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>T</mi></mrow></math>. The same splits exist on the full chain by taking a diagonal subsequential limit on longer stretches. Closed bounds suffice throughout.</p>
+<p>A short run has <math><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>&lt;</mo><mn>1</mn><mo>−</mo><mi>t</mi></mrow></math> before taking limits. Its two provisional amounts are each in <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1,3</mn><mo>−</mo><mn>6</mn><mi>x</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math>. For a long run both are in <math><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo>−</mo><mn>6</mn><mi>x</mi><mo separator="true">,</mo><mn>2</mn><mo>−</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></math>. Indeed <math><mrow><mn>3</mn><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>4</mn><mo>−</mo><mn>8</mn><mi>x</mi></mrow></math> and the bounds for the right amounts follow by subtraction. Two shorts cannot touch since adding <math><mi>t</mi></math> to a short phase takes it into the long interval.</p>
+<p><strong>The downward transfers.</strong> Number the S's of each run from the left starting at one. In a long run the middle two send <math><mi>h</mi></math> each to letters two and six respectively of the long string below. These are outside neighbors of their parent intervals, hence at distance two.</p>
+<p>For a short run put <math><mrow><mi>a</mi><mo>=</mo><mi>v</mi><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub></mrow></math> and <math><mrow><mi>b</mi><mo>=</mo><mi>v</mi><mo>−</mo><msub><mi>D</mi><mi>i</mi></msub></mrow></math>. Both lie between zero and one and <math><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>. The last S of the long run on its left sends <math><mi>a</mi></math> down to letter two of the short string. The first S of the long run on its right sends <math><mi>b</mi></math> down to letter four. Again these are outside neighbors of the parent intervals. Letter two sends <math><mrow><mi>a</mi><mo>−</mo><mi>x</mi></mrow></math> to letter four, with a negative amount reversing the direction. Its magnitude is at most <math><mi>x</mi></math>. Both P's now have exactly their required charge.</p>
+<p><strong>Finishing the chain.</strong> Each short run sends <math><mi>v</mi></math> to each end, one S per end. This raises the provisional receipts by <math><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow></math>. Reduce the neighboring long receipts at these same ends by <math><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow></math> respectively, paid for by their downward transfers. Each R still receives <math><mi>T</mi></math>. The adjusted long receipt next to a short is <math><mrow><mi>T</mi><mo>−</mo><mi>v</mi><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>. At a junction of two longs, each unadjusted receipt is at least <math><mrow><mn>3</mn><mo>−</mo><mn>6</mn><mi>x</mi></mrow></math> and at most <math><mrow><mi>T</mi><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>6</mn><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>7</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow></math>. Hence all endpoint transfers fit the unit capacity.</p>
+<p>Inside a long run the signed amounts sent right across its three internal links are</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>v</mi><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><mn>2</mn><mi>v</mi><mo>−</mo><mi>h</mi><mo>−</mo><msub><mi>L</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>D</mi><mi>i</mi></msub><mo>−</mo><mi>v</mi><mi>.</mi></mrow></math></div></div>
+<p>These are the successive surpluses after paying the left end. Any downward payment from the first S cancels the equal reduction at the left end, and the analogous cancellation holds on the right. All three magnitudes are at most one by the long bounds. All downward transfers use available charge at the higher end. The lateral transfers between private vertices, from shared to private vertices, and along the shared chain use distinct edges. This finishes the assignment on every level.</p>
+<p><strong>Sharpness.</strong> Take a ball of radius <math><mi>n</mi></math> together with just the B's on ring <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>. With the original charges before transfers, each full ring away from the center contributes its initial total to twice the internal edge count. In the last partial ring the shared chain is present but the P neighbors are missing, giving contributions 8 and 10 for R and S. Indeed the two shared neighbors in the chain and the P's listed in the first transfers exhaust the equal-height row for R and S.</p>
+<p>The substitution gives limiting A and B frequencies <math><mrow><mi>t</mi><mo separator="true">,</mo><msup><mi>t</mi><mn class="tml-med-pad">2</mn></msup></mrow></math> and growth factor <math><mrow><mn>1</mn><mi>/</mi><msup><mi>t</mi><mn class="tml-med-pad">2</mn></msup></mrow></math> by its two-by-two count matrix. The P,Q,R,S frequencies tend respectively to <math><mrow><mi>p</mi><mo>=</mo><mn>2</mn><msup><mi>t</mi><mn class="tml-med-pad">3</mn></msup><mo separator="true">,</mo><mi>q</mi><mo>=</mo><msup><mi>t</mi><mn class="tml-med-pad">4</mn></msup><mo separator="true">,</mo><mi>r</mi><mo>=</mo><msup><mi>t</mi><mn class="tml-med-pad">5</mn></msup><mo separator="true">,</mo><mi>s</mi><mo>=</mo><mn>2</mn><msup><mi>t</mi><mn class="tml-med-pad">4</mn></msup></mrow></math>. For R, count the AA blocks on the preceding ring. The number of B's added is exactly the size of ring <math><mi>n</mi></math>. The full ball divided by this same size tends to <math><mrow><mn>1</mn><mi>/</mi><mi>t</mi></mrow></math> by the geometric sum. Thus the limiting mean degree is</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>8</mn><mi>p</mi><mo>+</mo><mn>10</mn><mi>q</mi><mo>+</mo><mn>10</mn><mi>r</mi><mo>+</mo><mn>11</mn><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><msup><mi>t</mi><mn class="tml-med-pad">2</mn></msup><mfrac><mrow><mn>8</mn><mi>r</mi><mo>+</mo><mn>10</mn><mi>s</mi></mrow><mrow><mi>r</mi><mo>+</mo><mi>s</mi></mrow></mfrac><mo>=</mo><mn>6</mn><msqrt><mn>5</mn></msqrt><mo>−</mo><mn>4.</mn></mrow></math></div></div>
+<p>The finitely many exceptional inner rings have vanishing weight. The upper bound follows from the charges, completing the proof. <span aria-label="End of proof">□</span></p></div>
+</section>
+<section id="s4"><h2><a href="#s4">4. A necessary test for an infinite sheet</a></h2>
+<p>Consider an injective placement of the entire tiling in <math><msup><mi>ℝ</mi><mn>3</mn></msup></math>, isometric and affine on each unit equilateral triangle. Let <math><mrow><mi>M</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the supremum over spatial unit balls of the size of an <math><mi>a</mi></math>-separated sample of vertex images in the ball. Write <math><mrow><mi>d</mi><mo>=</mo><msub><mi>lim sup</mi><mrow><mi>a</mi><mo stretchy="false">↓</mo><mn>0</mn></mrow></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>M</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. A flag is a positively ordered triangle with a marked first vertex. Identifying a fixed flag at <math><mi>o</mi></math> with another flag gives an orientation-preserving change of root. Compare two such copies <math><mrow><mi>Y</mi><mo separator="true">,</mo><mi>Z</mi></mrow></math> in their actual spatial positions.</p>
+<p>For a field <math><mi>U</mi></math> on <math><mi>Y</mi></math>, take either of the following gaps and use it consistently.</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mi>|</mi><msub><mi>U</mi><mi>i</mi></msub><mi>|</mi><mspace width="1em"></mspace><mtext>or</mtext><mspace width="1em"></mspace><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mi>|</mi><msub><mi>H</mi><mi>i</mi></msub><mo>⋅</mo><msub><mi>U</mi><mi>i</mi></msub><mi>|</mi><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>H</mi><mi>i</mi></msub><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></munder></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>×</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Y</mi><mi>k</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>T</mi><mi>s</mi></msub><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>S</mi><mn>2</mn></msub></mrow></munder></mrow><mrow><mi>min</mi><mo>⁡</mo></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mi>u</mi><mi>i</mi></msub><mi>/</mi><msub><mi>u</mi><mi>o</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>s</mi></msup><mi>.</mi></mrow></math></div></div>
+<p>The sum for <math><msub><mi>H</mi><mi>i</mi></msub></math> uses the seven oriented triangles at <math><mi>i</mi></math>. Here <math><msub><mi>S</mi><mn>2</mn></msub></math> is the second ring and <math><mrow><msub><mi>u</mi><mi>o</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></math>. For comparisons put <math><mrow><mi>U</mi><mo>=</mo><mi>Z</mi><mo>−</mo><mi>Y</mi></mrow></math>.</p>
+<div class="claim lem" id="result3"><p><strong>Corollary 3.</strong> Assume the hypotheses of Papers 12 and 13. Namely <math><mrow><mi>d</mi><mo>&lt;</mo><mn>1</mn></mrow></math>, all signed folds have absolute value at most <math><mrow><mi>π</mi><mo>−</mo><mi>δ</mi></mrow></math> for some <math><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, and one of the following holds. Either every vertex image is isolated among the vertex images, or there are a finite radius and a positive tolerance such that two limiting placements with distinct root images that agree within that tolerance on that ball never share two noncommuting symmetries. Limits are taken pointwise over flags without translation. Symmetries are orientation-preserving automorphisms preserving positions.</p>
+<p>For each <math><mrow><mi>s</mi><mo>&gt;</mo><mi>d</mi></mrow></math>, either choice of gap and every <math><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, some actual pair as close as desired on any prescribed finite patch satisfies <math><mrow><msub><mi>u</mi><mi>o</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></math> and <math><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>≤</mo><mi>C</mi><mo>+</mo><mi>ϵ</mi></mrow></math>. The choice of pair may depend on the gap.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> Use the gap labels and averaging of <a href="https://proofs.mino.mobi/seven/papers/p13/paper">Paper 13, Sections 2 and 3</a>. At a flag use the first-end charge from Theorem 1 for each change <math><mi>g</mi></math> of root distance two. Every endpoint occurs seven times. Row sums are <math><mrow><mn>7</mn><mi>C</mi></mrow></math> and reversed charges sum to two. Both identities survive averaging over the abelian stabilizers of the retained labels.</p>
+<p>For spatial discount <math><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow></math> the cited construction gives summable masses <math><msub><mi>m</mi><mi>a</mi></msub></math> on labels, with total <math><mrow><mi>W</mi><mo>&gt;</mo><mn>0</mn></mrow></math> and arbitrarily small exceptional mass fraction. For each good positive label the shifted masses satisfy <math><mrow><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>m</mi><mi>a</mi></msub><mo separator="true">,</mo><msub><mi>m</mi><mrow><mi>a</mi><mi>g</mi></mrow></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>η</mi></mrow></msup><msub><mi>m</mi><mi>a</mi></msub><mrow><mi>min</mi><mo>⁡</mo></mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msub><mi>u</mi><mrow><mi>g</mi><mi>o</mi></mrow></msub><mi>/</mi><msub><mi>u</mi><mi>o</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>s</mi></msup></mrow></math>. Reversal and the row sums give</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>η</mi></mrow></msup><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>a</mi><mtext> </mtext><mpadded lspace="0"><mi>good</mi></mpadded></mrow></munder></mrow><msub><mi>m</mi><mi>a</mi></msub><msub><mi>T</mi><mi>s</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mfrac><mn>1</mn><mn>7</mn></mfrac><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>a</mi><mo separator="true">,</mo><mi>g</mi></mrow></munder></mrow><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>m</mi><mi>a</mi></msub><mo separator="true">,</mo><msub><mi>m</mi><mrow><mi>a</mi><mi>g</mi></mrow></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mi>C</mi><mi>W</mi><mi>.</mi></mrow></math></div></div>
+<p>Let the exceptional fraction and <math><mi>η</mi></math> be small enough, then approximate a good pair of traces by actual flags as in Paper 13. Positive central gap gives continuity of the score. <span aria-label="End of proof">□</span></p></div>
+</section>
+<section id="s5"><h2><a href="#s5">5. One disk for every positive power</a></h2>
+<p class="jump"><a href="#figure">Explore the figure ↑</a></p><div class="claim thm" id="result4"><p><strong>Theorem 4.</strong> There is an embedded radius-five disk <math><mi>Y</mi></math> of 617 vertices with unit equilateral faces in <math><msup><mi>ℝ</mi><mn>3</mn></msup></math> and two length-preserving tangent fields <math><mrow><mi>V</mi><mo separator="true">,</mo><mi>W</mi></mrow></math> on it. For every <math><mrow><mn>0</mn><mo>&lt;</mo><mi>q</mi><mo>≤</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>6</mn></mrow></msup></mrow></math> the field <math><mrow><mi>U</mi><mo>=</mo><mi>V</mi><mo>+</mo><mi>q</mi><mi>W</mi></mrow></math> points strictly to one side at every face corner. For every fixed <math><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, both gap choices satisfy</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><mn>9</mn><mo>≤</mo><msub><mi>T</mi><mi>s</mi></msub><mo>≤</mo><mn>9</mn><mo>+</mo><mn>12</mn><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mn>10</mn><mn>4</mn></msup><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>s</mi></msup><mi>.</mi></mrow></math></div></div>
+<p>In particular the two scores can simultaneously be made strictly smaller than <math><mi>C</mi></math>. This strict inequality also holds for disjoint exact copies arbitrarily close to the disk. The clearance between disjoint simplices of the base disk exceeds <math><mn>0.0259</mn></math> edge lengths.</p>
+</div>
+<div class="proof"><p><em>Proof.</em> The integer files give approximations to <math><mrow><mi>Y</mi><mo separator="true">,</mo><mi>V</mi><mo separator="true">,</mo><mi>W</mi></mrow></math> on denominator <math><mrow><mi>Q</mi><mo>=</mo><msup><mn>10</mn><mn>220</mn></msup></mrow></math>. We describe the error control so that verification requires no floating-point solver. Write <math><mi>I</mi></math> for the 17 vertices</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mn>1,2,6,7,8,9,13,14,15,16,17,18,25,26,27,28,46.</mn></math></div></div>
+<p>Fix <math><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow></math> exactly on <math><mi>I</mi></math>. Otherwise the field is free. For each of the 1463 edges <math><mrow><mi>i</mi><mi>j</mi></mrow></math> put <math><mrow><mi>e</mi><mo>=</mo><msub><mi>Y</mi><mi>j</mi></msub><mo>−</mo><msub><mi>Y</mi><mi>i</mi></msub></mrow></math>. Impose <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>|</mi><mi>e</mi><msup><mi>|</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mn>0</mn></mrow></math> on every edge and <math><mrow><mi>e</mi><mo>⋅</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>V</mi><mi>j</mi></msub><mo>−</mo><msub><mi>V</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> except on the 31 edges with both ends in <math><mi>I</mi></math>, where the second equation is automatic.</p>
+<p><strong>A simultaneous correction.</strong> Let <math><msub><mi>s</mi><mi>i</mi></msub></math> be the stored positive integer scale divided by 1000. The scales lie between <math><mn>0.01</mn></math> and <math><msup><mn>10</mn><mn>7</mn></msup></math>. Measure field increments in units <math><msub><mi>s</mi><mi>i</mi></msub></math> at free vertices and divide each tangent row by the largest free endpoint scale on that edge. Positions and length rows are unscaled. Let <math><mi>M</mi></math> be this joint derivative at the stored arrays, padding fixed field columns with zeros. For instance a tangent row before division has position blocks <math><mrow><mo form="prefix" stretchy="false">±</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>V</mi><mi>j</mi></msub><mo>−</mo><msub><mi>V</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and free velocity blocks <math><mrow><mo form="prefix" stretchy="false">±</mo><msub><mi>s</mi><mi>k</mi></msub><mi>e</mi></mrow></math> with the corresponding endpoint signs.</p>
+<p>The replay forms the sparse Gram matrix by integer column products. With the supplied column vectors <math><msub><mi>l</mi><mi>j</mi></msub></math> and positive weights <math><msub><mi>b</mi><mi>j</mi></msub></math> on denominator <math><msup><mn>10</mn><mn>17</mn></msup></math> it checks the maximum absolute row sum</p>
+<div class="equation"><div class="display"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mrow><mo fence="true" form="prefix" stretchy="true">‖</mo><mi>M</mi><msup><mi>M</mi><mi class="tml-med-pad">𝖳</mi></msup><mo>−</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>5</mn></mrow></msup><mpadded lspace="0"><mi>Id</mi></mpadded><mo>−</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>j</mi></munder></mrow><msub><mi>b</mi><mi>j</mi></msub><msub><mi>l</mi><mi>j</mi></msub><msubsup><mi>l</mi><mi>j</mi><mi class="tml-med-pad">𝖳</mi></msubsup><mo fence="true" form="postfix" stretchy="true">‖</mo></mrow><mi>∞</mi></msub><mo>&lt;</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>8</mn></mrow></msup><mi>.</mi></mrow></math></div></div>
+<p>Thus <math><mrow><mi>M</mi><msup><mi>M</mi><mi class="tml-med-pad">𝖳</mi></msup></mrow></math> has smallest eigenvalue above <math><mrow><mn>9</mn><mo>⋅</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>6</mn></mrow></msup></mrow></math> by symmetry and positivity. The minimum norm right inverse <math><mi>B</mi></math> has Euclidean operator norm below 500 and maximum row sum below <math><mrow><mn>500</mn><msqrt><mn>2895</mn></msqrt><mo>&lt;</mo><mn>30000</mn></mrow></math>. Its rows for fixed variables are zero.</p>
+<p>All unscaled edge residuals, including those for <math><mi>W</mi></math>, are below <math><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>180</mn></mrow></msup></math>. In scaled coordinates on the box of radius <math><mrow><mi>a</mi><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>120</mn></mrow></msup></mrow></math> the maximum quadratic remainder is at most <math><mrow><mn>12</mn><msup><mi>a</mi><mn>2</mn></msup></mrow></math>, since each free endpoint scale divided by its row scale is at most one. Applying <math><mrow><mo form="prefix" stretchy="false">−</mo><mi>B</mi></mrow></math> to the scaled residual plus that remainder maps the closed box into itself. Brouwer gives a zero. Positions change by at most <math><mi>a</mi></math> per coordinate and <math><mi>V</mi></math> by at most <math><mrow><msup><mn>10</mn><mn>7</mn></msup><mi>a</mi></mrow></math>.</p>
+<p>Restricting <math><mi>B</mi></math> to inputs on length rows and outputs on positions gives a right inverse for the ordinary length derivative, since those rows do not involve velocities. The corrected length derivative <math><mi>E</mi></math> differs from the stored one in row sum by at most <math><mrow><mn>12</mn><mi>a</mi></mrow></math>. By geometric series it has a right inverse of maximum row sum below 60000. Subtracting this inverse applied to <math><mrow><mi>E</mi><mi>W</mi></mrow></math> from the stored <math><mi>W</mi></math> corrects it to an exact tangent. The change is below <math><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>110</mn></mrow></msup></math> per coordinate since stored components of <math><mi>W</mi></math> are below two.</p>
+<p><strong>Signs and embedding.</strong> At a vertex use <math><msub><mi>W</mi><mi>i</mi></msub></math> on <math><mi>I</mi></math> and <math><msub><mi>V</mi><mi>i</mi></msub></math> elsewhere as the leading direction. With the stored data every determinant of consecutive incident rays and that direction exceeds <math><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>5</mn></mrow></msup></math>. Starting at a selected ray the determinants against all other rays have magnitudes above <math><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>4</mn></mrow></msup></math> and signs running from positive to negative with at most one switch. For an open fan the start is the first boundary ray. For a closed fan a transverse starting ray suffices, even when two other rays are antipodal.</p>
+<p>These checks persist after correction by multilinearity, using stored position and velocity component bounds 10 and <math><msup><mn>10</mn><mn>8</mn></msup></math>. On the free vertices adding <math><mrow><mi>q</mi><msub><mi>W</mi><mi>i</mi></msub></mrow></math> changes a corrected determinant by less than <math><mrow><mn>4</mn><mi>q</mi></mrow></math> because the two rays are unit and <math><mrow><mi>|</mi><msub><mi>W</mi><mi>i</mi></msub><mi>|</mi><mo>&lt;</mo><mn>4</mn></mrow></math>. On <math><mi>I</mi></math> the direction is multiplied by a positive number. Each projected angle increment is strictly between zero and <math><mi>π</mi></math>, so the sign check forces one turn at every interior vertex and less than one at a boundary vertex.</p>
+<p>The clearance replay from <a href="https://proofs.mino.mobi/seven/papers/p13/paper">Paper 13, Theorem 6</a> rounds the positions down on a grid of spacing <math><msup><mn>10</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>15</mn></mrow></msup></math>. The total error per point is less than two grid units in Euclidean norm. Bounding boxes or separating directions with four extra grid units certify the claimed gap for disjoint subfaces of every pair of distinct triangles, splitting shared vertices between the two sides in every way. Subfaces of a single equilateral triangle satisfy the bound directly. Canceling common barycentric weights reduces any unintended intersection to one of disjoint subfaces.</p>
+<p><strong>Scores and actual copies.</strong> The nine other vertices are <math><mn>10</mn></math> through <math><mn>12</mn></math> and <math><mn>19</mn></math> through <math><mn>24</mn></math>. For <math><mi>V</mi></math> their squared speeds and projected gaps each exceed the corresponding central quantity by more than <math><mn>0.01</mn></math> in the stored data. Both central quantities exceed <math><mn>0.01</mn></math>. The strict comparisons persist for <math><mi>U</mi></math>. The replay bounds the stored speeds in the first two rings and at the center by 499. Thus each squared speed here changes by less than <math><mn>0.0041</mn></math>. The normal sum has norm at most seven at exact positions. Thus for either measure the central gap exceeds <math><mn>0.005</mn></math> and on <math><mi>I</mi></math> the gaps are at most <math><mrow><mn>28</mn><mi>q</mi></mrow></math>. This proves the score bounds.</p>
+<p>The full row rank of <math><mi>E</mi></math> gives a smooth curve of exact unit disks tangent to <math><mi>U</mi></math> at <math><mi>Y</mi></math>. For fixed <math><mi>q</mi></math> and sufficiently small positive time the new disk is disjoint from <math><mi>Y</mi></math>. Indeed any collisions as time tends to zero would limit to the same point of the embedded disk. Near that point the base is a Lipschitz graph perpendicular to its interpolated velocity by the fan check and the positive normal products, as in Paper 13. Two colliding preimages would have base points separated by <math><mrow><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> in that projection but by <math><mi>τ</mi></math> times a nonzero speed plus <math><mrow><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>τ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> in height at time <math><mi>τ</mi></math>, which is impossible. Dividing gaps by time gives the scores in the limit. A strict pass therefore persists. <span aria-label="End of proof">□</span></p></div>
+<p><strong>What is left.</strong> The sharp constant limits a counting argument. The disk defeats a proposed uniform local obstruction at radius five, even for arbitrarily small positive powers. The copies are separate finite disks. Extending the constrained motion to larger radii, connecting copies through the same sheet and satisfying the required comparisons at many centers remain open.</p>
+</section></div>
+<footer><h3>Review materials</h3>
+<p>The <a href="checks.zip">review pack</a> includes the disk data, integer certificates, a Python replay and questions for the auditor.</p></footer>
+</article>
+<aside class="meta" id="resources">
+<section><h2>Status</h2><p class="state"><span></span>Research draft</p><p>Independent review pending</p></section>
+<section><h2>Review files</h2><a href="paper.pdf">Paper <small>PDF</small></a><a href="paper.tex">Source <small>TeX</small></a><a href="checks.zip">Review pack <small>ZIP</small></a><a href="https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/papers/p14">Review notes</a></section>
+<section><h2>Related work</h2><a href="https://proofs.mino.mobi/seven/papers/p13/paper">Two-ring test</a><a href="https://proofs.mino.mobi/seven/papers/p12/paper">Shrinking gaps</a><a href="https://proofs.mino.mobi/seven/papers/p11/paper">The quarter bound</a><a href="https://proofs.mino.mobi/seven/papers/p10/paper">One-face tests</a><a href="https://proofs.mino.mobi/seven/papers/p9/paper">The single-face limit</a><a href="https://proofs.mino.mobi/seven/papers/p8/paper">Touching stars</a><a href="https://proofs.mino.mobi/seven/papers/p7/paper">The packing bound</a><a href="https://proofs.mino.mobi/seven/papers/p6/paper">Edge balance</a><a href="https://proofs.mino.mobi/seven/papers/p5/paper">Gaps at every distance</a><a href="https://proofs.mino.mobi/seven/frame/complete">Six-ring frames C and D</a><a href="https://proofs.mino.mobi/seven/papers/p4/paper">Finite fold angles</a><a href="https://proofs.mino.mobi/seven/papers/p2/paper">Periodic obstruction</a><a href="https://proofs.mino.mobi/seven/papers/p1/paper">Four dimensions</a></section>
+</aside>
+</main>
+<script id="data" type="application/json">{"P":[[0.145852033,-0.087361501,0.024129962],[-0.78007869,-0.197762227,0.385327934],[-0.274296426,-0.994320234,0.054148764],[0.057562501,-0.625498081,-0.814090761],[0.964343299,-0.400759253,-0.457382133],[0.395390873,0.319243753,-0.854734382],[0.566000493,0.819597232,-0.00588884],[-0.359930231,0.709196506,0.355309132],[-0.950362285,-1.099130281,0.783497657],[-0.033771118,-1.613928873,-0.693000961],[0.783493601,-0.338006602,-1.438888879],[1.197299224,-0.014863434,-1.350027614],[1.230037516,0.146617295,-0.331699883],[0.266924725,1.363696467,0.778017856],[-1.306211049,0.606415048,0.661884711],[-1.451299143,0.199962953,-0.240194077],[-1.556649791,-0.744253886,0.071824836],[-0.308336439,-1.840097919,0.586597245],[-0.902110775,-1.726500326,-0.209975177],[0.200226815,-1.239623768,-1.590297263],[-0.170104925,-0.32279916,-1.739585713],[1.165227424,-1.178106498,-1.053517041],[1.884820773,-0.520925348,-0.829244109],[0.580150917,0.642183935,-1.782944146],[1.230953087,0.036152488,-1.325579497],[1.540878027,1.042210796,-0.013438264],[1.090000113,0.799799647,0.845599535],[-0.255907755,1.624623006,-0.033501423],[-0.839306508,1.484511943,0.766507817],[-1.933791454,1.038163068,0.01401398],[-2.337589857,-0.256521224,-0.318366737],[-1.893554599,-0.853318162,1.007025421],[-0.85475986,-1.861247629,1.423839226],[-1.23895228,-2.205833412,0.600442983],[-0.397645964,-2.530199866,-0.525541816],[0.279604332,-2.222201243,-1.422247525],[-0.762543438,-1.122851928,-1.834095901],[0.393612494,0.498952197,-1.822936649],[0.980234418,-1.116927791,-2.034350744],[1.940232619,-1.459066231,-0.487452931],[2.169349033,0.173497007,-1.490168661],[0.756172939,-0.240532681,-2.218636267],[1.561716078,0.821688153,-1.848580036],[1.870352909,-0.488572768,-0.76359082],[2.187047222,0.281496423,-0.074911949],[1.878352356,1.415000661,0.850933643],[0.696239748,1.210315048,1.668053109],[0.599853585,2.094766772,0.182455446],[0.15526943,1.499533335,0.869430411],[-1.319308728,1.077719577,1.543757996],[-2.150704484,1.029571647,0.990167106],[-1.7363537,0.84689233,-0.947460844],[-2.295389124,0.724177146,-0.127448418],[-2.064138928,-1.142829679,-0.692107172],[-2.39801427,-1.256695647,0.24360742],[-1.224982137,-0.987226151,1.738516716],[0.143364284,-1.891065319,1.477309759],[-0.550289029,-2.567235505,1.229037807],[-0.791468691,-2.717382536,-0.133093609],[-1.302969666,-2.329383189,-0.899789937],[0.588181563,-2.368105271,-0.482304916],[0.79725196,-1.798662063,-2.165655553],[-0.160755044,-1.665831183,-2.419778629],[-1.115449205,-0.21152436,-2.046085487],[-0.39558358,0.370955355,-2.423591597],[0.580688111,-0.283712904,-2.416601581],[1.357754797,-1.958610643,-1.648282953],[2.071456077,-1.283093182,-1.463062428],[2.468608308,-1.188020601,-1.292035679],[2.856577536,-0.326877431,-0.963535576],[1.705649107,-0.508662362,-2.05553666],[0.837349567,0.603635108,-2.748533521],[0.907996735,1.465478883,-2.246304207],[1.766741192,-0.106967268,-2.157714007],[2.205778871,0.2588237,-1.337078348],[1.701226679,-0.541090407,0.220603376],[2.521073078,1.208894087,0.093493219],[1.887349605,1.97946181,0.025523041],[1.805991813,0.689054874,1.534868336],[0.922414923,0.236321939,1.654554464],[1.003460177,1.964825456,1.088113756],[0.093958113,2.332924395,-0.646610726],[0.46527471,2.243589278,0.277587966],[-0.369659345,2.345797223,0.960464534],[-0.549806159,1.697006652,1.699800669],[-2.118537253,1.624490005,1.79330932],[-2.015246908,1.899364618,0.51570801],[-2.383914722,1.568984158,-0.704051486],[-2.721388513,1.015320071,-0.984046526],[-3.058389489,0.179428868,0.220516746],[-2.490018464,-0.459847778,-1.285539851],[-2.971353892,-1.530432616,-0.528629428],[-2.77416404,-1.298536733,1.169221094],[-2.056470392,-1.542198408,1.713355692],[-0.666276214,-1.543959587,2.353248831],[-0.404381259,-1.963116481,2.310846471],[0.337603947,-2.866820235,1.578172527],[-1.521268737,-2.63507289,1.458377064],[-1.775986915,-2.812395175,0.014203588],[-1.318138091,-3.315887444,-0.736758431],[-0.703545427,-2.981607283,-1.363788117],[0.162652264,-3.029490039,0.135347902],[1.192130297,-2.5918998,-1.247263696],[1.24745143,-2.441336916,-1.545744697],[0.522553477,-1.852333203,-3.125686882],[-1.097218175,-1.970453936,-2.245876981],[-1.445024233,-1.006333812,-2.555652201],[-0.590458194,-0.516834976,-2.840547485],[0.488973529,0.633263832,-2.809276681],[0.546902866,0.638761956,-2.801177567],[1.339313066,-0.735419563,-2.886121839],[1.882788896,-1.437832565,-2.321431813],[2.294246173,-2.122914556,-1.958102461],[2.044032234,-2.223405827,-1.123857381],[2.554909525,-2.114642168,-0.926078617],[3.441914347,-0.997232815,-1.419610654],[2.780946626,0.66595031,-0.870944851],[2.613750697,-0.178988063,-2.313734952],[1.278228747,-0.695487326,-2.94007511],[1.306013375,-0.225331936,-3.053767653],[0.88539143,1.469764308,-3.24603949],[1.536964983,1.769527897,-1.530795199],[1.920560535,0.669028278,-2.769408803],[2.564288804,0.49045435,-2.241411179],[2.837450452,-0.235289744,-0.739715044],[1.579890653,-1.352205509,-0.351559066],[2.149775294,0.044423365,0.895864632],[3.048280681,0.584529093,-0.4828925],[2.854447256,2.106498911,-0.194894086],[2.5902538,2.105981068,0.725464875],[2.350719383,1.505194869,1.727708641],[1.70248386,-0.032306584,2.219648411],[0.497423343,0.639753105,2.464878752],[1.66980412,1.324551618,1.470259228],[0.89016368,2.887223215,0.718862787],[1.053092081,2.056739031,-0.70812232],[0.289164626,3.150571091,-0.104994351],[0.906838599,2.090892321,1.161728776],[0.458045157,2.209815238,1.504903839],[-0.971309863,2.603680491,1.716449239],[-0.630949236,0.855764453,2.234335387],[-1.450208878,1.368218637,2.491637444],[-2.917850744,1.045789377,1.631434289],[-2.929206881,1.634611447,0.823251385],[-1.500873471,1.866644211,-0.341233844],[-1.82236346,1.657464609,-1.526749116],[-2.221491303,0.788716328,-1.819961308],[-3.274408736,0.925977593,-0.155682744],[-2.772054004,1.005877414,0.705279358],[-3.213838551,-0.031616972,-0.744519649],[-1.738205352,-1.022233861,-1.629776598],[-2.604041816,-1.492126102,-1.457938015],[-3.394169073,-1.216635677,0.321522795],[-2.909244147,-2.063575108,0.539562735],[-2.429651822,-0.620407629,1.818414632],[-1.597258651,-1.368766802,2.584588184],[-0.936130214,-0.619449042,2.622431058],[-1.35492705,-2.251934665,2.196624075],[0.474582249,-2.435810333,2.247730118],[1.089806072,-2.213635179,1.491332174],[-0.500786481,-3.120206695,2.060766345],[-0.995012968,-3.462311949,1.261576647],[-2.209654204,-2.353741661,0.789812791],[-1.14433705,-3.477454229,0.412593978],[-0.476715023,-3.649594051,-0.311732407],[-2.026157922,-2.891434627,-1.301158754],[-1.357512082,-2.440152159,-1.892138344],[-0.143247199,-3.480897457,-0.7028984],[0.917444938,-2.458155936,0.457629394],[1.521300842,-2.682222663,-0.307322989],[0.546827651,-3.101581536,-1.816305894],[0.782217498,-2.778649989,-2.364143914],[1.424162908,-2.181000329,-2.844478146],[-0.119461087,-2.5676845,-2.849843047],[-0.76627163,-1.882846239,-3.185450967],[-1.706798306,-1.414296946,-1.680986313],[-2.047920624,-0.544206377,-1.905302929],[-1.51593958,-0.86412186,-2.689299264],[-1.183015151,0.265862901,-3.030968824],[-0.26803981,0.388902591,-3.415262149],[0.359827248,1.421427058,-2.207512635],[-0.086432747,-0.062710693,-3.128014107],[0.396267178,-0.938225102,-3.149815536],[1.070389014,-1.697635469,-2.843455646],[1.490784173,-2.323657541,-2.569718761],[1.686282147,-2.894893814,-1.77255525],[2.696100163,-1.252783498,-2.243383573],[2.903534388,-1.837738541,-1.459292609],[2.004584339,-2.394315185,-0.139360629],[3.331047285,-1.485581159,-0.882576615],[3.048624307,-1.846730131,-1.771288426],[3.589965905,-0.778231036,-0.455183904],[3.63545217,0.205084322,-0.631314267],[2.987335467,0.62349862,-1.848493571],[2.49998223,-1.10941502,-1.965363866],[2.27437437,-0.708719761,-2.853364093],[0.328187352,-0.428988613,-3.10255521],[1.065206517,0.485156,-3.714992993],[1.714851592,0.930867484,-3.09911756],[1.41698537,2.159878476,-2.754968906],[0.895782036,2.417797222,-1.941442628],[2.150424956,1.507847295,-2.275906012],[1.703484849,-0.230716,-3.14800936],[2.566489294,-0.410269532,-2.675797696],[3.018890358,0.834988077,-1.420050151],[2.584404199,0.708772719,-0.528258998],[2.553733881,-1.152447493,-0.459846198],[1.890177624,-1.449267713,0.594115785],[1.574867006,-0.716372663,1.196979002],[3.010635879,0.348996908,0.488244699],[3.48919599,1.387585947,-0.082026713],[3.048280001,1.774008292,0.72807875],[2.153443724,2.57640758,-0.731345288],[2.248113556,2.893202315,0.212412477],[1.833625521,2.27652448,1.356676878],[2.780379098,0.704357523,1.310513154],[2.487559479,0.585822546,2.259305085],[0.839252316,-0.53236237,2.288753497],[0.018414776,-0.071844267,1.950894343],[1.369034129,1.126038959,2.403066892],[1.889160986,2.298395867,1.411014449],[1.047662159,2.756335383,1.697669512],[1.525360585,2.458377195,0.076510872],[0.598646209,2.465224279,-1.499714861],[0.107911398,3.231557113,-1.085090536],[1.194465376,2.927575944,0.256535339],[0.484882751,2.974685028,0.959581022],[0.702282215,1.254223406,1.669805356],[-0.282843083,2.78242339,1.855908852],[-0.641705252,3.300676347,1.079615211],[-0.432610973,2.288304666,2.497692859],[0.138853386,1.474776159,2.389990236],[-0.876379168,0.954904357,3.198666983],[-2.012473167,2.186089413,2.613892353],[-2.999694283,2.04044491,1.568489821],[-3.436869956,1.900476919,1.642759624],[-2.631125745,2.585880042,0.902217818],[-1.027495964,2.055364851,0.519172023],[-2.196661972,2.543592775,-0.58127343],[-2.237344047,2.468787859,-1.114989847],[-2.807460846,1.506616658,-1.444117176],[-3.15554235,0.455983996,-1.690200617],[-3.356625676,1.743260864,-0.726023371],[-3.725462146,1.303040662,0.653251286],[-2.919116437,0.155499056,1.210481584],[-3.98809334,0.179201926,-0.14779114],[-3.367558881,-0.238278814,-1.710780971],[-1.651236527,-0.026137068,-1.614690094],[-2.6034806,-0.57405309,-1.854348951],[-2.858583236,-2.372059869,-1.056783143],[-3.86809372,-1.088374069,-0.549651349],[-3.863424029,-2.096119884,0.242104183],[-3.589550607,-1.332475673,0.591299911],[-3.387385562,-0.905782558,1.854570292],[-2.948584629,-1.410190031,2.145450561],[-2.591040138,-1.476358645,2.555911513],[-1.564910367,-0.770468062,3.385208073],[0.032067873,-0.848111889,2.520913729],[-0.959502794,-2.131778733,3.107229483],[-0.727296721,-2.803610688,2.745927029],[-0.377434433,-2.958552152,2.219294878],[1.370560028,-2.032610787,2.433885825],[1.127884535,-3.087421762,1.006515674],[0.040573598,-3.821503344,1.596964366],[-0.965655922,-4.004661432,2.101216571],[-1.779726995,-3.504221773,1.880016185],[-2.362593802,-3.165356253,1.353631231],[-2.598530632,-2.261461943,-0.126843948],[-2.047602179,-3.771001599,0.099637035],[-0.995457186,-4.409024707,0.080914568],[-1.071492583,-4.282407741,-0.807500989],[-2.22155738,-3.130681022,-0.350064535],[-1.32494777,-3.431679662,-1.766389475],[-0.38020451,-2.23511683,-1.945340053],[-0.423208399,-3.922173596,-1.555481003],[-0.055353168,-4.005399581,0.143961779],[0.062260699,-2.495145787,0.974631974],[1.786550738,-1.975664396,0.348739438],[1.132867063,-3.473654233,-0.779292554],[1.355554966,-3.558298589,-1.445671757],[1.514503783,-3.318263783,-1.945347387],[1.531218295,-3.305190217,-1.961958391],[1.470740359,-3.171518073,-2.973726508],[1.125299833,-2.290646002,-3.792454247],[-0.343102603,-1.962681829,-3.614013342],[-0.777621808,-2.808729391,-3.563090427],[-1.393080091,-2.623379225,-2.943124637],[-1.240801683,-2.205275466,-1.284501599],[-1.436589786,-2.000159776,-2.445023027],[-2.435301159,-1.131823717,-2.615684645],[-2.348543606,-0.329651673,-2.834599492],[-0.725447942,-1.439271314,-2.478761676],[-1.188908848,-0.525987982,-3.641654868],[-1.023509986,0.964257128,-3.72868195],[-0.141373354,1.339454451,-3.131701271],[0.114317624,1.485336153,-3.174797832],[0.753221444,1.565372143,-3.115543922],[0.244391592,0.64319644,-3.754313058],[-0.489558744,-0.866934725,-2.691306956],[1.152429177,-1.222746737,-3.739108731],[1.164585218,-1.243614473,-3.729453394],[1.926701415,-1.49568141,-3.318790927],[2.231178675,-1.933452331,-3.117035741],[2.239001811,-2.986378433,-2.600885823],[2.652089916,-2.94676598,-1.51853826],[2.481021078,-1.951708713,-2.925471933],[2.672291181,-2.247662459,-2.341612824],[2.758614023,-2.827015223,-1.477451164],[2.375491506,-3.091071719,-0.753329851],[3.00068125,-2.476578953,-0.107366621],[3.406461278,-2.400831353,-0.48681177],[3.935600333,-2.102351344,-1.386670011],[4.025384507,-1.663987859,-1.883291884],[4.36271639,-0.789026527,-1.089802014],[4.413486018,-0.264675907,-0.21419479],[3.652277999,1.019874076,-1.210826604],[3.616629003,1.086437043,-1.224251901],[2.747459471,0.674161816,-2.817974229],[3.365933645,-0.834290103,-2.383017343],[3.030703513,-1.358267118,-2.775553691],[1.831768025,-0.022127398,-3.430157426],[0.737945933,-1.169329082,-3.635465986],[0.913121099,-0.592009542,-3.897084434],[0.897404045,-0.476665843,-3.931189834],[1.909126968,0.879493551,-4.078718396],[1.751634079,1.765448651,-3.648773201],[0.484109006,2.364760412,-3.051220629],[1.504081451,3.081486427,-2.376745352],[1.870517272,2.637181409,-1.899468841],[2.508976506,1.999400625,-1.482296468],[2.724117557,1.20146065,-3.035513822],[1.170849461,0.56948686,-3.423644855],[2.419355972,0.467333965,-3.132047504],[2.826286502,0.399323236,-3.202167301],[2.327533579,1.392264693,-1.87990728],[3.123631779,1.531127429,-0.709825372],[3.547246699,0.461597941,-0.637065925],[3.082930715,-0.579901161,0.166365754],[2.256282249,-2.077667215,-0.224280933],[2.256270474,-2.050212319,-0.116406281],[1.99121798,-1.538631634,1.58497649],[1.345499013,0.219715954,1.463678134],[3.009643269,-0.082530698,1.390343884],[3.823297992,0.124576405,-0.049543111],[3.4758173,0.522232339,0.418956464],[3.903323417,2.166407026,0.389074339],[3.415867,2.65357222,0.426007409],[2.963345503,2.203597039,-1.184193396],[2.730208497,3.36674979,-0.524701664],[2.513883387,2.998120632,1.170722731],[2.518537359,2.986683534,1.193674142],[2.82858004,2.248907797,1.26022573],[3.347454755,1.441367514,1.67826507],[3.073089555,-0.100144176,1.827328018],[2.068946132,0.254359177,3.104819663],[1.689750216,-1.025824192,2.106685507],[0.038328803,-1.069027118,2.023211647],[-0.42213446,0.358148015,2.738944473],[1.273499929,0.347994006,3.023968871],[2.220743204,1.626648789,2.248207443],[2.381334546,1.713317446,2.055567339],[1.925885632,3.034985512,2.086356582],[0.391779743,3.4430376,1.384207676],[1.496101518,3.454369877,0.161024101],[1.900212776,2.570536482,-0.843764158],[0.81497886,1.488911339,-1.496077779],[0.963453446,3.393096111,-1.576977673],[0.919565488,3.661375518,-0.689522871],[1.075568034,3.722470096,-0.338449291],[0.703558158,3.784282853,0.414849504],[1.000475439,2.848965266,1.807141476],[0.852909933,2.112702199,2.160035356],[0.200790418,1.7692459,2.364972823],[0.615930417,3.18230459,1.676183449],[-0.562795779,3.734766882,1.977021865],[-1.558642965,2.916943526,0.970187824],[-0.913559685,3.163893188,2.542782495],[0.425889964,2.209665455,3.004439359],[0.108825228,0.588271255,2.851734067],[-0.175927704,1.545350447,2.797741601],[-0.983673651,1.948352443,3.159312252],[-1.876562793,1.554129192,3.376882949],[-2.200877702,2.619236129,1.732480047],[-3.168533316,1.578981406,2.439434604],[-3.864825663,1.051479738,1.952691388],[-3.90017307,1.409738164,0.904839778],[-3.606572445,2.365666218,0.905317304],[-1.642501385,2.735425871,0.918277701],[-0.563218195,2.214038196,-0.352188363],[-1.326172064,2.839232776,-0.187770812],[-3.13306167,2.230430442,-0.739655752],[-1.661205947,2.559456323,-1.927297744],[-2.427780359,2.420496273,-1.300357734],[-2.956625533,1.176331797,-2.376137459],[-2.65775956,0.234309866,-2.528695026],[-3.297439671,1.445801115,-1.678921431],[-4.059045526,1.53599256,-0.04510766],[-4.155330415,0.558482839,0.142519537],[-3.45967626,0.586024247,1.297646602],[-2.631725544,0.981672558,1.695088455],[-3.840708866,0.263603909,0.837680383],[-3.839468007,0.711793585,-0.98101178],[-4.136046779,-0.238973516,-1.070917026],[-2.528776945,0.195431896,-2.039931214],[-0.877960798,-0.59125558,-1.902241329],[-1.739069777,-0.091417069,-1.995261691],[-3.348220766,-1.208106038,-2.062529028],[-3.087301242,-2.172008953,-2.009499105],[-3.775250079,-2.044346029,-0.82803538],[-4.310322779,-0.816151671,0.304941201],[-4.070240459,-1.486347632,1.007221667],[-3.391160185,-2.938912591,0.500304328],[-3.747422767,-2.19704207,1.068375717],[-3.579661285,-1.808840624,1.470491946],[-3.091540526,-0.084721496,2.342765383],[-2.534651325,-0.777905103,2.80033604],[-2.576216247,-2.332121734,2.038756037],[-2.15715228,-1.048080206,3.348577209],[-1.470353729,-1.759783002,3.496181006],[-1.201552093,0.144637204,3.210413571],[-0.236753824,-0.012067925,2.999207976],[-0.159180634,-1.541998662,3.215136427],[-1.942712253,-2.282966176,3.005045747],[-1.653900181,-3.132674177,2.563929095],[0.2161702,-2.501083232,2.881379258],[0.492552658,-3.42821518,2.369425157],[1.073323061,-2.844313074,2.93666767],[1.92913729,-2.621953035,1.850218834],[1.852721121,-2.411033571,0.87570688],[0.975118981,-3.583330172,1.861347549],[-0.572416492,-4.076332252,2.344831585],[-1.043257582,-3.363631745,2.864799522],[-1.162284729,-4.447598297,1.226491445],[-1.873274129,-3.808947015,0.932181041],[-2.19676608,-2.651861599,2.195548333],[-2.403136739,-3.234130478,0.356823137],[-3.155449656,-2.629244254,0.617855571],[-2.528580071,-3.170019658,-0.53870533],[-1.456058464,-4.410886812,0.590170364],[-1.814003792,-3.904998512,-0.19465584],[-0.111222675,-4.152752827,0.471368218],[-0.212595833,-4.608773193,-0.412808748],[-2.034071329,-4.012543448,-0.782693292],[-2.899664078,-3.315167146,-1.061497017],[-2.159708485,-3.873088109,-1.437249488],[-1.48238189,-3.047979261,-2.67632821],[-0.941627852,-2.212320525,-2.772554753],[-0.100053204,-3.175710323,-2.137171041],[-0.94976119,-4.071903182,-0.718627844],[-0.03452907,-4.47431297,-0.739036857],[-0.267071321,-3.438733554,0.940243788],[0.606910229,-1.65650492,0.968436445],[1.423777054,-2.151982702,1.263784305],[2.284037991,-2.842631775,0.31917598],[1.70601752,-3.605500886,0.029481217],[2.02269966,-3.037432459,-0.91311525],[0.52462187,-4.083620574,-1.628939327],[0.823563051,-3.751953588,-2.52371929],[2.021226627,-2.948702268,-1.16646598],[1.484154415,-3.179455016,-2.952905237],[0.696393311,-3.726765204,-2.67026766],[1.843742111,-2.558331073,-3.670053583],[1.773371267,-1.567708194,-3.552945703],[0.459601319,-1.607742803,-4.09326766],[-0.169976653,-2.933647129,-3.779100563],[-0.368686673,-3.52482006,-2.997417191],[-0.727954025,-2.019606078,-4.17531384],[-1.610539555,-2.013502112,-3.705201595],[-1.713354976,-2.718939319,-2.000632055],[-2.047400842,-1.822547774,-0.83403816],[-1.768256333,-2.40866631,-1.594658568],[-1.832561321,-1.591977848,-3.267576403],[-3.030186217,-0.731213461,-1.91881795],[-2.696605527,0.200643715,-2.06152789],[-2.230903362,-1.207903316,-3.298102271],[-1.395748522,-1.739606311,-3.157360249],[-0.585509927,-1.30232226,-3.4594055],[-1.787493326,0.253217938,-3.827490162],[-1.848796456,0.999856455,-3.165090847],[-0.707825706,0.201952998,-4.293691552],[-0.734747353,1.123860593,-3.90721825],[0.280720282,0.710226957,-3.784318865],[-0.226037938,2.166415844,-2.526501182],[0.760678507,2.306470822,-2.444189216],[1.210351692,0.781453461,-3.535667042],[-0.627180018,0.186090842,-3.931562603],[-0.508740411,-0.776283086,-3.687004874],[-0.448372108,-1.041731273,-3.675049721],[0.283515691,-1.716924363,-3.766998299],[1.998302403,-0.699149904,-3.637399128],[0.288899101,-1.647895467,-3.465387675],[1.179847792,-1.949272152,-3.805067706],[2.689403151,-1.100512783,-2.80680673],[1.749869458,-2.749703233,-3.436528938],[2.356339503,-2.080317926,-3.007439908],[1.823775645,-3.795453697,-2.184971831],[2.016123349,-3.655700403,-1.213647283],[2.866286379,-2.758182638,-2.476951636],[2.730979278,-1.028469165,-3.217276035],[3.354912235,-1.712312051,-2.839034614],[2.739215802,-2.82190992,-1.525671068],[3.618916219,-2.441499678,-1.811004601],[1.796555716,-3.08415773,-1.568673672],[2.328427945,-3.265237105,0.230261243],[2.476196187,-2.41896029,0.742101159],[2.787443725,-3.085683824,-0.871252092],[3.480226489,-1.594622631,0.100202873],[4.247821968,-1.681915948,-0.534759377],[3.512756345,-2.672893337,-2.090718869],[3.460108209,-1.868476042,-2.682445994],[3.947338598,-1.675645437,-0.886410278],[4.389883874,-1.345498115,-0.259379652],[4.373422119,-0.769361965,-1.076567602],[4.028611317,0.549036631,0.221400629],[4.449426439,0.785527249,-0.654377209],[3.410241719,1.128886014,-0.246702734],[3.948731653,0.735565206,-2.099807031],[3.273018057,1.411595958,-2.393734842],[3.225581072,-0.156117585,-3.104393244],[3.301429303,-0.942696197,-1.391005594],[3.2198345,-1.800337516,-1.898739438],[3.044856085,-0.657457552,-3.488761695],[2.132704901,-0.889443654,-3.826641359],[1.69209392,-0.932810524,-3.81893421],[-0.2546177,-1.047758352,-3.629302097],[0.016189032,-0.165995997,-4.015513004],[1.889598455,-0.381443836,-3.850672622],[0.323300688,0.234535126,-4.336897261],[1.147477267,0.674544741,-4.693442496],[2.627865577,1.154634555,-3.440194912],[2.194360225,1.73707652,-2.752565311],[0.893462559,2.184316589,-3.945574974],[1.21374487,3.032362311,-3.199339537],[2.163308572,2.754557045,-3.053898792],[0.515220475,3.230186163,-2.383253796],[1.191338689,3.328555068,-1.653056754],[1.850323997,2.488794644,-0.910745624],[2.43701302,2.461643844,-2.366124768],[3.123401491,1.738175409,-2.292203922],[2.053580808,0.929408079,-3.725707902],[1.087481035,-0.286563164,-3.93377039],[1.878339825,0.324833922,-3.96089928],[2.07097275,-0.374802937,-3.543671808],[3.061431527,-0.512522055,-3.538686222],[2.712639625,1.307303391,-2.79886044],[3.224141255,1.781549585,-1.668833955],[3.921573,1.218677961,-1.225252512],[2.338904877,1.574194979,-0.091481716],[3.297572165,1.294353645,-0.142919627],[2.824628768,0.379035815,0.049233441],[3.221541992,-1.570195898,0.15620461],[3.087999668,-1.941698058,-0.762573161],[1.28243173,-2.277452307,-0.116109389],[1.839607971,-2.441932872,0.703927411],[2.667513063,-1.950510153,0.974254749],[1.094944871,-1.232814243,1.906177733],[1.647558385,-0.437220786,2.154470618],[2.138276194,-0.25069667,1.851255617],[3.243541881,-0.619200281,0.579617544],[3.856308475,0.079478518,0.948893912],[3.887977222,1.092719229,-0.291444061],[4.342696141,0.994904895,0.260521217],[4.367219973,1.751058979,-0.393412712],[3.874315968,1.733971169,1.290272319],[3.233701912,2.494476108,1.396318857],[3.524765247,2.750670348,-0.563291902],[2.208191457,2.566990221,-1.729801095],[2.040476617,3.426132173,-1.246327374],[1.810591902,3.657779504,-0.260870234],[2.207854753,3.793021155,0.646814691],[3.402890764,2.676376927,0.844920842],[1.581355242,3.241229348,1.432203192],[2.404972748,2.902688645,1.887224507],[2.918981597,2.140828017,2.250249124],[3.429004922,1.180133131,0.716440675],[3.724790431,0.382721843,1.242412319],[3.385127304,0.378164214,2.648213837],[2.755258977,0.980904676,3.138080989],[2.383484538,-0.597269044,2.685540562],[0.815268756,-1.410987856,1.811844654],[0.608146878,-1.366739373,2.789158626],[-0.52410413,-0.62964328,1.322775327],[-0.974271551,-0.124861684,2.059351755],[0.377930738,-0.078658531,3.150156973],[2.171424117,0.762715037,2.876528648],[1.786869219,1.644688209,3.149000396],[2.403481079,0.741786589,1.819691684],[2.028135078,2.599888789,2.354300312],[2.77148464,2.677499446,1.689914872],[1.504707116,3.579655364,1.361137022],[0.951991556,3.619436039,2.193556992],[0.627615424,3.824733117,0.490513061],[2.201275147,2.932358937,0.640851915],[1.884017339,3.345966941,-0.212538912],[1.774165277,1.686423763,-1.293716076],[0.764227199,1.98657089,-2.361964169],[0.530228904,2.958796243,-2.366724544],[0.122969361,3.846668793,-1.873386723],[0.132050526,4.221595382,-0.946376699],[0.172437826,4.136494922,-0.224698378],[1.767454991,3.034045523,-0.556082117],[1.64275068,3.802195675,0.071925987],[-0.177529506,3.719941556,0.883405505],[0.352778859,3.606264668,1.723554661],[1.740789651,2.184419627,1.705583799],[1.064241423,1.24086998,2.601903644],[0.207749288,0.769617468,2.391327545],[0.878509599,2.504564082,2.363002185],[-0.06943789,3.701742196,2.186531229],[-0.637059841,3.091053051,2.738676218],[-0.578128549,4.296193737,1.149637557],[-1.386455921,3.874458333,0.738850375],[-1.643355354,3.326204679,1.878664087],[-0.16825356,2.969394722,3.180504321],[-0.445403884,2.05307539,3.469548573],[1.11172471,1.664640422,2.522175516],[0.550624803,1.368211096,3.295025146]],"T":[[0,1,2],[0,2,3],[0,3,4],[0,4,5],[0,5,6],[0,6,7],[0,7,1],[1,8,2],[2,9,3],[3,10,4],[4,11,5],[5,12,6],[6,13,7],[7,14,1],[1,14,15],[1,15,16],[1,16,8],[2,8,17],[2,17,18],[2,18,9],[3,9,19],[3,19,20],[3,20,10],[4,10,21],[4,21,22],[4,22,11],[5,11,23],[5,23,24],[5,24,12],[6,12,25],[6,25,26],[6,26,13],[7,13,27],[7,27,28],[7,28,14],[14,29,15],[15,30,16],[16,31,8],[8,32,17],[17,33,18],[18,34,9],[9,35,19],[19,36,20],[20,37,10],[10,38,21],[21,39,22],[22,40,11],[11,41,23],[23,42,24],[24,43,12],[12,44,25],[25,45,26],[26,46,13],[13,47,27],[27,48,28],[28,49,14],[14,49,50],[14,50,29],[15,29,51],[15,51,52],[15,52,30],[16,30,53],[16,53,54],[16,54,31],[8,31,55],[8,55,32],[17,32,56],[17,56,57],[17,57,33],[18,33,58],[18,58,59],[18,59,34],[9,34,60],[9,60,35],[19,35,61],[19,61,62],[19,62,36],[20,36,63],[20,63,64],[20,64,37],[10,37,65],[10,65,38],[21,38,66],[21,66,67],[21,67,39],[22,39,68],[22,68,69],[22,69,40],[11,40,70],[11,70,41],[23,41,71],[23,71,72],[23,72,42],[24,42,73],[24,73,74],[24,74,43],[12,43,75],[12,75,44],[25,44,76],[25,76,77],[25,77,45],[26,45,78],[26,78,79],[26,79,46],[13,46,80],[13,80,47],[27,47,81],[27,81,82],[27,82,48],[28,48,83],[28,83,84],[28,84,49],[49,85,50],[50,86,29],[29,87,51],[51,88,52],[52,89,30],[30,90,53],[53,91,54],[54,92,31],[31,93,55],[55,94,32],[32,95,56],[56,96,57],[57,97,33],[33,98,58],[58,99,59],[59,100,34],[34,101,60],[60,102,35],[35,103,61],[61,104,62],[62,105,36],[36,106,63],[63,107,64],[64,108,37],[37,109,65],[65,110,38],[38,111,66],[66,112,67],[67,113,39],[39,114,68],[68,115,69],[69,116,40],[40,117,70],[70,118,41],[41,119,71],[71,120,72],[72,121,42],[42,122,73],[73,123,74],[74,124,43],[43,125,75],[75,126,44],[44,127,76],[76,128,77],[77,129,45],[45,130,78],[78,131,79],[79,132,46],[46,133,80],[80,134,47],[47,135,81],[81,136,82],[82,137,48],[48,138,83],[83,139,84],[84,140,49],[49,140,141],[49,141,85],[50,85,142],[50,142,143],[50,143,86],[29,86,144],[29,144,87],[51,87,145],[51,145,146],[51,146,88],[52,88,147],[52,147,148],[52,148,89],[30,89,149],[30,149,90],[53,90,150],[53,150,151],[53,151,91],[54,91,152],[54,152,153],[54,153,92],[31,92,154],[31,154,93],[55,93,155],[55,155,156],[55,156,94],[32,94,157],[32,157,95],[56,95,158],[56,158,159],[56,159,96],[57,96,160],[57,160,161],[57,161,97],[33,97,162],[33,162,98],[58,98,163],[58,163,164],[58,164,99],[59,99,165],[59,165,166],[59,166,100],[34,100,167],[34,167,101],[60,101,168],[60,168,169],[60,169,102],[35,102,170],[35,170,103],[61,103,171],[61,171,172],[61,172,104],[62,104,173],[62,173,174],[62,174,105],[36,105,175],[36,175,106],[63,106,176],[63,176,177],[63,177,107],[64,107,178],[64,178,179],[64,179,108],[37,108,180],[37,180,109],[65,109,181],[65,181,182],[65,182,110],[38,110,183],[38,183,111],[66,111,184],[66,184,185],[66,185,112],[67,112,186],[67,186,187],[67,187,113],[39,113,188],[39,188,114],[68,114,189],[68,189,190],[68,190,115],[69,115,191],[69,191,192],[69,192,116],[40,116,193],[40,193,117],[70,117,194],[70,194,195],[70,195,118],[41,118,196],[41,196,119],[71,119,197],[71,197,198],[71,198,120],[72,120,199],[72,199,200],[72,200,121],[42,121,201],[42,201,122],[73,122,202],[73,202,203],[73,203,123],[74,123,204],[74,204,205],[74,205,124],[43,124,206],[43,206,125],[75,125,207],[75,207,208],[75,208,126],[44,126,209],[44,209,127],[76,127,210],[76,210,211],[76,211,128],[77,128,212],[77,212,213],[77,213,129],[45,129,214],[45,214,130],[78,130,215],[78,215,216],[78,216,131],[79,131,217],[79,217,218],[79,218,132],[46,132,219],[46,219,133],[80,133,220],[80,220,221],[80,221,134],[47,134,222],[47,222,135],[81,135,223],[81,223,224],[81,224,136],[82,136,225],[82,225,226],[82,226,137],[48,137,227],[48,227,138],[83,138,228],[83,228,229],[83,229,139],[84,139,230],[84,230,231],[84,231,140],[140,232,141],[141,233,85],[85,234,142],[142,235,143],[143,236,86],[86,237,144],[144,238,87],[87,239,145],[145,240,146],[146,241,88],[88,242,147],[147,243,148],[148,244,89],[89,245,149],[149,246,90],[90,247,150],[150,248,151],[151,249,91],[91,250,152],[152,251,153],[153,252,92],[92,253,154],[154,254,93],[93,255,155],[155,256,156],[156,257,94],[94,258,157],[157,259,95],[95,260,158],[158,261,159],[159,262,96],[96,263,160],[160,264,161],[161,265,97],[97,266,162],[162,267,98],[98,268,163],[163,269,164],[164,270,99],[99,271,165],[165,272,166],[166,273,100],[100,274,167],[167,275,101],[101,276,168],[168,277,169],[169,278,102],[102,279,170],[170,280,103],[103,281,171],[171,282,172],[172,283,104],[104,284,173],[173,285,174],[174,286,105],[105,287,175],[175,288,106],[106,289,176],[176,290,177],[177,291,107],[107,292,178],[178,293,179],[179,294,108],[108,295,180],[180,296,109],[109,297,181],[181,298,182],[182,299,110],[110,300,183],[183,301,111],[111,302,184],[184,303,185],[185,304,112],[112,305,186],[186,306,187],[187,307,113],[113,308,188],[188,309,114],[114,310,189],[189,311,190],[190,312,115],[115,313,191],[191,314,192],[192,315,116],[116,316,193],[193,317,117],[117,318,194],[194,319,195],[195,320,118],[118,321,196],[196,322,119],[119,323,197],[197,324,198],[198,325,120],[120,326,199],[199,327,200],[200,328,121],[121,329,201],[201,330,122],[122,331,202],[202,332,203],[203,333,123],[123,334,204],[204,335,205],[205,336,124],[124,337,206],[206,338,125],[125,339,207],[207,340,208],[208,341,126],[126,342,209],[209,343,127],[127,344,210],[210,345,211],[211,346,128],[128,347,212],[212,348,213],[213,349,129],[129,350,214],[214,351,130],[130,352,215],[215,353,216],[216,354,131],[131,355,217],[217,356,218],[218,357,132],[132,358,219],[219,359,133],[133,360,220],[220,361,221],[221,362,134],[134,363,222],[222,364,135],[135,365,223],[223,366,224],[224,367,136],[136,368,225],[225,369,226],[226,370,137],[137,371,227],[227,372,138],[138,373,228],[228,374,229],[229,375,139],[139,376,230],[230,377,231],[231,378,140],[140,378,379],[140,379,232],[141,232,380],[141,380,381],[141,381,233],[85,233,382],[85,382,234],[142,234,383],[142,383,384],[142,384,235],[143,235,385],[143,385,386],[143,386,236],[86,236,387],[86,387,237],[144,237,388],[144,388,389],[144,389,238],[87,238,390],[87,390,239],[145,239,391],[145,391,392],[145,392,240],[146,240,393],[146,393,394],[146,394,241],[88,241,395],[88,395,242],[147,242,396],[147,396,397],[147,397,243],[148,243,398],[148,398,399],[148,399,244],[89,244,400],[89,400,245],[149,245,401],[149,401,402],[149,402,246],[90,246,403],[90,403,247],[150,247,404],[150,404,405],[150,405,248],[151,248,406],[151,406,407],[151,407,249],[91,249,408],[91,408,250],[152,250,409],[152,409,410],[152,410,251],[153,251,411],[153,411,412],[153,412,252],[92,252,413],[92,413,253],[154,253,414],[154,414,415],[154,415,254],[93,254,416],[93,416,255],[155,255,417],[155,417,418],[155,418,256],[156,256,419],[156,419,420],[156,420,257],[94,257,421],[94,421,258],[157,258,422],[157,422,423],[157,423,259],[95,259,424],[95,424,260],[158,260,425],[158,425,426],[158,426,261],[159,261,427],[159,427,428],[159,428,262],[96,262,429],[96,429,263],[160,263,430],[160,430,431],[160,431,264],[161,264,432],[161,432,433],[161,433,265],[97,265,434],[97,434,266],[162,266,435],[162,435,436],[162,436,267],[98,267,437],[98,437,268],[163,268,438],[163,438,439],[163,439,269],[164,269,440],[164,440,441],[164,441,270],[99,270,442],[99,442,271],[165,271,443],[165,443,444],[165,444,272],[166,272,445],[166,445,446],[166,446,273],[100,273,447],[100,447,274],[167,274,448],[167,448,449],[167,449,275],[101,275,450],[101,450,276],[168,276,451],[168,451,452],[168,452,277],[169,277,453],[169,453,454],[169,454,278],[102,278,455],[102,455,279],[170,279,456],[170,456,457],[170,457,280],[103,280,458],[103,458,281],[171,281,459],[171,459,460],[171,460,282],[172,282,461],[172,461,462],[172,462,283],[104,283,463],[104,463,284],[173,284,464],[173,464,465],[173,465,285],[174,285,466],[174,466,467],[174,467,286],[105,286,468],[105,468,287],[175,287,469],[175,469,470],[175,470,288],[106,288,471],[106,471,289],[176,289,472],[176,472,473],[176,473,290],[177,290,474],[177,474,475],[177,475,291],[107,291,476],[107,476,292],[178,292,477],[178,477,478],[178,478,293],[179,293,479],[179,479,480],[179,480,294],[108,294,481],[108,481,295],[180,295,482],[180,482,483],[180,483,296],[109,296,484],[109,484,297],[181,297,485],[181,485,486],[181,486,298],[182,298,487],[182,487,488],[182,488,299],[110,299,489],[110,489,300],[183,300,490],[183,490,491],[183,491,301],[111,301,492],[111,492,302],[184,302,493],[184,493,494],[184,494,303],[185,303,495],[185,495,496],[185,496,304],[112,304,497],[112,497,305],[186,305,498],[186,498,499],[186,499,306],[187,306,500],[187,500,501],[187,501,307],[113,307,502],[113,502,308],[188,308,503],[188,503,504],[188,504,309],[114,309,505],[114,505,310],[189,310,506],[189,506,507],[189,507,311],[190,311,508],[190,508,509],[190,509,312],[115,312,510],[115,510,313],[191,313,511],[191,511,512],[191,512,314],[192,314,513],[192,513,514],[192,514,315],[116,315,515],[116,515,316],[193,316,516],[193,516,517],[193,517,317],[117,317,518],[117,518,318],[194,318,519],[194,519,520],[194,520,319],[195,319,521],[195,521,522],[195,522,320],[118,320,523],[118,523,321],[196,321,524],[196,524,525],[196,525,322],[119,322,526],[119,526,323],[197,323,527],[197,527,528],[197,528,324],[198,324,529],[198,529,530],[198,530,325],[120,325,531],[120,531,326],[199,326,532],[199,532,533],[199,533,327],[200,327,534],[200,534,535],[200,535,328],[121,328,536],[121,536,329],[201,329,537],[201,537,538],[201,538,330],[122,330,539],[122,539,331],[202,331,540],[202,540,541],[202,541,332],[203,332,542],[203,542,543],[203,543,333],[123,333,544],[123,544,334],[204,334,545],[204,545,546],[204,546,335],[205,335,547],[205,547,548],[205,548,336],[124,336,549],[124,549,337],[206,337,550],[206,550,551],[206,551,338],[125,338,552],[125,552,339],[207,339,553],[207,553,554],[207,554,340],[208,340,555],[208,555,556],[208,556,341],[126,341,557],[126,557,342],[209,342,558],[209,558,559],[209,559,343],[127,343,560],[127,560,344],[210,344,561],[210,561,562],[210,562,345],[211,345,563],[211,563,564],[211,564,346],[128,346,565],[128,565,347],[212,347,566],[212,566,567],[212,567,348],[213,348,568],[213,568,569],[213,569,349],[129,349,570],[129,570,350],[214,350,571],[214,571,572],[214,572,351],[130,351,573],[130,573,352],[215,352,574],[215,574,575],[215,575,353],[216,353,576],[216,576,577],[216,577,354],[131,354,578],[131,578,355],[217,355,579],[217,579,580],[217,580,356],[218,356,581],[218,581,582],[218,582,357],[132,357,583],[132,583,358],[219,358,584],[219,584,585],[219,585,359],[133,359,586],[133,586,360],[220,360,587],[220,587,588],[220,588,361],[221,361,589],[221,589,590],[221,590,362],[134,362,591],[134,591,363],[222,363,592],[222,592,593],[222,593,364],[135,364,594],[135,594,365],[223,365,595],[223,595,596],[223,596,366],[224,366,597],[224,597,598],[224,598,367],[136,367,599],[136,599,368],[225,368,600],[225,600,601],[225,601,369],[226,369,602],[226,602,603],[226,603,370],[137,370,604],[137,604,371],[227,371,605],[227,605,606],[227,606,372],[138,372,607],[138,607,373],[228,373,608],[228,608,609],[228,609,374],[229,374,610],[229,610,611],[229,611,375],[139,375,612],[139,612,376],[230,376,613],[230,613,614],[230,614,377],[231,377,615],[231,615,616],[231,616,378]],"ring":[8,16,15,14,28,27,13,26,25,12,24,23,11,22,21,10,20,19,9,18,17],"basis":[[[4.468902851087773,0.3744434700372783,-0.1431383417586042,0.9161350894880221],[2.243658528928847,0.17901872162073829,-0.08292840774653287,0.4638454386316561]],[[0,0,0,0],[0.6111274683675264,0.13672737400625024,-0.02382534202240165,0.13288539664543747]],[[0,0,0,0],[1.8326988519540683,-0.2009507908709247,0.04976850983689266,0.45725744862011464]],[[0,0,0,0],[1.0117914213872703,-0.1294805532204888,-0.0383326010912884,0.2147813892638218]],[[0,0,0,0],[0.6939320710664659,0.048164894032887026,-0.057001807403868565,0.19462117542266344]],[[0,0,0,0],[0.14641497881618873,0.007545482843260293,-0.016841512001705007,0.03883108624427965]],[[0,0,0,0],[0.08626569063029453,0.034555930956300315,-0.012222211075764027,0.05933719556011109]],[[0,0,0,0],[0.23320379776005482,-0.010995157587825606,-0.052467246912958336,0.07574418796605213]],[[0,0,0,0],[3.1703406571360073,-0.5276429961046935,-0.7726832146971566,0.35855199007735267]],[[0,0,0,0],[4.52726261185633,0.19210424065536902,-0.8366791957960302,0.7182623473943249]],[[18.14790957001612,0.47716966849644304,-1.922023441068928,4.942562806936307],[4.50791096531672,-0.32806821166964784,-0.6505126140533124,0.7024297442471752]],[[223.4949917041128,-9.558500739853121,-56.647154054625425,11.015745635747292],[-2.0712850058289476,0.3581214696790799,0.10504705239928465,0.6190851459193492]],[[93.01226833998558,31.166871562011043,-21.536496279446478,-0.41058121731064695],[0.1868625244063486,0.37892451663304794,0.032753389510004643,0.4936908868772726]],[[1286.191165250636,176.74609394923317,207.84220678010644,140.19089309170903],[-2.2240162397195644,-0.054668143379174604,-0.5166702667747136,0.27793014614378203]],[[306.178636846913,27.537494642036826,-51.89214877947735,84.77911926147748],[2.0706227260286942,0.32858288638986716,0.10909713174328739,0.3800526313208578]],[[187.7263976209104,25.174078664515555,-42.30999259001909,64.28393969431164],[0.7166228885969609,0.08412173746782058,0.27129213484427545,0.6891452956143834]],[[165.55759093350886,25.919943821416506,-73.96303435184002,-5.4576355885586185],[-4.805266147226888,0.8778754529814544,0.655634704165719,0.7407409487487165]],[[449.9559832082561,36.993497080588256,-104.77194253145541,-42.13327539691535],[0.4603581448153216,0.9999999999999861,0.2269351614132697,0.33176686629222935]],[[767.349266274743,223.5532214924353,-14.013480740716828,52.452767681854304],[3.437957199654178,0.8885151728724008,0.16755492592820212,0.2436495932521143]],[[0,0,0,0],[0.6634871495371706,0.1639561106893493,0.05140588386176557,0.006246962501590797]],[[0,0,0,0],[0.8249194858634528,0.182566484074492,-0.1605468663001594,-0.00969360218369273]],[[0,0,0,0],[0.36806811727041866,0.13618303139493282,-0.001619274467935971,0.04754550685722232]]],"slow":[1,2,6,7,8,9,13,14,15,16,17,18,25,26,27,28,46]}</script>
+<script>(()=>{
+const el=id=>document.getElementById(id)
+const sub=(a,b)=>a.map((x,i)=>x-b[i])
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+const unit=a=>a.map(x=>x/Math.hypot(...a))
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+function project(s,view,w,h){
+ const ct=Math.cos(view.theta),st=Math.sin(view.theta),cp=Math.cos(view.phi),sp=Math.sin(view.phi)
+ function turn(p){
+  const [x,y,z]=sub(p,s.center),f=st*x+ct*y
+  return [ct*x-st*y,sp*f-cp*z,cp*f+sp*z]
+ }
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity
+ const rotated=s.P.map(turn)
+ for(const [x,y] of s.u?[...rotated,turn(s.u)]:rotated){
+  left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)
+ }
+ const scale=view.zoom*Math.min(.89*w/(right-left+.03),.893*h/(bottom-top+.03))
+ const place=([x,y,z])=>[w/2+scale*(x-(left+right)/2)+w*view.dx,h/2+scale*(y-(top+bottom)/2)+h*view.dy,scale*z]
+ return {p:rotated.map(place),tip:s.u?place(turn(s.u)):null,scale}
+}
+function shade(s,i,a,b,c,scale,hit){
+ const [x,y,z]=unit(cross(sub(b,a),sub(c,a))),sign=Math.sign(z)
+ const diffuse=sign*(-.42*x-.61*y+.63*z)
+ const shine=Math.max(0,sign*(-.28*x-.38*y+.88*z))**8
+ const depth=clamp((a[2]+b[2]+c[2])/(3*scale),-3.5,3.5)
+ const gain=.74+.33*diffuse+.048*depth
+ const rgb=s.colors[i]
+ return rgb.map(k=>clamp(k*gain+shine*52+6,0,255))
+}
+function draw(canvas,s,view,hit,quick=false){
+ const W=canvas.clientWidth,H=canvas.clientHeight
+ if(!W||!H)return
+ const px=Math.min(quick?.95:Math.max(1.8,window.devicePixelRatio),Math.sqrt((quick?750000:4100000)/(W*H)))
+ const w=Math.round(W*px),h=Math.round(H*px)
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const ctx=canvas.getContext('2d'),image=ctx.createImageData(w,h),out=image.data
+ const zbuf=new Float32Array(w*h).fill(-Infinity),faces=new Int32Array(w*h).fill(-1)
+ const {p,tip,scale}=project(s,view,w,h)
+ const line=quick?.48:clamp(.44+scale/px*.007,.55,1.1)
+ for(let i=0;i<s.T.length;i++){
+  const [a,b,c]=s.T[i].map(v=>p[v])
+  const [bx,by,bz]=sub(b,a),[cx,cy,cz]=sub(c,a)
+  const det=bx*cy-by*cx
+  if(Math.abs(det)<1e-7)continue
+  const [red,green,blue]=shade(s,i,a,b,c,scale,hit)
+  const x0=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),x1=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],c[0])))
+  const y0=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),y1=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])))
+  const alt=Math.abs(det)/px,ha=alt/Math.hypot(cx-bx,cy-by),hb=alt/Math.hypot(cx,cy),hc=alt/Math.hypot(bx,by)
+  const dx=cy/det,dy=-by/det
+  for(let y=y0;y<=y1;y++){
+   const xx=x0+.5-a[0],yy=y+.5-a[1]
+   let B=(xx*cy-yy*cx)/det,C=(yy*bx-xx*by)/det
+   for(let x=x0,k=y*w+x;x<=x1;x++,k++,B+=dx,C+=dy){
+    const A=1-B-C
+    if(A<0||B<0||C<0)continue
+    const z=a[2]+B*bz+C*cz
+    if(z<zbuf[k])continue
+    faces[k]=i;zbuf[k]=z
+    const q=k*4,d=Math.min(A*ha,B*hb,C*hc)
+    const border=clamp((line-d)*1.5,0,.84)
+    const value=(1-border)*(.96+.13*B-.05*C-.095*Math.max(0,1-d/6))
+    out[q]=red*value+border*243;out[q+1]=green*value+border*236;out[q+2]=blue*value+border*210;out[q+3]=255
+   }
+  }
+ }
+ ctx.putImageData(image,0,0)
+ function segment(a,b,color){
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineCap='round'
+  ctx.lineWidth=5*px;ctx.strokeStyle='#fff7d9';ctx.stroke()
+  ctx.lineWidth=2.8*px;ctx.strokeStyle=color;ctx.stroke()
+  for(const d of [a,b]){
+   ctx.beginPath();ctx.arc(d[0],d[1],4.5*px,0,2*Math.PI);ctx.fillStyle=color;ctx.fill()
+   ctx.lineWidth=1.3*px;ctx.strokeStyle='#fff7d9';ctx.stroke()
+  }
+ }
+ if(tip)segment(p[0],tip,'#b72b23')
+ if(hit)segment(p[hit.a],p[hit.b],'#37251a')
+ return {p,px,w,h,faces,scale}
+}
+
+const data=JSON.parse(el('data').textContent), canvas=el('sheet')
+const limit=6*Math.sqrt(5)-4
+let rings=5,metric=0,which=0,show=true,view,model,drag,renderId
+const pressed=(id,flag)=>el(id).setAttribute('aria-pressed',String(flag))
+function paint(quick=false){
+ cancelAnimationFrame(renderId)
+ renderId=requestAnimationFrame(()=>{
+  const scene=draw(canvas,model,view,null,quick)
+  if(!scene)return
+  const ctx=canvas.getContext('2d'),px=scene.px
+  function dot(i,color,r){
+   const [x,y]=scene.p[i]
+   ctx.beginPath();ctx.arc(x,y,r*px,0,Math.PI*2)
+   ctx.fillStyle=color;ctx.fill()
+   ctx.strokeStyle='#fff9ec';ctx.lineWidth=1.4*px;ctx.stroke()
+  }
+  if(show)for(const i of data.ring)dot(i,data.slow.includes(i)?'#b17b1f':'#19588c',3.8)
+  dot(data.ring[which],'#db4813',6.1)
+ })
+}
+function reset(){
+ view={theta:.48,phi:-.53,zoom:.96,dx:0,dy:0};paint()
+}
+function choose(n){
+ rings=n
+ for(let i=2;i<=5;i++)pressed('r'+i,i===n)
+ const count=[35,112,315,847][n-2]
+ const colors=data.T.map((f,i)=>i<7?[229,140,62]:i<35?[43,159,148]:i<112?[65,117,143]:i<315?[121,154,159]:[179,185,178])
+ model={P:data.P.slice(0,[29,85,232,617][n-2]),T:data.T.slice(0,count),colors,center:[0,0,0]}
+ el('size').textContent=model.P.length+' vertices · '+count+' faces'
+ paint()
+}
+function ratiosFor(k){
+ const q=10**-k
+ const values=data.basis.map(([v,w])=>{
+  const z=v.map((a,i)=>a+q*w[i])
+  return metric===0?Math.abs(z[0]):Math.hypot(...z.slice(1))
+ })
+ return values.slice(1).map(a=>a/values[0])
+}
+const power=()=>Number(el('power').value)/1000
+const termsFor=k=>ratiosFor(k).map(x=>Math.min(1,x)**power())
+const sum=s=>s.reduce((a,b)=>a+b,0)
+function update(){
+ const k=Number(el('mix').value)
+ const ratios=ratiosFor(k),terms=termsFor(k),score=sum(terms)
+ const fmt=x=>x<.001||x>1000?x.toExponential(2):Number(x.toPrecision(4)).toString()
+ pressed('proj',metric===0);pressed('eucl',metric===1)
+ el('powerVal').textContent=power().toFixed(3)
+ el('mixVal').innerHTML='10<sup>−'+k+'</sup>'
+ el('mix').setAttribute('aria-valuetext','10 to the negative '+k)
+ el('score').textContent=score.toFixed(4)+' / '+limit.toFixed(4)
+ for(let i=0;i<21;i++){
+  const button=el('v'+i)
+  const label='Vertex '+data.ring[i]+' · ratio '+fmt(ratios[i])+' · term '+terms[i].toFixed(4)
+  button.title=label;button.setAttribute('aria-label',label)
+  button.firstChild.style.height=(terms[i]*100)+'%'
+  pressed('v'+i,i===which)
+ }
+ el('value').textContent='Vertex '+data.ring[which]+' · ratio '+fmt(ratios[which])
+ el('estimate').textContent='Term '+terms[which].toFixed(4)
+ el('comment').textContent=(score<limit?'Below':'Above')+' the graph bound by '+Math.abs(limit-score).toFixed(4)+'. Nine vertices contribute 1 each. The twelve slow vertices add '+(score-9).toFixed(4)+' in total.'
+ paint()
+}
+for(let i=0;i<21;i++){
+ const b=document.createElement('button')
+ b.id='v'+i;b.innerHTML='<span class="bar13"></span>'
+ if(data.slow.includes(data.ring[i]))b.className='slow'
+ b.onclick=()=>{which=i;update()}
+ el('bars').append(b)
+}
+for(let j=2;j<=5;j++)el('r'+j).onclick=()=>choose(j)
+el('home').onclick=reset
+el('dots').onclick=()=>{show=!show;pressed('dots',show);paint()}
+el('proj').onclick=()=>{metric=0;update()}
+el('eucl').onclick=()=>{metric=1;update()}
+el('power').oninput=el('mix').oninput=update
+el('quarter').onclick=()=>{el('power').value='250';update()}
+el('pass').onclick=()=>{
+ let k=6
+ while(k<160&&sum(termsFor(k))>=limit)k++
+ el('mix').value=k;update()
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,view.theta,view.phi]}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ view.theta=drag[2]+(e.clientX-drag[0])*.011
+ view.phi=drag[3]+(e.clientY-drag[1])*.011
+ paint(true)
+}
+canvas.onlostpointercapture=()=>{drag=null;paint()}
+canvas.onkeydown=e=>{
+ if(!e.key.startsWith('Arrow'))return
+ e.preventDefault()
+ if(e.key==='ArrowLeft')view.theta-=.18
+ if(e.key==='ArrowRight')view.theta+=.18
+ if(e.key==='ArrowUp')view.phi-=.18
+ if(e.key==='ArrowDown')view.phi+=.18
+ paint()
+}
+new ResizeObserver(()=>paint()).observe(canvas)
+reset();choose(5);update()
+})()
+</script>
+</body></html>
