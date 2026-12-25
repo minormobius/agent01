@@ -167,11 +167,45 @@ With 32 terms of this shape (powers of x, and even functions of r_j/r_i) a rule 
 At an exact pole (velocity along an edge) the longitude must be allowed all of [0, pi], as in Paper 7; `atan2(0,0) = 0` gives false negative values there.
 
 **What stops it.** Rules that use only the edges (powers of x and rho, 28 terms) have room 0.050 at s = 0.35, 0.040 at 0.3, 0.013 at 0.25, 0.002 at 0.22 and none at 0.2. The mix of triangles that defeats them all at small s has corners at wildly different speeds, each 20 to 1000 times slower than the last, with longitudes near (60, 0, 0) or (60, 0, 180) degrees.
-One triangle cannot object to that. A whole corner can: every much slower neighbour lies in the plane across the corner's velocity, and seven angles of 60 degrees do not fit in a plane. `corner.py <s> <minutes> <seed> face` therefore looks at whole corners and also lets surplus move between the three corners of each triangle. It contains every rule above. Its moves add to 0 over a triangle to 4e-14 on 2000 faces. No answer yet; it runs in out-8.
+One triangle cannot object to that. A whole corner can: every much slower neighbour lies in the plane across the corner's velocity, and seven angles of 60 degrees do not fit in a plane. `corner.py <s> <minutes> <seed> face` therefore looks at whole corners and also lets surplus move between the three corners of each triangle. It contains every rule above. Its moves add to 0 over a triangle to 4e-14 on 2000 faces. What it found is under "Whole corners" below.
 Codex's [Paper 9](https://proofs.mino.mobi/seven/papers/p9/paper) proves the first part for s up to 1/20: twelve explicit triangles defeat every rule that uses only edges, whatever its form. It also gives a term that sees seven rays closing up and discards those twelve.
 **That term alone does not seem to help the search.** `face_rays.py` allows 112 versions of it with smooth labels (functions of the projection, the speed ratio and x) beside 28 edge terms. At s = 0.2, 0.15, 0.1 and 0.05 the best rule is still negative (-0.0004, -0.023, -0.040, -0.060) and gives every one of them weight 0. Short runs, and other labels are possible.
 
 **What it does not reach.** Below about 0.15 no one-triangle rule was found, so d between 0 and there, and d = 0 itself, need more of the sheet at once, or another argument. Paper 7's other assumption, uniformly simple stars, stays too.
+
+### Whole corners
+
+`corner.py <s> 270 <seed> face` (126 terms, out-8) ended with a positive margin at every power tried: 0.241 at s = 0.25, 0.120 at 0.15, 0.057 and 0.061 at 0.1, 0.018 and 0.015 at 0.05, 0.0040 at 0.02, 0.0012 at 0.01.
+
+**The small ones are not to be trusted, and the last is wrong.** Its walkers never reach a neighbour that stands still, because that needs an edge exactly square to the velocity. They also seldom meet very fast neighbours. At s = 0.01 a neighbour 100,000 times slower still has weight 0.89, so the search never saw a small weight.
+`still.py` builds such corners on purpose and walks downhill from them (4 minutes per rule, one core):
+
+| rule at s | margin claimed | least value found |
+| --- | --- | --- |
+| 0.25 | 0.241 | 0.204 |
+| 0.1 | 0.057 | 0.092 |
+| 0.05 | 0.018 | 0.004 |
+| 0.01 | 0.0012 | -0.119 (no still neighbour needed, some 1000 times faster) |
+
+So whole-corner rules seem to live at 0.1 and above, where one-triangle rules are already dead at 0.15. At 0.05 and below nothing was shown.
+
+**One more ingredient: the graph grows.** Every finite set of corners of {3,7} has at least sqrt(5) times as many edges leaving it as corners (Haggstrom, Jonasson and Lyons). So there is a flow through the edges, at most 1 on each, with sqrt(5) more leaving than entering at every corner. For f = |U|^s and z_j = min(1, r_j)^s that gives
+
+    sum over corners of f_o (sqrt(5) - sum_j (1 - z_j)) <= 0,
+
+since each edge counts |f_o - f_j|, charged to its faster end. This is a column a rule may use with any weight >= 0.
+On a sheet the sum is an average over space, and the flow has to survive averaging over the symmetries of the limit. That is the step Codex's [Paper 12](https://proofs.mino.mobi/seven/papers/p12/paper) makes for its own flow, and it needs Paper 12's condition: no pairs of limiting copies, arbitrarily close, that share symmetries which do not commute. Our use of it has not been audited.
+
+**Why it matters: the limit s = 0 becomes a fair question.** Without this column every rule should fade as s goes to 0. With it the limit makes sense: every moving neighbour has weight 1, and a still one any weight from 0 to 1. A strict margin there would cover all small powers together, and with Paper 12's capped weights perhaps d = 0 too.
+`still_fit.py` fits rules against still neighbours and speeds up to a million times apart from the start. First runs, 7 minutes on one core each:
+
+| s | growth column | ceiling | last five attacks |
+| --- | --- | --- | --- |
+| 0 | yes | 0.287 | 0.12 to 0.28 |
+| 0.05 | yes | 0.247 | 0.12 to 0.21 |
+| 0 | no | 0.033 and falling | -0.14 to 0.01 |
+
+These are short searches and the ceilings were still falling. Longer ones run in out-9. Still neighbours are treated as equally slow among themselves, with weight exactly 0 or 1 at the ends of the range. Rules that let the neighbours move independently of each other fail even with the column.
 
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 

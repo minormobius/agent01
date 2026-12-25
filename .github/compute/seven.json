@@ -1,79 +1,56 @@
 {
- "run": "out-8",
- "why": "Runs after out-7. (1) corner.py with `face`: whole corners, with surplus also moving between the three corners of each triangle. This contains every one-triangle rule. Those die near s = 0.2, on triangles whose corners move at wildly different speeds; does the whole corner see what is wrong with them? (2) face.py: how low and how short can one-triangle rules be? (3) The clean seventh rings and the two four-dimensional chains go on from where out-7 leaves them.",
+ "run": "out-9",
+ "why": "Runs after out-8. (1) still_fit.py: whole-corner rules fitted against neighbours that stand still or move a million times faster, which corner.py missed, with and without the growth of the {3,7} graph (Codex's Paper 12). Does the margin at s = 0 survive a long attack? If so all small powers may fall together. (2) The best clean seventh rings and the second ten-layer chain go on.",
  "minutes": 330,
  "groups": [
   {
-   "name": "star-a",
+   "name": "still-a",
    "cmds": [
-    "python seven/lab/corner.py 0.1 270 1 face",
-    "python seven/lab/corner.py 0.05 270 1 face",
-    "python seven/lab/corner.py 0.02 270 1 face",
-    "python seven/lab/corner.py 0.25 270 1 face"
+    "python seven/lab/still_fit.py 0 300 1 2 grow",
+    "python seven/lab/still_fit.py 0 300 2 2 grow"
    ]
   },
   {
-   "name": "star-b",
+   "name": "still-b",
    "cmds": [
-    "python seven/lab/corner.py 0.15 270 2 face",
-    "python seven/lab/corner.py 0.1 270 2 face",
-    "python seven/lab/corner.py 0.05 270 2 face",
-    "python seven/lab/corner.py 0.01 270 2 face"
+    "python seven/lab/still_fit.py 0.02 300 1 2 grow",
+    "python seven/lab/still_fit.py 0.05 300 1 2 grow"
    ]
   },
   {
-   "name": "face-a",
+   "name": "still-c",
    "cmds": [
-    "python seven/lab/face.py 0.7 120 1 flat",
-    "python seven/lab/face.py 0.65 120 1 flat",
-    "python seven/lab/face.py 0.7 240 1 small",
-    "python seven/lab/face.py 0.4 240 1 small"
+    "python seven/lab/still_fit.py 0.1 300 1 2 grow",
+    "python seven/lab/still_fit.py 0.17 300 1 2 grow"
    ]
   },
   {
-   "name": "face-b",
+   "name": "still-d",
    "cmds": [
-    "python seven/lab/face.py 0.5 240 2 mid",
-    "python seven/lab/face.py 0.35 240 1 mid",
-    "python seven/lab/face.py 0.25 240 1 mid",
-    "python seven/lab/face.py 0.2 240 1 mid"
+    "python seven/lab/still_fit.py 0.25 300 1 2 grow",
+    "python seven/lab/still_fit.py 0 300 3 2"
    ]
   },
   {
-   "name": "face-c",
+   "name": "still-e",
    "cmds": [
-    "python seven/lab/face.py 0.25 240 3 big",
-    "python seven/lab/face.py 0.2 240 1 big"
+    "python seven/lab/still_fit.py 0.1 300 2 2",
+    "python seven/lab/still_fit.py 0.05 300 2 2"
    ]
   },
   {
    "name": "near-a",
    "cmds": [
-    "python seven/lab/side.py grow --upto 8 --seed 33 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix33",
-    "python seven/lab/side.py grow --upto 8 --seed 34 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix34",
     "python seven/lab/side.py grow --upto 8 --seed 35 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix35",
-    "python seven/lab/side.py grow --upto 8 --seed 36 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix36"
-   ]
-  },
-  {
-   "name": "near-b",
-   "cmds": [
-    "python seven/lab/side.py grow --upto 8 --seed 37 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix37",
-    "python seven/lab/side.py grow --upto 8 --seed 38 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix38",
     "python seven/lab/side.py grow --upto 8 --seed 39 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix39",
-    "python seven/lab/side.py grow --upto 8 --seed 40 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix40"
+    "python seven/lab/side.py grow --upto 8 --seed 40 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix40",
+    "python seven/lab/side.py grow --upto 8 --seed 33 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix33"
    ]
   },
   {
    "name": "ten-b",
    "cmds": [
     "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.25 --seed 2 --out four/a-cap35-s2"
-   ]
-  },
-  {
-   "name": "ten-c",
-   "cmds": [
-    "python seven/lab/four.py grow seven/lab/sheets/unzipped_3.json 3 --upto 10 --minutes 310 --dmax 0.05 --slack 0.95 --lp-minutes 45 --lp-tol 1e-4 --cap 0.35 --out four/b-cap60"
    ]
   }
  ]
