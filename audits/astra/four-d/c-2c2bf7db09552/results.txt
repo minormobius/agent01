@@ -1,0 +1,16 @@
+lambda^-4 in (.02128623625220818, .02128623625220819)
+ring fraction > .19544947873394343, log(lambda)/log(40) in (.2608,.2609)
+one-step columns from ring 1 outward 1617 all L/lambda, none L
+15 annuli: probability rows 1, rescaled columns L, each vertex entry <= 1
+side_6
+all edges <1e-180, inverse infinity norm <= 1518358185327718959065
+B scores equal to one on 1,0,1 7
+center 615 371 248 224 563 701 379
+support sizes 2 27 residual in trillionths rounded up, full then grid 7 7
+positive, >=.022, all fans, individual 467 6 9 957
+side_6b
+all edges <1e-180, inverse infinity norm <= 8176626245781382
+B scores equal to one on 1,0,1 6
+center 660 437 268 257 594 703 459
+support sizes 2 27 residual in trillionths rounded up, full then grid 9 9
+positive, >=.022, all fans, individual 474 10 12 971
