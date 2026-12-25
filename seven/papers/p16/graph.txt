@@ -1,0 +1,4 @@
+Lower neighbors and tied partners per group [(12, [6, 7]), (12, [6, 7]), (11, [13, 14, 15]), (12, [0, 1, 13, 14, 15]), (12, [0, 1, 14, 15]), (12, [5, 6, 19, 20]), (12, [5, 6, 7, 19, 20]), (11, [5, 6, 7]), (12, [13, 14]), (12, [13, 14])]
+Mean, selected density, outer charge Q(a=-84, b=288) Q(a=-80, b=210) Q(a=-2144, b=5628)
+Sharp constant Q(a=Fraction(10304, 389), b=Fraction(-284, 389)) approximately 26.209567230861104
+Possible transfer intervals 438 nonzero 187 of which downward 23 endpoint checks 168

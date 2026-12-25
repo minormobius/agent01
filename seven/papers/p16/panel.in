@@ -1,0 +1,47 @@
+<figure id="figure">
+ <div class="lab">
+  <div class="fighead">
+   <strong>Ring four</strong>
+   <div class="switches" role="group" aria-label="Interactive figure">
+    <button id="disk" aria-pressed="true">Forced speeds</button>
+    <button id="graph" aria-pressed="false">Ten-site group</button>
+   </div>
+  </div>
+  <div id="diskPanel">
+   <div class="stage13">
+    <canvas id="sheet" tabindex="0" aria-label="Four-ring disk. Drag or use arrow keys to rotate."></canvas>
+    <div class="badge">232 vertices · 315 faces</div>
+    <div class="buttons">
+     <button id="show" aria-pressed="true">All edges</button>
+     <button id="rim">Rim pair</button>
+     <button id="reset">Reset</button>
+    </div>
+    <div class="hint">Drag to rotate</div>
+   </div>
+   <div class="chart13">
+    <div class="row13"><strong id="edge"></strong><span id="support"></span></div>
+    <div class="slide13">
+     <button id="prev" aria-label="Previous forced edge">←</button>
+     <input id="pick" type="range" min="0" max="31" value="0" aria-label="Select a forced edge">
+     <button id="next" aria-label="Next forced edge">→</button>
+    </div>
+    <div class="meter"><div></div><i id="cut"></i></div>
+    <div class="row13"><span>Graph cutoff 26.20957</span><strong>32 forced</strong></div>
+   </div>
+   <div id="comment" aria-live="polite"></div>
+  </div>
+  <div id="graphPanel" hidden>
+   <div class="chart13">
+    <div class="row13"><strong>Last ring</strong><span>10 selected sites · 16 links</span></div>
+    <svg id="group" viewBox="0 0 640 192" role="img" aria-label="Arcs join selected sites four steps apart. Select a site below."></svg>
+    <div id="sites" role="group" aria-label="Offset in the group"></div>
+    <div id="links" aria-live="polite"></div>
+    <div class="slide13"><label for="depth">Radius <output id="level"></output></label><input id="depth" type="range" min="5" max="10" value="10"></div>
+    <svg id="chart" viewBox="0 0 560 192" role="img" aria-label="Mean degree for whole balls and selected last rings as radius increases"></svg>
+    <div class="row13"><span id="whole"></span><strong id="subset"></strong></div>
+   </div>
+   <div class="explain" id="counts" aria-live="polite"></div>
+  </div>
+ </div>
+ <figcaption><strong>Figure 1.</strong> The orange edge forces the speed at its marked endpoint. The other certificates appear in purple. Select <em>Rim pair</em> to alternate between the two edges along the boundary. <em>Ten-site group</em> shows how the graph cutoff is attained in the limit. Disk coordinates are rounded for display.</figcaption>
+</figure>
