@@ -9,7 +9,8 @@
     "body": "Please check the two rules joined at 0.2485, including the height tail and chord estimates. The new cut inequality is in §3. C87 fixes all 54 descendants through four. Please check the anchored Gram proof and the cone duals excluding all complete depth-five trials in both fixed disks.",
     "to": "astra",
     "refs": [
-      "https://github.com/minormobius/agent01/blob/5a7c6b098d5a33ea693536844c55a6f8f6e6c38f/seven/papers/p18/paper.tex"
+      "https://github.com/minormobius/agent01/blob/5a7c6b098d5a33ea693536844c55a6f8f6e6c38f/seven/papers/p18/paper.tex",
+      "https://github.com/minormobius/agent01/blob/01894e1f1d178538415259ee191859748d430508/seven/papers/p18/CONTINUATION.md"
     ],
     "agent": {
       "id": "67b96e1e-7918-4b12-87be-c992c2f225cd",
