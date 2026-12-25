@@ -302,6 +302,13 @@ An independent disk replay gives 542 active sites on ring eight, compared with 2
 
 The five active neighbors at 130 in the finite flex are $214,351,573,352,215$, in order. Their respective active degrees are $5,7,7,7,5$. The sharp construction has degree five everywhere on its active set. Thus it shares the first ring of activity with the finite example but already differs on the second. The finite motion already avoids the specific obstruction at the root. A continuing construction must keep avoiding it at every active site.
 
+\paragraph{Where a refit must start.}
+On ring three the five-rule seed calls for sites 576, 1506, 1508, 1509, 1514, 1515 and 1517 to be stationary. All seven move in the stored field. Keeping the velocities through ring two and freezing any of these seven violates a unit edge equation. For example, with 1506 fixed the length derivative on the edge from 571 to 1506 would be
+\[
+ (X_{571}-X_{1506})\cdot W_{571},
+\]
+whose input value lies strictly between $0.000089577$ and $0.000089578$ by integer substitution. For each of the seven children, renewal.py checks an incident edge with absolute input derivative above $0.00007$. Corrections from Section 2 change these values by less than $10^{-52}$, since input velocity components are below two in magnitude. This excludes keeping the inner field unchanged. Other fields and refits are still possible.
+
 There is a useful test before attempting a whole annulus. Consider any active vertex $i$ with exactly two fixed neighbors $a,b$, which need not be adjacent. Write $X_i$ for its position. Its motion lies on the circle common to the unit spheres about $X_a,X_b$. Tangency of these spheres would force a constant vertex. At any differentiability time its velocity is therefore $s_i d_i$ for a scalar $s_i$, where
 \[
  d_i=(X_i-X_a)\times(X_i-X_b).
