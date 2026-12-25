@@ -1,0 +1,13 @@
+movers, rows, freedom, least shifted pivot floor in 1e-10 77 188 43 507537299
+supported words [((), 62), ((-53,), 1), ((-49,), 2), ((43,), 6), ((71,), 6)]
+1 two loops [(-72, 15), (42, 15)] levels [1, 2, 5, 13, 34, 78, 122, 189]
+5 unlifted hits [(1965, ()), (1966, ())]
+6 unlifted hits [(1967, (49,)), (1968, (49,))]
+states and transitions 610777 691181
+-1 two loops [(-28, 12), (-11, 13)] levels [1, 2, 5, 13, 34, 78, 122, 189]
+5 unlifted hits [(1965, ()), (1966, ())]
+6 unlifted hits [(1967, (49,)), (1968, (49,))]
+states and transitions 611089 691889
+distinct parents missing a sixth slot 36
+C two-face uses 3 minimum in 1e-8 101662053 transport failures [(49, 140, 'cycle'), (49, 140, 'lift'), (59, 166, 'cycle'), (87, 390, 'lift')]
+D two-face uses 40 minimum in 1e-8 102247114 transport failures [(59, 166, 'cycle'), (94, 421, 'cycle'), (130, 573, 'lift')]

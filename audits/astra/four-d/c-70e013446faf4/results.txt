@@ -1,0 +1,15 @@
+partial masks ['00000', '00001', '10000', '10001'] possible inner shared bits [(0, 1), (1, 0), (1, 1)]
+482 arcs, tight 45 least strict slack 37461/40328000 prefactors 5237787645/2261639609 370077716335/160576412239
+renewal residual 3999073533402978564637651/3764538000000000000000000000000 -234472046761829529907/37645400000000000000000000
+capacities [((1, Fraction(2239711, 201640)), 7), ((1, Fraction(1197991, 100820)), 2016), ((1, Fraction(2552253, 201640)), 616), ((2, Fraction(122212561, 8065600)), 1624)] tested 316 rules ['S', 'T', 'U', 'V', 'W', 'X', 'Y', 'u', 'v', 'w', 'x', 'y']
+active counts [1, 5, 14, 22, 42, 82, 150, 288, 542] quiet per orientation 1597
+active D130 neighbors [214, 351, 573, 352, 215] active ring two 14
+movers, rows, freedom, least shifted pivot floor in 1e-10 77 188 43 512445328
+supported words [((), 62), ((-53,), 1), ((-49,), 2), ((43,), 6), ((71,), 6)]
+1 two loops [(-72, 15), (42, 15)] levels [1, 2, 5, 13, 34, 89, 205, 189]
+6 unlifted hits [(1965, ()), (1966, ())]
+states and transitions 638499 718924
+-1 two loops [(-28, 12), (-11, 13)] levels [1, 2, 5, 13, 34, 89, 205, 189]
+6 unlifted hits [(1965, ()), (1966, ())]
+states and transitions 638818 719636
+distinct parents missing a sixth slot 23

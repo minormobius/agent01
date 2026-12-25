@@ -1,0 +1,22 @@
+elementary collapses 19 triangles 14 edges
+elementary collapses 99 triangles 81 edges
+cycle lengths [25, 27, 96, 196, 1268] next counts [(2, 1883), (3, 1500), (4, 53), (5, 2)]
+cycle lengths [51, 55, 200, 414, 2718] next counts [(2, 5266), (3, 3434), (4, 2)]
+all edges <1e-180, inverse infinity norm <= 8176631391092057
+clearance > 21778 millionths. Convex hull separations 47150
+movers, rows, freedom, least shifted pivot floor in 1e-10 77 188 43 514614406
+supported words [((), 62), ((-53,), 1), ((-49,), 2), ((43,), 6), ((71,), 6)]
+1 two loops [(-72, 15), (42, 15)] levels [1, 2, 5, 13, 34, 89, 202, 189]
+6 unlifted hits [(1965, ()), (1966, ())]
+states and transitions 637649 718074
+-1 two loops [(-28, 12), (-11, 13)] levels [1, 2, 5, 13, 34, 89, 202, 189]
+6 unlifted hits [(1965, ()), (1966, ())]
+states and transitions 637966 718784
+distinct parents missing a sixth slot 28
+chord 921 186427293
+chord 1493 184402857
+chord 1494 179972498
+chord 2158 105701663
+chord 2163 144332974
+[1493, 1494, 2223, 2224] floor error times 1e25 3919177867686446577701631
+[2163, 2158, 2241, 2236] floor error times 1e25 1268599364783431336464928

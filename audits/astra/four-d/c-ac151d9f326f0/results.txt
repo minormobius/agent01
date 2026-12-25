@@ -1,0 +1,14 @@
+third 589 rows, 633 variables, residual <1e-94
+kept-pin rows 156, augmented columns 102, |V118| floor in millionths 2968501
+clearance > 16000 millionths. Convex hull separations 1555
+four 589 rows, 633 variables, residual <1e-94
+clearance > 15000 millionths. Convex hull separations 1540
+clearance > 15000 millionths. Convex hull separations 1547
+clearance > 15000 millionths. Convex hull separations 1556
+clearance > 15000 millionths. Convex hull separations 1545
+A-D floors in billionths 180607430 796450414
+inner, anchors, edges, dynamic 20 21 81 69
+returns 36 minimum at zero floor times 1e12 36250450
+32 panels. Upper bounds in 1e-12 for residual, speed, variation 1929 891783115487 3817903004904
+512 rank tests pass at 0.011
+256 clearances pass at 0.015

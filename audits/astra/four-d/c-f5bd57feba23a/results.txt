@@ -1,0 +1,27 @@
+P22 section 2. Printed estimate too large. Incidence Gram [[5, -1, -1, -1], [-1, 4, 0, -1], [-1, 0, 4, -1], [-1, -1, -1, 4]] largest eigenvalue 6, squared bound 147/31250
+12-row thresholds .012 and .099, lock via 216,215,130. Refit rank 363.
+second joint rank 458
+cubic replacement 204 absolute v component floor times 1e6 564022
+clearance > 49000 millionths. Convex hull separations 1504
+secondB joint rank 458
+triple joint rank 458
+clearance > 36000 millionths. Convex hull separations 1493
+clearance > 36000 millionths. Convex hull separations 1493
+clearance > 36000 millionths. Convex hull separations 1494
+endpoint displacement floor in billionths 3573116 149051742
+arc six norm floors in millionths [124134767, 3799644, 11225755, 17820430, 4140657, 9505489]
+right inverse defect upper times 1e15 188
+upper contraction and image/radius ppm 745402 912637
+17 clearance tests passed, midpoint residual <1e-22, minimum excursion floor times 1e12 2685967
+short six norm floors in millionths [14976995365, 131799193, 1039496930, 12978848648, 3067553208, 66719825259]
+right inverse defect upper times 1e15 1
+upper contraction and image/radius ppm 682521 681854
+17 clearance tests passed, midpoint residual <1e-22, minimum excursion floor times 1e12 1714
+implications 490 visited through 14 26965 surviving size-14 sets 332
+witness [12, 25, 29, 34, 37, 44, 45, 60, 64, 65, 69, 75, 76, 77]
+disk2 0 ordinary and quadratic tests 136 104
+disk4 0 ordinary and quadratic tests 136 104
+arc -1 ordinary and quadratic tests 240 0
+arc 1 ordinary and quadratic tests 240 0
+short -1 ordinary and quadratic tests 240 0
+short 1 ordinary and quadratic tests 240 0

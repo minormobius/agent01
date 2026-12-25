@@ -1,0 +1,16 @@
+tail reserve, chord constant floor in millionths 16004 2265220
+2479 2485 Bernstein max 47723/50000 chord loss upper in billionths 13298
+2485 2500 Bernstein max 119/125 chord loss upper in billionths 82710
+movers, rows, freedom, least shifted pivot floor in 1e-10 215 531 114 689038585
+C 87 1 levels [1, 2, 5, 13, 34, 75, 109] moving [1, 0, 0, 0, 0, 0, 7]
+C 87 -1 levels [1, 2, 5, 13, 34, 76, 109] moving [1, 0, 0, 0, 0, 0, 7]
+movers, rows, freedom, least shifted pivot floor in 1e-10 16 40 8 4000733819
+C 257 1 levels [1, 2, 5, 13, 29, 41, 83] moving [1, 0, 0, 0, 0, 0, 0]
+C trials, pairs, certified, min 1e-8, full fifth 8638 392 388 101662053 252
+C 55 156 6 sizes, joint bound in 1e-8 [144, 143] 102770706
+movers, rows, freedom, least shifted pivot floor in 1e-10 36 88 20 578643996
+D 287 1 levels [1, 2, 5, 13, 28, 49, 75] moving [1, 0, 0, 0, 0, 0, 0]
+movers, rows, freedom, least shifted pivot floor in 1e-10 12 32 4 33866564
+D 611 1 levels [1, 2, 5, 10, 20, 36, 62] moving [1, 0, 0, 0, 0, 0, 0]
+D trials, pairs, certified, min 1e-8, full fifth 8638 392 387 102770706 252
+D 126 557 5 sizes, joint bound in 1e-8 [76, 75] 102770706
