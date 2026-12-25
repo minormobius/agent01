@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 here = Path(__file__).resolve().parent
 root = here.parents[2]
@@ -27,6 +27,8 @@ sources = [
         "support.txt",
         "spatial.py",
         "spatial.txt",
+        "renewal.py",
+        "renewal.txt",
         "pattern.py",
         "pattern.txt",
         "view.py",

@@ -1,7 +1,7 @@
 """An exact certificate for the growth bound on continuous spatial flexes."""
 
 from fractions import Fraction as Q
-from itertools import product
+from itertools import pairwise, product
 
 if not __debug__:
     raise RuntimeError("Run with assertions enabled")
@@ -39,11 +39,7 @@ def arcs():
                 for p in range(d + 1) if y else [0]:
                     if y and sum(seq) + p < 5:
                         continue
-                    ordinary = (
-                        p == d
-                        and seq.count(0) == 2
-                        and (0, 0) in zip(seq, seq[1:])
-                    )
+                    ordinary = p == d and seq.count(0) == 2 and (0, 0) in pairwise(seq)
                     charge = cap[d] if y and not ordinary else 0
                     cost = new - t * weight(d, p, x + z, y) + y - charge
                     yield src, dest, cost
@@ -69,8 +65,8 @@ def verify():
     start = 5 * Q(min(w[1, 1]), 100)
     step = t - 1 / lo
     assert (lo, hi, start, step) == (10, Q(6319, 100), Q(3483, 20), Q(67, 40))
-    short = start * (step / t)**3 / hi
-    long = (start - 7/t - 21/t**2) / (1 + 1/(lo*step) + t/(lo*step**2)) / hi
+    short = start * (step / t) ** 3 / hi
+    long = (start - 7 / t - 21 / t**2) / (1 + 1 / (lo * step) + t / (lo * step**2)) / hi
     print("Prefactors through four and from five", short, long)
     assert min(short, long) > Q(9, 4)
 
@@ -82,13 +78,13 @@ def local():
     partial = []
     for mask in product((0, 1), repeat=5):
         row = (0, *mask, 0)
-        if any(row[i] and not (row[i-1] and row[i+1]) for i in (2, 3, 4)):
+        if any(row[i] and not (row[i - 1] and row[i + 1]) for i in (2, 3, 4)):
             continue
         if sum(mask) == 5:
             continue
-        first, last = 2*row[1], 6-2*row[5]
-        assert not any(row[first:last+1])
-        assert all(sum(s) != 1 for s in product((-1, 1), repeat=last-first))
+        first, last = 2 * row[1], 6 - 2 * row[5]
+        assert not any(row[first : last + 1])
+        assert all(sum(s) != 1 for s in product((-1, 1), repeat=last - first))
         partial.append("".join(map(str, mask)))
     print("Partial escape masks excluded by parity", partial)
 
@@ -104,7 +100,7 @@ def local():
             assert m == n == p == blocks[1]
             # A common third vertex cannot be one unit vertically
             # from each endpoint of a unit edge.
-            assert all(abs(a-b) != 1 for a,b in product((-1, 1), repeat=2))
+            assert all(abs(a - b) != 1 for a, b in product((-1, 1), repeat=2))
         else:
             if m[3]:
                 m, n, p = p[::-1], n[::-1], m[::-1]
@@ -124,9 +120,9 @@ def stars_check():
 
     rings, active, L = example(6)
     # Labels and fixed edges in the two-ring viewer.
-    assert rings[1] == list(range(1,8))
+    assert rings[1] == list(range(1, 8))
     assert 10 in active and 9 not in active
-    for i, j in [(0,1), (0,5), (2,3), (4,10)]:
+    for i, j in [(0, 1), (0, 5), (2, 3), (4, 10)]:
         assert i in active and j in active and j in L[i]
         assert len((set(L[i]) & set(L[j])) - active) == 1
     assert 10 in L[3] and 4 in L[3]
@@ -142,10 +138,10 @@ def stars_check():
             d = sum(depth[j] < k for j in link)
             sites = {i, *link}
             for a, b in zip(link, link[1:] + link[:1]):
-                v, = (set(L[a]) & set(L[b])) - {i}
+                (v,) = (set(L[a]) & set(L[b])) - {i}
                 sites.add(v)
             assert len(sites) == 15
-            assert sum(t**(k-depth[j]) for j in sites) <= cap[d]
+            assert sum(t ** (k - depth[j]) for j in sites) <= cap[d]
             count += 1
     print("Checked reciprocal neighborhoods and capacities", count)
 

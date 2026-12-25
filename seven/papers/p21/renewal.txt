@@ -1,0 +1,13 @@
+S AAAAA -> AABAABAABAABAA degrees [5, 7, 7, 7, 5]
+T AABAABAABAABAA -> AAB.AB..AABA...BA.BA...BA.BA...BA.BAA degrees [5, 6, 5, 6, 5, 5, 6, 5, 5, 6, 5, 5, 6, 5]
+U AB -> AABA degrees [5, 5]
+V AAB -> AAB..BA degrees [5, 5, 5]
+W AAB -> AAB.ABA degrees [5, 6, 5]
+X AABA -> AAB.AB.BAA degrees [5, 6, 6, 5]
+Y ABA -> AAB.BAA degrees [5, 6, 5]
+Matrix [[0, 0, 0, 1, 0], [1, 0, 1, 0, 0], [0, 1, 0, 0, 1], [1, 2, 0, 0, 0], [0, 2, 0, 0, 0]]
+D130 first two rings [214, 351, 573, 352, 215, 78, 45] [129, 350, 571, 572, 930, 1510, 931, 1511, 1512, 932, 1513, 933, 574, 575, 353, 216, 131, 79, 26, 25, 77]
+Order 1 quiet at depth 8 1597
+Order -1 quiet at depth 8 1597
+Sites checked against Theorem 4 166
+Active by ring [1, 5, 14, 22, 42, 82, 150, 288, 542]

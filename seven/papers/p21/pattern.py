@@ -1,7 +1,7 @@
 """Independent disk check of the symbolic construction and both ordered trees."""
 
-from verify21 import prev, stars
 from support import rules
+from verify21 import prev, stars
 
 
 def example(depth=8):

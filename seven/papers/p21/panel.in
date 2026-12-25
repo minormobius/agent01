@@ -1,4 +1,4 @@
-<figure id="figure"><span id="sixth"></span><span id="pattern"></span><span id="lock"></span>
+<figure id="figure"><span id="sixth"></span><span id="pattern"></span><span id="lock"></span><span id="candidate"></span>
  <div class="lab">
   <div class="fighead">
    <div class="switches modes" role="group" aria-label="View">
@@ -19,7 +19,7 @@
    <div class="row13"><strong id="score" aria-live="polite"></strong>
     <div class="switches">
      <div class="switches" id="switchFrame" role="group" aria-label="Compare placements"><button id="old">Before</button><button id="new">Repaired</button></div>
-     <button id="reverse">Reverse</button>
+     <button id="variant" hidden>New pattern</button><button id="reverse">Reverse</button>
     </div>
    </div>
    <div id="slots"></div>

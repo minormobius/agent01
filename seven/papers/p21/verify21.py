@@ -1,29 +1,29 @@
 """Exact checks for both new tips and all returns on the enlarged frame."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / "p20"))
 import verify20 as prev
 from verify20 import (
-    stars,
-    tree,
-    missing,
-    json,
-    norm2,
-    sub,
-    isqrt,
-    m,
-    geometry,
-    clearance,
-    margin,
-    patch,
-    order,
     Counter,
-    follow,
-    cycles,
     avoid,
+    clearance,
+    cycles,
+    follow,
+    geometry,
+    isqrt,
+    json,
+    m,
+    margin,
+    missing,
+    norm2,
+    order,
+    patch,
+    stars,
+    sub,
+    tree,
 )
 
 
@@ -88,9 +88,9 @@ def check():
         assert set(prefix[:144]) & S == {130} and set(prefix[144:]) & S == {1965, 1966}
         words = follow(L, 130, 573, o, 6, labels)
         assert words[1965] == words[1966] == ()
-        assert set(words) - set(i for i, _, _ in oldrows[6]) == {2252, 2253, 2254}
+        assert set(words) - {i for i, _, _ in oldrows[6]} == {2252, 2253, 2254}
         holes = missing(L, o, rows[5])
-        assert sum(map(lambda t: len(t[2]), holes)) == 28
+        assert sum(len(t[2]) for t in holes) == 28
         assert len(holes) == 19
         counts.append(set(words))
         print(
