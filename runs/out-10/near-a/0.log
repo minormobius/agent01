@@ -1,0 +1,8 @@
+$ python seven/lab/side.py grow --upto 8 --seed 35 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix35
+start 0, seed 35
+resuming at layer 7, 0.3417 grown, after 346 moves
+  move 370 layer 7 grown 0.5391 margin 6.34e-03 gap 0.014 step 1.7e-02 (6402s)
+  move 390 layer 7 grown 0.6323 margin 8.87e-03 gap 0.023 step 1.1e-02 (12120s)
+  move 400 layer 7 grown 0.6815 margin 2.21e-04 gap 0.008 step 5.0e-03 (14736s)
+  move 410 layer 7 grown 0.7057 margin 4.31e-03 gap 0.008 step 2.3e-03 (17772s)
+out of time on layer 7 at 0.7159

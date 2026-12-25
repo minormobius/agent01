@@ -1,0 +1,19 @@
+{
+ "group": "short-b",
+ "status": [
+  {
+   "cmd": "python seven/lab/short_loop.py 0.33 0.06 300 63 2 short/four33.npz four seven/lab/sheets/hard_corners.npz",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 15253
+  },
+  {
+   "cmd": "python seven/lab/short_loop.py 0.33 0.2 300 64 2 short/any33-wide.npz seven/lab/sheets/hard_corners.npz",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18042
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "group": "short-c",
+ "status": [
+  {
+   "cmd": "python seven/lab/short_loop.py 0.26 0.1 300 65 2 short/edge26.npz edge seven/lab/sheets/hard_corners.npz",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18040
+  },
+  {
+   "cmd": "python seven/lab/short_loop.py 0.26 0.1 300 66 2 short/any26.npz seven/lab/sheets/hard_corners.npz",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18076
+  }
+ ]
+}
