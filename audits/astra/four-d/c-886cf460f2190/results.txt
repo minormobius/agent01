@@ -1,0 +1,56 @@
+direct whole-site reach tests 150
+integer front extrema tests 120 max depth 96
+C 7/2 unexcluded length bound (-85938/4375,307501/35000) floor in 1e-12 2546832833
+C 4 unexcluded length bound (-195001/10000,350001/40000) floor in 1e-12 65550704822
+k 2 threshold floor in 1e-15 67993897058584
+k 3 threshold floor in 1e-15 1447334156497
+k 4 threshold floor in 1e-15 30808296791
+k 5 threshold floor in 1e-15 655792684
+k 6 threshold floor in 1e-15 13959358
+improvement factor (47/2,21/2)
+Frame C
+vertices, edges, faces, disjoint bridges 2175 5183 2936 73
+all edges <1e-180, inverse infinity norm <= 1518358185327718959065
+unit normal dot unit field floors in millionths [54980, 14072]
+clearance > 8906 millionths. Convex hull separations 44609
+Frame D
+vertices, edges, faces, disjoint bridges 2157 5144 2916 72
+all edges <1e-180, inverse infinity norm <= 8176626245781382
+unit normal dot unit field floors in millionths [18890, 8481]
+clearance > 21778 millionths. Convex hull separations 44939
+Frame C
+original passes in 4858/5516/3647 (0, 215, 0) at 6 413 1092 J6,J7 floor in 1e-7 47016719 88349103
+refit passes in 4858/5516/3647 (56, 516, 45) at 6 413 1092 J6,J7 floor in 1e-7 10013231 18650562
+passing centers per successful root [(6, [(1, 239), (2, 137), (3, 17), (4, 2)]), (7, [(1, 45)])]
+depth 7 roots with >=3 candidates 1008 best root 725 minimum third J floor in 1e-7 73364709
+Frame D
+original passes in 4858/5516/3647 (0, 68, 0) at 3 402 654 J6,J7 floor in 1e-7 53381922 119405912
+refit passes in 4858/5516/3647 (83, 278, 53) at 3 402 654 J6,J7 floor in 1e-7 16218961 29689936
+passing centers per successful root [(6, [(1, 228), (2, 30), (3, 19), (4, 4)]), (7, [(1, 53)])]
+depth 7 roots with >=3 candidates 1008 best root 1592 minimum third J floor in 1e-7 78966976
+C all CSV costs and orientation counts matched 56 retained trials 508
+first-ring passes [9, 32, 43, 45, 46, 51]
+paper minimum bounds in 1e-12, index, root, center, trials (1292089156530, 1292089156550, 27, 434, 6, 10)
+roots 395 cross-checked orientations 11060
+6 full level 4 pairs 56 trials 492 minimum in 1e-12, root, center, trials (1447057803253, 1447057803274, 434, 6, 10) below 1.0001 0
+6 full level 5 pairs 56 trials 492 minimum in 1e-12, root, center, trials (2233221292066, 2233221292095, 436, 6, 10) below 1.0001 0
+6 full level 6 pairs 56 trials 492 minimum in 1e-12, root, center, trials (4527309578187, 4527309578229, 412, 5, 10) below 1.0001 0
+6 rim level 4 pairs 516 trials 4356 minimum in 1e-12, root, center, trials (235607934408, 235607934416, 1061, 0, 10) below 1.0001 26
+6 rim level 5 pairs 516 trials 4356 minimum in 1e-12, root, center, trials (297729642599, 297729642615, 1061, 0, 10) below 1.0001 5
+6 rim level 6 pairs 516 trials 4356 minimum in 1e-12, root, center, trials (1372737389675, 1372737389704, 1116, 0, 10) below 1.0001 0
+7 rim level 4 pairs 45 trials 374 minimum in 1e-12, root, center, trials (235607934408, 235607934416, 1061, 6, 10) below 1.0001 7
+7 rim level 5 pairs 45 trials 374 minimum in 1e-12, root, center, trials (297729642599, 297729642615, 1061, 6, 10) below 1.0001 2
+7 rim level 6 pairs 45 trials 374 minimum in 1e-12, root, center, trials (2107257537325, 2107257537354, 1087, 6, 10) below 1.0001 0
+D all CSV costs and orientation counts matched 83 retained trials 722
+first-ring passes [14, 20, 29, 35, 46, 48, 75]
+paper minimum bounds in 1e-12, index, root, center, trials (2044013964753, 2044013964768, 13, 401, 3, 10)
+roots 281 cross-checked orientations 7868
+6 full level 4 pairs 83 trials 710 minimum in 1e-12, root, center, trials (2683260406586, 2683260406602, 401, 3, 10) below 1.0001 0
+6 full level 5 pairs 83 trials 710 minimum in 1e-12, root, center, trials (4890900816332, 4890900816361, 402, 3, 10) below 1.0001 0
+6 full level 6 pairs 83 trials 710 minimum in 1e-12, root, center, trials (12761305131192, 12761305131247, 402, 3, 10) below 1.0001 0
+6 rim level 4 pairs 278 trials 2376 minimum in 1e-12, root, center, trials (627397958744, 627397958752, 1174, 3, 10) below 1.0001 3
+6 rim level 5 pairs 278 trials 2376 minimum in 1e-12, root, center, trials (1188557575835, 1188557575856, 1121, 0, 10) below 1.0001 0
+6 rim level 6 pairs 278 trials 2376 minimum in 1e-12, root, center, trials (1951321063178, 1951321063207, 1153, 0, 10) below 1.0001 0
+7 rim level 4 pairs 53 trials 454 minimum in 1e-12, root, center, trials (1078030367261, 1078030367269, 1509, 3, 10) below 1.0001 0
+7 rim level 5 pairs 53 trials 454 minimum in 1e-12, root, center, trials (1812864708694, 1812864708710, 1509, 3, 10) below 1.0001 0
+7 rim level 6 pairs 53 trials 454 minimum in 1e-12, root, center, trials (3986709446834, 3986709446863, 1061, 3, 10) below 1.0001 0

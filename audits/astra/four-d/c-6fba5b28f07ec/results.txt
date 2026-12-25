@@ -1,0 +1,31 @@
+10 ancestor words, 487 disjoint descendant phase cells, 17 coarse rows
+ordinary mean in Q(sqrt(5)) (348,-144)
+lower links 118 ties 16 sharp mean (9878/389,142/389)
+possible pieces 438 lateral 164 downward 23
+certificate cells 84 refined cells 487 exact balances 974
+distinct nonzero inverse downward pieces 23
+radius ball ordered selected ordered 1 8 0 1 0
+radius ball ordered selected ordered 2 29 210 8 0
+radius ball ordered selected ordered 3 85 1554 29 210
+radius ball ordered selected ordered 4 232 5334 85 1554
+radius ball ordered selected ordered 5 617 15330 302 7210
+radius ball ordered selected ordered 6 1625 41538 827 20958
+radius ball ordered selected ordered 7 4264 110166 2185 56546
+radius ball ordered selected ordered 8 11173 289842 5734 149562
+radius ball ordered selected ordered 9 29261 760242 15023 393022
+radius ball ordered selected ordered 10 76616 1991766 39341 1030386
+rim32 232 546 315 least leading determinant 6.03486855e-06
+clearance > 8900 millionths. Convex hull separations 4451
+ring 1 leading [3, 4, 5] min margins P and E^2 8.6053962 6.2668036
+ring 2 leading [10, 11, 12, 20, 21, 22, 23, 24] min margins P and E^2 156.4662 1597.0224
+ring 3 leading [37, 38, 39, 40, 41, 42, 43, 64, 65, 67, 68, 70, 73, 74, 75] min margins P and E^2 196.52307 20033.794
+edge classes FF FS SS 124 51 371 rows 1092 shift 1/ 1000000 defect 3.099485551e-13
+fast ring four 32 minimum squared speed excess 9576222.29
+singular lower bounds in millionths o, other full, 115, 117 848828 500869 6932 74703
+rim i j sign size reserve*1e17 grid*1e17 change*1e18 115 190 -1 71 100000000000000 95610 13652
+rim i j sign size reserve*1e17 grid*1e17 change*1e18 117 194 -1 71 100000000000000 4546016 2255780
+sign counts [(('radial', -1), 14), (('radial', 1), 16), (('rim', -1), 2)]
+max grid residual ceil in 1e-17 4546016
+max change allowance ceil in 1e-18 2255780
+smallest reserve*1e17 and target (1613196937, 187)
+verified targets [108, 109, 110, 111, 113, 114, 115, 117, 118, 119, 122, 123, 124, 125, 179, 180, 181, 183, 187, 188, 189, 190, 193, 194, 195, 196, 201, 202, 203, 205, 206, 207]
