@@ -106,12 +106,27 @@ function diagram(){
  lines(E,'#bcc2bc',depth<=4?.85:.45,()=>true)
  lines(E,green,depth<=3?2.8:depth===4?2:1.3,(i,j)=>live.has(i)&&live.has(j))
  if(paths)lines(tree,'#ae6231',depth<=4?1.9:1.1,()=>true)
+ if(depth===2){
+  ctx.beginPath()
+  for(const i of [3,4,10])ctx.lineTo(...P[i])
+  ctx.closePath();ctx.fillStyle='#edb165aa';ctx.fill()
+  lines([[0,1],[0,5],[2,3],[4,10]],'#984016',4,()=>true)
+ }
  P.forEach(([x,y],i)=>{
   const on=live.has(i)
   ctx.beginPath();ctx.arc(x,y,i===0?6:on?Math.max(1.6,5.9-depth*.77):Math.max(.6,3-depth*.48),0,2*Math.PI)
   ctx.fillStyle=i===0?rust:on?green:'#879598';ctx.fill()
   if(on){ctx.lineWidth=.75;ctx.strokeStyle='#fff';ctx.stroke()}
  })
+ if(depth===2){
+  ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+  for(const i of [1,2,3,4,5,10]){
+   const [x,y]=P[i],r=i===10?.83:.7
+   ctx.beginPath();ctx.arc(x*r,y*r,i===10?11:9,0,2*Math.PI)
+   ctx.fillStyle=i===10?'#9c3f18':'#fffdf5';ctx.fill()
+   ctx.fillStyle=i===10?'#fff':'#193c3b';ctx.fillText(i===10?'B₃':i,x*r,y*r)
+  }
+ }
 }
 const legend=pairs=>el('tip').innerHTML=pairs.map(([color,name])=>'<span style="--tone:'+color+'">'+name+'</span>').join('')
 const cell=(style,top,bottom)=>'<div class="'+style+'"><small>'+top+'</small>'+bottom+'</div>'
@@ -137,12 +152,18 @@ function update(recenter=true){
   const {rings,A}=data.graph
   const num=rings.map(row=>row.filter(v=>A.includes(v)).length)
   el('overview').textContent='Abstract tiling  ·  Ring '+(index+1)
-  legend([[rust,'Root'],[green,'Active'],['#879598','Stationary'],...(paths?[['#ae6231','Assigned tree']]:[])])
+  legend([[rust,'Root'],[green,'Active'],['#879598','Stationary'],...(paths?[['#ae6231','Assigned tree']]:[]),...(index===1?[['#984016','Forced vertical']]:[])])
   el('score').textContent=num[index+1]+' active of '+rings[index+1].length+' on this ring'
   el('slots').innerHTML=items.map(n=>'<button data-ring="'+n+'" aria-pressed="'+(n===index+1)+'"><small>Ring '+n+'</small>'+num[n]+'</button>').join('')
   for(const b of el('slots').children)b.onclick=()=>{index=+b.dataset.ring-1;update(false)}
   el('detail').textContent='Every active interior site has five active neighbors. All '+[2,5,13,34,89,233][index]+' assigned descendants at this level are stationary.'
-  el('comment').textContent='Three rules repeat on the graph. AB gives AABA, AABA gives AABA and BAA, and BAA gives AB and BAA. A has one inward neighbor and B has two. A spatial realization remains open.'
+  el('comment').textContent='Three rules repeat on the graph. AB gives AABA, AABA gives AABA and BAA, and BAA gives AB and BAA. A has one inward neighbor and B has two. Section 5 proves this pattern cannot be a continuous flex in 3D.'
+  if(index===1){
+   el('detail').textContent='The highlighted triangle blocks this motion. The dark orange edges would all have to be parallel to the fixed edge between the two gray sites on ring one.'
+   el('comment').innerHTML='Measure height along that fixed edge. Sites 3 and 4 must have equal height. But 4 to B₃ is vertical, so site 3 must be half a unit above or below 4. <a href="#s5">See the contradiction in Section 5</a>.'
+  }else{
+   el('comment').innerHTML+=' <a href="#lock">Inspect the blocked triangle</a>.'
+  }
   if(recenter)view={theta:0,phi:0}
   paint();return
  }
@@ -216,9 +237,10 @@ canvas.onkeydown=e=>{
 }
 new ResizeObserver(()=>paint()).observe(canvas)
 function jump(){
- const target={'#pattern':'patternTab','#sixth':'six','#figure':'pairs'}[location.hash]
+ const target={'#lock':'patternTab','#pattern':'patternTab','#sixth':'six','#figure':'pairs'}[location.hash]
  if(!target)return
  choose(target)
+ if(location.hash==='#lock'){index=1;paths=false;update()}
  el('figure').scrollIntoView({block:'start'})
 }
 update();jump()

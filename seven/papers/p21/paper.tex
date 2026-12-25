@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-We close both pairs of stars that required a shared tip in Paper 20. The refit keeps every old face, reaches 205 of 233 sixth-level sites in each order, and increases the certified finite clearance to more than $0.027999$. For the full regular triangular tiling with seven faces at a vertex, we prove a separate restriction on continuous motion. If the root moves, the number of moving sites at graph distance $n$ grows at least as fast as $\lambda^n$, where $\lambda>1$ solves $\lambda(\lambda-1)^2=1$. The rate is sharp for the necessary condition of five moving neighbors. Three substitution rules realize it on the infinite graph while leaving both assigned trees stationary away from the root. Realizing that pattern by moving unit triangles in three dimensions remains open.
+We close both pairs of stars that required a shared tip in Paper 20. The refit keeps every old face, reaches 205 of 233 sixth-level sites in each order, and increases the certified finite clearance to more than $0.027999$. For the full regular triangular tiling with seven faces at a vertex, we prove a separate restriction on continuous motion. If the root moves, the number of moving sites at graph distance $n$ grows at least as fast as $\lambda^n$, where $\lambda>1$ solves $\lambda(\lambda-1)^2=1$. The rate is sharp for the necessary condition of five moving neighbors. Three substitution rules realize it on the infinite graph while leaving both assigned trees stationary away from the root. We prove that no continuous spatial flex can realize this pattern. An obstruction on fifteen sites and their stars gives the strictly larger lower bound $(9/4)(1.775)^{n-1}$ for the number of moving sites on ring $n$ in three dimensions. The existence of a static full sheet remains open.
 \end{abstract}
 
 \secname{Two kinds of growth}
@@ -160,11 +160,113 @@ Every outward child of an inactive parent is inactive. It remains to check that 
 
 As an independent check, pattern.py constructs the disk of radius eight, reads neighbors from its oriented faces and checks every interior active degree and every assigned step. It finds 265 active sites on the eighth ring of 6,909 vertices. Both orders reach 1,597 distinct inactive sites there. The substitution proof has no depth cutoff.
 
+\secname{An obstruction from the anchor edges}
+
+The infinite pattern of Section 4 fails in space. In fact a whole family of local activity patterns fails. The proof uses only finitely many vertices and unit bars. The use of complex coordinates below is a test on polynomial identities satisfied by an actual motion.
+
+Call an active site \emph{paired} if it has exactly two fixed neighbors and these are adjacent in its link. Their unit edge is its anchor edge. Let $D(x)$ consist of $x$, its seven neighbors and the seven sites opposite $x$ across the edges of its link. The last seven are the shared children at distance two about $x$. The relation $y\in D(x)$ is symmetric, since the two triangles on the common edge may be read in reverse.
+
+\begin{theorem}
+In a continuous flex of an injective unit realization in $\R^3$, for each active $x$ there is an active site in $D(x)$ that is not paired. The assertion only needs the stars of the sites of $D(x)$.
+\end{theorem}
+
+\begin{proof}
+Assume all active sites in $D(x)$ are paired. Their positions $X_i$ run on circles of radius $\sqrt{3}/2$. Write $C_i$ for the midpoint of the corresponding fixed unit edge and $e_i$ for a real unit vector along it. The equations are
+\[
+ (X_i-C_i)\cdot e_i=0,\qquad (X_i-C_i)\cdot(X_i-C_i)=3/4.
+\]
+The same equations hold over the complex numbers using the bilinear dot product without conjugation.
+
+\paragraph{Making the center unbounded.}
+Take the field generated over the rationals by the finitely many fixed coordinates in the patch. It is countable, as is its algebraic closure. Some real coordinate of $X_x$ sweeps a nontrivial interval, so choose a time when this coordinate is transcendental over the field. There is a sequence of embeddings of the field of all patch coordinates at this time into $\mathbb C$, fixing the fixed coordinates, for which that coordinate tends to infinity in modulus. Indeed extend the chosen coordinate to a transcendence basis, send it to itself plus a positive integer, and fix the other basis elements. This preserves algebraic independence. Extend to the remaining finitely many algebraic generators successively by choosing roots in $\mathbb C$. Thus all circle and squared edge equations hold along this sequence. No complex motion or regularity of the real path is presumed.
+
+Pass to a subsequence on which each site converges in $\mathbb C^3$ or escapes to infinity in the usual Hermitian norm. For each escaping site take a further common subsequence on which its position divided by that norm converges to a nonzero vector $v_i$. At an escaping paired site $v_i\cdot v_i=v_i\cdot e_i=0$. Thus its real and imaginary parts are perpendicular, of equal nonzero length, and span the plane normal to $e_i$.
+
+\paragraph{Two consequences of the edge equations.}
+For adjacent escaping paired sites, the two vectors $v_i,v_j$ are orthogonal for the bilinear product. To see this, expand the squared distance and divide by the product of their norms. The circle equations make each self-product $X_i\cdot X_i$ at most linear in its own norm. Two nonzero orthogonal null vectors in three complex dimensions are proportional, since a totally isotropic plane would be contained in its one-dimensional orthogonal complement. In particular the real anchor directions are parallel.
+
+If instead the neighbor has finite limit $Y$, expansion about $C_i$ and division by the escaping norm give
+\[
+ v_i\cdot(Y-C_i)=0.
+\]
+Consequently two adjacent escaping paired sites with a common finite neighbor have collinear anchor edges. Their center difference is real and perpendicular to the real and imaginary parts of the same null direction. The same collinearity follows if their anchor edges share a vertex.
+
+In either collinear case, the two anchor edges must meet end to end. Indeed they are distinct, since a pair of adjacent vertices in this tiling has just two common neighbors and these are not adjacent. The unit segments have disjoint interiors by real injectivity, and their midpoints are at distance at most one by projection of the real unit bar joining the two moving sites. Hence they touch at an actual common endpoint. Also the moving bar is parallel to the anchor edges, since its entire unit length is used by this projection. Call such a bar vertical relative to this direction.
+
+\paragraph{Propagation through one star.}
+Suppose a paired center escapes and every active neighbor is paired. Read its link as a chain between the two fixed anchors, with five active sites $1,2,3,4,5$ in order. Orient the axis so that the anchors have heights $-1/2,1/2$ about the midpoint. If only some of the five escape, every endpoint of a run of escaping neighbors shares a finite neighbor with the center. Its anchor edge must therefore share an anchor with the center. Only sites 1 and 5 can do this. Unless all five escape, the only possible escaping sites are isolated endpoints 1 or 5, possibly neither.
+
+All finite neighbors have limits in the same plane $v^\perp$ after subtracting the center midpoint. This plane is spanned over $\mathbb C$ by $e$ and $v$. Thus a unit edge between two such limits changes height by $1$ or $-1$, since the null component contributes zero to its square. If site 1 escapes, the bar to it is vertical with height change $-1$. Site 2 then has height $-1/2$ by subtraction of the two unit equations in their common triangle. This relation is preserved by the embeddings. Similarly if 5 escapes, site 4 has height $1/2$. The finite chain from height $-1/2$ to $1/2$, shortened by two edges at each escaping end, now has six, four or two edges. An even number of signed unit steps cannot sum to one. Therefore all five escape. Their anchor edges are parallel and the two end bars are vertical.
+
+\paragraph{The incompatible triangle.}
+Apply propagation at $x$. Use the same numbering and height convention in the original real configuration. Sites 1 and 5 have heights $-1,1$, so by their triangles with $x$, sites 2 and 4 have heights $-1/2,1/2$.
+
+Write $B_i$ for the shared outward child between $i$ and $i+1$, for $1\le i\le4$. Both $B_1,B_4$ are active. Indeed the second fixed neighbor at site 1 has to be beside the first fixed neighbor in its link, on the side away from $x$. The same holds at 5. At each of 2, 3 and 4, the two fixed sites must be consecutive among the four outward neighbors, consisting of a shared child, two private children and a shared child. Thus $B_2,B_3$ cannot both be fixed.
+
+Whenever both flanking shared children of one of 2, 3 or 4 are active, the two private children are fixed. Propagation applies at that parent too. Its active neighbors are all in $D(x)$, and its own escape has already been proved. The bars to both shared children are therefore vertical in the same direction as before. If both $B_2,B_3$ are active, this makes both bars from $B_2$ to 2 and 3 vertical, impossible in an equilateral triangle.
+
+By reversing the chain and height axis if necessary, it remains that $B_2$ is fixed and $B_3$ active. Sites 2 and 3 are escaping and share a fixed neighbor, so their bar is vertical. Site 3 has height $1/2$ or $-3/2$, of which only $1/2$ is within one of site 4. At site 4 both flanking children are active, so its bar to $B_3$ is vertical. The third vertex 3 of that triangle must be halfway in height between 4 and $B_3$. Instead 3 and 4 have equal height. This is the contradiction.
+\end{proof}
+
+In the substitution, the two inactive neighbors are consecutive at every active site. This can be read directly from the four rows by adding the lateral bits on the two ends of the outward list. Already the root and the active sites of its first two rings violate Theorem 4. The argument excludes a continuous motion with this support, even if the triangles farther out have yet to be placed.
+
+\secname{A stronger bound in three dimensions}
+
+\begin{theorem}
+In any continuous flex of an injective unit realization of the full tiling in $\R^3$, about any active root, the number of active sites in each ring satisfies
+\[
+ a_n \ge \frac94 \left(\frac{71}{40}\right)^{n-1},\qquad n\ge1.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $t=71/40=1.775$. Mark an active site as exceptional if it has an inactive inward neighbor or fails to be paired. At any active site with all inward neighbors active, being paired means there are exactly two zeros, consecutive in the list consisting of the left lateral bit, all outward bits, then the right lateral bit. Thus the transitions of Section 3 detect every exception. By Theorem 4 every active site on ring three or later belongs to $D(y)$ for some exceptional $y$ on a positive ring.
+
+\paragraph{Covering costs.}
+For $y$ on ring $m\ge1$, write $d$ for its inward degree, and $n(i)$ for the ring of $i$. The following numbers bound $\sum_{i\in D(y)}t^{m-n(i)}$ from above.
+\[
+ C_1=3+6/t+3/t^2+3t,\qquad C_2=5+5/t+2/t^2+2t+t^2.
+\]
+Indeed the center and two lateral sites contribute three. There are $5-d$ outward and $d$ inward sites. Of the seven opposite sites, the $4-d$ across pairs of outward neighbors are two rings farther out. The two across a lateral and outward neighbor are one ring farther out. The two across a lateral and inward neighbor are at worst one ring inward for type A. For type B both lateral neighbors are private children of the two respective parents, so both opposite sites here are on ring $m$. Finally type B has one opposite site across its two parents, two rings inward. This proves both bounds. Let $J_m$ be the sum of $C_d$ over exceptional sites on ring $m$.
+
+\paragraph{Local inequalities.}
+Use the following new weights divided by 100, in the order of Section 3. Inactive sites again weigh zero. Write $G_m$ for the ring sum.
+\[
+\begin{array}{cc|rrr}
+ &p&0&1&2\\ \hline
+ A&0&1000&1740&2949\\
+ A&1&5834&6319&3483\\
+ B&0&1000&1000&1000\\
+ B&1&6107&4367&2632\\
+ B&2&6085&4358&2631
+\end{array}
+\]
+For each transition take the new block weight minus $t$ times the parent weight. Add one if the parent is active and subtract $C_d$ if it is exceptional. For this cost the potential in spatial.txt satisfies all 482 inequalities of Section 3, with 45 equalities. The program spatial.py verifies them using rational arithmetic. Summing around the ring gives
+\[
+ G_{m+1}\ge tG_m+J_m-a_m.
+\]
+In particular $10a_m\le G_m\le63.19a_m$, $G_1\ge5(34.83)=174.15$ and $G_{m+1}\ge sG_m$ with $s=t-1/10=1.675$.
+
+\paragraph{The two ends of the sum.}
+For $N\ge5$, sum the recurrence after multiplying by $t^{-m}$ for $1\le m<N$. The covering costs pay for every active site on rings 3 through $N-3$, since its exceptional site is at most two rings away. Thus
+\[
+ G_N t^{1-N}\ge G_1-7/t-21/t^2-a_{N-2}t^{2-N}-a_{N-1}t^{1-N}.
+\]
+The last two terms in absolute value total at most $(t/(10s^2)+1/(10s))G_N t^{1-N}$. Rearranging gives
+\[
+ a_N t^{1-N}\ge\frac{174.15-7/t-21/t^2}{63.19(1+t/(10s^2)+1/(10s))}>\frac94.
+\]
+For $1\le N\le4$ the bound follows from $174.15(s/t)^3/63.19>9/4$.
+\end{proof}
+
+This separates the minimum degree problem from the spatial problem. The base $1.775$ is a lower bound. No claim of sharpness in space is made. The result applies even to a path without a nonzero derivative at any specified time. It does not impose a flex on a static realization.
+
+\clearpage
 \secname{What the geometry still needs}
 
-The five active neighbors at 130 in the finite flex are $214,351,573,352,215$, in order. Their respective active degrees are $5,7,7,7,5$. The sharp construction has degree five everywhere on its active set. Thus it shares the first ring of activity with the finite example but already differs on the second. A geometric construction using the substitution would have to change the motion.
+The five active neighbors at 130 in the finite flex are $214,351,573,352,215$, in order. Their respective active degrees are $5,7,7,7,5$. The sharp construction has degree five everywhere on its active set. Thus it shares the first ring of activity with the finite example but already differs on the second. The finite motion already avoids the specific obstruction at the root. A continuing construction must keep avoiding it at every active site.
 
-There is a useful test before attempting a whole annulus. In the sharp pattern each active vertex $i$ has exactly two fixed neighbors $a,b$. Write $X_i$ for its position. Its motion lies on the circle common to the unit spheres about $X_a,X_b$. Tangency of these spheres would force a constant vertex. At any differentiability time its velocity is therefore $s_i d_i$ for a scalar $s_i$, where
+There is a useful test before attempting a whole annulus. Consider any active vertex $i$ with exactly two fixed neighbors $a,b$, which need not be adjacent. Write $X_i$ for its position. Its motion lies on the circle common to the unit spheres about $X_a,X_b$. Tangency of these spheres would force a constant vertex. At any differentiability time its velocity is therefore $s_i d_i$ for a scalar $s_i$, where
 \[
  d_i=(X_i-X_a)\times(X_i-X_b).
 \]
@@ -177,6 +279,6 @@ This follows by multiplication without dividing by an edge coefficient. Singular
 \paragraph{A sufficient limiting criterion.}
 For a static sheet it would suffice to produce arbitrarily large complete disks as follows. Fix the central triangle and prescribe a positive number $\delta_k$ for each radius $k$ in advance. In every disk of radius $n$, require unit edges and separation at least $\delta_k$ between every two disjoint closed simplices of the concentric $k$-disk, for every $k\le n$. The numbers may decrease to zero arbitrarily quickly. Each vertex at radius $j$ stays in a bounded ball of radius $j$ about the root. A diagonal subsequence converges at every label. Edge lengths and each finite separation bound survive by continuity. Any collision of distinct barycentric points gives one on disjoint subfaces by canceling common barycentric mass and renormalizing. Both subfaces lie in some fixed disk, a contradiction.
 
-This criterion permits refitting earlier vertices. What must survive is a positive bound on each fixed inner disk, independent of all later steps. The repeating activity pattern supplies neither such separation nor the spatial triangles on the intervening inactive sites. Those are the outstanding geometric requirements.
+This criterion permits refitting earlier vertices. What must survive is a positive bound on each fixed inner disk, independent of all later steps. The sharp graph pattern has been excluded as a continuous flex. The compactness criterion remains available even for a sequence of rigid disks.
 % END BODY
 \end{document}

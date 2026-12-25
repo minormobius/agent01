@@ -25,6 +25,8 @@ sources = [
         "replay.txt",
         "support.py",
         "support.txt",
+        "spatial.py",
+        "spatial.txt",
         "pattern.py",
         "pattern.txt",
         "view.py",
