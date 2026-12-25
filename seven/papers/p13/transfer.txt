@@ -1,0 +1,4 @@
+ring 5 vertices 385 runs of 2 and 4 14 21 highest charge in fifths 48
+ring 6 vertices 1008 runs of 2 and 4 35 56 highest charge in fifths 48
+ring 7 vertices 2639 runs of 2 and 4 91 147 highest charge in fifths 48
+ring 8 vertices 6909 runs of 2 and 4 238 385 highest charge in fifths 48

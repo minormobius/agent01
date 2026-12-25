@@ -1,0 +1,33 @@
+#figure,#paper,.body section,#resources,.claim{scroll-margin-top:76px}
+.display math{font-size:1em}
+.fighead,.row13,.slide13,.switches,.buttons{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fighead{padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--rule)}
+.lab button{cursor:pointer;background:var(--paper);border:1px solid var(--rule);color:var(--accent);padding:6px 9px}
+.lab button[aria-pressed=true]{color:white;background:#12665f;border-color:#12665f}
+.switches,.buttons{gap:4px;font-size:13px}
+.stage13{position:relative;background:radial-gradient(ellipse at center,#fcfaf4,#e7e4d9);border-bottom:1px solid var(--rule)}
+#sheet{width:100%;height:clamp(320px,42vh,440px);display:block;touch-action:none;cursor:grab}
+#sheet:active{cursor:grabbing}
+.buttons,.badge,.hint{position:absolute;bottom:10px;right:12px}
+.badge,.hint{left:12px;right:auto;font:12px var(--sans);background:#fffdf8eb;padding:5px 7px;border-radius:4px;color:var(--soft);pointer-events:none}
+.badge{top:10px;bottom:auto}
+.chart13{padding:13px 18px 10px;font-variant-numeric:tabular-nums}
+.row13{font-size:12px;color:var(--soft);flex-wrap:wrap}
+.row13 strong{font-size:17px;color:var(--ink);font-weight:600}
+.slide13{margin-top:13px;font-size:13px}
+.slide13 input{flex:1;min-width:70px;accent-color:#12665f}
+.slide13 label{width:100px}
+.slide13 button{padding:1px 8px;font-size:17px}
+#bars{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:3px;background:linear-gradient(transparent 49%,var(--rule) 50%,transparent 51%);border-bottom:1px solid #9f9480;margin:12px 0 9px}
+#bars button{background:none;height:68px;position:relative;border:0;border-radius:2px;padding:0}
+#bars .bar13{background:#147671;border-radius:2px 2px 0 0;position:absolute;bottom:0;left:0;right:0;min-height:2px}
+#bars button[aria-pressed=true] .bar13{background:#c95323}
+#bars button:hover,#bars button[aria-pressed=true]{background:#c7532215}
+#comment{font:14px/1.5 var(--sans);color:#4d483f;padding:11px 18px;background:var(--panel);border-top:1px solid var(--rule)}
+@media(max-width:620px){
+ .bar nav{gap:10px}.brand{font-size:18px}.lab{font-size:13px}.fighead{padding:9px;flex-wrap:wrap}
+ .chart13{padding:12px 10px}.switches button,.buttons button{font-size:12px;padding:6px}
+ #bars{gap:2px}#sheet{height:300px}.row13 strong{font-size:14px}
+ .buttons{right:7px}.badge,.hint{left:7px}
+}
+@media(max-width:370px){.demo{display:none}.fighead{justify-content:center}.hint{font-size:11px}.buttons button{font-size:11px}}

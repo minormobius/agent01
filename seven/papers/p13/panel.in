@@ -1,0 +1,17 @@
+<figure id="figure">
+ <div class="lab">
+ <div class="fighead"><strong>Four finite fits</strong><div class="switches" role="group" aria-label="Patch"><button id="d12">D12</button><button id="d49">D49</button><button id="d24">D24</button><button id="wide">Wider</button></div></div>
+ <div class="stage13"><canvas id="sheet" tabindex="0" aria-label="Triangular sheet, drag or press the arrow keys to rotate"></canvas>
+ <div class="badge" id="size"></div>
+ <div class="buttons"><button id="skin" aria-pressed="true">Outer ring</button><button id="home">Reset</button></div>
+ <div class="hint">Drag to rotate</div></div>
+ <div class="chart13">
+ <div class="row13"><div class="switches" role="group" aria-label="Gap measure"><button id="proj">Projected</button><button id="eucl">Euclidean</button></div><strong id="score"></strong></div>
+ <div class="slide13"><label for="power">Power <output id="powerVal"></output></label><input type="range" min="300" max="6000" step="1" value="2500" id="power"><button id="quarter">¼</button></div>
+ <div class="bars" id="bars" role="group" aria-label="Contributions in cyclic order on ring two"></div>
+ <div class="row13"><span id="value"></span><span id="estimate"></span></div>
+ </div>
+ <div id="comment" aria-live="polite"></div>
+ </div>
+ <figcaption id="caption"><strong>Figure 1.</strong> The bars give the 21 terms of the score. Select one to locate its vertex on the folded sheet. The orange marker shows through the faces. The gray outer ring can be hidden. The slider changes the exponent on the same fixed motion.</figcaption>
+</figure>

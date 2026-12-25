@@ -112,3 +112,12 @@ seven/papers/p12/*.in
 seven/papers/p12/*.txt
 seven/papers/p12/*.md
 seven/papers/p12/*.json
+seven/papers/p13/*.py
+seven/papers/p13/*.js
+seven/papers/p13/*.mjs
+seven/papers/p13/*.css
+seven/papers/p13/*.in
+seven/papers/p13/*.txt
+seven/papers/p13/*.md
+seven/papers/p13/*.json
+seven/papers/p13/*.npz

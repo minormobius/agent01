@@ -1,0 +1,40 @@
+d12 rings 3
+Predecessor counts {0: 1, 1: 1, 2: 54, 3: 29} right inverse bound 1319563553
+stored minimum normal cosine in millionths, rounded down 347
+Gap above 1000 millionths and above 1000 for added pairs. Nearby pairs 636 separations 1483
+projected
+critical power between 1712 and 1713 over 16384
+quarter score in millionths 7050879 7050880
+Euclidean
+critical power between 2860 and 2861 over 16384
+quarter score in millionths 9117160 9117161
+d49 rings 3
+Predecessor counts {0: 1, 1: 1, 2: 54, 3: 29} right inverse bound 367258689430149035
+stored minimum normal cosine in millionths, rounded down 316
+Gap above 300 millionths and above 300 for added pairs. Nearby pairs 651 separations 1498
+projected
+critical power between 1743 and 1744 over 16384
+quarter score in millionths 7497394 7497395
+Euclidean
+critical power between 2164 and 2165 over 16384
+quarter score in millionths 8473957 8473958
+d24 rings 4
+Predecessor counts {0: 1, 1: 1, 2: 145, 3: 85} right inverse bound 26620068276154
+stored minimum normal cosine in millionths, rounded down 211
+Gap above 3 millionths and above 3 for added pairs. Nearby pairs 2057 separations 4500
+projected
+critical power between 4088 and 4089 over 16384
+quarter score in millionths 9593218 9593219
+Euclidean
+critical power between 8754 and 8755 over 16384
+quarter score in millionths 11098831 11098832
+wide rings 4
+Predecessor counts {0: 1, 1: 1, 2: 145, 3: 85} right inverse bound 2208042834135
+stored minimum normal cosine in millionths, rounded down 6
+Gap above 2800 millionths and above 2800 for added pairs. Nearby pairs 2124 separations 4567
+projected
+critical power between 2592 and 2593 over 16384
+quarter score in millionths 8431197 8431198
+Euclidean
+critical power between 4084 and 4085 over 16384
+quarter score in millionths 9595854 9595855

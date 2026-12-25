@@ -1,0 +1,10 @@
+side_6 positive witnesses 1444 of 1785
+max grid residual in trillionths, rounded up 664
+minimum score in millionths 11303310 at center 49
+all 21-site scores above 11 85 of 85
+minimum at power 1/2 in millionths 9862313 at center 49
+side_6b positive witnesses 1457 of 1785
+max grid residual in trillionths, rounded up 1604
+minimum score in millionths 11152512 at center 49
+all 21-site scores above 11 85 of 85
+minimum at power 1/2 in millionths 9723070 at center 49
