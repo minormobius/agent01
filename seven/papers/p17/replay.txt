@@ -1,0 +1,26 @@
+Frame C
+V E F 2175 5183 2936 rank 73 rims [13, 16, 21, 42, 113, 1353]
+Based circuits 73 longest 18 edges
+Six rings 2240 of 2240, seventh 292 of 3647
+Predecessor counts {0: 48, 1: 202, 3: 1131, 2: 794} right inverse bound 14532217682224886
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths -1347884
+Stored normal margin in millionths 54980
+Predecessor counts {0: 48, 1: 202, 3: 1131, 2: 794} right inverse bound 14532217682224886
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths -301
+Stored normal margin in millionths 14072
+Gap above 8906 millionths and above 9100 for added pairs. Nearby pairs 23435 separations 44609
+Frame D
+V E F 2157 5144 2916 rank 72 rims [25, 26, 66, 187, 1236]
+Based circuits 72 longest 18 edges
+Six rings 2240 of 2240, seventh 288 of 3647
+Predecessor counts {0: 50, 1: 181, 2: 815, 3: 1111} right inverse bound 609386160691138332
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 4968315
+Stored normal margin in millionths 18890
+Predecessor counts {0: 50, 1: 181, 2: 815, 3: 1111} right inverse bound 609386160691138332
+All squared length and tangency residuals below 1e-180
+Single turns. Squared chord derivative (2,7) in trillionths 70353
+Stored normal margin in millionths 8481
+Gap above 21778 millionths and above 22300 for added pairs. Nearby pairs 23896 separations 44958

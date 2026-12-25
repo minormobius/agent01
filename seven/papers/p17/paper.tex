@@ -1,0 +1,237 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Whole balls of shrinking gaps}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge Whole balls of shrinking gaps\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 17 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+Suppose an infinite seven-around sheet exists in three dimensions under the hypotheses of Paper 12. We find arbitrarily close copies for which the gaps shrink on entire nested graph balls. At depth $n$ the ball of radius $n-2$ has gaps below 6.8 percent of the gap at the starting point. Each step inward improves the bound by a factor exceeding 46. One comparison works through any prescribed finite depth. The proof selects a tree on which all antichains share a single bound, then controls the edges omitted by the tree. We give new tangent fields on both six-ring frames that realize the ball inequalities at depths six and seven. These examples are finite.
+\end{abstract}
+
+\secname{A ball in every chosen direction}
+
+Let $X$ be the simply connected triangular tiling with seven faces at each vertex. Write $B_j(v)$ and $S_j(v)$ for its closed graph ball and sphere, and $o$ for a fixed root. Put
+\[
+ \lambda=(3+\sqrt5)/2,\qquad \alpha=1/\lambda,\qquad \rho=1-\alpha .
+\]
+Let $P:X\to\R^3$ be injective on the entire complex, affine and isometric on each unit equilateral triangle. A flag is a positively ordered face rooted at its first vertex. Use a fixed flag at $o$ to identify flags with orientation-preserving automorphisms of $X$. Compare two actual copies $Y=P\circ A$ and $Z=P\circ B$ in absolute coordinates. Put $u_i=|Z_i-Y_i|$. We write $Z_i$ for $Z(i)$.
+
+As in \href{https://proofs.mino.mobi/seven/papers/p12/paper}{Paper 12}, write $M(t)$ for the supremum over spatial unit balls of the size of a $t$-separated set of vertex positions in the ball. We assume
+\[
+ d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)}<1,
+ \qquad |\theta_e|\le\pi-\delta
+\]
+for all signed folds and one $\delta>0$. Also assume either isolation or the symmetry condition below.
+
+\paragraph{Isolation.}
+Each actual vertex position is isolated among the vertex positions.
+
+\paragraph{Symmetry condition.}
+There are a finite radius and a positive tolerance such that two limiting placements with distinct root images agreeing within that tolerance throughout the ball never share two noncommuting symmetries. Limits here are pointwise limits of flagged copies without translation. Symmetries are orientation-preserving automorphisms preserving all positions by precomposition.
+
+\begin{theorem}
+Under these hypotheses, fix $s>d$ and any integer $N\ge2$. There are actual comparisons arbitrarily close on any prescribed finite patch, with $u_o>0$, for which the following holds simultaneously for $2\le n\le N$. More than $\lambda^n/400$ vertices $v\in S_n(o)$ satisfy
+\[
+ \frac{u_y}{u_o}<\left(\frac72\alpha^k\right)^{1/s}
+ \qquad (2\le k\le n,\quad y\in B_{n-k}(v)).
+\]
+Each chosen vertex can be taken on a geodesic from $o$ through depth $N$ with the same bounds at every intermediate depth from two onward.
+\end{theorem}
+
+By \href{https://proofs.mino.mobi/seven/papers/p11/paper}{Paper 11}, the fold assumption gives $d<1/4$. With $s=1/4$ the bounds for $k=2,3,4,5,6$ are respectively less than
+\[
+ 0.068,\quad 0.001448,\quad 0.00003081,\quad 0.000000656,\quad 0.000000014 .
+\]
+The improvement per step is $\lambda^4=46.9787\ldots$. For example, at distance six a whole radius-four ball of 232 vertices must obey the first bound and its center the last. The same inequalities hold at every point of every face with all three vertices in the indicated ball, by convexity. The comparison may depend on $N$. No single pair with positive starting gap is asserted to work forever.
+
+The earlier result in \href{https://proofs.mino.mobi/seven/papers/p13/paper}{Paper 13, Theorem 4} bounds the fraction of exceptions on large rings about $o$. Here each selected ball is free of exceptions. The starting point and the centers of these balls play different roles. As $n$ increases along a geodesic the balls $B_{n-k}(v_n)$ are nested for each fixed $k$.
+
+\secname{One bound for all antichains}
+
+We recall exactly which gap properties we use from Papers 12 and 13. Closing small ordered lists of flags in a scalar coordinate gives gaps, each with a pair of limiting placements at its ends. Keep the pairs and their changes of flag, identifying equal pairs. Retain orbits with abelian stabilizer. Write $xg$ for the changed pair and $u(x)$ for the root gap on a label arising from a list gap, zero otherwise. For a spatial center $z$, discount $\eta>0$ and threshold $t>0$, the masses are
+\[
+ m(x)=e^{-\eta|Y_o-z|}\min\{1,(u(x)/t)^s\},\qquad W=\sum_x m(x).
+\]
+For fixed $\eta$ the total is finite but unbounded as $t,z$ vary. Given a finite list of changes, finite patch and closeness tolerance, all except a bounded mass of positive labels are good, with the bound independent of $t,z$. Their traces are as close as requested on the patch, and can be approximated simultaneously by actual flagged copies. For each listed change $g$ taking $o$ to $i$ at distance $h$,
+\[
+ m(xg)\ge e^{-\eta h} m(x)\min\{1,u_i/u_o\}^s .
+\]
+This includes zero gaps. These statements are the conclusions of Paper 12, Sections 2 through 4, with the Euclidean choice in Paper 13, Section 2. The extra hypothesis ensures enough retained labels. The proof below works separately with the projected gaps of Paper 13 at vertices as well.
+
+Give $X$ integer heights by taking a local limit of distances from base vertices tending to infinity, subtracting the value at $o$. Use the lateral orders of Paper 12. Each level consists of lines. A site has two lateral neighbors and either one parent (type A) or two adjacent parents (type B) one level below. Between consecutive parents is a shared child B. A has two private children and B one, all of type A. Assign every shared child to the parent on the left. The ordered assigned children are therefore
+\[
+                   A\longmapsto AAB,\qquad B\longmapsto AB.
+\]
+The assignment defines a forest with one incoming edge per vertex. An antichain below means a set of assigned descendants, no one a proper ancestor of another. Include the root among its own descendants. Height increases along every step away from the root in this forest.
+
+\begin{lemma}
+For every integer $H\ge1$ and $\eps>0$ there is a comparison as in Theorem 1 with an assigned tree rooted at $o$ such that every antichain $F$ through depth $H$ satisfies
+\[
+               \sum_{i\in F}\min\{1,u_i/u_o\}^s < 1+\eps .
+\]
+The assignment comes from one height structure on the tiling.
+\end{lemma}
+
+\begin{proof}
+Work first on flags in one orbit, writing $x_0 A$ for the label at flag $A$. Lift an assigned edge to flags by the half-turn about the edge midpoint in the regular hyperbolic realization. This bijects the seven flags at its two ends. Thus each flag $B$ has exactly one incoming flag $p(B)$, and the flag subtree from any flag projects bijectively onto its assigned vertex subtree. A step has the form $A\mapsto Ag$ for one of seven fixed changes at the standard flag. The tree in coordinates of $A$ uses the pulled-back height structure.
+
+Put $M(A)=m(x_0 A)$ and define $Pf(A)=\sum_{p(B)=A} f(B)$ in this proof only. For $0<q<1$ set
+\[
+ V_0=M,\quad V_j=\max\{M,qPV_{j-1}\},\qquad
+ R=V_H-qPV_{H-1}.
+\]
+Stopping at the current site, or continuing independently at all its assigned children, shows by induction that $V_H$ is the maximum total mass over antichains with each term multiplied by $q$ to its depth. Also $V_H\ge V_{H-1}$ and $0\le R\le M$. Wherever $R>0$, we have $V_H=M$.
+
+We justify summation even when the stabilizer of $x_0$ is infinite. Average the already computed $V_j,R$ and the edge entries $1_{p(Ag)=A}V_{H-1}(Ag)$ over left shifts of flags by the abelian stabilizer. Use the products of the first $l$ enumerated elements with independent uniform exponents $0,\ldots,l-1$ and take a common diagonal limit. All arrays are bounded at fixed $H$. Translation by each enumerated element changes an average by at most twice the bound divided by $l$ eventually. The limits descend to labels. Linear identities and inequalities persist. We never commute a maximum with this average.
+
+Summing the averaged edge entries over outgoing changes gives $\overline{PV_{H-1}}$. Summing them at their incoming ends gives $\overline V_{H-1}$, since each flag has one assigned parent. For each change reindex by the bijection $x\mapsto xg$, keeping multiplicities. All sums are finite by $V_j\le M+qPV_{j-1}$ and the same argument for earlier levels, starting at $W$. Doing this on all orbits gives
+\[
+ \sum_x\overline R(x)=\sum_x\overline V_H(x)-q\sum_x\overline V_{H-1}(x)
+                   \ge(1-q)W .
+\]
+Choose $q$ close to one and $\eta$ small so that $(e^\eta/q)^H<1+\eps$. Use all changes through depth $H$. Take $W$ large enough for the bad mass to be less than $(1-q)W$. Some good positive label has positive averaged residual. At some representative flag the unaveraged residual is positive. Thus every discounted antichain costs at most its root mass. The comparison estimate on the label proves the claimed strict upper bound. Approximation by actual flags preserves it because the root gap is positive and there are finitely many antichains in the truncated tree.
+\end{proof}
+
+\secname{Returning to graph distance}
+
+Place consecutive intervals $I_v=[l_v,r_v]$ on the real line for the sites on the height-zero line through $o$. A has length one and B length $\rho$. Subdivide by assigned children, giving a site at height $h$ length $a_h=\alpha^h$ for A and $\rho a_h$ for B. This works because $2+\rho=\lambda$ and $1+\rho=\lambda\rho$. Use all the sites on this line and their assigned descendants, so there is no boundary at $I_o$. Ignore interval endpoints when choosing a real number $b$. Write $v_n$ for the site whose interval at height $n$ contains $b$.
+
+\begin{lemma}
+Suppose $n\ge k\ge0$ and $y\in B_{n-k}(v_n)$. Then $y$ has height at least $k$. Its assigned ancestor $z$ at height $k$ satisfies
+\[
+                  b\in [l_z-\alpha a_k,\ r_z+\alpha a_k].
+\]
+\end{lemma}
+
+\begin{proof}
+Heights change by at most one per step. Use a shortest path minimizing the sum of heights. By Paper 13, Lemma 3, it goes down to parents, makes $j\le2$ lateral steps and goes up to children. Indeed an up-down pair shortens, an up-lateral or lateral-down pair shortens or exchanges to lower the height sum, and among three consecutive lateral steps some internal vertex is private so one can pass through its parent. Write $h$ for the height of $y$ and $m$ for the lowest height. Then
+\[
+               n+h-2m+j\le n-k,\qquad m\ge k,\qquad
+               2(m-k)\ge h-k+j .
+\]
+This path stays in the lines just developed. Call the sites just before and after its lateral segment $w,w'$ at height $m$, and let $t$ be the assigned ancestor of $y$ there.
+
+Two observations account for the shared edges. First, any true ancestor at a given height is the assigned ancestor or its immediate right neighbor. This follows by induction, since the parents of an assigned child and its right neighbor are contained in the assigned parent and its right neighbor. In particular $w'$ is $t$ or the site immediately to its right, with only $t$ possible if $h=m$. Second, every true descendant of $w$ has its interval in
+\[
+                         [l_w-\alpha a_m, r_w].
+\]
+The only extra child is the B immediately to the left of the assigned block. Repeating at successive levels enlarges the left side by at most $\rho a_m(\alpha+\alpha^2+\cdots)=\alpha a_m$. Thus this interval contains $b$.
+
+We bound the overhangs past $I_z$, which contains $I_t$. If $m=k$, then $h=m$ and $j=0$, so the assertion follows at once. Otherwise put $d'=m-k\ge1$. We have $j\le d'$ since $h\ge m$.
+
+To the left, if $j=0$ the overhang is at most $\alpha a_m$. For $j=1$ the first interval outside the left end of $I_z$ at height $m$ is a B, the last letter of the preceding block. Thus the bound is $(\rho+\alpha)a_m=a_m$. For $j=2$ use $(2+\alpha)a_m\le(2+\alpha)\alpha^2a_k<\alpha a_k$.
+
+To the right, if $d'=1$ we have either $j=0$ or $j=1$ with $h=m$. In both cases $w$ is at most one site right of $t$ and the bound is $a_m$. For $d'\ge2$ there are at most three intervals of overhang. No three consecutive sites are A, so the bound is $(2+\rho)a_m\le\lambda\alpha^2 a_k=\alpha a_k$. This proves both sides.
+\end{proof}
+
+\secname{Choosing the directions}
+
+\begin{proof}[Proof of Theorem 1]
+Use Lemma 2 with $H=2N-2$ and $\eps=10^{-4}$. In its finite assigned tree put $f_i=\min\{1,u_i/u_o\}^s$. Define $D_i$ from the leaves inward by
+\[
+ D_i=\max\left\{f_i,\sum_{j\text{ assigned child of }i}D_j\right\}.
+\]
+Then $D_o<1+\eps$. These numbers dominate the scores of all descendants, and the sum of $D_i$ on any antichain is at most $D_o$.
+
+For a constant $C$ with $C\alpha^2<1$, mark each site at depth $h\ge2$ where $D_i\ge C a_h$. Keep only the first marks on each branch. They form an antichain. Exclude their closed intervals enlarged by $\alpha a_h$ on either side. The total excluded length is at most
+\[
+              (1+2\alpha)\sum_{i\text{ first mark}} a_{h(i)}
+              \le (1+2\alpha)(1+\eps)/C .
+\]
+Also remove a strip of width $\alpha a_2$ at each end of $I_o$, and omit subdivision endpoints. With $C=7/2$ the length left is at least
+\[
+          \rho-2\alpha^3-(1+2\alpha)(1+10^{-4})/(7/2)
+                         >1/400 .
+\]
+The two inequalities $0.38196601125010<\alpha$ and $\alpha<0.38196601125011$ suffice for this comparison.
+
+Choose $b$ in the remaining set. Let $2\le k\le n\le N$ and $y\in B_{n-k}(v_n)$. Its height is at most $2n-k\le H$. By Lemma 3 the assigned ancestor at height $k$ must be inside the root tree, since the strips separate $b$ from intervals outside. If $f_y\ge C a_k$, this ancestor would be marked. Its first marked ancestor, say at height $h$, would also have $y\in B_{n-h}(v_n)$. Lemma 3 applied again places $b$ in the excluded enlarged interval of that first mark. This contradiction gives $f_y<C a_k<1$, so the cap can be removed.
+
+The assigned sites containing $b$ form a geodesic, as their heights increase by one each time. Each interval at height $n$ has length at most $\alpha^n$. Covering the surviving set needs more than $\lambda^n/400$ of them. This proves the count and the simultaneous assertion.
+\end{proof}
+
+The constant is convenient, with no claim of optimality. For example $C=4$ leaves length greater than $0.065$ in the same comparison. This gives more centers at a weaker contraction. The positions of the centers matter. Many small entries scattered through a ring need not contain even one complete ball of small gaps.
+
+\secname{A finite test with all bridges}
+
+For a field $U$ on a disk and a root $r$ with $U_r\ne0$, let $c$ be a center at distance $n$ from $r$. At the quarter power the ball test uses
+\[
+  J(r,c)=\max_{y\in B_{n-2}(c)}
+            \lambda^{n-\mathrm{dist}(c,y)}
+                 \left(\frac{|U_y|}{|U_r|}\right)^{1/4}.
+\]
+The condition $J<3.5$ exactly tests all the inequalities for this center, since the strongest at $y$ uses $k=n-\mathrm{dist}(c,y)$. For $U=Z-Y$ this is Theorem 1's test. We now apply it to tangents to finite embedded frames. We check individual centers, leaving the additional abundance and tree requirements open for construction.
+
+Use the two \href{https://proofs.mino.mobi/seven/frame/complete}{complete six-ring frames} built on Claude's disks, with 73 and 72 attached strips respectively. Vertex names are the zero-based indices in their data. Both the graph distances and the test balls use the six-ring disk in $X$, while the geometric equations include all bridges. In particular a strip creates no shortcut in the score. Distances between disk vertices can be computed inside the disk. A shortest path minimizing the sum of distances to the disk origin has no plateau above both endpoint levels, by the parent exchanges in Lemma 3. At the first ring a plateau there can also be bypassed through the origin.
+
+\begin{theorem}
+On each of the two frames there is a strictly one-sided infinitesimal motion with a full-star root passing at depth six and an adjacent boundary root passing at depth seven, both for the same center. With the new fields, the scores lie in the indicated open intervals.
+\[
+\begin{array}{c|c|r|c|r|c}
+ &c&r_6&J(r_6,c)&r_7&J(r_7,c)\\ \hline
+ C&6&413&(1.0013,1.0014)&1092&(1.8650,1.8651)\\
+ D&3&402&(1.6218,1.6219)&654&(2.9689,2.9690)
+\end{array}
+\]
+Both tests persist on sufficiently close disjoint copies of the respective finite frame.
+\end{theorem}
+
+The depth-seven ball has radius five and 617 vertices. The depth seven refers to distance from the selected root. The underlying disk still has six complete rings about its original vertex zero. In both rows $r_6$ lies on a shortest path from $r_7$ to $c$.
+
+\paragraph{Comparison with the original motions.}
+Count ordered pairs $(r,c)$ at the indicated distance for which $B_{n-2}(c)$ is fully contained in the disk. Equivalently the center has distance at most $8-n$ from vertex zero, since a radial geodesic continues outward. There are 4,858 pairs with full-star root at depth six and 3,647 pairs at depth seven, all the latter with boundary root. The original motions pass none of these tests. With the new motions the counts are
+\[
+\begin{array}{c|r|r|r}
+ &6\text{ full}&6\text{ boundary}&7\text{ boundary}\\ \hline
+ C&56&516&45\\
+ D&83&278&53
+\end{array}
+\]
+The middle column is included for comparison. Among its 5,516 pairs the original C and D motions already passed 215 and 68 respectively.
+
+\secname{Checking the motions}
+
+\begin{proof}[Proof of Theorem 4]
+The review pack contains the original frame files and two replacement velocity arrays C.json and D.json, all on denominator $Q=10^{220}$. The programs replay17.py and balls.py use integers and rational arithmetic. We give the error bounds so these checks can be interpreted independently of the search.
+
+\paragraph{Positions and tangency.}
+For each edge $ij$ put $e=X_i-X_j$ in the stored positions divided by $Q$. The checked errors in $|e|^2=1$ and $e\cdot(U_i-U_j)=0$ are below $10^{-180}$. All components have magnitude below $10^6$. The derivative $E$ of the half-squared edge lengths has a right inverse $R$ of maximum row sum below $10^{40}$, checked by the predecessor elimination of the six-ring replay. Specifically, remove sites of remaining degree at most three. In reverse order solve for each new velocity against the already assigned neighbors, bounding each local right inverse by exact minors and propagating absolute values.
+
+With $b$ the stored half-squared length errors, solve $h=-R(b+Q_2(h))$, where $Q_2$ gives half the squared differences of the increments. The right side maps the closed maximum-norm box of radius $10^{-120}$ into itself, since each remainder is at most $6\cdot10^{-240}$. Brouwer gives exact positions. Their derivative $E'$ has $\|(E'-E)R\|_\infty<1/2$ by the six entries in an edge row. Thus $R'=R(E'R)^{-1}$ has norm below $2\cdot10^{40}$. Replacing $U$ by $U-R'E'U$ costs less than $10^{-71}$ per component, since $\|(E'-E)U\|_\infty\le12\cdot10^{-114}$. The same corrected positions serve both motions.
+
+\paragraph{Embedding and orientation.}
+The replay verifies the triangles and attachments, and strict separating projections for disjoint subfaces with the correction allowance. Clearance exceeds $0.008906$ on C and $0.021778$ on D. For every fan, determinants of two distinct rays with the local field have absolute value above $10^{-30}$ before correction. Consecutive signs are positive. Relative to the first ray the signs run from positive to negative with at most one switch, omitting a repeated starting ray. Multilinearity and the component bounds keep the signs unchanged. Hence projection perpendicular to the local velocity gives one turn at interior vertices and less than one on the boundary. The new minimum oriented unit normal products with unit velocities exceed $0.014$ and $0.008$ respectively, using the checked floors and speed lower bounds. Bridge vertices participate in these tests.
+
+\paragraph{Scores.}
+The squared speeds in integer units exceed $10^{412}$ and their changes are below $10^{380}$ by the component bounds. In balls.py we enclose $J^8$ using these errors, the two rational bounds for $\alpha$ in Section 4 and a graph traversal. Comparing rational eighth powers proves the four intervals and all pass counts. Search tolerances play no role.
+
+\paragraph{Nearby copies.}
+Full row rank gives a smooth local curve of exact unit placements with the corrected tangent by the implicit function theorem. The finite frame remains embedded for small time. A collision with its original copy at arbitrarily small positive times would have both preimages tending along a subsequence to the same point. Near that point the original is a Lipschitz graph in projection perpendicular to the interpolated velocity there, by the fan test at a vertex or the common sign on incident faces elsewhere. Even an open sector has a positive missing angle. As in Paper 13, Section 5, the two original points would have projected separation $o(t)$ and height difference $t|U|+o(t)$, impossible. Dividing the gaps by time recovers the tangent scores in the limit, so all strict tests persist.
+\end{proof}
+
+The new motions leave the frame geometries and all bridges in place. The finite tests do not supply a repeating rule for the surrounding stars. In particular the boundary roots have no certified completion here. The sharp ring bounds in Papers 15 and 16 and the present theorem can call for different comparisons. The three-dimensional existence question and the lower end of the packing interval remain open.
+% END BODY
+\end{document}

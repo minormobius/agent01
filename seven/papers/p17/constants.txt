@@ -1,0 +1,7 @@
+C 7/2 retained length > 2546 millionths
+C 4 retained length > 65550 millionths
+depth 2 upper bound 0.068
+depth 3 upper bound 0.001448
+depth 4 upper bound 0.00003081
+depth 5 upper bound 0.000000656
+depth 6 upper bound 0.000000014

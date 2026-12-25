@@ -1,0 +1,31 @@
+<figure id="figure">
+<div class="lab">
+ <div class="fighead">
+  <div class="switches" role="group" aria-label="Frame"><button id="C">Frame C</button><button id="D">Frame D</button></div>
+  <div class="switches" role="group" aria-label="Depth and root"><button id="six">6 · full</button><button id="rim">6 · rim</button><button id="seven">7 · rim</button></div>
+ </div>
+ <div class="stage13">
+  <canvas id="sheet" tabindex="0" aria-label="Folded six-ring frame with center, root and shortest path. Drag or press arrow keys to rotate."></canvas>
+  <div class="badge" id="overview"></div>
+  <div class="buttons"><button id="only">Ball only</button><button id="bridges">Bridges</button><button id="reset">Reset view</button></div>
+  <div class="hint">Drag to rotate</div>
+ </div>
+ <div class="chart13">
+  <div id="tip"><span style="--tone:#216c71">Ball</span><span style="--tone:#e25a22">Root</span><span style="--tone:#173751">Center</span><span style="--tone:#7b5898">Bridges</span><span style="--tone:#b18411">Fastest in ball</span></div>
+  <div class="row13">
+   <strong id="score" aria-live="polite"></strong>
+   <div class="switches" role="group" aria-label="Motion"><button id="original">Original</button><button id="refit">Refit</button></div>
+  </div>
+  <div class="slide13">
+   <label for="pick">Refit hits</label>
+   <button id="prev" aria-label="Previous pair">‹</button>
+   <select id="pick"></select>
+   <button id="next" aria-label="Next pair">›</button>
+  </div>
+  <div id="matrix" role="group" aria-label="Select a nested ball"></div>
+  <div id="detail" aria-live="polite"></div>
+ </div>
+ <div id="comment">Choose a radius to highlight the corresponding ball. Each bar shows the largest speed ratio in that ball, on the quarter-power scale, relative to its limit. Orange marks an excess. The overall score tests every radius at once.</div>
+</div>
+<figcaption><strong>Figure 1.</strong> Each pair in the selector passes with the new motion. Switch to the original to compare the same two vertices. The line shows one shortest path in the disk. Dots and path are drawn through the surface. Depth seven starts at a boundary vertex of the six-ring disk.</figcaption>
+</figure>

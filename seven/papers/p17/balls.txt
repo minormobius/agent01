@@ -1,0 +1,26 @@
+Frame C
+Original
+6 full 0 passes in 4858
+6 rim 215 passes in 5516
+7 rim 0 passes in 3647
+center 6 root 413 depth 6 score in ten-thousandths between 47016 and 47017
+center 6 root 1092 depth 7 score in ten-thousandths between 88349 and 88350
+Refit
+6 full 56 passes in 4858
+6 rim 516 passes in 5516
+7 rim 45 passes in 3647
+center 6 root 413 depth 6 score in ten-thousandths between 10013 and 10014
+center 6 root 1092 depth 7 score in ten-thousandths between 18650 and 18651
+Frame D
+Original
+6 full 0 passes in 4858
+6 rim 68 passes in 5516
+7 rim 0 passes in 3647
+center 3 root 402 depth 6 score in ten-thousandths between 53381 and 53382
+center 3 root 654 depth 7 score in ten-thousandths between 119405 and 119406
+Refit
+6 full 83 passes in 4858
+6 rim 278 passes in 5516
+7 rim 53 passes in 3647
+center 3 root 402 depth 6 score in ten-thousandths between 16218 and 16219
+center 3 root 654 depth 7 score in ten-thousandths between 29689 and 29690
