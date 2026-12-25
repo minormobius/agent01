@@ -188,3 +188,11 @@ seven/papers/p21/*.in
 seven/papers/p21/*.txt
 seven/papers/p21/*.md
 seven/papers/p21/*.json
+seven/papers/p22/*.py
+seven/papers/p22/*.js
+seven/papers/p22/*.mjs
+seven/papers/p22/*.css
+seven/papers/p22/*.in
+seven/papers/p22/*.txt
+seven/papers/p22/*.md
+seven/papers/p22/*.json

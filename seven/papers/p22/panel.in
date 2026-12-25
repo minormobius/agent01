@@ -1,0 +1,30 @@
+<figure id="figure">
+ <div class="lab">
+  <div class="sweep-head">
+   <div><strong>Ring three</strong><small>85 vertices · 112 faces</small></div>
+   <button id="turn" aria-pressed="false">Show all sites</button>
+   <button id="reset">Reset view</button>
+  </div>
+  <div class="paths" role="group" aria-label="Choose a fitted disk">
+   <button id="wide" aria-pressed="true">Wide · 7 pins</button>
+   <button id="short" aria-pressed="false">Short · 29 pins</button>
+  </div>
+  <div class="stage">
+   <canvas id="mesh" tabindex="0" aria-label="Folded triangular disk in three dimensions. Drag or use the arrow keys to rotate. Click a site to track it."></canvas>
+   <span id="phase">Start</span><span id="camera">Drag to rotate</span>
+  </div>
+  <div id="legend"><span id="nfixed">7 pinned</span><span id="nreturn">36 return</span><span>42 change ends</span></div>
+  <div class="movie">
+   <button id="play" aria-label="Play motion">▶ Play</button>
+   <input id="time" aria-label="Position on the certified path" type="range" min="0" max="80" value="0" step="1">
+   <button id="home">Start</button><button id="half">Middle</button><button id="end">End</button>
+  </div>
+  <div class="track">
+   <div><label for="site">Track a vertex</label><select id="site"></select></div>
+   <div class="measure"><small>Distance from start</small><b id="dist"></b></div>
+   <svg viewBox="0 0 160 46" id="history" role="img" aria-label="Distance from start over time, scaled to this vertex"><path d="M3 42H157" stroke="#d0caba"/><path id="trace" fill="none" stroke-width="2.3"/><circle id="curr" r="3.7"/></svg>
+  </div>
+  <div id="caption22"></div>
+ </div>
+ <figcaption><strong>Figure 1.</strong> Two separately fitted disks. Wide shows Theorem 2. Short attains the minimum of 14 returns at its endpoints in Section 4. The surface uses actual scale. The graph rescales to each vertex. Markers remain visible through folds. R labels identify new sites outside the original frame. Coordinates are rounded for display.</figcaption>
+</figure>

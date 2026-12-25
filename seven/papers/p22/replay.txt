@@ -1,0 +1,51 @@
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Block [214, 350, 571, 572] 12 independent bars at threshold 1200000 / 10^8
+Block [215, 353, 574, 575] 12 independent bars at threshold 9900000 / 10^8
+D130 136 moving, 363 rows, 45 free parameters. Extra labels [131, 216, 217, 354, 355, 570, 577, 578]
+Disk 4 initial tangent 327 independent rows
+29 pins, 156 independent rows. Quadratic obstruction rank at least 102
+Gap above 39000 millionths and above 39000 for added pairs. Nearby pairs 722 separations 1569
+Disk 4 endpoint pair 327 independent rows
+Gap above 20000 millionths and above 20000 for added pairs. Nearby pairs 725 separations 1572
+Gap above 20000 millionths and above 20000 for added pairs. Nearby pairs 701 separations 1548
+Both endpoint cores have column rank 102
+Disk 2 initial tangent 327 independent rows
+29 pins, 156 independent rows. Quadratic obstruction rank at least 102
+Gap above 39000 millionths and above 39000 for added pairs. Nearby pairs 606 separations 1453
+Disk 2 endpoint pair 327 independent rows
+Gap above 53000 millionths and above 53000 for added pairs. Nearby pairs 612 separations 1459
+Gap above 53000 millionths and above 53000 for added pairs. Nearby pairs 615 separations 1462
+Both endpoint cores have column rank 102
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+194 edges on 78 free sites. Right inverse defect below 1e-11.
+Norm bounds verified for R, Y and both derivatives.
+17 predictor samples have separation above 0.038.
+36 nonzero returns verified at the midpoint.
+Both arc endpoint cores have column rank 102.
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+156 edges on 56 free sites. Right inverse defect below 1e-11.
+Norm bounds verified for R, Y and both derivatives.
+17 predictor samples have separation above 0.038.
+14 nonzero returns verified at the midpoint.
+Both arc endpoint cores have column rank 102.
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+10413 subsets of at most 13 extra movers, 240 blocks
+disk4 0 136 full column tests, 104 quadratic obstructions
+disk2 0 136 full column tests, 104 quadratic obstructions
+arc -1 240 full column tests, 0 quadratic obstructions
+arc 1 240 full column tests, 0 quadratic obstructions
+short -1 240 full column tests, 0 quadratic obstructions
+short 1 240 full column tests, 0 quadratic obstructions
+At least 14 extra movers required in all six placements.

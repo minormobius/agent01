@@ -1,0 +1,45 @@
+#figure,#paper,.body section,#resources,.claim{scroll-margin-top:76px}
+.display math{font-size:1em}
+.lab{--teal:#006d68;--ochre:#a45816;--slate:#233c52;--soft-ink:#514d47}
+.sweep-head,.track,.movie,#legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 16px}
+.sweep-head,.track{background:var(--panel);border-bottom:1px solid var(--rule)}
+.sweep-head div{margin-right:auto}
+.sweep-head strong{display:block;font-size:17px}
+.lab small,.lab label{font-size:12px;color:var(--soft-ink);display:block}
+.lab button,.lab select{background:var(--paper);color:var(--accent);font:600 13px var(--sans);border-radius:5px;border:1px solid var(--rule);padding:7px 10px;cursor:pointer}
+.lab button[aria-pressed=true],.lab #play{color:#fff;background:var(--teal);border-color:var(--teal)}
+#play{min-width:78px}
+#time{flex:1;min-width:58px;accent-color:var(--teal);cursor:pointer}
+#phase,#camera{position:absolute;border-radius:4px;pointer-events:none;color:var(--soft-ink);background:#fffdf6e6;font-size:12px;padding:5px 8px;left:12px}
+#phase{top:10px;font-variant-numeric:tabular-nums}
+#camera{bottom:10px}
+#legend{font-size:12px;padding-block:8px;justify-content:center;color:var(--soft-ink);border-top:1px solid var(--rule);gap:24px}
+#legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--slate);margin-right:6px}
+#legend span:nth-child(2):before{background:var(--ochre)}
+#legend span:nth-child(3):before{background:var(--teal)}
+.movie{border-top:1px solid var(--rule)}
+.track{border-top:1px solid var(--rule);justify-content:space-between}
+.track div{display:flex;flex-direction:column;gap:3px}
+#site{color:var(--slate);max-width:215px}
+#dist{font-size:20px;font-variant-numeric:tabular-nums}
+#history{width:30%;height:50px}
+#caption22{font-size:14px;line-height:1.5;padding:11px 16px;min-height:62px}
+@media(max-width:610px){
+ .sweep-head,.track,.movie,#legend{gap:6px;padding:9px}
+ .lab button,.lab select{font-size:12px;padding:6px}
+ #site{max-width:160px}
+ #time{width:90px;margin:0}
+ #play{min-width:65px}
+ #history{width:100%;height:39px}
+ #legend{font-size:11px;justify-content:space-between}
+ #caption22{font-size:13px;padding:9px}
+ #dist{font-size:17px}
+ #camera{display:none}
+ .bar nav{gap:10px}.brand{font-size:18px}
+}
+@media(max-width:370px){.sweep-head small{font-size:10px}.sweep-head strong{font-size:14px}#site{max-width:128px}#time{min-width:46px}.movie,.sweep-head{gap:4px}#legend span:before{margin-right:3px}}
+
+.paths{display:flex;padding:7px 10px;gap:6px;border-bottom:1px solid var(--rule)}
+.paths button{flex:1}
+#dist{font-size:17px}
+@media(max-width:400px){#dist{font-size:14px}.track div{max-width:50%}#site{max-width:100%}}
