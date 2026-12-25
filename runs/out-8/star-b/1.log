@@ -1,0 +1,28 @@
+$ python seven/lab/corner.py 0.1 270 2 face
+s 0.1 patches of combine.py: 900 converted, 890 pass our own constraints
+s 0.1 round 1: best on 2890 corners 0.2474, attacked to -0.0182
+s 0.1 round 16: best on 5904 corners 0.0782, attacked to 0.0669
+s 0.1 round 31: best on 8931 corners 0.0709, attacked to 0.0691
+s 0.1 round 46: best on 11961 corners 0.0682, attacked to 0.0675
+s 0.1 round 61: best on 14985 corners 0.0672, attacked to 0.0654
+s 0.1 round 76: best on 18015 corners 0.0654, attacked to 0.0594
+s 0.1 round 91: best on 21033 corners 0.0645, attacked to 0.0642
+s 0.1 round 106: best on 24060 corners 0.0641, attacked to 0.0640
+s 0.1 round 121: best on 27080 corners 0.0638, attacked to 0.0638
+s 0.1 round 136: best on 30099 corners 0.0635, attacked to 0.0596
+s 0.1 round 151: best on 33124 corners 0.0628, attacked to 0.0627
+s 0.1 round 166: best on 36153 corners 0.0627, attacked to 0.0626
+s 0.1 round 181: best on 39186 corners 0.0627, attacked to 0.0627
+s 0.1 round 196: best on 42199 corners 0.0626, attacked to 0.0619
+s 0.1 round 211: best on 45220 corners 0.0626, attacked to 0.0625
+s 0.1 round 226: best on 48239 corners 0.0625, attacked to 0.0625
+s 0.1 round 241: best on 51267 corners 0.0624, attacked to 0.0624
+s 0.1 round 256: best on 54292 corners 0.0623, attacked to 0.0604
+s 0.1 round 271: best on 57316 corners 0.0623, attacked to 0.0623
+s 0.1 round 286: best on 60340 corners 0.0622, attacked to 0.0621
+s 0.1 round 301: best on 63371 corners 0.0621, attacked to 0.0621
+s 0.1 round 316: best on 66396 corners 0.0620, attacked to 0.0617
+s 0.1 round 331: best on 69425 corners 0.0620, attacked to 0.0620
+s 0.1 round 346: best on 72446 corners 0.0613, attacked to 0.0613
+s 0.1 round 361: best on 75470 corners 0.0608, attacked to 0.0607
+END s 0.1 terms 126 rounds 375: ceiling 0.0606, best rule under attack 0.0875

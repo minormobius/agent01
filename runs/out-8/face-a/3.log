@@ -1,0 +1,5 @@
+$ python seven/lab/face.py 0.4 240 1 small
+s 0.4: 16 terms
+s 0.4 round 1: ceiling 0.01500, attacked to -0.07616
+s 0.4: NO rule in 16 terms (2 rounds, 3600 faces)
+END s 0.4 small: 16 terms, ceiling -0.00000, best rule under attack -0.07616

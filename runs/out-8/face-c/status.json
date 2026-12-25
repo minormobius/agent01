@@ -1,0 +1,19 @@
+{
+ "group": "face-c",
+ "status": [
+  {
+   "cmd": "python seven/lab/face.py 0.25 240 3 big",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 68
+  },
+  {
+   "cmd": "python seven/lab/face.py 0.2 240 1 big",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 194
+  }
+ ]
+}

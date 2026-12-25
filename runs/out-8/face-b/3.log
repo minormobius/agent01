@@ -1,0 +1,7 @@
+$ python seven/lab/face.py 0.2 240 1 mid
+s 0.2: 78 terms
+s 0.2 round 1: ceiling 0.01636, attacked to -0.03899
+s 0.2 round 6: ceiling 0.00050, attacked to -0.00010
+s 0.2 round 11: ceiling 0.00033, attacked to 0.00031
+s 0.2 CONVERGED round 11
+END s 0.2 mid: 78 terms, ceiling 0.00033, best rule under attack 0.00031

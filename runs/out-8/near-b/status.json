@@ -1,0 +1,33 @@
+{
+ "group": "near-b",
+ "status": [
+  {
+   "cmd": "python seven/lab/side.py grow --upto 8 --seed 37 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix37",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18911
+  },
+  {
+   "cmd": "python seven/lab/side.py grow --upto 8 --seed 38 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix38",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18770
+  },
+  {
+   "cmd": "python seven/lab/side.py grow --upto 8 --seed 39 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix39",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18622
+  },
+  {
+   "cmd": "python seven/lab/side.py grow --upto 8 --seed 40 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix40",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18603
+  }
+ ]
+}

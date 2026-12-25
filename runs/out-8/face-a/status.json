@@ -1,0 +1,33 @@
+{
+ "group": "face-a",
+ "status": [
+  {
+   "cmd": "python seven/lab/face.py 0.7 120 1 flat",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 3
+  },
+  {
+   "cmd": "python seven/lab/face.py 0.65 120 1 flat",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 3
+  },
+  {
+   "cmd": "python seven/lab/face.py 0.7 240 1 small",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 7
+  },
+  {
+   "cmd": "python seven/lab/face.py 0.4 240 1 small",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 3
+  }
+ ]
+}

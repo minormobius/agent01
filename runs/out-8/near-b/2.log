@@ -1,0 +1,13 @@
+$ python seven/lab/side.py grow --upto 8 --seed 39 --gap 0.05 --cap 0.1 --minutes 310 --out side/fix39
+start 1, seed 1039
+resuming at layer 7, 0.0050 grown, after 130 moves
+  move 140 layer 7 grown 0.0179 margin 2.40e-02 gap 0.007 step 3.3e-03 (4493s)
+  move 150 layer 7 grown 0.0506 margin 2.57e-02 gap 0.006 step 4.3e-03 (8524s)
+  move 160 layer 7 grown 0.0566 margin 4.93e-02 gap 0.009 step 2.6e-04 (10783s)
+  stuck at 0.0566, margin 4.93e-02 (last: does not settle); loosened to 4.74e-02
+  stuck at 0.0566, margin 4.74e-02 (last: does not settle); loosened to 4.73e-02
+  stuck at 0.0572, margin 3.12e-02 (last: does not settle); loosened to 3.12e-02
+  stuck at 0.0572, margin 3.12e-02 (last: does not settle); loosened to 3.12e-02
+  stuck at 0.0572, margin 3.12e-02 (last: does not settle); loosened to 3.12e-02
+  stuck at 0.0572, margin 3.12e-02 (last: does not settle); loosened to 3.12e-02
+out of time on layer 7 at 0.0572

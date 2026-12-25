@@ -1,0 +1,36 @@
+$ python seven/lab/corner.py 0.1 270 1 face
+s 0.1 patches of combine.py: 900 converted, 890 pass our own constraints
+s 0.1 round 1: best on 2890 corners 0.2474, attacked to -0.1505
+s 0.1 round 16: best on 5915 corners 0.0804, attacked to 0.0540
+s 0.1 round 31: best on 8935 corners 0.0727, attacked to 0.0692
+s 0.1 round 46: best on 11956 corners 0.0698, attacked to 0.0692
+s 0.1 round 61: best on 14977 corners 0.0682, attacked to 0.0631
+s 0.1 round 76: best on 17989 corners 0.0672, attacked to 0.0654
+s 0.1 round 91: best on 21022 corners 0.0662, attacked to 0.0656
+s 0.1 round 106: best on 24055 corners 0.0648, attacked to 0.0648
+s 0.1 round 121: best on 27078 corners 0.0639, attacked to 0.0639
+s 0.1 round 136: best on 30107 corners 0.0637, attacked to 0.0633
+s 0.1 round 151: best on 33131 corners 0.0636, attacked to 0.0636
+s 0.1 round 166: best on 36144 corners 0.0635, attacked to 0.0635
+s 0.1 round 181: best on 39157 corners 0.0635, attacked to 0.0635
+s 0.1 round 196: best on 42191 corners 0.0632, attacked to 0.0552
+s 0.1 round 211: best on 45217 corners 0.0621, attacked to 0.0621
+s 0.1 round 226: best on 48232 corners 0.0614, attacked to 0.0610
+s 0.1 round 241: best on 51259 corners 0.0611, attacked to 0.0610
+s 0.1 round 256: best on 54275 corners 0.0608, attacked to 0.0602
+s 0.1 round 271: best on 57293 corners 0.0607, attacked to 0.0607
+s 0.1 round 286: best on 60308 corners 0.0606, attacked to 0.0606
+s 0.1 round 301: best on 63323 corners 0.0604, attacked to 0.0604
+s 0.1 round 316: best on 66344 corners 0.0594, attacked to 0.0582
+s 0.1 round 331: best on 69364 corners 0.0588, attacked to 0.0588
+s 0.1 round 346: best on 72381 corners 0.0584, attacked to 0.0583
+s 0.1 round 361: best on 75401 corners 0.0580, attacked to 0.0580
+s 0.1 round 376: best on 78424 corners 0.0578, attacked to 0.0561
+s 0.1 round 391: best on 81449 corners 0.0577, attacked to 0.0577
+s 0.1 round 406: best on 84466 corners 0.0576, attacked to 0.0576
+s 0.1 round 421: best on 87485 corners 0.0574, attacked to 0.0574
+s 0.1 round 436: best on 90502 corners 0.0574, attacked to 0.0567
+s 0.1 round 451: best on 93530 corners 0.0573, attacked to 0.0573
+s 0.1 round 466: best on 96552 corners 0.0570, attacked to 0.0570
+s 0.1 round 481: best on 99572 corners 0.0569, attacked to 0.0569
+END s 0.1 terms 126 rounds 492: ceiling 0.0569, best rule under attack 0.0941

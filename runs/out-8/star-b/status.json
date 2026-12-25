@@ -1,0 +1,33 @@
+{
+ "group": "star-b",
+ "status": [
+  {
+   "cmd": "python seven/lab/corner.py 0.15 270 2 face",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 16249
+  },
+  {
+   "cmd": "python seven/lab/corner.py 0.1 270 2 face",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 16253
+  },
+  {
+   "cmd": "python seven/lab/corner.py 0.05 270 2 face",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 16203
+  },
+  {
+   "cmd": "python seven/lab/corner.py 0.01 270 2 face",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 16220
+  }
+ ]
+}
