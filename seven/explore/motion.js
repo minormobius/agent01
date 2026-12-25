@@ -1,14 +1,17 @@
+import {patternScene} from './paths.js'
 import {draw} from './surface.js'
 const $=id=>document.getElementById(id)
 const mesh=$('mesh'), select=$('vertex')
 const buttons=[...document.querySelectorAll('[data-v]')]
 const resetView=()=>({theta:.28,phi:-.41,zoom:mesh.clientWidth<460?.85:.91,dx:0,dy:0})
+let nine=false,pattern=0,paths,scene
+const variants=[59,60,62,64,65,67]
 let view=resetView(),four=false,triple=false,small=false,all=false,frame=0,id=9,projection,drag,raf,stamp
 let scenes,model,poses,fixed,active,ids,distances,top,request
 const kind=i=>fixed.has(i)?0:active.has(i)?2:1
 const ink=i=>['#374f8b','#ad4c17','#006965'][kind(i)]
 const marker=i=>['#314c86','#ff952e','#008580'][kind(i)]
-const num=v=>v.toFixed(small?10:7)
+const num=v=>nine&&v>0&&v<.0001?v.toExponential(4):v.toFixed(small?10:7)
 function paint(coarse=false){
  if(!model)return
  model.P=poses[frame]
@@ -24,7 +27,8 @@ function paint(coarse=false){
   ctx.fillStyle=marker(i);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()
  }
  if(all)for(let i=0;i<85;i++)point(i,3.5)
- for(const i of fixed)point(i,4.6)
+ for(const i of fixed)point(i,nine?3.1:4.6)
+ if(nine)for(const i of scene.returning)point(i,variants.includes(i)?6.3:4.2)
  const [x,y]=projection[id]
  const orient=x>mesh.clientWidth*.52?-1:1
  const dy=y<70?34:-34,ax=x+orient*32,ay=y+dy,label=ids[id]
@@ -45,7 +49,7 @@ function show(k){
  for(const b of document.querySelectorAll('[data-mark]'))b.setAttribute('aria-pressed',k===Number(b.dataset.mark))
  const atMark=four&&k%40===0
  $('percent').textContent=atMark?'Pose '+'ABCD'[k/40]:+(100*k/(poses.length-1)).toFixed(1)+'%'
- $('back').textContent=four&&atMark?'36 home':(43-fixed.size)+' return'
+ $('back').textContent=(43-fixed.size)+(atMark?' home':' return')
  $('scrub').value=k
  $('value').textContent=num(distances[k])
  $('dot').setAttribute('cx',xx(k));$('dot').setAttribute('cy',yy(k))
@@ -72,6 +76,15 @@ function track(i){
   ' moves between each pair of marks. At B, C and D it is exactly back at A. Its largest sampled excursion is '+num(top)+'.',
   ' changes position at every mark. It moves '+num(distances[120])+' units from A to D.'
  ][kind(i)]
+ if(nine){
+  for(const el of $('six').children)el.setAttribute('aria-pressed',Number(el.dataset.i)===id)
+  if(variants.includes(i)){
+   const which=paths.paths.flatMap((r,j)=>r.extra.includes(i)?[j+1]:[])
+   $('explain').textContent=s+(fixed.has(i)?' stays fixed on this path.':' returns at B, C and D. Peak sampled displacement is '+num(top)+'.')+' It moves on paths '+which.join(', ')+'.'
+  }else if(scene.returning.has(i)){
+   $('explain').textContent=s+' is one of the 11 sites that must return on every optimal path. Its largest sampled excursion here is '+num(top)+'.'
+  }
+ }
  $('plot').setAttribute('aria-label',$('explain').textContent)
  show(frame)
 }
@@ -80,14 +93,27 @@ function stop(){
  $('icon').setAttribute('d','M5 3L17 10 5 17Z')
  $('play').lastElementChild.textContent='Play'
 }
-function load(short,isTriple=false,visit=false){
- four=visit
- stop();small=short;triple=isTriple;view=resetView();frame=0
- const s=scenes[four?3:triple?2:+small]
+function load(name,retain=false){
+ stop()
+ nine=name==='nine';four=nine||name==='four';small=name==='short';triple=name==='triple'
+ if(!retain){view=resetView();frame=0}
+ const s=scene=nine?patternScene(paths,pattern):scenes[four?3:triple?2:+small]
+ $('nine').setAttribute('aria-pressed',nine)
+ $('paths').hidden=$('pool').hidden=!nine
+ if(nine){
+  $('trio').textContent=s.extra.map(i=>s.ids[i]).join(' · ')
+  for(const el of $('pathButtons').children)el.setAttribute('aria-pressed',Number(el.dataset.index)===pattern)
+  for(const el of $('six').children){
+   const i=Number(el.dataset.i),returns=s.returning.has(i)
+   el.className=returns?'return':'pin'
+   el.textContent=s.ids[i]
+   el.setAttribute('aria-label',s.ids[i]+(returns?' returns':' fixed'))
+  }
+ }
  $('metric').textContent=triple||four?'Distance from pose A':'Distance from start'
- $('title').textContent=four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
+ $('title').textContent=nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
  $('triple').setAttribute('aria-pressed',triple)
- $('four').setAttribute('aria-pressed',four)
+ $('four').setAttribute('aria-pressed',four&&!nine)
  $('visits').hidden=!four
  $('grid').setAttribute('d','M7 6H323M7 52H323M7 98H323'+(four?'M112.33 6V98M217.67 6V98':'M165 6V98'))
  $('scrub').max=s.P.length-1
@@ -96,17 +122,18 @@ function load(short,isTriple=false,visit=false){
  const times=document.querySelectorAll('[data-time]')
  times.forEach((b,i)=>{b.hidden=i===3&&!four;b.textContent=(four?['A','B','C','D']:triple?['Pose A','Pose B','Pose C']:['Start','Middle','End'])[i];b.dataset.time=triple?i:i*40})
  $('back').hidden=triple
- $('claim').textContent=four?'The 43 quiet sites return to the same coordinates at all four marks.':triple?'Three placements with exactly the same 43 quiet vertices.':'The same 42 vertices change position in both sweeps.'
- document.querySelector('.note a').href='../papers/p22/paper.html#'+(four?'result7':triple?'result6':'result5')
- document.querySelector('.fine').textContent=four?'Distances are in unit edges. The graph rescales for each vertex. Tap A, B, C or D to compare returns.':triple?'Switch between the three unit placements. No continuous path between them is assumed.':'Unit edge length. The graph rescales for each vertex. Markers show through folds.'
+ $('claim').textContent=nine?'All nine paths pass through exactly the same four poses.':four?'The 43 quiet sites return to the same coordinates at all four marks.':triple?'Three placements with exactly the same 43 quiet vertices.':'The same 42 vertices change position in both sweeps.'
+ document.querySelector('.note a').href='../papers/p22/paper.html#'+(nine?'result8':four?'result7':triple?'result6':'result5')
+ document.querySelector('.fine').textContent=nine?'The graph rescales for each vertex. Orange points return. Blue points stay fixed. A value of 1e−6 means one millionth of an edge.':four?'Distances are in unit edges. The graph rescales for each vertex. Tap A, B, C or D to compare returns.':triple?'Switch between the three unit placements. No continuous path between them is assumed.':'Unit edge length. The graph rescales for each vertex. Markers show through folds.'
  fixed=new Set(s.fixed);active=new Set(s.active);ids=s.ids
- poses=s.P.map(f=>f.map(p=>p.map(x=>x/1e12)))
+ poses=nine?s.P:s.P.map(f=>f.map(p=>p.map(x=>x/1e12)))
  model={P:poses[0],T:s.T,stable:poses[four?60:triple?1:40],center:poses[four?60:triple?1:40][0],
   colors:s.T.map(t=>t.filter(i=>active.has(i)).length>=2?[59,181,169]:t.some(i=>fixed.has(i))?[134,164,221]:[248,160,71])}
  $('wide').setAttribute('aria-pressed',!small&&!triple&&!four);$('short').setAttribute('aria-pressed',small)
  $('pinned').textContent=fixed.size+' fixed';$('back').textContent=(43-fixed.size)+' return'
  const far=triple?68:small||four?39:9
- $('returner').dataset.v=four?67:60;$('returner').textContent=ids[four?67:60]
+ const example=nine?25:four?67:60
+ $('returner').dataset.v=example;$('returner').textContent=ids[example]
  $('far').dataset.v=far;$('far').textContent=ids[far]
  select.replaceChildren()
  for(const [k,title] of ['Fixed','Move and return','Displaced'].entries()){
@@ -115,9 +142,9 @@ function load(short,isTriple=false,visit=false){
   for(const i of list)group.append(new Option(ids[i],i))
   select.append(group)
  }
- $('context').textContent=four?'Seven sites stay pinned. The other 36 quiet sites move between marks. Try R67 to see a return or R39 to see the largest A to D displacement. The 42 selected sites differ at every pair of marks. The proof guarantees clearance above 0.007 for the entire sweep.':triple?'The 42 other vertices change position in each comparison. Each disk has clearance above 0.036. Section 7 proves that a separate limiting fit allows at most three nearby configurations of its 34-site core for any fixed set of quiet positions.':small?'Here 29 vertices stay fixed. At these endpoints, moving all 42 selected sites while holding the seven original pins requires at least 14 others to move. All 14 return.':'On this disk seven vertices stay fixed and 36 move and return. Both disks keep more than 0.03 units of clearance. The five rules describe which vertices change position between endpoints.'
+ $('context').textContent=nine?'At least 14 quiet sites must move when all 42 selected sites move and the seven original pins hold. Each path achieves this minimum. They share 11 returning sites, including 131 and 216. The remaining three are the only choices. All nine paths keep clearance above 0.010. The Four visits tab shows a different, larger motion.':four?'Seven sites stay pinned. The other 36 quiet sites move between marks. Try R67 to see a return or R39 to see the largest A to D displacement. The 42 selected sites differ at every pair of marks. The proof guarantees clearance above 0.007 for the entire sweep.':triple?'The 42 other vertices change position in each comparison. Each disk has clearance above 0.036. Section 7 proves that a separate limiting fit allows at most three nearby configurations of its 34-site core for any fixed set of quiet positions.':small?'Here 29 vertices stay fixed. At these endpoints, moving all 42 selected sites while holding the seven original pins requires at least 14 others to move. All 14 return.':'On this disk seven vertices stay fixed and 36 move and return. Both disks keep more than 0.03 units of clearance. The five rules describe which vertices change position between endpoints.'
  for(const b of buttons)b.className=+b.dataset.v===0?'':['pin','return','move'][kind(+b.dataset.v)]
- track(short?60:far)
+ track(retain?id:nine?59:small?60:far)
 }
 function advance(t){
  if(!raf)return
@@ -128,21 +155,34 @@ function advance(t){
  }
  if(raf)raf=requestAnimationFrame(advance)
 }
+const modes=['nine','four','wide','short','triple']
 function jump(){
  const preset=location.hash.slice(1)
- if(preset==='four'||preset==='wide'||preset==='short'||preset==='triple'){
-  load(preset==='short',preset==='triple',preset==='four')
+ if(modes.includes(preset)){
+  load(preset)
   $('motion').scrollIntoView({block:'start'})
  }
 }
 function init(data){
- scenes=data
+ scenes=data;paths=scenes[4]
+ paths.paths.forEach((r,j)=>{
+  const b=document.createElement('button')
+  b.textContent=j+1;b.dataset.index=j
+  b.setAttribute('aria-label','Path '+(j+1)+' with '+r.extra.map(i=>paths.ids[i]).join(', '))
+  b.onclick=()=>{pattern=j;load('nine',true)}
+  $('pathButtons').append(b)
+ })
+ for(const i of variants){
+  const b=document.createElement('button')
+  b.dataset.i=i;b.onclick=()=>track(i);$('six').append(b)
+ }
  $('status').hidden=true
- load(location.hash==='#short',location.hash==='#triple',!['#wide','#short','#triple'].includes(location.hash))
+ const preset=location.hash.slice(1)
+ load(modes.includes(preset)?preset:'nine')
  window.addEventListener('hashchange',jump)
- for(const name of ['four','wide','short','triple'])$(name).onclick=()=>{
+ for(const name of modes)$(name).onclick=()=>{
   if($(name).getAttribute('aria-pressed')==='true')return
-  history.replaceState(null,'','#'+name);load(name==='short',name==='triple',name==='four')
+  history.replaceState(null,'','#'+name);load(name)
  }
  for(const b of document.querySelectorAll('[data-mark]'))b.onclick=()=>{stop();show(+b.dataset.mark)}
  for(const b of document.querySelectorAll('[data-pose]'))b.onclick=()=>show(+b.dataset.pose)
@@ -184,6 +224,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep])=>init([...tracks,poses,sweep])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns])=>init([...tracks,poses,sweep,patterns])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })

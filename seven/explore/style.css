@@ -115,3 +115,20 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 .ticks button{min-width:36px}
 @media(max-width:1080px){.intro{flex-wrap:wrap}.choice{width:100%}}
 @media(max-width:550px){.choice{display:grid;grid-template-columns:1fr 1fr;gap:2px}.choice button{font-size:.91rem;padding-inline:4px}#visits{padding:12px 12px 0;gap:5px}#visits button{font-size:.85rem}.ticks{gap:3px}}
+#paths,.pathSelect,#pathButtons,#six{display:flex;align-items:center}
+#paths{justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:13px 17px;background:#e7f1ef;border-radius:13px;margin-bottom:16px;color:#224453}
+#paths strong{font-weight:650;color:#8c3d16;white-space:nowrap}
+.pathSelect{font-weight:600;gap:15px}
+#pathButtons{gap:5px;flex:1}
+#pathButtons button{min-height:40px;min-width:38px;border-radius:7px;background:#fff;flex:1}
+#pathButtons [aria-pressed=true]{background:var(--sea);color:#fff}
+#pool{margin:0 0 16px;color:var(--mute);font-size:.87rem}
+#six{gap:6px;margin-top:9px;display:grid;grid-template-columns:repeat(6,1fr)}
+#six button{min-height:42px;border-radius:6px;border:1px solid transparent;font-size:.84rem}
+#six button.return{color:#88370c;background:#fff0db}
+#six button.pin{color:#304f86;background:#eaf0fb}
+#six [aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+@media(max-width:1140px){.intro{flex-wrap:wrap}.choice{width:100%}}
+@media(max-width:880px){#paths{justify-content:center;gap:8px}.pathSelect{width:100%}}
+@media(max-width:670px){.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.choice button{padding:0 3px;font-size:.85rem}.choice #nine{grid-row:span 2;height:100%;white-space:normal;line-height:1.24;font-size:1.02rem}.pathSelect span{display:none}#paths{padding:10px 9px;margin-bottom:12px;font-size:.87rem}#pathButtons{gap:3px;min-width:0}#pathButtons button{min-width:0;min-height:44px}.pathSelect{gap:0}#six{gap:4px}}
+@media(max-width:385px){.choice button{font-size:.79rem}.choice #nine{font-size:.94rem}#paths{font-size:.8rem}#six button{font-size:.76rem}#six{gap:3px}}

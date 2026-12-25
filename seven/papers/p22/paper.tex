@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. The full tiling remains open.
+On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. The full tiling remains open.
 \end{abstract}
 
 \secname{Which vertices stay still}
@@ -66,7 +66,19 @@ Two blocks already obstruct a motion with the requested quiet set at the old pos
 215,353,574,575&78,216,576,1514,1515,1517
 \end{array}
 \]
-The two square derivative matrices have least singular values above $0.01199$ and $0.09899$ respectively by Section 6. Moving every vertex by at most $d$ changes each row by at most $2\sqrt2\,d$ in Euclidean norm. Thus for $d\le0.014$ the second block remains nonsingular since $2\sqrt{24}\,d<0.09899$. With these anchors fixed the four positions are locally isolated. Their common value cannot change anywhere on a continuous path starting there, by connectedness.
+The square derivatives have least singular values above $0.01199$ and $0.09899$ by Section 6. For the second block we can go further. Suppose every vertex is refitted by Euclidean distance at most $0.042$ from the exact frame. On its twelve edges in lexicographic order use the weights
+\[
+ (427,212,35,430,26,41,17,19,33,1525,666,62).
+\]
+Let $x$ be the input grid positions and $h$ a displacement of the four free vertices, extended by zero on anchors. Write $D_e h=h_i-h_j$ for $e=(i,j)$. For every nonzero $h$ the replay verifies
+\[
+ \sum_e w_e (D_e x\cdot D_e h)^2
+ > 0.08405^2\sum_e w_e\norm{D_e h}^2.
+\]
+Indeed verify22.py tests all twelve leading principal minors of the difference by fraction-free elimination after clearing denominators. Each edge vector changes by less than $0.08405$ from the grid, including the correction in Section 6. A kernel vector at the refit would therefore violate the displayed inequality by Cauchy--Schwarz. The second block stays nonsingular. With these anchors fixed the four positions are locally isolated and cannot change on a continuous path starting there.
+
+\paragraph{Correction to the earlier draft.}
+Astra caught a numerical error in the former $0.014$ argument. The row estimate gave $2\sqrt{24}\cdot0.014>0.09899$. Astra's restricted incidence estimate $2\sqrt6\cdot0.014$ repairs the original conclusion. Weighting the twelve edges as above triples the certified radius.
 
 Even if only $H$, 45, 78 and 131 are pinned, vertex 216 must be fixed. It has fixed neighbors 78, 131 and 576. Three distinct points on a unit sphere are noncollinear, so the common intersection of the three unit spheres about them has at most two points. Thus the second block pins 215, and the same three-neighbor argument at 130 with 45, 78 and 215 pins the root. This proves that releasing 131 is necessary if we insist on keeping $H$, 45 and 78 at these nearby placements. It does not prove that all eight extra sites are necessary.
 
@@ -154,7 +166,7 @@ Apply the argument of Section 3 on 156 rows and 168 columns. The bounds on $A(X)
  \norm{RA(Y)}<13000& \norm{RA(V)Y}<3100 &\norm{RA(Y)Y}<67000 .
 \end{array}
 \]
-On the range of $R$ we have $\norm{I-RA(X)}<10^{-5}$. Thus $\norm{\Phi_q(0)}<1.6\cdot10^{-7}$ by the same expansion. The derivative norm at zero is below $0.525$. On the ball of radius $2\cdot10^{-6}$ it stays below $0.69$, since $15000\sqrt{28}\cdot 2\cdot10^{-6}<0.159$. The map takes the ball into itself.
+Use the tighter input defect in Section 6. On the corrected disk $\norm{A(X)R-I}<1.1\cdot10^{-11}$. Thus on the range of $R$ we have $\norm{I-RA(X)}\le15000\cdot20\cdot1.1\cdot10^{-11}/(1-1.1\cdot10^{-11})<10^{-5}$. Thus $\norm{\Phi_q(0)}<1.6\cdot10^{-7}$ by the same expansion. The derivative norm at zero is below $0.525$. On the ball of radius $2\cdot10^{-6}$ it stays below $0.69$, since $15000\sqrt{28}\cdot 2\cdot10^{-6}<0.159$. The map takes the ball into itself.
 
 The midpoint trial is within $10^{-6}$ of $a^2Y$ with residual below $10^{-18}$. Its error is below $10^{-12}$ by contraction, and each quiet excursion on the trial exceeds $10^{-9}$ away from the pins. Predictor speeds are below $1.01+2a(133)<1.15$. With the same 17 samples now at $q=ka/8$, the following lower bound holds for the separation.
 \[
@@ -165,7 +177,7 @@ The midpoint trial is within $10^{-6}$ of $a^2Y$ with residual below $10^{-18}$.
 \secname{Why the returns matter}
 
 \begin{theorem}
-At either endpoint of each explicit sweep the root cannot move continuously if all 43 quiet sites are held fixed. The same holds at both limiting placements $X_0$ of Section 4, despite their nonzero tangents.
+At either endpoint of each explicit sweep of Sections 3 and 4 the root cannot move continuously if all 43 quiet sites are held fixed. The same holds at both limiting placements $X_0$ of Section 4, despite their nonzero tangents.
 \end{theorem}
 \begin{proof}
 Drop eight outer active labels $51,52,56,57,33,58,73,74$ in local numbering. For the remaining 34 active sites take the 111 edges that meet them and avoid the eight dropped sites. With all quiet sites fixed, the position derivative $M$ has 102 columns. At the four explicit endpoints the columns are independent. This makes the 34 positions locally isolated, regardless of any motion on the dropped sites. A path starting at an isolated solution of this subsystem is constant on it.
@@ -179,7 +191,7 @@ If distinct solutions converge to this placement, their nonzero differences $h$ 
 A site counts as moving if its position is nonconstant anywhere on the interval. No simultaneous motion or differentiability is assumed.
 
 \begin{theorem}
-Start at any of the four explicit endpoints, either limiting fit of Section 4, or either endpoint in the small families constructed in Section 4 for sufficiently small $a>0$. In a continuous motion fixing $H$ in which every member of $S$ moves, at least 14 quiet sites must move. For the explicit path with 29 pins and both small families this is sharp. The 14 return at the end. At the limiting fits the bound is attained without requiring a return.
+Start at any of the four endpoints of Sections 3 and 4, either limiting fit of Section 4, or either endpoint in the small families constructed in Section 4 for sufficiently small $a>0$. In a continuous motion fixing $H$ in which every member of $S$ moves, at least 14 quiet sites must move. For the explicit path with 29 pins and both small families this is sharp. The 14 return at the end. At the limiting fits the bound is attained without requiring a return.
 \end{theorem}
 \begin{proof}
 We give a finite covering argument. Use local numbering. A block consists of a nonempty set $W$ of sites assumed to move and a set $P$ of quiet anchors. Use only edges internal to $W$ or joining $W$ to $P$. The block test shows that if $P$ is fixed then $W$ is locally isolated. Consequently at least one anchor must move.
@@ -326,7 +338,91 @@ Within one exact triangle the least distance between disjoint faces is $\sqrt{3}
 \paragraph{A constraint on a fifth visit.}
 Restrict to the 20 selected sites through radius two, their 21 adjacent quiet sites and all edges among these 41 sites. There are 69 edges meeting a selected site and 12 among the anchors. A common position and four higher fields give $123+4\cdot60=363$ variables against $81+4\cdot69=357$ equations at a fivefold collision of parameters. At any compatible point with nonzero first field, rigid motions supply six kernel dimensions because the central triangle is nondegenerate. Replacing $t$ by $c_1t+c_2t^2+c_3t^3+c_4t^4$ near the identity modulo $t^5$ supplies four more independent directions. Their first nonzero coefficients are successive copies of the first field and their position parts vanish. Thus the rank is at most 353. A full row rank continuation at such a collision is impossible even on this subsystem. Five separate poses have the same counts but lack this reparametrization argument. The count excludes neither five separate poses nor a singular family.
 
+\secname{Nine ways to return}
+
+Which 14 quiet vertices can carry an optimal motion? In Sections 9 and 10 the seven pins $H$ are required throughout, including at a single trial pose. We use local numbers. Let $J$ be the following set of eleven vertices,
+\[
+ J=\{12,25,29,34,37,44,45,69,75,76,77\}.
+\]
+Append exactly one of the nine triples below to $J$. We call each union a choice.
+\[
+ \begin{array}{ccc}
+ (59,60,65)&(59,62,65)&(59,64,65)\\
+ (59,64,67)&(59,65,67)&(60,62,65)\\
+ (60,64,65)&(60,64,67)&(60,65,67)
+ \end{array}
+\]
+
+\begin{theorem}
+There are four fixed marked placements of the three-ring disk and nine analytic paths through them in the same order. Each path moves exactly $S$ and one choice, leaving the other 29 sites pinned. The marks agree on the 43 quiet sites, differ pairwise on every member of $S$ and have separation above $0.015$. Each path keeps separation above $0.010$. From the first mark to the last the root travels a net distance above $0.028$ and site 39 above $0.122$.
+
+At each mark, any continuous motion moving every member of $S$ must move at least 14 quiet sites. At equality only the nine choices are possible. The same classification holds for local motions from each of the four larger marks of Section 8 and at the limiting fit of third.json. We claim common connecting paths for the new marks and for the small families below. The larger sweep of Section 8 uses 36 returns.
+\end{theorem}
+\begin{proof}
+The new marks come from nine.json at $a=1/200$ using Section 8. The 589 rows pass the same test and the same contraction applies. The four core derivatives have full column rank. The replay checks the stated distances.
+
+\paragraph{Necessity.}
+Run the branching proof of Theorem 5 with budget 14. In minimum.py record a surviving branch when the search has no block to use. The replay visits 19,724 sets and uses 549 different blocks. Exactly the nine choices survive and all have size 14. The test in supports.py checks full column rank for every block at each of the eight finite marks. It scales the columns by 1000 before testing at $2\cdot10^{-8}$. Section 6 covers the rounding errors on the scaled matrices.
+
+At the limiting fit, 346 blocks are entirely quiet and have full column rank. Each of the other 203 blocks meets the 34-site core. On each such block the derivative kills the restriction of $V$, and the second and third coefficient equations hold with the outside anchors fixed. Replacing a nonzero velocity column by $B(V,U)+B(W,W)/2$ on those rows gives independent columns, with the same scaling. As in Section 8 the reduced equation has nonzero fourth derivative. This gives isolation for the limiting anchors. In this argument the free scalar can be any coordinate with nonzero first derivative, since the kernel is one-dimensional and the replacement is outside the image.
+
+\paragraph{Local sufficiency.}
+For every choice leave its 14 sites and $S$ free. At the larger marks and at the limit the 156 rows in the 168 free coordinates have least row singular value above $4\cdot10^{-6}$. At each larger mark the script constructs a test vector of norm below 100, with speed above $10^{-8}$ on every member of $S$ and length derivative residual below $10^{-15}$ on the input grid. Projection to the corrected kernel changes it by less than $10^{-9}$. At the limit use $V$. The implicit function theorem integrates these tangents. Necessity forces all 14 allowed extras to move, even if some start at zero speed.
+
+\paragraph{Nine connecting paths.}
+For the new marks use a separate predictor $P(s)$ for each choice, with the form
+\[
+ P(s)=Z(3as)+(1-s^2)(1-9s^2)C(s),\qquad |s|\le1 .
+\]
+All have the same cubic $Z$. The 26 coefficients of each $C$ are on the grid $10^{-29}$ and vanish at the 29 pins. Write $G$ for the vector of 156 free edge residuals and $A(s)$ for its derivative in the 168 coordinates at $P(s)$. On the input grid nine.py bounds the residual norm by $10^{-19}$ and individual speeds by $0.1$. Use Chebyshev polynomials $T_k(\cos u)=\cos(ku)$. Expand each scalar polynomial in these and sum absolute coefficients before taking the Euclidean norm. This works since $\lvert T_k\rvert\le1$ throughout the interval.
+
+The file inverse.py builds a matrix polynomial $R(s)$ of degree at most seven by approximate right inverses at eight nodes. The final test uses only the resulting integer coefficients on a $10^{-10}$ grid. It checks
+\[
+ \sum_j\norm{R_j}_F<120000,\qquad
+ \sum_j\norm{(A R-I)_j}_F<1/6
+\]
+in the Chebyshev basis, using $2T_iT_j=T_{i+j}+T_{\lvert i-j\rvert}$ and upper integer square roots. Here the subscript $F$ denotes the Frobenius norm. No accuracy assumption about the construction of $R$ is needed. Corrections to $Z$ change the predictor, its derivative, the residual and the inverse defect by less than $10^{-60}$, using Section 8, the coefficient bound 200 and the displayed norm bound.
+
+For each $s$ solve for a residual-space vector $y$ by the fixed point map
+\[
+ y\longmapsto y-G(P(s)+R(s)y),\qquad \norm{y}\le 2\cdot10^{-19}.
+\]
+Its value at zero has norm below $1.1\cdot10^{-19}$. Its derivative norm on the ball is at most $1/6+10^{-60}+6(120000)^2(2\cdot10^{-19})<0.17$ by the same bilinear estimate as in Section 8. It maps the ball into itself. The exact path $P+Ry$ is analytic and the correction vanishes at all four marks. Its norm never exceeds $2.4\cdot10^{-14}$. Each of the 14 midpoint displacements on the predictor exceeds $3\cdot10^{-10}$, so every one is nonconstant. The 40 equal subinterval midpoints pass the separating tests above $0.016$. Thus the exact gap exceeds
+\[
+ 0.016-2(0.101/40+2.4\cdot10^{-14}+10^{-60})>0.010 .
+\]
+This proves sufficiency for all nine choices.
+\end{proof}
+
+\secname{How far the quiet sites must move}
+
+Consider the small four-mark family of Section 8 near third.json. The quiet coordinates are common to the four marks for a given $a$ and may depend on $a$. An excursion is measured from those common coordinates.
+
+\begin{theorem}
+There exist $c>0$ and $a_0>0$ such that for $0<a<a_0$, on any continuous path between two successive marks at least 14 quiet vertices each have maximum excursion at least $ca^4$. If exactly 14 reach that threshold, they form one of the nine choices. Each choice is attained by analytic paths through all four marks with excursions $O(a^4)$.
+
+There is also a simultaneous version. In a fixed sufficiently small neighborhood of the limiting disk, suppose all quiet excursions at one pose are at most $\epsilon a$ for a sufficiently small fixed $\epsilon>0$. Suppose coordinate 118 equals its value on the interpolating cubic halfway in parameter between two successive marks. Then the same lower bound and classification hold at that one pose, with possibly smaller $c$. In particular this applies in each interval of the small analytic paths.
+\end{theorem}
+\begin{proof}
+For the upper bound apply the uniform analytic correction of Section 8 to each choice using the 156 independent rows just checked. The uncorrected residual still has the factor $p_q$ and all nine corrections vanish at the same marks.
+
+\paragraph{A quantitative block test.}
+Call an excursion negligible along a sequence $a\to0$ if it is $o(a^4)$. First use maxima on a connecting path. If the anchors of an entirely quiet block have negligible excursion, so do the sites in it. Indeed an invertible selection of rows solves for the block as a smooth function of the anchors. This stays valid along the path. Escape from a small neighborhood would give, by compactness on its boundary, a second solution for the limiting anchors, contradicting local isolation. The same argument applies to a quiet site with three negligible quiet neighbors. The replay checks all 250 triples at unpinned quiet sites at the limit. Their three edge vectors have absolute determinant above $0.00004$.
+
+Now consider one of the 203 blocks meeting the core. Suppose its anchors have negligible excursions. By isolation and the same boundary argument its positions remain in the local reduction of Section 8. Choose a free coordinate $r$ at a core site with nonzero limiting velocity component. Let $g(r,p)$ be the scalar reduced residual, with $p$ the block anchors. Its fourth derivative in $r$ has absolute value bounded below by some $b>0$ in a product neighborhood. For the common marked anchors $p_a$ it vanishes at four coordinate values $r_j$, separated pairwise by at least a constant times $a$. The interpolation remainder gives
+\[
+ \lvert g(r,p_a)\rvert\ \ge\ (b/24)\prod_{j=1}^4\lvert r-r_j\rvert .
+\]
+Indeed subtract the multiple of the monic product giving equality at $r$ and apply Rolle's theorem four times. A connecting path crosses the midpoint of the two successive coordinate values, which remain ordered by the nonzero limiting velocity. There the right side is bounded below by a positive constant times $a^4$. But $g(r,p)=0$ and the change in anchors is negligible. Smooth dependence on $p$ gives a contradiction.
+
+\paragraph{A single intermediate pose.}
+Use the same arguments with excursions at that pose. For quiet blocks and triples the local inverse suffices. For mixed blocks we need a coordinate separated from all four marked values at the same pose. Use the 101 solved rows of Section 8 on the full core, with coordinate 118 free. At the intermediate parameter $t_*$ the cubic satisfies these rows up to $O(a^4)$. The local inverse and the hypothesis on quiet positions give a core within $O(a^4)+O(\epsilon a)$ of $Z(t_*)$. For each mixed block take the free coordinate just described. Its cubic value at $t_*$ differs from each mark by at least a positive constant times $a$. There are finitely many blocks, so choose $\epsilon$ small enough for half these margins to survive. The product bound again rules out negligible anchors.
+
+\paragraph{Counting at the quartic scale.}
+If the conclusion failed for arbitrarily small thresholds and radii, take failures with $c\to0$ and $a\to0$. Pass to a subsequence on which the set reaching the threshold is constant, of size at most 14, and all excursions divided by $a^4$ converge in the extended nonnegative reals. The quiet sites with positive limit form a subset of that set. Declare them as the necessary extra movers in the branching proof. The triple test forbids three negligible neighbors for a declared site. A wholly quiet block of declared sites requires a declared anchor, and every mixed block used in the search requires one by the product bound. Thus the same branching proof forces at least 14 declared sites and one of the nine choices at equality, contradicting the failure. This gives uniform constants for both statements.
+\end{proof}
+
 \paragraph{What remains for the infinite sheet.}
-Both bounds are local to their respective fits. Neither supplies the repeated extension needed for the whole tiling. For the static problem a different sufficient condition is enough. Produce complete disks of unbounded radii with a common positive separation bound on each fixed inner disk, allowed to decrease as the inner radius increases. Fix the central triangle. Every vertex stays in a bounded ball by its graph distance, so diagonal extraction gives a limiting assignment. Unit lengths and each inner separation bound pass to the limit. Every pair of disjoint simplices belongs to some fixed disk. This would give the required injective realization. Producing those disks and bounds is the missing step.
+The three-core and four-core bounds are local to their respective fits. Neither supplies the repeated extension needed for the whole tiling. For the static problem a different sufficient condition is enough. Produce complete disks of unbounded radii with a common positive separation bound on each fixed inner disk, allowed to decrease as the inner radius increases. Fix the central triangle. Every vertex stays in a bounded ball by its graph distance, so diagonal extraction gives a limiting assignment. Unit lengths and each inner separation bound pass to the limit. Every pair of disjoint simplices belongs to some fixed disk. This would give the required injective realization. Producing those disks and bounds is the missing step.
 % END BODY
 \end{document}

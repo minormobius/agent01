@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <title>Explorers · Seven around</title>
-<meta name="description" content="Rotate the folded sheet, play the four-visit sweep and track a single vertex. Browse every experiment in the seven-triangle search.">
+<meta name="description" content="Rotate the folded sheet, compare nine paths through the same four poses and track a single vertex. Browse every experiment in the seven-triangle search.">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
-<link rel="preload" as="fetch" href="sweep.json" crossorigin>
+<link rel="preload" as="fetch" href="patterns.json" crossorigin>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Seven around">
@@ -17,14 +17,22 @@
 </nav></header>
 <main class="wrap">
 <div class="intro" id="motion">
- <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Four visits, one sweep</h1></div>
+ <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Nine paths, four poses</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="four" aria-pressed="true">Four visits</button>
+  <button id="nine" aria-pressed="true">Nine paths</button>
+  <button id="four" aria-pressed="false">Four visits</button>
   <button id="wide" aria-pressed="false">Wide sweep</button>
   <button id="triple" aria-pressed="false">Three poses</button>
   <button id="short" aria-pressed="false">Short sweep</button>
  </div>
 </div>
+<section id="paths" aria-label="Nine optimal paths">
+ <div class="pathSelect">
+  <span>Path</span>
+  <div role="group" id="pathButtons" aria-label="Choose one of nine paths"></div>
+ </div>
+ <p>11 sites always return, plus <strong id="trio">R59 · R60 · R65</strong></p>
+</section>
 <div class="work">
 <section class="sheet" aria-label="Folding motion">
  <div id="stage">
@@ -48,13 +56,17 @@
   <input type="range" min="0" max="80" step="1" value="0" id="scrub" aria-label="Sweep position">
   <output id="percent" for="scrub">0%</output>
  </div>
- <div class="legend"><span class="pin" id="pinned">7 fixed</span><span class="return" id="back">36 return</span><span class="move">42 displaced</span></div>
+ <div class="legend"><span class="pin" id="pinned">29 fixed</span><span class="return" id="back">14 return</span><span class="move">42 displaced</span></div>
 </section>
 <section class="inspect" aria-label="Vertex inspector">
  <div class="topline"><h2>Track a vertex</h2><div class="select"><select id="vertex" aria-label="Choose any vertex"></select></div></div>
  <div class="examples" role="group" aria-label="Examples">
-  <button class="move" id="far" data-v="39">R39</button><button class="return" id="returner" data-v="67">R67</button>
+  <button class="move" id="far" data-v="39">R39</button><button class="return" id="returner" data-v="25">131</button>
   <button class="pin" data-v="43">576</button><button data-v="0">Root</button>
+ </div>
+ <div id="pool">
+  <p>Three of six return on each path. Select a site, then switch paths to compare.</p>
+  <div id="six" role="group" aria-label="Six sites that switch between fixed and returning"></div>
  </div>
  <div class="reading">
   <span id="metric">Distance from start</span>
@@ -70,8 +82,8 @@
 </section>
 </div>
 <div class="note"><div><strong id="claim">All 43 quiet sites coincide with their starting positions at A, B, C and D.</strong>
-<p id="context">Follow R67 between the four marks or choose R39 for the largest displacement. Seven vertices stay fixed throughout.</p></div>
-<a href="../papers/p22/paper.html#result7">Read the proof</a></div>
+<p id="context">In each motion 29 sites stay fixed and 14 more return. Try R59 on paths 1 and 6.</p></div>
+<a href="../papers/p22/paper.html#result8">Read the proof</a></div>
 <details id="forever">
  <summary>What would prove that the sheet goes on forever?</summary>
  <div>
