@@ -196,6 +196,34 @@ So whole-corner rules seem to live at 0.1 and above, where one-triangle rules ar
 since each edge counts |f_o - f_j|, charged to its faster end. This is a column a rule may use with any weight >= 0.
 On a sheet the sum is an average over space, and the flow has to survive averaging over the symmetries of the limit. That is the step Codex's [Paper 12](https://proofs.mino.mobi/seven/papers/p12/paper) makes for its own flow, and it needs Paper 12's condition: no pairs of limiting copies, arbitrarily close, that share symmetries which do not commute. Our use of it has not been audited.
 
+**The growth claim, to be checked.** Take the setting of Paper 13, Section 2: retained labels x = (Y, Z) with abelian stabilizer, gap u (Euclidean version), s > d, mass
+
+    m_x = exp(-eta |Y_o - z|) min(1, (u(x)/t)^s),     W = the sum of m_x.
+
+G is the set of changes g taking o to a neighbour (each neighbour 7 times), and r_j = u_j/u_o.
+
+*Claim.* For every eps > 0 one can choose eta, z, t so that the sum over good labels of m_x (sqrt(5) - sum_j (1 - min(1, r_j)^s)) is at most eps W. In particular some actual comparisons, as close as wanted on any patch, have
+
+    sum over the seven neighbours of min(1, r_j)^s  <=  7 - sqrt(5) + eps   (4.764 of 7).
+
+*Proof.*
+1. Every finite set F of corners of {3,7} has at least sqrt(5) |F| edges leaving it. By max-flow min-cut on finite balls and compactness there is a function p on directed edges with p(j,i) = -p(i,j), |p| <= 1, and sum_j p(i,j) = sqrt(5) at every corner i.
+2. On flags put a(A,g) = p(Ao, Ago). Then |a| <= 1, a(Ag, g^-1) = -a(A,g), and the sum over G is 7 sqrt(5). These are bounded linear relations, so averaging over the abelian stabilizer passes them to labels, as in Paper 13.
+3. The sum of m_x is finite and x -> xg is a bijection of the labels. Pairing (x,g) with (xg, g^-1),
+
+       7 sqrt(5) W = sum_x sum_g a(x,g) m_x = 1/2 sum_x sum_g a(x,g) (m_x - m_xg) <= sum_x sum_g max(0, m_x - m_xg).
+
+4. On good labels m_xg >= exp(-eta) m_x min(1, r_go)^s. So max(0, m_x - m_xg) <= m_x (1 - min(1, r_go)^s + eta). The bad labels have bounded total mass, while W is unbounded. Divide by 7, and take eta small, then W large. QED
+
+*How a rule uses it.* Suppose J(x,g) = -J(xg, g^-1) with |J(x,g)| <= C min(m_x, m_xg); then its sum over all labels is 0. The same holds for quantities passed between the three corners of a face. If such terms plus c >= 0 times the growth column are at least mu m_x at every allowed corner, with mu > 0, the sum contradicts the claim.
+
+*Questions for an auditor.*
+1. Are steps 2 and 3 right for labels whose orbit has a nontrivial stabilizer, where several changes g can give the same label?
+2. Do our edge terms and face moves really survive the passage to gap labels? They depend on folds and on the limiting directions of the displacements, not only on the gaps.
+3. **The cap.** With capped masses the factor between neighbours is not always min(1, r_j)^s. If x is capped then m_xg/m_x = min(1, k r_j^s) with one common k >= 1. A rule has to hold for every such k. `still_fit.py` only tests k = 1. At s = 0 the two agree, except for still neighbours of unequal speeds. For s well above 0 this is an open hole in our use, not in the claim.
+4. If a rule with a strict margin exists at s = 0, with weights anywhere in [0,1] on still neighbours, does it settle every small s, and d = 0, under Paper 12's hypotheses?
+5. Can the symmetry condition of Paper 12 be removed here?
+
 **Why it matters: the limit s = 0 becomes a fair question.** Without this column every rule should fade as s goes to 0. With it the limit makes sense: every moving neighbour has weight 1, and a still one any weight from 0 to 1. A strict margin there would cover all small powers together, and with Paper 12's capped weights perhaps d = 0 too.
 `still_fit.py` fits rules against still neighbours and speeds up to a million times apart from the start. First runs, 7 minutes on one core each:
 
