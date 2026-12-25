@@ -163,7 +163,7 @@ function update(recenter=true){
   el('comment').textContent='Three rules repeat on the graph. AB gives AABA, AABA gives AABA and BAA, and BAA gives AB and BAA. A has one inward neighbor and B has two. Section 5 proves this pattern cannot be a continuous flex in 3D.'
   if(alt){
    el('detail').textContent='All '+[2,5,13,34,89,233][index]+' assigned descendants stay still. Every active site has a purple site at itself, next door or across an edge of its link in the full pattern.'
-   el('comment').innerHTML='The first two rings match the moving sites at 130. Purple sites break the two-anchor obstruction. The new rules repeat on the graph. A 3D flex remains open. <a href="#s7">Read the five rules</a>.'
+   el('comment').innerHTML='The first two rings match the moving sites at 130. Purple sites avoid the anchor obstruction. Seven sites must stop moving on ring three, so the inner motion needs a refit. <a href="#s7">Read the five rules</a>.'
   }else if(index===1){
    el('detail').textContent='The highlighted triangle blocks this motion. The dark orange edges would all have to be parallel to the fixed edge between the two gray sites on ring one.'
    el('comment').innerHTML='Measure height along that fixed edge. Sites 3 and 4 must have equal height. But 4 to B₃ is vertical, so site 3 must be half a unit above or below 4. <a href="#s5">See the contradiction in Section 5</a>.'

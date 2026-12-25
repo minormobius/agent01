@@ -7,6 +7,15 @@ X AABA -> AAB.AB.BAA degrees [5, 6, 6, 5]
 Y ABA -> AAB.BAA degrees [5, 6, 5]
 Matrix [[0, 0, 0, 1, 0], [1, 0, 1, 0, 0], [0, 1, 0, 0, 1], [1, 2, 0, 0, 0], [0, 2, 0, 0, 0]]
 D130 first two rings [214, 351, 573, 352, 215, 78, 45] [129, 350, 571, 572, 930, 1510, 931, 1511, 1512, 932, 1513, 933, 574, 575, 353, 216, 131, 79, 26, 25, 77]
+Freeze 1506 parent 571 length derivative floor in billionths -89578
+Freeze 1508 parent 572 length derivative floor in billionths 549051
+Freeze 1509 parent 572 length derivative floor in billionths -721423
+Freeze 1509 parent 930 length derivative floor in billionths 464274
+Freeze 1514 parent 933 length derivative floor in billionths -2039271
+Freeze 1514 parent 574 length derivative floor in billionths 73677
+Freeze 1515 parent 574 length derivative floor in billionths -687677
+Freeze 1517 parent 575 length derivative floor in billionths 929533
+Freeze 576 parent 353 length derivative floor in billionths -4294165
 Order 1 quiet at depth 8 1597
 Order -1 quiet at depth 8 1597
 Sites checked against Theorem 4 166

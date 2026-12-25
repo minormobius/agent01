@@ -96,6 +96,37 @@ def seed():
     assert active.intersection(ring) == set(ring[:5])
     assert active.intersection(ring2) == set(ring2[1:15])
     print("D130 first two rings", ring, ring2)
+    # Keep each inner velocity and set only the proposed quiet child
+    # to zero. This tests the old field, not all possible fields.
+    mask = "." + "".join(word(c) if c != "." else "." for c in expand("T")) + "."
+    assert z["Q"] == 10**220
+    assert max(abs(a) for v in motion.values() for a in v) < 2 * 10**65
+    conflicts = set()
+    cursor = 0
+    for k, i in enumerate(ring2[1:15], 1):
+        row = span(L[i], ring2[k - 1], ring2[k + 1])
+        assert len(row) == (4 if word("T")[k - 1] == "A" else 3)
+        for j, c in zip(row, mask[cursor : cursor + len(row)], strict=True):
+            if j is None or j not in active or c != ".":
+                continue
+            conflicts.add(j)
+            dot = sum(
+                a * (b - d) for a, b, d in zip(motion[str(i)], z["X"][j], z["X"][i])
+            )
+            if i == 571 and j == 1506:
+                assert 89577 * 10**276 < -dot < 89578 * 10**276
+            assert abs(dot) > 7 * 10**280
+            print(
+                "Freeze",
+                j,
+                "parent",
+                i,
+                "length derivative floor in billionths",
+                dot // 10**276,
+            )
+        cursor += len(row) - 1
+    assert cursor + 1 == len(mask)
+    assert conflicts == {576, 1506, 1508, 1509, 1514, 1515, 1517}
 
 
 def example(depth=8):
