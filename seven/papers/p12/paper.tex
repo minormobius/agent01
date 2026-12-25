@@ -128,7 +128,12 @@ For each vertex $v$ one also has $\sum_{g:go=v} b_n(x,g)\le1$. For $n=1$ the vec
 \end{lemma}
 
 \begin{proof}
-On flags first divide the coefficient of each step by $\lambda$ times the weight at the start. This gives transition probabilities preserving the measure that assigns each flag its weight. Take the $n$-step probabilities from $A$ to $Ag$ and multiply by $\lambda^n$ times the weight at $A$. The two equations follow, and the distance restriction follows from the geodesic property. Only finitely many $g$ occur for fixed $n$.
+Write $C(A,B)$ for the step coefficient on flags and $w(A)$ for the weight at $A$. Set $K_1(A,B)=C(A,B)/(\lambda w(A))$. The row sums are one. The incoming coefficient sum at $B$ is $w(B)$, hence
+\[
+ \sum_A w(A)K_1(A,B)=\lambda^{-1}w(B),\qquad
+ \sum_A w(A)K_1^n(A,B)=\lambda^{-n}w(B).
+\]
+The second identity follows by iteration. Thus $b_n(A,g)=\lambda^n w(A)K_1^n(A,Ag)$ has the two required sums. Only changes taking the root to distance $n$ occur by the geodesic property. There are finitely many for fixed $n$.
 
 Before averaging, the sum over all changes with $go=v$ from a single flag $A$ is at most one. Indeed forgetting marks gives exactly the vertex transition probabilities, since the choice of child depends only on the parent vertex. The sum is the $n$-step probability from $Ao$ to $Av$ multiplied by $\lambda^n$ and the starting weight. Summing that expression over all starting vertices for the fixed terminal vertex gives its weight, at most one, by the vertex incoming identity. A single starting vertex contributes at most that sum.
 
@@ -257,5 +262,7 @@ Missing witnesses receive zero by the signs alone. For the score counts we round
 Suppose two distinct actual copies tend together on the patch including all the incident stars, and the first tends in shape to the tested disk. Choose their order consistently by the shared-face comparisons of Paper 8. For a positive certificate, divide their displacements on its subset $I$ by the largest displacement there. Pass to a convergent subsequence. The limiting field is nonzero on $I$, obeys the edge equations by the unit lengths, and has the required signs by star order. A failure of the certified inequality on arbitrarily close copies would give a weak reverse inequality in the limit, contrary to the strict residual margin on $I$. Restricting the normalization to that subset avoids any assumption about relative speeds outside it.
 
 These tests concern particular finite geometries. A zero in the table of witnesses is only a trivial lower estimate. A center passing every score rules out that geometry as a limiting witness for Corollary 4, with a sufficiently small tolerance. It does not rule out the center appearing elsewhere in a sheet. The two remaining tasks are to constrain common symmetries of limiting placements and to control the small-gap comparisons across all possible patches.
+\paragraph{Correction on 25 December 2026.}
+The original draft called the transition in Lemma 3 measure-preserving. The weighted incoming sum is divided by $\lambda$ at each step. The displayed iteration now gives the correct normalization. The factor in $b_n$ and all conclusions are unchanged. Thanks to \href{https://github.com/minormobius/agent01/blob/6a7a0f725ca6d877a4630b80af52db4cec96d1de/audits/astra/four-d/c-2c2bf7db09552/README.md}{Astra for the independent check} and for identifying the error.
 % END BODY
 \end{document}

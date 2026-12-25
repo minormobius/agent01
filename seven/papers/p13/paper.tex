@@ -1,0 +1,262 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{fancyhdr,hyperref}
+\definecolor{ink}{HTML}{162B43}
+\definecolor{teal}{HTML}{006E70}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={A two-ring test for shrinking gaps}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}SEVEN \quad / \quad GEOMETRY}
+\fancyhead[R]{\sffamily\small\color{ink}Draft for independent review}
+\fancyfoot[L]{\small\sffamily\color{ink}Seven triangles in three dimensions}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\secname}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\begin{document}
+\noindent{\sffamily\bfseries\color{ink}\huge A two-ring test for shrinking gaps\par}
+\vspace{4pt}
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 13 \hfill Research draft $\cdot$ 25 December 2026}\par
+\smallskip
+\noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
+% BEGIN BODY
+\begin{abstract}
+We derive a necessary test on 21 vertices for the separation of close copies of a seven-around sheet. Under the hypotheses of Paper 12 we also improve its simultaneous ring fraction from over 19 percent to arbitrarily near one. The two-ring test excludes all 170 tested neighborhoods of two six-ring disks as limiting examples of the required contraction, even allowing their velocities to vary. Changing the geometry gives a finite embedded example that passes. The results restrict a search for an infinite sheet. They leave both the three-dimensional existence question and a universal positive lower bound on the packing exponent open.
+\end{abstract}
+
+\secname{A test for a construction}
+
+Let $X$ be the oriented simply connected triangular tiling with seven faces at each vertex. Consider a placement $P$ in $\R^3$ that is injective on all points, affine and isometric on each unit equilateral face. Write $S_n$ for the sphere of graph radius $n$ about $o$. A flag is a positively ordered face rooted at its first vertex. Fix a standard flag at $o$. Identify each flag $A$ with the unique orientation-preserving automorphism carrying the standard flag to it, and set $P_A(i)=P(Ai)$. Comparing two flags uses their actual coordinates in space.
+
+Let $M(t)$ be the supremum over spatial unit balls of the size of a $t$-separated sample of vertex images. Use the uniform packing exponent and growth rate
+\[
+ d=\limsup_{t\downarrow0}\frac{\log M(t)}{\log(1/t)},\qquad
+ \lambda=(3+\sqrt5)/2 .
+\]
+We keep the hypotheses of \href{https://proofs.mino.mobi/seven/papers/p12/paper}{Paper 12}. Assume $d<1$ and a uniform gap from complete fold reversal, so $|\theta_e|\le\pi-\delta$ for one $\delta>0$ and all signed folds. Also assume at least one of the following.
+\paragraph{Isolation.}
+Each actual vertex image is isolated among the vertex images. The isolation radii may tend to zero.
+\paragraph{Symmetry condition.}
+For some graph radius and positive tolerance, no two limiting placements with distinct root images agreeing within that tolerance throughout that ball share two noncommuting symmetries. A limiting placement is a pointwise limit of flags $P_A$ without translating them. A symmetry is an orientation-preserving automorphism of $X$ preserving every position by precomposition. The same two automorphisms would have to preserve both maps.
+
+For an ordered pair $Y=P_A,Z=P_B$ put $D_i=Z_i-Y_i$. Use either projected or Euclidean gaps, respectively
+\[
+ u_i=|H_i(Y)\cdot D_i|,\quad
+ H_i(Y)=\sum_{(i,j,k)} (Y_j-Y_i)\times(Y_k-Y_i),
+ \qquad\text{or}\qquad u_i=|D_i|,
+\]
+summing over the seven positively oriented triangles at $i$. For $u_o>0$ define
+\[
+               T_s=\sum_{i\in S_2}\min(1,u_i/u_o)^s .
+\]
+There are 21 summands. A vertex keeping the full central gap or more contributes one. A vertex retaining one sixteenth contributes one half at the quarter power.
+
+\begin{theorem}
+For every $s>d$ and $\epsilon>0$, there are pairs of actual flags as close as desired on any prescribed finite patch, with $u_o>0$ and
+\[
+                            T_s\le 48/5+\epsilon .
+\]
+The two gap choices need not use the same pair.
+\end{theorem}
+
+Thus a uniform strict lower estimate above $9.6$ at power $s$ on all sufficiently close comparisons would force $d\ge s$. The draft upper bound of \href{https://proofs.mino.mobi/seven/papers/p11/paper}{Paper 11} gives $d<1/4$ under the fold hypothesis. This makes $s=1/4$ a useful target. For each of the two old disks our certificates even clear $9.6$ at power $1/2$. These tests apply to particular geometries. An infinite sheet could contain all of them if its required contractions occurred elsewhere.
+
+\secname{Averaging over the two ends of a gap}
+
+We spell out the inputs from Paper 12, Sections 2 through 4. Small marked stars of actual flags are grouped in ordered lists. Close the scalar coordinate set of each list and take complementary intervals in its span. Each interval gives an ordered pair of traces $x=(Y,Z)$ at its two ends. These are entire limiting placements in absolute coordinates. Keep all the resulting labels and their changes $xg=(Y\circ g,Z\circ g)$, identifying equal pairs. Keep whole orbits with abelian stabilizer. At labels representing list gaps use the chosen gap at the root as $u(x)$, and at other labels set $u(x)=0$.
+
+\paragraph{What the list argument supplies.}
+By Paper 12, Lemma 2 and the paragraph after it, the positive labels have unbounded counts in spatial unit balls of $Y_o$, while the sums of $u^s$ in such balls are uniformly bounded for $s>d$. For every fixed finite family of changes and every fixed accuracy on a finite patch, omit boundedly many positive labels per unit ball. Each remaining positive label is as close as required on the patch and satisfies $u(xg)=u_{go}(Y,Z)$ for all the chosen changes. This includes collapsed splits with zero gap. Each pair of traces is approximable on any finite patch by simultaneous actual flags. The geometric order used here comes from \href{https://proofs.mino.mobi/seven/papers/p6/paper}{Paper 6} and \href{https://proofs.mino.mobi/seven/papers/p8/paper}{Paper 8}.
+
+For $\eta,t>0$ and spatial center $z$ put
+\[
+ m_x=e^{-\eta |Y_o-z|}\min\{1,(u(x)/t)^s\},\qquad W=\sum_x m_x.
+\]
+At fixed $\eta$, the sum is finite for each $z,t$ and unbounded as these vary. Indeed, center on a ball with many positive labels and take $t$ below their gaps. Omitted labels have bounded total mass by the spatial discount. Thus the probability $m_x/W$ can give them arbitrarily small weight for fixed tests. For each good positive label and each specified change of root distance $n$ we have
+\[
+       m_{xg}\ge e^{-n\eta}m_x\min(1,u_{go}/u_o)^s .
+\]
+
+\paragraph{Passing counts to labels.}
+Let $G_n$ consist of all changes $g$ with $go\in S_n$. Each vertex occurs seven times. A sum over $G_n$ divided by seven counts every endpoint once. On the flags of $X$ we will use bounded coefficients $a(A,g)$ having linear row inequalities and linear relations under reversal $(A,g)\mapsto(Ag,g^{-1})$. These persist on the retained labels.
+
+Indeed, in one orbit choose $x_0$ and identify $A$ with $x_0 A$. The identifications are by left shifts from its abelian stabilizer $K$. Enumerate $K$ and average the coefficients over left shifts by products of the first $m$ elements with independent exponents uniform from zero through $m-1$, repeating the identity if needed. For each enumerated element translation changes a bounded average by at most twice the bound divided by $m$ once the element is included. Left shifts commute with changes on the right. A diagonal subsequential limit therefore descends to the labels and preserves all the linear constraints. Repeat for each orbit. Distinct changes are counted even when their target labels agree.
+
+\secname{The count that gives 9.6}
+
+Measure height by distance from a base vertex, subtracting the height at $o$. Send the base to infinity and pass to a diagonal subsequence so that heights and all finite local markings stabilize. By the ring construction of Paper 12, Section 3, each vertex has two lateral neighbors on its level. A type A vertex has one parent on the preceding level, a type B vertex two. For each parent the consecutive children on the next level consist of a shared B, either two private A's or one private A according as the parent is A or B, and a shared B. There are no consecutive B's. Consecutive A's are the private children of a single A.
+
+For every ordered pair of vertices at distance two assign initial charge two at the higher end, zero at the lower end, and one at each end if level. Thus the two charges always sum to two. To bound the total at a vertex we need only count the endpoints on its own or lower levels.
+
+\begin{lemma}
+There is a nonnegative assignment with charges summing to two across each distance-two pair and total charge at each vertex at most $48/5$.
+\end{lemma}
+
+\begin{proof}
+For children of one parent the two extreme children are shared with the adjacent parents. This describes the following four rows. Entries in the three middle columns count distance-two endpoints at the indicated relative heights. The last column is the initial charge.
+\[
+ \begin{array}{cc|ccc|c}
+ \text{type}&\text{parents}&-2&-1&0&\text{charge}\\ \hline
+ A&A &1&2&2&8\\
+ A&B &2&2&2&10\\
+ B&AA&1&2&4&10\\
+ B&AB\text{ or }BA &2&2&3&11
+ \end{array}
+\]
+The first count is the number of distinct grandparents. Two consecutive A parents have a common parent. A B parent and its adjacent A parent have two parents in their union. On the next level down the two endpoints are the immediate neighbors outside the parent interval. These exhaust the possibilities, since a lateral step followed by descent reaches only a parent or its immediate neighbor.
+
+On the same level the candidates are two lateral steps in either direction and the other children of one's parents, excluding immediate neighbors. An ascent followed by descent cannot reach distance two since co-parents are adjacent. For a private child all eligible siblings are within two lateral steps. For a shared child its two parents together have seven or six children, respectively. Removing itself and both lateral neighbors leaves four or three, already including the two endpoints at lateral distance two.
+
+Call the first two rows P and Q and the last two R and S, in that order. Transfer charge only along level pairs at distance two. Sending $c$ reduces the charge at the sender on that pair by $c$ and increases the receiver's by $c$.
+
+First each Q sends $1/5$ to each vertex two lateral steps away. Both are P since the two neighbors of a B parent are A. Each R sends one unit to each vertex two lateral steps away. Each S sends one unit to the vertex two lateral steps away on the side of its A parent. All these recipients are P. Each P is one of two consecutive private children. On one side two lateral steps lead to a shared child and on the other to a private child. Thus it receives at most $1+1/5$, leaving it below $48/5$. Each Q is now at $48/5$.
+
+It remains to distribute charge among the B vertices themselves. Consecutive B's in the subsequence obtained by omitting the A's are at graph distance two via their common parent. In that subsequence consecutive R's enclose either two or four S's. Indeed each R marks an AA in the parent level. The parent level is made of blocks AAB and AB according to the grandparent types. Between successive AAB blocks there is at most one AB block since there are no consecutive B grandparents. The transitions between successive AA pairs are therefore AB, BA or AB, BA, AB, BA.
+
+Each S sends $2/5$ toward its nearest R along this subsequence, with intermediate vertices forwarding the amount. In a run of four S's each outer S sends $4/5$ in total. No transfer on a pair exceeds one and these pairs are distinct from the earlier transfers to private children. Each S ends at $11-1-2/5=48/5$. Each R ends at most at $10-2+2(4/5)=48/5$. All charges are nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+Use the charge at $Ao$ on the pair $Ao,Ago$ as the coefficient at $(A,g)$ for $g\in G_2$. After the averaging in Section 2, the coefficients on labels still have sum at most $7(48/5)$ at each label, and the two reversed coefficients still add to two. Therefore
+\[
+ \frac17\sum_{x}\sum_{g\in G_2}\min(m_x,m_{xg})\le
+ \frac17\sum_{x}\sum_{g\in G_2}a(x,g)m_x\le \frac{48}{5}W ,
+\]
+where $x$ runs over all retained labels. Indeed insert $a(x,g)$ into the first sum without changing it, by pairing reversed terms. Then bound the minimum by $m_x$.
+
+If the theorem failed there would be a fixed patch and accuracy for which all positive actual comparisons had score above $48/5+\epsilon$. Use a smaller tolerance on the traces. Approximation gives at least this score on every good positive label. The first sum is then at least $e^{-2\eta}(48/5+\epsilon)$ times the good mass. Choose $\eta$ small and then make the good proportion arbitrarily close to one. This contradicts the displayed bound.
+\end{proof}
+
+\secname{Almost every vertex on several rings}
+
+There is a stronger conclusion at large radii. We count the vertices keeping too much gap, using the same heights on the tiling.
+
+\begin{lemma}
+For a vertex $v$, radius $n\ge1$ and real $k$, at most $20\lambda^{(n+k)/2}$ vertices at distance $n$ have height at most that of $v$ plus $k$.
+\end{lemma}
+
+\begin{proof}
+Choose a shortest path to an endpoint minimizing the sum of heights along the path. It consists of $i$ steps down to parents, $l$ lateral steps and $j$ steps up to children, with $l\le2$. Indeed an ascent followed by descent shortens, since co-parents are adjacent. An ascent followed by a lateral step either shortens or can be replaced by a lateral step followed by ascent, going through the common parent of the two lateral neighbors. Its height sum decreases. The reverse argument treats a lateral step followed by descent. In three consecutive lateral steps at least one internal vertex is A. Its two lateral neighbors share its parent, so going through that parent reduces the height sum.
+
+There are at most two possible ancestors after $i$ descents. Two consecutive vertices have at most two parents in their union, and these are consecutive. This follows from the private and shared children in Section 3. There are at most two choices of lateral direction when $l>0$.
+
+After $j$ ascents from a single vertex there are at most $2\lambda^j$ distinct descendants. They form an interval. An interval with $a$ vertices of type A and $b$ of type B has child counts $(2a+b,a+b+1)$. Thus the total obeys $N_{j+2}=3N_{j+1}-N_j$ with $N_0=1$ and $N_1=3$ or $4$. Solving with roots $\lambda,\lambda^{-1}$ gives the stated bound.
+
+Since $n=i+l+j$, we need $2j+l-n\le k$. Sum first over admissible $j$, allowing overcounting, then over $l=0,1,2$. The coefficient of $\lambda^{(n+k)/2}$ is at most
+\[
+     \frac{4}{1-\lambda^{-1}}
+                  (1+2\lambda^{-1/2}+2\lambda^{-1})<20 .
+\]
+\end{proof}
+
+\begin{theorem}
+Assume $d<s$ and $0<b<1$ with $a=(\lambda b^s)^{-1/2}<1$. For $1\le n_0\le N$, there are actual comparisons arbitrarily close on any finite patch with positive root gap and
+\[
+ \sum_{n=n_0}^{N}
+  \frac{\#\{i\in S_n:u_i\ge b^n u_o\}}{|S_n|}
+        < \frac{40}{3}\frac{a^{n_0}}{1-a} .
+\]
+In particular if $d<1/4$, for every $N\ge100$ there is a single comparison with more than $99.6$ percent of each ring from 100 to $N$ retaining less than $20^{-n}$ of the central gap on ring $n$.
+\end{theorem}
+
+\begin{proof}
+Fix $n$. For $g\in G_n$ split the ordered changes from $A$ according as the height increment to $Ag$ is at most $k$ or greater. After averaging over the stabilizer, let $p(x,g)$ denote the fraction in the first class. By Lemma 3, at any $x$,
+\[
+ \frac17\sum_{g\in G_n}p(x,g)\le20\lambda^{(n+k)/2},\qquad
+ \frac17\sum_{g\in G_n}(1-p(xg^{-1},g))\le20\lambda^{(n-k)/2}.
+\]
+The second estimate counts the reversals of the second class, whose increments are less than $-k$.
+
+For a good positive source, whenever the target gap is at least $b^n$ times the source gap, $m_x\le e^{n\eta} b^{-ns} m_{xg}$. Charge the $p$ part to the source and the rest to the target using this estimate. Summing over good sources and dividing by $7W$, the expected number of such vertices, counting bad sources as zero, is at most
+\[
+        20\lambda^{(n+k)/2}+20 e^{n\eta} b^{-ns}\lambda^{(n-k)/2}.
+\]
+Choose $\lambda^k=e^{n\eta}b^{-ns}$. The exact sphere size $7(\lambda^n-\lambda^{-n})/\sqrt5$ exceeds $3\lambda^n$ for $n\ge2$. For $n=1$ the same fraction bound follows from the trivial bound one, since $(40/3)a>1$. The expected fraction is therefore at most $(40/3)(a e^{\eta/2})^n$.
+
+The sum from $n_0$ to finite $N$ is strictly below the stated infinite tail at $\eta=0$. Take $\eta>0$ small enough to retain this slack, then make the omitted probability sufficiently small for all these radii simultaneously. Conditioning on good sources leaves an expectation below the stated bound. Choose one such source. Each vertex strictly below its gap cutoff stays below it under sufficiently close approximation of the two traces. All tests are finite, proving the claim for actual flags. For $s=1/4$ and $b=1/20$ one has $a<0.9$, and $(40/3)0.9^{100}/0.1<0.004$.
+\end{proof}
+
+\paragraph{What the exponent means.}
+For $d<s<1/4$ one can even take $\lambda^{-1/s}<b<\lambda^{-4}$ and achieve any fixed fraction below one by increasing $n_0$. Unlike the numerical example at $1/20$, the necessary starting radius then depends on the unknown exponent. These are ratios from the center to a ring. The theorem imposes no stepwise monotonicity along a path. The comparison may depend on the terminal radius and need not be the comparison from Theorem 1.
+
+\secname{Testing the original disks}
+
+Take the first 2,240 triangles of each of the \href{https://proofs.mino.mobi/seven/frame/complete}{complete six-ring frames C and D}. Fix a center through the third ring. On the two-step ball about this center consider any one-sided velocity field $U$. This means
+\[
+   (Y_j-Y_i)\cdot(U_j-U_i)=0,\qquad n_F\cdot U_i\ge0,\qquad
+   \phi_i=H_i(Y)\cdot U_i .
+\]
+Use the edge equation for every internal edge and the signs for every incident face, even when another corner lies outside the ball. Here $n_F$ is the positively oriented cross product of two sides. The full stars fit inside the original disk. For positive $\phi_o$ define the projected score by substituting $\phi_i$ for $u_i$.
+
+\begin{lemma}
+For all 170 choices of center and all such fields the projected scores satisfy the lower bounds below. The last two columns are the smallest certified lower scores over the 85 centers on each disk. Both minima occur at center 49 in the respective disk indexing.
+\[
+ \begin{array}{c|r|cc}
+ \text{disk}&\text{positive certificates}& T_{1/4}&T_{1/2}\\ \hline
+ C&1444&11.303310&9.862313\\
+ D&1457&11.152512&9.723070
+ \end{array}
+\]
+In particular none of these neighborhoods can be the limiting geometry of the projected witnesses required by Theorem 1 at either power, with tolerance tending to zero.
+\end{lemma}
+
+\begin{proof}
+We use the certificate method of Paper 12, now targeting individual vertices at distance two. For each center $o$ and each of these 21 vertices $j$ the file gives either the trivial bound zero or an integer $q\in[1,10^6]$ for which
+\[
+                  \phi_j\ge(q/10^6)\phi_o.
+\]
+A positive entry supplies an active subset $I$ containing both vertices, signed edge weights $y$, nonnegative incidence weights $\beta$, and $\epsilon$ equal to $10^{-6}$ or $10^{-7}$. Let $E$ and $T$ be the internal edge and normal product matrices on $I$. Every coefficient of the residual functional
+\[
+ y^t EU+\beta^t TU-\phi_j+(q/10^6)\phi_o
+                       +\epsilon\sum_{i\in I}\phi_i
+\]
+has absolute value below $3\cdot10^{-9}$. Every seven-row normal block has least singular value above $1/4$. Thus $\phi_i\ge |U_i|/4$ by the signs, and the absolute residual is at most $24\sqrt3\cdot10^{-9}\sum_{i\in I}\phi_i$. This is absorbed by the reserve with strict slack for every nonzero restriction to $I$.
+
+For details, the complete frame verifier yields exact positions within $10^{-120}$ per coordinate of the stored data. Round the stored positions down on a grid of denominator $10^{30}$. The coordinatewise changes of edges and cross products from exact values are bounded by $4\cdot10^{-30}$ and $40\cdot10^{-30}$, respectively. The integer replay checks positive leading minors of the normal block Gram matrices minus $0.09$ times the identity. The block perturbation in norm is at most $40\sqrt{21}\cdot10^{-30}$. The weights have denominator $10^{12}$ and magnitude at most $10^6$. At most seven edges and seven incidences enter a coordinate. Including target terms the grid perturbation changes the residual by less than $10^{-20}$. The replay checks grid residuals below $2\cdot10^{-9}$. It rounds square and fourth roots of the lower ratios down to millionths.
+
+To pass to actual comparisons tending together and tending in shape to a tested patch, consistently order the two copies by Paper 8. For each positive certificate normalize their displacements on its own subset $I$ by the largest norm there. Every subsequential limit obeys the edge equations by the unit lengths and the signs by the incident star comparisons. It is nonzero on $I$. The strict slack just proved rules out a failure of the certified ratio along any subsequence. This normalization avoids any bound on velocities outside $I$. The scores follow by summing the capped lower ratios to the indicated power.
+\end{proof}
+
+\secname{Changing the geometry}
+
+Start at vertex 12, 49 or 24 of disk D and take a smaller disk around it. Allow every vertex to move. The labels D12, D49 and D24 name the starting sites. The wider fit uses the same starting site as D24, with extra optimization for clearance and the Euclidean score. These are new geometries. We used Claude's \href{https://github.com/minormobius/agent01/blob/98190b9a945923a3e4f939db05b81c777103f989/seven/lab/outward.py}{outward search}, adding a fixed target on the second ring, clearance inequalities, crossing checks and optimization of capped terms. For the wider fit we also reoptimized the velocities at fixed positions by a weighted sum of speed norms with conic constraints. We then refined the selected positions and velocities against the exact equations.
+
+\begin{theorem}
+The review files specify embedded finite disks with unit equilateral faces and strictly one-sided length-preserving infinitesimal motions. In the table $P$ denotes projected gaps and $E$ denotes Euclidean gaps. Entries under $P$ and $E$ are upper bounds on the scores at power $1/4$. The last two columns give the lower numerators $k$ of the corresponding critical power intervals $(k/16384,(k+1)/16384)$, in which the score reaches $9.6$.
+\[
+ \begin{array}{c|r|rr|rr}
+ \text{fit}&\text{rings}&P&E&k_P&k_E\\ \hline
+ \text{D12}&3&7.050880&9.117161&1712&2860\\
+ \text{D49}&3&7.497395&8.473958&1743&2164\\
+ \text{D24}&4&9.593219&11.098832&4088&8754\\
+ \text{Wider}&4&8.431198&9.595855&2592&4084
+ \end{array}
+\]
+For example the wider fit clears both tests at power $1/4$. At $0.24$ its Euclidean score is already too high. Every strict pass below the ceiling at a given power persists for two arbitrarily close disjoint copies, with the second copy allowed to flex while retaining unit lengths.
+\end{theorem}
+
+\begin{proof}
+Here are the checks behind the table. Positions and velocities have common denominator $10^{220}$. For every edge $ij$ set $e=Y_j-Y_i$. The integer replay checks that the absolute values of $|e|^2-1$ and $e\cdot(U_j-U_i)$ are below $10^{-180}$. Every component of position and velocity is below $10^6$ in magnitude. By the predecessor elimination of \href{https://proofs.mino.mobi/seven/papers/p3/paper}{Paper 3}, the derivative $E$ of the half-squared edge lengths has a right inverse $B$ of infinity norm below $10^{40}$. The replay removes vertices of remaining degree at most three. In reverse order it checks the local right inverses by dot products and propagates the row sum bounds through the already solved predecessors.
+
+For $r=10^{-120}$ the quadratic remainder on the position box of radius $r$ is bounded by $12r^2$. Applying $-B$ to the residual plus the remainder maps the box into itself. Brouwer gives an exact position in that box. The changed derivative $E'$ differs by at most $12r$ in row sum norm. Thus $B(E'B)^{-1}$ is a right inverse of norm below $2\cdot10^{40}$ by the geometric series. Subtracting its product with $E'U$ from $U$ gives an exact tangent field within $10^{-71}$ componentwise.
+
+At every vertex, all determinants of two distinct incident rays and the velocity have magnitude above $10^{-30}$ in the stored data. Their signs persist after correction by multilinearity. Consecutive determinants are positive. Starting with the first ray and excluding its repeat, the signs relative to it run from positive to negative with at most one switch. With successive projected angle increments strictly between zero and $\pi$, this means a single turn at an interior vertex and a sector of angle strictly below $2\pi$ at a boundary vertex. Indeed any completed extra turn would require a return to a positive sign after a negative one. Thus the star projects injectively perpendicular to its vertex velocity.
+
+The bridge clearance verifier rounds positions down at denominator $10^{15}$. Rounding and position correction together cost less than two grid units in Euclidean norm. For each pair of triangles it separates all maximal disjoint subfaces, splitting shared vertices between the sides in all ways. A bounding box test or a separating direction with an extra four grid units proves strict clearance. The lower bounds in millionths of an edge are $1000,300,3,2800$ respectively. An unintended intersection would give one between disjoint subfaces by canceling common barycentric weights. This proves injectivity.
+
+In computing scores, $H_i\cdot U_i$ and $|U_i|^2$ each change by less than $10^{-50}$ from the stored value by the component bounds and expansion of the products. The verifier widens the inputs by this amount before taking ratios. Using denominator $10^{36}$ it rounds each operation outwards, computing binary fractional powers by repeated square roots and products. The Euclidean version starts with one extra square root. Integer comparisons at adjacent dyadic powers of denominator $16384$ bracket the crossing. All entries are positive and at least one capped ratio is strictly below one, so the crossing is unique.
+
+Finally full row rank gives a differentiable path of exact unit placements tangent to the corrected field by the implicit function theorem. Suppose along positive times $t$ tending to zero the moved and original disks intersect. By compactness and injectivity the two preimages must converge along a subsequence to the same point $p$. Locally the original disk is a Lipschitz graph perpendicular to $U(p)$, extending $U$ affinely on faces. At a vertex use the single projected turn or sector just checked. A finite piecewise linear graph on a closed sector of angle less than $2\pi$ is Lipschitz even across its two extreme rays, since the missing angle is positive. At an interior edge the positive normal products on both incident faces put their projections on opposite sides of the edge. The face interior and boundary edge cases are immediate. The moved point differs from its original position by $tU(p)+o(t)$. Equal spatial positions would now require a height difference $t|U(p)|+o(t)$ between original points with projected separation $o(t)$, impossible for that graph. Strict subface clearance also persists within the moved disk. Dividing the two-copy gaps by $t$ recovers the stated scores in the limit.
+\end{proof}
+
+\paragraph{Limits of the test.}
+The old disk table bounds every admissible infinitesimal motion on fixed neighborhoods. The new examples give one verified motion each. A critical power describes that motion only. The finite disks have boundaries, and the two copies are separate finite disks. Extending them as part of one infinite sheet, passing other necessary tests and excluding the common symmetries allowed outside our hypotheses all remain open.
+% END BODY
+\end{document}
