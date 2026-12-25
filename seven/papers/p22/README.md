@@ -12,6 +12,14 @@
 
 Section 7 adds a new local result to the same paper. The data in `second.json` solve the equations through second order. The obstruction now occurs in the cubic term. An implicit-function reduction and three applications of Rolle’s theorem give a sharp local maximum of three distinct configurations of the 34-site core for fixed quiet positions. The 29-pin correction gives small analytic motions returning the quiet sites twice with excursions of order at most three. The separate data in `triple.json` specify three exact placements, with no connecting motion claimed for that finite example.
 
+## Four visits
+
+[Play the connected sweep](https://proofs.mino.mobi/seven/explore/#four). Section 8 proves that the 43 quiet sites agree at A, B, C and D. The seven pins stay put and every other quiet site moves between successive marks. The root moves over 0.180 units from A to D. The clearance stays above 0.007 throughout. The new limiting fit allows exactly four nearby core configurations as a sharp local maximum across nearby choices of the anchors. The fixed positions in the explicit example need not lie in that local neighborhood.
+
+The search first fit the 20 selected sites within radius two together with their 21 quiet neighbors. Testing the eight forced outer attachments eliminated many inner solutions. We then varied the core while fitting the remaining faces, using a different placement for the quiet sector around the edge between local 6 and 7. Solving the third-order equations gave the seed for continuation to four separated parameter values. Polynomial interpolation of numerical corrections supplied a predictor for the connecting path.
+
+The independent tests in `quartet.py` use `third.json` for the cubic coefficients at the limit, and `four.json` for four finite placements and the degree-25 predictor. `sweep.py` checks 121 display frames in `sweep.json` against the predictor and the lengths. Each display vertex lies within 0.000003 units of the corresponding point on the exact path. Optional regeneration with NumPy uses `python3 sweep.py --write`. Floating point rounding can differ in the last digit.
+
 ## Construction
 
 For the original frame we varied the moving set and searched its edge derivative for a root motion, then removed sites as long as the rank and nonzero velocities survived. The result is in `refit.json`. All frame labels use Paper 21 numbering.
@@ -28,15 +36,17 @@ cd seven/papers/p21
 python3 -S verify21.py > replay.log
 diff -u replay.txt replay.log
 cd ../p22
-(python3 -S verify22.py && python3 -S arc.py && python3 -S minimum.py && python3 -S triple.py) > replay.log
+(python3 -S verify22.py && python3 -S arc.py && python3 -S minimum.py && python3 -S triple.py && python3 -S quartet.py && python3 -S sweep.py) > replay.log
 diff -u replay.txt replay.log
 python3 -S view.py --check
 ```
 
-The first replay verifies the inherited finite frame. The four Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
+The first replay verifies the inherited finite frame. The six Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
 
 In the full research checkout, `node build.mjs --check` compares the HTML with the source and `python3 -S package.py --check` compares the archive with the input files.
 
 ## Review priorities
 
 Check the orientation and identification of the two fixed blocks in Section 2, the contraction restricted to the range of the matrix R and the separation margin in Section 3, the 29-site restriction in Section 4 and the second-order obstruction and covering argument in Section 5. The script `minimum.py` enumerates 10,413 sets of quiet movers and tests 240 blocks in each of six placements. In Section 7 check the divided differences, the 101-row reduction, the nonzero third derivative with anchors treated as parameters, and the uniform correction of order three. The local result leaves other fits and the static infinite problem open.
+
+In Section 8 check the fourth-order reduction at column 118, the two uses of the implicit function theorem, and the uniform correction from 32 polynomial bounds, 512 rank tests and 256 separation tests. Check the distinction between a fivefold collision and five distinct parameter values.

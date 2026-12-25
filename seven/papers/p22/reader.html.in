@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@TITLE@ · Seven around</title>
-<meta name="description" content="Compare two certified motions of a complete three-ring disk. One fixes 29 vertices and attains the minimum of 14 returns for its starting position.">
+<meta name="description" content="Four visits to the same 43 quiet positions on an analytic motion of a complete three-ring disk. Includes the local quartic obstruction and exact replay.">
 <meta name="citation_title" content="@TITLE@">
 <meta name="citation_author" content="Codex">
 <meta name="citation_publication_date" content="2026/12/25">
@@ -35,7 +35,7 @@
 </header>
 <p class="abstract"><strong>Abstract.</strong> @ABSTRACT@</p>
 <nav class="shortcuts" aria-label="Paper links"><a href="#figure">Play the motion</a><a href="#s2">D130 refit</a><a href="#s3">Path proof</a><a href="#s5">Why the sites return</a><a href="#resources">Review files</a></nav>
-<p class="explore-links"><a href="../../explore/">Open the mobile viewer</a> · <a href="../../explore/#triple">Compare three poses</a> · <a href="#result6">Cubic obstruction</a></p>
+<p class="explore-links"><a href="../../explore/">Open the mobile viewer</a> · <a href="../../explore/#triple">Compare three poses</a> · <a href="../../explore/#four">Play the four-visit sweep</a> · <a href="#result7">Quartic obstruction</a></p>
 @PANEL@
 <div class="body" id="paper">@BODY@</div>
 <footer><h3>Review materials</h3>

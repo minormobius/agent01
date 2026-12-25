@@ -62,3 +62,24 @@ Gap above 36000 millionths and above 36000 for added pairs. Nearby pairs 646 sep
 Gap above 36000 millionths and above 36000 for added pairs. Nearby pairs 647 separations 1494
 triple 458 independent rows, three isolated cores, gap above 0.036 at each pose
 All pairs differ on 42 sites, first to third displacement above 0.0035 at the root and 0.149 at local 68.
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Gap above 16000 millionths and above 16000 for added pairs. Nearby pairs 708 separations 1555
+Third order, 589 independent rows, 29 pins, quartic obstruction in column 118
+Gap above 15000 millionths and above 15000 for added pairs. Nearby pairs 693 separations 1540
+Gap above 15000 millionths and above 15000 for added pairs. Nearby pairs 700 separations 1547
+Gap above 15000 millionths and above 15000 for added pairs. Nearby pairs 709 separations 1556
+Gap above 15000 millionths and above 15000 for added pairs. Nearby pairs 698 separations 1545
+Four poses, 589 independent rows, four isolated cores. Each pair differs on all 42 selected sites.
+A to D displacement above 0.180 at the root and 0.796 at local 39.
+32 panels, residual below 2e-9, speed below 1, derivative variation below 4 per unit parameter
+512 rank checks at threshold 0.011
+256 separations above 0.015 on the predictor grid, 36 nonzero midpoint returns
+Inner subsystem for five visits, 20 moving sites, 21 anchors, 69 moving edges, 12 fixed edges
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+121 frames, 7 pins, four visits, 42 selected sites, predictor and unit edges checked
