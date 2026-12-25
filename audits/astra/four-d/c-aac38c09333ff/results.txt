@@ -1,0 +1,20 @@
+k 1 edge sum 1.9542061803 sum Z 3.5045760134
+k 2 edge sum 1.4496301669 sum Z 4.0091520268
+k 3 edge sum 0.9450541535 sum Z 4.5137280402
+k 4 edge sum 0.4404781401 sum Z 5.0183040536
+k 5 edge sum -0.0640978732 sum Z 5.5228800670
+k 6 edge sum -0.5686738866 sum Z 6.0274560804
+k 7 edge sum -1.0732499000 sum Z 6.5320320938
+k 8 edge sum -1.5052525136 sum Z 6.9640347073
+k 9 edge sum -1.5412178063 sum Z 7.0000000000
+k 10 edge sum -1.5412178063 sum Z 7.0000000000
+sign reversal certified, including with growth coefficient 1/100
+unit limiting weights, ts*th3 face sum 1 or 2
+0.05 1e-20 399 interior edges and 945 face pairs below 1e-12
+0.05 1e-18 399 interior edges and 945 face pairs below 1e-12
+0.05 1.0 399 interior edges and 945 face pairs below 1e-12
+0.05 10.0 399 interior edges and 945 face pairs below 1e-12
+0.25 1e-20 399 interior edges and 945 face pairs below 1e-12
+0.25 1e-18 399 interior edges and 945 face pairs below 1e-12
+0.25 1.0 399 interior edges and 945 face pairs below 1e-12
+0.25 10.0 399 interior edges and 945 face pairs below 1e-12

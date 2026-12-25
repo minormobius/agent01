@@ -1,0 +1,13 @@
+closed phase endpoint tests and junction bounds pass
+run triples [((2, 4, 2), 47), ((2, 4, 4), 77), ((4, 2, 4), 125), ((4, 4, 2), 77)]
+exactly (-4,6) at each checked site [('P', 414), ('Q', 128), ('R', 79), ('S', 256)]
+unaugmented ball limit (25,-7)
+4 ball 232 directed counts 1092 2100 3472 ball plus shared 379 3500
+5 ball 617 directed counts 2926 5698 9618 ball plus shared 1002 9366
+6 ball 1625 directed counts 7728 15120 25718 ball plus shared 2633 24724
+7 ball 4264 directed counts 20300 39788 67872 ball plus shared 6903 64932
+8 ball 11173 directed counts 53214 104370 178234 ball plus shared 18082 170198
+disk5 617 1463 847 least leading determinant 0.000180289766
+clearance > 25900 millionths. Convex hull separations 12887
+ring 2 leading [10, 11, 12, 19, 20, 21, 22, 23, 24] min margins P and E^2 13.679007 27.350792
+edge classes FF FS SS 1375 57 31 rows 2895 shift 1/ 100000 defect 4.626477865e-13

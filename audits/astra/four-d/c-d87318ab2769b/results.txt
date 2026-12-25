@@ -1,0 +1,34 @@
+type rows {'P': (1, 2, 2), 'S': (2, 2, 3), 'Q': (2, 2, 2), 'R': (1, 2, 4)}
+runs {2: 39, 4: 61} final fifths [(('P', 45), 196), (('P', 46), 318), (('Q', 48), 159), (('R', 46), 75), (('R', 48), 23), (('S', 48), 318)]
+height coefficient in Q(sqrt(5)) (6,6) upper tail 0.00354151985167833
+8 centers through radius 8 pass all observed height thresholds
+wide 232 546 315 least leading determinant 3.66621356e-14
+clearance > 2800 millionths. Convex hull separations 4567
+all edges <1e-180, inverse infinity norm <= 93370083827
+P [8.43119779737200335 +/- 1.88e-18] crossing numerator 2592 2593
+wide vs P14 cutoff pass
+E [9.59585499751168361 +/- 4.48e-18] crossing numerator 4084 4085
+wide vs P14 cutoff fail
+d12 85 196 112 least leading determinant 1.547161e-16
+clearance > 1000 millionths. Convex hull separations 1483
+all edges <1e-180, inverse infinity norm <= 1442078986549273
+P [7.05087966286864202 +/- 4.86e-18] crossing numerator 1712 1713
+E [9.11716084695138636 +/- 3.70e-18] crossing numerator 2860 2861
+d49 85 196 112 least leading determinant 1.24520175e-15
+clearance > 300 millionths. Convex hull separations 1498
+all edges <1e-180, inverse infinity norm <= 19635327
+P [7.49739479028826796 +/- 3.48e-18] crossing numerator 1743 1744
+E [8.47395757825924854 +/- 6.59e-19] crossing numerator 2164 2165
+d24 232 546 315 least leading determinant 8.82357264e-11
+clearance > 3 millionths. Convex hull separations 4500
+all edges <1e-180, inverse infinity norm <= 11640003994233
+P [9.59321810560532668 +/- 4.97e-18] crossing numerator 4088 4089
+E [11.0988318484054231 +/- 4.09e-17] crossing numerator 8754 8755
+side_6
+all edges <1e-180, inverse infinity norm <= 1518358185327718959065
+positive 1444 sizes 3 29 full residual <= 664 e-12
+minima in millionths, centers [(11303310, 49), (9862313, 49)]
+side_6b
+all edges <1e-180, inverse infinity norm <= 8176626245781382
+positive 1457 sizes 3 27 full residual <= 1604 e-12
+minima in millionths, centers [(11152512, 49), (9723070, 49)]
