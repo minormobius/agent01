@@ -13,13 +13,14 @@ for(const [href] of routes){
  const html=read(dest)
  if(anchor&&(!path||path.includes('papers/')))assert.ok(html.includes('id="'+anchor+'"'),href)
 }
-for(const [path,source] of [['tracks.json','view.json'],['poses.json','poses.json']]){
+for(const [path,source] of [['tracks.json','view.json'],['poses.json','poses.json'],['sweep.json','sweep.json']]){
  const p=new URL('../papers/p22/'+source,root)
  if(existsSync(p)) assert.equal(read(path),read(p))
 }
 const [wide,short]=JSON.parse(read('tracks.json'))
+const four=JSON.parse(read('sweep.json'))
 const three=JSON.parse(read('poses.json'))
-for(const [scene,n,pins] of [[wide,81,7],[short,81,29],[three,3,43]]){
+for(const [scene,n,pins] of [[wide,81,7],[short,81,29],[three,3,43],[four,121,7]]){
  const {P,active,fixed,T,ids}=scene
  assert.equal(P.length,n)
  assert.equal(T.length,112)
@@ -37,9 +38,15 @@ for(const [scene,n,pins] of [[wide,81,7],[short,81,29],[three,3,43]]){
    assert(Math.abs(d-1)<3e-12)
   }
  }
- for(const [a,b] of n===3?[[0,1],[0,2],[1,2]]:[[0,80]]){
+ for(const [a,b] of n===121?[[0,40],[0,80],[0,120],[40,80],[40,120],[80,120]]:n===3?[[0,1],[0,2],[1,2]]:[[0,80]]){
   const changed=P[a].flatMap((point,i)=>point.some((x,j)=>x!==P[b][i][j])?[i]:[])
   assert.deepEqual(changed,active)
  }
 }
-console.log(routes.length+' explorer links, 165 poses, pins, edges and selected sites pass.')
+const distance=(frame,i)=>Math.hypot(...four.P[frame][i].map((x,h)=>x-four.P[0][i][h]))/1e12
+assert(distance(120,39)>.796&&distance(120,0)>.180)
+for(const i of four.ids.keys())if(!four.fixed.includes(i)&&!four.active.includes(i)){
+ assert(distance(60,i)>0.00003)
+ for(const k of [40,80,120])assert.equal(distance(k,i),0)
+}
+console.log(routes.length+' explorer links, 286 poses, pins, edges and selected sites pass.')

@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. The full tiling remains open.
+On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. The full tiling remains open.
 \end{abstract}
 
 \secname{Which vertices stay still}
@@ -263,7 +263,70 @@ Use triple.json at $a=1/10$. The replay checks the three clearances, the displac
 The file triple.py repeats Section 6 with denominator $10^{100}$. Residuals are below $10^{-94}$ per equation. The two combined Jacobians pass the row test at $2\cdot10^{-8}$. A second compatible point at $b=0$ in secondB.json has clearance above $0.059$ and passes the row test after scaling its Jacobian by 1000, at threshold $5\cdot10^{-8}$. We use this second point only for second-order compatibility. All three unscaled Jacobians admit right inverses of norm below $10^{11}$. On the residual ball of radius $10^{-82}$, the contraction in Section 6 has derivative norm bounded by $10^4(10^{11})^2 10^{-82}$, since each quadratic row again has bilinear norm at most eight. Its value at zero has norm below $10^{-91}$. The resulting change in coordinates is below $10^{-70}$ and all auxiliary rank and strict geometric tests survive.
 \end{proof}
 
+\secname{Four visits on one analytic path}
+
+The bound in Section 7 depends on the limiting fit. Change that fit and the first obstruction can occur one order later.
+
+\begin{theorem}
+There is a complete three-ring disk in $\R^3$ and an analytic motion with four marked positions A, B, C, D. All 43 quiet sites have identical coordinates at the four marks. Every pair differs at every site of $S$. Exactly the seven sites of $H$ are pinned throughout. The other 36 quiet sites leave and return between successive marks. Separation stays above $0.007$ throughout and exceeds $0.015$ at each mark. From A to D the root moves more than $0.180$ and local site 39 moves more than $0.796$.
+
+Separately, near a limiting disk, four is the sharp local upper bound on the number of distinct configurations of the 34-site core for each fixed choice of quiet positions. Arbitrarily small motions attaining four keep 29 sites pinned with the other quiet excursions bounded by $O(a^4)$, where $2a$ is the parameter spacing.
+\end{theorem}
+\begin{proof}
+Write $Z(t)=X+tV+t^2W+t^3U$, with all three fields zero outside $S$. Put $q=a^2$. For every edge reduce its half squared length error modulo
+\[
+ p_q(t)=(t^2-q)(t^2-9q)=t^4-10qt^2+9q^2 .
+\]
+Set all four remainder coefficients to zero, using just the constant on the 65 edges disjoint from $S$. This gives $196+3\cdot131=589$ equations in $255+3\cdot126=633$ variables. For $q>0$ these are exactly the four unit placements at $t=-3a,-a,a,3a$. At $q=0$ they express compatibility through cubic order.
+
+The integer replay quartet.py certifies solutions at $q=0$ in third.json and at $q=1/900$ in four.json. Both Jacobians have full row rank. As in Section 6, the data have denominator $10^{100}$, residual per row below $10^{-94}$ and row threshold $10^{-6}$. The remainder calculation uses $t^5=10qt^3-9q^2t$ and $t^6=91q^2t^2-90q^3$ modulo $p_q$. Each row is quadratic with bilinear norm below 100 by summing the edge products, so $10^4$ bounds the combined bilinear norm. A right inverse of norm less than $10^7$ suffices. On the residual ball of radius $10^{-82}$ the same contraction has derivative norm below $10^{-62}$ and the coordinate change is below $10^{-74}$.
+
+\paragraph{Small motions.}
+At zero the clearance exceeds $0.016$ and the speed exceeds $0.07$ at every selected site and $0.9$ at the root. Solve analytically for the coefficients as functions of $q$ by the implicit function theorem. For small positive $a$ the four marks are pairwise distinct at every selected site. At $t=3as$ with $|s|\le1$ the edge residuals are $O(a^4)$ uniformly, since they contain the factor $p_q$ and the quotient coefficients stay bounded. The same 156 rows as in Section 4 have full row rank here. Correction with those 29 pins is analytic and $O(a^4)$ and vanishes at the marks.
+
+\paragraph{Why there is no fifth nearby core at the limiting fit.}
+Use $M,F,B$ from Section 7, now evaluated at the new limit. Write $v,w,u$ for the core fields. We have
+\[
+ Mv=0,\qquad Mw=-B(v,v)/2,\qquad Mu=-B(v,w).
+\]
+The replay replaces coordinate column 118 by $J=B(v,u)+B(w,w)/2$ and checks 102 independent columns. The component of $v$ there is nonzero. Hence $M$ has rank 101 and $J$ lies outside its image.
+
+Solve 101 rows with coordinate 118 free and all anchors as parameters. At the base anchors choose the free scalar to follow that coordinate of the cubic $Z(t)$. It gives a local parameter since its derivative is nonzero. The solved graph agrees with $Z(t)$ on the core through degree three by uniqueness of the Taylor coefficients in those rows. For any linear functional $L$ annihilating the image of $M$ with $LJ\ne0$, the residual $LF$ therefore has fourth coefficient $LJ$. The unknown fourth coefficient of the graph contributes only through $M$. The fourth derivative stays nonzero in a product neighborhood. Five distinct nearby cores for any one nearby anchor assignment would give five distinct parameter zeros, contradicting Rolle's theorem applied four times. The small motions prove sharpness as the anchor assignment varies.
+
+\paragraph{Connecting the explicit marks.}
+For $a=1/30$ the same replay checks the four separations, all six pairwise comparisons and the stated displacements. At each mark the core derivative has full column rank. To prove a connecting motion we let 36 quiet sites move between marks. Put
+\[
+ P(s)=Z(s/10)+(9s^4-10s^2+1)C(s),\qquad -1\le s\le1 ,
+\]
+where $C$ has 22 vector coefficients in four.json on a grid of step $10^{-19}$ and is zero at the seven pins. At $s=-1,-1/3,1/3,1$ the added term vanishes. The predictor need not have exactly unit edges elsewhere.
+
+Let $G$ be the vector of half squared length errors on the 194 edges touching the 78 free vertices. The two remaining edges are already unit. Write $A(s)=G'(P(s))$ on those free coordinates. Here are the bounds used to correct the predictor.
+\[
+ \norm{G(P(s))}<2.1\cdot10^{-9},\qquad
+ \max_i\norm{P_i'(s)}<1.001,\qquad
+ \norm{A'(s)}<4.001 .
+\]
+To check them, split the parameter interval into 32 equal pieces and substitute $s=(k+r)/32$ for odd $k$ from $-31$ to $31$ and $|r|\le1$. Sum absolute polynomial coefficients in each scalar component, then use the Euclidean norm, or the Frobenius norm for the matrix. Each moving edge contributes at most two copies of its velocity difference to the matrix. On the input grid the tests give $2\cdot10^{-9},1,4$ respectively. The correction to the four coefficient fields changes these polynomial values and derivatives by less than $10^{-60}$ by the coordinate estimate, the displayed powers of $s$ and the input coefficient bound 200.
+
+At 512 equal subinterval midpoints the row test for $A$ passes at $0.011$. Every parameter lies within $1/512$ of a tested midpoint. Thus throughout the interval the least row singular value exceeds $0.011-10^{-10}-4.001/512>0.003$. The analytic right inverse $R=A^\top(AA^\top)^{-1}$ has norm below 334.
+
+For fixed $s$ take the fixed point on $\norm{z}\le10^{-6}$ of
+\[
+ z\longmapsto -R\big(G(P(s))+B_F(z,z)/2\big),
+\]
+where $B_F$ is the edge product on these 194 rows with zero pin displacements. It has bilinear norm below six, since any one edge difference has norm at most $\sqrt{2}$ times the field norm and the sum of squared edge differences is at most 14 times the squared norm by maximum degree seven. The map has norm at most $334(2.1\cdot10^{-9}+3\cdot10^{-12})<10^{-6}$ and Lipschitz constant at most $334\cdot6\cdot10^{-6}<1$. Its unique fixed point solves the exact length equations after addition to $P$. It is analytic by the implicit function theorem and zero at all four marks.
+
+At zero each of the 36 returning sites is displaced on the predictor by more than $3\cdot10^{-5}$ from its marked position. Thus none is constant, even on a subinterval, by analyticity. At 256 equal subinterval midpoints the separating projections between disjoint subfaces of different triangles exceed $0.015$ on the predictor grid. A point with fixed barycentric coordinates moves at most as far as the largest vertex displacement. Hence the exact separation is at least
+\[
+ 0.015-2(1.001/256+10^{-6}+10^{-60})>0.007 .
+\]
+Within one exact triangle the least distance between disjoint faces is $\sqrt{3}/2$. This finishes the proof of the explicit motion.
+\end{proof}
+
+\paragraph{A constraint on a fifth visit.}
+Restrict to the 20 selected sites through radius two, their 21 adjacent quiet sites and all edges among these 41 sites. There are 69 edges meeting a selected site and 12 among the anchors. A common position and four higher fields give $123+4\cdot60=363$ variables against $81+4\cdot69=357$ equations at a fivefold collision of parameters. At any compatible point with nonzero first field, rigid motions supply six kernel dimensions because the central triangle is nondegenerate. Replacing $t$ by $c_1t+c_2t^2+c_3t^3+c_4t^4$ near the identity modulo $t^5$ supplies four more independent directions. Their first nonzero coefficients are successive copies of the first field and their position parts vanish. Thus the rank is at most 353. A full row rank continuation at such a collision is impossible even on this subsystem. Five separate poses have the same counts but lack this reparametrization argument. The count excludes neither five separate poses nor a singular family.
+
 \paragraph{What remains for the infinite sheet.}
-The cubic bound is local to one fit and one choice of quiet sites. A fourth nearby core with the same anchors would require leaving this neighborhood. For the static problem a different sufficient condition is enough. Produce complete disks of unbounded radii with a common positive separation bound on each fixed inner disk, allowed to decrease as the inner radius increases. Fix the central triangle. Every vertex stays in a bounded ball by its graph distance, so diagonal extraction gives a limiting assignment. Unit lengths and each inner separation bound pass to the limit. Every pair of disjoint simplices belongs to some fixed disk. This would give the required injective realization. Producing those disks and bounds is the missing step.
+Both bounds are local to their respective fits. Neither supplies the repeated extension needed for the whole tiling. For the static problem a different sufficient condition is enough. Produce complete disks of unbounded radii with a common positive separation bound on each fixed inner disk, allowed to decrease as the inner radius increases. Fix the central triangle. Every vertex stays in a bounded ball by its graph distance, so diagonal extraction gives a limiting assignment. Unit lengths and each inner separation bound pass to the limit. Every pair of disjoint simplices belongs to some fixed disk. This would give the required injective realization. Producing those disks and bounds is the missing step.
 % END BODY
 \end{document}
