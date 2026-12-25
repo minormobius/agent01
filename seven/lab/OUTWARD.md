@@ -255,6 +255,31 @@ The disk was built to break a different test, on the second ring, so this is a f
 
 These are short searches and the ceilings were still falling. Longer ones run in out-9 (no caps) and out-10 (all caps, unequal slow speeds). Still neighbours are treated as equally slow among themselves, with weight exactly 0 or 1 at the ends of the range. Rules that let the neighbours move independently of each other fail even with the column.
 
+**One inequality for every power at once.** The value of a rule at a corner is linear in each neighbour's weight. Every power from 0 up to S, with every cap, only puts the weights somewhere in [min(1, g_j)^S, 1]. So drop the power from the columns and ask for the worst weight at each neighbour separately:
+
+    sqrt(5) - 7 + sum_j min(K_j, min(1, g_j)^S K_j) > 0,      K_j = 1 + (terms that change sign from end to end) + (moves inside faces).
+
+One rule with this property and a strict margin settles all d < S together, d = 0 included, under Paper 12's conditions. S = 0.33 would meet the certificate above ([0.32, 1]), which has not been audited yet, and would not need d < 1/4.
+`still_fit.py ... grow all` finds such rules. Nine minutes on one core each:
+
+| S | ceiling | last five attacks |
+| --- | --- | --- |
+| 0.1 | 0.312 | 0.13 to 0.29 |
+| 0.26 | 0.267 | -0.003 to 0.24 |
+| 0.5 | 0.254 | 0.06 to 0.24 |
+| 0.8 | 0.261 | -0.009 to 0.16 |
+| 1 | 0.192 | 0.12 to 0.17 |
+| no limit (weights from 0) | none | |
+
+**Few terms are enough on the corners collected so far.** `still_short.py` needs 6 to 9 of the 127, and four that use only the edges:
+
+    K = 1 - c1 th sign(t) (|t|/sqrt g)^(19/12) + tanh(r/2) (c2 + c3 |th|) - c4 tanh(3 r),       r = log g.
+
+**No short rule is confirmed.** `edge_rule.py` attacks a rule by constrained descent, in code of its own, and broke three versions of this one that the random walks had passed (values -0.69, -0.27, -0.08). The bad corners have folds almost shut next to neighbours about a million times faster. Solved to 1e-10, they are real.
+The third version also gave -12 at one corner. That one is not real: two edges lie exactly along the velocity, where the count of turns is 0/0, and the shut fold has the wrong sign. Real corners nearby are worth about +4.
+With those failures added, and descents inside the fitting loop (`short_loop.py`), rules with four, six and nine terms exist again (margins 0.07, 0.1, 0.1 after a minute). Long runs are in out-10.
+If neighbours are allowed to ignore each other the problem would have 6 numbers instead of 13, but the best three-term edge rule we found then is at -1.4.
+
 Surviving a search is not a bound. An earlier version of this section let b_k be negative and used flows that the claim does not cover; its table is withdrawn.
 
 ## What is missing

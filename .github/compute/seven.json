@@ -1,34 +1,34 @@
 {
  "run": "out-10",
- "why": "Runs after out-9. still_fit.py with `cap`, now with the exact list of caps and unequal slow neighbours: the same whole-corner rules, now for the capped masses of Codex's Paper 12, where a neighbour's weight is min(1, k min(1,g)^s) with one common k >= 1. That is what a proof with the growth of the graph needs at powers above 0. The best clean seventh rings go on.",
+ "why": "Runs after out-9. One inequality without any power in it covers every power up to S and every cap (OUTWARD.md). short_loop.py fits the shortest such rule it can and attacks it with random walks and constrained descents. Is there a short rule that nothing breaks for hours, for S = 0.33 (which would meet the certificate for one triangle) or even S = 1? The best clean seventh rings go on.",
  "minutes": 330,
  "groups": [
   {
-   "name": "cap-a",
+   "name": "short-a",
    "cmds": [
-    "python seven/lab/still_fit.py 0 300 21 2 grow cap",
-    "python seven/lab/still_fit.py 0.02 300 21 2 grow cap"
+    "python seven/lab/short_loop.py 0.33 0.1 300 61 2 short/edge33.npz edge seven/lab/sheets/hard_corners.npz",
+    "python seven/lab/short_loop.py 0.33 0.1 300 62 2 short/any33.npz seven/lab/sheets/hard_corners.npz"
    ]
   },
   {
-   "name": "cap-b",
+   "name": "short-b",
    "cmds": [
-    "python seven/lab/still_fit.py 0.05 300 21 2 grow cap",
-    "python seven/lab/still_fit.py 0.1 300 21 2 grow cap"
+    "python seven/lab/short_loop.py 0.33 0.06 300 63 2 short/four33.npz four seven/lab/sheets/hard_corners.npz",
+    "python seven/lab/short_loop.py 0.33 0.2 300 64 2 short/any33-wide.npz seven/lab/sheets/hard_corners.npz"
    ]
   },
   {
-   "name": "cap-c",
+   "name": "short-c",
    "cmds": [
-    "python seven/lab/still_fit.py 0.17 300 21 2 grow cap",
-    "python seven/lab/still_fit.py 0.25 300 21 2 grow cap"
+    "python seven/lab/short_loop.py 0.26 0.1 300 65 2 short/edge26.npz edge seven/lab/sheets/hard_corners.npz",
+    "python seven/lab/short_loop.py 0.26 0.1 300 66 2 short/any26.npz seven/lab/sheets/hard_corners.npz"
    ]
   },
   {
-   "name": "cap-d",
+   "name": "short-d",
    "cmds": [
-    "python seven/lab/still_fit.py 0 300 22 2 grow cap",
-    "python seven/lab/still_fit.py 0.05 300 22 2 grow cap"
+    "python seven/lab/short_loop.py 1 0.08 300 67 2 short/edge1.npz edge seven/lab/sheets/hard_corners.npz",
+    "python seven/lab/short_loop.py 1 0.08 300 68 2 short/any1.npz seven/lab/sheets/hard_corners.npz"
    ]
   },
   {
