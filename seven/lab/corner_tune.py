@@ -1,6 +1,7 @@
-"""Tune a rule for the corner inequality: the smallest coefficients whose value stays above NEED at every corner found so far (a linear programme), against attackers that know folds shut once or twice, one or two rays along the motion, and resting rays.
+"""Tune a rule for the corner inequality: the smallest coefficients whose value stays above NEED at every corner found so far (a linear programme), against attackers that know
+folds shut once or twice, one or two rays along the motion, resting rays, faces standing upright, and a descent in the seven heights.
 
-  python3 corner_tune.py <seed> <seconds> <largest coefficient> <tag> <NEED>     in a scratch directory; keeps its cuts in best_<tag>.json and the rule in r_<tag>.txt
+  python3 corner_tune.py <seed> <seconds> <largest coefficient> <tag> <NEED>     in a scratch directory (15 minutes is enough); keeps its cuts in best_<tag>.json and the rule in r_<tag>.txt
 """
 import numpy as np,subprocess,os,sys,time,json
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); import corner_attack as att,walk
@@ -47,6 +48,29 @@ def cut2(c,t,g,th):
     g=np.maximum(g,1e-300); K=(lambda q:q[0]+th*q[1])(walk.coef(t[None],g[None],c))[0]; w=np.where(K>0,np.minimum(1,g)**.25,1.); o=[]
     for i in IX+[126]: e=np.zeros(127); e[i]=1; q=walk.coef(t[None],g[None],e); o.append((w*(q[0]+th*q[1])[0]).sum())
     return np.array(o[:-1]),o[-1]+np.sqrt(5)-7
+def folds(t):
+    n=np.roll(t,-1,1); p=np.roll(t,1,1); c=h*np.sqrt(np.maximum(1-t*t,1e-300)); return np.arcsin(np.clip((n-t/2)/c,-1,1))+np.arcsin(np.clip((p-t/2)/c,-1,1))
+def turn(t):
+    n=np.roll(t,-1,1); return np.arccos(np.clip((.5-t*n)/np.sqrt(np.maximum((1-t*t)*(1-n*n),1e-300)),-1,1)).sum(1)-2*np.pi
+def legal(t): n=np.roll(t,-1,1); return (np.abs(folds(t))<np.pi-1e-6).all(1)&(np.abs(t)<1-1e-9).all(1)&((.75-t*t-n*n+t*n)>=0).all(1)
+def close(t,k):
+    i=np.arange(len(t))
+    for _ in range(40):
+        f=turn(t); a=t.copy(); a[i,k]+=1e-7; d=(turn(a)-f)/1e-7; t[i,k]-=np.clip(np.where(np.abs(d)>1e-9,f/np.where(d==0,1,d),9),-.05,.05); t=np.clip(t,-1,1)
+    return t[(np.abs(turn(t))<1e-10)&legal(t)]
+def upright(n):
+    '''heights with one to three faces standing upright (both rays in one plane with the motion), level rays, and free ones'''
+    t=rng.uniform(-1,1,(n,7))*rng.choice([.3,.6,1],(n,1)); i=np.arange(n)
+    for r in range(3):
+        on=rng.random(n)<[1,.5,.2][r]; k=rng.integers(0,7,n); b=np.arccos(np.clip(t[i,k],-1,1))+rng.choice([-1,1],n)*np.pi/3; e=np.where(rng.random(n)<.5,1-10**rng.uniform(-9,-2,n),1.); t[i,(k+1)%7]=np.where(on,np.cos(b)*e,t[i,(k+1)%7])
+    t=np.where(rng.random((n,7))<rng.choice([0,.3,.5],(n,1)),10**rng.uniform(-9,-2,(n,7))*rng.choice([-1,1],(n,7)),t); return close(t,rng.integers(0,7,n))
+def nudge(t,m):
+    t=np.repeat(t,m,0); n=len(t); return close(np.clip(t+10**rng.uniform(-9,-1,(n,1))*rng.normal(size=t.shape)*(rng.random(t.shape)<.5),-1,1),rng.integers(0,7,n))
+U=np.array([[0.060726,-0.005496,-0.00429,-0.001345,-0.242225,0.448156,0.89479-d] for d in (0,1e-7,1e-6)]);
+def fit(t,k):
+    for _ in range(60): f=turn(t[None])[0]; a=t.copy(); a[k]+=1e-7; t[k]-=np.clip(f/((turn(a[None])[0]-f)/1e-7),-.02,.02)
+    return t
+U=np.array([fit(x,5) for x in U]); U=np.concatenate([U,np.roll(U[:,::-1],1,1),-U]); TP=np.loadtxt(HERE+'/sheets/corner_check.txt')[:,1:8]; NEAR=np.concatenate([U,close(TP.copy(),np.full(len(TP),3))])
 c=np.zeros(127); c[126]=1
 if os.path.exists('best_%s.json'%tag): d=json.load(open('best_%s.json'%tag)); A,b=d['A'],d['b']; pop=np.array(d['pop'])
 else: A,b=[],[]; pop=np.empty((0,10))
@@ -61,10 +85,11 @@ while time.time()-t0<LIM:
     T=[];TH=[];PP=[]
     for k,p in enumerate(q):
         t,th,ok=gen(p); j=np.where(ok)[0]; j=rng.permutation(j)[:130]; T.append(t[j]);TH.append(th[j]);PP.append(p[j])
+    for t in (NEAR[:150],nudge(NEAR[:40],6)[:200],nudge(NEAR[rng.permutation(len(NEAR))[:60]],2),upright(4000)[:250]): T.append(t);TH.append(folds(t));PP.append(np.full((len(t),10),np.nan))
     if len(pop): t,th,ok=gen(pop[:120]); T.append(t[ok]);TH.append(th[ok]);PP.append(pop[:120][ok])
     T+= [np.array([x[0] for x in SP])]; TH+=[np.array([x[1] for x in SP])]; PP.append(np.full((len(SP),10),np.nan)); T=np.concatenate(T);TH=np.concatenate(TH);PP=np.concatenate(PP)
-    R=score(c,T,TH); v=R[:,0]; o=np.argsort(v); lo=v[o[0]]; n=0; miss=0
-    for j in o[:30]:
+    R=score(c,T,TH); v=R[:,0]; o=np.argsort(v); lo=v[o[0]]; n=0; miss=0; oo=o[np.isfinite(v[o])]; oo=oo[legal(T[oo])&(np.abs(turn(T[oo]))<1e-6)]; NEAR=np.concatenate([T[oo[:100]],NEAR[rng.permutation(len(NEAR))[:300]],U])
+    for j in np.r_[o[:30],o[np.isnan(PP[o,0])][:25]]:
         a,z=cut(c,T[j],TH[j],R[j,1:]); cc=a@c[IX]+z
         if abs(cc-v[j])>1e-3: miss+=1; continue
         A.append(a.tolist()); b.append(z); n+=1
@@ -82,5 +107,5 @@ while time.time()-t0<LIM:
     M=np.array(A); nI=len(IX); r=linprog(np.ones(2*nI),A_ub=np.c_[-M,M],b_ub=np.array(b)-NEED,bounds=[(0,BOX)]*(2*nI),method='highs')
     if r.x is None: print('no rule left at',NEED); break
     ub=r.fun; c=np.zeros(127); c[126]=1; c[IX]=r.x[:nI]-r.x[nI:]; it+=1
-    if it%10==1: print('%4.0fs round %d: this rule %.3f / old attack %.3f, cuts %d (+%d, %d unread), size of the next %.4f, best seen %.3f'%(time.time()-t0,it,lo,lo2,len(A),n,miss,ub,best[0]),flush=True)
+    if it%6==1: print('%4.0fs new family %.3f round %d: this rule %.3f / old attack %.3f, cuts %d (+%d, %d unread), size of the next %.4f, best seen %.3f'%(time.time()-t0,v[np.isnan(PP[:,0])].min(),it,lo,lo2,len(A),n,miss,ub,best[0]),flush=True)
 json.dump(dict(A=A,b=b,pop=pop.tolist(),best=best[0],c={str(i):best[1][i] for i in IX}),open('best_%s.json'%tag,'w')); print('best',best[0],{i:round(best[1][i],4) for i in IX})

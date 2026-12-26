@@ -166,7 +166,7 @@ int main(int c,char**v){ S=atof(v[2]);MARG=atof(v[3]); D lim=atof(v[4]); {FILE*f
                 #pragma omp critical
                 { cut_++; printf("CUT SHORT %.17g\n",w[i].first); } } } }
         save();
-        size_t c=0; while(c<w.size()&&ok[c])c++; printf("END %s: %ld of %zu grid boxes, visits %ld, leaves %ld, open %ld, cut short %ld, deepest %d, %.0fs; complete below %.17g\n",c==w.size()&&!open?"PROVED":"INCOMPLETE",done,w.size(),visits,leaves,open,cut_,deep,el(),c==w.size()?to:w[c].first); return 0; }
+        size_t c=0; while(c<w.size()&&ok[c])c++; printf("END %s: %ld of %zu grid boxes, visits %ld, leaves %ld, open %ld, cut short %ld, deepest %d, %.0fs; complete below %.17g\n",w.empty()?"EMPTY (is AT turned so that the tallest ray comes first and is positive?)":c==w.size()&&!open?"PROVED":"INCOMPLETE",done,w.size(),visits,leaves,open,cut_,deep,el(),c==w.size()?to:w[c].first); return 0; }
     if(!strcmp(v[1],"box")){ // box S margin 0 a0 b0 .. a6 b6: one box round by round
         Box B; B.d=0; for(int j=0;j<J;j++)B.t[j]={atof(v[5+2*j]),atof(v[6+2*j])}; I Th[J]; bool ok=geom(B,Th); printf("%s",ok?"":"empty "); if(ok){ D ind,x=chain(B,Th,ROUNDS,&ind,true); printf(" => %.4f",x); Rel q; if(rel(B,q)){ bool f=tight(q,Th); printf("; %d vertical rays, relation [%.3f %.3f]: %.4f",q.n,q.C.a,q.C.b,f?bound(B,Th,q,0):INF);} printf("\n folds"); for(int j=0;j<J;j++)printf(" [%.1f %.1f]",Th[j].a*180/PI,Th[j].b*180/PI); } puts(""); return 0; }
     if(!strcmp(v[1],"check")){ // check S margin file: lines "value t0..t6" of real corners; the bound for boxes of several widths round each must not exceed the value
