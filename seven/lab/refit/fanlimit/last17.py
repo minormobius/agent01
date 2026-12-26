@@ -155,7 +155,7 @@ def shared(paths, index, rows):
     return support, enclose(paths, index, support, test)
 
 
-def check(paths, index):
+def check(paths, index, base, groups, compatible):
     assert D % R == 0 and R % 10**6 == 0 and len(paths) == 9
     data = json.loads((here / "locks.json").read_text())
     rows = {int(i): w for i, w in data["singles"].items()}
@@ -178,3 +178,70 @@ def check(paths, index):
     assert all(extra.isdisjoint(g[i]) for i in rows.keys() - {247, 403})
     print("Free R657, intervals", n, "support", sorted(extra))
     print("At least 17 displacements above 0.00001 throughout all nine motions.")
+    catalogue(paths, base, groups, compatible, rows, g, extra)
+
+
+def catalogue(paths, base, groups, compatible, rows, g, extra):
+    """Tile the lower bound by disjoint supports, conditional on patch choices."""
+    from fans import norm2
+
+    owner = {v: i for i, group in enumerate(groups) for v in group["variants"][-1]}
+    affected = {2: 404, 4: 254, 8: 467, 15: 344, 17: 581}
+    for i, v in affected.items():
+        assert groups[i]["gains"] == [[], [v]]
+    assert not compatible((4, 1), (2, 0))
+
+    # Recheck the earlier slot maps on the differing supports.
+    earlier = {
+        403: [[401, 402, 403, 1066, 1067], [150, 151, 403, 1067, 657]],
+        415: rows[415],
+        467: [[759, 1233, 467, 1234, 760], [1233, 1234, 471, 766, 1244]],
+        468: [[286, 761, 468, 1236, 1237], [758, 466, 468, 1237, 762]],
+        560: [[34, 9, 560, 1477, 1478], [1477, 1478, 343, 910, 560]],
+        561: [[2, 17, 561, 1480, 1481], [1480, 1481, 344, 912, 561]],
+        562: [],
+        582: [],
+    }
+    old = {i: single(paths, base, i, w)[0] for i, w in earlier.items()}
+
+    # Two equilateral triangles meeting on the edge 254--1099 put their
+    # opposite vertices on a circle of diameter sqrt(3) in every completion.
+    old[254] = {676, 677}
+    assert all(tuple(sorted((254, 1099, i))) in faces for i in old[254])
+    assert 17321**2 > 3 * 10000**2
+
+    def apart(b):
+        distance2 = norm2(sub(b[676][0], b[677][0]))
+        return distance2 > (17321 * D // 10000 + b[676][1] + b[677][1]) ** 2
+
+    assert enclose(paths, base, old[254], apart)
+
+    def disjoint(sets):
+        assert all(a.isdisjoint(b) for a, b in combinations(sets, 2))
+        return set().union(*sets)
+
+    def independent(sets, allowed):
+        region = disjoint(sets)
+        assert {owner[v] for v in region if v in owner} <= allowed
+        return region
+
+    constant = rows.keys() - {247, 403, 415, 468, 560, 561, 562, 582}
+    assert len(constant) == 9
+    regions = [independent([g[i] for i in constant], set())]
+
+    # If R254 closes then R404 must also close. Otherwise the replacement
+    # supports avoid both versions of the R404 patch.
+    two = g[247] | g[403] | extra
+    on = independent([two, g[415]], {2, 4})
+    off = independent([old[i] for i in (254, 403, 415)], {4})
+    regions.append(on | off)
+    for patch, sites in [(8, [468]), (15, [560, 561, 562]), (17, [582])]:
+        on = independent([g[i] for i in sites], {patch})
+        off = independent(
+            [old[i] for i in sites + ([467] if patch == 8 else [])], {patch}
+        )
+        regions.append(on | off)
+    disjoint(regions)
+    print(
+        "All choices require at least 9 + 3 + 1 + 3 + 1 = 17 changes, or 18 if R467 stays open."
+    )

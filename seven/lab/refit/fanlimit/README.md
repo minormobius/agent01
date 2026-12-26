@@ -4,7 +4,7 @@ Seven around in three dimensions · Research note for independent review · 26 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
-**Current best in this motion family.** [Mix 21 patches](https://proofs.mino.mobi/seven/explore/#mix) reaches **368 of 385 stars, 991 of 1,008 rim sites and 2,206 faces**. The [patch count](#twenty-one-patches-and-three-crossings) gives 4,423,680 compatible combinations. On the fullest fit [all 17 gaps stay blocked](#the-last-seventeen-gaps) and any completion moves at least 17 current sites, even with all inner rings free. For the new results run `python3 -S mix.py` here.
+**Current best in this motion family.** [Mix 21 patches](https://proofs.mino.mobi/seven/explore/#mix) reaches **368 of 385 stars, 991 of 1,008 rim sites and 2,206 faces**. The [patch count](#twenty-one-patches-and-three-crossings) gives 4,423,680 compatible combinations. On the fullest fit [all 17 gaps stay blocked](#the-last-seventeen-gaps). Across [every compatible choice](#the-same-bound-across-all-4423680-choices), any completion moves at least 17 current sites by more than 0.00001, even with all inner rings free. For the new results run `python3 -S mix.py` here.
 
 **Earlier fit.** [Across the folds](https://proofs.mino.mobi/seven/explore/#wave) carries **341 complete stars, 963 rim sites and 2,151 faces**. Start with the [propagation proof](#a-refit-that-crosses-two-folds) for 338 stars. [One reflection closes R297](#one-reflection-closes-r297) and two more close R422 and R555 on all nine paths. There are 45 private sites left at 44 stars.
 
@@ -302,3 +302,22 @@ The replay covers time in 40 intervals for this circle test. On each interval it
 The additional support excludes R657 and is disjoint from all fifteen other sets. Under the 16-displacement assumption its positions remain within the allowance, so this complete circle cover gives a contradiction. This proves the lower bound. It does not assert that seventeen changes suffice.
 
 The [viewer](https://proofs.mino.mobi/seven/explore/#mix) changes discrete fits at fixed path time. Play follows the selected fit. These replacements provide many choices at one finite boundary. A construction for arbitrarily many rings would still need a rule ensuring future choices and separation from earlier folds.
+
+## The same bound across all 4,423,680 choices
+
+At every time on every path of **every compatible choice**, completion requires at least **17** existing vertices to move by more than 10⁻⁵. When R467 remains open the bound is **18**. The latter case accounts for half the choices, because the R467 patch has two levels and occurs in none of the three conflicts.
+
+The last step of [last17.py](last17.py) checks a short list of alternative witnesses. The proof uses disjoint sets of labels, so no displacement can be charged twice. The verifier checks that all labels used by each argument belong to unchanged positions or to the stated patches. This is sufficient even when other folds move into the region, since none of the exclusions uses the absence of other faces.
+
+| Patch choices that matter | Gaps used in the argument | Required changes |
+|---|---|---:|
+| None | R295, R326, R450, R469, R483, R534, R535, R565, R566 | 9 |
+| R254 on, forcing R404 on | R247 and R403 with the circle test, plus R415 | 3 |
+| R254 off, either R404 level | R254, R403, R415 | 3 |
+| R467 | R468 at either level, also R467 when open | 1 or 2 |
+| R344 | R560, R561, R562 | 3 |
+| R581 | R582 | 1 |
+
+Choose just one of the two R254 rows. For its off level the R254 argument uses only R676 and R677. In every completion these are opposite the common edge R254–R1099 of two unit equilateral triangles. They must lie on a circle of diameter √3. Even after both displacements of up to 10⁻⁵ their distance exceeds 1.7321. This contradiction leaves R254 itself available for the R415 argument. The alternative R403 witnesses avoid the R404 patch entirely.
+
+The nine fixed exclusions already apply if we discard the patches and release everything outside those nine supports. Together the conditional bounds show why selecting another combination and simply adding the missing vertices cannot finish this family. New placements outside the catalogue remain possible.

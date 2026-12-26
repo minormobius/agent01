@@ -241,7 +241,7 @@ def main():
         compatible=lambda h, j: compatible(choice[h], choice[j]),
     )
 
-    check(paths, stages[-1])
+    check(paths, stages[-1], stages[0], groups, compatible)
     doc = {
         "groups": groups,
         "conflicts": [[a, b] for a, b, _, _ in blocks],
