@@ -220,3 +220,11 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 #gateFit{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
 #gateFit [data-flip=new][aria-pressed=true]{background:var(--sea)}
 #fitSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#mixActions,#patchTools,#patchLevels{display:flex;gap:5px}
+#mixActions button,#patchLevels button{flex:1;white-space:nowrap;padding:0 7px}
+#patchTools{margin-top:6px}
+#patchChoice{width:100%;appearance:auto;-webkit-appearance:menulist;min-width:0;flex:1;font:inherit;color:var(--ink);border:1px solid #b7cbcd;background:white;border-radius:8px;padding:0 6px;min-height:42px}
+#mixPanel button:active{background:#d1eeea;color:var(--ink)}
+@media(max-width:1430px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{padding-inline:6px}}
+@media(max-width:820px){.choice{grid-template-columns:repeat(5,minmax(0,1fr))}.choice button{padding-inline:1px;white-space:normal;font-size:.78rem}}
+@media(max-width:570px){#patchTools{flex-direction:column}#patchChoice{font-size:16px}#mixActions button{padding:0 2px;font-size:.8rem}}

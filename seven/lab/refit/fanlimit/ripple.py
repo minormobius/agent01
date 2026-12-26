@@ -28,7 +28,7 @@ from gate import gate
 from carry import R, speed, evaluate, sample, twice_square
 
 
-def apply(Y, plan, active, base, data, *, stage=338):
+def append_rows(Y, plan, active, base, data, *, distance_scale):
     order = data["order"]
     labels = {v for v, _ in order}
     index = {k: v for k, v in base.items() if k not in labels}
@@ -68,16 +68,26 @@ def apply(Y, plan, active, base, data, *, stage=338):
             )
         if change.intersection(b):
             assert all(
-                norm2(sub(a[i], c[i])) * 10**12 > B * B for a, c in combinations(Y, 2)
+                norm2(sub(a[i], c[i])) * distance_scale > B * B
+                for a, c in combinations(Y, 2)
             )
             change.add(i)
         else:
             assert len({tuple(y[i]) for y in Y}) == 1
-    present = set(index)
     print(
         "depth", max(depth), "changing", len(change & set(index.values())), flush=True
     )
-    assert max(depth) == 12
+    return Y, Z, plan, normals, change, index, max(depth)
+
+
+def apply(Y, plan, active, base, data, *, stage=338):
+    Y, Z, plan, normals, change, index, depth = append_rows(
+        Y, plan, active, base, data, distance_scale=10**12
+    )
+    order = data["order"]
+    labels = {v for v, _ in order}
+    present = set(index)
+    assert depth == 12
     assert stage in (338, 339, 341)
     if stage == 341:
         assert len(labels) == 14 and labels - base.keys() == {1117, 1465}

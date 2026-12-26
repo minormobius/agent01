@@ -4,7 +4,9 @@ Seven around in three dimensions · Research note for independent review · 26 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
-**Current best in this motion family.** [Across the folds](https://proofs.mino.mobi/seven/explore/#wave) carries **341 complete stars, 963 rim sites and 2,151 faces**. Start with the [propagation proof](#a-refit-that-crosses-two-folds) for 338 stars. [One reflection closes R297](#one-reflection-closes-r297) and two more close R422 and R555 on all nine paths. There are 45 private sites left at 44 stars.
+**Current best in this motion family.** [Mix 21 patches](https://proofs.mino.mobi/seven/explore/#mix) reaches **368 of 385 stars, 991 of 1,008 rim sites and 2,206 faces**. The [patch count](#twenty-one-patches-and-three-crossings) gives 4,423,680 compatible combinations. On the fullest fit [all 17 gaps stay blocked](#the-last-seventeen-gaps) and any completion moves at least 17 current sites, even with all inner rings free. For the new results run `python3 -S mix.py` here.
+
+**Earlier fit.** [Across the folds](https://proofs.mino.mobi/seven/explore/#wave) carries **341 complete stars, 963 rim sites and 2,151 faces**. Start with the [propagation proof](#a-refit-that-crosses-two-folds) for 338 stars. [One reflection closes R297](#one-reflection-closes-r297) and two more close R422 and R555 on all nine paths. There are 45 private sites left at 44 stars.
 
 The reference is the **refitted** five-ring disk on 617 sites in §15. A fan completes the seven triangles at one vertex of ring five. Here all lengths are in units of one edge. The combinatorics, embeddedness convention and nine analytic motions are those of Paper 22.
 
@@ -21,13 +23,16 @@ The reference is the **refitted** five-ring disk on 617 sites in §15. A fan com
 | Across two folds | 385 | 575 | 338 | 1,577 | 2,145 |
 | R495 reflected | 385 | 576 | 339 | 1,578 | 2,147 |
 | R422 and R555 reflected | 385 | 578 | 341 | 1,580 | 2,151 |
+| First 19 patches | 385 | 600 | 362 | 1,602 | 2,194 |
+| Larger refits | 385 | 605 | 367 | 1,607 | 2,204 |
+| R541 closed | 385 | 606 | 368 | 1,608 | 2,206 |
 | Target | 385 | 623 | 385 | 1,625 | 2,240 |
 
 The 324-star construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. The tests below prove that the 324-star disk also requires a change on ring five or further in. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
 
 ## Replay
 
-Run all six commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
+Run all seven commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
 
 ```sh
 python3 -S verify_fans.py
@@ -36,9 +41,10 @@ python3 -S frontier.py
 python3 -S paired.py
 python3 -S ripple.py
 python3 -S last44.py
+python3 -S mix.py
 ```
 
-The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star, 339-star and 341-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json`  , `explore/lever.json` and `explore/twins.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The sixth checks all 44 unfinished stars on the final fit at the four marks. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
+The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star, 339-star and 341-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json`  , `explore/lever.json` and `explore/twins.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The sixth checks all 44 unfinished stars on the 341-star fit at the four marks. The seventh checks the patch catalogue, the 368-star fit and the 17-displacement bound. It runs independently of the other commands and uses up to three workers. Add `--write` to it to regenerate `explore/mix.json` and `explore/catalogue.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
 
 ## How much has to move?
 
@@ -242,3 +248,57 @@ At **each** of A, B, C and D on the 341-star fit, no remaining star can be fille
 Run [last44.py](last44.py) after the main replay. The same counts occur at each mark. Thirteen single gaps have no three-sphere solution. For 30 more, both solutions give strict edge-face crossings. The remaining parent, R404, fails the earlier two-circle test. The proof uses the marked grid error below 10⁻³⁶ and allows three units of the 10⁻²⁴ grid for conversion and correction in the single-gap tests.
 
 For a single gap, record the two existing rim neighbors and the union of all existing rim labels in the selected crossings for both roots. For R404 record the two existing rim anchors and all existing rim sites used by its exclusion tree. If a completion left all members of any one set fixed, the corresponding exclusion would still apply. Thus the labels it moves must meet all 44 sets. The exhaustive branching procedure in `frontier.minimum` gives 37 at each mark. This is the exact minimum to hit these witness sets. It is only a lower bound on the geometric repair and does not apply to changes of the first five rings.
+
+## Twenty-one patches and three crossings
+
+**Statement.** Start with the 341-star placement and keep all positions through ring four. There are 21 groups of local replacements on rings five and six. Within the finite catalogue below, **exactly 4,423,680** choices give embedded placements on the nine paths. Each preserves the 341 complete stars, the original seven pins and the clearance bound of 0.002. For any one choice the nine paths visit the same four marked placements. Different choices give different placements even after restriction to the 1,580 common labeled vertices, up to rigid motion, at each fixed path and time.
+
+The fullest choice gives **368 stars, 1,608 vertices and 2,206 triangles**. It adds 28 sites, including the two missing at R404. There are 809 sites distinct between every pair of marks and 799 agreeing at the marks. Agreement at four marks need not mean a constant position during a sweep. Only five rings are complete.
+
+**Building the catalogue.** We searched small connected sets of fifth-ring vertices together with their incident rim sites. On a failed crossing test the search returned to an earlier choice able to change one of the two faces. Reusing this search on the resulting fit let us close R312 with R313 and R512, then close R541 while retaining R330 and R332. The search order and its floating point tests play no role in verification.
+
+[Replay](mix.py) the 341-star construction and append the three ordered replacement lists [362](blocks362.json), [367](blocks367.json) and [368](blocks368.json). Superseded calculation slots remain available to later computations. The physical map at each stage selects one slot per present label. At installation, the row lists exactly the already installed neighbors, with old versions of the whole replacement list removed first. This gives every required unit edge by induction. The checker also reconstructs the induced faces and their edges.
+
+Use the same marked contraction and continuous lifting estimates as in the 338-star calculation. Depth is now 13, giving a marked correction bounded by 10⁻³³. The new moving rows have pairwise marked distances above 10⁻⁸ on the input grid. All nine degree-31 predictors satisfy the §15 test with the edge estimate above, speeds below 0.70 and correction below 2.62 × 10⁻⁷. Thus one analytic calculation supplies all the copies used below.
+
+Take the subgraph induced by the changed or added labels, using disk edges. Its 21 connected components are the patches. For each patch, take the successive distinct restrictions of the four physical maps. There are 18 binary choices, two with three levels and one with four. Each face and each edge uses vertices from at most one patch besides the unchanged vertices. Consequently any choice inherits the unit equations. Each star's possible additions also come from at most one patch. Their counts therefore add.
+
+**Crossings.** Three pairs of choices cannot coexist. The table names the stars completed at each level. Within this catalogue closing the left star requires closing the right star.
+
+| Close | Also required | Consequence of keeping the original right patch |
+|---|---|---|
+| R254 | R404 | A new edge pierces an old triangle |
+| R436 | R271 | A new edge pierces an old triangle |
+| R409 | R568 | A new edge pierces an old triangle |
+
+The R412-only level of the R409 patch is compatible with either R568 choice. For each forbidden pair, the replay locates both faces and verifies a strict edge piercing throughout each path. For the edge endpoints followed by the three triangle vertices, the alternating four-point determinants give an affine dependence. Opposite strict signs on the two groups put the intersection in the relative interiors. The code encloses each point on a time cell by evaluating its predictor at the center, adding speed times half-width, a 10⁻⁶ correction allowance and outward rounding.
+
+For sufficiency, enumerate every possible face together with its patch and level. Compare all pairs except different levels of one patch and the three proved exclusions. Every pair of faces that can occur in a chosen sheet is on this list. The [projection verifier](../../../papers/p22/tube.py) checks the same disjoint subfaces as before. If the joint bound is too wide at denominator 128, it checks each of the nine predictors on that interval separately, still allowing 0.00002 for the correction. This resolves the narrow approach near R460. The combined test uses 101,905 adaptive comparisons and reaches denominator 256.
+
+**Counting.** The three constraints have disjoint endpoints. Two binary pairs each allow three of four combinations. The three-level and binary pair allows five of six. Thus the count is
+
+```text
+2¹⁸ × 3² × 4 × (3/4)² × (5/6) = 4,423,680.
+```
+
+The checker also multiplies the counts by number of stars one connected group of constraints at a time. There are 142 choices at 366, 17 at 367 and one at 368. For every pair of levels of each patch it finds an original label whose two predictors stay more than 0.05 apart on all nine paths. The corrected positions are more than 0.049 apart. Four common labels 0 through 3 are affinely independent throughout by an interval determinant, so a label-preserving isometry identifying two restrictions would fix the frame pointwise. This proves distinctness. No count of connected components of a configuration space is intended.
+
+## The last seventeen gaps
+
+**Statement.** Fix any instant on any of the nine paths of the 368-star fit. In every embedded completion of the labeled sixth ring, **at least 17 of the 1,608 existing vertices must move more than 0.00001 edge lengths**, in addition to placing the 17 missing vertices. This holds in any alignment of the proposed completion and allows changes throughout the inner disk. The labels forced to move may depend on time.
+
+**Single gaps.** Each absent vertex has three present neighbors, a parent on ring five and two rim neighbors at unit distance from that parent. [The verifier](last17.py) uses the [witnesses](locks.json) with a displacement allowance of 10⁻⁵ added to each existing point's time enclosure. For R326, R450, R483, R562 and R582 the two rim neighbors stay too far apart for an attachment. In the other twelve cases any real three-sphere root gives a strict edge piercing. We use the same two branches and determinant tests as in the earlier fan exclusions. An inconclusive enclosure requires subdivision or a separate check of each path.
+
+For each gap take its three neighbors and all existing labels used by either crossing witness. If all positions in this set changed by at most the allowance, the gap would remain impossible. Thus every set must contain a displacement above the allowance. Fifteen sets are disjoint from all the others. The sets for R247 and R403 intersect precisely at R657.
+
+**Why one change cannot serve both.** If there were only 16 large displacements, the last two sets would have to share the displacement of R657. Release that site completely. Its distances to R247 and R403 are one. The common unit circle about that edge has a known point R90. Use the four rational quarter arcs of Paper 22, with this point as angular origin.
+
+The replay covers time in 40 intervals for this circle test. On each interval it bisects arcs as needed. Each arc lies in the convex hull of its three control points because the homogeneous weights are positive. Their balls enclose R657, and the three-sphere bound uses the whole control hull. Every cell proves one of the following.
+
+* The triangle on R247, R403 and R657 already causes a crossing.
+* With this arc, R1068 cannot be placed against R247 and R658, either by distance or by crossings on both branches.
+* The same exclusion holds for R1067 against R403 and R1066.
+
+The additional support excludes R657 and is disjoint from all fifteen other sets. Under the 16-displacement assumption its positions remain within the allowance, so this complete circle cover gives a contradiction. This proves the lower bound. It does not assert that seventeen changes suffice.
+
+The [viewer](https://proofs.mino.mobi/seven/explore/#mix) changes discrete fits at fixed path time. Play follows the selected fit. These replacements provide many choices at one finite boundary. A construction for arbitrarily many rings would still need a rule ensuring future choices and separation from earlier folds.

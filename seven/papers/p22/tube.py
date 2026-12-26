@@ -8,7 +8,14 @@ from clearance import separated
 from carry import R, bound, evaluate, sample, speed
 
 
-def check_tubes(paths, tri, *, radius_limit=R // 1000):
+def check_tubes(
+    paths, tri, *, radius_limit=R // 1000, individual=False, compatible=None
+):
+    """Check every coexisting face pair. The caller proves any exclusions.
+
+    If requested, refine close pairs separately on each of the nine paths
+    to avoid paying for inter-path spread near a narrow clearance.
+    """
     C = paths[0]
     # All radii below are in units of 1/R.
     speed0 = [speed(p) for p in C]
@@ -35,6 +42,33 @@ def check_tubes(paths, tri, *, radius_limit=R // 1000):
     depth = tests = 0
     gap = R // 500
 
+    @lru_cache(None)
+    def velocity(j, i):
+        return speed(paths[j][i])
+
+    def single(j, a, b, k, m):
+        nonlocal depth, tests
+        depth = max(depth, m)
+        tests += 1
+
+        def points(s):
+            return [
+                tuple(
+                    x // m ** (len(C[i][0]) - 1)
+                    for x in evaluate(paths[j][i], basis(k, m))
+                )
+                for i in s
+            ]
+
+        def margin(s):
+            return 2 * 10**13 + 2 + max((velocity(j, i) + m - 1) // m for i in s)
+
+        if separated(points(a), points(b), gap + margin(a) + margin(b)):
+            return
+        assert m < 8192, (j, a, b, k, m)
+        single(j, a, b, 2 * k - 1, 2 * m)
+        single(j, a, b, 2 * k + 1, 2 * m)
+
     def prove(a, b, k, m):
         nonlocal depth, tests
         depth = max(depth, m)
@@ -48,6 +82,10 @@ def check_tubes(paths, tri, *, radius_limit=R // 1000):
             [point(i, k, m) for i in b],
             gap + margin(a) + margin(b),
         ):
+            return
+        if individual and m >= 128:
+            for j in range(len(paths)):
+                single(j, a, b, k, m)
             return
         assert m < 4096, (a, b, k, m)
         prove(a, b, 2 * k - 1, 2 * m)
@@ -67,6 +105,8 @@ def check_tubes(paths, tri, *, radius_limit=R // 1000):
         ranges = [box(f, d) for d in range(3)]
         for h, w in enumerate(boxes):
             if any(b + gap < c or d + gap < a for (a, b), (c, d) in zip(ranges, w)):
+                continue
+            if compatible is not None and not compatible(h, j):
                 continue
             g = tri[h]
             common = sorted(set(f) & set(g))

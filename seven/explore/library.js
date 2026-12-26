@@ -2,6 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
+ ['#mix','Mix 21 patches','991 rim sites · 368 stars · 4,423,680 combinations'],
  ['#wave','Changes across the folds','963 rim sites · 341 complete stars · Three reflections'],
  ['#regrown','Six blocked fans reopened','946 rim sites · 325 complete stars · 62 sites left'],
  ['#rim','The earlier sixth ring','838 rim sites · 17 fans added · fixed inner fit ruled out'],
