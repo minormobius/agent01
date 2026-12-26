@@ -227,7 +227,7 @@ console.log('53-site trial meets the same inequalities.')
 
 const extension=JSON.parse(read('closure.json')), closed=withClosure(rim,extension)
 assert.equal(new Set(closed.ids).size,1455)
-assert.equal(new Set(extension.cover).size,81)
+assert.equal(new Set(extension.cover).size,84)
 assert.ok(extension.cover.every(i=>i>=617&&rim.ids.includes(i)))
 assert.equal(extension.T.length,51)
 assert.equal(new Set(extension.T.flat().filter(i=>i<617)).size,17)

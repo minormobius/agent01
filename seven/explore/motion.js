@@ -172,7 +172,7 @@ function track(i){
  }
  if(rim&&fanGroup==='cost'&&i>=617){
   repair.hidden=false
-  repair.textContent=(scene.added.has(i)?'Selected in this 81-site cover. ':'Outside this cover. ')+'The cover meets 148 necessary conditions. The drawing shows the original positions.'
+  repair.textContent=(scene.added.has(i)?'Selected in this 84-site cover. ':'Outside this cover. ')+'The cover meets 166 necessary conditions. The drawing shows the original positions.'
  }
  if(rim&&fanGroup==='repair'&&layer==='private'&&i>=617){
   const label=rimData.ids[i]
@@ -204,7 +204,7 @@ function load(name,retain=false){
   $('switchSet').textContent=alternate?'Show 52-site cover':'Show 53-site trial'
   $('fanHint').textContent={
    new:'Orange marks 34 new sites. Together they finish 17 fans on every path. At the four marks you can show an extra pair in pink. It changes parents between B and C.',
-   cost:'At least 81 of the original 804 must move if the refitted five rings stay fixed. These 81 meet the counting conditions. A geometric repair remains open.',
+   cost:'With five rings fixed, at least 83 original rim sites must move at A–C and 84 at D. For the orange set, all 14 forced reflections fit together at each pose. The other 70 still need positions.',
    single:'22 fans lack one child. Select R233 to measure the span or R329 to see why both choices cross.',
    pair:'The first 49 two-child exclusions in Paper 22. The follow-up rules out 24 more at each mark.',
    repair:alternate?'This trial fails at R294. With R781 and R1270 fixed, both positions of R782 force crossings at R1269.':'These 52 sites meet the inequalities in §17. A further test blocks R692 at B, C and D and R666 at D. Try the 53-site alternative.',
@@ -274,7 +274,7 @@ function load(name,retain=false){
   $('back').textContent=s.added.size+' highlighted'
   $('changes').textContent=(active.size-blockedChanges)+' change'
   $('claim').textContent=active.size+' sites change between marks. '+(ids.length-active.size)+' agree.'
-  $('context').textContent='The original 804 sites complete 272 fans. Another 34 vertices finish 17 more on all nine paths with clearance above 0.002. At each pose an 18th fan fits, but only at R429 for A and B or R402 for C and D. Finishing ring six with the five refitted rings fixed requires moving at least 81 of the original 804 sites.'
+  $('context').textContent='The original 804 sites complete 272 fans. Another 34 vertices finish 17 more on all nine paths with clearance above 0.002. At each pose an 18th fan fits, but only at R429 for A and B or R402 for C and D. Finishing ring six with the five refitted rings fixed requires moving at least 83 of the original 804 sites at A–C and 84 at D.'
   document.querySelector('.note a').href='https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/closure'
   document.querySelector('.fine').textContent=fanGroup==='new'?'The 17 orange pairs move with the sheet. The pink pair is a separate static fit at each mark and is hidden between poses.':['repair','cost'].includes(fanGroup)?'The orange sites are proposed changes. The drawing keeps the original positions. The proof counts changes separately in each connected group.':'Orange marks the selected group. Larger dots show the sites used in a fan’s proof when their layer is visible. Dashed lines measure spans.'
  }else if(five){
