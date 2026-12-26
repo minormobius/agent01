@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="regrown" aria-pressed="true">New fit</button>
+  <button id="wave" aria-pressed="true">Wave</button>
+  <button id="regrown" aria-pressed="false">Earlier fits</button>
   <button id="rim" aria-pressed="false">Old rim</button>
   <button id="five" aria-pressed="false">Five rings</button>
   <button id="nine" aria-pressed="false">Nine paths</button>
@@ -33,6 +34,10 @@
  <div class="pathSelect">
   <span>Path</span>
   <div role="group" id="pathButtons" aria-label="Choose one of nine paths"></div>
+ </div>
+ <div id="waveModes" hidden role="group" aria-label="Propagation experiments">
+  <button data-wave="sheet">13 closed</button><button data-wave="trace">Trace 68</button><button data-wave="open">47 open</button>
+  <button data-wave="long">11 steps</button><button data-wave="short">6 steps</button><button data-wave="gate">R297</button>
  </div>
  <div id="regrowth" role="group" aria-label="Compare the two fits" hidden>
   <button data-fit="before">6 blocked</button><button data-fit="after">6 reopened</button><button data-fit="holes">61 open</button><button data-fit="paired">+ R286</button>
@@ -58,6 +63,19 @@
   </div>
   <p id="status" role="status">Loading the sheet…</p>
  </div>
+ <div id="wavePanel" hidden>
+  <div id="tracePanel" hidden>
+   <label for="traceStep">Edit sequence</label><input id="traceStep" type="range" min="0" max="10" step="1" value="0"><output id="editCount" for="traceStep"></output>
+  </div>
+  <div id="jumpPanel" hidden role="group" aria-label="Compare edge positions">
+   <button data-restore="old">Old edge</button><button data-restore="new">Refitted edge</button>
+  </div>
+  <div id="gatePanel" hidden role="group" aria-label="Inspect the local attachment">
+   <button data-gate="70">Before</button><button data-gate="71">59.17%</button><button data-gate="72">After</button>
+  </div>
+  <output id="lineGap" hidden></output>
+  <p id="waveHint" aria-live="polite"></p>
+ </div>
    <div id="edgeMode" hidden role="group" aria-label="Inspect the edge through the fold">
     <button data-edge="sheet">Sheet</button><button data-edge="old">Old edge</button><button data-edge="new">New edge</button>
    </div>
@@ -82,6 +100,7 @@
   <button class="pin" data-v="43">576</button><button data-v="0">Root</button>
  </div>
  <div id="focusFan" hidden>
+  <div id="waveRoots" hidden role="group" aria-label="Choose a parent"></div>
   <div id="roots" role="group" aria-label="Inspect a fan"></div>
   <div id="newPair" hidden>
    <div id="joinedRoots"></div>

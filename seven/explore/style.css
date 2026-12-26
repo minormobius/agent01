@@ -196,3 +196,23 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 #edgeMode [data-edge=old][aria-pressed=true]{background:#98264c}
 #edgeMode [data-edge=new][aria-pressed=true]{background:#92430b}
 @media(max-width:490px){#regrowth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Fold contacts and the separate local attachment */
+#waveModes,#jumpPanel,#gatePanel,#waveRoots,#tracePanel{display:grid;align-items:center;gap:5px}
+#waveModes{grid-template-columns:repeat(6,1fr)}
+#waveModes button,#wavePanel button,#waveRoots button{background:white;border:1px solid #b7cbcd;border-radius:8px;min-height:42px;font-size:.9rem}
+#waveModes [aria-pressed=true],#wavePanel [aria-pressed=true],#waveRoots [aria-pressed=true]{background:var(--dark);color:white}
+#wavePanel [data-restore=old][aria-pressed=true]{background:#98264c}
+#wavePanel{padding:11px 15px 2px;font-size:.89rem;color:#365163}
+#jumpPanel{grid-template-columns:1fr 1fr}
+#gatePanel{grid-template-columns:repeat(3,1fr)}
+#waveRoots{grid-template-columns:repeat(4,1fr);max-height:186px;overflow:auto}
+#tracePanel{grid-template-columns:auto minmax(0,1fr) 4em;gap:12px;font-weight:600}
+#traceStep{margin:0;width:100%;accent-color:var(--sea);min-height:36px}
+#editCount{text-align:right;font-variant-numeric:tabular-nums}
+#waveHint{margin-top:5px}
+@media(max-width:1250px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{padding-inline:6px}}
+@media(max-width:820px){.choice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.choice button{font-size:.84rem;min-height:39px}}
+@media(max-width:610px){#waveModes{grid-template-columns:repeat(3,1fr)}#wavePanel{font-size:.83rem}#waveModes button,.choice button{padding-inline:2px}#waveRoots button{font-size:.82rem}}
+#lineGap{display:block;color:var(--sea);text-align:center;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}
+@media(max-width:880px){#waveModes{width:100%}}

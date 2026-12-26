@@ -1,0 +1,58 @@
+// Display arithmetic for the two contact tests and the local R297 fan.
+// The integer enclosures in fanlimit/ripple.py and gate.py certify whole intervals.
+const sub=(x,y)=>x.map((v,i)=>v-y[i])
+const cross=(x,y)=>x.map((_,i)=>x[(i+1)%3]*y[(i+2)%3]-x[(i+2)%3]*y[(i+1)%3])
+const dot=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0)
+export function proposal(P){
+ const o=P[297]
+ function rotate(b,u,t){
+  const m=o.map((x,i)=>(x+P[b][i])/2)
+  const d=sub(P[u],m),e=cross(sub(P[b],o),d)
+  return m.map((v,i)=>v+((1-t*t)*d[i]+2*t*e[i])/(1+t*t))
+ }
+ const a=rotate(484,109,1.9250146753),b=rotate(485,181,3.0540702787)
+ const p=sub(a,o),q=sub(b,o),n=cross(p,q),h=1+dot(p,q)
+ const k=Math.sqrt((4*h-2)/(2-h))
+ return [a,b,o.map((x,i)=>x+(p[i]+q[i]+k*n[i])/(2*h))]
+}
+export const jumps={
+ long:{face:[328,535,870],other:[1213,1214,459],steps:11,pad:'0.020',angle:[-.15,1]},
+ short:{face:[329,536,872],other:[855,1387,322],steps:6,pad:'0.125',angle:[1.5,.15]}
+}
+export const isDetail=mode=>mode==='gate'||!!jumps[mode]
+export function detail(model,previous,wave,paired,frame,mode,restore){
+ const P=model.P.slice(),green=[53,188,161],pink=[253,79,120],gold=[255,162,65]
+ if(mode==='gate'){
+  const a=P.length,b=a+1,j=b+1
+  P.push(...proposal(P))
+  const T=[[185,303,495],[297,a,j],[297,j,b],[297,484,a],[297,b,485]]
+  const stable=[185,303,495,297,484,485].map(i=>model.stable[i]).concat(proposal(model.stable))
+  const color=frame<=70?pink:frame===71?[214,158,244]:gold
+  return {...model,P,T,stable,center:P[297],colors:[green,color,color,[125,161,213],[125,161,213]]}
+ }
+ const {face,other}=jumps[mode]
+ const T=[face,other].map(f=>f.map(i=>wave.ids.indexOf(i)))
+ const stable=T[0].map(i=>model.stable[i])
+ other.forEach((v,i)=>{
+  const j=paired.ids.indexOf(v)
+  stable.push(restore?previous.P[60][j]:model.stable[T[1][i]])
+  if(restore)P[T[1][i]]=previous.P[frame][j]
+ })
+ return {...model,P,T,stable,center:P[T[0][0]],colors:[green,restore?pink:gold]}
+}
+
+export function gateText(frame){
+ if(frame<=30)return 'No R297 fan fits these five rings during the first quarter, even with the entire rim free.'
+ if(frame===40)return 'At pose B every possible R297 fan is still blocked.'
+ if(frame<=70)return 'This proposed spoke still cuts the green triangle. Other choices are unresolved here.'
+ if(frame===71)return 'Contact window · Between 59.1% and 59.2% the spoke meets the edge R303–R495.'
+ if(frame<80)return 'The spoke has passed the green triangle. The full local clearance proof starts at C.'
+ return 'The four proposed faces close R297 on the five-ring disk from C to D. The rest of ring six is removed for this test.'
+}
+
+// Compare the two lines, even while their segments are hidden by faces.
+// The oriented normal points toward the spoke's position at A.
+export function signedGap(P,tip){
+ const n=cross(sub(tip,P[297]),sub(P[495],P[303]))
+ return dot(n,sub(P[303],P[297]))/Math.hypot(...n)
+}

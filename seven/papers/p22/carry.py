@@ -125,7 +125,7 @@ def lower(rows):
 midpoints = [sample(k, 16) for k in range(-15, 16, 2)]
 
 
-def verify(C, Y, Z, normals, plan, *, speed_limit=17, error_limit=10**12):
+def verify(C, Y, Z, normals, plan, *, speed_limit=17, error_limit=10**12, edge_bounds=False):
     assert max(map(speed, C)) < speed_limit * R // 100
     for k, y in zip(knots, Y):
         H = sample(k, 3)
@@ -146,8 +146,12 @@ def verify(C, Y, Z, normals, plan, *, speed_limit=17, error_limit=10**12):
             w = twice_square(row)
             w[0] -= 2 * R * R
             residual = sum(map(abs, w)) // (4 * R) + 1
-            assert bound(row) < 2 * R
-            errors.append(residual + 2 * error[j] + 1 + error[j] ** 2 // R)
+            length = bound(row)
+            assert length < 2 * R
+            # The §15 estimate uses 2. For deeper chains retain the actual
+            # coefficient bound on the predictor length, rounded outwards.
+            linear = (length * error[j] + R - 1) // R if edge_bounds else 2 * error[j]
+            errors.append(residual + linear + 1 + error[j] ** 2 // R)
         for normal in normals[i]:
             z = [dot(normal, p[i]) for p in Z]
             target = [4 * z[0] + 2 * z[2], 4 * z[1] + 3 * z[3], 2 * z[2], z[3]] + [

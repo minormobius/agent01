@@ -320,3 +320,40 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Joint refit, 325 stars, 2,118 faces, all nine motions and 1,089 frames.')
+
+import {detail,proposal,signedGap} from '../explore/wave.js'
+const wave=JSON.parse(read('wave.json')),trace=JSON.parse(read('trace.json'))
+assert.deepEqual(wave.ids,[...pair.ids,...trace.added].sort((a,b)=>a-b))
+assert.equal(trace.added.length,14)
+assert.equal(trace.changed.length,104)
+assert.equal(new Set(trace.layers.flat()).size,49)
+assert.deepEqual(trace.remote.map(row=>row.length),[16,3])
+assert.equal(Object.keys(wave.holes).length,47)
+assert.equal(Object.values(wave.holes).flat().length,48)
+assert.deepEqual(Object.keys(pair.holes).map(Number).filter(i=>!wave.holes[i]),[294,296,328,329,433,508,536,537,538,542,553,567,598])
+for(let i=232;i<617;i++)assert.equal(wave.T.filter(t=>t.includes(i)).length,7-(wave.holes[i]?.length+1||0))
+const compare=wave.ids.map(i=>pair.ids.indexOf(i))
+const moved=new Set(trace.changed)
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),earlier=regrow(src,rim,pair)
+ const {P,T,active}=regrow(src,rim,wave)
+ assert.equal(T.length,2145)
+ assert.equal(active.length,763)
+ for(const [m,frame] of P.entries()){
+  assert.equal(frame.length,1577)
+  unitFaces(frame,T)
+  for(const [i,old] of compare.entries())if(old>=0){
+   const d=norm(difference(frame[i],earlier.P[m][old]))
+   assert.ok(moved.has(wave.ids[i])?d>.001:d<1e-10)
+  }
+  const model={P:frame,stable:P[60]}
+  for(const mode of ['long','short','gate'])for(const old of [true,false]){
+   const sheet=detail(model,earlier,wave,pair,m,mode,old)
+   unitFaces(sheet.P,sheet.T)
+  }
+  const tip=proposal(frame)[2],d=signedGap(frame,tip)
+  assert.ok(Number.isFinite(d))
+  if(m!==71)assert.equal(d>0,m<71)
+ }
+}
+console.log('Wave, 338 stars, 104 changes, two crossings and the R297 release on all nine paths.')

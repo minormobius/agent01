@@ -8,7 +8,7 @@ from clearance import separated
 from carry import R, bound, evaluate, sample, speed
 
 
-def check_tubes(paths, tri):
+def check_tubes(paths, tri, *, radius_limit=R // 1000):
     C = paths[0]
     # All radii below are in units of 1/R.
     speed0 = [speed(p) for p in C]
@@ -21,7 +21,8 @@ def check_tubes(paths, tri):
         + 2
         for i, p in enumerate(C)
     ]
-    assert max(extra) < R // 1000
+    # Diagnostic cap only. Every separation test uses the full radii above.
+    assert max(extra) < radius_limit
 
     @lru_cache(None)
     def basis(k, m):
