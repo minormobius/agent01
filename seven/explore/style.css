@@ -165,3 +165,5 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 #fanFilter button[aria-pressed=true]{color:white;background:var(--dark)}
 #fanHint,#repair{line-height:1.48;font-size:.86rem;color:var(--dark);margin:8px 0 3px}
 #repair{border-left:3px solid #e98d47;padding-left:10px;margin:0 0 10px}
+#fanFilter div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#fanFilter #switchSet{width:100%;margin-top:6px;color:var(--dark);font-weight:600}

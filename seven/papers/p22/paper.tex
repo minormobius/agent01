@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. On adding the fourth ring, three marks of either explicit quartet force at least 22 new changes outside the five rules. For all four marks, every outward neighbor of a changing parent must change. Selecting all these children, we extend the nine analytic paths through five rings, with 284 sites changing and 333 agreeing at the four marks. One edge then blocks every possible new triangle even under small perturbations. Refitting 20 sites allows 804 of the 1,008 sites of ring six with separation above $0.002$. We prove that at least 42 new positions must change to finish with this inner disk. The full tiling remains open.
+On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. On adding the fourth ring, three marks of either explicit quartet force at least 22 new changes outside the five rules. For all four marks, every outward neighbor of a changing parent must change. Selecting all these children, we extend the nine analytic paths through five rings, with 284 sites changing and 333 agreeing at the four marks. One edge then blocks every possible new triangle even under small perturbations. Refitting 20 sites allows 804 of the 1,008 sites of ring six with separation above $0.002$. We prove that at least 52 new positions must change to finish with this inner disk. The full tiling remains open.
 \end{abstract}
 
 \secname{Which vertices stay still}
@@ -673,6 +673,43 @@ Among the resulting 71 sets, the file assigns weight two to 40 sets, weight one 
  2N\ge 40\cdot 2+3=83.
 \]
 This proves the bound. We do not claim that 42 changes suffice or that the 42 remaining untested or unresolved fans can be filled.
+\end{proof}
+
+\secname{A repair has to move neighbors too}
+
+\begin{theorem}
+At each mark, every completion as in Section 16 changes at least 52 of the 804 sixth-ring sites. This lower bound is sharp for the finite system of necessary inequalities checked here. Whether those changes can be realized geometrically is open.
+\end{theorem}
+\begin{proof}
+Fix one of the four placements. Write $z_j=1$ if the position at site $j$ differs in the completion and zero otherwise. Every set $G$ tested in Sections 15 and 16 gives an inequality
+\[
+ \sum_{j\in G}z_j\ge 1.
+\]
+The geometry also gives implications. For instance, site 670 has neighbors 411, 412 and 1088. The first two belong to the fixed inner disk. If 1088 stays put, the only alternative to the current position at 670 is its reflection in the plane through those three neighbors. This gives a crossing at every mark. Hence $z_{1088}\ge z_{670}$.
+
+\paragraph{Checking the implications.}
+Each entry in the list of rules in repair.json gives a site $i$, a set $S$ on ring six, three or four adjacent centers and a positive multiplier. The implication is
+\[
+ \sum_{j\in S}z_j-z_i\ge0 .
+\]
+Suppose the members of $S$ stay fixed. All listed centers stay fixed since each is in $S$ or on the first five rings. With four affinely independent centers, subtracting one squared distance equation from the other three determines the site uniquely. Otherwise the rule uses three noncollinear centers $a,b,c$. Subtraction gives a line perpendicular to their plane. The only other possible position is
+\[
+ p'=p-2\frac{(p-a)\cdot n}{n\cdot n}n,\qquad n=(b-a)\times(c-a),
+\]
+where $p$ is the current site. The script repair.py, called by double.py, finds a proper edge and triangle crossing after reflection. It checks that the five participating labels belong to the fixed inner disk, $S$ and the reflected site, and that the reflected site occurs. Although an edge can be found by searching a larger triangle, only the two edge labels enter this test.
+
+The four-center determinant on the grid exceeds $10^{-5}$ in absolute value. With three centers the grid normal has length greater than $10^{-3}$. The marked coordinate error below $10^{-39}$ changes the normal by less than $10^{-36}$ by the cross product expansion. Normalizing changes the resulting unit vector by less than $10^{-32}$ since the difference of normalized vectors is bounded by twice the original difference divided by the first length. The reflection error before final rounding is below $10^{-30}$ by the formula with a unit normal and $\norm{p-a}=1$. The crossing tests on the $10^{-24}$ grid therefore have the same error allowance as in Section 15.
+
+\paragraph{Integer counts on separate components.}
+Use the positive multipliers in the file on 44 fan inequalities and 27 implications. One weighted inequality connects all variables occurring in it. Form the connected components before adding coefficients, retaining even variables which later cancel. For a component $C$ let $b_C$ be the sum of multipliers on its fan inequalities. The implications contribute zero to the right side. The replay checks that every resulting coefficient is at most six. Thus
+\[
+ 6\sum_{j\in C}z_j\ge b_C.
+\]
+The $b_C$ sum to 302. Three components have totals 8, 9 and 9. All other totals are divisible by six. Rounding within each disjoint component gives at least
+\[
+ (302-8-9-9)/6+2+2+2=52
+\]
+changed sites. Finally the file lists 52 indices whose indicator meets all 71 fan inequalities and the 27 implications. This verifies the stated sharpness for the inequalities alone.
 \end{proof}
 
 \paragraph{What remains for the infinite sheet.}
