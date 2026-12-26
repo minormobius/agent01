@@ -216,3 +216,6 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 @media(max-width:610px){#waveModes{grid-template-columns:repeat(3,1fr)}#wavePanel{font-size:.83rem}#waveModes button,.choice button{padding-inline:2px}#waveRoots button{font-size:.82rem}}
 #lineGap{display:block;color:var(--sea);text-align:center;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}
 @media(max-width:880px){#waveModes{width:100%}}
+
+#gateFit{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+#gateFit [data-flip=new][aria-pressed=true]{background:var(--sea)}
