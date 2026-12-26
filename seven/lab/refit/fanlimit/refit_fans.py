@@ -102,7 +102,7 @@ def attach():
     return Y, Z, plan, normals, T, changing, index
 
 
-def display(Y, plan, normals, T, changing, index):
+def display(Y, plan, normals, T, changing, index, name="regrown.json"):
     # The 38 old copies are calculation aids. Only the new copies are drawn.
     def scaled(p):
         return [(x * 10**14 + B // 2) // B for x in p]
@@ -123,7 +123,7 @@ def display(Y, plan, normals, T, changing, index):
             if not links[i] <= index.keys()
         },
     )
-    file = here.parents[2] / "explore/regrown.json"
+    file = here.parents[2] / "explore" / name
     data = json.dumps(doc, separators=(",", ":")) + "\n"
     if "--write" in sys.argv:
         file.write_text(data)

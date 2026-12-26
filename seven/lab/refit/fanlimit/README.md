@@ -4,6 +4,8 @@ Seven around in three dimensions · Research note for independent review · 26 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
+**Current best in this motion family.** A second refit closes R286 beside R287 while keeping all 324 previously complete stars. The nine paths now carry **325 complete stars, 946 rim sites and 2,118 faces**. R328 and R329 still preclude completion with these five rings fixed. See the final section for the interaction between two separated regions of the sheet.
+
 The reference is the **refitted** five-ring disk on 617 sites in §15. A fan completes the seven triangles at one vertex of ring five. Here all lengths are in units of one edge. The combinatorics, embeddedness convention and nine analytic motions are those of Paper 22.
 
 **Exclusion.** At every instant of each of those nine motions, the reference has no embedded extension through ring six in three dimensions. This holds even if all 1,008 sixth-ring sites can be placed afresh. Six individual fans already fail. The 83 and 84 counts in the earlier note solve necessary covering problems. No choice of positions confined to the sixth ring can finish this disk.
@@ -14,22 +16,24 @@ The reference is the **refitted** five-ring disk on 617 sites in §15. A fan com
 |---|---:|---:|---:|---:|---:|
 | §15 | 385 | 419 | 272 | 1,421 | 1,923 |
 | Earlier extension | 385 | 453 | 289 | 1,455 | 1,974 |
-| New fit | 385 | 560 | 324 | 1,562 | 2,116 |
+| Six fans reopened | 385 | 560 | 324 | 1,562 | 2,116 |
+| R286 and R287 together | 385 | 561 | 325 | 1,563 | 2,118 |
 | Target | 385 | 623 | 385 | 1,625 | 2,240 |
 
-The new construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. The final section proves that the new disk also requires a change on ring five or further in. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
+The 324-star construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. The penultimate section proves that the 324-star disk also requires a change on ring five or further in. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
 
 ## Replay
 
-Run all three commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
+Run all four commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
 
 ```sh
 python3 -S verify_fans.py
 python3 -S refit_fans.py
 python3 -S frontier.py
+python3 -S paired.py
 ```
 
-The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans at the marked placements. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
+The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
 
 ## How much has to move?
 
@@ -107,7 +111,7 @@ Use the cubic gauges and contraction of Paper 22 §§13 and 15. At all four mark
 
 For all nine paths the integer replay checks predictor speed below 0.70, correction below 0.00002 and the common marked neighborhoods. The adaptive separating projections of §15 check the actual induced triangles only. There are 63,006 interval tests, with maximum dyadic denominator 256. This certifies clearance above 0.002 between disjoint subfaces also between the marks. The rendered samples play no role in the proof.
 
-## Where the new rim stops
+## Where the 324-star rim stops
 
 **Again allow all sixth-ring positions to change.** The same continuous test on the rebuilt five rings excludes at least three parents. Thus this new five-ring fit cannot be kept either. The second replay applies the identical ball and angle verifier to the new predictors, with the physical index map applied first. The trees are in `rebuilt.json.gz`. Each row requires a displacement exceeding the given radius somewhere in its support. If the first four rings stay in place, only the listed sites can supply that displacement.
 
@@ -126,3 +130,15 @@ For each one-site gap the two neighbors on ring six are known. Use the same two-
 At R404 and R537 two private children are missing. Each runs on a circle about its fixed edge. The earlier [two-circle test](../closure/README.md) applied to `pairs.json` excludes every angle pair at all four marks by length or crossing. Its fixed input error requirement is met by the marked correction estimate above.
 
 Taking the sixth-ring labels read by each exclusion gives necessary sets of positions to change when holding the new five rings. For each mark, the minimum number of labels meeting all these particular sets is 47. To check it, take any unhit set, branch on which of its labels to select, and delete all sets containing that label. Every cover occurs in one of those branches. The stronger three exclusions above already rule out every repair confined to ring six, so the cover count serves only to describe this restricted test.
+
+## Closing 286 while keeping 287
+
+The obstruction at 286 can be escaped. The joint fit gives all nine motions, with the same seven pins, the same four inner rings, every previously present label and one new private vertex, **R1235**. The label set therefore retains all 324 complete stars and finishes R286 as well. It leaves 62 private sites missing at 60 stars. This differs from the 325-star static example at D, which fills R330 on the earlier fit.
+
+The key interaction is visible in [Old edge and New edge](https://proofs.mino.mobi/seven/explore/#regrown). If R1409 alone is restored to its previous position, the edge R534–R1409 passes through the interior of the new triangle R105–R286–R468 **at every instant on every path**. The sheet folds so that a change around 286 requires attention at 534. This claim concerns the specified replacement geometry. A different design could avoid that contact.
+
+The new order in `pair286.json` releases eight fifth-ring labels, 286–289 and 468–471, and twenty earlier sixth-ring positions. It also installs R1235. As before, old copies are retained only as auxiliary variables. The proof checks the new order against all previously present physical neighbors, and checks the full induced edge and triangle sets. Depth stays at 11 with the same residual and inverse bounds. Of the 1,563 physical vertices, 746 change between every pair of marks. The nine-path test gives separation above 0.002 in 62,919 adaptive tests, with maximum dyadic denominator 256.
+
+To check the crossing independently of the rendering, take R534, the retained auxiliary copy of R1409, and the three new face vertices in the indicated order. Enclose each of the five positions using the same speed and correction bounds on 512 equal subintervals per path. All five signed minors have the same strict sign throughout. This proves interior contact. The actual new R1409 passes the separation test.
+
+Finally the same two covers from `rebuilt.json.gz` for R328 and R329 still pass on the newest five rings with radii 0.00150 and 0.00005. The R286 exclusion from the previous fit no longer applies. A joint refit around 327–329 remains open.

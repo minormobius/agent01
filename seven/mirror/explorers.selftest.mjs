@@ -297,3 +297,26 @@ const poseD=regrow(reference,rim,grown).P[120]
 assert.deepEqual(grown.holes[330],[1421])
 unitFaces(poseD.concat([frontier.last.P.map(x=>x/1e14)]),frontier.last.T)
 console.log('All 61 marked fan tests indexed, static D addition at R330 checked.')
+
+const pair=JSON.parse(read('paired.json'))
+assert.deepEqual(pair.ids,[...grown.ids,1235].sort((a,b)=>a-b))
+assert.equal(Object.keys(pair.holes).length,60)
+assert.equal(Object.values(pair.holes).flat().length,62)
+for(const i of [286,287])assert.equal(pair.T.filter(f=>f.includes(i)).length,7)
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k)
+ const {P,T,active}=regrow(src,rim,pair)
+ const earlier=regrow(src,rim,grown)
+ assert.equal(T.length,2118)
+ assert.equal(active.length,746)
+ for(const [m,frame] of P.entries()){
+  assert.equal(frame.length,1563)
+  unitFaces(frame,T)
+  assert.deepEqual(frame.slice(0,232),earlier.P[m].slice(0,232))
+  assert.deepEqual(frame[534],earlier.P[m][534])
+  assert.deepEqual(frame[868],earlier.P[m][868])
+  const old=earlier.P[m][grown.ids.indexOf(1409)]
+  assert.ok(norm(difference(old,frame[pair.ids.indexOf(1409)]))>.001)
+ }
+}
+console.log('Joint refit, 325 stars, 2,118 faces, all nine motions and 1,089 frames.')

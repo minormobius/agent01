@@ -2,7 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
- ['#regrown','Six blocked fans reopened','945 rim sites · 324 complete stars · 63 sites left'],
+ ['#regrown','Six blocked fans reopened','946 rim sites · 325 complete stars · 62 sites left'],
  ['#rim','The earlier sixth ring','838 rim sites · 17 fans added · fixed inner fit ruled out'],
  ['#five','Five rings in motion','Paper 22 · 847 faces · 24 new fourth-ring changes'],
  ['#fourth','Can the fourth ring stay quiet?','Paper 22 · Radius test · 22 blocked parents'],
