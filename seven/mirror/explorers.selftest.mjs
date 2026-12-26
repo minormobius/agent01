@@ -186,3 +186,28 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Partial ring six, 1,089 frames, 1,923 faces, 22 blocked fans at four marks.')
+
+const fans=JSON.parse(read('fans.json'))
+const sourceFans=new URL('../papers/p22/fans.json',root)
+if(existsSync(sourceFans))assert.equal(read('fans.json'),read(sourceFans))
+assert.equal(Object.keys(fans.pairs).length,49)
+assert.equal(Object.keys(fans.sets).length,71)
+const loadAt=new Map()
+let weight=0
+for(const [i,guard] of Object.entries(fans.sets)){
+ const units=fans.weights[i]??0
+ weight+=units
+ for(const label of guard){
+  assert.ok(label>=617&&rim.ids.includes(label))
+  loadAt.set(label,(loadAt.get(label)??0)+units)
+ }
+ if(!fans.pairs[i])assert.ok(rim.holes[i])
+ else{
+  const [j,k,a,b]=fans.pairs[i]
+  assert.ok(!rim.ids.includes(j)&&!rim.ids.includes(k))
+  assert.ok(guard.includes(a)&&guard.includes(b))
+ }
+}
+assert.equal(weight,83)
+assert.equal(Math.max(...loadAt.values()),2)
+console.log('71 blocked fans, 83 weight units, at least 42 revisions.')

@@ -159,3 +159,9 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 @media(max-width:1200px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{padding-inline:7px}}
 @media(max-width:740px){.choice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.choice #rim{grid-column:span 2}.choice button,.choice #nine{padding-inline:0;font-size:clamp(.71rem,3.2vw,.86rem)}#layers button{padding:0 9px;font-size:.81rem}}
 @media(max-width:385px){#layers button{padding-inline:6px;font-size:.76rem}.choice button,.choice #nine{white-space:normal}}
+#fanFilter{padding:9px 10px;margin:-8px 0 16px;background:#f0f5f4;border-radius:10px}
+#fanFilter div{display:flex;gap:4px}
+#fanFilter button{min-height:41px;font-size:.81rem;color:var(--dark);border-radius:6px;flex:1;background:white;border:1px solid var(--line)}
+#fanFilter button[aria-pressed=true]{color:white;background:var(--dark)}
+#fanHint,#repair{line-height:1.48;font-size:.86rem;color:var(--dark);margin:8px 0 3px}
+#repair{border-left:3px solid #e98d47;padding-left:10px;margin:0 0 10px}

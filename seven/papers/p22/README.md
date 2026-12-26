@@ -12,7 +12,9 @@
 
 [Inspect the rim and its blocked fans](https://proofs.mino.mobi/seven/explore/#rim). Section 14 proves edge 536–329 cannot accept a new triangle anywhere along the nine original five-ring paths, even with a refit of up to 0.0001 per vertex. Section 15 refits 20 sites across rings four and five. The repair admits all 385 shared and 419 private children while retaining the seven pins and separation above 0.002. This leaves 204 vertices missing in 113 fans.
 
-Run carry.py for the old motions and the angular coverage test in shutter.py. Run rim.py for the refitted coordinates in bridges.json, the uniform separation tests in tube.py and the 22 disjoint obstructions in remaining.py. At each of the four marks with the first five rings fixed, at least 22 new positions must change. The other 91 unfinished fans are outside that count.
+Run carry.py for the old motions and the angular coverage test in shutter.py. Run rim.py for the refitted coordinates in bridges.json, the uniform separation tests in tube.py and the 22 disjoint obstructions in remaining.py. At each of the four marks with the first five rings fixed, at least 22 new positions must change. The other 91 unfinished fans each need two children.
+
+**Section 16 raises the lower bound to 42.** Run double.py to verify all 16 pairs of quarter circles per mark for another 49 fans. The replay checks every split and crossing in double.json and reconstructs the sets of sites used at each fan. Forty sets carry weight two, three carry weight one and every site has total weight at most two. A repair must cover all 83 units of weight. This applies separately at each mark with the refitted first five rings fixed. The viewer uses fans.json to show the sets and their weights.
 
 ## Through five rings
 
@@ -64,14 +66,14 @@ cd seven/papers/p21
 python3 -S verify21.py > replay.log
 diff -u replay.txt replay.log
 cd ../p22
-for script in verify22 arc minimum triple quartet sweep supports nine fourth collar carry rim; do
+for script in verify22 arc minimum triple quartet sweep supports nine fourth collar carry rim double; do
   python3 -S "$script.py"
 done > replay.log
 diff -u replay.txt replay.log
 python3 -S view.py --check
 ```
 
-The first replay verifies the inherited finite frame. The twelve Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
+The first replay verifies the inherited finite frame. The thirteen Paper 22 checks use integer arithmetic for the geometric certificates. The argument from those inequalities to exact motions is in the paper. The display uses 81 numerical poses per sweep and rounded coordinates. Open [the reader](paper.html#figure) offline to inspect them. The interval proof uses contraction and separation estimates independent of these poses.
 
 In the full research checkout, `node build.mjs --check` compares the HTML with the source and `python3 -S package.py --check` compares the archive with the input files.
 

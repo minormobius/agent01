@@ -213,3 +213,20 @@ Shared children, path 8 error units of 1e-18 16752043587633
 Speed upper units of 1e-18 655356984239401034
 Shared children, path 9 error units of 1e-18 16757036028566
 Gap above 0.002, adaptive tests 56695 maximum dyadic denominator 2048
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Order 1 quiet at depth 4 34
+Order -1 quiet at depth 4 34
+Sites checked against Theorem 4 6
+Active by ring [1, 5, 14, 22, 42]
+Active counts 1 5 14 22 66 176 462, extra fourth-ring changes 24, both orders quiet
+Depth 11
+Exhausted unit centers on ring 4 by anchor count [48, 0, 18]
+Exhausted unit centers on ring 5 by anchor count [158, 0, 18]
+385 shared children, 185 changing, 200 quiet. 419 private children, 1421 vertices, 1923 faces
+22 disjoint repair sets on ring six, 49 vertices
+star checks 22 [233, 254, 312, 313]
+Two-child fans 49 splits, bar and crossing leaves [5612, 11545, 8427]
+Weighted guards: 83 units, maximum load 2, at least 42 revisions
