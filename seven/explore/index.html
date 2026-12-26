@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="rim" aria-pressed="true">Ring six</button>
+  <button id="regrown" aria-pressed="true">New fit</button>
+  <button id="rim" aria-pressed="false">Old rim</button>
   <button id="five" aria-pressed="false">Five rings</button>
   <button id="nine" aria-pressed="false">Nine paths</button>
   <button id="four" aria-pressed="false">Four visits</button>
@@ -32,6 +33,9 @@
  <div class="pathSelect">
   <span>Path</span>
   <div role="group" id="pathButtons" aria-label="Choose one of nine paths"></div>
+ </div>
+ <div id="regrowth" role="group" aria-label="Compare the two fits" hidden>
+  <button data-fit="before">6 blocked</button><button data-fit="after">6 reopened</button><button data-fit="holes">61 open</button>
  </div>
  <div id="layers" role="group" aria-label="Build the partial sixth ring">
   <button data-layer="refit">Refit</button><button data-layer="shared">+385 shared</button><button data-layer="private">+419 private</button><button data-layer="closure" aria-pressed="true">+34 more</button>
@@ -46,6 +50,7 @@
  <div id="stage">
   <canvas id="mesh" tabindex="0" aria-label="85 vertices and 112 unit triangles. Drag or use the arrow keys to rotate. Tap a vertex to select it."></canvas>
   <span class="hud" id="counts">85 vertices &nbsp;·&nbsp; 112 faces</span>
+  <button id="isolate" aria-pressed="false" hidden>Isolate star</button>
   <button id="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button>
   <div class="stageFoot">
    <span>Drag to rotate · Tap a vertex</span>
@@ -72,6 +77,14 @@
  <div class="examples" role="group" aria-label="Examples">
   <button class="move" id="far" data-v="39">R39</button><button class="return" id="returner" data-v="25">131</button>
   <button class="pin" data-v="43">576</button><button data-v="0">Root</button>
+ </div>
+ <div id="focusFan" hidden>
+  <div id="roots" role="group" aria-label="Inspect a fan"></div>
+  <div id="obstacles" role="group" aria-label="New obstructions and last static fan" hidden>
+   <button data-site-id="286">R286</button><button data-site-id="328">R328</button><button data-site-id="329">R329</button>
+   <button id="poseD">Fit R330 at D</button>
+  </div>
+  <p id="fanStatus" aria-live="polite"></p>
  </div>
  <div id="fanFilter" hidden>
   <div role="group" aria-label="Highlight additions and repair sets">
