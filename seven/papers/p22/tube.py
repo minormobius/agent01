@@ -3,8 +3,9 @@
 from functools import lru_cache
 from itertools import product
 
+from clearance import separated
+
 from carry import R, bound, evaluate, sample, speed
-from verify22 import clearance
 
 
 def check_tubes(paths, tri):
@@ -41,7 +42,7 @@ def check_tubes(paths, tri):
         def margin(s):
             return max(extra[i] + (speed0[i] + m - 1) // m for i in s)
 
-        if clearance.separated(
+        if separated(
             [point(i, k, m) for i in a],
             [point(i, k, m) for i in b],
             gap + margin(a) + margin(b),
