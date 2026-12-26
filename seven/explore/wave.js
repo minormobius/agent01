@@ -22,6 +22,12 @@ export const jumps={
 export const isDetail=mode=>mode==='gate'||!!jumps[mode]
 export function detail(model,previous,wave,paired,frame,mode,restore){
  const P=model.P.slice(),green=[53,188,161],pink=[253,79,120],gold=[255,162,65]
+ if(mode==='gate'&&wave.ids.includes(1280)){
+  const a=wave.ids.indexOf(788),b=wave.ids.indexOf(789),j=wave.ids.indexOf(1280)
+  const T=[[185,303,495],[297,a,j],[297,j,b],[297,484,a],[297,b,485]]
+  const stable=T.flat().map(i=>model.stable[i])
+  return {...model,P,T,stable,center:P[297],colors:[green,gold,gold,[125,161,213],[125,161,213]]}
+ }
  if(mode==='gate'){
   const a=P.length,b=a+1,j=b+1
   P.push(...proposal(P))

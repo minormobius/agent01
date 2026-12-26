@@ -87,9 +87,16 @@ def gate(paths, index, Y, change):
 
     assert links[297] <= labels
 
-    def check(k, m):
+    def check(k, m, flip=False):
         X = balls(k, m)
         attach(X)
+        if flip:
+            # The only two faces at the boundary vertex R495 use these three neighbors.
+            o, a1, b1 = (X[i] for i in (185, 303, 496))
+            assert orientation(o, a1, b1, X[495]) == 1
+            options = third_balls(o, [a1], [b1])
+            X[495] = options[1]
+            assert orientation(o, a1, b1, X[495]) == -1
         goal = D // 500
 
         def box(t, d):
@@ -118,7 +125,9 @@ def gate(paths, index, Y, change):
                         goal + max(r for p, r in G) + max(r for p, r in H),
                     ):
                         assert m < 3072, (g, h, k, m, X[j][1] / D)
-                        return check(2 * k - 1, 2 * m) + check(2 * k + 1, 2 * m)
+                        return check(2 * k - 1, 2 * m, flip) + check(
+                            2 * k + 1, 2 * m, flip
+                        )
         return [m]
 
     assert any({297, 1280} <= set(t) for t in fresh)
@@ -130,6 +139,13 @@ def gate(paths, index, Y, change):
         len(sizes),
         max(sizes),
     )
+
+    assert links[495] & labels == {185, 303, 496}
+    fresh += [t for t in old if 495 in t]
+    old = [t for t in old if 495 not in t]
+    assert len(fresh) == 6
+    sizes = sum([check(k, 16, True) for k in range(-15, 16, 2)], [])
+    print("One reflection at R495, all nine paths, all times", len(sizes), max(sizes))
 
 
 def attach(X):

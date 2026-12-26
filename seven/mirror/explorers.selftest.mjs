@@ -357,3 +357,23 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Wave, 338 stars, 104 changes, two crossings and the R297 release on all nine paths.')
+const lever=JSON.parse(read('lever.json'))
+assert.deepEqual(lever.ids,[...wave.ids,1280].sort((a,b)=>a-b))
+assert.deepEqual(Object.keys(lever.holes),Object.keys(wave.holes).filter(i=>i!=='297'))
+assert.equal(Object.values(lever.holes).flat().length,47)
+assert.equal(lever.T.filter(t=>t.includes(297)).length,7)
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),earlier=regrow(src,rim,wave)
+ const {P,T,active}=regrow(src,rim,lever)
+ assert.equal(T.length,2147)
+ assert.equal(active.length,763)
+ for(const [m,frame] of P.entries()){
+  assert.equal(frame.length,1578)
+  unitFaces(frame,T)
+  for(let i=0;i<617;i++)if(i!==495)assert.ok(norm(difference(frame[i],earlier.P[m][i]))<1e-10)
+  assert.ok(norm(difference(frame[495],earlier.P[m][495]))>.8)
+  const sheet=detail({P:frame,stable:P[60]},null,lever,pair,m,'gate',false)
+  assert.ok(sheet.T.every(f=>T.some(g=>g.every(i=>f.includes(i)))))
+ }
+}
+console.log('R495 reflection, 339 stars and 2,147 faces on all nine paths.')
