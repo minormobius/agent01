@@ -1,0 +1,16 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 17 48 318 seven/lab/sheets/corner_box.rule corner7
+2820 boxes round 705 corners: 0 bounds above the value, 0 corners lost, 3513 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 1.668 3.724 4.919 7.572
+S 0.25 margin 0.005: 132665 boxes of the grid, 2781 in [0.354167,0.375)
+  24 of 2781, 136s, open 0
+  32 of 2781, 10616s, open 0
+  40 of 2781, 10853s, open 0
+  62 of 2781, 10915s, open 0
+  72 of 2781, 11079s, open 0
+  85 of 2781, 11376s, open 0
+  110 of 2781, 11541s, open 0
+  117 of 2781, 11602s, open 0
+  136 of 2781, 12546s, open 0
+  240 of 2781, 12693s, open 0
+CUT SHORT 0.35660969454789526
+  321 of 2781, 19080s, open 0
+END INCOMPLETE: 320 of 2781 grid boxes, visits 727123, leaves 363718, open 0, cut short 1, deepest 115, 19080s; complete below 0.35660969454789526

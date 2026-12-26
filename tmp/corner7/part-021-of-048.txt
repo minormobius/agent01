@@ -1,0 +1,41 @@
+source d601de1afa40de8c rule f62091cc8096a396
+S 0.25 margin 0.005: 132665 boxes of the grid, 2759 in [0.4375,0.458333)
+  91 of 2759, 121s, open 0
+  184 of 2759, 185s, open 0
+  197 of 2759, 249s, open 0
+  223 of 2759, 329s, open 0
+  224 of 2759, 406s, open 0
+  237 of 2759, 477s, open 0
+  242 of 2759, 1809s, open 0
+  277 of 2759, 1935s, open 0
+  344 of 2759, 1997s, open 0
+  386 of 2759, 2091s, open 0
+  388 of 2759, 12495s, open 0
+  440 of 2759, 12559s, open 0
+  454 of 2759, 12647s, open 0
+  476 of 2759, 13668s, open 0
+  655 of 2759, 13752s, open 0
+  695 of 2759, 14335s, open 0
+  742 of 2759, 14608s, open 0
+  773 of 2759, 14681s, open 0
+  782 of 2759, 15010s, open 0
+  848 of 2759, 15071s, open 0
+  919 of 2759, 15144s, open 0
+  937 of 2759, 15231s, open 0
+  963 of 2759, 15291s, open 0
+  1030 of 2759, 15354s, open 0
+  1077 of 2759, 15485s, open 0
+  1149 of 2759, 16001s, open 0
+  1174 of 2759, 16074s, open 0
+  1220 of 2759, 16135s, open 0
+  1235 of 2759, 16288s, open 0
+  1272 of 2759, 16400s, open 0
+  1339 of 2759, 16461s, open 0
+  1435 of 2759, 16532s, open 0
+  1472 of 2759, 17760s, open 0
+  1479 of 2759, 17839s, open 0
+  1577 of 2759, 17950s, open 0
+  1587 of 2759, 18150s, open 0
+CUT SHORT 0.45003717771397633
+  1650 of 2759, 19080s, open 0
+END INCOMPLETE: 1649 of 2759 grid boxes, visits 1176711, leaves 589173, open 0, cut short 1, deepest 130, 19080s; complete below 0.45003717771397633

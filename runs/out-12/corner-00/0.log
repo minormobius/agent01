@@ -1,0 +1,42 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 0 48 318 seven/lab/sheets/corner_box.rule corner7
+2820 boxes round 705 corners: 0 bounds above the value, 0 corners lost, 3513 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 1.668 3.724 4.919 7.572
+S 0.25 margin 0.005: 132665 boxes of the grid, 2797 in [0,0.0208333)
+  52 of 2797, 77s, open 0
+  83 of 2797, 260s, open 0
+  151 of 2797, 340s, open 0
+  193 of 2797, 416s, open 0
+  206 of 2797, 511s, open 0
+  276 of 2797, 587s, open 0
+  300 of 2797, 707s, open 0
+  348 of 2797, 1052s, open 0
+  419 of 2797, 1113s, open 0
+  474 of 2797, 1207s, open 0
+  492 of 2797, 1323s, open 0
+  514 of 2797, 1412s, open 0
+  580 of 2797, 1472s, open 0
+  618 of 2797, 1650s, open 0
+  664 of 2797, 1720s, open 0
+  671 of 2797, 1805s, open 0
+  780 of 2797, 1878s, open 0
+  806 of 2797, 1945s, open 0
+  836 of 2797, 2010s, open 0
+  869 of 2797, 2376s, open 0
+  915 of 2797, 2452s, open 0
+  942 of 2797, 2539s, open 0
+  958 of 2797, 3539s, open 0
+  1002 of 2797, 3685s, open 0
+  1055 of 2797, 3746s, open 0
+  1077 of 2797, 4065s, open 0
+  1096 of 2797, 4128s, open 0
+  1112 of 2797, 4190s, open 0
+  1122 of 2797, 4424s, open 0
+  1144 of 2797, 4672s, open 0
+  1163 of 2797, 5209s, open 0
+  1174 of 2797, 5271s, open 0
+  1218 of 2797, 5336s, open 0
+  1227 of 2797, 5514s, open 0
+  1286 of 2797, 7439s, open 0
+  1311 of 2797, 8596s, open 0
+CUT SHORT 0.0097093438579378688
+  1321 of 2797, 19080s, open 0
+END INCOMPLETE: 1320 of 2797 grid boxes, visits 775042, leaves 388174, open 0, cut short 1, deepest 137, 19080s; complete below 0.0097093438579378688

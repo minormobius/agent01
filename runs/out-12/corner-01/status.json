@@ -1,0 +1,33 @@
+{
+ "group": "corner-01",
+ "status": [
+  {
+   "cmd": "python seven/lab/corner_prove.py 0.25 0.005 1 48 318 seven/lab/sheets/corner_box.rule corner7",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 17968
+  },
+  {
+   "cmd": "python seven/lab/corner_prove.py 0.25 0.005 13 48 318 seven/lab/sheets/corner_box.rule corner7",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19190
+  },
+  {
+   "cmd": "python seven/lab/corner_prove.py 0.25 0.005 25 48 318 seven/lab/sheets/corner_box.rule corner7",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19190
+  },
+  {
+   "cmd": "python seven/lab/corner_prove.py 0.25 0.005 37 48 318 seven/lab/sheets/corner_box.rule corner7",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19190
+  }
+ ]
+}

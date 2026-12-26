@@ -1,0 +1,48 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 4 48 318 seven/lab/sheets/corner_box.rule corner7
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+2820 boxes round 705 corners: 0 bounds above the value, 0 corners lost, 3513 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 1.668 3.724 4.919 7.572
+S 0.25 margin 0.005: 132665 boxes of the grid, 2743 in [0.0833333,0.104167)
+  11 of 2743, 66s, open 0
+  66 of 2743, 335s, open 0
+  106 of 2743, 831s, open 0
+  156 of 2743, 992s, open 0
+  181 of 2743, 2346s, open 0
+  188 of 2743, 2694s, open 0
+  226 of 2743, 2815s, open 0
+  256 of 2743, 2886s, open 0
+  291 of 2743, 3033s, open 0
+  346 of 2743, 3117s, open 0
+  375 of 2743, 3206s, open 0
+  403 of 2743, 3307s, open 0
+  441 of 2743, 4072s, open 0
+  497 of 2743, 4252s, open 0
+  533 of 2743, 4528s, open 0
+  585 of 2743, 4804s, open 0
+  599 of 2743, 4873s, open 0
+  618 of 2743, 4941s, open 0
+  630 of 2743, 5420s, open 0
+  667 of 2743, 5480s, open 0
+  670 of 2743, 5733s, open 0
+  725 of 2743, 5799s, open 0
+  823 of 2743, 6285s, open 0
+  833 of 2743, 6658s, open 0
+  902 of 2743, 6723s, open 0
+  912 of 2743, 7153s, open 0
+  924 of 2743, 7957s, open 0
+  961 of 2743, 8024s, open 0
+  983 of 2743, 8087s, open 0
+  1013 of 2743, 8148s, open 0
+  1021 of 2743, 8449s, open 0
+  1052 of 2743, 8523s, open 0
+  1089 of 2743, 8594s, open 0
+  1137 of 2743, 9508s, open 0
+  1159 of 2743, 11352s, open 0
+  1188 of 2743, 11428s, open 0
+  1245 of 2743, 11562s, open 0
+  1275 of 2743, 12777s, open 0
+  1394 of 2743, 12839s, open 0
+  1438 of 2743, 12903s, open 0
+CUT SHORT 0.094399926775753373
+  1469 of 2743, 19080s, open 0
+END INCOMPLETE: 1468 of 2743 grid boxes, visits 1103601, leaves 552524, open 0, cut short 1, deepest 150, 19080s; complete below 0.094399926775753373
