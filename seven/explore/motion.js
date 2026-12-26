@@ -1,6 +1,6 @@
 import {extend} from './rings.js'
-let rim=false,rimData,fans,layer='private',fanGroup='single'
-const fanLabels=()=>Object.keys(fanGroup==='single'?rimData.holes:fanGroup==='pair'?fans.pairs:fans.weights).map(Number)
+let rim=false,rimData,fans,trial,alternate=false,layer='private',fanGroup='single'
+const fanLabels=()=>fanGroup==='repair'?(alternate?trial:fans.repair.solution).map(k=>rimData.ids.indexOf(k)):Object.keys(fanGroup==='single'?rimData.holes:fanGroup==='pair'?fans.pairs:fans.weights).map(Number)
 let five=false,rings,depth=5
 import {patternScene} from './paths.js'
 import {draw} from './surface.js'
@@ -33,7 +33,10 @@ function paint(coarse=false){
  if(all)for(let i=0;i<ids.length;i++)point(i,five?2:3.5)
  if(five){
   for(const i of scene.added)point(i,4)
-  if(rim&&fans.sets[id]){
+  if(rim&&fanGroup==='repair'){
+   const rule=fans.repair.rules.find(([site])=>site===rimData.ids[id])
+   if(rule)for(const label of rule[1])point(rimData.ids.indexOf(label),6)
+  }else if(rim&&fans.sets[id]){
    for(const label of fans.sets[id]){
     const k=rimData.ids.indexOf(label)
     if(k>=0&&k<ids.length)point(k,5)
@@ -136,6 +139,14 @@ function track(i){
   const last=labels.pop()
   repair.textContent='Weight '+(fans.weights[i]||0)+' of 83. With the five inner rings fixed, at least one of '+labels.join(', ')+' or '+last+' must move.'
  }
+ if(rim&&fanGroup==='repair'&&layer==='private'&&i>=617){
+  const label=rimData.ids[i]
+  const rule=fans.repair.rules.find(([site])=>site===label)
+  repair.hidden=false
+  repair.textContent=(scene.added.has(i)?'Included in this set. ':'Outside this set. ')+(rule?
+   'Moving R'+label+' requires moving '+rule[1].map(k=>'R'+k).join(' or ')+'.':
+   'This is a list of sites to change. The sheet still shows their original positions.')
+ }
  $('plot').setAttribute('aria-label',$('explain').textContent)
  show(frame)
 }
@@ -154,9 +165,12 @@ function load(name,retain=false){
  if(rim){
   s.added=new Set(fanLabels())
   for(const b of document.querySelectorAll('[data-fans]'))b.setAttribute('aria-pressed',b.dataset.fans===fanGroup)
+  $('switchSet').hidden=fanGroup!=='repair'
+  $('switchSet').textContent=alternate?'Show 52-site cover':'Show 53-site trial'
   $('fanHint').textContent={
    single:'22 fans lack one child. Select R233 to measure the span or R329 to see why both choices cross.',
    pair:'49 more fans lack two children. The proof checks both circles of possible positions at once.',
+   repair:alternate?'This 53-site trial passes a first check of individual reflections at all four poses. Joint placement remains open.':'These 52 sites meet the inequalities in §17. A further test blocks R692 at B, C and D and R666 at D. Try the 53-site alternative.',
    bound:'40 fans have weight 2 and three have weight 1. Each site carries at most 2, so covering 83 requires 42 changes.'
   }[fanGroup]
  }
@@ -204,12 +218,12 @@ function load(name,retain=false){
   colors:s.T.map(t=>five&&t.some(i=>s.added.has(i))?[251,158,64]:t.filter(i=>active.has(i)).length>=2?[59,181,169]:five||t.some(i=>fixed.has(i))?[134,164,221]:[248,160,71])}
  $('wide').setAttribute('aria-pressed',!small&&!triple&&!four);$('short').setAttribute('aria-pressed',small)
  $('pinned').textContent=fixed.size+' fixed';$('back').textContent=(43-fixed.size)+' return'
- const far=rim?(fanGroup==='single'?329:577):five?(depth===5?307:39):triple?68:small||four?39:9
- const example=rim?(fanGroup==='single'?233:547):five?113:nine?25:four?67:60
+ const far=rim?(fanGroup==='repair'?670:fanGroup==='single'?329:577):five?(depth===5?307:39):triple?68:small||four?39:9
+ const example=rim?(fanGroup==='repair'?710:fanGroup==='single'?233:547):five?113:nine?25:four?67:60
  $('returner').dataset.v=example;$('returner').textContent=ids[example]
  $('far').dataset.v=far;$('far').textContent=ids[far]
  select.replaceChildren()
- const groups=rim?['Other sites agreeing at marks','Blocked fans','Other changes']:five?['Agree at marks','Added on ring four','Other changes']:['Fixed','Move and return','Displaced']
+ const groups=rim?['Other sites agreeing at marks',fanGroup==='repair'?'Repair candidate':'Blocked fans','Other changes']:five?['Agree at marks','Added on ring four','Other changes']:['Fixed','Move and return','Displaced']
  for(const [k,title] of groups.entries()){
   const group=document.createElement('optgroup');group.label=title
   const list=ids.map((_,i)=>i).filter(i=>kind(i)===k).sort((a,b)=>ids[a].localeCompare(ids[b],'en',{numeric:true}))
@@ -223,9 +237,9 @@ function load(name,retain=false){
   $('back').textContent=s.added.size+' highlighted'
   $('changes').textContent=(active.size-blockedChanges)+' change'
   $('claim').textContent=active.size+' sites change between marks. '+(ids.length-active.size)+' agree.'
-  $('context').textContent='Moving 20 sites opens the rim for 385 shared children. Adding 419 private children completes 272 of 385 fans. All nine paths keep the seven pins and separation above 0.002. 71 fans are blocked at each mark. With the refitted five rings fixed, at least 42 new positions must change to finish.'
-  document.querySelector('.note a').href='../papers/p22/paper.html#s16'
-  document.querySelector('.fine').textContent='Orange marks the selected group. Larger dots show the sites used in a fan’s proof when their layer is visible. Dashed lines measure spans.'
+  $('context').textContent='Moving 20 sites opens the rim for 385 shared children. Adding 419 private children completes 272 of 385 fans. All nine paths keep the seven pins and separation above 0.002. 71 fans are blocked at each mark. With the refitted five rings fixed, at least 52 new positions must change to finish.'
+  document.querySelector('.note a').href='../papers/p22/paper.html#s17'
+  document.querySelector('.fine').textContent=fanGroup==='repair'?'The orange sites are proposed changes. The drawing keeps the original positions. The proof counts changes separately in each connected group.':'Orange marks the selected group. Larger dots show the sites used in a fan’s proof when their layer is visible. Dashed lines measure spans.'
  }else if(five){
   $('pinned').textContent=(ids.length-active.size)+' agree'
   $('back').textContent='24 added'
@@ -287,7 +301,7 @@ function radiusPanel(data){
  examples.value='nine';fill()
 }
 function init(data){
- scenes=data;rimData=scenes[7];fans=scenes[8];rings=scenes[6];paths=scenes[4];radiusPanel(scenes[5])
+ scenes=data;rimData=scenes[7];fans=scenes[8];trial=scenes[9];rings=scenes[6];paths=scenes[4];radiusPanel(scenes[5])
  paths.paths.forEach((r,j)=>{
   const b=document.createElement('button')
   b.textContent=j+1;b.dataset.index=j
@@ -303,12 +317,18 @@ function init(data){
  const preset=location.hash.slice(1)
  load(modes.includes(preset)?preset:'rim')
  for(const b of document.querySelectorAll('[data-layer]'))b.onclick=()=>{
-  if(layer!==b.dataset.layer){layer=b.dataset.layer;load('rim',true)}
+  if(layer!==b.dataset.layer){
+   layer=b.dataset.layer
+   if(fanGroup==='repair'){fanGroup='single';id=233}
+   load('rim',true)
+  }
  }
+ $('switchSet').onclick=()=>{alternate=!alternate;load('rim',true)}
  for(const b of document.querySelectorAll('[data-fans]'))b.onclick=()=>{
   if(fanGroup===b.dataset.fans)return
   fanGroup=b.dataset.fans
-  id=fanGroup==='single'?233:547
+  if(fanGroup==='repair'){layer='private';alternate=false}
+  id=fanGroup==='repair'?710:fanGroup==='single'?233:547
   load('rim',true)
  }
  for(const b of document.querySelectorAll('[data-depth]'))b.onclick=()=>{
@@ -364,6 +384,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })

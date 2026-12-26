@@ -15,7 +15,7 @@ const inline=s=>s.split(/\$([^$]+)\$/).map((t,i)=>i%2 ? math(t) :
   .replace(/\\emph\{([^}]+)\}/g,'<em>$1</em>')
   .replace(/\\href\{([^}]+)\}\{([^}]+)\}/g,'<a href="$1">$2</a>')).join('')
 const lines=tex.split('\\end{abstract}')[1].split('% END BODY')[0].split('\n')
-const toc=['Pins and returns','D130 motion','Finite sweep','More pins','Local rigidity','Certificates','Three poses','Four visits','Nine choices','Excursion scale','Ring four','All children','Five rings','Blocked edge','Ring six','42 changes']
+const toc=['Pins and returns','D130 motion','Finite sweep','More pins','Local rigidity','Certificates','Three poses','Four visits','Nine choices','Excursion scale','Ring four','All children','Five rings','Blocked edge','Ring six','42 changes','52 changes']
 let html='',heading='',num=0,section=0
 for(let i=0;i<lines.length;i++){
  const s=lines[i].trim()
@@ -27,7 +27,7 @@ for(let i=0;i<lines.length;i++){
   if(section)html+='</section>\n'
   const id='s'+(++section)
   html+='<section id="'+id+'"><h2><a href="#'+id+'">'+section+'. '+inline(sec[1])+'</a></h2>\n'
-  if(section===15||section===16)html+='<p class="jump"><a href="../../explore/#rim">Explore the partial sixth ring</a></p>'
+  if(section>=15)html+='<p class="jump"><a href="../../explore/#rim">Explore the partial sixth ring</a></p>'
   if(section===12||section===13||section===14)html+='<p class="jump"><a href="../../explore/#five">Explore all five rings</a></p>'
   if(section===11)html+='<p class="jump"><a href="../../explore/#fourth">Test the fourth-ring radii</a></p>'
   if(section===9)html+='<p class="jump"><a href="../../explore/#nine">Compare the nine paths</a></p>'
@@ -59,7 +59,7 @@ for(let i=0;i<lines.length;i++){
   heading=''
  }
 }
-if(section!==toc.length||num!==14||heading)throw Error('Check numbering')
+if(section!==toc.length||num!==15||heading)throw Error('Check numbering')
 const results=JSON.parse(read('view.json'))
 if(results.length!==2||results.some(r=>r.P.length!==81||r.T.length!==112))throw Error('Check view.json')
 const pieces={DATA:JSON.stringify(results),PANEL:read("panel.in"),TITLE:title,ABSTRACT:inline(abstract),BODY:html+'</section>',

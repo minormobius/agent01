@@ -230,3 +230,5 @@ Exhausted unit centers on ring 5 by anchor count [158, 0, 18]
 star checks 22 [233, 254, 312, 313]
 Two-child fans 49 splits, bar and crossing leaves [5612, 11545, 8427]
 Weighted guards: 83 units, maximum load 2, at least 42 revisions
+44 fan inequalities, 27 dependencies, total 302, maximum load 6
+Component ceilings require 52 changes, matching the discrete cover

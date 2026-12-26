@@ -16,6 +16,8 @@ Run carry.py for the old motions and the angular coverage test in shutter.py. Ru
 
 **Section 16 raises the lower bound to 42.** Run double.py to verify all 16 pairs of quarter circles per mark for another 49 fans. The replay checks every split and crossing in double.json and reconstructs the sets of sites used at each fan. Forty sets carry weight two, three carry weight one and every site has total weight at most two. A repair must cover all 83 units of weight. This applies separately at each mark with the refitted first five rings fixed. The viewer uses fans.json to show the sets and their weights.
 
+**Section 17 raises the bound to 52.** The same replay runs repair.py using repair.json. It rules out changes that would force a collision with fixed neighbors. The 52-site example satisfies the inequalities alone. No placement for these changes is asserted.
+
 ## Through five rings
 
 [Explore the extension](https://proofs.mino.mobi/seven/explore/#five). Sections 12 and 13 retain the Section 9 disk and all nine paths. Starting on ring three, every outward neighbor of a changing site changes. The counts on rings four and five are 66 and 176. These are necessary for the respective inner placements. The resulting five-ring quartet forces 462 changes on ring six. The obstruction in Section 14 explains why this particular quartet stops.

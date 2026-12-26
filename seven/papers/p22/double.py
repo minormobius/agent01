@@ -9,6 +9,7 @@ from itertools import product
 from collar import B
 from fourth import cross
 from remaining import D, test
+from repair import prove
 from rim import patch
 from verify22 import dot, edges, here, prev, read, stars, sub
 
@@ -145,6 +146,7 @@ def check_double(Y, T, missing):
     print("Weighted guards: 83 units, maximum load 2, at least 42 revisions")
     return {
         "pairs": result,
+        "repair": prove(Y, T, guards),
         "sets": {i: sorted(g) for i, g in guards.items()},
         "weights": weights,
     }

@@ -34,6 +34,8 @@ sources = [
         "shutter.py",
         "rim.py",
         "double.py",
+        "repair.py",
+        "repair.json",
         "double.json",
         "fans.json",
         "remaining.py",
