@@ -1,0 +1,49 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 40 48 318 seven/lab/sheets/corner_box.rule corner9
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+17620 angles, 17620 rectangles, 1421 corners (90 relations, 7780 folds known to 1e-3), 0 bad
+GEOMETRY OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.657 1.908 2.905 5.029
+S 0.25 margin 0.005: 132665 boxes of the grid, 2709 in [0.833333,0.854167)
+  15 of 2709, 133s, open 0
+  58 of 2709, 229s, open 0
+  64 of 2709, 559s, open 0
+  67 of 2709, 770s, open 0
+  71 of 2709, 843s, open 0
+  114 of 2709, 944s, open 0
+  144 of 2709, 1004s, open 0
+  211 of 2709, 1072s, open 0
+  233 of 2709, 1137s, open 0
+  298 of 2709, 1202s, open 0
+  371 of 2709, 1340s, open 0
+  400 of 2709, 1618s, open 0
+  475 of 2709, 1687s, open 0
+  538 of 2709, 1750s, open 0
+  548 of 2709, 1935s, open 0
+  588 of 2709, 1996s, open 0
+  654 of 2709, 2056s, open 0
+  693 of 2709, 2766s, open 0
+  699 of 2709, 3326s, open 0
+  798 of 2709, 7977s, open 0
+  834 of 2709, 8044s, open 0
+  878 of 2709, 8155s, open 0
+  962 of 2709, 8243s, open 0
+  970 of 2709, 8591s, open 0
+  1026 of 2709, 8661s, open 0
+  1039 of 2709, 8801s, open 0
+  1123 of 2709, 8879s, open 0
+  1130 of 2709, 9117s, open 0
+  1148 of 2709, 14504s, open 0
+  1156 of 2709, 14611s, open 0
+  1334 of 2709, 14675s, open 0
+  1391 of 2709, 16484s, open 0
+  1434 of 2709, 16567s, open 0
+  1471 of 2709, 16739s, open 0
+  1476 of 2709, 16975s, open 0
+  1525 of 2709, 17040s, open 0
+  1554 of 2709, 18541s, open 0
+  1616 of 2709, 19038s, open 0
+CUT SHORT 0.84582183720770077
+END INCOMPLETE: 1621 of 2709 grid boxes, visits 718544, leaves 360078, open 0, cut short 1, deepest 128, 19080s; complete below 0.84582183720770077

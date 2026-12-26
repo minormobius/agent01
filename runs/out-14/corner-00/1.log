@@ -1,0 +1,51 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 12 48 318 seven/lab/sheets/corner_box.rule corner9
+12527 angles, 12527 rectangles, 1033 corners (59 relations, 5625 folds known to 1e-3), 0 bad
+GEOMETRY OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.657 1.908 2.905 5.029
+S 0.25 margin 0.005: 132665 boxes of the grid, 2833 in [0.25,0.270833)
+  62 of 2833, 125s, open 0
+  116 of 2833, 413s, open 0
+  140 of 2833, 8912s, open 0
+  154 of 2833, 9010s, open 0
+  190 of 2833, 9897s, open 0
+  191 of 2833, 10267s, open 0
+  276 of 2833, 10329s, open 0
+  284 of 2833, 10687s, open 0
+  300 of 2833, 10805s, open 0
+  338 of 2833, 11047s, open 0
+  367 of 2833, 11120s, open 0
+  450 of 2833, 11185s, open 0
+  480 of 2833, 11255s, open 0
+  543 of 2833, 11315s, open 0
+  648 of 2833, 11403s, open 0
+  684 of 2833, 11527s, open 0
+  714 of 2833, 11591s, open 0
+  750 of 2833, 11652s, open 0
+  759 of 2833, 11738s, open 0
+  807 of 2833, 11799s, open 0
+  872 of 2833, 11884s, open 0
+  875 of 2833, 12191s, open 0
+  928 of 2833, 12486s, open 0
+  957 of 2833, 12588s, open 0
+  991 of 2833, 12688s, open 0
+  1037 of 2833, 12749s, open 0
+  1065 of 2833, 12810s, open 0
+  1153 of 2833, 12870s, open 0
+  1199 of 2833, 13462s, open 0
+  1247 of 2833, 13524s, open 0
+  1313 of 2833, 13584s, open 0
+  1325 of 2833, 13951s, open 0
+  1362 of 2833, 14111s, open 0
+  1392 of 2833, 14354s, open 0
+  1444 of 2833, 14424s, open 0
+  1528 of 2833, 14499s, open 0
+  1564 of 2833, 14614s, open 0
+  1666 of 2833, 14681s, open 0
+  1725 of 2833, 14742s, open 0
+  1798 of 2833, 14805s, open 0
+  1840 of 2833, 14869s, open 0
+  1887 of 2833, 14929s, open 0
+  1976 of 2833, 15165s, open 0
+CUT SHORT 0.26463513150712215
+  1976 of 2833, 19080s, open 0
+END INCOMPLETE: 1975 of 2833 grid boxes, visits 897634, leaves 449799, open 0, cut short 1, deepest 134, 19080s; complete below 0.26463513150712215

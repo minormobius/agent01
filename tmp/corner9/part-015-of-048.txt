@@ -1,0 +1,16 @@
+source 9a5d1e29aca1286b rule b038cac2cce5e51a
+S 0.25 margin 0.005: 132665 boxes of the grid, 2748 in [0.3125,0.333333)
+  153 of 2748, 68s, open 0
+  185 of 2748, 156s, open 0
+  225 of 2748, 946s, open 0
+  262 of 2748, 1009s, open 0
+  329 of 2748, 1112s, open 0
+  385 of 2748, 1172s, open 0
+  469 of 2748, 1236s, open 0
+  538 of 2748, 1297s, open 0
+  554 of 2748, 1374s, open 0
+  627 of 2748, 1460s, open 0
+  651 of 2748, 1525s, open 0
+CUT SHORT 0.31812836221510465
+  750 of 2748, 19080s, open 0
+END INCOMPLETE: 749 of 2748 grid boxes, visits 660987, leaves 330863, open 0, cut short 1, deepest 98, 19080s; complete below 0.31812836221510465

@@ -1,0 +1,18 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 8 48 318 seven/lab/sheets/corner_box.rule corner9
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+17407 angles, 17407 rectangles, 1401 corners (87 relations, 7612 folds known to 1e-3), 0 bad
+GEOMETRY OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.657 1.908 2.905 5.029
+S 0.25 margin 0.005: 132665 boxes of the grid, 2780 in [0.166667,0.1875)
+  31 of 2780, 60s, open 0
+  51 of 2780, 6706s, open 0
+  116 of 2780, 8494s, open 0
+  172 of 2780, 8554s, open 0
+  328 of 2780, 8632s, open 0
+  365 of 2780, 8722s, open 0
+CUT SHORT 0.16955500884316455
+  367 of 2780, 19080s, open 0
+END INCOMPLETE: 366 of 2780 grid boxes, visits 5685514, leaves 2842923, open 0, cut short 1, deepest 133, 19080s; complete below 0.16955500884316455

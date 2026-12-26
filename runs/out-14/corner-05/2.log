@@ -1,0 +1,4 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 29 48 318 seven/lab/sheets/corner_box.rule corner9
+12246 angles, 12246 rectangles, 979 corners (70 relations, 5299 folds known to 1e-3), 0 bad
+GEOMETRY BAD
+the angle bounds fail on this machine
