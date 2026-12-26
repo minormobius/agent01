@@ -70,3 +70,65 @@ Apply the same argument there at $s=1$. The edge term is antisymmetric and bound
 ## Limits of the argument
 
 The two trapping passes use a uniform fold gap. With near-shut folds the necessary trapping statement remains to be obtained. With an unbounded shared quotient, closeness on a graph ball need not extend to all prefixes of all words. The reindexing above then lacks its summability argument. These two issues are still open. The proof also gives no effective numerical value of $\epsilon$.
+
+## A quantitative version on finite balls · 26 December 2026
+
+**New claim for review.** Under the same fold gap there exist $C,\epsilon>0$ such that for any two absolute limiting placements and any integer $R\ge 0$,
+$$
+ \max_{v\in B_R(o)}|Y_v-Z_v|\le\epsilon
+ \quad\Longrightarrow\quad
+ |Y_o-Z_o|\le C(R+1)^{3/s}(1+10^{-4})^{-R/s},
+ \qquad s=0.262 .
+$$
+The ball is in graph distance. No condition on shared symmetries is imposed. In particular for a small nonzero root difference $h$ some vertex within $O(1+\log(1/h))$ has difference greater than $\epsilon$. The constants depend on the sheet. The exponent here is chosen to use the explicit margin in Paper 11, Theorem 2.
+
+### Expansion of mass on ordered pairs
+
+Labels are distinct **absolute** ordered pairs $x=(U,V)$ of limiting placements in one realization, with changes of marking acting on the right. Use $D_i=V_i-U_i$, $R_i=|D_i|$ and $w_i=R_i^s$. Let $S$ be a countable set of labels closed under all seven rotations at the root. Write $S^+$ for the union of all changes of marking by distance at most one, including every rotation at each new root. Write $W(S)=\sum_{x\in S}w_o(x)$. The set convention counts a repeated label just once.
+
+Suppose each pair in $S$ is close on the radius-two ball and ordered there. More precisely, it can be approximated on that ball by pairs of actual flags in the same forward order in every incident face at distance at most one from the root, with equality of the limiting positions allowed. Then for sufficiently small uniform closeness and $0<W(S)\le W(S^+)<\infty$,
+$$
+ W(S^+)\ge(1+10^{-4})W(S).
+$$
+
+To prove this, suppose the closeness tends to zero in examples with ratio at most $1+10^{-4}$. Let $c$ cyclically change the standard oriented triangle. Form $F=S\cup Sc\cup Sc^2\subset S^+$. At each label in $F$, use the three bits indicating membership in $S$ at the three cyclic markings. Let $\sigma$ be the sum of the three $w_i$. Give the label mass $\sigma/W(S)$, omitting $\sigma=0$. Keep the three full stars of $U$, centered at the marked root, the three vectors $D_i/\sigma^{1/s}$ and the bits. These data belong to a fixed compact set. Total mass is $3W(F)/W(S)$ by cyclic permutation, between $3$ and $3.0003$. Pass to a weak limit $\mu$. It is cyclically invariant. Below, $D_i,R_i,w_i$ in integrals refer to the normalized vectors, so $\sum_i w_i=1$. If $I_i$ denotes the membership bit,
+$$
+ \int I_o w_o\,d\mu=1,\qquad
+ \int (1-I_o)w_o\,d\mu\le 10^{-4}.
+$$
+
+On the support of this limit we have a unit face and infinitesimal velocities. Subtract the squared bar equations using the midpoint of the two edge vectors and take the limit. Each nonzero velocity supports its whole star by the order conclusion of Paper 8. Indeed we may approximate any pair along a convergent sequence by actual ordered flags with error little-oh of its normalization length. All three stars lie in the original radius-two ball. The fold gap persists. We can therefore evaluate the corner terms $H_i$ of Paper 11, Section 8, with the polar choices of Paper 8. These are bounded Borel functions on the limit. By cyclic invariance and the positive margin of Theorem 2,
+$$
+ \int H_o\,d\mu=\tfrac13\int G_s\,d\mu>0.001 .
+$$
+
+Here are details of cancellation on the part with $I_o=1$. They matter because the normalizing length uses the marked face, which can change under root rotation. First, weight by $I_o w_o$ and retain the rooted star and its unit velocity. This projection is invariant under the seven rotations. Before passage to the limit its weights are exactly the original $w_o/W(S)$ over $S$. Applying a bounded continuous test after projection and multiplying by $I_o w_o$ gives a continuous test even at zero speed, by extending the product by zero. Hence the invariance holds in the limit as an identity of measures, also for Borel tests. The full longitude sum is $2\pi$, so the integrated longitude term with its subtraction of $2\pi/7$ is zero.
+
+For the inclinations use a second projection for the directed ray $oj$ of the marked face. Weight by $I_o(w_o+w_j)$, keep both stars, the directed ray and both bits, and divide the two vectors by $(w_o+w_j)^{1/s}$. Again zero total weight permits the continuous extension for bounded continuous tests. Before taking limits this gives precisely the original weights $(w_o+w_j)/W(S)$ over $S$. The projections obtained by using the first and the second ray coincide upon identifying the same directed ray in the two neighboring faces. This follows by rotating the root marking one step, preserving membership at the other end by rotation closure. On the part where both bits are one, the projection is also invariant under exchanging endpoints and recentering, by the half-turn about the edge midpoint. Each change used here is a bijection of the indicated labels irrespective of stabilizers.
+
+In these projections the weighted inclination contributions are recovered by homogeneity of degree $s$. The inclinations on the two sides add to the signed fold, including at poles. Thus, taking $j$ to be the first neighbor in the cyclic marking,
+$$
+ \int I_o H_o\,d\mu=-\int I_o\theta_{oj}K_{oj}\,d\mu.
+$$
+The part with $I_j=1$ cancels by antisymmetry. The absolute contribution of the remainder is bounded by
+$$
+ 0.974\pi\int (1-I_j)w_j\,d\mu\le 0.974\pi\,10^{-4}
+$$
+by cyclic invariance. Finally $|H_o|\le 2\pi w_o$ since the longitude term costs at most $\pi w_o$ and each of the two inclinations costs at most $0.974(\pi/2)w_o$. We get $\int H_o\,d\mu\le 3\pi\,10^{-4}<0.001$, a contradiction. This establishes expansion without taking a limit of any angle at a pole.
+
+### From one patch to a bounded set of splits
+
+First take actual flags with different root positions, sufficiently close throughout $B_R$. For $R\ge 4$ order them in a common tiny hull as above. Use **all** complementary intervals in the scalar interval between the flags, taking the two prescribed traces at each. Call the resulting set of pairs, with root rotations included, $S_0$. The closed scalar set has length zero. Indeed its separated samples have size $O(t^{-b})$ at spacing $t$, by the scalar upper bound, approximation by actual positions and Paper 11, for any fixed $d<b<s$. Hence the complementary lengths sum to the whole scalar difference. Different intervals here give different pairs before rotation since their endpoint root positions determine the scalars. The scalar inequalities and concavity give
+$$
+ W(S_0)\ge (a/7)^s |Y_o-Z_o|^s.
+$$
+
+Let $S_j$ contain all changes of these pairs through graph distance at most $j$, always with all root rotations. Thus $S_{j+1}=S_j^+$. The two trapping passes above work simultaneously for these splits up to distance $R-2$. Use geodesics with root rotations and cyclic face steps, so intermediate stars never leave the original ball. First fix the desired accuracy for the inverse pass within the face buffer. Then choose the first pass accuracy so that twice it is below the inverse trapping tolerance, the cover Lebesgue number and the expansion tolerance. Finally choose the initial closeness to allow that first pass. All choices are independent of the word length. The original outside flags enclose each pair of tails from the start, so the same forward order holds on each incident face needed at the next step. In particular $S_j$ satisfies the radius-two hypothesis for $j\le R-3$. For every label reached with different root images, inverse trapping identifies the traces as a split in some target hull. Keep zero-root labels as well, since a neighbor can have positive weight.
+
+In any spatial unit ball of first roots, the sum of $w_o$ over distinct positive labels reached this way is bounded uniformly. In each of boundedly many hulls the left endpoints of complementary intervals of length at least $t$ are $t$-separated in scalar coordinate, so again there are $O(t^{-b})$ of them. Each split of length at most $2t$ has weight at most $(2t/a)^s$. Sum over dyadic scales using $b<s$. Every first root lies within $j+O(1)$ of the original spatial root by the bar lengths and the bounded source hull. Consequently
+$$
+ (1+10^{-4})^{R-2} W(S_0)\le W(S_{R-2})\le C_1(R+1)^3 .
+$$
+Combining the inequalities proves the claimed estimate for actual flags. Allow a factor of two in the initial tolerance and approximate both limiting placements on the finite ball to conclude. Equal roots are immediate and bounded small radii are covered by increasing $C$.
+
+This still leaves the possibility of exceptional pairs whose root gaps shrink very rapidly as the comparison radius grows. It also uses the uniform fold gap twice in trapping and in the limiting angular argument. It gives no quantitative lower bound for the missing fold gap in a general injective sheet.

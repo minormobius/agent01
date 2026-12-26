@@ -36,7 +36,9 @@ def make(P, Z, plan, normals):
             return v
 
         inner = [value(a, Q) for a in zip(*P)]
-        y = [inner[i : i + 3] for i in range(0, len(inner), 3)] + [None] * 532
+        y = [inner[i : i + 3] for i in range(0, len(inner), 3)] + [(0, 0, 0)] * (
+            len(Z[0]) - 85
+        )
         for i, b in plan:
             z = [value(a, 16 * B) for a in zip(*(p[i] for p in Z))]
             m = [tuple(x * G // B for x in row) for row in normals[i]]
@@ -123,8 +125,8 @@ def lower(rows):
 midpoints = [sample(k, 16) for k in range(-15, 16, 2)]
 
 
-def verify(C, Y, Z, normals, plan):
-    assert max(map(speed, C)) < 17 * R // 100
+def verify(C, Y, Z, normals, plan, *, speed_limit=17, error_limit=10**12):
+    assert max(map(speed, C)) < speed_limit * R // 100
     for k, y in zip(knots, Y):
         H = sample(k, 3)
         for p, q in zip(C, y, strict=True):
@@ -133,7 +135,7 @@ def verify(C, Y, Z, normals, plan):
                 * 10**22
                 < (R * B * 3 ** (N - 1)) ** 2
             )
-    error = [R // 10**13] * 85 + [0] * 532
+    error = [R // 10**13] * 85 + [0] * (len(C) - 85)
     for i, b in plan:
         rows = [
             [[x - y for x, y in zip(a, t, strict=True)] for a, t in zip(C[i], C[j])]
@@ -162,7 +164,7 @@ def verify(C, Y, Z, normals, plan):
             rows.append([[x * R // B] + [0] * (N - 1) for x in normal])
         lo = lower(rows)
         error[i] = 11 * R * (isqrt(norm2(errors)) + 1) // (10 * lo) + 1
-        assert error[i] < 10**12, (i, error[i])
+        assert error[i] < error_limit, (i, error[i])
     return max(error)
 
 
@@ -178,10 +180,16 @@ def check():
     Y, Z, normals = data(plan)
     nine = read("nine")
     ref = None
+    from shutter import lock
+
     for k, r in enumerate(nine["paths"]):
         P = polynomial(nine, r, set(range(85)) & active | set(r["moves"]))
         C = make(P, Z, plan, normals)
         error = verify(C, Y, Z, normals, plan)
+        print(
+            "Edge 536-329 blocked within 0.0001, maximum denominator",
+            lock(C, t, R, sample, evaluate),
+        )
         if ref is None:
             ref = C
         dist = difference(C, ref)

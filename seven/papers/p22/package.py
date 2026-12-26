@@ -31,6 +31,13 @@ sources = [
         "fourth.py",
         "collar.py",
         "carry.py",
+        "shutter.py",
+        "rim.py",
+        "remaining.py",
+        "tube.py",
+        "bridges.json",
+        "rim.json",
+
         "collar.json",
         "rings.json",
         "radii.json",

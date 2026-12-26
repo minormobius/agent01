@@ -160,13 +160,56 @@ Order -1 quiet at depth 4 34
 Sites checked against Theorem 4 6
 Active by ring [1, 5, 14, 22, 42]
 Active counts 1 5 14 22 66 176 462, extra fourth-ring changes 24, both orders quiet
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 1 error units of 1e-18 349344661313 reference distance below 0.0007
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 2 error units of 1e-18 349345273235 reference distance below 0.0007
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 3 error units of 1e-18 349342001261 reference distance below 0.0007
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 4 error units of 1e-18 349323944312 reference distance below 0.0007
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 5 error units of 1e-18 349362711315 reference distance below 0.0007
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 6 error units of 1e-18 349336257900 reference distance below 0.0007
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 7 error units of 1e-18 349327742560 reference distance below 0.0007
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 8 error units of 1e-18 349304939782 reference distance below 0.0007
+Edge 536-329 blocked within 0.0001, maximum denominator 4096
 Ring five, path 9 error units of 1e-18 349398305201 reference distance below 0.0007
 64 separated midpoints, nine lifts, separation above 0.003
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Order 1 quiet at depth 4 34
+Order -1 quiet at depth 4 34
+Sites checked against Theorem 4 6
+Active by ring [1, 5, 14, 22, 42]
+Active counts 1 5 14 22 66 176 462, extra fourth-ring changes 24, both orders quiet
+Depth 11
+Exhausted unit centers on ring 4 by anchor count [48, 0, 18]
+Exhausted unit centers on ring 5 by anchor count [158, 0, 18]
+385 shared children, 185 changing, 200 quiet. 419 private children, 1421 vertices, 1923 faces
+22 disjoint repair sets on ring six, 49 vertices
+star checks 22 [233, 254, 312, 313]
+Speed upper units of 1e-18 655456098916507593
+Shared children, path 1 error units of 1e-18 16754151959863
+Speed upper units of 1e-18 655455319373878139
+Shared children, path 2 error units of 1e-18 16754184087248
+Speed upper units of 1e-18 655460413739456392
+Shared children, path 3 error units of 1e-18 16754010042808
+Speed upper units of 1e-18 655490980701777404
+Shared children, path 4 error units of 1e-18 16753042051924
+Speed upper units of 1e-18 655422911817107338
+Shared children, path 5 error units of 1e-18 16755116543848
+Speed upper units of 1e-18 655471620631838090
+Shared children, path 6 error units of 1e-18 16753703915006
+Speed upper units of 1e-18 655485069082587612
+Shared children, path 7 error units of 1e-18 16753261447798
+Speed upper units of 1e-18 655523172584456949
+Shared children, path 8 error units of 1e-18 16752043587633
+Speed upper units of 1e-18 655356984239401034
+Shared children, path 9 error units of 1e-18 16757036028566
+Gap above 0.002, adaptive tests 56695 maximum dyadic denominator 2048

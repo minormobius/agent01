@@ -1,4 +1,5 @@
 import {extend} from './rings.js'
+let rim=false,rimData,layer='private'
 let five=false,rings,depth=5
 import {patternScene} from './paths.js'
 import {draw} from './surface.js'
@@ -31,6 +32,14 @@ function paint(coarse=false){
  if(all)for(let i=0;i<ids.length;i++)point(i,five?2:3.5)
  if(five){
   for(const i of scene.added)point(i,4)
+  if(rim&&layer!=='refit'&&rimData.holes[id]){
+   const [,a,b]=rimData.holes[id]
+   ctx.save();ctx.beginPath()
+   ctx.moveTo(...projection[a].slice(0,2));ctx.lineTo(...projection[b].slice(0,2))
+   ctx.strokeStyle='white';ctx.lineWidth=4;ctx.stroke()
+   ctx.strokeStyle='#a13508';ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.stroke();ctx.restore()
+   point(a,4);point(b,4)
+  }
  }else{
  for(const i of fixed)point(i,nine?3.1:4.6)
  if(nine)for(const i of scene.returning)point(i,variants.includes(i)?6.3:4.2)
@@ -56,6 +65,13 @@ function show(k){
  const atMark=four&&k%40===0
  $('percent').textContent=atMark?'Pose '+'ABCD'[k/40]:+(100*k/(poses.length-1)).toFixed(1)+'%'
  if(!five)$('back').textContent=(43-fixed.size)+(atMark?' home':' return')
+ const chord=$('chord')
+ chord.hidden=!(rim&&layer!=='refit'&&rimData.holes[id])
+ if(!chord.hidden){
+  const [,a,b]=rimData.holes[id]
+  const length=Math.hypot(...poses[k][a].map((x,i)=>x-poses[k][b][i]))
+  chord.textContent=ids[a]+' to '+ids[b]+' · '+length.toFixed(5)+' (limit √3 ≈ 1.73205)'
+ }
  $('scrub').value=k
  $('value').textContent=num(distances[k])
  $('dot').setAttribute('cx',xx(k));$('dot').setAttribute('cy',yy(k))
@@ -83,10 +99,17 @@ function track(i){
   ' changes position at every mark. It moves '+num(distances[120])+' units from A to D.'
  ][kind(i)]
  if(five){
-  const layer=i>=232?5:i>=85?4:i>=29?3:i>=8?2:i?1:0
-  $('explain').textContent=s+' · Ring '+layer+'. '+(active.has(i)?
-   (scene.added.has(i)?'One of the 24 extra sites forced to change on ring four. ':'It changes at every mark. ')+'From A to D it moves '+num(distances[120])+' units.':
+  const level=i>=617?6:i>=232?5:i>=85?4:i>=29?3:i>=8?2:i?1:0
+  $('explain').textContent=s+' · Ring '+level+'. '+(active.has(i)?
+   (!rim&&scene.added.has(i)?'One of the 24 extra sites forced to change on ring four. ':'It changes at every mark. ')+'From A to D it moves '+num(distances[120])+' units.':
    (fixed.has(i)?'Pinned for the whole path.':'Its position agrees at A, B, C and D. The graph shows its motion between marks to display precision.'))
+  if(rim&&rimData.holes[i]){
+   const [j,,,wide]=rimData.holes[i]
+   $('explain').textContent=s+' needs R'+j+' to close its fan. '+(wide?
+    'At all four marks the shared children are too far apart.':
+    'At all four marks both possible positions give crossings.')+(layer==='refit'?' Add the shared sites to see the chord.':'')
+  }else if(rim&&rimData.refit.includes(i))$('explain').textContent+=' One of the 20 refitted sites.'
+  else if(!rim&&depth===5&&(i===329||i===536))$('explain').textContent+=' Edge R536–R329 blocks every new triangle on this fit.'
  }else if(nine){
   for(const el of $('six').children)el.setAttribute('aria-pressed',Number(el.dataset.i)===id)
   if(variants.includes(i)){
@@ -106,12 +129,15 @@ function stop(){
 }
 function load(name,retain=false){
  stop()
- five=name==='five';nine=five||name==='nine';four=nine||name==='four';small=name==='short';triple=name==='triple'
+ rim=name==='rim';five=rim||name==='five';nine=five||name==='nine';four=nine||name==='four';small=name==='short';triple=name==='triple'
  if(!retain){view=resetView();frame=0}
  const base=nine?patternScene(paths,pattern):scenes[four?3:triple?2:+small]
- const s=scene=five?extend(base,rings,depth):base
- $('five').setAttribute('aria-pressed',five)
- $('depth').hidden=!nine
+ const s=scene=five?extend(base,rim?rimData:rings,rim?layer:depth):base
+ $('rim').setAttribute('aria-pressed',rim)
+ $('five').setAttribute('aria-pressed',five&&!rim)
+ $('depth').hidden=!nine||rim
+ $('layers').hidden=!rim
+ for(const b of document.querySelectorAll('[data-layer]'))b.setAttribute('aria-pressed',b.dataset.layer===layer)
  $('innerPaths').hidden=five
  for(const b of document.querySelectorAll('[data-depth]'))b.setAttribute('aria-pressed',Number(b.dataset.depth)===(five?depth:3))
  $('counts').textContent=s.ids.length+' vertices · '+s.T.length+' faces'
@@ -131,7 +157,7 @@ function load(name,retain=false){
   }
  }
  $('metric').textContent=triple||four?'Distance from pose A':'Distance from start'
- $('title').textContent=five?(depth===5?'Five':'Four')+' rings in motion':nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
+ $('title').textContent=rim?'Ring six in progress':five?(depth===5?'Five':'Four')+' rings in motion':nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
  $('triple').setAttribute('aria-pressed',triple)
  $('four').setAttribute('aria-pressed',four&&!nine)
  $('visits').hidden=!four
@@ -151,12 +177,12 @@ function load(name,retain=false){
   colors:s.T.map(t=>five&&t.some(i=>s.added.has(i))?[251,158,64]:t.filter(i=>active.has(i)).length>=2?[59,181,169]:five||t.some(i=>fixed.has(i))?[134,164,221]:[248,160,71])}
  $('wide').setAttribute('aria-pressed',!small&&!triple&&!four);$('short').setAttribute('aria-pressed',small)
  $('pinned').textContent=fixed.size+' fixed';$('back').textContent=(43-fixed.size)+' return'
- const far=five?(depth===5?307:39):triple?68:small||four?39:9
- const example=five?113:nine?25:four?67:60
+ const far=rim?329:five?(depth===5?307:39):triple?68:small||four?39:9
+ const example=rim?233:five?113:nine?25:four?67:60
  $('returner').dataset.v=example;$('returner').textContent=ids[example]
  $('far').dataset.v=far;$('far').textContent=ids[far]
  select.replaceChildren()
- const groups=five?['Agree at marks','Added on ring four','Other changes']:['Fixed','Move and return','Displaced']
+ const groups=rim?['Other sites agreeing at marks','Blocked fans','Other changes']:five?['Agree at marks','Added on ring four','Other changes']:['Fixed','Move and return','Displaced']
  for(const [k,title] of groups.entries()){
   const group=document.createElement('optgroup');group.label=title
   const list=ids.map((_,i)=>i).filter(i=>kind(i)===k).sort((a,b)=>ids[a].localeCompare(ids[b],'en',{numeric:true}))
@@ -164,16 +190,25 @@ function load(name,retain=false){
   select.append(group)
  }
  $('context').textContent=nine?'At least 14 quiet sites must move when all 42 selected sites move and the seven original pins hold. Each path achieves this minimum. They share 11 returning sites, including 131 and 216. The remaining three are the only choices. All nine paths keep clearance above 0.010. The Four visits tab shows a different, larger motion.':four?'Seven sites stay pinned. The other 36 quiet sites move between marks. Try R67 to see a return or R39 to see the largest A to D displacement. The 42 selected sites differ at every pair of marks. The proof guarantees clearance above 0.007 for the entire sweep.':triple?'The 42 other vertices change position in each comparison. Each disk has clearance above 0.036. Section 7 proves that a separate limiting fit allows at most three nearby configurations of its 34-site core for any fixed set of quiet positions.':small?'Here 29 vertices stay fixed. At these endpoints, moving all 42 selected sites while holding the seven original pins requires at least 14 others to move. All 14 return.':'On this disk seven vertices stay fixed and 36 move and return. Both disks keep more than 0.03 units of clearance. The five rules describe which vertices change position between endpoints.'
- if(five){
+ if(rim){
+  const blockedChanges=rimData.extra.filter(i=>active.has(i)).length
+  $('pinned').textContent=(ids.length-active.size-22+blockedChanges)+' agree'
+  $('back').textContent='22 blocked'
+  $('changes').textContent=(active.size-blockedChanges)+' change'
+  $('claim').textContent=active.size+' sites change between marks. '+(ids.length-active.size)+' agree.'
+  $('context').textContent='Moving 20 sites opens the rim for 385 shared children. Adding 419 private children completes 272 of 385 fans. All nine paths keep the seven pins and separation above 0.002. With these five rings fixed, at least 22 new positions must change to finish.'
+  document.querySelector('.note a').href='../papers/p22/paper.html#s15'
+  document.querySelector('.fine').textContent='Orange marks the 22 blocked fans in the partial ring. Select R233 for the length test or R329 for a crossing. The dashed chord is a measurement, not an edge of the sheet.'
+ }else if(five){
   $('pinned').textContent=(ids.length-active.size)+' agree'
   $('back').textContent='24 added'
   $('claim').textContent=active.size+' vertices change at every mark. The other '+(ids.length-active.size)+' agree.'
-  $('context').textContent='Every child of a changing parent now changes too. The old rules missed the 24 orange sites on ring four. All nine paths reach the same four poses with separation above 0.003. Keeping all five rings would force 462 sites to change on ring six. That ring remains open.'
+  $('context').textContent='Every child of a changing parent now changes too. The old rules missed the 24 orange sites on ring four. All nine paths reach the same four poses with separation above 0.003. Keeping all five rings would force 462 sites to change on ring six. Edge R536–R329 blocks every new triangle. Ring six shows the refit.'
   document.querySelector('.note a').href='../papers/p22/paper.html#s12'
   document.querySelector('.fine').textContent='Orange marks the 24 added changes. Blue sites agree at A, B, C and D. Select a ring or path to compare the same moment.'
  }
  for(const b of buttons)b.className=+b.dataset.v===0?'':['pin','return','move'][kind(+b.dataset.v)]
- track(retain&&id<ids.length?id:five?113:nine?59:small?60:far)
+ track(retain&&id<ids.length?id:rim?233:five?113:nine?59:small?60:far)
 }
 function advance(t){
  if(!raf)return
@@ -184,7 +219,7 @@ function advance(t){
  }
  if(raf)raf=requestAnimationFrame(advance)
 }
-const modes=['five','nine','four','wide','short','triple']
+const modes=['rim','five','nine','four','wide','short','triple']
 function jump(){
  const preset=location.hash.slice(1)
  if(modes.includes(preset)){
@@ -225,12 +260,12 @@ function radiusPanel(data){
  examples.value='nine';fill()
 }
 function init(data){
- scenes=data;rings=scenes[6];paths=scenes[4];radiusPanel(scenes[5])
+ scenes=data;rimData=scenes[7];rings=scenes[6];paths=scenes[4];radiusPanel(scenes[5])
  paths.paths.forEach((r,j)=>{
   const b=document.createElement('button')
   b.textContent=j+1;b.dataset.index=j
   b.setAttribute('aria-label','Path '+(j+1)+' with '+r.extra.map(i=>paths.ids[i]).join(', '))
-  b.onclick=()=>{pattern=j;load(five?'five':'nine',true)}
+  b.onclick=()=>{pattern=j;load(rim?'rim':five?'five':'nine',true)}
   $('pathButtons').append(b)
  })
  for(const i of variants){
@@ -239,7 +274,10 @@ function init(data){
  }
  $('status').hidden=true
  const preset=location.hash.slice(1)
- load(modes.includes(preset)?preset:'five')
+ load(modes.includes(preset)?preset:'rim')
+ for(const b of document.querySelectorAll('[data-layer]'))b.onclick=()=>{
+  if(layer!==b.dataset.layer){layer=b.dataset.layer;load('rim',true)}
+ }
  for(const b of document.querySelectorAll('[data-depth]'))b.onclick=()=>{
   const d=Number(b.dataset.depth)
   depth=d===3?5:d
@@ -293,6 +331,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns','radii','rings'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings])=>init([...tracks,poses,sweep,patterns,radii,rings])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim])=>init([...tracks,poses,sweep,patterns,radii,rings,rim])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })

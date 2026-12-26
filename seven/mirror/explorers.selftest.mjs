@@ -138,3 +138,51 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Five rings, 1,089 frames, 847 faces, 284 changes at every pair of marks.')
+
+const rim=JSON.parse(read('rim.json'))
+const sourceRim=new URL('../papers/p22/rim.json',root)
+if(existsSync(sourceRim))assert.equal(read('rim.json'),read(sourceRim))
+const partial=extend(reference,rim,'private')
+const shared=extend(reference,rim,'shared')
+const refit=extend(reference,rim,'refit')
+assert.equal(partial.ids.length,1421)
+assert.equal(new Set(partial.ids).size,1421)
+assert.equal(partial.T.length,1923)
+assert.equal(partial.active.length,665)
+assert.equal(partial.added.size,22)
+assert.equal(rim.refit.length,20)
+assert.equal(shared.ids.length,1002)
+assert.equal(refit.ids.length,617)
+for(const i of rim.extra)assert.ok(!partial.ids.includes('R'+rim.holes[i][0]))
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k)
+ const {P,T,active}=k?extend(src,rim,'private'):partial
+ const changedSet=new Set(active)
+ for(const [j,frame] of P.entries()){
+  assert.deepEqual(frame.slice(0,85),src.P[j])
+  if(!k){
+   assert.deepEqual(frame.slice(0,1002),shared.P[j])
+   assert.deepEqual(frame.slice(0,617),refit.P[j])
+  }
+  if(j%40===0){
+   assert.deepEqual(frame,partial.P[j])
+   let tooWide=0
+   for(const i of rim.extra){
+    const [,a,b,wide]=rim.holes[i]
+    assert.equal(norm(difference(frame[a],frame[b]))>Math.sqrt(3),wide)
+    if(wide)tooWide++
+   }
+   assert.equal(tooWide,4)
+   for(let m=0;m<j;m+=40){
+    for(const [i,p] of frame.entries()){
+     if(changedSet.has(i))assert.ok(norm(difference(p,P[m][i]))>.0001)
+     else assert.deepEqual(p,P[m][i])
+    }
+   }
+  }
+  for(const [a,b,c] of T)for(const [v,w] of [[a,b],[b,c],[c,a]]){
+   assert.ok(Math.abs(norm(difference(frame[v],frame[w]))-1)<1e-10)
+  }
+ }
+}
+console.log('Partial ring six, 1,089 frames, 1,923 faces, 22 blocked fans at four marks.')
