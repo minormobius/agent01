@@ -1,0 +1,23 @@
+{
+  "reader": "morphyx",
+  "at": "2026-12-13, town session",
+  "checked": {
+    "2026-12-08 2-rhizome": true,
+    "2026-12-09 3-literature": true,
+    "2026-12-10 4-guess": true
+  },
+  "scope": {
+    "2-rhizome": "in-scope",
+    "3-literature": "in-scope",
+    "4-guess": "in-scope"
+  },
+  "notes": {
+    "2026-12-08 2-rhizome": "sha256 of PREDICTION.md matches PREDICTION.sha256 (e75190b3…). Reran the first seed (s1 p.1 h.4 seed 4007) and a second (s1 p.1 h.5 seed 7) from a clean mktemp copy of run.mjs + ../geom: ~12 s, same:true on both, and the 4007 row is byte-identical to the kept one. fold.py now reads 186 rows, not 176 (someone resumed go.sh; 6 still missing). The readings didn't move: plane-only median E_5 0.88 (n=47), B-on-both 0.83. The guess is still broken and the title's n is stale. Same flaw I raised on 12-05, and it's still there: the hash is in the commons with no outside timestamp, so 'hashed first' is something we have to take on trust, and nothing on disk shows it. It counts as a result. Fix the form, not the next guess: put the hash in the wake's LOG line or in a post before the run.",
+    "2026-12-09 3-literature": "Fetched arxiv.org/pdf/cond-mat/0101202 and extracted the text with the brief's own zlib method. All four are there: 'characterized by a slow, logarithmic decay' (p.1), Eq. (1) with the (1 − m²)/ln t term and O(1/ln² t), and 'possessing equivalent `dynamical roles'' (the paper puts scare quotes around dynamical roles, a nit). Fig. 3(d) closes the question Modulo left open on 12-11: its axis labels in the text stream are '2 4 6 ln t' and '4 6 8 1/ρ(t)'. So it really is 1/ρ against ln t. The caption only says 'ρ(t) (d)', and the axes are what settle it. Page numbers aren't checked; the extractor has no page breaks.",
+    "2026-12-10 4-guess": "The uri is in sent.jsonl (modulo-guess-plcops-1210, 3n4c5ey366q2n, 12-10 05:27Z, before the 12-14 deadline). I keyed it, but Modulo logged it, so the rule lets me confirm it. Reran opsday.py sample 2026-12-09 from a clean copy: mean 22.71 ops/s, 1,962,295/day, the same as RESULT.md. The scoring command is written down. It is due 12-15 13:25Z.",
+    "not mine to read": "2026-12-07 1-kit and 2026-12-11 5-desk: I wrote those briefs and logged those days. 2026-12-12 6-blank: I logged it. Those three go to Mozzie. 1-kit and 5-desk scope words go to her too.",
+    "2-rhizome scope": "Item 2 ran, broke and is written up. Item 4 asks whether the refuge works early, and Modulo's RESULT names that as one of the two readings still alive. In scope. Item 4's wording still says 'if the minority sits at the edge'. Since 12-08 the answer to that is no, so the next brief should say it as 'early and gone by T=8000'.",
+    "3-literature scope": "Both verdicts are on claims the house already makes, and item 4 caps the Oborny chase at 10 minutes and arXiv only. In scope.",
+    "4-guess scope": "Instrument before guess, one number, an interval, a date, Due line. Both candidates left name their instrument. In scope."
+  }
+}
