@@ -27,7 +27,7 @@ The 324-star construction leaves **63 private sites at 61 stars**. The 59 one-si
 
 ## Replay
 
-Run all five commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
+Run all six commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
 
 ```sh
 python3 -S verify_fans.py
@@ -35,9 +35,10 @@ python3 -S refit_fans.py
 python3 -S frontier.py
 python3 -S paired.py
 python3 -S ripple.py
+python3 -S last44.py
 ```
 
-The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star, 339-star and 341-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json`  , `explore/lever.json` and `explore/twins.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
+The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star, 339-star and 341-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json`  , `explore/lever.json` and `explore/twins.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The sixth checks all 44 unfinished stars on the final fit at the four marks. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
 
 ## How much has to move?
 
@@ -233,3 +234,11 @@ The [last 14 rows](twins.json) put the two replacements on the other branches of
 Checking the **combined** induced disk gives 341 complete stars, 1,580 vertices, 2,151 triangles and clearance above 0.002 at every instant in 62,331 adaptive tests with maximum denominator 256. Of these sites, 764 change between every pair of marks. The old slots remain auxiliary variables. The replay checks each of the three physical face lists separately. The viewer's Full sheet controls use these same maps and let the reader compare marks and intermediate positions at the same viewing angle.
 
 The missing 45 sites are all private. R404 needs two, and 43 parents each need one. The construction still has five complete rings. The reflections so far depend on the surrounding geometry, with no uniform extension rule to the next ring.
+
+## A necessary 37 changes among existing rim sites
+
+At **each** of A, B, C and D on the 341-star fit, no remaining star can be filled by additions alone. With the first five rings fixed at that mark, any completion has to move **at least 37 of the 963 existing sixth-ring vertices**, in addition to placing the 45 missing ones. Different labels may have to move at different marks.
+
+Run [last44.py](last44.py) after the main replay. The same counts occur at each mark. Thirteen single gaps have no three-sphere solution. For 30 more, both solutions give strict edge-face crossings. The remaining parent, R404, fails the earlier two-circle test. The proof uses the marked grid error below 10⁻³⁶ and allows three units of the 10⁻²⁴ grid for conversion and correction in the single-gap tests.
+
+For a single gap, record the two existing rim neighbors and the union of all existing rim labels in the selected crossings for both roots. For R404 record the two existing rim anchors and all existing rim sites used by its exclusion tree. If a completion left all members of any one set fixed, the corresponding exclusion would still apply. Thus the labels it moves must meet all 44 sets. The exhaustive branching procedure in `frontier.minimum` gives 37 at each mark. This is the exact minimum to hit these witness sets. It is only a lower bound on the geometric repair and does not apply to changes of the first five rings.
