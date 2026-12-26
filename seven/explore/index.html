@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="wave" aria-pressed="true">Wave</button>
+  <button id="mix" aria-pressed="true">Patches</button>
+  <button id="wave" aria-pressed="false">Wave</button>
   <button id="regrown" aria-pressed="false">Earlier fits</button>
   <button id="rim" aria-pressed="false">Old rim</button>
   <button id="five" aria-pressed="false">Five rings</button>
@@ -64,6 +65,16 @@
   <p id="status" role="status">Loading the sheet…</p>
  </div>
  <div id="wavePanel" hidden>
+  <div id="mixPanel" hidden>
+   <div id="mixActions" role="group" aria-label="Choose a combination">
+    <button id="startMix">Base 341</button><button id="shuffleMix">Shuffle</button>
+    <button id="finishMix">All 368</button><button id="mixGaps" aria-pressed="false">17 gaps</button>
+   </div>
+   <div id="patchTools">
+    <select id="patchChoice" aria-label="Choose a patch"></select>
+    <div id="patchLevels" role="group" aria-label="Choose how many stars to close"></div>
+   </div>
+  </div>
   <div id="fitSteps" hidden role="group" aria-label="Compare the three stages of refitting">
    <button data-stars="338">338 stars</button><button data-stars="339">339 stars</button><button data-stars="341">341 stars</button>
   </div>

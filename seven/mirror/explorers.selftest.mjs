@@ -397,3 +397,40 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Reflections at 422 and 555, 341 stars and 2,151 faces on all nine paths.')
+
+import {legal,changePatch,chooseSheet} from '../explore/mix.js'
+const catalogue=JSON.parse(read('catalogue.json')),mix=JSON.parse(read('mix.json'))
+const fullMix=catalogue.groups.map(g=>g.variants.length-1),none=fullMix.map(()=>0)
+assert.equal(fullMix.length,21)
+assert.equal(Object.values(catalogue.counts).reduce((a,b)=>a+b),4423680)
+const patchSheet=v=>chooseSheet(catalogue,v,mix,twins)
+assert.deepEqual(patchSheet(fullMix),mix)
+const oldMix=patchSheet(none)
+for(const key of ['keep','ids','T','holes'])assert.deepEqual(oldMix[key],twins[key])
+for(const [[i,k],[j,l]] of catalogue.conflicts){
+ const bad=none.slice()
+ bad[i]=k
+ assert.throws(()=>patchSheet(bad))
+ assert.notEqual(changePatch(catalogue,none,i,k)[j],l)
+ assert.notEqual(changePatch(catalogue,fullMix,j,l)[i],k)
+}
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k)
+ const levels=fullMix.reduce((a,m,i)=>changePatch(catalogue,a,i,(i*7+k)%(m+1)),none)
+ assert.ok(legal(catalogue,levels))
+ const composite=patchSheet(levels)
+ const stars=341+levels.reduce((s,p,i)=>s+catalogue.groups[i].gains[p].length,0)
+ assert.equal(Object.keys(composite.holes).length,385-stars)
+ const {P,T,active}=regrow(src,rim,mix)
+ const edited=regrow(src,rim,composite)
+ assert.equal(T.length,2206)
+ assert.equal(active.length,809)
+ assert.equal(Object.values(mix.holes).flat().length,17)
+ for(const [m,frame] of P.entries()){
+  assert.equal(frame.length,1608)
+  unitFaces(frame,T)
+  unitFaces(edited.P[m],edited.T)
+  assert.deepEqual(edited.P[m].slice(0,232),frame.slice(0,232))
+ }
+}
+console.log('21 patches, three conflicts, 368 stars and 2,206 faces checked on nine paths.')

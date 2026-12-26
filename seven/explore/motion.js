@@ -1,7 +1,10 @@
+import {patchPanel} from './mix.js'
+let mixer
 import {detail,signedGap,gateText,isDetail,jumps} from './wave.js'
 let wave,trace,original,lever,twins,stage=341,flipped=false,waveMode='sheet',restore=true,lastFit='paired'
 const gains=[297,328,329,294,296,433,508,536,537,538,542,553,567,598]
 function highlights(){
+ if(waveMode==='mix')return mixer.sites()
  if(waveMode==='open')return Object.keys(wave.holes).map(Number)
  if(waveMode==='trace')return [...trace.layers,...trace.remote].flat().map(v=>wave.ids.indexOf(v))
  return waveMode==='gate'?[297]:jumps[waveMode]?.face||(wave===original?gains.slice(1):wave===lever?gains:[422,555,...gains])
@@ -20,7 +23,8 @@ function waveView(){
  $('jumpPanel').hidden=!jump
  $('editCount').textContent=shown.length+' / 68'
  const q=$('waveHint')
- if(jump){
+ if(waveMode==='mix')q.textContent=mixer.hint(385-Object.keys(wave.holes).length)
+ else if(jump){
   const edge=jump.other.slice(0,2).map(i=>'R'+i).join('–')
   q.textContent=restore?'The old edge '+edge+' cuts the green face across '+jump.steps+' graph steps. Keeping that face forces an endpoint shift above '+jump.pad+' edges.':'The orange face carries the same edge '+edge+' in the new fit. It clears the green face on all nine paths.'
  }else if(waveMode==='trace'){
@@ -284,7 +288,8 @@ function track(i){
   if(fit==='wave'){
    for(const b of $('waveRoots').children)b.setAttribute('aria-pressed',+b.dataset.parent===i)
    const msg=waveMode==='gate'&&flipped?'The reflected fit keeps all 338 earlier stars. Through ring five only R495 changes. On ring six we released 17 positions and added R1280.':waveMode==='gate'?'The signed distance measures the lines through R297–R1280 and R303–R495. Zero marks contact here. The test uses only the five-ring disk and one proposed fan.':waveMode==='trace'?'Assume each of 68 sites stays within 0.0005 of its old or new position. Choosing the new position at any of the first 49 forces all 68 to use the new fit.':jumps[waveMode]?'The two faces are shown alone. The old edge deliberately mixes two fits.':missing?'R'+i+' needs '+missing.map(k=>'R'+k).join(' and ')+'.':i>=232&&i<617?'R'+i+' has all seven faces.'+((gains.includes(i)||i===422||i===555)?' This star was open in the 325-star fit.':''):'Select a fifth-ring parent to inspect its fan.'
-   $('fanStatus').textContent=msg
+   const locked=waveMode==='mix'&&Object.keys(wave.holes).length===17&&missing
+   $('fanStatus').textContent=msg+(locked?([326,450,483,562,582].includes(i)?' The two neighbors are too far apart.':' Any available unit attachment pierces the sheet.'):'')
   }else if(fit==='paired'){
    const states={286:'R286 now has all seven triangles. Eight fifth-ring positions were released to close this fan.',287:'R287 stays complete as R286 closes beside it.',327:'R327 stays complete. Its child R868 anchors the triangle that needed to move.',534:'R534 still needs R1410. Its triangle on R868 and R1409 was repositioned.',328:'R328 cannot close while these five rings stay fixed. Its proof requires a shift above 0.00150.',329:'R329 cannot close while these five rings stay fixed. Its proof requires a shift above 0.00005.'}
    $('fanStatus').textContent=edgeMode==='old'?'Restoring R1409 alone drives the pink edge from R534 through the green triangle on R105, R286 and R468. Rotate to see the crossing.':edgeMode==='new'?'The orange triangle turns away from the green one. The two faces stay separated on all nine paths.':states[i]||(missing?'R'+i+' still needs '+missing.map(k=>'R'+k).join(' and ')+'.':'Try Old edge and New edge to compare the same two triangles.')
@@ -325,17 +330,23 @@ function stop(){
 }
 function load(name,retain=false){
  stop()
+ if(name==='mix'){waveMode='mix';name='wave';restore=true;retain=false}
+ else if(name==='wave'&&!retain)waveMode='sheet'
+ const mixing=name==='wave'&&waveMode==='mix'
+ $('mix').setAttribute('aria-pressed',mixing)
+ $('mixPanel').hidden=!mixing
  if(fit!=='wave')lastFit=fit
  fit=name==='wave'?'wave':lastFit
- if(name==='wave'&&!retain){waveMode='sheet';restore=true;stage=341}
- wave=waveMode==='gate'?(flipped?lever:original):waveMode==='sheet'?({338:original,339:lever,341:twins})[stage]:waveMode==='open'?twins:original
+ if(name==='wave'&&!retain&&!mixing){waveMode='sheet';restore=true;stage=341}
+ wave=mixing?mixer.sheet():waveMode==='gate'?(flipped?lever:original):waveMode==='sheet'?({338:original,339:lever,341:twins})[stage]:waveMode==='open'?twins:original
  rebuild=name==='regrown'||name==='wave';rim=name==='rim';five=rebuild||rim||name==='five';nine=five||name==='nine';four=nine||name==='four';small=name==='short';triple=name==='triple'
  if(!retain){view=resetView();frame=0;isolated=false}
  const base=nine?patternScene(paths,pattern):scenes[four?3:triple?2:+small]
  const s=scene=rebuild?(compareFit()?extend(base,rimData,'refit'):regrow(base,rimData,fit==='wave'?wave:fit==='paired'?paired:grown)):five?extend(base,rim?(layer==='closure'?closed:rimData):rings,rim?(layer==='closure'?'private':layer):depth):base
  $('regrown').setAttribute('aria-pressed',name==='regrown')
- $('wave').setAttribute('aria-pressed',name==='wave')
- $('wavePanel').hidden=$('waveModes').hidden=$('waveRoots').hidden=name!=='wave'
+ $('wave').setAttribute('aria-pressed',name==='wave'&&!mixing)
+ $('waveModes').hidden=name!=='wave'||mixing
+ $('wavePanel').hidden=$('waveRoots').hidden=name!=='wave'
  $('edgeMode').hidden=!(rebuild&&fit==='paired')
  $('regrowth').hidden=name!=='regrown';$('focusFan').hidden=!rebuild
  if(rebuild){
@@ -396,7 +407,7 @@ function load(name,retain=false){
   }
  }
  $('metric').textContent=triple||four?'Distance from pose A':'Distance from start'
- $('title').textContent=rebuild?(fit==='wave'?'Across the folds':fit==='paired'?'Two stars together':compareFit()?'Six blocked fans':fit==='holes'?'63 sites to place':'Six fans reopened'):rim?'Ring six in progress':five?(depth===5?'Five':'Four')+' rings in motion':nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
+ $('title').textContent=rebuild?(fit==='wave'?mixing?'Mix 21 patches':'Across the folds':fit==='paired'?'Two stars together':compareFit()?'Six blocked fans':fit==='holes'?'63 sites to place':'Six fans reopened'):rim?'Ring six in progress':five?(depth===5?'Five':'Four')+' rings in motion':nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
  $('triple').setAttribute('aria-pressed',triple)
  $('four').setAttribute('aria-pressed',four&&!nine)
  $('visits').hidden=!four
@@ -445,11 +456,17 @@ function load(name,retain=false){
    document.querySelector('.note a').href='https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/fanlimit'
    document.querySelector('.fine').textContent=fit==='holes'?'With this sheet fixed, none can close at A, B or C. Only R330 can close at D. The pink addition is static.':'Orange marks the six parents. Larger dots show the selected group on ring five and its new children. Compare the fits at the same angle and time.'
    if(fit==='wave'){
-    $('claim').textContent=wave===original?'960 of 1,008 rim sites · 338 of 385 stars complete':wave===lever?'961 of 1,008 rim sites · 339 of 385 stars complete':'963 of 1,008 rim sites · 341 of 385 stars complete'
-    $('context').textContent='All 325 earlier stars survive. Changing R121, R200 and R201 on ring four unlocks R328 and R329. The first three rings and seven pins keep their original paths. Clearance exceeds 0.002 throughout all nine motions.'
-    if(wave===twins)$('context').textContent+=' Reflecting R495 frees R297. Two more reflections close R422 and R555.'
-    if(wave===lever)$('context').textContent+=' One more refit closes R297 while keeping the first 338 stars.'
-    document.querySelector('.fine').textContent=waveMode==='gate'&&flipped?'Orange shows four of the seven triangles at R297. The green face now lies on the other side of the reflection plane. The other faces are hidden for clarity.':waveMode==='gate'?'Pink shows the proposed attachment before the crossing. Lilac marks the contact window and orange follows it. The graph tracks the selected vertex of the inner sheet.':'The trace compares the 325-star and 338-star fits at the same instant. With those 14 additions in place, 85 changes follow from edge lengths and 19 from crossings when each site stays within 0.0005 of either fit.'
+    if(mixing){
+     $('claim').textContent=(wave.ids.length-617)+' of 1,008 rim sites · '+(385-Object.keys(wave.holes).length)+' of 385 stars complete'
+     $('context').textContent='These 21 patches give 4,423,680 fits on the same four inner rings. Each keeps the 341 original stars and clears 0.002 throughout nine motions. The fullest fit still lacks 17 vertices.'
+     document.querySelector('.fine').textContent='Orange marks the selected stars. Three choices force another repair across a fold. R254 needs R404, R436 needs R271 and R409 needs R568. Switching fits is a discrete edit. Play follows a continuous motion within one fit.'
+    }else{
+     $('claim').textContent=wave===original?'960 of 1,008 rim sites · 338 of 385 stars complete':wave===lever?'961 of 1,008 rim sites · 339 of 385 stars complete':'963 of 1,008 rim sites · 341 of 385 stars complete'
+     $('context').textContent='All 325 earlier stars survive. Changing R121, R200 and R201 on ring four unlocks R328 and R329. The first three rings and seven pins keep their original paths. Clearance exceeds 0.002 throughout all nine motions.'
+     if(wave===twins)$('context').textContent+=' Reflecting R495 frees R297. Two more reflections close R422 and R555.'
+     if(wave===lever)$('context').textContent+=' One more refit closes R297 while keeping the first 338 stars.'
+     document.querySelector('.fine').textContent=waveMode==='gate'&&flipped?'Orange shows four of the seven triangles at R297. The green face now lies on the other side of the reflection plane. The other faces are hidden for clarity.':waveMode==='gate'?'Pink shows the proposed attachment before the crossing. Lilac marks the contact window and orange follows it. The graph tracks the selected vertex of the inner sheet.':'The trace compares the 325-star and 338-star fits at the same instant. With those 14 additions in place, 85 changes follow from edge lengths and 19 from crossings when each site stays within 0.0005 of either fit.'
+    }
    }else if(fit==='paired'){
     $('claim').textContent='946 of 1,008 rim sites · 325 of 385 stars complete'
     $('context').textContent='R286 and R287 now close together. All 324 previously complete stars remain intact, with clearance above 0.002 on all nine paths. This leaves 62 private sites at 60 stars. R328 and R329 still require changes inside the rim.'
@@ -476,7 +493,7 @@ function advance(t){
  }
  if(raf)raf=requestAnimationFrame(advance)
 }
-const modes=['wave','regrown','rim','five','nine','four','wide','short','triple']
+const modes=['mix','wave','regrown','rim','five','nine','four','wide','short','triple']
 function jump(){
  const preset=location.hash.slice(1)
  if(modes.includes(preset)){
@@ -518,6 +535,12 @@ function radiusPanel(data){
 }
 function init(data){
  grown=data[11];limits=data[12];frontier=data[13];paired=data[14];original=data[15];trace=data[16];lever=data[17];wave=twins=data[18]
+ mixer=patchPanel(data[20],data[19],twins,site=>{
+  if(fit!=='wave'||waveMode!=='mix')return
+  id=site
+  load('wave',true)
+ })
+ mixer.refresh()
  for(const b of document.querySelectorAll('[data-wave]'))b.onclick=()=>{
   waveMode=b.dataset.wave;restore=true;isolated=false;flipped=false;stage=341;wave=twins
   $('traceStep').value=0;id=highlights()[0];view=waveCamera()
@@ -580,7 +603,7 @@ function init(data){
  }
  $('status').hidden=true
  const preset=location.hash.slice(1)
- load(modes.includes(preset)?preset:'wave')
+ load(modes.includes(preset)?preset:'mix')
  for(const b of document.querySelectorAll('[data-layer]'))b.onclick=()=>{
   if(layer!==b.dataset.layer){
    layer=b.dataset.layer
@@ -658,6 +681,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure','regrown','limits','frontier','paired','wave','trace','lever','twins'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure','regrown','limits','frontier','paired','wave','trace','lever','twins','mix','catalogue'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })
