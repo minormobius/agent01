@@ -90,7 +90,7 @@ static inline float F0_(const TS&T,int f,float l,float u){ float a=l*T.F1[f],b=u
 struct Work{ I th[J]; vector<TS> ts[J]; vector<Cell> f[J],nf; vector<int> st[J]; vector<int> col[J]; vector<float> val[J]; };
 static int findT(vector<TS>&v,D a,D b,I F){ for(int i=(int)v.size()-1;i>=0;i--)if(v[i].a==a&&v[i].b==b)return i; v.emplace_back(); v.back().a=a;v.back().b=b; mkTS(v.back(),F); return v.size()-1; }
 static bool fill(Work&w,int j,Cell&c){ int n=(j+1)%J; I ta{c.a0,c.a1},tb{c.b0,c.b1},T,U; if(!ToR(ta,tb,T)||!ToR(tb,ta,U))return false; I p=phR(ta,tb); c.o0=T.a-1e-6;c.o1=T.b+1e-6;c.i0=U.a-1e-6;c.i1=U.b+1e-6;c.f0=p.a-1e-6;c.f1=p.b+1e-6; c.ia=findT(w.ts[j],c.a0,c.a1,w.th[j]); c.ib=findT(w.ts[n],c.b0,c.b1,w.th[n]); I m=pad(sc(.25/h,ta+tb),1e-7); const TS&A_=w.ts[j][c.ia]; ang(m.a+c.z0,m.b+c.z1,A_.r0,A_.r1,c.al0,c.al1); const TS&B_=w.ts[n][c.ib]; ang(m.a-c.z1,m.b-c.z0,B_.r0,B_.r1,c.be0,c.be1); return true; }
-static int NMAX=300,NFINE=1500; static thread_local bool FINE=false; /* more cells and rounds only where they can decide: tiny boxes, and folds that cannot be cut further */ static int GR=3; static D GV=1.2;
+static int NMAX=80,NFINE=1500; static thread_local bool FINE=false; /* more cells and rounds only where they can decide: tiny boxes, and folds that cannot be cut further */ static int GR=3; static D GV=.3;
 static D chain(const Box&B,const I*Th,int rounds,D*indep,bool show=false){ static thread_local Work*wp=nullptr; if(!wp)wp=new Work; Work&w=*wp; nchain++; const D MRG=MARGT<1e98?MARGT:MARG; const D base=sqrt(5.)-7; D tot=base;
     for(int j=0;j<J;j++){ w.ts[j].clear(); w.f[j].clear(); w.th[j]=Th[j]; TS&T=w.ts[j][findT(w.ts[j],B.t[j].a,B.t[j].b,Th[j])]; float m=1e9; for(int i=0;i<R;i++){ I q=mul(Th[j],{T.Qa[i],T.Qb[i]}); float v=max((D)T.P[i]+q.a,T.C0[i]+min(T.C1[i]*Th[j].a,T.C1[i]*Th[j].b)); v=v>=0?T.ga[i]*v:v; m=min(m,v);} tot+=m; } *indep=tot; if(tot>MRG||rounds<=0) return tot;
     // Spins beyond 1e12 lie in the outer cells. The bounds hold for them too: the least of x^2+y^2+2xy cos th over an endless box is taken at a finite end, a box that reaches 1e12 always reaches the last speed cell (from 5.3e11 up), and that cell has no upper end
@@ -123,7 +123,7 @@ static D chain(const Box&B,const I*Th,int rounds,D*indep,bool show=false){ stati
         if((int)mx>(FINE?max(NMAX,NFINE):NMAX)) break; if(rd>=2&&dir){ if(mlo>-3&&mhi<3)mu=(mlo+mhi)/2; else mu+=dir>0?.25:-.25; if(fabs(mu)<.02)mu=0; if(rd%4==3){mlo-=.15;mhi+=.15;} } (void)stall; }
     return best; }
 static void cut(const Box&B,int k,Box&L,Box&U);
-static D CW=2;
+static D CW=.5;
 // cut the ray that shrinks the fold ranges (as the whole box knows them) and the heights the most, per box it creates
 static int choose(const Box&B){ auto size=[&](const Box&X,bool&ok){ I Th[J]; D s=0; ok=geom(X,Th); if(ok)for(int i=0;i<J;i++)s+=min(Th[i].b-Th[i].a,2.5)+CW*(X.t[i].b-X.t[i].a); return s; }; bool o,a,b; D G=size(B,o),bs=-1; int k=0; for(int j=0;j<J;j++){ if(B.t[j].b-B.t[j].a<1e-13)continue; Box X,Y; cut(B,j,X,Y); D x=size(X,a),y=size(Y,b),s=a&&b?G-(x+y)/2:2*(G-x-y); if(s>bs){bs=s;k=j;} } return k; }
 // Two or three rays near the vertical: turning the pieces between them about the axis leaves the folds there free one by one, but the longitudes still add to 2 pi:
