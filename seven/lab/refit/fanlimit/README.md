@@ -4,7 +4,7 @@ Seven around in three dimensions · Research note for independent review · 26 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
-**Current best in this motion family.** [Across the folds](https://proofs.mino.mobi/seven/explore/#wave) now has **339 complete stars, 961 rim sites and 2,147 faces**. [One reflection closes R297](#one-reflection-closes-r297) on all nine paths. The preceding [propagation proof](#a-refit-that-crosses-two-folds) gives conditional implications through 104 sites and a contact window that led to the reflection.
+**Current best in this motion family.** [Across the folds](https://proofs.mino.mobi/seven/explore/#wave) carries **341 complete stars, 963 rim sites and 2,151 faces**. Start with the [propagation proof](#a-refit-that-crosses-two-folds) for 338 stars. [One reflection closes R297](#one-reflection-closes-r297) and two more close R422 and R555 on all nine paths. There are 45 private sites left at 44 stars.
 
 The reference is the **refitted** five-ring disk on 617 sites in §15. A fan completes the seven triangles at one vertex of ring five. Here all lengths are in units of one edge. The combinatorics, embeddedness convention and nine analytic motions are those of Paper 22.
 
@@ -20,6 +20,7 @@ The reference is the **refitted** five-ring disk on 617 sites in §15. A fan com
 | R286 and R287 together | 385 | 561 | 325 | 1,563 | 2,118 |
 | Across two folds | 385 | 575 | 338 | 1,577 | 2,145 |
 | R495 reflected | 385 | 576 | 339 | 1,578 | 2,147 |
+| R422 and R555 reflected | 385 | 578 | 341 | 1,580 | 2,151 |
 | Target | 385 | 623 | 385 | 1,625 | 2,240 |
 
 The 324-star construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. The tests below prove that the 324-star disk also requires a change on ring five or further in. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
@@ -36,7 +37,7 @@ python3 -S paired.py
 python3 -S ripple.py
 ```
 
-The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star and 339-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json` and `explore/lever.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
+The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star, 339-star and 341-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json`  , `explore/lever.json` and `explore/twins.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
 
 ## How much has to move?
 
@@ -216,4 +217,19 @@ Both placement maps live in one ordered system. All earlier equations and variab
 
 Depth remains 12. The verifier checks both induced complexes separately, including the new sixth-ring neighbors at every attachment. The final complex has 1,578 vertices with 763 changing between every pair of marks. The separating-projection test gives clearance above 0.002 in 62,414 adaptive tests with maximum denominator 256. These checks use the same correction and rounding estimates as the 338-star proof. The earlier propagation counts and R297 exclusions retain their original comparison disks.
 
-The remaining question for this approach is when a blocked fan can be paired with an alternative position on another fold and its surrounding rim restored. One successful reflection does not give a rule for all 46 remaining stars or for arbitrarily many rings.
+The remaining question for this approach is when a blocked fan can be paired with an alternative position on another fold and its surrounding rim restored. One successful reflection does not give a rule for all 46 stars then remaining or for arbitrarily many rings.
+
+## Two further reflections
+
+The same operation works at R422 and R555. Unlike the R495 repair across a fold, each of these two vertices is itself the center of an incomplete star. Apply the following changes to the 339-star fit. Every other physical label keeps its path.
+
+| Fifth-ring site reflected | Three fixed neighbors defining the plane at each instant | Released rim positions | Added |
+|---|---|---|---|
+| R422 | R157, R258, R423 | R687, R688, R1115, R1116, R1118 | R1117 |
+| R555 | R208, R340, R556 | R902, R903, R1463, R1464, R1466 | R1465 |
+
+The [last 14 rows](twins.json) put the two replacements on the other branches of their three-sphere intersections. The verifier checks their old and new centers stay distinct on every path by the same coefficient and midpoint bounds as in the propagation proof. The three anchors for each remain unchanged between fits, so the reflection argument applies pointwise. No minimality claim is needed here.
+
+Checking the **combined** induced disk gives 341 complete stars, 1,580 vertices, 2,151 triangles and clearance above 0.002 at every instant in 62,331 adaptive tests with maximum denominator 256. Of these sites, 764 change between every pair of marks. The old slots remain auxiliary variables. The replay checks each of the three physical face lists separately. The viewer's Full sheet controls use these same maps and let the reader compare marks and intermediate positions at the same viewing angle.
+
+The missing 45 sites are all private. R404 needs two, and 43 parents each need one. The construction still has five complete rings. The reflections so far depend on the surrounding geometry, with no uniform extension rule to the next ring.

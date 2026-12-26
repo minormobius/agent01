@@ -28,7 +28,7 @@ from gate import gate
 from carry import R, speed, evaluate, sample, twice_square
 
 
-def apply(Y, plan, active, base, data, *, reflect=False):
+def apply(Y, plan, active, base, data, *, stage=338):
     order = data["order"]
     labels = {v for v, _ in order}
     index = {k: v for k, v in base.items() if k not in labels}
@@ -78,7 +78,13 @@ def apply(Y, plan, active, base, data, *, reflect=False):
         "depth", max(depth), "changing", len(change & set(index.values())), flush=True
     )
     assert max(depth) == 12
-    if reflect:
+    assert stage in (338, 339, 341)
+    if stage == 341:
+        assert len(labels) == 14 and labels - base.keys() == {1117, 1465}
+        assert labels & set(range(617)) == {422, 555}
+        for i in (422, 555):
+            assert set(dict(order)[i]) == links[i] & set(range(617))
+    elif stage == 339:
         assert len(labels) == 19 and labels - base.keys() == {1280}
         assert labels & set(range(617)) == {495}
         assert order[0] == [495, [185, 303, 496]]
@@ -87,8 +93,8 @@ def apply(Y, plan, active, base, data, *, reflect=False):
         assert len(labels) == 118 and len(labels - base.keys()) == 14
         assert {k for k in labels if k < 232} == {121, 200, 201}
         assert len(labels & set(range(232, 617))) == 19
-    assert len(change & set(index.values())) == 763
-    assert len(present) == len(set(index.values())) == 1577 + int(reflect)
+    assert len(change & set(index.values())) == (764 if stage == 341 else 763)
+    assert len(present) == len(set(index.values())) == 1577 + (stage - 338)
     assert present == set(base) | labels and set(range(1002)) <= present
     assert {
         tuple(sorted(e))
@@ -99,25 +105,29 @@ def apply(Y, plan, active, base, data, *, reflect=False):
     complete = {v for v in range(232, 617) if links[v] <= present}
     before = {v for v in range(232, 617) if links[v] <= base.keys()}
     assert complete - before == (
-        {297}
-        if reflect
-        else {
-            294,
-            296,
-            328,
-            329,
-            433,
-            508,
-            536,
-            537,
-            538,
-            542,
-            553,
-            567,
-            598,
-        }
+        {422, 555}
+        if stage == 341
+        else (
+            {297}
+            if stage == 339
+            else {
+                294,
+                296,
+                328,
+                329,
+                433,
+                508,
+                536,
+                537,
+                538,
+                542,
+                553,
+                567,
+                598,
+            }
+        )
     )
-    assert before <= complete and len(complete) == 338 + int(reflect)
+    assert before <= complete and len(complete) == stage
     T = [[index[k] for k in t] for t in triangles if set(t) <= present]
     print(
         "sites",
@@ -128,7 +138,7 @@ def apply(Y, plan, active, base, data, *, reflect=False):
         sum(links[k] <= present for k in range(232, 617)),
         flush=True,
     )
-    assert len(T) == 2145 + 2 * int(reflect)
+    assert len(T) == 2145 + 2 * (stage - 338)
     return Y, Z, plan, normals, T, change, index
 
 
@@ -277,9 +287,13 @@ def main():
     old_faces = T
     patch = json.loads((here / "lever.json").read_text())
     Y, Z, plan, normals, T, change, final = apply(
-        Y, plan, change, index, patch, reflect=True
+        Y, plan, change, index, patch, stage=339
     )
     display(Y, plan, normals, T, change, final, "lever.json")
+    lever_faces = T
+    add = json.loads((here / "twins.json").read_text())
+    Y, Z, plan, normals, T, change, last = apply(Y, plan, change, final, add, stage=341)
+    display(Y, plan, normals, T, change, last, "twins.json")
     nine = read("nine")
     paths = []
     for row in nine["paths"]:
@@ -297,6 +311,9 @@ def main():
     assert all(index[i] == final[i] for i in range(617) if i != 495)
     assert all(exclude(c[final[495]], c[index[495]], 0, 81 * R // 100) for c in paths)
     print("Only R495 changes through ring five, displacement above 0.80")
+    check_tubes(paths, lever_faces, radius_limit=R // 500)
+    for i in (422, 555):
+        assert all(exclude(c[final[i]], c[last[i]], 0, R // 100) for c in paths)
     check_tubes(paths, T, radius_limit=R // 500)
 
 
