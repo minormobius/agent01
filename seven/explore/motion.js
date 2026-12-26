@@ -1,6 +1,11 @@
-import {extend} from './rings.js'
-let rim=false,rimData,fans,trial,alternate=false,layer='private',fanGroup='single'
-const fanLabels=()=>fanGroup==='repair'?(alternate?trial:fans.repair.solution).map(k=>rimData.ids.indexOf(k)):Object.keys(fanGroup==='single'?rimData.holes:fanGroup==='pair'?fans.pairs:fans.weights).map(Number)
+import {extend,withClosure} from './rings.js'
+let rim=false,rimData,fans,trial,alternate=false,layer='closure',fanGroup='new',extension,closed,showExtra=false
+function fanLabels(){
+ if(fanGroup==='new')return extension.ids.map(k=>closed.ids.indexOf(k))
+ if(fanGroup==='cost')return extension.cover.map(k=>rimData.ids.indexOf(k))
+ if(fanGroup==='repair')return (alternate?trial:fans.repair.solution).map(k=>rimData.ids.indexOf(k))
+ return Object.keys(fanGroup==='single'?rimData.holes:fanGroup==='pair'?fans.pairs:fans.weights).map(Number)
+}
 let five=false,rings,depth=5
 import {patternScene} from './paths.js'
 import {draw} from './surface.js'
@@ -19,16 +24,23 @@ const num=v=>nine&&v>0&&v<.0001?v.toExponential(4):v.toFixed(small?10:7)
 function paint(coarse=false){
  if(!model)return
  model.P=poses[frame]
- const r=draw(mesh,model,view,null,coarse)
+ const more=rim&&layer==='closure'&&showExtra&&frame%40===0?extension.last[frame/40]:null
+ const display=more?{...model,P:model.P.concat(more.P.map(p=>p.map(x=>x/1e14))),T:model.T.concat(more.T),colors:model.colors.concat(more.T.map(()=>[235,64,116]))}:model
+ const r=draw(mesh,display,view,null,coarse)
  if(!r)return
  const {px,p}=r,ctx=mesh.getContext('2d')
- projection=p.map(a=>a.map(x=>x/px))
+ projection=p.slice(0,ids.length).map(a=>a.map(x=>x/px))
  ctx.save()
  ctx.scale(px,px)
  function point(i,radius){
   const [x,y]=projection[i]
   ctx.beginPath();ctx.arc(x,y,radius,0,2*Math.PI)
   ctx.fillStyle=marker(i);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()
+ }
+ if(more)for(const index of [1455,1456]){
+  const [x,y]=p[index]
+  ctx.beginPath();ctx.arc(x/px,y/px,5,0,2*Math.PI)
+  ctx.fillStyle='#c01e59';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
  }
  if(all)for(let i=0;i<ids.length;i++)point(i,five?2:3.5)
  if(five){
@@ -70,9 +82,23 @@ function paint(coarse=false){
 const xx=k=>7+316*k/(poses.length-1), yy=k=>98-92*distances[k]/(top||1)
 function show(k){
  frame=k
+ if(rim&&layer==='closure'&&showExtra&&k%40===0&&(id===429||id===402)){
+  const parent=extension.last[k/40].parent
+  if(id!==parent){track(parent);return}
+ }
  for(const b of document.querySelectorAll('[data-pose]'))b.setAttribute('aria-pressed',k===Number(b.dataset.pose))
  for(const b of document.querySelectorAll('[data-mark]'))b.setAttribute('aria-pressed',k===Number(b.dataset.mark))
  const atMark=four&&k%40===0
+ $('extraFan').hidden=!(rim&&layer==='closure')
+ if(!$('extraFan').hidden){
+  const last=atMark?extension.last[k/40]:null
+  $('compare').disabled=!last
+  $('compare').textContent=showExtra?'Hide 18th fan':'Show 18th fan'
+  $('compare').setAttribute('aria-pressed',showExtra&&atMark)
+  $('extraStatus').textContent=last?(showExtra?'Pink pair at R':'One more fits at R')+last.parent+' · pose '+'ABCD'[k/40]+' (static)':'Select A, B, C or D to compare.'
+  $('counts').textContent=last&&showExtra?'1457 vertices · 1977 faces':'1455 vertices · 1974 faces'
+  mesh.setAttribute('aria-label',$('counts').textContent+'. Drag or use the arrow keys to rotate. Tap a vertex to select it.')
+ }
  $('percent').textContent=atMark?'Pose '+'ABCD'[k/40]:+(100*k/(poses.length-1)).toFixed(1)+'%'
  if(!five)$('back').textContent=(43-fixed.size)+(atMark?' home':' return')
  const chord=$('chord')
@@ -113,7 +139,12 @@ function track(i){
   $('explain').textContent=s+' · Ring '+level+'. '+(active.has(i)?
    (!rim&&scene.added.has(i)?'One of the 24 extra sites forced to change on ring four. ':'It changes at every mark. ')+'From A to D it moves '+num(distances[120])+' units.':
    (fixed.has(i)?'Pinned for the whole path.':'Its position agrees at A, B, C and D. The graph shows its motion between marks to display precision.'))
-  if(rim&&fans.pairs[i]){
+  if(rim&&(i===429||i===402)){
+   $('explain').textContent=s+' accepts one more pair at '+(i===429?'A and B. C and D are blocked.':'C and D. A and B are blocked.')+' The original 804 rim sites must keep their marked positions for this test.'
+  }else if(rim&&layer==='closure'&&i>=1421){
+   const parent=extension.T.find(t=>t.includes(i)).find(v=>v<617)
+   $('explain').textContent+=' One of two new vertices at R'+parent+'. This fan stays complete on all nine paths.'
+  }else if(rim&&fans.pairs[i]){
    const [j,k]=fans.pairs[i]
    $('explain').textContent=s+' needs R'+j+' and R'+k+'. At each mark every pair of angles either misses the unit distance or causes a crossing.'
   }else if(rim&&rimData.holes[i]){
@@ -139,6 +170,10 @@ function track(i){
   const last=labels.pop()
   repair.textContent='Weight '+(fans.weights[i]||0)+' of 83. With the five inner rings fixed, at least one of '+labels.join(', ')+' or '+last+' must move.'
  }
+ if(rim&&fanGroup==='cost'&&i>=617){
+  repair.hidden=false
+  repair.textContent=(scene.added.has(i)?'Selected in this 81-site cover. ':'Outside this cover. ')+'The cover meets 148 necessary conditions. The drawing shows the original positions.'
+ }
  if(rim&&fanGroup==='repair'&&layer==='private'&&i>=617){
   const label=rimData.ids[i]
   const rule=fans.repair.rules.find(([site])=>site===label)
@@ -160,7 +195,7 @@ function load(name,retain=false){
  rim=name==='rim';five=rim||name==='five';nine=five||name==='nine';four=nine||name==='four';small=name==='short';triple=name==='triple'
  if(!retain){view=resetView();frame=0}
  const base=nine?patternScene(paths,pattern):scenes[four?3:triple?2:+small]
- const s=scene=five?extend(base,rim?rimData:rings,rim?layer:depth):base
+ const s=scene=five?extend(base,rim?(layer==='closure'?closed:rimData):rings,rim?(layer==='closure'?'private':layer):depth):base
  $('fanFilter').hidden=!rim
  if(rim){
   s.added=new Set(fanLabels())
@@ -168,9 +203,11 @@ function load(name,retain=false){
   $('switchSet').hidden=fanGroup!=='repair'
   $('switchSet').textContent=alternate?'Show 52-site cover':'Show 53-site trial'
   $('fanHint').textContent={
+   new:'Orange marks 34 new sites. Together they finish 17 fans on every path. At the four marks you can show an extra pair in pink. It changes parents between B and C.',
+   cost:'At least 81 of the original 804 must move if the refitted five rings stay fixed. These 81 meet the counting conditions. A geometric repair remains open.',
    single:'22 fans lack one child. Select R233 to measure the span or R329 to see why both choices cross.',
-   pair:'49 more fans lack two children. The proof checks both circles of possible positions at once.',
-   repair:alternate?'This 53-site trial passes a first check of individual reflections at all four poses. Joint placement remains open.':'These 52 sites meet the inequalities in §17. A further test blocks R692 at B, C and D and R666 at D. Try the 53-site alternative.',
+   pair:'The first 49 two-child exclusions in Paper 22. The follow-up rules out 24 more at each mark.',
+   repair:alternate?'This trial fails at R294. With R781 and R1270 fixed, both positions of R782 force crossings at R1269.':'These 52 sites meet the inequalities in §17. A further test blocks R692 at B, C and D and R666 at D. Try the 53-site alternative.',
    bound:'40 fans have weight 2 and three have weight 1. Each site carries at most 2, so covering 83 requires 42 changes.'
   }[fanGroup]
  }
@@ -218,12 +255,12 @@ function load(name,retain=false){
   colors:s.T.map(t=>five&&t.some(i=>s.added.has(i))?[251,158,64]:t.filter(i=>active.has(i)).length>=2?[59,181,169]:five||t.some(i=>fixed.has(i))?[134,164,221]:[248,160,71])}
  $('wide').setAttribute('aria-pressed',!small&&!triple&&!four);$('short').setAttribute('aria-pressed',small)
  $('pinned').textContent=fixed.size+' fixed';$('back').textContent=(43-fixed.size)+' return'
- const far=rim?(fanGroup==='repair'?670:fanGroup==='single'?329:577):five?(depth===5?307:39):triple?68:small||four?39:9
- const example=rim?(fanGroup==='repair'?710:fanGroup==='single'?233:547):five?113:nine?25:four?67:60
+ const far=rim?(fanGroup==='new'?429:fanGroup==='cost'?782:fanGroup==='repair'?670:fanGroup==='single'?329:577):five?(depth===5?307:39):triple?68:small||four?39:9
+ const example=rim?(fanGroup==='new'?1421:fanGroup==='cost'?617:fanGroup==='repair'?710:fanGroup==='single'?233:547):five?113:nine?25:four?67:60
  $('returner').dataset.v=example;$('returner').textContent=ids[example]
  $('far').dataset.v=far;$('far').textContent=ids[far]
  select.replaceChildren()
- const groups=rim?['Other sites agreeing at marks',fanGroup==='repair'?'Repair candidate':'Blocked fans','Other changes']:five?['Agree at marks','Added on ring four','Other changes']:['Fixed','Move and return','Displaced']
+ const groups=rim?['Other sites agreeing at marks',fanGroup==='new'?'New sites':['repair','cost'].includes(fanGroup)?'Repair candidate':'Blocked fans','Other changes']:five?['Agree at marks','Added on ring four','Other changes']:['Fixed','Move and return','Displaced']
  for(const [k,title] of groups.entries()){
   const group=document.createElement('optgroup');group.label=title
   const list=ids.map((_,i)=>i).filter(i=>kind(i)===k).sort((a,b)=>ids[a].localeCompare(ids[b],'en',{numeric:true}))
@@ -237,9 +274,9 @@ function load(name,retain=false){
   $('back').textContent=s.added.size+' highlighted'
   $('changes').textContent=(active.size-blockedChanges)+' change'
   $('claim').textContent=active.size+' sites change between marks. '+(ids.length-active.size)+' agree.'
-  $('context').textContent='Moving 20 sites opens the rim for 385 shared children. Adding 419 private children completes 272 of 385 fans. All nine paths keep the seven pins and separation above 0.002. 71 fans are blocked at each mark. With the refitted five rings fixed, at least 52 new positions must change to finish.'
-  document.querySelector('.note a').href='../papers/p22/paper.html#s17'
-  document.querySelector('.fine').textContent=fanGroup==='repair'?'The orange sites are proposed changes. The drawing keeps the original positions. The proof counts changes separately in each connected group.':'Orange marks the selected group. Larger dots show the sites used in a fan’s proof when their layer is visible. Dashed lines measure spans.'
+  $('context').textContent='The original 804 sites complete 272 fans. Another 34 vertices finish 17 more on all nine paths with clearance above 0.002. At each pose an 18th fan fits, but only at R429 for A and B or R402 for C and D. Finishing ring six with the five refitted rings fixed requires moving at least 81 of the original 804 sites.'
+  document.querySelector('.note a').href='https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/closure'
+  document.querySelector('.fine').textContent=fanGroup==='new'?'The 17 orange pairs move with the sheet. The pink pair is a separate static fit at each mark and is hidden between poses.':['repair','cost'].includes(fanGroup)?'The orange sites are proposed changes. The drawing keeps the original positions. The proof counts changes separately in each connected group.':'Orange marks the selected group. Larger dots show the sites used in a fan’s proof when their layer is visible. Dashed lines measure spans.'
  }else if(five){
   $('pinned').textContent=(ids.length-active.size)+' agree'
   $('back').textContent='24 added'
@@ -301,7 +338,7 @@ function radiusPanel(data){
  examples.value='nine';fill()
 }
 function init(data){
- scenes=data;rimData=scenes[7];fans=scenes[8];trial=scenes[9];rings=scenes[6];paths=scenes[4];radiusPanel(scenes[5])
+ scenes=data;rimData=scenes[7];fans=scenes[8];trial=scenes[9];extension=scenes[10];closed=withClosure(rimData,extension);rings=scenes[6];paths=scenes[4];radiusPanel(scenes[5])
  paths.paths.forEach((r,j)=>{
   const b=document.createElement('button')
   b.textContent=j+1;b.dataset.index=j
@@ -319,16 +356,23 @@ function init(data){
  for(const b of document.querySelectorAll('[data-layer]'))b.onclick=()=>{
   if(layer!==b.dataset.layer){
    layer=b.dataset.layer
-   if(fanGroup==='repair'){fanGroup='single';id=233}
+   if(layer==='closure'){fanGroup='new';id=1421}
+   else if(['new','repair','cost'].includes(fanGroup)){fanGroup='single';id=233}
    load('rim',true)
   }
+ }
+ $('compare').onclick=()=>{
+  stop();showExtra=!showExtra
+  if(showExtra)track(extension.last[frame/40].parent)
+  else show(frame)
  }
  $('switchSet').onclick=()=>{alternate=!alternate;load('rim',true)}
  for(const b of document.querySelectorAll('[data-fans]'))b.onclick=()=>{
   if(fanGroup===b.dataset.fans)return
   fanGroup=b.dataset.fans
-  if(fanGroup==='repair'){layer='private';alternate=false}
-  id=fanGroup==='repair'?710:fanGroup==='single'?233:547
+  if(fanGroup==='new')layer='closure'
+  if(['repair','cost'].includes(fanGroup)){layer='private';alternate=false}
+  id=fanGroup==='new'?1421:fanGroup==='cost'?617:fanGroup==='repair'?710:fanGroup==='single'?233:547
   load('rim',true)
  }
  for(const b of document.querySelectorAll('[data-depth]'))b.onclick=()=>{
@@ -348,6 +392,7 @@ function init(data){
  for(const b of document.querySelectorAll('[data-pose]'))b.onclick=()=>show(+b.dataset.pose)
  $('play').onclick=()=>{
   if(raf){stop();show(frame);return}
+  showExtra=false
   if(frame===poses.length-1)show(0)
   $('icon').setAttribute('d','M4 3H9V17H4ZM12 3H17V17H12Z')
   $('play').lastElementChild.textContent='Pause'
@@ -384,6 +429,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })

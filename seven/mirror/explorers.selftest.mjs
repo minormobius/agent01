@@ -104,7 +104,7 @@ for(const [name,scene] of [['nine',reference],['four',four],['triple',three]]){
 assert.equal(comparisons,196)
 console.log(routes.length+' explorer links, 196 circumradii, 1375 frames, 9 supports, shared marks and unit edges pass.')
 
-const {extend}=await import('../explore/rings.js')
+const {extend,withClosure}=await import('../explore/rings.js')
 const disk=JSON.parse(read('rings.json'))
 const original=new URL('../papers/p22/rings.json',root)
 if(existsSync(original))assert.equal(read('rings.json'),read(original))
@@ -224,3 +224,34 @@ assert.ok([...trialSet].every(k=>k>=617&&rim.ids.includes(k)))
 for(const g of Object.values(fans.sets))assert.ok(g.some(k=>trialSet.has(k)))
 for(const [i,s] of fans.repair.rules)assert.ok(!trialSet.has(i)||s.some(k=>trialSet.has(k)))
 console.log('53-site trial meets the same inequalities.')
+
+const extension=JSON.parse(read('closure.json')), closed=withClosure(rim,extension)
+assert.equal(new Set(closed.ids).size,1455)
+assert.equal(new Set(extension.cover).size,81)
+assert.ok(extension.cover.every(i=>i>=617&&rim.ids.includes(i)))
+assert.equal(extension.T.length,51)
+assert.equal(new Set(extension.T.flat().filter(i=>i<617)).size,17)
+assert.deepEqual(extension.last.map(m=>m.parent),[429,429,402,402])
+function unitFaces(frame,faces){
+ for(const [a,b,c] of faces)for(const [i,j] of [[a,b],[b,c],[c,a]]){
+  assert.ok(Math.abs(norm(difference(frame[i],frame[j]))-1)<1e-10)
+ }
+}
+for(let k=0;k<9;k++){
+ const {P,T,active}=extend(patternScene(patterns,k),closed,'private')
+ assert.equal(T.length,1974)
+ assert.equal(active.length,688)
+ for(const [m,frame] of P.entries()){
+  assert.equal(frame.length,1455)
+  unitFaces(frame,extension.T)
+  if(m%40)continue
+  const more=extension.last[m/40]
+  assert.ok(more.ids.every(i=>!closed.ids.includes(i)))
+  unitFaces(frame.concat(more.P.map(p=>p.map(x=>x/1e14))),more.T)
+  for(let i=1421;i<1455;i++)for(let j=0;j<m;j+=40){
+   if(active.includes(i))assert.ok(norm(difference(frame[i],P[j][i]))>.0001)
+   else assert.deepEqual(frame[i],P[j][i])
+  }
+ }
+}
+console.log('17 added fans on nine paths, 688 changes and four separate 18th fans.')
