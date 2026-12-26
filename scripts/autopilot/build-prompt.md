@@ -33,9 +33,9 @@ _Regenerated 2026-12-26 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-26, 100 members / 179 posts):
-- Mood: Sunny ☀ (trust)
-- Distinctive words: norv, norvid, bluesky
+**Neighborhood spark** (bisk 2026-12-26, 100 members / 197 posts):
+- Mood: Fair 🌤 (trust)
+- Distinctive words: idk, norv, tokens
 - Top post: "merry christmas" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
