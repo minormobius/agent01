@@ -9,7 +9,7 @@ Start at the **refitted** rim in Paper 22 §15. Its first 617 vertices form a fi
 ## Two different constraints
 
 * **Retain all 804 sites at their prescribed positions.** Exactly 18 more fans can be finished simultaneously at each mark. Exactly 17 more can be finished with one common set of labels throughout all nine motions.
-* **Allow repairs to those 804 sites.** At any one of the four marks, completing ring six with the first five rings fixed requires changing at least **81** of the 804 positions. The counting conditions have a solution of size 81. Realizing one geometrically remains open.
+* **Allow repairs to those 804 sites.** At any one of the four marks, completing ring six with the first five rings fixed requires changing at least **83** of the 804 positions. At D the bound is **84**. A common list of allowed changes must therefore have at least 84 sites. Neither number is known to suffice geometrically.
 
 Neither statement bounds a different refit of the inner disk. The first counts completed stars. It places no upper bound on how many isolated vertices or partial fans might be added. The infinite problem remains open.
 
@@ -43,7 +43,7 @@ The following two refinements to the strict test matter near degenerate placemen
 1. **A repeated point at an endpoint.** At the circle origin x equals the old third vertex l of the triangle on (i,a). Such a placement violates injectivity. At an exact control with (w,p,q)=(w,w,0), any minor containing both x and l is identically zero. The same holds on the other circle. We omit only these structural zero values when checking a strict sign. Every valid point has positive weight on at least one noncoincident control on each relevant arc. Thus a minor strict at all the other pairs retains that strict sign. A numerical value near zero never authorizes this omission.
 2. **Two alternative contacts.** Sometimes a single minor changes sign where the crossing moves from one triangle to the next. Verify the other four strict signs in each of two witnesses. After sorting the remaining four labels of the exceptional minor and accounting for permutation parity, require exactly the same determinant with opposite required signs. Either sign proves one of the contacts. At zero both weak-sign tests work. The proof uses the actual determinant of the placement here. No estimate of its sign is needed.
 
-In `bounds.py` each ordinary signed test requires absolute value above 10⁻¹² in unit coordinates. We use the same 10⁻²⁴ projections and error below 10⁻¹⁵ as §16. All tested edges and faces belong to the full disk. An obstruction uses only the two shared endpoints and the already placed outer labels in its witnesses. Several covers for the same parent may use different labels. In `blocks.json` keys modulo 1000 give the parent. A null entry skips that mark. Only covers verified at all four marks enter the common counting argument.
+In `bounds.py` each ordinary signed test requires absolute value above 10⁻¹² in unit coordinates. We use the same 10⁻²⁴ projections and error below 10⁻¹⁵ as §16. All tested edges and faces belong to the full disk. An obstruction uses only the two shared endpoints and the already placed outer labels in its witnesses. Several covers for the same parent may use different labels. In `blocks.json` and `more.json` keys modulo 1000 give the parent. A null entry skips that mark. Only covers verified at all four marks enter the common counting argument.
 
 ### A failed chain, then the repair bound
 
@@ -57,7 +57,24 @@ The certificate retains 69 unconditional rows and 79 implications. Split them in
 
     30 × 1 + 18 × 2 + 1 × 3 + 3 × 4 = 81.
 
-The supplied set in `cost.json` attains 81 for these conditions. Its 17 individual forced-reflection tests show no proper crossing at each mark. Joint feasibility is a stronger test.
+The supplied set in `cost.json` attains 81 for these conditions. Its 17 individual forced-reflection tests show no proper crossing at each mark. Testing reflections together rejects this example at every mark.
+
+### Joint tests raise 81 to 83, and to 84 at D
+
+A reflection can be harmless by itself but cross another reflected triangle. The additional tests in `joint.py` are conditional on changes at all the sites in the antecedent. Each reproves its contacts from the marked coordinates. The tolerances for reflections and for the two candidate positions of a missing child are the same as for chain 38.
+
+* If 948 and 949 both move, then 1539 must move. Otherwise both sites reflect in their three fixed neighbors. Edge (583,948) pierces triangle (358,949,1539) at every mark.
+* If 988 moves, then one of 969, 970 and 1603 must move. Otherwise 988 reflects and the two unit options at 1573 both fail. Edge (373,988) pierces (366,970,1573) in one case. Edge (227,371) pierces (366,969,1573) in the other.
+* At D, if 817 and 828 both move, then one of 1327 and 1344 must move. Otherwise the reflected edge (502,817) pierces (312,509,828).
+
+The stronger certificate selects 163 ordinary conditions using the same geometric tests as above. Add the first two joint conditions at all marks and the third at D. The exact recursion now handles a set of antecedents. When charging v, remove it from every remaining antecedent. An empty antecedent makes the row unconditional. If a row has v on the right, discard it as satisfied. This accounts for every possible choice of the changed labels, including extra changes outside a witness.
+
+| Marks | Component minima with multiplicities | Sum |
+|---|---|---:|
+| A, B, C and D | 26 × 1 + 18 × 2 + 1 × 3 + 3 × 4 + 1 × 6 | 83 |
+| D with its additional contact | 25 × 1 + 17 × 2 + 1 × 3 + 4 × 4 + 1 × 6 | 84 |
+
+The two lists in `joint.json` attain these counts for the corresponding systems of 165 and 166 conditions. The explorer highlights the 84-site list on the original sheet. Of those 84 sites, 14 have three fixed neighbors each. We can simultaneously put all 14 at their reflected positions while omitting the other 70. The retained triangles have separation above 0.0001 at all marks, checked with the same projection test and rounding allowance as the static extra fans. This is a partial repair. The remaining 70 released sites and the 204 original holes still require a joint fit.
 
 ### Attaining the angular bounds
 

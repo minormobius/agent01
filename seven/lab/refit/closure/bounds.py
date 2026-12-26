@@ -163,7 +163,7 @@ def obstruction_table(Y, tri):
     guards[999] = chain38(Y, present)
     blocked = [set(map(int, source["sets"])) for _ in Y]
     counts = Counter()
-    for key, rows in load("blocks").items():
+    for key, rows in (load("blocks") | load("more")).items():
         key = int(key)
         i = key % 1000
         assert 232 <= i < 617

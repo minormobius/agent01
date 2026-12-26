@@ -17,6 +17,7 @@ from bounds import (
     sub,
 )
 from count import check_cost
+from joint import check_joint
 from carry import make, polynomial, read, verify
 from clearance import clearance
 from collar import determinant, gauges, weights
@@ -132,7 +133,7 @@ def display(Y, plan, normals, T, changing, original):
         ],
         active=sorted(index[v] for v in changing if index[v] >= 1421),
         T=[[index[v] for v in t] for t in T if any(index[v] >= 1421 for v in t)],
-        cover=load("cost")["solution"],
+        cover=load("joint")["all"],
     )
 
 
@@ -140,6 +141,7 @@ def main():
     Y, _, _, plan, active, tri, _ = patch()
     guards, allowed = obstruction_table(Y, tri)
     check_cost(Y, tri, guards)
+    check_joint(Y, tri, guards)
     sys.path.insert(0, str(folder.parent))
     from repair_trial import screen
 

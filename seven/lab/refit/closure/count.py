@@ -51,7 +51,7 @@ def components(rows):
     groups = []
     for row in rows:
         i, targets = row
-        sites = targets | ({i} if i else set())
+        sites = targets | i
         part = {row}
         for used, block in groups[:]:
             if used & sites:
@@ -64,7 +64,7 @@ def components(rows):
 
 @lru_cache(None)
 def minimum(rows):
-    # (0,S) requires hitting S. (i,S) requires hitting S if i changes.
+    # (I,S) requires hitting S once all the sites in I change.
     todo = [s for i, s in rows if not i]
     if not todo:
         return 0
@@ -73,9 +73,9 @@ def minimum(rows):
         return sum(map(minimum, groups))
 
     # Any repair changes some v in this set. Charge one for v.
-    # Delete satisfied rows and activate every implication out of v.
+    # Delete satisfied rows and remove v from every remaining antecedent.
     def after(v):
-        return frozenset((0 if i == v else i, s) for i, s in rows if v not in s)
+        return frozenset((i - {v}, s) for i, s in rows if v not in s)
 
     return 1 + min(
         minimum(after(v)) for v in min(todo, key=lambda t: (len(t), sorted(t)))
@@ -85,18 +85,18 @@ def minimum(rows):
 def check_cost(Y, tri, guards):
     cert = load("cost")
     present = {i for f in tri for i in f if i >= 617}
-    rows = {(0, frozenset(guards[i])) for i in cert["labels"]}
+    rows = {(frozenset(), frozenset(guards[i])) for i in cert["labels"]}
     for i, s, centers in cert["rules"]:
         assert set(centers) <= set(range(617)) | set(s)
         assert len(set(centers)) == len(centers) and len(centers) in (3, 4)
         assert all(tuple(sorted([i, j])) in bars for j in centers)
         assert i in present and i not in s
         implication(i, s, centers, Y)
-        rows.add((i, frozenset(s)))
+        rows.add((frozenset([i]), frozenset(s)))
     sol = set(cert["solution"])
     assert len(sol) == 81 and sol <= present
     for i, s in rows:
-        assert s and s <= present and (i and i not in sol or s & sol)
+        assert s and s <= present and (not i <= sol or s & sol)
     groups = components(rows)
     costs = sorted(minimum(part) for part in groups)
     print(len(rows), "constraints,", len(groups), "components", costs)
