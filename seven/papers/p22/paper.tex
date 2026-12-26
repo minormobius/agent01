@@ -28,7 +28,7 @@
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. On adding the fourth ring, three marks of either explicit quartet force at least 22 new changes outside the five rules. For all four marks, every outward neighbor of a changing parent must change. Selecting all these children, we extend the nine analytic paths through five rings, with 284 sites changing and 333 agreeing at the four marks. One edge then blocks every possible new triangle even under small perturbations. Refitting 20 sites allows 804 of the 1,008 sites of ring six with separation above $0.002$. We prove that at least 22 new positions must change to finish with this inner disk. The full tiling remains open.
+On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. On adding the fourth ring, three marks of either explicit quartet force at least 22 new changes outside the five rules. For all four marks, every outward neighbor of a changing parent must change. Selecting all these children, we extend the nine analytic paths through five rings, with 284 sites changing and 333 agreeing at the four marks. One edge then blocks every possible new triangle even under small perturbations. Refitting 20 sites allows 804 of the 1,008 sites of ring six with separation above $0.002$. We prove that at least 42 new positions must change to finish with this inner disk. The full tiling remains open.
 \end{abstract}
 
 \secname{Which vertices stay still}
@@ -628,6 +628,52 @@ The grid tests give $H<0.49$ in the four impossible cases and $H>0.51$, $\norm{p
 For each parent collect its two shared sites and any other already placed sixth-ring sites used in the crossing witnesses at any mark. These 22 sets of 49 sites in total are pairwise disjoint. Keeping one set and the first five rings unchanged preserves its obstruction regardless of the other choices. Thus each set requires a change. The remaining 91 unfinished stars each lack two private children and are not counted in this bound.
 \end{proof}
 
+
+\secname{Two missing children and a stronger bound}
+
+\begin{theorem}
+At each of the four marks, with the refitted first five rings of Section 15 fixed, any injective completion through ring six must move at least 42 of the 804 sites already placed on ring six.
+\end{theorem}
+\begin{proof}
+We find 49 further obstructions among the 91 unfinished stars needing two private children. Each is a test over two full circles. The tests use the same parents at all four marks.
+
+\paragraph{The circles.}
+Write $i$ for the parent, $a,b$ for its shared children and $x,y$ for the missing children in order from $a$ to $b$. Use labels also for their points. The required triangles are $(i,a,x),(i,x,y),(i,y,b)$. Take the other old parent $l$ of $a$. Put
+\[
+ m=(i+a)/2,\quad u=l-m,\quad v=(a-i)\times u .
+\]
+Then $x$ lies on the circle $m+u\cos t+v\sin t$ because $(i,a,l)$ is unit equilateral. Similarly $y$ lies on the circle defined by $i,b$ and the other parent of $b$. The middle edge requires
+\[
+ 2(x-i)\cdot(y-i)-1=0.
+\]
+
+\paragraph{Exact coverage.}
+Use four quarter circles, successively replacing $(u,v)$ by $(v,-u)$. On a quarter use homogeneous triples $(w,p,q)$ representing $m+(pu+qv)/w$. Take the three control triples
+\[
+ A=(1,1,0),\quad B=(1,1,1),\quad C=(2,0,2).
+\]
+The quadratic $(1-t)^2 A+2t(1-t)B+t^2 C$ has coordinates $(1+t^2,1-t^2,2t)$ and covers the quarter for $0\le t\le1$. At every subdivision the two lists of triples are
+\[
+ \begin{aligned}
+ &(4A,2A+2B,A+2B+C),\\
+ &(A+2B+C,2B+2C,4C).
+ \end{aligned}
+\]
+These are the two halves by direct substitution. The denominators are positive. After projection each arc lies in the convex hull of its three control points since the weights are nonnegative.
+
+For each of the sixteen pairs of quarters the file double.json supplies a tree. A split takes the four products of halves. At a leaf test the nine control pairs. Either the middle edge expression has one strict sign, or a fixed edge pierces a fixed triangle in the sense of Section 15. Here fixed means the labels are fixed, possibly including $x$ or $y$. The five labels are distinct. All five determinant signs must be constant across the control pairs. The edge expression and each determinant are affine separately in $x$ and $y$. Thus the same strict tests hold on the whole product of convex hulls. This excludes every choice, including subdivision endpoints.
+
+The script double.py uses exact integers for the homogeneous triples. Throughout subdivision $|p|,|q|\le w$. The marked errors below $10^{-39}$ therefore contribute less than $10^{-36}$ to each projected control point by the displayed formulas. After flooring on the $10^{-24}$ grid each point has error below $10^{-20}$. Control points are within two of their parent and all rows of the tested determinants have norm below 32. As in Section 15 the error in each tested scalar is below $10^{-15}$. The replay requires absolute values above $10^{-12}$. Across the 49 parents and four marks there are 5,612 splits, 11,545 leaves excluded by the middle edge and 8,427 by a crossing.
+
+\paragraph{Counting changes despite overlap.}
+For each obstruction keep the two shared endpoints and all already placed sixth-ring sites occurring in the crossing tests for this parent, taking the union over the marks. If none of those sites changes then that fan remains impossible. The argument only needs the labels of each tested segment and triangle. It holds regardless of changes elsewhere.
+
+Among the resulting 71 sets, the file assigns weight two to 40 sets, weight one to those at parents 547, 577 and 578 and zero to the rest. The replay verifies that the sum of incident weights at each site is at most two. Any repair must meet every positive-weight set. If $N$ sites change then
+\[
+ 2N\ge 40\cdot 2+3=83.
+\]
+This proves the bound. We do not claim that 42 changes suffice or that the 42 remaining untested or unresolved fans can be filled.
+\end{proof}
 
 \paragraph{What remains for the infinite sheet.}
 The three-core and four-core bounds are local to their respective fits. Neither supplies the repeated extension needed for the whole tiling. For the static problem a different sufficient condition is enough. Produce complete disks of unbounded radii with a common positive separation bound on each fixed inner disk, allowed to decrease as the inner radius increases. Fix the central triangle. Every vertex stays in a bounded ball by its graph distance, so diagonal extraction gives a limiting assignment. Unit lengths and each inner separation bound pass to the limit. Every pair of disjoint simplices belongs to some fixed disk. This would give the required injective realization. Producing those disks and bounds is the missing step.

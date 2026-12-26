@@ -72,6 +72,14 @@
   <button class="move" id="far" data-v="39">R39</button><button class="return" id="returner" data-v="25">131</button>
   <button class="pin" data-v="43">576</button><button data-v="0">Root</button>
  </div>
+ <div id="fanFilter" hidden>
+  <div role="group" aria-label="Highlight blocked fans">
+   <button data-fans="single" aria-pressed="true">1 missing</button>
+   <button data-fans="pair">2 missing</button>
+   <button data-fans="bound">42 changes</button>
+  </div>
+  <p id="fanHint"></p>
+ </div>
  <div id="pool">
   <p>Three of six return on each path. Select a site, then switch paths to compare.</p>
   <div id="six" role="group" aria-label="Six sites that switch between fixed and returning"></div>
@@ -87,6 +95,7 @@
  </div>
  <p id="explain"></p>
  <p id="chord" hidden></p>
+ <p id="repair" hidden></p>
  <p class="fine">Unit edge length. The graph rescales for each vertex. Markers show through folds.</p>
 </section>
 </div>

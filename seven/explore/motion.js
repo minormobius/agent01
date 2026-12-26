@@ -1,5 +1,6 @@
 import {extend} from './rings.js'
-let rim=false,rimData,layer='private'
+let rim=false,rimData,fans,layer='private',fanGroup='single'
+const fanLabels=()=>Object.keys(fanGroup==='single'?rimData.holes:fanGroup==='pair'?fans.pairs:fans.weights).map(Number)
 let five=false,rings,depth=5
 import {patternScene} from './paths.js'
 import {draw} from './surface.js'
@@ -32,6 +33,12 @@ function paint(coarse=false){
  if(all)for(let i=0;i<ids.length;i++)point(i,five?2:3.5)
  if(five){
   for(const i of scene.added)point(i,4)
+  if(rim&&fans.sets[id]){
+   for(const label of fans.sets[id]){
+    const k=rimData.ids.indexOf(label)
+    if(k>=0&&k<ids.length)point(k,5)
+   }
+  }
   if(rim&&layer!=='refit'&&rimData.holes[id]){
    const [,a,b]=rimData.holes[id]
    ctx.save();ctx.beginPath()
@@ -103,7 +110,10 @@ function track(i){
   $('explain').textContent=s+' · Ring '+level+'. '+(active.has(i)?
    (!rim&&scene.added.has(i)?'One of the 24 extra sites forced to change on ring four. ':'It changes at every mark. ')+'From A to D it moves '+num(distances[120])+' units.':
    (fixed.has(i)?'Pinned for the whole path.':'Its position agrees at A, B, C and D. The graph shows its motion between marks to display precision.'))
-  if(rim&&rimData.holes[i]){
+  if(rim&&fans.pairs[i]){
+   const [j,k]=fans.pairs[i]
+   $('explain').textContent=s+' needs R'+j+' and R'+k+'. At each mark every pair of angles either misses the unit distance or causes a crossing.'
+  }else if(rim&&rimData.holes[i]){
    const [j,,,wide]=rimData.holes[i]
    $('explain').textContent=s+' needs R'+j+' to close its fan. '+(wide?
     'At all four marks the shared children are too far apart.':
@@ -119,6 +129,13 @@ function track(i){
    $('explain').textContent=s+' is one of the 11 sites that must return on every optimal path. Its largest sampled excursion here is '+num(top)+'.'
   }
  }
+ const repair=$('repair')
+ repair.hidden=!(rim&&fans.sets[i])
+ if(!repair.hidden){
+  const labels=fans.sets[i].map(k=>'R'+k)
+  const last=labels.pop()
+  repair.textContent='Weight '+(fans.weights[i]||0)+' of 83. With the five inner rings fixed, at least one of '+labels.join(', ')+' or '+last+' must move.'
+ }
  $('plot').setAttribute('aria-label',$('explain').textContent)
  show(frame)
 }
@@ -133,6 +150,16 @@ function load(name,retain=false){
  if(!retain){view=resetView();frame=0}
  const base=nine?patternScene(paths,pattern):scenes[four?3:triple?2:+small]
  const s=scene=five?extend(base,rim?rimData:rings,rim?layer:depth):base
+ $('fanFilter').hidden=!rim
+ if(rim){
+  s.added=new Set(fanLabels())
+  for(const b of document.querySelectorAll('[data-fans]'))b.setAttribute('aria-pressed',b.dataset.fans===fanGroup)
+  $('fanHint').textContent={
+   single:'22 fans lack one child. Select R233 to measure the span or R329 to see why both choices cross.',
+   pair:'49 more fans lack two children. The proof checks both circles of possible positions at once.',
+   bound:'40 fans have weight 2 and three have weight 1. Each site carries at most 2, so covering 83 requires 42 changes.'
+  }[fanGroup]
+ }
  $('rim').setAttribute('aria-pressed',rim)
  $('five').setAttribute('aria-pressed',five&&!rim)
  $('depth').hidden=!nine||rim
@@ -177,8 +204,8 @@ function load(name,retain=false){
   colors:s.T.map(t=>five&&t.some(i=>s.added.has(i))?[251,158,64]:t.filter(i=>active.has(i)).length>=2?[59,181,169]:five||t.some(i=>fixed.has(i))?[134,164,221]:[248,160,71])}
  $('wide').setAttribute('aria-pressed',!small&&!triple&&!four);$('short').setAttribute('aria-pressed',small)
  $('pinned').textContent=fixed.size+' fixed';$('back').textContent=(43-fixed.size)+' return'
- const far=rim?329:five?(depth===5?307:39):triple?68:small||four?39:9
- const example=rim?233:five?113:nine?25:four?67:60
+ const far=rim?(fanGroup==='single'?329:577):five?(depth===5?307:39):triple?68:small||four?39:9
+ const example=rim?(fanGroup==='single'?233:547):five?113:nine?25:four?67:60
  $('returner').dataset.v=example;$('returner').textContent=ids[example]
  $('far').dataset.v=far;$('far').textContent=ids[far]
  select.replaceChildren()
@@ -191,14 +218,14 @@ function load(name,retain=false){
  }
  $('context').textContent=nine?'At least 14 quiet sites must move when all 42 selected sites move and the seven original pins hold. Each path achieves this minimum. They share 11 returning sites, including 131 and 216. The remaining three are the only choices. All nine paths keep clearance above 0.010. The Four visits tab shows a different, larger motion.':four?'Seven sites stay pinned. The other 36 quiet sites move between marks. Try R67 to see a return or R39 to see the largest A to D displacement. The 42 selected sites differ at every pair of marks. The proof guarantees clearance above 0.007 for the entire sweep.':triple?'The 42 other vertices change position in each comparison. Each disk has clearance above 0.036. Section 7 proves that a separate limiting fit allows at most three nearby configurations of its 34-site core for any fixed set of quiet positions.':small?'Here 29 vertices stay fixed. At these endpoints, moving all 42 selected sites while holding the seven original pins requires at least 14 others to move. All 14 return.':'On this disk seven vertices stay fixed and 36 move and return. Both disks keep more than 0.03 units of clearance. The five rules describe which vertices change position between endpoints.'
  if(rim){
-  const blockedChanges=rimData.extra.filter(i=>active.has(i)).length
-  $('pinned').textContent=(ids.length-active.size-22+blockedChanges)+' agree'
-  $('back').textContent='22 blocked'
+  const blockedChanges=[...s.added].filter(i=>active.has(i)).length
+  $('pinned').textContent=(ids.length-active.size-s.added.size+blockedChanges)+' agree'
+  $('back').textContent=s.added.size+' highlighted'
   $('changes').textContent=(active.size-blockedChanges)+' change'
   $('claim').textContent=active.size+' sites change between marks. '+(ids.length-active.size)+' agree.'
-  $('context').textContent='Moving 20 sites opens the rim for 385 shared children. Adding 419 private children completes 272 of 385 fans. All nine paths keep the seven pins and separation above 0.002. With these five rings fixed, at least 22 new positions must change to finish.'
-  document.querySelector('.note a').href='../papers/p22/paper.html#s15'
-  document.querySelector('.fine').textContent='Orange marks the 22 blocked fans in the partial ring. Select R233 for the length test or R329 for a crossing. The dashed chord is a measurement, not an edge of the sheet.'
+  $('context').textContent='Moving 20 sites opens the rim for 385 shared children. Adding 419 private children completes 272 of 385 fans. All nine paths keep the seven pins and separation above 0.002. 71 fans are blocked at each mark. With the refitted five rings fixed, at least 42 new positions must change to finish.'
+  document.querySelector('.note a').href='../papers/p22/paper.html#s16'
+  document.querySelector('.fine').textContent='Orange marks the selected group. Larger dots show the sites used in a fan’s proof when their layer is visible. Dashed lines measure spans.'
  }else if(five){
   $('pinned').textContent=(ids.length-active.size)+' agree'
   $('back').textContent='24 added'
@@ -208,7 +235,7 @@ function load(name,retain=false){
   document.querySelector('.fine').textContent='Orange marks the 24 added changes. Blue sites agree at A, B, C and D. Select a ring or path to compare the same moment.'
  }
  for(const b of buttons)b.className=+b.dataset.v===0?'':['pin','return','move'][kind(+b.dataset.v)]
- track(retain&&id<ids.length?id:rim?233:five?113:nine?59:small?60:far)
+ track(retain&&id<ids.length?id:rim?example:five?113:nine?59:small?60:far)
 }
 function advance(t){
  if(!raf)return
@@ -260,7 +287,7 @@ function radiusPanel(data){
  examples.value='nine';fill()
 }
 function init(data){
- scenes=data;rimData=scenes[7];rings=scenes[6];paths=scenes[4];radiusPanel(scenes[5])
+ scenes=data;rimData=scenes[7];fans=scenes[8];rings=scenes[6];paths=scenes[4];radiusPanel(scenes[5])
  paths.paths.forEach((r,j)=>{
   const b=document.createElement('button')
   b.textContent=j+1;b.dataset.index=j
@@ -277,6 +304,12 @@ function init(data){
  load(modes.includes(preset)?preset:'rim')
  for(const b of document.querySelectorAll('[data-layer]'))b.onclick=()=>{
   if(layer!==b.dataset.layer){layer=b.dataset.layer;load('rim',true)}
+ }
+ for(const b of document.querySelectorAll('[data-fans]'))b.onclick=()=>{
+  if(fanGroup===b.dataset.fans)return
+  fanGroup=b.dataset.fans
+  id=fanGroup==='single'?233:547
+  load('rim',true)
  }
  for(const b of document.querySelectorAll('[data-depth]'))b.onclick=()=>{
   const d=Number(b.dataset.depth)
@@ -331,6 +364,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim])=>init([...tracks,poses,sweep,patterns,radii,rings,rim])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })
