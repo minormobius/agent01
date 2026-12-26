@@ -144,6 +144,16 @@ def main():
         print("Motion", len(paths), "error units 1e-18", err, flush=True)
     assert len(paths) == 9
     check_tubes(paths, T)
+    from verify_fans import enclose
+
+    groups, _ = enclose(
+        [[path[index[i]] for i in range(617)] for path in paths],
+        "rebuilt.json.gz",
+        [(286, 1500), (328, 1500), (329, 50)],
+    )
+    assert set(groups) == {286, 328, 329} and all(
+        not links[i] <= index.keys() for i in groups
+    )
 
 
 if __name__ == "__main__":

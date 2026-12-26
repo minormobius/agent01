@@ -1,5 +1,5 @@
 import {extend,withClosure,regrow} from './rings.js'
-let isolated=false,visible
+let isolated=false,visible,frontier,extraD=false
 let rebuild=false,fit='after',grown,limits
 const rowFor=i=>limits.find(([v])=>v===i)
 const compareFit=()=>fit==='before'
@@ -29,7 +29,9 @@ function paint(coarse=false){
  if(!model)return
  model.P=poses[frame]
  const more=rim&&layer==='closure'&&showExtra&&frame%40===0?extension.last[frame/40]:null
- const display=more?{...model,P:model.P.concat(more.P.map(p=>p.map(x=>x/1e14))),T:model.T.concat(more.T),colors:model.colors.concat(more.T.map(()=>[235,64,116]))}:model
+ const showD=rebuild&&fit==='holes'&&frame===120&&extraD&&id===330
+ const last=frontier.last
+ const display=showD?{...model,P:model.P.concat([last.P.map(x=>x/1e14)]),T:model.T.concat(last.T),colors:model.colors.concat(last.T.map(()=>[252,65,108]))}:more?{...model,P:model.P.concat(more.P.map(p=>p.map(x=>x/1e14))),T:model.T.concat(more.T),colors:model.colors.concat(more.T.map(()=>[235,64,116]))}:model
  let surface=display
  visible=null
  $('isolate').hidden=!rebuild
@@ -37,12 +39,17 @@ function paint(coarse=false){
   $('isolate').setAttribute('aria-pressed',isolated)
   $('isolate').textContent=isolated?'Full sheet':'Isolate star'
   if(isolated){
-   const T=model.T.filter(t=>t.includes(id))
+   const T=display.T.filter(t=>t.includes(id))
    visible=new Set(T.flat())
-   surface={...model,T,stable:[...visible].map(i=>model.stable[i]),center:model.P[id],
-    colors:T.map(t=>t.some(i=>i>=617)?[255,162,65]:[91,193,185])}
+   surface={...display,T,stable:[...visible].map(i=>model.stable[i]||display.P[i]),center:model.P[id],
+    colors:T.map(t=>t.includes(1562)?[252,65,108]:t.some(i=>i>=617)?[255,162,65]:[91,193,185])}
    $('counts').textContent=ids[id]+' · '+T.length+' of 7 faces'
-  }else $('counts').textContent=ids.length+' vertices · '+model.T.length+' faces'
+  }else $('counts').textContent=display.P.length+' vertices · '+display.T.length+' faces'
+  if(fit==='holes'){
+   $('poseD').setAttribute('aria-pressed',showD)
+   $('poseD').textContent=showD?'Remove R1421':'Fit R330 at D'
+   if(id===330)$('fanStatus').textContent=showD?'Pink shows the extra child R1421 at D only. This separate fit has clearance above 0.0004.':'R330 can close only at D among the four marks. Both choices cross at A, B and C. Try Fit R330 at D.'
+  }
   mesh.setAttribute('aria-label',$('counts').textContent+'. Drag or use the arrow keys to rotate.')
  }
  const r=draw(mesh,surface,view,null,coarse)
@@ -57,7 +64,7 @@ function paint(coarse=false){
   ctx.beginPath();ctx.arc(x,y,radius,0,2*Math.PI)
   ctx.fillStyle=marker(i);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke()
  }
- if(more)for(const index of [1455,1456]){
+ if(more||showD)for(const index of showD?[1562]:[1455,1456]){
   const [x,y]=p[index]
   ctx.beginPath();ctx.arc(x/px,y/px,5,0,2*Math.PI)
   ctx.fillStyle='#c01e59';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.5;ctx.stroke()
@@ -107,6 +114,7 @@ function paint(coarse=false){
 const xx=k=>7+316*k/(poses.length-1), yy=k=>98-92*distances[k]/(top||1)
 function show(k){
  frame=k
+ if(k!==120)extraD=false
  if(rim&&layer==='closure'&&showExtra&&k%40===0&&(id===429||id===402)){
   const parent=extension.last[k/40].parent
   if(id!==parent){track(parent);return}
@@ -141,6 +149,7 @@ function show(k){
 }
 function track(i){
  id=i;select.value=i
+ if(id!==330)extraD=false
  for(const b of buttons)b.setAttribute('aria-pressed',Number(b.dataset.v)===id)
  distances=poses.map(p=>Math.hypot(...p[id].map((x,j)=>x-poses[0][id][j])))
  top=Math.max(...distances)
@@ -197,6 +206,7 @@ function track(i){
  }
  if(rebuild){
   const entry=rowFor(i),missing=grown.holes[i]
+  for(const b of document.querySelectorAll('[data-site-id]'))b.setAttribute('aria-pressed',+b.dataset.siteId===i)
   for(const b of $('roots').children)b.setAttribute('aria-pressed',+b.dataset.site===i)
   if(entry&&fit!=='holes'){
    const [,pad,sites]=entry
@@ -206,7 +216,11 @@ function track(i){
    repair.textContent='With rings one to four unchanged, closing R'+i+' requires a shift greater than '+(pad/1e6).toFixed(5)+' edge lengths at one or more of these sites on ring five. '+support+'.'
   }else{
    $('fanStatus').textContent=fit==='holes'?'Select any orange parent to see which sites it still needs.':'Select one of the six parents to see its displacement bound.'
-   if(!compareFit()&&i>=232&&i<617)$('fanStatus').textContent=missing?'R'+i+' still needs '+missing.map(k=>'R'+k).join(' and ')+'. The new fit leaves this star open.':'R'+i+' has all seven triangles.'
+   if(!compareFit()&&i>=232&&i<617){
+    const why={length:'The two neighbors are too far apart at all four marks.',contact:'Both choices cross the sheet at all four marks.',pair:'No angle pair works at any mark with the existing sites fixed.'}
+    const blocked=[286,328,329].includes(i)
+    $('fanStatus').textContent=missing?'R'+i+' still needs '+missing.map(k=>'R'+k).join(' and ')+'. '+(blocked?'Even replacing the whole rim cannot close this star. The inner fit must move by more than '+(i===329?'0.00005':'0.00150')+' at some site in its proof.':i===330?'Only D works with all other sites held in place.':why[frontier.reasons[i]]):'R'+i+' has all seven triangles.'
+   }
   }
  }
  if(rim&&fanGroup==='cost'&&i>=617){
@@ -240,6 +254,7 @@ function load(name,retain=false){
  if(rebuild){
   s.added=new Set(fit==='holes'?Object.keys(grown.holes).map(Number):limits.map(([i])=>i))
   $('roots').hidden=fit==='holes'
+  $('obstacles').hidden=fit!=='holes'
   for(const b of document.querySelectorAll('[data-fit]'))b.setAttribute('aria-pressed',b.dataset.fit===fit)
  }
  $('fanFilter').hidden=!rim
@@ -326,9 +341,9 @@ function load(name,retain=false){
   if(rebuild){
    $('changes').textContent=(active.size-blockedChanges)+' other changes'
    $('claim').textContent=compareFit()?'No sixth ring can complete these five rings.':'945 of 1,008 rim sites · 324 of 385 stars complete'
-   $('context').textContent=compareFit()?'Each orange parent independently blocks completion throughout all nine motions. Keeping rings one to four requires changing at least six distinct sites on ring five. The previous 84-site cover only considered changes on ring six.':'The first four rings follow the same motion. Refitting 38 sites on ring five opens all six formerly blocked fans with clearance above 0.002 on all nine paths. The 63 remaining sites belong to 61 stars. Their feasibility is still open.'
+   $('context').textContent=compareFit()?'Each orange parent independently blocks completion throughout all nine motions. Keeping rings one to four requires changing at least six distinct sites on ring five. The previous 84-site cover only considered changes on ring six.':'The first four rings follow the same motion. Refitting 38 sites on ring five opens all six formerly blocked fans with clearance above 0.002 on all nine paths. 63 sites remain. R286, R328 and R329 each require another change to the inner fit. Select 61 open to inspect them.'
    document.querySelector('.note a').href='https://github.com/minormobius/agent01/tree/claude/seven-frame-refit/seven/lab/refit/fanlimit'
-   document.querySelector('.fine').textContent=fit==='holes'?'Orange marks unfinished stars. Each needs one or two private children.':'Orange marks the six parents. Larger dots show the selected group on ring five and its new children. Compare the fits at the same angle and time.'
+   document.querySelector('.fine').textContent=fit==='holes'?'With this sheet fixed, none can close at A, B or C. Only R330 can close at D. The pink addition is static.':'Orange marks the six parents. Larger dots show the selected group on ring five and its new children. Compare the fits at the same angle and time.'
   }
  }else if(five){
   $('pinned').textContent=(ids.length-active.size)+' agree'
@@ -391,14 +406,18 @@ function radiusPanel(data){
  examples.value='nine';fill()
 }
 function init(data){
- grown=data[11];limits=data[12]
+ grown=data[11];limits=data[12];frontier=data[13]
+ for(const b of document.querySelectorAll('[data-site-id]'))b.onclick=()=>track(+b.dataset.siteId)
+ $('poseD').onclick=()=>{
+  stop();extraD=!extraD;frame=120;track(330)
+ }
  for(const [site] of limits){
   const b=document.createElement('button')
   b.textContent='R'+site;b.dataset.site=site;b.onclick=()=>track(site)
   $('roots').append(b)
  }
  for(const b of document.querySelectorAll('[data-fit]'))b.onclick=()=>{
-  fit=b.dataset.fit
+  extraD=false;fit=b.dataset.fit
   if(fit==='holes'){if(!grown.holes[id])id=233}
   else if(!rowFor(id))id=352
   load('regrown',true)
@@ -495,6 +514,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure','regrown','limits'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure','regrown','limits','frontier'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })

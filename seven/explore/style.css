@@ -184,3 +184,8 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 #isolate[aria-pressed=true]{background:white;color:var(--dark)}
 
 #isolate[aria-pressed=true]{left:auto;right:66px;top:14px}
+#obstacles{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#obstacles button{min-height:42px;background:white;border-radius:7px;border:1px solid #bccfcf}
+#obstacles button[aria-pressed=true]{background:var(--dark);color:white}
+#obstacles #poseD{grid-column:1/-1;border-color:#bd748b;color:#862046}
+#obstacles #poseD[aria-pressed=true]{background:#95204c;color:white}

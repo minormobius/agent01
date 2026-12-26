@@ -290,3 +290,10 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Six reopened stars, 1,562 sites, 2,116 faces on all nine paths.')
+const frontier=JSON.parse(read('frontier.json'))
+assert.deepEqual(Object.keys(frontier.reasons),Object.keys(grown.holes))
+assert.equal(Object.values(frontier.reasons).filter(s=>s==='length').length,12)
+const poseD=regrow(reference,rim,grown).P[120]
+assert.deepEqual(grown.holes[330],[1421])
+unitFaces(poseD.concat([frontier.last.P.map(x=>x/1e14)]),frontier.last.T)
+console.log('All 61 marked fan tests indexed, static D addition at R330 checked.')

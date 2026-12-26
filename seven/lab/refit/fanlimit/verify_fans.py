@@ -20,7 +20,7 @@ def reference():
         yield c[:617]
 
 
-def check(paths):
+def enclose(paths, filename, rows):
     assert len(paths) == 9 and D % R == 0
     g = D // R
     base = paths[0]
@@ -41,17 +41,10 @@ def check(paths):
     full = [radius(i, True) * g for i in range(617)]
     drift = [radius(i, False) * g for i in range(617)]
     speeds = [speed(c) * g for c in base]
-    doc = json.loads(gzip.decompress((here / "angles.json.gz").read_bytes()))
+    doc = json.loads(gzip.decompress((here / filename).read_bytes()))
     groups = {}
     display = []
-    for i, delta in [
-        (352, 4250),
-        (327, 3250),
-        (276, 750),
-        (346, 200),
-        (287, 150),
-        (303, 100),
-    ]:
+    for i, delta in rows:
         eps, items = doc[str(i)]
         assert eps == delta
         pad = D * eps // 10**6
@@ -93,6 +86,15 @@ def check(paths):
             sorted(group),
             flush=True,
         )
+    return groups, display
+
+
+def check(paths):
+    groups, display = enclose(
+        paths,
+        "angles.json.gz",
+        [(352, 4250), (327, 3250), (276, 750), (346, 200), (287, 150), (303, 100)],
+    )
     assert groups[327].isdisjoint(groups[352])
     rim = {k: {i for i in g if level[i] == 5} for k, g in groups.items()}
     print("Ring five", rim)

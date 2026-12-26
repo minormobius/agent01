@@ -17,18 +17,19 @@ The reference is the **refitted** five-ring disk on 617 sites in §15. A fan com
 | New fit | 385 | 560 | 324 | 1,562 | 2,116 |
 | Target | 385 | 623 | 385 | 1,625 | 2,240 |
 
-The new construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. Their joint feasibility is open. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
+The new construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. The final section proves that the new disk also requires a change on ring five or further in. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
 
 ## Replay
 
-Run both commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
+Run all three commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
 
 ```sh
 python3 -S verify_fans.py
 python3 -S refit_fans.py
+python3 -S frontier.py
 ```
 
-The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths. Both use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the two viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
+The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans at the marked placements. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
 
 ## How much has to move?
 
@@ -105,3 +106,23 @@ The final witness stands alone. In the triangular order of §15 retain the calcu
 Use the cubic gauges and contraction of Paper 22 §§13 and 15. At all four marks the squared bar residuals are below 10⁻⁷⁶, the absolute three-row determinants exceed 0.02 and squared Frobenius norms are below four. Dependency depth is at most 11, giving marked corrections below 10⁻³⁹. Equal marked data with agreeing predecessors give the same corrected position by uniqueness. For all other appended positions the marked centers are pairwise more than 10⁻⁵ apart. In the displayed complex 745 positions differ between each pair of marks and 817 agree.
 
 For all nine paths the integer replay checks predictor speed below 0.70, correction below 0.00002 and the common marked neighborhoods. The adaptive separating projections of §15 check the actual induced triangles only. There are 63,006 interval tests, with maximum dyadic denominator 256. This certifies clearance above 0.002 between disjoint subfaces also between the marks. The rendered samples play no role in the proof.
+
+## Where the new rim stops
+
+**Again allow all sixth-ring positions to change.** The same continuous test on the rebuilt five rings excludes at least three parents. Thus this new five-ring fit cannot be kept either. The second replay applies the identical ball and angle verifier to the new predictors, with the physical index map applied first. The trees are in `rebuilt.json.gz`. Each row requires a displacement exceeding the given radius somewhere in its support. If the first four rings stay in place, only the listed sites can supply that displacement.
+
+| Parent | Radius | Time intervals | Ring-five part |
+|---|---:|---:|---|
+| 286 | 0.00150 | 8 | 284, 285, 286, 288, 289, 465, 467, 468, 471 |
+| 328 | 0.00150 | 16 | 285, 327, 328, 329, 532, 533, 535, 536, 537 |
+| 329 | 0.00005 | 103 | 327, 328, 329, 330, 532, 533, 535, 536, 537, 538 |
+
+The parts for 286 and 329 are disjoint. Holding the first four rings forces at least two fresh fifth-ring changes. An immediate search target is a joint refit around 286–287 and another around 327–329, with the formerly blocked parents required to stay complete.
+
+**Keep all 1,562 sites at their new marked placements.** The exact number of additional complete stars possible at A, B and C is zero. At D it is one, at R330 only. Thus 324 is optimal for a common set of complete stars under this constraint, and 325 is attained separately at D. This statement concerns completed stars, allowing for the possibility of adding isolated parts of a fan.
+
+For each one-site gap the two neighbors on ring six are known. Use the same two-root formula, now with a single ball per neighbor. Rounding the marked coordinates to the 10²⁴ grid and including their correction costs less than two grid units. At every mark 12 gaps fail the length test. For 47 more at A, B and C, or 46 at D, the verifier exhibits a crossing on each branch and checks all five strict signs with ball errors included. At D the remaining branch at R330 puts R1421 within 10⁻¹⁸ of the recorded grid point. Rounding to the separation test's 10¹⁵ grid therefore still costs less than two units per point. Direct separation of the enlarged complex exceeds 0.0004. The site is omitted from all connecting motions.
+
+At R404 and R537 two private children are missing. Each runs on a circle about its fixed edge. The earlier [two-circle test](../closure/README.md) applied to `pairs.json` excludes every angle pair at all four marks by length or crossing. Its fixed input error requirement is met by the marked correction estimate above.
+
+Taking the sixth-ring labels read by each exclusion gives necessary sets of positions to change when holding the new five rings. For each mark, the minimum number of labels meeting all these particular sets is 47. To check it, take any unhit set, branch on which of its labels to select, and delete all sets containing that label. Every cover occurs in one of those branches. The stronger three exclusions above already rule out every repair confined to ring six, so the cover count serves only to describe this restricted test.
