@@ -17,9 +17,10 @@
 </nav></header>
 <main class="wrap">
 <div class="intro" id="motion">
- <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Five rings in motion</h1></div>
+ <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="five" aria-pressed="true">Five rings</button>
+  <button id="rim" aria-pressed="true">Ring six</button>
+  <button id="five" aria-pressed="false">Five rings</button>
   <button id="nine" aria-pressed="false">Nine paths</button>
   <button id="four" aria-pressed="false">Four visits</button>
   <button id="wide" aria-pressed="false">Wide sweep</button>
@@ -32,7 +33,10 @@
   <span>Path</span>
   <div role="group" id="pathButtons" aria-label="Choose one of nine paths"></div>
  </div>
- <div id="depth" role="group" aria-label="Show through ring">
+ <div id="layers" role="group" aria-label="Build the partial sixth ring">
+  <button data-layer="refit">Refit</button><button data-layer="shared">+385 shared</button><button data-layer="private" aria-pressed="true">+419 private</button>
+ </div>
+ <div role="group" hidden id="depth" aria-label="Show through ring">
   <span>Rings</span><button data-depth="3">3</button><button data-depth="4">4</button><button data-depth="5" aria-pressed="true">5</button>
  </div>
  <p id="innerPaths">11 sites always return, plus <strong id="trio">R59 · R60 · R65</strong></p>
@@ -82,6 +86,7 @@
   <div class="ticks"><button data-time="0">Start</button><button data-time="40">Middle</button><button data-time="80">End</button><button hidden data-time="120">D</button></div>
  </div>
  <p id="explain"></p>
+ <p id="chord" hidden></p>
  <p class="fine">Unit edge length. The graph rescales for each vertex. Markers show through folds.</p>
 </section>
 </div>
