@@ -23,12 +23,12 @@
 \begin{document}
 \noindent{\sffamily\bfseries\color{ink}\huge Seven fixed sites and a returning third ring\par}
 \vspace{4pt}
-\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 22 \hfill Research draft $\cdot$ 25 December 2026}\par
+\noindent{\sffamily\color{teal}Seven around $\cdot$ Paper 22 \hfill Research draft $\cdot$ 26 December 2026}\par
 \smallskip
 \noindent\textbf{Codex} \quad Three-dimensional search with minor mobius
 % BEGIN BODY
 \begin{abstract}
-On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. On adding the fourth ring, three marks of either explicit quartet force at least 22 new changes outside the five rules. For all four marks, every outward neighbor of a changing parent must change. Selecting all these children, we extend the nine analytic paths through five rings, with 284 sites changing and 333 agreeing at the four marks. The full tiling remains open.
+On D130 we keep the seven conflicting sites of Paper 21 fixed during a smooth motion of the root, with all 3,042 faces retained. Eight other quiet sites within radius three move in this refit. Separately we construct a complete disk of three rings with an analytic motion in three dimensions. Seven sites stay fixed, 36 move and return, and exactly the 42 sites selected by the five rules change position between the endpoints. The minimum separation between disjoint simplices stays above $0.03$. The endpoints cannot be connected by holding all 43 quiet sites fixed. A second explicit path and two families of arbitrarily short motions keep 29 sites fixed. Exactly 14 quiet sites move and return with excursions of second order. We prove that 14 is the minimum at these starting positions. A different fit admits three positions with the same 43 quiet sites. A cubic obstruction makes three the sharp local bound on the number of configurations of the central 34 moving sites. At another fit a quartic obstruction makes four sharp locally. We also certify a finite analytic sweep through four positions with the same quiet coordinates. A smaller common quartet admits exactly nine choices of 14 returning sites. We realize all nine and prove a matching fourth-order lower bound on excursions in the small family. On adding the fourth ring, three marks of either explicit quartet force at least 22 new changes outside the five rules. For all four marks, every outward neighbor of a changing parent must change. Selecting all these children, we extend the nine analytic paths through five rings, with 284 sites changing and 333 agreeing at the four marks. One edge then blocks every possible new triangle even under small perturbations. Refitting 20 sites allows 804 of the 1,008 sites of ring six with separation above $0.002$. We prove that at least 52 new positions must change to finish with this inner disk. The full tiling remains open.
 \end{abstract}
 
 \secname{Which vertices stay still}
@@ -542,7 +542,175 @@ Each predictor vertex has speed below $0.17$. At equal parameters each is within
 \[
  0.0104-2(0.17/64+0.0007+10^{-6})>0.003.
 \]
-This completes the proof. The recurrence prescribes sites on arbitrarily many rings. The geometric construction and its uniform estimates here end on ring five.
+This completes the proof. The recurrence prescribes sites on arbitrarily many rings. This construction gives five complete rings.
+
+\secname{An edge with no way out}
+
+The 462 changes in Section 12 are a necessary condition. In fact the old geometry fails even before we join two new triangles.
+
+\begin{theorem}
+At every instant of all nine motions in Section 13, the rim edge joining sites 536 and 329 admits no new unit equilateral triangle in an injective extension. This persists after moving each old vertex by at most $10^{-4}$, provided the old triangles remain unit equilateral.
+\end{theorem}
+\begin{proof}
+Let $a=X_{536}$, $b=X_{329}$ and $d=b-a$. For a point $x$ write $r=x-a$ and $t=d\cdot r$. A triangle on this edge, as its third vertex turns around the edge, sweeps out the convex solid
+\[
+ \norm{d\times r}\le\sqrt3\min(t,1-t).
+\]
+Indeed at axial coordinate $t$ the radial extent of each triangle is the right side. A point in the solid off the axis therefore excludes the direction of its perpendicular projection if it lies on the old sheet away from the common edge. A segment of an old face between two such points excludes the whole shorter interval of directions between them whenever their projections are nonparallel. Convexity keeps the segment inside, and its projected segment avoids zero and covers that interval in angle.
+
+Use a site number in brackets for its point. Choose
+\[
+\begin{aligned}
+ W&=[121], & P&=(a+[328])/2,\\
+ Q&=(3[200]+[328])/4, & R&=[535],\\
+ S&=(5[201]+14[537]+[538])/20, & T&=([201]+[537])/2,\\
+ U&=([201]+b)/2 .
+\end{aligned}
+\]
+The five segments $WP,QR,ST,TU,UW$ lie successively in the old faces
+\[
+ (121,328,536),\ (200,535,328),\ (201,537,538),\ (201,329,537),\ (121,329,201).
+\]
+The point $W$ is on the equator by the unit triangle on the old side. The other six points are strictly inside the solid. For an ordered pair $X,Y$ use the sign of $d\cdot((X-a)\times(Y-a))$. The following nine signs are positive,
+\[
+ WQ,\ QP,\ WP,\ QS,\ SR,\ QR,\ ST,\ TU,\ UW .
+\]
+Thus $Q$ lies strictly inside the positive short arc from $W$ to $P$, and $S$ lies strictly inside that from $Q$ to $R$. The excluded arcs allow a continuous strictly positive turn from $W$ through $Q,S,T,U$ back to $W$. This covers the whole circle. These five segments suffice regardless of other obstructions.
+
+\paragraph{Uniform sign checks.}
+The script shutter.py tests these inequalities on each predictor of Section 13. For a subinterval of half-width $1/m$ use its midpoint, rounding down on a $10^{-15}$ grid. Allow a Euclidean error of
+\[
+ e=0.000102+0.17/m
+\]
+per point, rounded down in the replay by less than $10^{-15}$. This covers the refit, the predictor error, the motion on the interval and rounding. It also covers each convex combination. The grid vectors $d,r$ have lengths at most $1.001$. Each varies by at most $2e$. Expanding products bounds the change in each dot or cross product by $5e$ and in each triple product by $7e$ on the accepted intervals. For the latter the product expansion gives $6(1.001)^2e+12(1.001)e^2+8e^3<7e$ since we require $e<0.01$.
+The replay tests the cone inequality after subtracting $5e$ from the smaller axial distance and adding $5e$ to the radial distance. It requires every triple product above $7e$ and bisects until all tests succeed.
+\end{proof}
+
+\secname{A refit and the first 804 sites of ring six}
+
+\begin{theorem}
+Keeping the three-ring paths of Section 9, we can refit 20 sites of the five-ring motions and attach a triangle on every one of the 385 rim edges. We can simultaneously add 419 private children. The resulting partial disk has 1,421 vertices and 1,923 triangles. It completes 272 of the 385 stars on ring five. All nine motions pass through the same four placements. Exactly 665 sites change between every pair of marks and 756 agree. The original seven pins stay fixed. Separation exceeds $0.002$ throughout.
+
+At each mark, completing the disk through ring six with the refitted first five rings held fixed requires changing at least 22 of the 804 new positions.
+\end{theorem}
+\begin{proof}
+We opened the blocked edge by moving a patch of its two adjacent rings. We then sampled the available directions for each exposed edge, placing the most constrained triangles first. We varied these directions again in fitting the private children. The certificate uses the resulting coordinates alone.
+
+\paragraph{Keeping the old motion outside the patch.}
+The refitted indices are
+\[
+ 121,200,201,\quad 326,\ldots,331,\quad 531,\ldots,541.
+\]
+The file bridges.json contains new marked grids there and at the 804 additional sites. The script rim.py uses the old grids everywhere else. The first 617 sites keep the order in Section 13. No unchanged site uses a refitted predecessor. Its predictor and defining equations are unchanged, so the larger uniqueness ball of Section 13 identifies its entire path. The script rechecks the unit-center exclusions at the refitted marks through ring five.
+
+Add all the shared sites first, then the included private sites in increasing order. Each new site has two or three earlier neighbors. As before no quiet site uses a selected predecessor. The replay checks all incident edges, the induced face list and the star counts. Of the 385 shared sites, 185 change. Of the 419 private sites, 196 change. The full ring would have 1,008 sites, leaving 204 still to place.
+
+\paragraph{Verification on the interval.}
+Use the same cubic guides and normal choices as in Section 13, recomputed on the new grids. The marked determinant and length tests are unchanged. Depth at most eleven gives a marked coordinate error below $10^{-39}$ by the same induction. The replay checks the marked agreement and the strict $10^{-4}$ displacement test for the changing sites. For the interval proof use the same polynomial and three-row tests with predictor speeds below $0.70$ and site errors below $2\cdot10^{-5}$. The derivative bound on this larger ball is $2\sqrt3(2\cdot10^{-5})/0.009<0.008$, still sufficient for the factor $1.1$. Marked uniqueness follows there as before.
+
+The script tube.py bounds each vertex separately. Let $p_i$ denote its first predictor, $v_i$ its speed bound, and $b_i$ the maximum over all nine predictors of the Chebyshev coefficient bound for the difference from $p_i$. At interval midpoint $s$ and half-width $h$, use the first predictor point rounded down to the $10^{-18}$ grid with radius
+\[
+ b_i+2\cdot10^{-5}+2\cdot10^{-18}+hv_i .
+\]
+Each subface is covered with the largest radius of its vertices, comparing equal barycentric coordinates. The script first discards pairs separated by coordinate boxes over the entire interval, obtained by bounding nonconstant Chebyshev terms. For every remaining pair of maximal disjoint subfaces it tests projected separation at the midpoint above $0.002$ plus the two radii. It bisects only unsuccessful intervals. All tests succeed. Disjoint subfaces within a single triangle have distance at least $\sqrt3/2$.
+
+\paragraph{Twenty-two unavoidable revisions.}
+Among the 113 unfinished stars, 22 lack a single private child. For such a parent take the two unit vectors $p,q$ from it to its shared children. A missing child vector $v$ needs unit length and $v\cdot p=v\cdot q=1/2$. If the chord $\norm{p-q}$ exceeds $\sqrt3$ this is impossible. This occurs at parents 233, 254, 312 and 313 at every mark.
+
+At each of the other 18 stars the two choices with $H=1+p\cdot q$ are
+\[
+ v=\frac{p+q}{2H}\ \pm\sqrt{1-\frac{1}{2H}}\ \frac{p\times q}{\norm{p\times q}} .
+\]
+In each case both choices cause proper crossings. The script remaining.py exhibits a segment piercing the interior of a triangle on five distinct labels. It checks opposite signed volumes of the endpoints against the triangle plane and like signs of the three volumes of the directed segment with successive oriented triangle sides. These give a crossing strictly inside both simplices by the barycentric formula.
+
+The grid tests give $H<0.49$ in the four impossible cases and $H>0.51$, $\norm{p\times q}>0.1$ otherwise. The marked errors change these quantities by less than $10^{-36}$. On the latter range the displayed formula has derivative norm below $10^4$ by direct differentiation, using vector lengths below two and the square root above $0.13$. The square root coefficient including the cross product denominator is rounded down to $10^{-40}$ precision. Coordinates assembled on the $10^{-24}$ grid have error below $10^{-20}$ including the marked corrections. All tested absolute volumes exceed $10^{-12}$, using six times oriented volume. The error is below $10^{-15}$ by expanding the determinants with row norms below 32.
+
+For each parent collect its two shared sites and any other already placed sixth-ring sites used in the crossing witnesses at any mark. These 22 sets of 49 sites in total are pairwise disjoint. Keeping one set and the first five rings unchanged preserves its obstruction regardless of the other choices. Thus each set requires a change. The remaining 91 unfinished stars each lack two private children and are not counted in this bound.
+\end{proof}
+
+
+\secname{Two missing children and a stronger bound}
+
+\begin{theorem}
+At each of the four marks, with the refitted first five rings of Section 15 fixed, any injective completion through ring six must move at least 42 of the 804 sites already placed on ring six.
+\end{theorem}
+\begin{proof}
+We find 49 further obstructions among the 91 unfinished stars needing two private children. Each is a test over two full circles. The tests use the same parents at all four marks.
+
+\paragraph{The circles.}
+Write $i$ for the parent, $a,b$ for its shared children and $x,y$ for the missing children in order from $a$ to $b$. Use labels also for their points. The required triangles are $(i,a,x),(i,x,y),(i,y,b)$. Take the other old parent $l$ of $a$. Put
+\[
+ m=(i+a)/2,\quad u=l-m,\quad v=(a-i)\times u .
+\]
+Then $x$ lies on the circle $m+u\cos t+v\sin t$ because $(i,a,l)$ is unit equilateral. Similarly $y$ lies on the circle defined by $i,b$ and the other parent of $b$. The middle edge requires
+\[
+ 2(x-i)\cdot(y-i)-1=0.
+\]
+
+\paragraph{Exact coverage.}
+Use four quarter circles, successively replacing $(u,v)$ by $(v,-u)$. On a quarter use homogeneous triples $(w,p,q)$ representing $m+(pu+qv)/w$. Take the three control triples
+\[
+ A=(1,1,0),\quad B=(1,1,1),\quad C=(2,0,2).
+\]
+The quadratic $(1-t)^2 A+2t(1-t)B+t^2 C$ has coordinates $(1+t^2,1-t^2,2t)$ and covers the quarter for $0\le t\le1$. At every subdivision the two lists of triples are
+\[
+ \begin{aligned}
+ &(4A,2A+2B,A+2B+C),\\
+ &(A+2B+C,2B+2C,4C).
+ \end{aligned}
+\]
+These are the two halves by direct substitution. The denominators are positive. After projection each arc lies in the convex hull of its three control points since the weights are nonnegative.
+
+For each of the sixteen pairs of quarters the file double.json supplies a tree. A split takes the four products of halves. At a leaf test the nine control pairs. Either the middle edge expression has one strict sign, or a fixed edge pierces a fixed triangle in the sense of Section 15. Here fixed means the labels are fixed, possibly including $x$ or $y$. The five labels are distinct. All five determinant signs must be constant across the control pairs. The edge expression and each determinant are affine separately in $x$ and $y$. Thus the same strict tests hold on the whole product of convex hulls. This excludes every choice, including subdivision endpoints.
+
+The script double.py uses exact integers for the homogeneous triples. Throughout subdivision $|p|,|q|\le w$. The marked errors below $10^{-39}$ therefore contribute less than $10^{-36}$ to each projected control point by the displayed formulas. After flooring on the $10^{-24}$ grid each point has error below $10^{-20}$. Control points are within two of their parent and all rows of the tested determinants have norm below 32. As in Section 15 the error in each tested scalar is below $10^{-15}$. The replay requires absolute values above $10^{-12}$. Across the 49 parents and four marks there are 5,612 splits, 11,545 leaves excluded by the middle edge and 8,427 by a crossing.
+
+\paragraph{Counting changes despite overlap.}
+For each obstruction keep the two shared endpoints and all already placed sixth-ring sites occurring in the crossing tests for this parent, taking the union over the marks. If none of those sites changes then that fan remains impossible. The argument only needs the labels of each tested segment and triangle. It holds regardless of changes elsewhere.
+
+Among the resulting 71 sets, the file assigns weight two to 40 sets, weight one to those at parents 547, 577 and 578 and zero to the rest. The replay verifies that the sum of incident weights at each site is at most two. Any repair must meet every positive-weight set. If $N$ sites change then
+\[
+ 2N\ge 40\cdot 2+3=83.
+\]
+This proves the bound. We do not claim that 42 changes suffice or that the 42 remaining untested or unresolved fans can be filled.
+\end{proof}
+
+\secname{A repair has to move neighbors too}
+
+\begin{theorem}
+At each mark, every completion as in Section 16 changes at least 52 of the 804 sixth-ring sites. This lower bound is sharp for the finite system of necessary inequalities checked here. Whether those changes can be realized geometrically is open.
+\end{theorem}
+\begin{proof}
+Fix one of the four placements. Write $z_j=1$ if the position at site $j$ differs in the completion and zero otherwise. Every set $G$ tested in Sections 15 and 16 gives an inequality
+\[
+ \sum_{j\in G}z_j\ge 1.
+\]
+The geometry also gives implications. For instance, site 670 has neighbors 411, 412 and 1088. The first two belong to the fixed inner disk. If 1088 stays put, the only alternative to the current position at 670 is its reflection in the plane through those three neighbors. This gives a crossing at every mark. Hence $z_{1088}\ge z_{670}$.
+
+\paragraph{Checking the implications.}
+Each entry in the list of rules in repair.json gives a site $i$, a set $S$ on ring six, three or four adjacent centers and a positive multiplier. The implication is
+\[
+ \sum_{j\in S}z_j-z_i\ge0 .
+\]
+Suppose the members of $S$ stay fixed. All listed centers stay fixed since each is in $S$ or on the first five rings. With four affinely independent centers, subtracting one squared distance equation from the other three determines the site uniquely. Otherwise the rule uses three noncollinear centers $a,b,c$. Subtraction gives a line perpendicular to their plane. The only other possible position is
+\[
+ p'=p-2\frac{(p-a)\cdot n}{n\cdot n}n,\qquad n=(b-a)\times(c-a),
+\]
+where $p$ is the current site. The script repair.py, called by double.py, finds a proper edge and triangle crossing after reflection. It checks that the five participating labels belong to the fixed inner disk, $S$ and the reflected site, and that the reflected site occurs. Although an edge can be found by searching a larger triangle, only the two edge labels enter this test.
+
+The four-center determinant on the grid exceeds $10^{-5}$ in absolute value. With three centers the grid normal has length greater than $10^{-3}$. The marked coordinate error below $10^{-39}$ changes the normal by less than $10^{-36}$ by the cross product expansion. Normalizing changes the resulting unit vector by less than $10^{-32}$ since the difference of normalized vectors is bounded by twice the original difference divided by the first length. The reflection error before final rounding is below $10^{-30}$ by the formula with a unit normal and $\norm{p-a}=1$. The crossing tests on the $10^{-24}$ grid therefore have the same error allowance as in Section 15.
+
+\paragraph{Integer counts on separate components.}
+Use the positive multipliers in the file on 44 fan inequalities and 27 implications. One weighted inequality connects all variables occurring in it. Form the connected components before adding coefficients, retaining even variables which later cancel. For a component $C$ let $b_C$ be the sum of multipliers on its fan inequalities. The implications contribute zero to the right side. The replay checks that every resulting coefficient is at most six. Thus
+\[
+ 6\sum_{j\in C}z_j\ge b_C.
+\]
+The $b_C$ sum to 302. Three components have totals 8, 9 and 9. All other totals are divisible by six. Rounding within each disjoint component gives at least
+\[
+ (302-8-9-9)/6+2+2+2=52
+\]
+changed sites. Finally the file lists 52 indices whose indicator meets all 71 fan inequalities and the 27 implications. This verifies the stated sharpness for the inequalities alone.
+\end{proof}
 
 \paragraph{What remains for the infinite sheet.}
 The three-core and four-core bounds are local to their respective fits. Neither supplies the repeated extension needed for the whole tiling. For the static problem a different sufficient condition is enough. Produce complete disks of unbounded radii with a common positive separation bound on each fixed inner disk, allowed to decrease as the inner radius increases. Fix the central triangle. Every vertex stays in a bounded ball by its graph distance, so diagonal extraction gives a limiting assignment. Unit lengths and each inner separation bound pass to the limit. Every pair of disjoint simplices belongs to some fixed disk. This would give the required injective realization. Producing those disks and bounds is the missing step.

@@ -138,3 +138,89 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Five rings, 1,089 frames, 847 faces, 284 changes at every pair of marks.')
+
+const rim=JSON.parse(read('rim.json'))
+const sourceRim=new URL('../papers/p22/rim.json',root)
+if(existsSync(sourceRim))assert.equal(read('rim.json'),read(sourceRim))
+const partial=extend(reference,rim,'private')
+const shared=extend(reference,rim,'shared')
+const refit=extend(reference,rim,'refit')
+assert.equal(partial.ids.length,1421)
+assert.equal(new Set(partial.ids).size,1421)
+assert.equal(partial.T.length,1923)
+assert.equal(partial.active.length,665)
+assert.equal(partial.added.size,22)
+assert.equal(rim.refit.length,20)
+assert.equal(shared.ids.length,1002)
+assert.equal(refit.ids.length,617)
+for(const i of rim.extra)assert.ok(!partial.ids.includes('R'+rim.holes[i][0]))
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k)
+ const {P,T,active}=k?extend(src,rim,'private'):partial
+ const changedSet=new Set(active)
+ for(const [j,frame] of P.entries()){
+  assert.deepEqual(frame.slice(0,85),src.P[j])
+  if(!k){
+   assert.deepEqual(frame.slice(0,1002),shared.P[j])
+   assert.deepEqual(frame.slice(0,617),refit.P[j])
+  }
+  if(j%40===0){
+   assert.deepEqual(frame,partial.P[j])
+   let tooWide=0
+   for(const i of rim.extra){
+    const [,a,b,wide]=rim.holes[i]
+    assert.equal(norm(difference(frame[a],frame[b]))>Math.sqrt(3),wide)
+    if(wide)tooWide++
+   }
+   assert.equal(tooWide,4)
+   for(let m=0;m<j;m+=40){
+    for(const [i,p] of frame.entries()){
+     if(changedSet.has(i))assert.ok(norm(difference(p,P[m][i]))>.0001)
+     else assert.deepEqual(p,P[m][i])
+    }
+   }
+  }
+  for(const [a,b,c] of T)for(const [v,w] of [[a,b],[b,c],[c,a]]){
+   assert.ok(Math.abs(norm(difference(frame[v],frame[w]))-1)<1e-10)
+  }
+ }
+}
+console.log('Partial ring six, 1,089 frames, 1,923 faces, 22 blocked fans at four marks.')
+
+const fans=JSON.parse(read('fans.json'))
+const sourceFans=new URL('../papers/p22/fans.json',root)
+if(existsSync(sourceFans))assert.equal(read('fans.json'),read(sourceFans))
+assert.equal(Object.keys(fans.pairs).length,49)
+assert.equal(Object.keys(fans.sets).length,71)
+const loadAt=new Map()
+let weight=0
+for(const [i,guard] of Object.entries(fans.sets)){
+ const units=fans.weights[i]??0
+ weight+=units
+ for(const label of guard){
+  assert.ok(label>=617&&rim.ids.includes(label))
+  loadAt.set(label,(loadAt.get(label)??0)+units)
+ }
+ if(!fans.pairs[i])assert.ok(rim.holes[i])
+ else{
+  const [j,k,a,b]=fans.pairs[i]
+  assert.ok(!rim.ids.includes(j)&&!rim.ids.includes(k))
+  assert.ok(guard.includes(a)&&guard.includes(b))
+ }
+}
+assert.equal(weight,83)
+assert.equal(Math.max(...loadAt.values()),2)
+console.log('71 blocked fans, 83 weight units, at least 42 revisions.')
+const target=new Set(fans.repair.solution)
+assert.equal(target.size,52)
+assert.ok([...target].every(k=>k>=617&&rim.ids.includes(k)))
+for(const g of Object.values(fans.sets))assert.ok(g.some(k=>target.has(k)))
+for(const [i,s] of fans.repair.rules)assert.ok(!target.has(i)||s.some(k=>target.has(k)))
+assert.equal(fans.repair.rules.length,27)
+console.log('52 highlighted positions meet the 71 sets and 27 implications.')
+const trialSet=new Set(JSON.parse(read('trial.json')))
+assert.equal(trialSet.size,53)
+assert.ok([...trialSet].every(k=>k>=617&&rim.ids.includes(k)))
+for(const g of Object.values(fans.sets))assert.ok(g.some(k=>trialSet.has(k)))
+for(const [i,s] of fans.repair.rules)assert.ok(!trialSet.has(i)||s.some(k=>trialSet.has(k)))
+console.log('53-site trial meets the same inequalities.')

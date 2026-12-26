@@ -1,16 +1,17 @@
-// Paper 22 §13. Solve the same sphere and plane equations on the rounded
+// Paper 22 §§13 and 15. Solve the same sphere and plane equations on the rounded
 // data for display. The integer certificate covers the entire interval.
 const sub=(u,v)=>[u[0]-v[0],u[1]-v[1],u[2]-v[2]]
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2]
 const load=p=>p.map(x=>x/1e14)
 export function extend(scene,disk,depth){
- const count=depth===4?232:617
+ // The incomplete rim has gaps in its original numbering.
+ const count=disk.ids?({refit:617,shared:1002,private:disk.ids.length})[depth]:depth===4?232:617
  const marks=disk.marks.map(row=>row.slice(0,count-85).map(load))
  const order=disk.order.filter(([i])=>i<count).map(([i,b,n])=>[i,b,n.map(load)])
  const active=disk.active.filter(i=>i<count)
  const selected=new Set(active)
- const ids=scene.ids.concat(marks[0].map((_,i)=>'R'+(i+85)))
+ const ids=scene.ids.concat(marks[0].map((_,i)=>'R'+(disk.ids?.[i+85]??i+85)))
  const T=disk.T.filter(f=>f.every(i=>i<count))
  const P=scene.P.map((p,frame)=>{
   if(frame%40===0)return p.concat(marks[frame/40])
