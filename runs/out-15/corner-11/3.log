@@ -1,0 +1,57 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 47 48 318 seven/lab/sheets/corner_box.rule corner10
+17491 angles, 17491 rectangles, 1508 corners (104 relations, 8080 folds known to 1e-3), 0 bad
+GEOMETRY OK
+680000 ranges, 7829656 points: 0 bad; least room of the direct bound 1.01e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.653 1.906 2.905 5.029
+S 0.25 margin 0.005: 132665 boxes of the grid, 2682 in [0.979167,1)
+  180 of 2682, 66s, open 0
+  232 of 2682, 235s, open 0
+  236 of 2682, 318s, open 0
+  287 of 2682, 379s, open 0
+  330 of 2682, 461s, open 0
+  339 of 2682, 3861s, open 0
+  416 of 2682, 4662s, open 0
+  432 of 2682, 4839s, open 0
+  447 of 2682, 4906s, open 0
+  468 of 2682, 4969s, open 0
+  478 of 2682, 5030s, open 0
+  530 of 2682, 5094s, open 0
+  541 of 2682, 6510s, open 0
+  551 of 2682, 6595s, open 0
+  582 of 2682, 6663s, open 0
+  608 of 2682, 6749s, open 0
+  663 of 2682, 6820s, open 0
+  667 of 2682, 7217s, open 0
+  705 of 2682, 7305s, open 0
+  730 of 2682, 7384s, open 0
+  769 of 2682, 7468s, open 0
+  817 of 2682, 7539s, open 0
+  840 of 2682, 7631s, open 0
+  906 of 2682, 7695s, open 0
+  923 of 2682, 7756s, open 0
+  932 of 2682, 7822s, open 0
+  1035 of 2682, 8239s, open 0
+  1055 of 2682, 8390s, open 0
+  1056 of 2682, 8743s, open 0
+  1089 of 2682, 8804s, open 0
+  1104 of 2682, 9019s, open 0
+  1162 of 2682, 11051s, open 0
+  1189 of 2682, 11117s, open 0
+  1283 of 2682, 11183s, open 0
+  1313 of 2682, 11247s, open 0
+  1332 of 2682, 11314s, open 0
+  1379 of 2682, 11394s, open 0
+  1386 of 2682, 11560s, open 0
+  1391 of 2682, 13450s, open 0
+  1407 of 2682, 13541s, open 0
+  1409 of 2682, 13795s, open 0
+  1438 of 2682, 13901s, open 0
+  1495 of 2682, 14000s, open 0
+  1540 of 2682, 14149s, open 0
+  1556 of 2682, 14238s, open 0
+  1581 of 2682, 14308s, open 0
+  1589 of 2682, 14476s, open 0
+CUT SHORT 0.99123714760400539
+  1592 of 2682, 19080s, open 0
+END INCOMPLETE: 1591 of 2682 grid boxes, visits 640802, leaves 321194, open 0, cut short 1, deepest 122, 19080s; complete below 0.99123714760400539

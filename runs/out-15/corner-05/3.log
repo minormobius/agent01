@@ -1,0 +1,52 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 41 48 318 seven/lab/sheets/corner_box.rule corner10
+17784 angles, 17784 rectangles, 1508 corners (90 relations, 8195 folds known to 1e-3), 0 bad
+GEOMETRY OK
+620000 ranges, 7139485 points: 0 bad; least room of the direct bound 1.03e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.653 1.906 2.905 5.029
+S 0.25 margin 0.005: 132665 boxes of the grid, 2756 in [0.854167,0.875)
+  17 of 2756, 253s, open 0
+  31 of 2756, 558s, open 0
+  123 of 2756, 621s, open 0
+  130 of 2756, 765s, open 0
+  153 of 2756, 832s, open 0
+  196 of 2756, 920s, open 0
+  205 of 2756, 1215s, open 0
+  255 of 2756, 1278s, open 0
+  338 of 2756, 1354s, open 0
+  410 of 2756, 1448s, open 0
+  471 of 2756, 1821s, open 0
+  472 of 2756, 2398s, open 0
+  506 of 2756, 2467s, open 0
+  585 of 2756, 2530s, open 0
+  646 of 2756, 2592s, open 0
+  654 of 2756, 2787s, open 0
+  660 of 2756, 2849s, open 0
+  704 of 2756, 2945s, open 0
+  740 of 2756, 3085s, open 0
+  808 of 2756, 3145s, open 0
+  815 of 2756, 6800s, open 0
+  837 of 2756, 6862s, open 0
+  845 of 2756, 6939s, open 0
+  881 of 2756, 7091s, open 0
+  944 of 2756, 7154s, open 0
+  1001 of 2756, 7224s, open 0
+  1010 of 2756, 7531s, open 0
+  1016 of 2756, 7605s, open 0
+  1050 of 2756, 7697s, open 0
+  1086 of 2756, 7841s, open 0
+  1131 of 2756, 7998s, open 0
+  1187 of 2756, 8148s, open 0
+  1188 of 2756, 8234s, open 0
+  1200 of 2756, 8296s, open 0
+  1280 of 2756, 8487s, open 0
+  1283 of 2756, 8584s, open 0
+  1340 of 2756, 11202s, open 0
+  1373 of 2756, 11263s, open 0
+  1500 of 2756, 16332s, open 0
+  1537 of 2756, 16392s, open 0
+  1599 of 2756, 16768s, open 0
+  1612 of 2756, 16828s, open 0
+CUT SHORT 0.86692292276825578
+  1638 of 2756, 19081s, open 0
+END INCOMPLETE: 1637 of 2756 grid boxes, visits 564481, leaves 283042, open 0, cut short 1, deepest 132, 19081s; complete below 0.86692292276825578

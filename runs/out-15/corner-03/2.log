@@ -1,0 +1,54 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 27 48 318 seven/lab/sheets/corner_box.rule corner10
+18298 angles, 18298 rectangles, 1510 corners (83 relations, 8245 folds known to 1e-3), 0 bad
+GEOMETRY OK
+792000 ranges, 9119790 points: 0 bad; least room of the direct bound 1.01e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.653 1.906 2.905 5.029
+S 0.25 margin 0.005: 132665 boxes of the grid, 2783 in [0.5625,0.583333)
+  14 of 2783, 311s, open 0
+  50 of 2783, 433s, open 0
+  141 of 2783, 494s, open 0
+  197 of 2783, 555s, open 0
+  253 of 2783, 748s, open 0
+  280 of 2783, 4811s, open 0
+  323 of 2783, 4901s, open 0
+  326 of 2783, 5172s, open 0
+  345 of 2783, 5259s, open 0
+  359 of 2783, 5354s, open 0
+  409 of 2783, 5414s, open 0
+  423 of 2783, 5589s, open 0
+  453 of 2783, 5656s, open 0
+  483 of 2783, 5750s, open 0
+  575 of 2783, 5894s, open 0
+  632 of 2783, 6057s, open 0
+  688 of 2783, 6118s, open 0
+  755 of 2783, 6178s, open 0
+  884 of 2783, 6276s, open 0
+  925 of 2783, 8457s, open 0
+  1003 of 2783, 8602s, open 0
+  1028 of 2783, 8665s, open 0
+  1100 of 2783, 8730s, open 0
+  1142 of 2783, 8791s, open 0
+  1157 of 2783, 8863s, open 0
+  1196 of 2783, 8981s, open 0
+  1218 of 2783, 9059s, open 0
+  1282 of 2783, 9122s, open 0
+  1307 of 2783, 9192s, open 0
+  1360 of 2783, 9253s, open 0
+  1439 of 2783, 9316s, open 0
+  1494 of 2783, 9382s, open 0
+  1540 of 2783, 9451s, open 0
+  1549 of 2783, 12603s, open 0
+  1603 of 2783, 13693s, open 0
+  1686 of 2783, 13756s, open 0
+  1747 of 2783, 13820s, open 0
+  1789 of 2783, 13886s, open 0
+  1838 of 2783, 13964s, open 0
+  1864 of 2783, 15441s, open 0
+  1924 of 2783, 15659s, open 0
+  1971 of 2783, 15784s, open 0
+  2078 of 2783, 15850s, open 0
+  2083 of 2783, 16929s, open 0
+CUT SHORT 0.57824992867177394
+  2086 of 2783, 19080s, open 0
+END INCOMPLETE: 2085 of 2783 grid boxes, visits 710652, leaves 356358, open 0, cut short 1, deepest 113, 19080s; complete below 0.57824992867177394

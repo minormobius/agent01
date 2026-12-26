@@ -1,0 +1,16 @@
+$ python seven/lab/corner_prove.py 0.25 0.005 24 48 318 seven/lab/sheets/corner_box.rule corner10
+18265 angles, 18265 rectangles, 1519 corners (99 relations, 8270 folds known to 1e-3), 0 bad
+GEOMETRY OK
+788000 ranges, 9070517 points: 0 bad; least room of the direct bound 1.01e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.653 1.906 2.905 5.029
+S 0.25 margin 0.005: 132665 boxes of the grid, 2740 in [0.5,0.520833)
+  91 of 2740, 178s, open 0
+  123 of 2740, 242s, open 0
+  134 of 2740, 1040s, open 0
+  171 of 2740, 1175s, open 0
+  210 of 2740, 4342s, open 0
+  258 of 2740, 4415s, open 0
+CUT SHORT 0.50227300020969312
+  281 of 2740, 19080s, open 0
+END INCOMPLETE: 280 of 2740 grid boxes, visits 1012578, leaves 506419, open 0, cut short 1, deepest 115, 19080s; complete below 0.50227300020969312
