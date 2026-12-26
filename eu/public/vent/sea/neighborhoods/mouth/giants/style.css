@@ -1,0 +1,219 @@
+header {
+  margin: 26px 0;
+}
+header p {
+  max-width: 770px;
+  font-size: 17px;
+}
+h1 {
+  margin-bottom: 12px;
+}
+.presets {
+  display: flex;
+  padding: 12px 18px;
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+}
+button {
+  border: 1px solid #35545c;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 46% 54%;
+}
+.column {
+  background: #041621;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#scene {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.clock {
+  padding: 16px 22px;
+  display: grid;
+  gap: 5px;
+  font: 13px monospace;
+  color: var(--dim);
+}
+.clock div,
+.readings,
+.range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#elapsed {
+  color: var(--warm);
+  font-size: 18px;
+}
+#play {
+  color: var(--ink);
+}
+#target {
+  color: var(--ice);
+  border: none;
+}
+.clock div:last-child {
+  font-size: 12px;
+}
+input {
+  width: 100%;
+  cursor: pointer;
+  margin: 0;
+  min-height: 28px;
+  accent-color: var(--ice);
+}
+#level {
+  accent-color: var(--warm);
+}
+.controls {
+  padding: 24px;
+  gap: 17px;
+  grid-template-columns: 1fr;
+  align-content: center;
+  border-bottom: 0;
+}
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+select {
+  font-size: 14px;
+}
+.controls h2 {
+  margin: 6px 0;
+}
+.controls p {
+  font-size: 14px;
+  margin: 0;
+}
+#verdict {
+  color: var(--warm);
+}
+.range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px;
+  font-size: 14px;
+}
+.range input {
+  grid-column: 1/-1;
+}
+.range output {
+  color: var(--ice);
+  font: 15px monospace;
+}
+.controls details {
+  margin: 0;
+  padding: 10px 0;
+}
+details .settings {
+  margin: 14px 0 4px;
+}
+.readings small {
+  color: var(--dim);
+  letter-spacing: 0.03em;
+}
+.readings b {
+  display: block;
+  font:
+    26px Georgia,
+    serif;
+  margin-top: 5px;
+}
+.readings div:first-child b {
+  color: var(--warm);
+}
+.readings div:last-child b {
+  color: var(--ice);
+}
+#now {
+  min-height: 44px;
+}
+.split table {
+  margin: 16px 0;
+}
+#streams td:first-child,
+#rock td:first-child {
+  color: var(--dim);
+}
+@media (max-width: 830px) {
+  main {
+    padding: 18px 16px 44px;
+  }
+  .stage {
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    padding: 18px;
+    gap: 13px;
+  }
+  .column {
+    align-items: center;
+  }
+  #scene {
+    width: min(100%, 345px);
+  }
+  .clock {
+    width: 100%;
+    padding: 8px 18px;
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 9px;
+  }
+  header {
+    margin: 18px 0;
+  }
+  header p {
+    font-size: 15px;
+  }
+  .readings b {
+    font-size: 21px;
+  }
+  .readings small {
+    font-size: 10px;
+  }
+  .controls h2 {
+    font-size: 27px;
+  }
+  .settings {
+    gap: 9px;
+  }
+  select {
+    font-size: 13px;
+    padding: 7px 4px;
+  }
+  #elapsed {
+    font-size: 16px;
+  }
+}
+@media (max-width: 365px) {
+  .controls {
+    padding: 12px;
+  }
+  .readings b {
+    font-size: 18px;
+  }
+  .readings small {
+    font-size: 9px;
+  }
+  .clock {
+    padding: 7px 10px;
+  }
+  .settings label {
+    font-size: 11px;
+  }
+}

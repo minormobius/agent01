@@ -202,3 +202,8 @@ main > * {
 .couriers main img {position:absolute;width:704px;top:127px;right:25px}
 .couriers h1 {font: 115px/.96 Georgia,serif;letter-spacing:-.05em}
 .couriers footer::before {background:#ffb570}
+.giants main {background:#061923}
+.giants main canvas {right:0;width:755px;top:-159px}
+.giants main::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041621 30%,transparent 63%)}
+.giants h1 {font: 116px/.94 Georgia,serif;letter-spacing:-.05em}
+.giants footer::before {background:#88ebd6}

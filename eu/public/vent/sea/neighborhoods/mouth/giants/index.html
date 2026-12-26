@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Growing giants · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/giants/" />
+    <meta name="description" content="Can a Europan vent keep a living crown sixty metres above the seabed? Grow a mineral tower with the heat and water of Rook Rift." />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/giants/" />
+    <meta property="og:title" content="Growing giants · Europa Atlas" />
+    <meta property="og:description" content="Can a Europan vent keep a living crown sixty metres above the seabed? Grow a mineral tower with the heat and water of Rook Rift." />
+    <meta property="og:image" content="https://eu.mino.mobi/share/giants.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A cutaway of a pale mineral tower with one hot channel feeding a living crown." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Growing giants · Europa Atlas" />
+    <meta name="twitter:description" content="Can a Europan vent keep a living crown sixty metres above the seabed? Grow a mineral tower with the heat and water of Rook Rift." />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/giants.jpg" />
+    <meta name="twitter:image:alt" content="A cutaway of a pale mineral tower with one hot channel feeding a living crown." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="../insulation/style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">Europa Atlas</a><a href="../">← Grow a vent</a></nav>
+      <header>
+        <div class="tag">Rook Rift &nbsp; / &nbsp; Giant vents &nbsp; / &nbsp; Simulation</div>
+        <h1>Growing giants</h1>
+        <p>
+          Can the same colony keep a living crown 60 metres above the seabed? Let its oldest walls turn to
+          stone and send hot water up through the middle.
+        </p>
+      </header>
+      <noscript
+        >The simulation requires JavaScript. <a href="trials.csv">Download the comparisons</a>.</noscript
+      >
+      <div class="panel" id="lab" hidden>
+        <div class="presets" role="group" aria-label="Start a comparison">
+          <button id="base">One spring</button>
+          <button id="split">Fine tubes</button>
+          <button id="core">Shared core</button>
+          <button id="leaky">Leaky core</button>
+        </div>
+        <div class="stage">
+          <div class="column">
+            <canvas
+              width="920"
+              height="1040"
+              id="scene"
+              role="img"
+              aria-label="Illustrated cutaway of the growing mineral column"
+            ></canvas>
+            <div class="clock">
+              <div><button id="play">▶ Grow</button><output id="elapsed" for="level"></output></div>
+              <input
+                type="range"
+                id="level"
+                min="0"
+                max="320"
+                step="1"
+                value="240"
+                aria-label="Height along growth history"
+              />
+              <div><span>Seabed</span><button id="target">Go to 60 m</button><span id="end"></span></div>
+            </div>
+          </div>
+          <div class="controls">
+            <div>
+              <small id="verdict"></small>
+              <h2 id="headline"></h2>
+              <p id="finding"></p>
+            </div>
+            <div class="settings">
+              <label
+                >Feed at the bed<select id="feed">
+                  <option value="one">B04 alone</option>
+                  <option value="three">B03–05 · 3 outlets</option>
+                  <option value="six">B01–06 · 6 outlets</option>
+                  <option value="all">Rook · 16 outlets</option>
+                </select></label
+              >
+              <label
+                >Hot water route<select id="design">
+                  <option value="core">Shared core</option>
+                  <option value="split">Fine tubes</option>
+                </select></label
+              >
+            </div>
+            <label class="range"
+              >Tower radius<output id="width" for="radius"></output
+              ><input type="range" id="radius" min=".25" max="2.5" step=".05"
+            /></label>
+            <label class="range"
+              >Flow lost each metre<output id="lost" for="leak"></output
+              ><input type="range" id="leak" min="0" max="2" step=".05"
+            /></label>
+            <label class="range"
+              >Surface loss per year<output id="wearout" for="wear"></output
+              ><input type="range" id="wear" min="0" max="40" step="1"
+            /></label>
+            <details>
+              <summary>Water chemistry and stone</summary>
+              <div class="settings">
+                <label
+                  >Vent alkalinity · mEq/kg<select id="alk">
+                    <option>0</option>
+                    <option>0.5</option>
+                    <option>1</option>
+                    <option>1.5</option>
+                    <option>2</option>
+                    <option>3</option>
+                  </select></label
+                >
+                <label
+                  >Calcite retained<select id="keep">
+                    <option value="5">5%</option>
+                    <option value="10">10%</option>
+                    <option value="23">23%</option>
+                    <option value="50">50%</option>
+                    <option value="100">100%</option>
+                  </select></label
+                >
+                <label
+                  >Core wall · W/(m·K)<select id="k">
+                    <option>0.65</option>
+                    <option>1.2</option>
+                    <option>2</option>
+                    <option>3</option>
+                  </select></label
+                >
+                <label
+                  >Stiffness · GPa<select id="E">
+                    <option>0.1</option>
+                    <option>0.5</option>
+                    <option>1</option>
+                    <option>5</option>
+                  </select></label
+                >
+              </div>
+            </details>
+            <div class="readings">
+              <div><small>Crown inlet</small><b id="temp"></b></div>
+              <div><small>Height</small><b id="height"></b></div>
+              <div><small>Living limit</small><b id="live"></b></div>
+            </div>
+            <p id="now" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="split">
+        <section>
+          <h2>Follow the heat</h2>
+          <p id="source"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>At this height</th>
+                <th>Flow</th>
+                <th>Heat</th>
+              </tr>
+            </thead>
+            <tbody id="streams"></tbody>
+          </table>
+          <p class="explain">
+            Only the last 15 cm carry living tubes in this experiment. The old trunk still leaks heat to the
+            ocean. The cutaway enlarges the width and crown. Ledges are illustrative.
+          </p>
+        </section>
+        <section>
+          <h2>Pay for stone</h2>
+          <table>
+            <tbody id="rock"></tbody>
+          </table>
+          <p id="cost"></p>
+        </section>
+      </div>
+      <section>
+        <h2>The 60 m test</h2>
+        <p>
+          Each row counts designs that keep the growing tip productive all the way to 60 m within 30,000
+          years. The clock is a comparison window. We have no evidence that a particular Europan vent lasts
+          that long.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th>Fine tubes</th>
+              <th>Shared core</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B04 alone</td>
+              <td>0 / 180</td>
+              <td>0 / 180</td>
+            </tr>
+            <tr>
+              <td>Three outlets</td>
+              <td>0 / 180</td>
+              <td>0 / 180</td>
+            </tr>
+            <tr>
+              <td>Six outlets</td>
+              <td>0 / 180</td>
+              <td class="ice">24 / 180</td>
+            </tr>
+            <tr>
+              <td>All sixteen</td>
+              <td>0 / 180</td>
+              <td class="ice">86 / 180</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Most designs fail. Thin towers buckle in the load calculation. Thick towers take longer to build.
+          Separate fine tubes shed heat early. Two three-outlet designs reach 60 m with living tips given
+          much more time, the faster in about 197,000 years.
+        </p>
+        <p class="explain">
+          Each group tests five radii, three trunk conductivities, three leak rates, two alkalinities and
+          two rates of surface loss. Fine tubes keep their original wall conductivity, so that control
+          repeats three times. The counts describe this grid, not the odds of giants on Europa.
+        </p>
+      </section>
+      <section>
+        <h2>What Lost City teaches us</h2>
+        <p>
+          At Earth’s Lost City, <a href="https://doi.org/10.1029/2023GC011011">Poseidon rises 60 m</a> as a
+          group of venting towers and smaller spires. Young chimneys have a fragile mesh of aragonite and
+          brucite. Over time, seawater dissolves brucite and calcite fills pores.
+          <a href="https://doi.org/10.1016/j.gca.2006.04.016">Ludwig and colleagues describe the sequence</a
+          >.
+        </p>
+        <p>
+          The <a href="https://doi.org/10.1016/j.gca.2011.01.008">ages of deposits</a> record a field’s
+          history. They do not time one uninterrupted tower. Here we borrow the idea of a growing mineral
+          foundation and ask what could live at the top.
+        </p>
+      </section>
+      <details>
+        <summary>How this experiment works</summary>
+        <p>
+          Rook Rift is fictional. We take the <a href="../../?layout=180">180 m terrace</a> at year 250 and
+          hold its flows steady. Pooling assumes selected outlets can join at the bed with no cost or loss.
+          Those outlets give up their original flow. No new heat is added. The existing terrace imposes a
+          break height of 14.03 m at B04. This separate experiment replaces that rule with a load
+          calculation.
+        </p>
+        <p>
+          A single 5 cm diameter channel runs through the trunk, or the same supply travels up separate 5 mm
+          bores exposed to the ocean. Flow can escape along the way. The pressure budget includes friction,
+          30 Pa of head and a conservative buoyancy allowance. No credit is given for extra flow drawn by
+          buoyancy. In both cases the top feeds a 15 cm crown using the
+          <a href="../insulation/">living wall solver</a> in 3 mm bands. The crown has no imported carbon.
+          Its tip must pay upkeep, and the whole crown must cover the carbon cost of renewing the fine
+          tubes.
+        </p>
+        <p>
+          After the crown, each kilogram of discharge mixes with one kilogram of separate 4 °C seawater. The
+          ocean supplies dissolved carbon. The vent supplies alkalinity. We solve calcite equilibrium at 162
+          MPa, retain a chosen share and pay for surface losses first. The dead framework can grow after a
+          living tip fails. The screen stops at loss of net deposition, insufficient support or 80 m.
+        </p>
+        <p>
+          The column has 40% solid volume. The mechanical test places its submerged weight at the tip of a
+          clamped column and requires a safety factor of two against buckling and crushing. Stiffness,
+          conductivity, capture and durability are assumed. We do not simulate brucite chemistry,
+          self-sealing, fracture, quakes, plumes mixing back into the bore, a moving spring or the evolution
+          of this architecture. The model starts with a functioning crown at the bed.
+        </p>
+      </details>
+      <footer>
+        <b>1,440 trials · 16 source budgets</b>
+        <p>
+          <a href="trials.csv" download>Paired comparisons ↓ CSV</a> &nbsp; · &nbsp;
+          <a href="giants.zip" download>Model, methods and data ↓ ZIP</a>
+        </p>
+        <a href="../couriers/">Krill couriers →</a> &nbsp; · &nbsp;
+        <a href="../../swim/">Swim the original forest →</a>
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

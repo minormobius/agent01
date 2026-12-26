@@ -103,3 +103,7 @@ The open-water filter calculation does not resolve wake mixing, flow diverted ar
 ## Can krill pay for a meal in minerals?
 
 [Krill couriers](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/couriers/) tests the next lift at B04 under prescribed CO₂ return and external calcite delivery. [Methods and reproduction](COURIERS.md) cover the 24 mature colony snapshots, chemical table extension, interpolation test and equal-volume mineral screen.
+
+## How high can a crown stay alive?
+
+[Growing giants](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/giants/) uses the Rook spring budgets and the living wall solver to compare a central hot channel with separate exposed tubes. [Methods and reproduction](GIANTS.md) describe the independent structural screen, 162 MPa mixing calculation and 1,440 paired scenarios. This test leaves the terrace, prior growth runs and ecology unchanged.

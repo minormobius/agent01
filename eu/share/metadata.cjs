@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  giants: {
+    path: 'vent/sea/neighborhoods/mouth/giants',
+    heading: 'Growing<br>giants',
+    caption: 'Rook Rift · The 60 m test',
+    title: 'Growing giants · Europa Atlas',
+    description: 'Can a Europan vent keep a living crown sixty metres above the seabed? Grow a mineral tower with the heat and water of Rook Rift.',
+    alt: 'A cutaway of a pale mineral tower with one hot channel feeding a living crown.',
+  },
   couriers: {
     path: 'vent/sea/neighborhoods/mouth/couriers',
     heading: 'Krill<br>couriers',
