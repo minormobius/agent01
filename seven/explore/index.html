@@ -34,7 +34,7 @@
   <div role="group" id="pathButtons" aria-label="Choose one of nine paths"></div>
  </div>
  <div id="layers" role="group" aria-label="Build the partial sixth ring">
-  <button data-layer="refit">Refit</button><button data-layer="shared">+385 shared</button><button data-layer="private" aria-pressed="true">+419 private</button>
+  <button data-layer="refit">Refit</button><button data-layer="shared">+385 shared</button><button data-layer="private">+419 private</button><button data-layer="closure" aria-pressed="true">+34 more</button>
  </div>
  <div role="group" hidden id="depth" aria-label="Show through ring">
   <span>Rings</span><button data-depth="3">3</button><button data-depth="4">4</button><button data-depth="5" aria-pressed="true">5</button>
@@ -59,6 +59,7 @@
  <div id="visits" role="group" aria-label="Jump to a return of all 43 quiet vertices">
   <button data-mark="0">Pose A</button><button data-mark="40">Pose B</button><button data-mark="80">Pose C</button><button data-mark="120">Pose D</button>
  </div>
+ <div id="extraFan" hidden><button id="compare" aria-pressed="false">Show 18th fan</button><span id="extraStatus"></span></div>
  <div class="playback">
   <button id="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 3L17 10 5 17Z"/></svg><span>Play</span></button>
   <input type="range" min="0" max="80" step="1" value="0" id="scrub" aria-label="Sweep position">
@@ -73,11 +74,12 @@
   <button class="pin" data-v="43">576</button><button data-v="0">Root</button>
  </div>
  <div id="fanFilter" hidden>
-  <div role="group" aria-label="Highlight blocked fans">
-   <button data-fans="single" aria-pressed="true">1 missing</button>
+  <div role="group" aria-label="Highlight additions and repair sets">
+   <button data-fans="new" aria-pressed="true">17 added fans</button><button data-fans="cost">81-site cover</button>
+   <button data-fans="single">1 missing</button>
    <button data-fans="pair">2 missing</button>
    <button data-fans="bound">42 changes</button>
-   <button data-fans="repair">Repair sets</button>
+   <button data-fans="repair">Earlier trials</button>
   </div>
   <p id="fanHint"></p>
   <button id="switchSet" hidden>Show 53-site trial</button>

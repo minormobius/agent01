@@ -43,3 +43,10 @@ export function extend(scene,disk,depth){
  })
  return {...scene,P,T,ids,active,added:new Set(disk.extra)}
 }
+
+// Append the verified extension in dependency order. Keep the P22 indices stable.
+export function withClosure(rim,extra){
+ const out={...rim,marks:rim.marks.map((row,m)=>row.concat(extra.marks[m]))}
+ for(const key of ['ids','order','active','T'])out[key]=rim[key].concat(extra[key])
+ return out
+}
