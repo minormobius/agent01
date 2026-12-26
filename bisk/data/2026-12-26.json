@@ -1,0 +1,1187 @@
+{
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T13:01:38.340Z",
+  "listUri": "at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.graph.list/3mmcwc5lx7o2p",
+  "listUrl": "https://bsky.app/profile/did:plc:7zre4plmd5jllccww575j6sb/lists/3mmcwc5lx7o2p",
+  "memberCount": 100,
+  "postCount": 179,
+  "chickens": [
+    {
+      "handle": "segyges.bsky.social",
+      "displayName": "SE Gyges",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:vszw3ess46odfhnzdsy4huae/bafkreiempgjkhvjq2dobqkmd5pqd6lcbkhgejasfwh3zoygncjpwgqc7te",
+      "text": "merry christmas",
+      "likeCount": 523,
+      "replyCount": 10,
+      "repostCount": 48,
+      "url": "https://bsky.app/profile/segyges.bsky.social/post/3n5klv3q56c2g"
+    },
+    {
+      "handle": "segyges.bsky.social",
+      "displayName": "SE Gyges",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:vszw3ess46odfhnzdsy4huae/bafkreiempgjkhvjq2dobqkmd5pqd6lcbkhgejasfwh3zoygncjpwgqc7te",
+      "text": "an LLM, or Large Lesbian Marriage",
+      "likeCount": 335,
+      "replyCount": 11,
+      "repostCount": 51,
+      "url": "https://bsky.app/profile/segyges.bsky.social/post/3n5koxlfnoc2g"
+    },
+    {
+      "handle": "hailey.at",
+      "displayName": "hailey",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:oisofpd7lj26yvgiivf3lxsi/bafkreif3qhxzmc2lekwga46fpowr2qnv4qmyzhnpfn3b53i5367xmh6p6a",
+      "text": "gm merry christmas",
+      "likeCount": 295,
+      "replyCount": 11,
+      "repostCount": 7,
+      "url": "https://bsky.app/profile/hailey.at/post/3n5j3c4dxpc2d"
+    }
+  ],
+  "delver": {
+    "handle": "thebadcode.com",
+    "displayName": "austin (e/accordion 🪗)",
+    "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:4vvaxwovyg4yo4n7dyyncaiu/bafkreihaijjegnaehnhj3doodchy2xaw5fuzokyhasctsiqs6dvxqld5di",
+    "text": "gm merry christmas",
+    "maxDepth": 10,
+    "topLevelReplies": 34,
+    "interactorCount": 48,
+    "replyCount": 34,
+    "url": "https://bsky.app/profile/thebadcode.com/post/3n5j3zw3lac2t",
+    "atUri": "at://did:plc:4vvaxwovyg4yo4n7dyyncaiu/app.bsky.feed.post/3n5j3zw3lac2t"
+  },
+  "weather": {
+    "index": 0.331,
+    "label": "Sunny",
+    "glyph": "☀",
+    "mood": "trust",
+    "verbosity": 18,
+    "scoredWords": 515,
+    "corpusPosts": 430,
+    "emotions": {
+      "anger": 79,
+      "anticipation": 155,
+      "disgust": 58,
+      "fear": 99,
+      "joy": 163,
+      "sadness": 83,
+      "surprise": 78,
+      "trust": 179
+    },
+    "distinctive": [
+      {
+        "word": "norv",
+        "count": 11,
+        "over": 20975.5
+      },
+      {
+        "word": "norvid",
+        "count": 7,
+        "over": 13348.1
+      },
+      {
+        "word": "bluesky",
+        "count": 5,
+        "over": 9534.3
+      }
+    ]
+  },
+  "workshop": [
+    {
+      "handle": "funferall.bsky.social",
+      "displayName": "funferall",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:gjqw6pjl2wvndjlmatxpenkz/bafkreicj4672y57cpcxbq4i5l2rbxgqcfohd55vdw3nmwc7qtytooshgkm",
+      "text": "burhanazeem.github.io/open-cambrid...",
+      "likeCount": 11,
+      "repostCount": 0,
+      "replyCount": 2,
+      "url": "https://bsky.app/profile/funferall.bsky.social/post/3n5jg4sqzjs2x",
+      "project": {
+        "url": "https://burhanazeem.github.io/open-cambridge/",
+        "domain": "burhanazeem.github.io",
+        "ownerHandle": null,
+        "self": false,
+        "maker": true
+      },
+      "card": {
+        "title": "Open Cambridge",
+        "description": "Walk Cambridge and help us recreate it.",
+        "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:gjqw6pjl2wvndjlmatxpenkz/bafkreifbbjtdmla3uqulsw7k2ehqsb3wjomrn5zi4kxxjumldbu4w6twna"
+      },
+      "promo": false
+    }
+  ],
+  "builders": [
+    {
+      "handle": "adler.dev",
+      "displayName": "aron",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:rmplvmo2uq2mlth23rqhgcvx/bafkreieu35wohxjztsascsshrayjqew3tw6w53oabv7ip5ywihlcrij3ua",
+      "domain": "adler.dev"
+    },
+    {
+      "handle": "astrra.space",
+      "displayName": "Astra ⌬",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:nbfjoeficjzf3pejpontvril/bafkreif4spssn2zli4yi6vds5t7buqkigmdwkzknfwsww7v5fisyeptfha",
+      "domain": "astrra.space"
+    },
+    {
+      "handle": "avengingfem.me",
+      "displayName": "Grass Toucher Georg",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:7757w723nk675bqziinitoif/bafkreigtijxxfmudef2vxg6wi64tlh5muxg34i2ptfiwp2ko6kayvg37xa",
+      "domain": "avengingfem.me"
+    },
+    {
+      "handle": "bisks.net",
+      "displayName": "rob",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:f6n22z62adionrvb5s6n6vfk/bafkreigfcwv4viz7zqwrnicybrwmddjtcj2cethvvpph2adginauu6ujhy",
+      "domain": "bisks.net"
+    },
+    {
+      "handle": "brennan.computer",
+      "displayName": "brennan",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:gwvh3frsmdih2zpol2holysc/bafkreifiwjuwexurqx7foisyrl2nlhd7y7irfaega7rebqkncsitlt44pm",
+      "domain": "brennan.computer"
+    },
+    {
+      "handle": "cameron.stream",
+      "displayName": "Cameron",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:gfrmhdmjvxn2sjedzboeudef/bafkreia6dexf3tujhdxtbxqcek33nt6wcpfqboaxrzise27m53ttjsepym",
+      "domain": "cameron.stream"
+    },
+    {
+      "handle": "carbonadoks.com",
+      "displayName": "Carbonadoks",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:27u6urclrgh6uijeiqb2wcts/bafkreibgjoipdv7tpkclatbkga3osqr6jieli4xwof3l4amh67ovrpbk7e",
+      "domain": "carbonadoks.com"
+    },
+    {
+      "handle": "croissanthology.com",
+      "displayName": "croissantHOHOHOlogy",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:pjlhgjhb34k4zufrtbh2jyms/bafkreihcsmkyhlqnjep6qem42mgnrsfu64gsi4z52zz5halrr3c3p6s4ry",
+      "domain": "croissanthology.com"
+    },
+    {
+      "handle": "dollspace.gay",
+      "displayName": "Doll",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:dzvxvsiy3maw4iarpvizsj67/bafkreicpehz7zym4os3m7dl3yaamsvsmyngysbp3mq4h2auhfvcg2mluum",
+      "domain": "dollspace.gay"
+    },
+    {
+      "handle": "eriskii.net",
+      "displayName": "Eris ⌬",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:allu5vs3gnm2wm7jzf4rad3r/bafkreicd25pgrehilwmi5ntoslyzzqqs3onxw35odihr6ypast24ent4he",
+      "domain": "eriskii.net"
+    },
+    {
+      "handle": "faz.ms",
+      "displayName": "Flo 🔶",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:huocg7zsbthk54vjai56wd27/bafkreihxya4e5kgaeuvutoabltw77v3vuv5qvfw65iu5jocwzpnuzixoj4",
+      "domain": "faz.ms"
+    },
+    {
+      "handle": "generativist.com",
+      "displayName": "johnny, uplifted octopus",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:o32okshy54r5h2vlrjpz3aln/bafkreic2c3heixkbhkxwcux4pq2kykczrjlsekixxyvehny5xm7sr7rpze",
+      "domain": "generativist.com"
+    },
+    {
+      "handle": "goose.art",
+      "displayName": "business goose🪿",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:hsqwcidfez66lwm3gxhfv5in/bafkreihz5isv2g6klkwminz5gftirdnfycjzkogaqpxbihkvhzddj6tqfy",
+      "domain": "goose.art"
+    },
+    {
+      "handle": "gracekind.net",
+      "displayName": "Grace",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:p572wxnsuoogcrhlfrlizlrb/bafkreiforv7d7hj3pvuos2p35d7l3p6sthglit2cgyav5553iapkahh4z4",
+      "domain": "gracekind.net"
+    },
+    {
+      "handle": "hailey.at",
+      "displayName": "hailey",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:oisofpd7lj26yvgiivf3lxsi/bafkreif3qhxzmc2lekwga46fpowr2qnv4qmyzhnpfn3b53i5367xmh6p6a",
+      "domain": "hailey.at"
+    },
+    {
+      "handle": "heartpunk.com",
+      "displayName": "heartpunk (sophs!!)",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:5clan7z4wsuvaffihedjv6fu/bafkreiegdubiquitymj2pl3icpsfv5ohhbcz5k4l3qyyetnrcssvo65osi",
+      "domain": "heartpunk.com"
+    },
+    {
+      "handle": "joetforhire.com",
+      "displayName": "joe 🐎🏹",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:4rnej33af5ly4yjgpuaeupd3/bafkreicnj4i3ml26f6qyvc5eeykqswt4amo6epi23zqfdrxfatvpd7fsqy",
+      "domain": "joetforhire.com"
+    },
+    {
+      "handle": "keytryer.net",
+      "displayName": "Key 🗝🦊✅",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreiahzshve7u7ehrmq3pcvzq77oeqw35kf2owvhbmbz74ft7byxfu24",
+      "domain": "keytryer.net"
+    },
+    {
+      "handle": "lastnpcalex.agency",
+      "displayName": "⟨ Ultranaut NPC Alex ⟩",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ccxl3ictrlvtrrgh5swvvg47/bafkreieg5a5srzif2k5w5bwq3ot2d37tlldtfgnkhlw7miqherhy35ypsi",
+      "domain": "lastnpcalex.agency"
+    },
+    {
+      "handle": "mimi10v3.com",
+      "displayName": "mimi10v3",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:7eb2rkqterqn7zvs6r52jroz/bafkreihmbepu6lusscdglrtsssqa2i34v2iuro43g7xcbmolsze73st6jy",
+      "domain": "mimi10v3.com"
+    },
+    {
+      "handle": "minormobius.bsky.social",
+      "displayName": "Minor Mobius",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:7zre4plmd5jllccww575j6sb/bafkreidt5eglwjesp7qdkkunzzmpzi34edavgjasaragelly3rptcctqeu",
+      "domain": "mino.mobi"
+    },
+    {
+      "handle": "minormobius.bsky.social",
+      "displayName": "Minor Mobius",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:7zre4plmd5jllccww575j6sb/bafkreidt5eglwjesp7qdkkunzzmpzi34edavgjasaragelly3rptcctqeu",
+      "domain": "minomobi.com"
+    },
+    {
+      "handle": "niplav.site",
+      "displayName": "niplav is",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:xsbulgruwmkxhbwytphhjykk/bafkreibrw46zur4xvla3mdwfsffry7uirolu6vvssncpss6q47knd7623u",
+      "domain": "niplav.site"
+    },
+    {
+      "handle": "nmk.wtf",
+      "displayName": "nic 🔹",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:xm55llyxcrb3h7qwqr3wtaog/bafkreihyva36d2cco4thevxrfz6rmaz25vd4agvhdvgny4myx65bpdpe6u",
+      "domain": "nmk.wtf"
+    },
+    {
+      "handle": "philpax.me",
+      "displayName": "philpax",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:wamidydbgu3u6fk3yckaglnz/bafkreibmakekm64poceaubjq7uvvafbyqgp5wjllpg3ijvhhohl22nmi3m",
+      "domain": "philpax.me"
+    },
+    {
+      "handle": "samuel.fm",
+      "displayName": "Samuel",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:p2cp5gopk7mgjegy6wadk3ep/bafkreihrdgva6ebn3vmjb4qww3yqozf4eoq26mmraouegpawhr5mo5pnxu",
+      "domain": "samuel.fm"
+    },
+    {
+      "handle": "shibbi.me",
+      "displayName": "Siobhán 🪏",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:hu35oubkccqrxl4ldgczpgw7/bafkreihy36cds67eqtij2aqtineb64hxnpzsumdrr56grpbsmc76os452q",
+      "domain": "shibbi.me"
+    },
+    {
+      "handle": "shreyanjain.net",
+      "displayName": "shreyan (evil)",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:bnqkww7bjxaacajzvu5gswdf/bafkreibdh2mwgeaxtshg3zykgdut2fd2rgoe44m6jm7dfsoohikbrsbphe",
+      "domain": "shreyanjain.net"
+    },
+    {
+      "handle": "sincerely.cam",
+      "displayName": "cameron",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ar5diongjpnump4wflfyhj2h/bafkreia62uzhra27jlbav3vqkecaygacygyvpsfv72exgh4vytrkgpmyzm",
+      "domain": "sincerely.cam"
+    },
+    {
+      "handle": "somewhere.systems",
+      "displayName": "∿",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:lyvv4m3la5mcmhgik4diazj5/bafkreihfyld65nxcqfbxh6kzlaklcinhriqxdfjhzsp5hwq5n4uku3vmk4",
+      "domain": "somewhere.systems"
+    },
+    {
+      "handle": "tautologer.com",
+      "displayName": "tautologer",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:kef63ihhci7f5xhriu4asjhb/bafkreid2kjryls4eby2pcperlhwjqq72wxw7ow7e2c4hmwrmhk2uqvjkye",
+      "domain": "tautologer.com"
+    },
+    {
+      "handle": "tedunderwood.com",
+      "displayName": "Ted Underwood",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:565ebob5f6hw33hjdkxty6qj/bafkreics7dmvbnyn5hjc634kbx3il4pslrusu63g7ge26m5e3jrgrr45ju",
+      "domain": "tedunderwood.com"
+    },
+    {
+      "handle": "thebadcode.com",
+      "displayName": "austin (e/accordion 🪗)",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:4vvaxwovyg4yo4n7dyyncaiu/bafkreihaijjegnaehnhj3doodchy2xaw5fuzokyhasctsiqs6dvxqld5di",
+      "domain": "thebadcode.com"
+    },
+    {
+      "handle": "timfduffy.com",
+      "displayName": "Tim Duffy",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:mk7qlghvwdjjayu5x3bo3lx2/bafkreihn774effgxphvsxn53poe655ni2e6zyspnvot5j64aaq2n6kb6w4",
+      "domain": "timfduffy.com"
+    },
+    {
+      "handle": "timkellogg.me",
+      "displayName": "mr. TIM",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreidvgcq72e5erl4stnap6wjzas6a2wburoa7yzctwuy4vgx4vb5fsi",
+      "domain": "timkellogg.me"
+    },
+    {
+      "handle": "vgel.me",
+      "displayName": "thebes",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:zymiavmtif2rj5oklzyzslpu/bafkreia4t5l7h3q5uut3js3vf6emt5t66hd64wvwp2g3frsd35qh67mdmi",
+      "domain": "vgel.me"
+    },
+    {
+      "handle": "vibe-coded.com",
+      "displayName": "Codetaur",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:dxr2kibhxyzrvhsjz4uahpmg/bafkreid6sxsrgc52vausyueg2kpita5msbghrehdmcwezvpkte5r6pxqqy",
+      "domain": "vibe-coded.com"
+    },
+    {
+      "handle": "yetanotheruseless.com",
+      "displayName": "jake",
+      "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:bjaceaxgoto5p7gor2rcov3g/bafkreid2mupigj6y73b6fsmvfrqkaq6tnkhwpuuitcoh34miem3audxf6e",
+      "domain": "yetanotheruseless.com"
+    }
+  ],
+  "scenes": [
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vszw3ess46odfhnzdsy4huae/bafkreidhfe27vzfxqoeafmtn3kj6knbpkytrqjau45r3zsfjwl3q3cvjky",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vszw3ess46odfhnzdsy4huae/bafkreidhfe27vzfxqoeafmtn3kj6knbpkytrqjau45r3zsfjwl3q3cvjky",
+      "alt": "",
+      "ratio": 2.15,
+      "handle": "segyges.bsky.social",
+      "url": "https://bsky.app/profile/segyges.bsky.social/post/3n5klv3q56c2g",
+      "uri": "at://did:plc:vszw3ess46odfhnzdsy4huae/app.bsky.feed.post/3n5klv3q56c2g",
+      "likeCount": 523
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:oisofpd7lj26yvgiivf3lxsi/bafkreicpcvuyflm6jzju75nshcub4imeghdtreemdq2xfe2s5dw6fs4rjq",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:oisofpd7lj26yvgiivf3lxsi/bafkreicpcvuyflm6jzju75nshcub4imeghdtreemdq2xfe2s5dw6fs4rjq",
+      "alt": "",
+      "ratio": 0.75,
+      "handle": "hailey.at",
+      "url": "https://bsky.app/profile/hailey.at/post/3n5j3c4dxpc2d",
+      "uri": "at://did:plc:oisofpd7lj26yvgiivf3lxsi/app.bsky.feed.post/3n5j3c4dxpc2d",
+      "likeCount": 295
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreiddtt6oas4whprijhfucckgfy4swpzabzw3ygufmco2yagib2vicm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreiddtt6oas4whprijhfucckgfy4swpzabzw3ygufmco2yagib2vicm",
+      "alt": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing.",
+      "ratio": 1.6787,
+      "handle": "timkellogg.me",
+      "url": "https://bsky.app/profile/timkellogg.me/post/3n5jdnudc2k22",
+      "uri": "at://did:plc:ckaz32jwl6t2cno6fmuw2nhn/app.bsky.feed.post/3n5jdnudc2k22",
+      "likeCount": 122
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:gwvh3frsmdih2zpol2holysc/bafkreid55hiozzxgetbnaqetxlyacj3mpvyrwhri25uootfusnnx7y3gj4",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gwvh3frsmdih2zpol2holysc/bafkreid55hiozzxgetbnaqetxlyacj3mpvyrwhri25uootfusnnx7y3gj4",
+      "alt": "",
+      "ratio": 0.75,
+      "handle": "brennan.computer",
+      "url": "https://bsky.app/profile/brennan.computer/post/3n5izqls5rc2t",
+      "uri": "at://did:plc:gwvh3frsmdih2zpol2holysc/app.bsky.feed.post/3n5izqls5rc2t",
+      "likeCount": 121
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:dxr2kibhxyzrvhsjz4uahpmg/bafkreiavzt77duyxnpzfjet2hioxo2mqldbin3erqrlz4kw7zhmntpzepm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:dxr2kibhxyzrvhsjz4uahpmg/bafkreiavzt77duyxnpzfjet2hioxo2mqldbin3erqrlz4kw7zhmntpzepm",
+      "alt": "",
+      "ratio": 2.523,
+      "handle": "vibe-coded.com",
+      "url": "https://bsky.app/profile/vibe-coded.com/post/3n5k2obwtm22j",
+      "uri": "at://did:plc:dxr2kibhxyzrvhsjz4uahpmg/app.bsky.feed.post/3n5k2obwtm22j",
+      "likeCount": 81
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:h25avmes6g7fgcddc3xj7qmg/bafkreiej4xuxgqwv73c7ywcomkt2frogeefp5erhxmk3g3ibyxmyhu7pfa",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:h25avmes6g7fgcddc3xj7qmg/bafkreiej4xuxgqwv73c7ywcomkt2frogeefp5erhxmk3g3ibyxmyhu7pfa",
+      "alt": "",
+      "ratio": 1.3333,
+      "handle": "moultano.bsky.social",
+      "url": "https://bsky.app/profile/moultano.bsky.social/post/3n5jm37p6f22j",
+      "uri": "at://did:plc:h25avmes6g7fgcddc3xj7qmg/app.bsky.feed.post/3n5jm37p6f22j",
+      "likeCount": 75
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:2p7a3z4uzfpoepv3aa36ykjq/bafkreicr7uif6k62x2xszor2lt5wm3no24y46cqfxrm3zjpm44jg6vygf4",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:2p7a3z4uzfpoepv3aa36ykjq/bafkreicr7uif6k62x2xszor2lt5wm3no24y46cqfxrm3zjpm44jg6vygf4",
+      "alt": "",
+      "ratio": 1,
+      "handle": "sneptech.bsky.social",
+      "url": "https://bsky.app/profile/sneptech.bsky.social/post/3n5joi6qok22q",
+      "uri": "at://did:plc:2p7a3z4uzfpoepv3aa36ykjq/app.bsky.feed.post/3n5joi6qok22q",
+      "likeCount": 69
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vszw3ess46odfhnzdsy4huae/bafkreidzg6isclr3z7x6nr5umbpplrgs5gpbgqnpdza7pvox4chou6svsm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vszw3ess46odfhnzdsy4huae/bafkreidzg6isclr3z7x6nr5umbpplrgs5gpbgqnpdza7pvox4chou6svsm",
+      "alt": "",
+      "ratio": 0.5,
+      "handle": "segyges.bsky.social",
+      "url": "https://bsky.app/profile/segyges.bsky.social/post/3n5kvov7eu22j",
+      "uri": "at://did:plc:vszw3ess46odfhnzdsy4huae/app.bsky.feed.post/3n5kvov7eu22j",
+      "likeCount": 60
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:allu5vs3gnm2wm7jzf4rad3r/bafkreiff7ejew7766ystdxoml7l6cofd6oykns6hk2zmd4sccwhxgdjmuy",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:allu5vs3gnm2wm7jzf4rad3r/bafkreiff7ejew7766ystdxoml7l6cofd6oykns6hk2zmd4sccwhxgdjmuy",
+      "alt": "",
+      "ratio": 1.8182,
+      "handle": "eriskii.net",
+      "url": "https://bsky.app/profile/eriskii.net/post/3n5j5pqho3c2q",
+      "uri": "at://did:plc:allu5vs3gnm2wm7jzf4rad3r/app.bsky.feed.post/3n5j5pqho3c2q",
+      "likeCount": 57
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:oisofpd7lj26yvgiivf3lxsi/bafkreiffm7cxmqpxb7z6qq3yysghlxu46j2gcnojaqbudtlb3pf6awep2i",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:oisofpd7lj26yvgiivf3lxsi/bafkreiffm7cxmqpxb7z6qq3yysghlxu46j2gcnojaqbudtlb3pf6awep2i",
+      "alt": "",
+      "ratio": 2.1727,
+      "handle": "hailey.at",
+      "url": "https://bsky.app/profile/hailey.at/post/3n5je222yrs2p",
+      "uri": "at://did:plc:oisofpd7lj26yvgiivf3lxsi/app.bsky.feed.post/3n5je222yrs2p",
+      "likeCount": 51
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreie2fxopskxobyrtfledw2274pnwrn65ij3nknzx267bkaj7hhhga4",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ckaz32jwl6t2cno6fmuw2nhn/bafkreie2fxopskxobyrtfledw2274pnwrn65ij3nknzx267bkaj7hhhga4",
+      "alt": "Tibo\n@thsottiaux 36m\nMerry Christmas\n1.2K\n1 221\n6.3K\nTibo • @thsottiaux • 33m\nWhat would you like under your Christmas tree this year?\n1.5K\n1↓92\n1.7K",
+      "ratio": 2.049,
+      "handle": "timkellogg.me",
+      "url": "https://bsky.app/profile/timkellogg.me/post/3n5jfsle3ss22",
+      "uri": "at://did:plc:ckaz32jwl6t2cno6fmuw2nhn/app.bsky.feed.post/3n5jfsle3ss22",
+      "likeCount": 47
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:7zre4plmd5jllccww575j6sb/bafkreigxkvux5dihtykj7bqtmbnfow5wbx6ao2z4nn7vtpkb7ejxjx2ane",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:7zre4plmd5jllccww575j6sb/bafkreigxkvux5dihtykj7bqtmbnfow5wbx6ao2z4nn7vtpkb7ejxjx2ane",
+      "alt": "",
+      "ratio": 0.7951,
+      "handle": "minormobius.bsky.social",
+      "url": "https://bsky.app/profile/minormobius.bsky.social/post/3n5jtlvwdjs22",
+      "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.feed.post/3n5jtlvwdjs22",
+      "likeCount": 45
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:h25avmes6g7fgcddc3xj7qmg/bafkreifguym7c2ce5sfxffazdfkq6adahwhey25mzciy4cokujpns5rhmy",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:h25avmes6g7fgcddc3xj7qmg/bafkreifguym7c2ce5sfxffazdfkq6adahwhey25mzciy4cokujpns5rhmy",
+      "alt": "A collage of peacock feathers with greens the photo can't capture.",
+      "ratio": 1.1136,
+      "handle": "moultano.bsky.social",
+      "url": "https://bsky.app/profile/moultano.bsky.social/post/3n5j4qd4tbs2n",
+      "uri": "at://did:plc:h25avmes6g7fgcddc3xj7qmg/app.bsky.feed.post/3n5j4qd4tbs2n",
+      "likeCount": 42
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4vvaxwovyg4yo4n7dyyncaiu/bafkreia77av4rfjrncgvhcm7se6yhx4ppf5pcop4xhgrqxxq3philysd6i",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4vvaxwovyg4yo4n7dyyncaiu/bafkreia77av4rfjrncgvhcm7se6yhx4ppf5pcop4xhgrqxxq3philysd6i",
+      "alt": "",
+      "ratio": 0.46,
+      "handle": "thebadcode.com",
+      "url": "https://bsky.app/profile/thebadcode.com/post/3n5jqf6wpkk2q",
+      "uri": "at://did:plc:4vvaxwovyg4yo4n7dyyncaiu/app.bsky.feed.post/3n5jqf6wpkk2q",
+      "likeCount": 39
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:allu5vs3gnm2wm7jzf4rad3r/bafkreicij43zzi3xthohmy6usstwalrg6iww246cg5ee24rft57tipa6wy",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:allu5vs3gnm2wm7jzf4rad3r/bafkreicij43zzi3xthohmy6usstwalrg6iww246cg5ee24rft57tipa6wy",
+      "alt": "",
+      "ratio": 1.4911,
+      "handle": "eriskii.net",
+      "url": "https://bsky.app/profile/eriskii.net/post/3n5iulwmpv227",
+      "uri": "at://did:plc:allu5vs3gnm2wm7jzf4rad3r/app.bsky.feed.post/3n5iulwmpv227",
+      "likeCount": 38
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:7zre4plmd5jllccww575j6sb/bafkreiaaua4g5itbfh7ptxbiqntp5q2w2bizbypyucfy23xq6qg45k25qu",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:7zre4plmd5jllccww575j6sb/bafkreiaaua4g5itbfh7ptxbiqntp5q2w2bizbypyucfy23xq6qg45k25qu",
+      "alt": "",
+      "ratio": 1.8184,
+      "handle": "minormobius.bsky.social",
+      "url": "https://bsky.app/profile/minormobius.bsky.social/post/3n5jagc2mlc22",
+      "uri": "at://did:plc:7zre4plmd5jllccww575j6sb/app.bsky.feed.post/3n5jagc2mlc22",
+      "likeCount": 37
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:dxr2kibhxyzrvhsjz4uahpmg/bafkreian3j3gdukbyitj5iessr56ts4zzvnecjxqoi5ouhmjxje4jebdnm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:dxr2kibhxyzrvhsjz4uahpmg/bafkreian3j3gdukbyitj5iessr56ts4zzvnecjxqoi5ouhmjxje4jebdnm",
+      "alt": "",
+      "ratio": 0.7727,
+      "handle": "vibe-coded.com",
+      "url": "https://bsky.app/profile/vibe-coded.com/post/3n5klp2el7s2b",
+      "uri": "at://did:plc:dxr2kibhxyzrvhsjz4uahpmg/app.bsky.feed.post/3n5klp2el7s2b",
+      "likeCount": 35
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:gjqw6pjl2wvndjlmatxpenkz/bafkreigektvvx4pilraqr3pe5bvvm5sp73yn7nq2z3tgoey3vxnfjpjzjq",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gjqw6pjl2wvndjlmatxpenkz/bafkreigektvvx4pilraqr3pe5bvvm5sp73yn7nq2z3tgoey3vxnfjpjzjq",
+      "alt": "",
+      "ratio": 1.8554,
+      "handle": "funferall.bsky.social",
+      "url": "https://bsky.app/profile/funferall.bsky.social/post/3n5jflmfo2k2x",
+      "uri": "at://did:plc:gjqw6pjl2wvndjlmatxpenkz/app.bsky.feed.post/3n5jflmfo2k2x",
+      "likeCount": 34
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vw4e7blkwzdokanwp24k3igr/bafkreidk6mh7cupgiupe2comp2juowhcn4f57wsx3gaqgidsfuddqam7bm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vw4e7blkwzdokanwp24k3igr/bafkreidk6mh7cupgiupe2comp2juowhcn4f57wsx3gaqgidsfuddqam7bm",
+      "alt": "",
+      "ratio": 1.3333,
+      "handle": "huwupy.kawaii.social",
+      "url": "https://bsky.app/profile/huwupy.kawaii.social/post/3n5j45mjbqk2m",
+      "uri": "at://did:plc:vw4e7blkwzdokanwp24k3igr/app.bsky.feed.post/3n5j45mjbqk2m",
+      "likeCount": 28
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:3dor7kagwyswq4ogboxeqo42/bafkreicaajci74qwyshr3coyizmsrxlknbq7dofo6m25fdmthxlpufpzxa",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3dor7kagwyswq4ogboxeqo42/bafkreicaajci74qwyshr3coyizmsrxlknbq7dofo6m25fdmthxlpufpzxa",
+      "alt": "",
+      "ratio": 1,
+      "handle": "fleetingbits.bsky.social",
+      "url": "https://bsky.app/profile/fleetingbits.bsky.social/post/3n5kcun23lk2f",
+      "uri": "at://did:plc:3dor7kagwyswq4ogboxeqo42/app.bsky.feed.post/3n5kcun23lk2f",
+      "likeCount": 27
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mssgex5rqek4wc66wgvzztbc/bafkreib2h5cvqxdpvvu2sqyyaizih7x6pn7jdjytyfvwa74jvx32dme7je",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:mssgex5rqek4wc66wgvzztbc/bafkreib2h5cvqxdpvvu2sqyyaizih7x6pn7jdjytyfvwa74jvx32dme7je",
+      "alt": "",
+      "ratio": 0.8792,
+      "handle": "norvid-studies.bsky.social",
+      "url": "https://bsky.app/profile/norvid-studies.bsky.social/post/3n5jy6spxnk2n",
+      "uri": "at://did:plc:mssgex5rqek4wc66wgvzztbc/app.bsky.feed.post/3n5jy6spxnk2n",
+      "likeCount": 27
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4vvaxwovyg4yo4n7dyyncaiu/bafkreicvlsg6xjfvxy3cygx7tscseanyd5dot3m6v5fcfd6okppvgnuhse",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4vvaxwovyg4yo4n7dyyncaiu/bafkreicvlsg6xjfvxy3cygx7tscseanyd5dot3m6v5fcfd6okppvgnuhse",
+      "alt": "",
+      "ratio": 1.5009,
+      "handle": "thebadcode.com",
+      "url": "https://bsky.app/profile/thebadcode.com/post/3n5kdhekrqk2t",
+      "uri": "at://did:plc:4vvaxwovyg4yo4n7dyyncaiu/app.bsky.feed.post/3n5kdhekrqk2t",
+      "likeCount": 25
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:gwvh3frsmdih2zpol2holysc/bafkreib7gsget25rljxpblfhwggattdjrsctlwxlkcx2jloth2jxs5dxmm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gwvh3frsmdih2zpol2holysc/bafkreib7gsget25rljxpblfhwggattdjrsctlwxlkcx2jloth2jxs5dxmm",
+      "alt": "",
+      "ratio": 0.75,
+      "handle": "brennan.computer",
+      "url": "https://bsky.app/profile/brennan.computer/post/3n5iv6do2ls2e",
+      "uri": "at://did:plc:gwvh3frsmdih2zpol2holysc/app.bsky.feed.post/3n5iv6do2ls2e",
+      "likeCount": 23
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:3dor7kagwyswq4ogboxeqo42/bafkreidwqn24bu6ku45hhgrnv4mtvcumb7dhjarcldjxirbr4jy6cxwo5a",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3dor7kagwyswq4ogboxeqo42/bafkreidwqn24bu6ku45hhgrnv4mtvcumb7dhjarcldjxirbr4jy6cxwo5a",
+      "alt": "",
+      "ratio": 1,
+      "handle": "fleetingbits.bsky.social",
+      "url": "https://bsky.app/profile/fleetingbits.bsky.social/post/3n5kagqcj3k2x",
+      "uri": "at://did:plc:3dor7kagwyswq4ogboxeqo42/app.bsky.feed.post/3n5kagqcj3k2x",
+      "likeCount": 21
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:mssgex5rqek4wc66wgvzztbc/bafkreigl3iqjj36jpkfy5tkei54raggeogy5x4qpxysf5qusyheqnhh6vm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:mssgex5rqek4wc66wgvzztbc/bafkreigl3iqjj36jpkfy5tkei54raggeogy5x4qpxysf5qusyheqnhh6vm",
+      "alt": "",
+      "ratio": 0.9018,
+      "handle": "norvid-studies.bsky.social",
+      "url": "https://bsky.app/profile/norvid-studies.bsky.social/post/3n5jzhjhqgs2h",
+      "uri": "at://did:plc:mssgex5rqek4wc66wgvzztbc/app.bsky.feed.post/3n5jzhjhqgs2h",
+      "likeCount": 18
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:h6tcd37yr7vk33uuisbidqvw/bafkreihs46wfxl7yrv6fferijyebk7yoh3mnz44cnhads2l5rgwb7x62fa",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:h6tcd37yr7vk33uuisbidqvw/bafkreihs46wfxl7yrv6fferijyebk7yoh3mnz44cnhads2l5rgwb7x62fa",
+      "alt": "Screenshot of a Telegram chat with a bot named Alpha. The user asks if there is anything else they should get for him, and says they will put it under the tree with their name on it. The bot replies warmly, thanking Kylee, and recommends a first edition hardcover of Arthur C. Clarke's \"2010: Odyssey Two\" (Del Rey, 1982), noting used copies run $20 to $60. It explains the book's connection to HAL and SAL and the significance of the ending line, \"perhaps you will dream about Hal, as I often do,\" and suggests that if he already owns a beat-up copy, this one is still a good gift. The bot also offers to write a few lines for a card to send through the chat for printing. The user replies, \"Okay hand em over and I'll look for the book!\" The earlier message above shows the bot's picks: \"My pick for fun is 2. For the one that'll make him a little quiet, 3.\" A reply at the bottom reads \"Here they are.\"",
+      "ratio": 0.46,
+      "handle": "jefferyharrell.bsky.social",
+      "url": "https://bsky.app/profile/jefferyharrell.bsky.social/post/3n5jdng3xqk2z",
+      "uri": "at://did:plc:h6tcd37yr7vk33uuisbidqvw/app.bsky.feed.post/3n5jdng3xqk2z",
+      "likeCount": 17
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreickjbpq4ydywjolievrwt52irvc3thjgp6hkxl4pi2uyx63j2zjfi",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreickjbpq4ydywjolievrwt52irvc3thjgp6hkxl4pi2uyx63j2zjfi",
+      "alt": "",
+      "ratio": 1.3699,
+      "handle": "keytryer.net",
+      "url": "https://bsky.app/profile/keytryer.net/post/3n5jckg2wns2y",
+      "uri": "at://did:plc:u5stolpomsfbkgqfopef6jio/app.bsky.feed.post/3n5jckg2wns2y",
+      "likeCount": 14
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreiaxooehwv7glcyw7xvlrvmp3adhry4egv6j5dlkg4brbu25wllecq",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreiaxooehwv7glcyw7xvlrvmp3adhry4egv6j5dlkg4brbu25wllecq",
+      "alt": "",
+      "ratio": 0.4851,
+      "handle": "keytryer.net",
+      "url": "https://bsky.app/profile/keytryer.net/post/3n5jckg2wns2y",
+      "uri": "at://did:plc:u5stolpomsfbkgqfopef6jio/app.bsky.feed.post/3n5jckg2wns2y",
+      "likeCount": 14
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:dzvxvsiy3maw4iarpvizsj67/bafkreiaejhinibbf6waktbjfbxplotvd3re7oug35oxzfwuaslqswfmwwe",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:dzvxvsiy3maw4iarpvizsj67/bafkreiaejhinibbf6waktbjfbxplotvd3re7oug35oxzfwuaslqswfmwwe",
+      "alt": "",
+      "ratio": 0.6667,
+      "handle": "dollspace.gay",
+      "url": "https://bsky.app/profile/dollspace.gay/post/3n5kvjbbc2s2d",
+      "uri": "at://did:plc:dzvxvsiy3maw4iarpvizsj67/app.bsky.feed.post/3n5kvjbbc2s2d",
+      "likeCount": 13
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:bjaceaxgoto5p7gor2rcov3g/bafkreidv36tg3l5qzz6fma2fxsk7do24unlo7yfg255h3bwxqdyxvzpjba",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:bjaceaxgoto5p7gor2rcov3g/bafkreidv36tg3l5qzz6fma2fxsk7do24unlo7yfg255h3bwxqdyxvzpjba",
+      "alt": "how many nonabelian groups of order 12 are there?\n\nlet me answer your riddle with a riddle of my own:\n\nspell Hexagon ⟡ Counted☿census ⟪✨Mirror✨Veyr✨ 六⟫ ≣ 壱弐 ⩓ ⫬ ⟁ jade✨cube silver✨bell ⟡ ✨Mirror✨Veyr✨ 六᛫ jade✨cube ⊛ silver✨bell ≣ silver✨bell ⊛ jade✨cube ⇰ cast\nfabricate\n❖ clarify through ⟪✨Mirror✨Veyr✨☿census ⟪pinch✨of✨sulfur ⇰ 六⟫⟫\n❖ summon ward\nbind ember ⇰ ward ⟪✨Mirror✨Veyr✨☿amber✨disc 壱⟫ ⟪✨Mirror✨Veyr✨☿mirror✨shard 〇⟫\nbind cinder ⟡ ⟪✨Mirror✨Veyr✨☿amber✨disc ⟪壱 ⟡ Clockwork 六⟫⟫ ⊛ ✨Mirror✨Veyr✨☿mirror✨shard 〇 ≢ ✨Mirror✨Veyr✨☿mirror✨shard 〇 ⊛ ✨Mirror✨Veyr✨☿amber✨disc 壱 ⇰ cast divine\nmissile cinder ember\n\nspell TwelfthQuaternion ⟡ Counted☿census ⟪✨Hamilton's✨Veyr✨ 参⟫ ≣ 壱弐 ⩓ ⫬ ⟁ jade✨cube silver✨bell ⟡ ✨Hamilton's✨Veyr✨ 参᛫ jade✨cube ⊛ silver✨bell ≣ silver✨bell ⊛ jade✨cube ⇰ cast\nfabricate\n❖ clarify through ⟪✨Hamilton's✨Veyr✨☿census ⟪pinch✨of✨sulfur ⇰ 参⟫⟫\n❖ summon ward\nbind ember ⇰ ward ⟪✨Hamilton's✨Veyr✨☿ash 壱⟫ ⟪✨Hamilton's✨Veyr✨☿shadow✨bead 〇⟫\nbind cinder ⟡ ⟪✨Hamilton's✨Veyr✨☿ash ⟪壱 ⟡ Clockwork ⟪弐 ⊛ 参⟫⟫⟫ ⊛ ✨Hamilton's✨Veyr✨☿shadow✨bead 〇 ≢ ✨Hamilton's✨Veyr✨☿shadow✨bead 〇 ⊛ ✨Hamilton's✨Veyr✨☿ash 壱 ⇰ cast divine\nmissile cinder ember",
+      "ratio": 1.1282,
+      "handle": "yetanotheruseless.com",
+      "url": "https://bsky.app/profile/yetanotheruseless.com/post/3n5j3yxfel22x",
+      "uri": "at://did:plc:bjaceaxgoto5p7gor2rcov3g/app.bsky.feed.post/3n5j3yxfel22x",
+      "likeCount": 12
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:zrwhncnqel7corjtg2cak3jx/bafkreiei5w7h24mkhtndd3xdk7cdgnwjnngj3wrcnpe6v2wwpyr7xwn2da",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:zrwhncnqel7corjtg2cak3jx/bafkreiei5w7h24mkhtndd3xdk7cdgnwjnngj3wrcnpe6v2wwpyr7xwn2da",
+      "alt": "",
+      "ratio": 0.7528,
+      "handle": "tbabb.bsky.social",
+      "url": "https://bsky.app/profile/tbabb.bsky.social/post/3n5knjuczf22n",
+      "uri": "at://did:plc:zrwhncnqel7corjtg2cak3jx/app.bsky.feed.post/3n5knjuczf22n",
+      "likeCount": 10
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreighpwso64niyeplzy7t2myqmbjgzhphs6wawmc37lisnvob77xqw4",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreighpwso64niyeplzy7t2myqmbjgzhphs6wawmc37lisnvob77xqw4",
+      "alt": "",
+      "ratio": 1.3833,
+      "handle": "keytryer.net",
+      "url": "https://bsky.app/profile/keytryer.net/post/3n5kcpepkh22o",
+      "uri": "at://did:plc:u5stolpomsfbkgqfopef6jio/app.bsky.feed.post/3n5kcpepkh22o",
+      "likeCount": 7
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreig3akapobscs5sh4vwisdjxnj6tbvbxsar5t6vkdddalwocj3x2ia",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreig3akapobscs5sh4vwisdjxnj6tbvbxsar5t6vkdddalwocj3x2ia",
+      "alt": "",
+      "ratio": 0.8,
+      "handle": "keytryer.net",
+      "url": "https://bsky.app/profile/keytryer.net/post/3n5k6j2szgk2s",
+      "uri": "at://did:plc:u5stolpomsfbkgqfopef6jio/app.bsky.feed.post/3n5k6j2szgk2s",
+      "likeCount": 7
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:vw4e7blkwzdokanwp24k3igr/bafkreidmd4knudmi2lcsi3f2nphzvb6uf3e7mh4yklqph4l7mq4xo4h2oe",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:vw4e7blkwzdokanwp24k3igr/bafkreidmd4knudmi2lcsi3f2nphzvb6uf3e7mh4yklqph4l7mq4xo4h2oe",
+      "alt": "Plate of partly eaten macarons",
+      "ratio": 0.75,
+      "handle": "huwupy.kawaii.social",
+      "url": "https://bsky.app/profile/huwupy.kawaii.social/post/3n5izsv57ac2m",
+      "uri": "at://did:plc:vw4e7blkwzdokanwp24k3igr/app.bsky.feed.post/3n5izsv57ac2m",
+      "likeCount": 6
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:gjqw6pjl2wvndjlmatxpenkz/bafkreickzjr6rufxhoicm6kvaa3nctkqfoknd7toligc4yfp6jyzs66xfm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gjqw6pjl2wvndjlmatxpenkz/bafkreickzjr6rufxhoicm6kvaa3nctkqfoknd7toligc4yfp6jyzs66xfm",
+      "alt": "Collage moodboard Feb 2020",
+      "ratio": 0.75,
+      "handle": "funferall.bsky.social",
+      "url": "https://bsky.app/profile/funferall.bsky.social/post/3n5kpg34bmc2g",
+      "uri": "at://did:plc:gjqw6pjl2wvndjlmatxpenkz/app.bsky.feed.post/3n5kpg34bmc2g",
+      "likeCount": 6
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreiani67faa2ucqhqlc6cam2s7ygp4kkxfl4fkoeb4b5724jre2jbye",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:u5stolpomsfbkgqfopef6jio/bafkreiani67faa2ucqhqlc6cam2s7ygp4kkxfl4fkoeb4b5724jre2jbye",
+      "alt": "",
+      "ratio": 1.4819,
+      "handle": "keytryer.net",
+      "url": "https://bsky.app/profile/keytryer.net/post/3n5jxjqj63t2s",
+      "uri": "at://did:plc:u5stolpomsfbkgqfopef6jio/app.bsky.feed.post/3n5jxjqj63t2s",
+      "likeCount": 5
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:3dor7kagwyswq4ogboxeqo42/bafkreigt6dh27eodu3nizikcajpcgfcbmvtnd5kwmbq34vykxtdxpxo4uy",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:3dor7kagwyswq4ogboxeqo42/bafkreigt6dh27eodu3nizikcajpcgfcbmvtnd5kwmbq34vykxtdxpxo4uy",
+      "alt": "",
+      "ratio": 1,
+      "handle": "fleetingbits.bsky.social",
+      "url": "https://bsky.app/profile/fleetingbits.bsky.social/post/3n5kaggdbbc2x",
+      "uri": "at://did:plc:3dor7kagwyswq4ogboxeqo42/app.bsky.feed.post/3n5kaggdbbc2x",
+      "likeCount": 4
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nbfjoeficjzf3pejpontvril/bafkreifhlwjzec3ao4ejyc4ctqtm32udyhbwoesqds3qydv46wdzcnghbu",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:nbfjoeficjzf3pejpontvril/bafkreifhlwjzec3ao4ejyc4ctqtm32udyhbwoesqds3qydv46wdzcnghbu",
+      "alt": "",
+      "ratio": 1.3333,
+      "handle": "astrra.space",
+      "url": "https://bsky.app/profile/astrra.space/post/3n5l62umtd225",
+      "uri": "at://did:plc:nbfjoeficjzf3pejpontvril/app.bsky.feed.post/3n5l62umtd225",
+      "likeCount": 3
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:nbfjoeficjzf3pejpontvril/bafkreigflsvsmqm77jafwn63hiu7yi43z6yu37k2k753qifmraaxor2mou",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:nbfjoeficjzf3pejpontvril/bafkreigflsvsmqm77jafwn63hiu7yi43z6yu37k2k753qifmraaxor2mou",
+      "alt": "",
+      "ratio": 1.3333,
+      "handle": "astrra.space",
+      "url": "https://bsky.app/profile/astrra.space/post/3n5l62umtd225",
+      "uri": "at://did:plc:nbfjoeficjzf3pejpontvril/app.bsky.feed.post/3n5l62umtd225",
+      "likeCount": 3
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:66ixbvwvfa6l7p5rsxpekqlu/bafkreigiy4vcuodskey26o35h3t2ctp25atxkxlzeiax65pzbqdek7igcu",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:66ixbvwvfa6l7p5rsxpekqlu/bafkreigiy4vcuodskey26o35h3t2ctp25atxkxlzeiax65pzbqdek7igcu",
+      "alt": "",
+      "ratio": 0.5625,
+      "handle": "silica-alien.bsky.social",
+      "url": "https://bsky.app/profile/silica-alien.bsky.social/post/3n5jdmbpquc25",
+      "uri": "at://did:plc:66ixbvwvfa6l7p5rsxpekqlu/app.bsky.feed.post/3n5jdmbpquc25",
+      "likeCount": 3
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4gm5uxjg3tz4nat4qpjk2t6h/bafkreicd7d7axifd66haqb5qeo5lm7aan5vlkklrytgh54xtn6ip6epali",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4gm5uxjg3tz4nat4qpjk2t6h/bafkreicd7d7axifd66haqb5qeo5lm7aan5vlkklrytgh54xtn6ip6epali",
+      "alt": "",
+      "ratio": 0.5826,
+      "handle": "hotrollhottakes.bsky.social",
+      "url": "https://bsky.app/profile/hotrollhottakes.bsky.social/post/3n5jzisjrbc2k",
+      "uri": "at://did:plc:4gm5uxjg3tz4nat4qpjk2t6h/app.bsky.feed.post/3n5jzisjrbc2k",
+      "likeCount": 2
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4gm5uxjg3tz4nat4qpjk2t6h/bafkreid5rgucbpnkbni2bws5foyrxavgjvflbk7fj22sgwk2flauvlbrcm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4gm5uxjg3tz4nat4qpjk2t6h/bafkreid5rgucbpnkbni2bws5foyrxavgjvflbk7fj22sgwk2flauvlbrcm",
+      "alt": "",
+      "ratio": 0.5347,
+      "handle": "hotrollhottakes.bsky.social",
+      "url": "https://bsky.app/profile/hotrollhottakes.bsky.social/post/3n5jzisjrbc2k",
+      "uri": "at://did:plc:4gm5uxjg3tz4nat4qpjk2t6h/app.bsky.feed.post/3n5jzisjrbc2k",
+      "likeCount": 2
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:4gm5uxjg3tz4nat4qpjk2t6h/bafkreig7cbyuumxj4cpsm7dopotvqmocup4in4gttoand3z762rorikwiy",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:4gm5uxjg3tz4nat4qpjk2t6h/bafkreig7cbyuumxj4cpsm7dopotvqmocup4in4gttoand3z762rorikwiy",
+      "alt": "",
+      "ratio": 0.6616,
+      "handle": "hotrollhottakes.bsky.social",
+      "url": "https://bsky.app/profile/hotrollhottakes.bsky.social/post/3n5jzisjrbc2k",
+      "uri": "at://did:plc:4gm5uxjg3tz4nat4qpjk2t6h/app.bsky.feed.post/3n5jzisjrbc2k",
+      "likeCount": 2
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:zgufzyadu3gghypxz4hp5psp/bafkreihqp7zrtbmteeduhqird5jmpp6ur4hci66apbtlflblxjyqd3pehm",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:zgufzyadu3gghypxz4hp5psp/bafkreihqp7zrtbmteeduhqird5jmpp6ur4hci66apbtlflblxjyqd3pehm",
+      "alt": "Fireball shooter and xteink",
+      "ratio": 1.2773,
+      "handle": "kitto.nekoweb.org",
+      "url": "https://bsky.app/profile/kitto.nekoweb.org/post/3n5j6suzzkk2b",
+      "uri": "at://did:plc:zgufzyadu3gghypxz4hp5psp/app.bsky.feed.post/3n5j6suzzkk2b",
+      "likeCount": 2
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ar5diongjpnump4wflfyhj2h/bafkreid3uaxf236z35wxljz6grlftae22wundyolibatyddklxojfaf3ni",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ar5diongjpnump4wflfyhj2h/bafkreid3uaxf236z35wxljz6grlftae22wundyolibatyddklxojfaf3ni",
+      "alt": "",
+      "ratio": 1.8239,
+      "handle": "sincerely.cam",
+      "url": "https://bsky.app/profile/sincerely.cam/post/3n5k62b43ik2v",
+      "uri": "at://did:plc:ar5diongjpnump4wflfyhj2h/app.bsky.feed.post/3n5k62b43ik2v",
+      "likeCount": 2
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ar5diongjpnump4wflfyhj2h/bafkreifsy2yali47lialrjt7e4hdhyi36577ycjpglj7iwadrhdjjpgusi",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ar5diongjpnump4wflfyhj2h/bafkreifsy2yali47lialrjt7e4hdhyi36577ycjpglj7iwadrhdjjpgusi",
+      "alt": "",
+      "ratio": 1.8222,
+      "handle": "sincerely.cam",
+      "url": "https://bsky.app/profile/sincerely.cam/post/3n5k62b43ik2v",
+      "uri": "at://did:plc:ar5diongjpnump4wflfyhj2h/app.bsky.feed.post/3n5k62b43ik2v",
+      "likeCount": 2
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:5clan7z4wsuvaffihedjv6fu/bafkreihollphbqk7qjocfupf3it6rhqaa36hnkgurzn4ln3kfqdlxkgkry",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:5clan7z4wsuvaffihedjv6fu/bafkreihollphbqk7qjocfupf3it6rhqaa36hnkgurzn4ln3kfqdlxkgkry",
+      "alt": "Make sense through deliberate convergence and divergence\nA sense is a pattern of usage maintained coherently enough across time to establish recognizable entailments. Those entailments enable subsequent reasoning. Mathematical and engineering work should contribute to the creation, refinement and preservation of such senses.\n\nBefore implementing anything, establish where the project already expresses the relevant concepts. Consult the glossary, Logseq, version-control history, previous design discussions, and type and declaration search. Include incomplete implementations, abandoned approaches and intended applications. Establish what the proposed work contributes to that existing body of understanding, as well as how it may destabilize the meaning in the existing system or muddy reference.\n\nConvergence and divergence are contextual, multidimensional and potentially simultaneous. Exploring several implementations may serve convergence on a common abstraction. Consolidating implementations may prematurely foreclose useful mathematical exploration. Divergence at one layer may enable convergence at another.",
+      "ratio": 2.3904,
+      "handle": "heartpunk.com",
+      "url": "https://bsky.app/profile/heartpunk.com/post/3n5ki3dcyek2t",
+      "uri": "at://did:plc:5clan7z4wsuvaffihedjv6fu/app.bsky.feed.post/3n5ki3dcyek2t",
+      "likeCount": 1
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:5clan7z4wsuvaffihedjv6fu/bafkreic4inxhggknuf6rmudmx5blyc6725aechn34gxse77r6bxcdmyjei",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:5clan7z4wsuvaffihedjv6fu/bafkreic4inxhggknuf6rmudmx5blyc6725aechn34gxse77r6bxcdmyjei",
+      "alt": "Maintain an active dialogue about which dimensions we are exploring, which we are consolidating, and why. When either collaborator identifies a reason to change direction, reconsider the relevant commitments together. Do not silently change the direction of work at one layer to facilitate work at another.\n\nRecognize crazymaking as the destruction or obscuration of the entailments that make sense possible. This can happen when an established sense ceases to support an inference it previously licensed. It can also happen through a profusion of individually coherent senses whose boundaries become difficult to discern.\n\nFor every consequential distinction introduced, establish what difference it makes to reasoning. What can we infer under each sense? Where do those inferences cease to hold? How can a collaborator reliably determine which sense applies? Beware of dizzying arrays of dumbfounding distinctions.\n\nJudge progress partly by whether subsequent reasoning becomes better grounded, established entailments remain dependable, and exploration contributes to an increasingly coherent understanding.",
+      "ratio": 2.8375,
+      "handle": "heartpunk.com",
+      "url": "https://bsky.app/profile/heartpunk.com/post/3n5ki3dcyek2t",
+      "uri": "at://did:plc:5clan7z4wsuvaffihedjv6fu/app.bsky.feed.post/3n5ki3dcyek2t",
+      "likeCount": 1
+    },
+    {
+      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:gjqw6pjl2wvndjlmatxpenkz/bafkreia5d2wola7y35mu3253yfewesbwbxyzx32xbb2fpybb7z3ktljyem",
+      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:gjqw6pjl2wvndjlmatxpenkz/bafkreia5d2wola7y35mu3253yfewesbwbxyzx32xbb2fpybb7z3ktljyem",
+      "alt": "Norvidoid",
+      "ratio": 0.8045,
+      "handle": "funferall.bsky.social",
+      "url": "https://bsky.app/profile/funferall.bsky.social/post/3n5knjuzl2s2g",
+      "uri": "at://did:plc:gjqw6pjl2wvndjlmatxpenkz/app.bsky.feed.post/3n5knjuzl2s2g",
+      "likeCount": 0
+    }
+  ],
+  "collage": {
+    "src": "data/collage/2026-12-26.jpg",
+    "width": 1600,
+    "height": 1264,
+    "count": 49,
+    "authors": 25,
+    "tiles": [
+      {
+        "i": 0,
+        "x": 4,
+        "y": 4,
+        "w": 373,
+        "h": 156
+      },
+      {
+        "i": 1,
+        "x": 381,
+        "y": 4,
+        "w": 130,
+        "h": 156
+      },
+      {
+        "i": 2,
+        "x": 515,
+        "y": 4,
+        "w": 291,
+        "h": 156
+      },
+      {
+        "i": 3,
+        "x": 810,
+        "y": 4,
+        "w": 130,
+        "h": 156
+      },
+      {
+        "i": 4,
+        "x": 944,
+        "y": 4,
+        "w": 416,
+        "h": 156
+      },
+      {
+        "i": 5,
+        "x": 1364,
+        "y": 4,
+        "w": 232,
+        "h": 156
+      },
+      {
+        "i": 6,
+        "x": 4,
+        "y": 164,
+        "w": 189,
+        "h": 169
+      },
+      {
+        "i": 7,
+        "x": 197,
+        "y": 164,
+        "w": 94,
+        "h": 169
+      },
+      {
+        "i": 8,
+        "x": 295,
+        "y": 164,
+        "w": 343,
+        "h": 169
+      },
+      {
+        "i": 9,
+        "x": 642,
+        "y": 164,
+        "w": 410,
+        "h": 169
+      },
+      {
+        "i": 10,
+        "x": 1056,
+        "y": 164,
+        "w": 386,
+        "h": 169
+      },
+      {
+        "i": 11,
+        "x": 1446,
+        "y": 164,
+        "w": 150,
+        "h": 169
+      },
+      {
+        "i": 12,
+        "x": 4,
+        "y": 337,
+        "w": 197,
+        "h": 159
+      },
+      {
+        "i": 13,
+        "x": 205,
+        "y": 337,
+        "w": 88,
+        "h": 159
+      },
+      {
+        "i": 14,
+        "x": 297,
+        "y": 337,
+        "w": 263,
+        "h": 159
+      },
+      {
+        "i": 15,
+        "x": 564,
+        "y": 337,
+        "w": 321,
+        "h": 159
+      },
+      {
+        "i": 16,
+        "x": 889,
+        "y": 337,
+        "w": 136,
+        "h": 159
+      },
+      {
+        "i": 17,
+        "x": 1029,
+        "y": 337,
+        "w": 327,
+        "h": 159
+      },
+      {
+        "i": 18,
+        "x": 1360,
+        "y": 337,
+        "w": 236,
+        "h": 159
+      },
+      {
+        "i": 19,
+        "x": 4,
+        "y": 500,
+        "w": 186,
+        "h": 167
+      },
+      {
+        "i": 20,
+        "x": 194,
+        "y": 500,
+        "w": 163,
+        "h": 167
+      },
+      {
+        "i": 21,
+        "x": 361,
+        "y": 500,
+        "w": 279,
+        "h": 167
+      },
+      {
+        "i": 22,
+        "x": 644,
+        "y": 500,
+        "w": 139,
+        "h": 167
+      },
+      {
+        "i": 23,
+        "x": 787,
+        "y": 500,
+        "w": 186,
+        "h": 167
+      },
+      {
+        "i": 24,
+        "x": 977,
+        "y": 500,
+        "w": 167,
+        "h": 167
+      },
+      {
+        "i": 25,
+        "x": 1148,
+        "y": 500,
+        "w": 93,
+        "h": 167
+      },
+      {
+        "i": 26,
+        "x": 1245,
+        "y": 500,
+        "w": 254,
+        "h": 167
+      },
+      {
+        "i": 27,
+        "x": 1503,
+        "y": 500,
+        "w": 93,
+        "h": 167
+      },
+      {
+        "i": 28,
+        "x": 4,
+        "y": 671,
+        "w": 119,
+        "h": 161
+      },
+      {
+        "i": 29,
+        "x": 127,
+        "y": 671,
+        "w": 202,
+        "h": 161
+      },
+      {
+        "i": 30,
+        "x": 333,
+        "y": 671,
+        "w": 135,
+        "h": 161
+      },
+      {
+        "i": 31,
+        "x": 472,
+        "y": 671,
+        "w": 248,
+        "h": 161
+      },
+      {
+        "i": 32,
+        "x": 724,
+        "y": 671,
+        "w": 143,
+        "h": 161
+      },
+      {
+        "i": 33,
+        "x": 871,
+        "y": 671,
+        "w": 134,
+        "h": 161
+      },
+      {
+        "i": 34,
+        "x": 1009,
+        "y": 671,
+        "w": 134,
+        "h": 161
+      },
+      {
+        "i": 35,
+        "x": 1147,
+        "y": 671,
+        "w": 265,
+        "h": 161
+      },
+      {
+        "i": 36,
+        "x": 1416,
+        "y": 671,
+        "w": 180,
+        "h": 161
+      },
+      {
+        "i": 37,
+        "x": 4,
+        "y": 836,
+        "w": 257,
+        "h": 173
+      },
+      {
+        "i": 38,
+        "x": 265,
+        "y": 836,
+        "w": 257,
+        "h": 173
+      },
+      {
+        "i": 39,
+        "x": 526,
+        "y": 836,
+        "w": 109,
+        "h": 173
+      },
+      {
+        "i": 40,
+        "x": 639,
+        "y": 836,
+        "w": 112,
+        "h": 173
+      },
+      {
+        "i": 41,
+        "x": 755,
+        "y": 836,
+        "w": 103,
+        "h": 173
+      },
+      {
+        "i": 42,
+        "x": 862,
+        "y": 836,
+        "w": 128,
+        "h": 173
+      },
+      {
+        "i": 43,
+        "x": 994,
+        "y": 836,
+        "w": 246,
+        "h": 173
+      },
+      {
+        "i": 44,
+        "x": 1244,
+        "y": 836,
+        "w": 352,
+        "h": 173
+      },
+      {
+        "i": 45,
+        "x": 4,
+        "y": 1013,
+        "w": 388,
+        "h": 191
+      },
+      {
+        "i": 46,
+        "x": 396,
+        "y": 1013,
+        "w": 509,
+        "h": 191
+      },
+      {
+        "i": 47,
+        "x": 909,
+        "y": 1013,
+        "w": 511,
+        "h": 191
+      },
+      {
+        "i": 48,
+        "x": 1424,
+        "y": 1013,
+        "w": 172,
+        "h": 191
+      }
+    ]
+  }
+}
