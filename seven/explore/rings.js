@@ -50,3 +50,18 @@ export function withClosure(rim,extra){
  for(const key of ['ids','order','active','T'])out[key]=rim[key].concat(extra[key])
  return out
 }
+
+// Solve the original first five rings, then their replacements and new rim.
+// Drop all superseded coordinates before drawing or counting the mesh.
+export function regrow(base,rim,data){
+ const work={
+  ids:Array.from({length:617+data.order.length},(_,i)=>i),
+  marks:rim.marks.map((m,k)=>m.slice(0,617-85).concat(data.marks[k])),
+  order:rim.order.filter(([i])=>i<617).concat(data.order),
+  active:data.active,T:[],extra:[]
+ }
+ const result=extend(base,work,'private'),active=new Set(data.active)
+ return {...result,P:result.P.map(frame=>data.keep.map(i=>frame[i])),
+  T:data.T,ids:base.ids.concat(data.ids.slice(85).map(i=>'R'+i)),
+  active:data.keep.flatMap((v,i)=>active.has(v)?[i]:[])}
+}

@@ -1,0 +1,107 @@
+# Six blocked fans and a new moving rim
+
+Seven around in three dimensions · Research note for independent review · 26 December 2026
+
+[Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
+
+The reference is the **refitted** five-ring disk on 617 sites in §15. A fan completes the seven triangles at one vertex of ring five. Here all lengths are in units of one edge. The combinatorics, embeddedness convention and nine analytic motions are those of Paper 22.
+
+**Exclusion.** At every instant of each of those nine motions, the reference has no embedded extension through ring six in three dimensions. This holds even if all 1,008 sixth-ring sites can be placed afresh. Six individual fans already fail. The 83 and 84 counts in the earlier note solve necessary covering problems. No choice of positions confined to the sixth ring can finish this disk.
+
+**Construction.** Keep the first four rings on their original trajectories and allow 38 positions on ring five to be refitted. There are nine analytic motions through a common new quartet of marked placements with all six previously excluded fans present. The seven original pins remain fixed. Separation of disjoint subfaces stays above 0.002 throughout. We make no claim that a collision-free motion connects the old fit to the new one.
+
+| Continuous fit | Shared children | Private children | Complete stars on ring five | Vertices | Faces |
+|---|---:|---:|---:|---:|---:|
+| §15 | 385 | 419 | 272 | 1,421 | 1,923 |
+| Earlier extension | 385 | 453 | 289 | 1,455 | 1,974 |
+| New fit | 385 | 560 | 324 | 1,562 | 2,116 |
+| Target | 385 | 623 | 385 | 1,625 | 2,240 |
+
+The new construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. Their joint feasibility is open. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
+
+## Replay
+
+Run both commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
+
+```sh
+python3 -S verify_fans.py
+python3 -S refit_fans.py
+```
+
+The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths. Both use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the two viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
+
+## How much has to move?
+
+For each row, compare any proposed embedded completion with the reference at the chosen path and time, in any common rigid registration. Some site in the full support of that row must move by **strictly more** than its radius. Other sites may move arbitrarily. The verifier prints the full supports. If rings zero through four stay in place, the site must come from the last column.
+
+| Parent | Radius | Full support size | Ring-five part |
+|---|---:|---:|---|
+| 352 | 0.00425 | 19 | 352, 573, 574 |
+| 327 | 0.00325 | 20 | 327, 328, 533, 534 |
+| 276 | 0.00075 | 21 | 276, 343, 450, 451, 560 |
+| 346 | 0.00020 | 27 | 346, 564, 565 |
+| 287 | 0.00015 | 18 | 286, 287, 316, 466, 467, 468, 469, 470, 515 |
+| 303 | 0.00010 | 30 | 296, 297, 303, 304, 313, 484, 493, 494, 495, 496, 511, 512 |
+
+The first two **full** supports are disjoint. Even allowing all inner sites to move, two distinct changes are necessary. The six ring-five parts are pairwise disjoint. With the first four rings retained, at least six different sites must move. These radii are certified lower bounds on necessary movement, with no optimality claim.
+
+## Proof of the exclusion
+
+### All angles and both roots
+
+For each listed parent i the verifier reconstructs its neighbors from the canonical disk. Write l and r for its boundary neighbors and u and v for the old third vertices on the two boundary edges. A completion needs shared children a on (i,l) and b on (i,r), and a private child j at unit distance from i, a and b. The six old and new triangles used here are checked against the disk.
+
+Use the same letters for positions. Put m = (i+l)/2. All choices of a are
+
+    m + α(u−m) + β ((l−i) × (u−m)),     α² + β² = 1.
+
+Indeed the two radius vectors are orthogonal with length √3/2. The same formula gives b. The first quarter circle has homogeneous quadratic Bézier controls (1,1,0), (1,1,1), (2,0,2) in weight, cosine numerator, sine numerator order. This gives (1−t²,2t)/(1+t²) for 0 ≤ t ≤ 1. Rotate to cover the other quarters. All weights are positive. Subdivision at the midpoint retains this property, so every arc point is a convex combination of its three ordinary controls.
+
+Set P = a−i, Q = b−i, H = 1+P·Q. A unit X = j−i must have X·P = X·Q = 1/2. Cauchy gives 2H ≥ 1. At H = 2 the children coincide. For 1/2 ≤ H < 2, resolve X along P+Q and perpendicular to both vectors to get
+
+    K = √((4H−2)/(2−H))
+    X = (P+Q ± K(P×Q))/(2H).
+
+Both roots are checked, including their meeting at H = 1/2. Each time interval starts with all 16 pairs of quarter circles. Tree tags 0 and 1 halve the first or second arc, with both subtrees required. The leaves give the following exhaustive alternatives.
+
+| Tag | Reason | Cells |
+|---|---|---:|
+| 2 | A forbidden contact already occurs without j | 62,384 |
+| 3 | Even the upper bound for 2H is below 1 | 514 |
+| 4 | A forbidden contact is proved for each root | 74,593 |
+
+These 137,491 cells are covers of continuous domains. No angle grid is used for the conclusion.
+
+### Enclosing the private child
+
+H is affine separately in P and Q. Bound it by the extreme enclosures at the nine control pairs. For a root test every control denominator has positive lower bound, and the upper bound on H is strictly below 2. Bound the increasing K by outward-rounded endpoints, clipping the lower argument to 1/2. At fixed K the numerator and denominator of X are separately affine in P and Q. Thus the ratio for an actual pair is a convex combination of the nine control ratios with weights proportional to the original product weights times the respective positive denominators. Each control ratio is affine in K. A single ball enclosing the resulting 18 endpoints suffices for each sign. This step does not assume that control points are on the unit sphere.
+
+Here are the radius bounds used in `fans.py`, in real units before rounding.
+
+* For one circle control put E = rᵢ+rₗ, with r denoting position radii. Its radius is at most |1−α|E/2 + |α|rᵤ + |β| (|u−m|E + rᵤ + E/2), where the norm uses the centers. Expand the difference of the two cross products using the actual unit edge for the term multiplying the radius error.
+* For control centers P,Q with errors e,f both dot and cross products have error at most d = e|Q| + f|P| + ef. For the center ratio w at an endpoint K, subtract the fractions using the actual denominator. The error is at most ((e+f+Kd)/2 + |w|d)/(H−d). Enclose the 18 resulting balls and add the center and radius for i.
+* The integer scale is 10²⁴. Integer square roots rounded up by one bound lengths. Flooring three coordinates costs less than two grid units in Euclidean norm. The extra three units in the radius calculations cover this and the scalar floor. The ratio estimate also allows two units inside the bound for |w|.
+
+### Proving contact
+
+A witness gives five distinct labels, a canonical edge followed by a canonical triangle. The five alternating minors obtained by omitting successive columns (1,p) give an affine dependence. Reverse the signs of its final three coefficients. If they now have one weak sign and some are nonzero, the edge meets the closed face. Indeed the two sides give nonnegative combinations of equal positive mass. Dividing by that mass gives the same point in both simplices.
+
+For a signed four-point determinant, expand in the four position errors by multilinearity. Each one-error term costs the radius times twice the opposite triangle area. Each two-error term costs the radius product times the opposite edge length. Bound each three-error term by its radius product. The four-error term vanishes. Strict signs must survive the sum of these bounds at every required control combination. Separate affinity then gives the signs at actual arc points.
+
+Two refinements from the [earlier proof](../closure/) handle boundary cases. A control exactly equal to u contributes zero to a determinant containing both a and u, and similarly for b and v. Every admissible arc point has positive weight on a noncoincident control, since actual coincidence already violates injectivity. The second refinement pairs two witnesses with four strict minors each. After sorting the exceptional minor's labels and correcting permutation parity, its required signs must be opposite for exactly the same determinant. Either sign implies contact, and zero works for both.
+
+### Time coverage
+
+The reference replay verifies the degree-31 Chebyshev predictors and allows 0.00002 for the §15 correction. Summing absolute coefficients per component and taking the vector norm bounds a polynomial uniformly. For the first four rows the center at each vertex is the first predictor's constant coefficient. Bound the difference from that center across all nine predictors. For the last two rows, cover [−1,1] with 16 and 499 intervals respectively. The replay checks consecutive rational endpoints exactly. For the interval [(k−1)/m,(k+1)/m], evaluate the first predictor at k/m. Add a speed bound divided by m, the maximum uniform difference from the first predictor, the correction allowance, and two grid units for rounding. The speed bound uses |T′ₙ| ≤ n².
+
+Finally enlarge every position ball by the row's stated radius. Only the old labels actually read by the fan and its witnesses enter its support. The old faces must be unit triangles, but no motion equations are imposed on the competing placement. This proves the pointwise displacement claims.
+
+## Construction and verification
+
+The search freed neighboring fifth-ring sites in small groups and tried both branches at each three-center step. Two-center steps sampled a common angular choice at the four marks. The six local solutions were combined, then the group around 327 was widened to restore the missing shared children. After compatible parts of the old rim were reused, the search repeatedly released one or both shared children of an unfinished fan, replacing affected private children of previously completed neighbors in the same step. This last operation increased the complete-star count from 283 to 324.
+
+The final witness stands alone. In the triangular order of §15 retain the calculation for the original 617 vertices. Keep the old copies of the 38 released sites only as auxiliary variables so that unaffected positions continue to follow exactly the original paths. Append 38 replacements and 945 sixth-ring sites in the recorded dependency order. The verifier checks the full set of already present neighbors at each step. Only the replacement copies enter the final induced faces. Every induced edge belongs to a face. At least 37 of the 38 released sites change from the reference at every mark. The count 38 is the size of the refit, with no movement claim for the last site.
+
+Use the cubic gauges and contraction of Paper 22 §§13 and 15. At all four marks the squared bar residuals are below 10⁻⁷⁶, the absolute three-row determinants exceed 0.02 and squared Frobenius norms are below four. Dependency depth is at most 11, giving marked corrections below 10⁻³⁹. Equal marked data with agreeing predecessors give the same corrected position by uniqueness. For all other appended positions the marked centers are pairwise more than 10⁻⁵ apart. In the displayed complex 745 positions differ between each pair of marks and 817 agree.
+
+For all nine paths the integer replay checks predictor speed below 0.70, correction below 0.00002 and the common marked neighborhoods. The adaptive separating projections of §15 check the actual induced triangles only. There are 63,006 interval tests, with maximum dyadic denominator 256. This certifies clearance above 0.002 between disjoint subfaces also between the marks. The rendered samples play no role in the proof.

@@ -9,7 +9,7 @@ Start at the **refitted** rim in Paper 22 §15. Its first 617 vertices form a fi
 ## Two different constraints
 
 * **Retain all 804 sites at their prescribed positions.** Exactly 18 more fans can be finished simultaneously at each mark. Exactly 17 more can be finished with one common set of labels throughout all nine motions.
-* **Allow repairs to those 804 sites.** At any one of the four marks, completing ring six with the first five rings fixed requires changing at least **83** of the 804 positions. At D the bound is **84**. A common list of allowed changes must therefore have at least 84 sites. Neither number is known to suffice geometrically.
+* **Allow repairs to those 804 sites.** At any one of the four marks, completing ring six with the first five rings fixed requires changing at least **83** of the 804 positions. At D the bound is **84**. A common list of allowed changes must therefore have at least 84 sites. The [subsequent six-fan exclusion](../fanlimit/) proves that no number of sixth-ring changes suffices with these five rings fixed. The counts remain minima for the listed covering conditions.
 
 Neither statement bounds a different refit of the inner disk. The first counts completed stars. It places no upper bound on how many isolated vertices or partial fans might be added. The infinite problem remains open.
 
@@ -74,7 +74,7 @@ The stronger certificate selects 163 ordinary conditions using the same geometri
 | A, B, C and D | 26 × 1 + 18 × 2 + 1 × 3 + 3 × 4 + 1 × 6 | 83 |
 | D with its additional contact | 25 × 1 + 17 × 2 + 1 × 3 + 4 × 4 + 1 × 6 | 84 |
 
-The two lists in `joint.json` attain these counts for the corresponding systems of 165 and 166 conditions. The explorer highlights the 84-site list on the original sheet. Of those 84 sites, 14 have three fixed neighbors each. We can simultaneously put all 14 at their reflected positions while omitting the other 70. The retained triangles have separation above 0.0001 at all marks, checked with the same projection test and rounding allowance as the static extra fans. This is a partial repair. The remaining 70 released sites and the 204 original holes still require a joint fit.
+The two lists in `joint.json` attain these counts for the corresponding systems of 165 and 166 conditions. The explorer highlights the 84-site list on the original sheet. Of those 84 sites, 14 have three fixed neighbors each. We can simultaneously put all 14 at their reflected positions while omitting the other 70. The retained triangles have separation above 0.0001 at all marks, checked with the same projection test and rounding allowance as the static extra fans. This is a partial repair. The subsequent exclusion rules out a joint fit of the remaining 70 released sites and the 204 original holes while the five rings stay fixed.
 
 ### Attaining the angular bounds
 

@@ -255,3 +255,38 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('17 added fans on nine paths, 688 changes and four separate 18th fans.')
+
+const {regrow}=await import('../explore/rings.js')
+const grown=JSON.parse(read('regrown.json')),limits=JSON.parse(read('limits.json'))
+assert.equal(new Set(grown.ids).size,1562)
+assert.equal(new Set(grown.keep).size,1562)
+assert.equal(Object.keys(grown.holes).length,61)
+assert.equal(new Set(Object.values(grown.holes).flat()).size,63)
+assert.deepEqual(grown.ids.slice(0,1002),Array.from({length:1002},(_,i)=>i))
+assert.equal(limits.length,6)
+const rimSupports=limits.flatMap(([i,pad,sites])=>{
+ assert.ok(pad>0&&sites.includes(i)&&!grown.holes[i])
+ assert.equal(grown.T.filter(f=>f.includes(i)).length,7)
+ return sites.filter(j=>j>=232)
+})
+assert.equal(new Set(rimSupports).size,36)
+assert.equal(rimSupports.length,36)
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k)
+ const {P,T,active}=regrow(src,rim,grown)
+ const before=extend(src,rim,'refit')
+ assert.equal(T.length,2116)
+ assert.equal(active.length,745)
+ const moves=new Set(active)
+ for(const [m,frame] of P.entries()){
+  assert.equal(frame.length,1562)
+  assert.deepEqual(frame.slice(0,232),before.P[m].slice(0,232))
+  unitFaces(frame,T)
+  for(const [,pad,sites] of limits)assert.ok(sites.some(i=>norm(difference(frame[i],before.P[m][i]))>pad/1e6))
+  if(m%40===0)for(let i=85;i<frame.length;i++)for(let j=0;j<m;j+=40){
+   if(moves.has(i))assert.ok(norm(difference(frame[i],P[j][i]))>.00001)
+   else assert.deepEqual(frame[i],P[j][i])
+  }
+ }
+}
+console.log('Six reopened stars, 1,562 sites, 2,116 faces on all nine paths.')
