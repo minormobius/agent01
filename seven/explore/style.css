@@ -219,3 +219,4 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 
 #gateFit{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
 #gateFit [data-flip=new][aria-pressed=true]{background:var(--sea)}
+#fitSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}

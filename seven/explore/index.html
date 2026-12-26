@@ -36,7 +36,7 @@
   <div role="group" id="pathButtons" aria-label="Choose one of nine paths"></div>
  </div>
  <div id="waveModes" hidden role="group" aria-label="Propagation experiments">
-  <button data-wave="sheet">14 closed</button><button data-wave="trace">Trace 68</button><button data-wave="open">46 open</button>
+  <button data-wave="sheet">Full sheet</button><button data-wave="trace">Trace 68</button><button data-wave="open">44 open</button>
   <button data-wave="long">11 steps</button><button data-wave="short">6 steps</button><button data-wave="gate">R297</button>
  </div>
  <div id="regrowth" role="group" aria-label="Compare the two fits" hidden>
@@ -64,6 +64,9 @@
   <p id="status" role="status">Loading the sheet…</p>
  </div>
  <div id="wavePanel" hidden>
+  <div id="fitSteps" hidden role="group" aria-label="Compare the three stages of refitting">
+   <button data-stars="338">338 stars</button><button data-stars="339">339 stars</button><button data-stars="341">341 stars</button>
+  </div>
   <div id="tracePanel" hidden>
    <label for="traceStep">Edit sequence</label><input id="traceStep" type="range" min="0" max="10" step="1" value="0"><output id="editCount" for="traceStep"></output>
   </div>

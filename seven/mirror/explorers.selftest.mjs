@@ -377,3 +377,23 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('R495 reflection, 339 stars and 2,147 faces on all nine paths.')
+const twins=JSON.parse(read('twins.json'))
+assert.deepEqual(twins.ids,[...lever.ids,1117,1465].sort((a,b)=>a-b))
+assert.deepEqual(Object.keys(twins.holes),Object.keys(lever.holes).filter(i=>i!=='422'&&i!=='555'))
+assert.equal(Object.values(twins.holes).flat().length,45)
+for(const i of [422,555])assert.equal(twins.T.filter(t=>t.includes(i)).length,7)
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),earlier=regrow(src,rim,lever)
+ const {P,T,active}=regrow(src,rim,twins)
+ assert.equal(T.length,2151)
+ assert.equal(active.length,764)
+ for(const [m,frame] of P.entries()){
+  assert.equal(frame.length,1580)
+  unitFaces(frame,T)
+  for(let i=0;i<617;i++){
+   const d=norm(difference(frame[i],earlier.P[m][i]))
+   assert.ok(i===422||i===555?d>.009:d<1e-10)
+  }
+ }
+}
+console.log('Reflections at 422 and 555, 341 stars and 2,151 faces on all nine paths.')
