@@ -458,7 +458,7 @@ function load(name,retain=false){
    if(fit==='wave'){
     if(mixing){
      $('claim').textContent=(wave.ids.length-617)+' of 1,008 rim sites · '+(385-Object.keys(wave.holes).length)+' of 385 stars complete'
-     $('context').textContent='These 21 patches give 4,423,680 fits on the same four inner rings. Each keeps the 341 original stars and clears 0.002 throughout nine motions. The fullest fit still lacks 17 vertices.'
+     $('context').textContent='These 21 patches give 4,423,680 fits on the same four inner rings. Each keeps the 341 original stars and clears 0.002 throughout nine motions. Any completion of this fit must move at least '+(wave.holes[467]?18:17)+' existing vertices by more than 0.00001 edge lengths.'
      document.querySelector('.fine').textContent='Orange marks the selected stars. Three choices force another repair across a fold. R254 needs R404, R436 needs R271 and R409 needs R568. Switching fits is a discrete edit. Play follows a continuous motion within one fit.'
     }else{
      $('claim').textContent=wave===original?'960 of 1,008 rim sites · 338 of 385 stars complete':wave===lever?'961 of 1,008 rim sites · 339 of 385 stars complete':'963 of 1,008 rim sites · 341 of 385 stars complete'
