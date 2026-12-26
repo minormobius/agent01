@@ -321,3 +321,17 @@ The last step of [last17.py](last17.py) checks a short list of alternative witne
 Choose just one of the two R254 rows. For its off level the R254 argument uses only R676 and R677. In every completion these are opposite the common edge R254–R1099 of two unit equilateral triangles. They must lie on a circle of diameter √3. Even after both displacements of up to 10⁻⁵ their distance exceeds 1.7321. This contradiction leaves R254 itself available for the R415 argument. The alternative R403 witnesses avoid the R404 patch entirely.
 
 The nine fixed exclusions already apply if we discard the patches and release everything outside those nine supports. Together the conditional bounds show why selecting another combination and simply adding the missing vertices cannot finish this family. New placements outside the catalogue remain possible.
+
+## Five long chords
+
+There is a stronger displacement estimate on five individual rim pairs. It holds simultaneously at every instant of every catalogue choice. At least one endpoint in each row must move by **more than** the indicated amount in any completion, in units of one edge.
+
+| Parent | Opposite vertices | Required endpoint displacement |
+|---|---|---:|
+| R326 | R864 or R865 | 0.13324 |
+| R450 | R733 or R1189 | 0.08761 |
+| R483 | R786 or R1275 | 0.08148 |
+| R562 | R914 or R1482 | 0.04221 |
+| R582 | R945 or R1535 | 0.06581 |
+
+As at R254, the completed chord can have length at most √3. If the present length is L and the endpoint displacements are u and v, the triangle inequality gives u + v ≥ L − √3. To bound L from below, use the constant coefficient of the squared predictor distance minus the sum of the absolute nonconstant coefficients, take a downward square root, and subtract 2 × 10⁻⁶ for the two corrections. The verifier checks both possible positions of each pair. Neither endpoint varies outside one common binary patch, so the two maps suffice. The pairs are disjoint, giving five distinct required movements. These can contribute to the 17 above. We do not add the counts.

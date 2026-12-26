@@ -179,6 +179,7 @@ def check(paths, index, base, groups, compatible):
     print("Free R657, intervals", n, "support", sorted(extra))
     print("At least 17 displacements above 0.00001 throughout all nine motions.")
     catalogue(paths, base, groups, compatible, rows, g, extra)
+    long_chords(paths, base, index, groups)
 
 
 def catalogue(paths, base, groups, compatible, rows, g, extra):
@@ -245,3 +246,30 @@ def catalogue(paths, base, groups, compatible, rows, g, extra):
     print(
         "All choices require at least 9 + 3 + 1 + 3 + 1 = 17 changes, or 18 if R467 stays open."
     )
+
+
+def long_chords(paths, base, final, groups):
+    """Lower bounds on the larger endpoint displacement in edge units."""
+    from ripple import separation
+    from math import isqrt
+
+    owner = {v: i for i, g in enumerate(groups) for v in g["variants"][-1]}
+    pairs = set()
+    for i, a, b, units in [
+        (326, 864, 865, 13324),
+        (450, 733, 1189, 8761),
+        (483, 786, 1275, 8148),
+        (562, 914, 1482, 4221),
+        (582, 945, 1535, 6581),
+    ]:
+        (j,) = links[i] - final.keys()
+        assert all(tuple(sorted((i, j, v))) in faces for v in (a, b))
+        assert a in base and b in base and not pairs & {a, b}
+        pairs.update((a, b))
+        # In a hybrid the pair must come entirely from the earlier or
+        # entirely from the later map. This check excludes mixed endpoints.
+        colors = {owner[v] for v in (a, b) if v in owner}
+        assert len(colors) <= 1 and all(len(groups[t]["variants"]) == 2 for t in colors)
+        lo = min(separation(c[m[a]], c[m[b]])[0] for m in (base, final) for c in paths)
+        assert lo - 2 * (R // 10**6) > isqrt(3 * R**2) + 1 + 2 * units * (R // 100000)
+        print("R", i, "either endpoint", a, b, "moves more than", units, "/ 100000")
