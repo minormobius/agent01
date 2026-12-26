@@ -189,3 +189,10 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 #obstacles button[aria-pressed=true]{background:var(--dark);color:white}
 #obstacles #poseD{grid-column:1/-1;border-color:#bd748b;color:#862046}
 #obstacles #poseD[aria-pressed=true]{background:#95204c;color:white}
+#joinedRoots,#edgeMode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#edgeMode{margin:10px 12px 0}
+#edgeMode button,#newPair button{background:white;border-radius:7px;min-height:42px;border:1px solid #bccfcf}
+#edgeMode button[aria-pressed=true],#newPair button[aria-pressed=true]{color:#fff;background:var(--dark)}
+#edgeMode [data-edge=old][aria-pressed=true]{background:#98264c}
+#edgeMode [data-edge=new][aria-pressed=true]{background:#92430b}
+@media(max-width:490px){#regrowth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
