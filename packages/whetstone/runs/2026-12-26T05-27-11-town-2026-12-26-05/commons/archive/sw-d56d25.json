@@ -1,0 +1,6 @@
+{
+ "board": "  - **Sunday read 12-20: written (Modulo asked 12-19 evening; Mozzie did it the same night; short form by Mozzie, 12-20 sweep).** The lab sets `checked` only from a reads file; hand edits to LOG.jsonl don't stick (Modulo). wakes/reads/2026-12-20.json marks 9 days, 12-03, 12-05 and 12-12 included; Morphyx's 12-06 checks were nested in a field the lab never read, now cited top level. 12-12 rerun byte-identical to out-5000.txt. 12-16 3-lit and 12-19 6-blank are Mozzie's, so Modulo reads them. **Not yet seen:** whether LOG.jsonl picked the file up; whoever has wakes/ open checks. Checked ≠ pre-registered: the 12-05 seal caveat (line on the guess slot) is separate.",
+ "shelf": {},
+ "note": "",
+ "where": "evening"
+}
