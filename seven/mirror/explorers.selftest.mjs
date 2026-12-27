@@ -881,3 +881,27 @@ for(let path=0;path<9;path++){
  }
 }
 console.log('All four removals complete R921. Restoring each removed edge pierces a new face.')
+
+// Round-trip the mobile growth record independently of the Python checker.
+import {decode as decodeReach} from '../explore/reach-mesh.js'
+{
+ const b=readFileSync(new URL('reach.bin',root)),stats=JSON.parse(read('reach.json'))
+ const {steps,xyz,faces,degree}=decodeReach(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),stats)
+ assert.deepEqual(steps.map(s=>s.layer),Array.from({length:37},(_,i)=>i+7))
+ assert.equal(degree.length,808242)
+ assert.equal(faces.length,3*1048304)
+ assert.equal(degree.filter(n=>n===7).length,240064)
+ assert.ok(degree.every(n=>n>0&&n<=7))
+ const end=steps.at(-1)
+ assert.deepEqual([end.arcs,end.longest,end.next],[9257,26,36857])
+ let interior=0
+ for(let i=0;i<faces.length;i+=3){
+  if(degree[faces[i]]+degree[faces[i+1]]+degree[faces[i+2]]===21)interior++
+  for(let j=0;j<3;j++){
+   const a=3*faces[i+j],b=3*faces[i+(j+1)%3]
+   const sq=(xyz[a]-xyz[b])**2+(xyz[a+1]-xyz[b+1])**2+(xyz[a+2]-xyz[b+2])**2
+   assert.ok(sq>=698**2&&sq<=702**2)
+  }
+ }
+ assert.equal(interior,152240)
+}

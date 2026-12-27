@@ -5,6 +5,11 @@ corner, go on forever in ordinary space as one sheet that never joins up with it
 This lab tests one idea for attacking it and one fallback. It is numerical work. It
 proves nothing about forever.
 
+For the [million-triangle finite growth experiment](reach/README.md), see the
+[interactive sheet](https://proofs.mino.mobi/seven/explore/reach.html) and the
+[arithmetic checker](reach/check.py). The branches reach ring 43. The largest
+complete disk still has radius seven.
+
 For the 69-bridge frame with boundary, see [the computational draft](../papers/p3/README.md)
 and [the subsequent disk 1094 fits](refit/README.md).
 

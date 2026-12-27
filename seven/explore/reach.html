@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>A million triangles · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#test">The experiment ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Growth experiment &nbsp; / &nbsp; Three dimensions</p><h1>A million triangles</h1></div>
+  <p class="deck">The sheet reaches ring 43. Only the first seven rings are complete. Follow each pass or look at what survives inside.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Interactive 3D sheet">
+   <div class="instrument">
+    <canvas id="mesh" aria-label="Drag to turn the sheet. Arrow keys rotate. Plus and minus zoom." tabindex="0"></canvas>
+    <div id="notice" role="status">Loading the sheet · 5.9 MB</div>
+    <div class="overlay" id="scope">Ring 43</div>
+    <div class="ops">
+     <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset</button>
+    </div>
+    <p class="hint">Drag to rotate</p>
+   </div>
+   <div class="bar">
+    <div class="modes" aria-label="Show faces" role="group">
+     <button data-mode="all" aria-pressed="true">Whole sheet</button>
+     <button data-mode="latest" aria-pressed="false">Last pass</button>
+     <button data-mode="inside" aria-pressed="false">Interior</button>
+    </div>
+    <p id="explain">Orange marks new faces. Blue marks the earlier sheet.</p>
+   </div>
+  </section>
+  <section class="panel" aria-label="Growth measurements">
+   <div class="pass"><label for="stage">To ring <output id="level">43</output></label><button id="go">Replay</button></div>
+   <input type="range" id="stage" min="7" max="43" value="43" step="1">
+   <div class="marks"><button data-go="7">7</button><button data-go="16">16</button><button data-go="25">25</button><button data-go="34">34</button><button data-go="43">43</button></div>
+   <div class="numbers"><div>Triangles<strong id="count">1,048,304</strong></div><div>Complete stars<strong id="stars">240,064</strong></div></div>
+   <div class="pass small"><h2>New stars per pass</h2><b id="yield"></b></div>
+   <div id="plot" aria-label="Choose a growth pass"></div>
+   <div class="ends"><span>Ring 9</span><span>Ring 43</span></div>
+   <div class="strip" aria-live="polite">
+    <p id="result"></p>
+    <div id="meter"><i></i></div>
+    <p id="arcs"></p>
+   </div>
+  </section>
+ </div>
+ <p class="rounding">The viewer rounds positions for display. A separate arithmetic check covers exact edge lengths and separation. External review is pending. <span id="fallback"></span></p>
+ <section class="notes" id="test">
+  <div>
+   <p class="eyebrow">The experiment</p>
+   <h2>Where does growth stop?</h2>
+   <p>Start with <a href="growth.html">seven full rings and a partial eighth</a>, using the larger 13,266-face fit. Keep the old sheet in place. At each eligible vertex on the newest rim, try to add all the triangles it still needs to make seven. Neighboring stars share their first or last tip. Skip failed stars and go on to the next rim.</p>
+   <p>We tried three search budgets with the same eight random seeds. Each entry gives the number of angles per free tip, pairs of tips and turns where a third angle is needed. The trials end at ring 24 or on the first pass with no additions.</p>
+   <table><thead><tr><th>Budget</th><th>Runs reaching 24</th><th>Stars added at 24</th></tr></thead>
+    <tbody><tr><td>1 / 1 / 1</td><td>0 of 8</td><td>0</td></tr><tr><td>2 / 1 / 1</td><td>5 of 8</td><td>0–10</td></tr><tr><td>4 / 2 / 2</td><td>8 of 8</td><td>2,454–2,622</td></tr></tbody>
+   </table>
+   <p>These comparisons are numerical. The displayed run used 12 / 7 / 3 and seed 71. It stopped at the first pass past one million faces. Another 36,857 sites met the rule for trying a star on the next pass.</p>
+  </div>
+  <div>
+   <p class="eyebrow">The limit of this method</p>
+   <h2>How much is inside?</h2>
+   <p>A complete star has seven incident triangles. Count the fewest edges from a vertex to any vertex whose star is incomplete. More than 99% of the vertices are at distance zero or one from that boundary.</p>
+   <div class="depth">
+    <div><strong>808,242</strong> vertices in the sheet</div>
+    <div><strong>240,064</strong> at least one edge in</div>
+    <div><strong>5,371</strong> at least two edges in</div>
+    <div><strong>244</strong> at least three edges in</div>
+    <div><strong>1</strong> seven edges in</div>
+    <div><strong>0</strong> eight edges in</div>
+   </div>
+   <p>The seed already had 244 centers with three full rings. Adding 1,035,038 triangles created no new ones. Only the original center has a complete disk of radius seven. The unfinished gaps along the old rim are still there. A construction that covers the infinite tiling needs a way to return and close them.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/lab/reach/README.md">Read the proof and replay the run ↗</a>
+  </div>
+ </section>
+</main>
+<script type="module" src="reach.js"></script>
+</body></html>
