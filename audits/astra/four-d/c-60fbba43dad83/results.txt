@@ -1,0 +1,164 @@
+=== neighbors ===
+Angular exclusions {'second angle': 544, 'both roots': 5785, 'piercing': 8807, 'first arm': 497, 'left': 16101, 'right': 13292}
+Final geometric tests {'both high': 91, 'Q negative': 351, 'R negative': 418, 'R positive': 11, 'u to 1/60': 118, '1/60 to 1/4': 11, 'Q below u': 4064}
+The two neighboring stars cannot coexist in this neighborhood.
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Order 1 quiet at depth 4 34
+Order -1 quiet at depth 4 34
+Sites checked against Theorem 4 6
+Active by ring [1, 5, 14, 22, 42]
+Active counts 1 5 14 22 66 176 462, extra fourth-ring changes 24, both orders quiet
+Depth 11
+Exhausted unit centers on ring 4 by anchor count [48, 0, 18]
+Exhausted unit centers on ring 5 by anchor count [158, 0, 18]
+385 shared children, 185 changing, 200 quiet. 419 private children, 1421 vertices, 1923 faces
+Refitted 38 sites. Vertices 1562 faces 2116 depth 11
+385 shared, 560 private, 324 complete stars, 745 changing sites
+Joint refit, depth 11 changing sites 746
+depth 12 changing 763
+sites 1577 faces 2145 stars 338
+depth 12 changing 763
+sites 1578 faces 2147 stars 339
+depth 12 changing 764
+sites 1580 faces 2151 stars 341
+depth 13 changing 799
+sites 1602 faces 2194 stars 362
+depth 13 changing 808
+sites 1607 faces 2204 stars 367
+depth 13 changing 809
+sites 1608 faces 2206 stars 368
+depth 13 changing 810
+depth 13 changing 810
+depth 13 changing 810
+depth 13 changing 810
+depth 13 changing 811
+depth 13 changing 812
+depth 13 changing 812
+depth 13 changing 814
+depth 13 changing 814
+depth 13 changing 815
+R534 380 complete, fourth-ring rows []
+depth 13 changing 815
+R295 381 complete, fourth-ring rows []
+depth 13 changing 816
+R535 382 complete, fourth-ring rows []
+depth 13 changing 816
+R582 383 complete, fourth-ring rows [132, 219]
+depth 13 changing 816
+R483 384 complete, fourth-ring rows [108, 109, 180, 181]
+depth 13 changing 816
+depth 13 changing 816
+Correction in units of 1e-18 4457288748031
+Correction in units of 1e-18 4457294240523
+Correction in units of 1e-18 4457235352864
+Correction in units of 1e-18 4457001793598
+Correction in units of 1e-18 4457414320052
+Correction in units of 1e-18 4457238844343
+Correction in units of 1e-18 4457205214862
+Correction in units of 1e-18 4456926178495
+Correction in units of 1e-18 4457873576732
+Gap above 0.002, adaptive tests 82595 maximum dyadic denominator 256
+Gap above 0.002, adaptive tests 82528 maximum dyadic denominator 256
+R565 complete. Open R567. Both roots excluded at 100 millionths.
+Gap above 0.002, adaptive tests 82608 maximum dyadic denominator 256
+R565 complete. Open R566. Both roots excluded at 200 millionths.
+Verified R534 298 nearby pairs {'boxes': 960, 'contacts': 30, 'tests': 11864, 'time': 128, 'scale': 16}
+Verified R566 286 nearby pairs {'boxes': 19, 'contacts': 30, 'tests': 89, 'time': 2, 'scale': 8}
+Verified R1494 344 nearby pairs {'boxes': 115, 'contacts': 50, 'tests': 522, 'time': 8, 'scale': 32}
+R921 excluded. Sites [] radius in millionths 0 arc leaves 19
+R921 excluded. Sites [27, 28, 48, 81, 82, 83, 84, 137, 138, 223, 566, 567, 921, 1494, 1495, 2421, 2422, 3922] radius in millionths 1000 arc leaves 32
+R921 excluded. Sites [2421, 2422, 3922] radius in millionths 20000 arc leaves 30
+R921 excluded. Sites [2422] radius in millionths 50000 arc leaves 54
+R921 excluded with R2422 free. Angle boxes 1975 padding 50
+R921 requires 109/19 < tan(theta/2) < 929/95 and 0 < tan(phi/2) <= 19/1024 {'second angle': 62, 'both roots': 560, 'piercing': 791}
+Verified R921 186 nearby pairs {'boxes': 3, 'contacts': 18, 'tests': 24, 'time': 1, 'scale': 2}
+The two patches are separated by more than one edge along x.
+All nine paths and 0 < t <= 1 covered. Support padding 1/20000.
+R566 open. A completed R1494 would require both BA and BC as well as BO.
+R567 open. R921 excluded with 0.001 padding on 33 sites. {'both roots': 216, 'piercing': 706, 'no root': 18}
+Remove R219. R921 complete, 380 fifth-ring stars, clearance > 0.002.
+Remove R223. R921 complete, 380 fifth-ring stars, clearance > 0.002.
+Remove R348. R921 complete, 382 fifth-ring stars, clearance > 0.002.
+Remove R596. R921 complete, 381 fifth-ring stars, clearance > 0.002.
+Excluded 23 other deletions. {'both roots': 1755, 'piercing': 8437, 'no root': 204}
+R348 removed with R1496 present. {'both roots': 27, 'piercing': 329, 'no root': 13}
+R347 excluded at clearance 0.002. {'both roots': 2558, 'piercing': 2156, 'gap': 51, 'no root': 26}
+All three fits exclude the joint R1494 and R921 completion on all nine paths.
+=== refit ===
+Order 1 quiet at depth 3 13
+Order -1 quiet at depth 3 13
+Sites checked against Theorem 4 1
+Active by ring [1, 5, 14, 22]
+Order 1 quiet at depth 4 34
+Order -1 quiet at depth 4 34
+Sites checked against Theorem 4 6
+Active by ring [1, 5, 14, 22, 42]
+Active counts 1 5 14 22 66 176 462, extra fourth-ring changes 24, both orders quiet
+Depth 11
+Exhausted unit centers on ring 4 by anchor count [48, 0, 18]
+Exhausted unit centers on ring 5 by anchor count [158, 0, 18]
+385 shared children, 185 changing, 200 quiet. 419 private children, 1421 vertices, 1923 faces
+Refitted 38 sites. Vertices 1562 faces 2116 depth 11
+385 shared, 560 private, 324 complete stars, 745 changing sites
+Joint refit, depth 11 changing sites 746
+depth 12 changing 763
+sites 1577 faces 2145 stars 338
+depth 12 changing 763
+sites 1578 faces 2147 stars 339
+depth 12 changing 764
+sites 1580 faces 2151 stars 341
+depth 13 changing 799
+sites 1602 faces 2194 stars 362
+depth 13 changing 808
+sites 1607 faces 2204 stars 367
+depth 13 changing 809
+sites 1608 faces 2206 stars 368
+depth 13 changing 810
+depth 13 changing 810
+depth 13 changing 810
+depth 13 changing 810
+depth 13 changing 811
+depth 13 changing 812
+depth 13 changing 812
+depth 13 changing 814
+depth 13 changing 814
+depth 13 changing 815
+R534 380 complete, fourth-ring rows []
+depth 13 changing 815
+R295 381 complete, fourth-ring rows []
+depth 13 changing 816
+R535 382 complete, fourth-ring rows []
+depth 13 changing 816
+R582 383 complete, fourth-ring rows [132, 219]
+depth 13 changing 816
+R483 384 complete, fourth-ring rows [108, 109, 180, 181]
+depth 13 changing 816
+depth 13 changing 816
+Correction in units of 1e-18 4457294240523
+Correction in units of 1e-18 4457235352864
+Correction in units of 1e-18 4457288748031
+Correction in units of 1e-18 4457001793598
+Correction in units of 1e-18 4457414320052
+Correction in units of 1e-18 4457238844343
+Correction in units of 1e-18 4457205214862
+Correction in units of 1e-18 4456926178495
+Correction in units of 1e-18 4457873576732
+Gap above 0.002, adaptive tests 82595 maximum dyadic denominator 256
+Gap above 0.002, adaptive tests 82528 maximum dyadic denominator 256
+R565 complete. Open R567. Both roots excluded at 100 millionths.
+Gap above 0.002, adaptive tests 82608 maximum dyadic denominator 256
+R565 complete. Open R566. Both roots excluded at 200 millionths.
+R348 forces R567, R568, R922 and R1497 to move.
+Nine changes excluded. 18 empty,  12 wrong edge. At least ten changes.
+=== nverify ===
+minor identities OK, degree endpoints 160.2240223688444 168.3224025664166 2.1259666168649365
+outside, mandatory, remaining 1591 5 28
+deletion 219 2235 bare 0 stars 380
+deletion 223 2235 bare 0 stars 380
+deletion 347 2235 bare 2 stars 381
+deletion 348 2235 bare 3 stars 382
+deletion 596 2235 bare 3 stars 381
+candidate minimum refits {9: 30}

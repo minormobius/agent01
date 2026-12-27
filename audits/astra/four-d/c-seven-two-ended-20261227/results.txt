@@ -1,0 +1,11 @@
+=== two ===
+Right inverse and errors over Q^2 634 14413109690404008 984712180270209
+Ordered face pairs by number of common labels [ 642, 210, 78 ]
+Incident faces by type [
+  7, 7, 7, 3,
+  3, 2, 2, 2
+]
+PASS finite hypotheses for the two-ended strip
+=== two2 ===
+inverse, length^2 and rate numerators 634 14413109690404008 984712180270209
+ordered pairs {0: 642, 1: 210, 2: 78} common-label margin >= 0.0101

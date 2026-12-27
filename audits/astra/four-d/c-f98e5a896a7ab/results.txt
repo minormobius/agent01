@@ -1,0 +1,35 @@
+=== order ===
+width3.json positive face directions and one ordered rim turn
+width4.json positive face directions and one ordered rim turn
+partial.json positive face directions and one ordered rim turn
+width 9 outer faces 9348 rise < 0.082
+width 10 outer faces 24475 rise < 0.0244
+width 11 outer faces 64078 rise < 0.0104
+width 13 outer faces 439203 rise < 0.00204
+width 14 outer faces 1149850 rise < 0.000895
+width 20 outer faces 370248450 rise < 0.00000554
+width 30 outer faces 5600748293800 rise < 0.00000000081
+=== reverse ===
+width3.json face 28 ((7, 0), (20, 0), (12, 0)) negative area in ppb 1000000000 1000000000
+last offset 7 pair representatives 6293 overlapping boxes [173, 117, 37]
+PASS width3.json
+width4.json face 75 ((20, 0), (54, 0), (33, 0)) negative area in ppb 912417 912418
+last offset 191 pair representatives 1106066 overlapping boxes [16651, 307, 97]
+PASS width4.json
+partial.json face 118 ((42, 0), (88, 0), (68, 0)) negative area in ppb 33481 33482
+last offset 1284 pair representatives 24108712 overlapping boxes [252493, 539, 173]
+PASS partial.json
+=== deg2 ===
+width3.json min numerator 0.0012984517868617207 turns 1.0000000000000007
+face 28 reversed fraction 1
+width4.json min numerator 0.0004898927995841199 turns 1.0000000000000002
+face 75 reversed fraction 0.0009124174515397082
+partial.json min numerator 3.2653049276006385e-05 turns 1.0000000000000002
+face 118 reversed fraction 3.348161873192729e-05
+9 9348 0.08112654581780405
+10 24475 0.024315186186920922
+11 64078 0.010343450442008564
+13 439203 0.0020325420852814464
+14 1149850 0.0008941060378187817
+20 370248450 5.531509182562665e-06
+30 5600748293800 8.074425257534369e-10

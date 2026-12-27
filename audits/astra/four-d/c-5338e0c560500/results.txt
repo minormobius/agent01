@@ -1,0 +1,36 @@
+=== orig ===
+3 rings, rise [1, 5] vertices by layer [1, 2, 5, 13] faces per step 29
+last offset 7 pair representatives 6293 overlapping boxes [172, 117, 37]
+PASS width3.json
+4 rings, rise [7, 500] vertices by layer [1, 2, 5, 13, 34] faces per step 76
+last offset 191 pair representatives 1106066 overlapping boxes [16651, 307, 97]
+PASS width4.json
+4 rings, rise [1, 500] vertices by layer [1, 2, 5, 13, 34, 42] faces per step 132
+last offset 1294 pair representatives 22555302 overlapping boxes [256708, 521, 167]
+PASS partial.json
+=== screw ===
+3 rings, rise [1, 5] vertices by layer [1, 2, 5, 13] faces per step 29
+last offset 7 pair representatives 6293 overlapping boxes [172, 117, 37]
+PASS width3.json
+4 rings, rise [7, 500] vertices by layer [1, 2, 5, 13, 34] faces per step 76
+last offset 191 pair representatives 1106066 overlapping boxes [16651, 307, 97]
+PASS width4.json
+4 rings, rise [1, 500] vertices by layer [1, 2, 5, 13, 34, 46] faces per step 137
+last offset 1284 pair representatives 24108712 overlapping boxes [252493, 539, 173]
+PASS partial.json
+=== cross ===
+REJECTED: edge 32–20 pierces face 14,41,42 in the same block
+=== geom ===
+width3.json
+layers [1, 2, 5, 13] full 8 faces 29 max squared residual 2E-74
+offset 7 pairs 6293
+width4.json
+layers [1, 2, 5, 13, 34] full 21 faces 76 max squared residual 8.4E-74
+offset 191 pairs 1106066
+partial.json
+layers [1, 2, 5, 13, 34, 46] full 36 faces 137 max squared residual 6.00E-72
+offset 1284 pairs 24108712
+crossing.json
+layers [1, 2, 5, 13, 34, 89] full 55 faces 199 max squared residual 1.01218E-70
+offset 1873 pairs 74192374
+edge fraction and weights 0.958929876177666 0.050183037206991396 0.025630888352703253 0.9241860744403053
