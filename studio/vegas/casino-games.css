@@ -84,20 +84,20 @@
 .cell:disabled{opacity:.83}
 .cell.landed,.cell.chosen{outline:3px solid var(--gold);outline-offset:-3px;box-shadow:0 0 24px #ffcd77;z-index:1}
 @media(max-aspect-ratio:11/10) and (min-height:521px){
- .rou{--edge:clamp(90px,16vh,173px)}
+ #seat.rou{--edge:clamp(90px,16vh,173px)}
  .rou #mia{left:50%}
  #layout{flex-direction:column;gap:10px}
- #rotor{width:min(62vw,31vh);position:relative}
+ #rotor{width:min(62vw,30vh,calc(100vh - var(--bank) - var(--edge) - 25vh - 78px));position:relative}
  #history{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);margin:0;flex-direction:column;gap:4px}
  #history span{width:23px;height:23px;font-size:11px}
  #history small{display:none}
  #board{flex:none;width:100%}
- #grid{height:clamp(147px,25vh,330px)}
+ #grid{height:min(25vh,330px)}
 }
 @media(max-width:700px){
- #seat{--bank:151px}
+ #seat{--bank:calc(141px + max(11px,env(safe-area-inset-bottom)))}
  .bj{--edge:23vh}
- .rou{--edge:15vh}
+ #seat.rou{--edge:19vh}
  .bj #mia{height:calc(var(--edge) - 55px)}
  .rou #mia{height:calc(var(--edge) - 39px)}
  #buttons{flex-direction:column;gap:9px;margin-top:5px;min-height:90px}
@@ -131,14 +131,14 @@
  .cell[style*="span 1;"]:not([data-id^=col]){font-size:15px}
 }
 @media(max-height:715px) and (min-height:521px) and (max-width:700px){
- #rotor{width:26vh}
+ #rotor{width:min(26vh,calc(100vh - var(--bank) - var(--edge) - 23vh - 76px))}
  #grid{height:23vh}
- .rou{--edge:14vh}
- .bj{--edge:21vh}
+ #seat.rou{--edge:16vh}
+ #seat.bj{--edge:21vh}
  #cards{--card:39px}
 }
 @media(max-height:520px){
- #seat{--bank:76px;--edge:18vh}
+ #seat,#seat.bj,#seat.rou{--bank:76px;--edge:18vh}
  #console{padding:4px 4% 6px}
  #buttons{flex-direction:row;gap:14px;min-height:36px;margin-top:1px}
  #status{min-height:21px;font-size:12px}
@@ -163,4 +163,36 @@
  #seatmates{font-size:14px}
  #inscription div{font-size:20px}
  #inscription small{font-size:9px}
+}
+
+@media(max-width:370px){
+ .actions button,.actions .primary{padding:0 10px}
+ .actions{gap:5px}
+ .rail select{font-size:11px;padding:6px 2px}
+ #status{font-size:12px}
+ #hint{font-size:10px;text-align:right}
+}
+@media(max-height:520px) and (max-width:550px){
+ #buttons{gap:4px}
+ .chip{width:30px}
+ .rack{gap:3px}
+ .actions button,.actions .quiet,.actions .primary{min-width:36px;padding:0 5px}
+ #rotor{width:26vw}
+ #history{flex-wrap:wrap}
+ .cell[style*="span 1;"]:not([data-id^=col]){font-size:11px}
+}
+@media (min-height:521px) and (max-height:640px) and (min-aspect-ratio:11/10){
+ #rotor{width:41vh}
+ #grid{height:33vh}
+}
+@media (max-height:600px) and (min-height:521px){
+ #inscription{opacity:.42}
+ #history{gap:2px}
+ #history span{width:17px;height:17px;font-size:10px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .bj:has(.send) #mia{translate:0 2px}
+ #mia{transition:translate .17s ease-in-out}
+ .cell i{animation:place .16s ease-out}
+ @keyframes place{from{transform:translateY(-5px) scale(1.1);opacity:.55}}
 }

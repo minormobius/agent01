@@ -19,4 +19,5 @@ jobs:
         run: |
           python3 -m http.server 3617 --directory studio/vegas --bind 127.0.0.1 > /dev/null 2>&1 &
           npm install --no-save --prefix studio/test --ignore-scripts playwright-core@1.56.1
+          node --experimental-default-type=module --test studio/test/casino.test.mjs
           node studio/test/vegas-browser.mjs

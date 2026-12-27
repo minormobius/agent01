@@ -76,3 +76,12 @@ dialog button{margin-top:10px}
 }
 @media(max-height:520px) and (max-width:750px){#house{display:none}#purse small{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition:none!important}}
+
+@media(max-width:355px){
+ :root{--pad:8px}
+ .tools,header{gap:3px}
+ #purse{padding:0 6px}
+ #back{padding:0 7px}
+ .round{width:39px}
+ #cash{font-size:13px}
+}

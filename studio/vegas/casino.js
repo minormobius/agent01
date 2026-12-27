@@ -197,9 +197,15 @@ function loop(now){
  const k=(keys.has('shift')?4.8:2.45)*dt/Math.max(1,Math.hypot(x,z))
  const c=Math.cos(pose.yaw),s=Math.sin(pose.yaw)
  room.move((x*c+z*s)*k,(x*s-z*c)*k)
- if(pose.z>=16.61&&Math.abs(pose.x)<1.67){moving=true;exit();return}
+ if(pose.z>=16.61&&Math.abs(pose.x)<1.67){stop();moving=true;exit();return}
  render()
 }
+// Some browsers restore the actual WebGL page from the back/forward cache.
+window.addEventListener('pageshow',e=>{
+ if(!e.persisted)return
+ if(moving){moving=false;Object.assign(pose,start)}
+ stop();render()
+})
 balance();render();requestAnimationFrame(loop)
 if(params.get('table')==='blackjack')sit(tables[0])
 if(params.get('table')==='roulette')sit(tables[1])

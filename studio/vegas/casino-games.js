@@ -149,9 +149,9 @@ export function mountGame({root,table,w,save,balance,fx,notice,info,session,mone
   }
   if(!open){
    betButtons()
-   if(w.cash<5){status('No playable chips left',0);return}
+   if(w.cash<5&&!r){status('No playable chips left',0);return}
    if(!a&&r){
-    const label=r.net===0?'Push':r.net>0?(natural(r.seats[1][0])?'Blackjack!':'You won'):'House wins'
+    const label=r.net===0?(r.insurance||r.seats[1].length>1?'Even':'Push'):r.net>0?(natural(r.seats[1][0])?'Blackjack!':'You won'):'House wins'
     const extra=r.insurance?' · Insurance '+(natural({cards:r.dealer})?'won':'lost'):''
     status(label+extra,committed(r),r.net)
    }else status(a?'Deal when ready':'Tap chips to bet · $5–$500',a)
@@ -178,7 +178,7 @@ export function mountGame({root,table,w,save,balance,fx,notice,info,session,mone
   blackjack()
  }
  let paint,angle=0,ball=0,mode='single',first=null
- const guides={single:'Tap a number or outside bet',split:'Pick two adjacent numbers',street:'Tap a row · 0 covers 0–3',corner:'Pick opposite corners',six:'Pick two adjacent streets',trio:'Pick 1 or 3 with zero and 2'}
+ const guides={single:'Tap a number or outside bet',split:'Pick two adjacent numbers',street:'Tap a row to cover three',corner:'Opposite corners · 0 covers 0–3',six:'Pick two adjacent streets',trio:'Pick 1 or 3 with zero and 2'}
  function setupWheel(){
   const last=w.results[0]
   paint=rouletteWheel($('wheel'));angle=-Math.max(0,wheel.indexOf(last))*sector;paint(angle,0,last===undefined?388:257)
@@ -241,7 +241,10 @@ export function mountGame({root,table,w,save,balance,fx,notice,info,session,mone
   if(!Number.isInteger(n)||mode==='single'){first=null;add(id,selected);return}
   const row=n=>n-(n-1)%3
   let nums
-  if(mode==='street')nums=n?[row(n),row(n)+1,row(n)+2]:[0,1,2,3]
+  if(mode==='street'){
+   if(!n){notice('Use Trio or Corner for bets with zero');return}
+   nums=[row(n),row(n)+1,row(n)+2]
+  }else if(mode==='corner'&&!n){first=null;nums=[0,1,2,3]}
   else if(mode==='trio'){
    if(n!==1&&n!==3){notice('Tap 1 for 0/1/2 or 3 for 0/2/3');return}
    nums=n===1?[0,1,2]:[0,2,3]
@@ -311,7 +314,10 @@ export function mountGame({root,table,w,save,balance,fx,notice,info,session,mone
     if(bj){
      const h=w.round.seats[1][0],n=h.bet/(h.doubled?2:1)
      bets=Array.from({length:n/5},()=>({amount:5,id:'main'}))
-    }else bets=w.last.slice()
+    }else{
+     bets=w.last.slice()
+     if(selected>Math.min(w.cash,500)-pending())selected=5
+    }
    }
    fx('chip')
    if(bj)blackjack()
@@ -325,7 +331,7 @@ export function mountGame({root,table,w,save,balance,fx,notice,info,session,mone
    '<h3>Decisions</h3><p>Double on your first two cards to match your bet and draw once. Split equal values into up to four hands. Double after splitting is allowed. Split aces draw one card each. A split 21 pays even money.</p>'+
    '<p>With an ace showing, insurance costs half the opening bet and pays 2 to 1 if the dealer has blackjack. Ezra and Lina use basic strategy. They play from the same shoe and see only the upcard.</p><p>'+w.shoe.length+' cards left · '+w.hands+' rounds dealt</p>':
    '<p>Choose a chip and tap the layout to place it. You can stack bets. The European wheel has 37 equally likely pockets, including one zero. Bets close when you tap Spin.</p>'+
-   '<h3>Inside bets</h3><p>Use the selector above the numbers. A straight pays 35 to 1, split 17, street or trio 11, corner 8, six line 5. In Street mode, tap 0 for the first four numbers at 8 to 1. A dot marks each number covered by a shared bet.</p>'+
+   '<h3>Inside bets</h3><p>Use the selector above the numbers. A straight pays 35 to 1, split 17, street or trio 11, corner 8, six line 5. In Corner mode, tap 0 for the first four numbers at 8 to 1. A dot marks each number covered by a shared bet.</p>'+
    '<h3>Outside bets</h3><p>Columns and dozens pay 2 to 1. Color, parity and low or high pay even money. Zero loses all outside bets. Winning stakes return with the prize.</p>'+
    '<h3>'+(bets.length?'Current bets':'Last bets')+'</h3><p>'+((bets.length?bets:w.last).map(b=>spots.get(b.id).title+' · '+money(b.amount)).join(' / ')||'No bets yet')+'</p>'
   info(title,intro+'<p>Table stakes $5 to $500 per round before splits and doubles. Play chips only.</p>')

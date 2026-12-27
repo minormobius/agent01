@@ -10,15 +10,15 @@ export function entrance(scene,quad,rod,dot){
  g.fillStyle='#220921';g.fillRect(0,0,1024,512)
  g.textAlign='center'
  g.fillStyle='#ffd5e8'
- g.font='italic bold 167px Georgia, serif'
+ g.font='italic bold 142px Georgia, serif'
  g.shadowColor='#ff0073';g.shadowBlur=22
- for(let i=0;i<3;i++)g.fillText('Flamingo',512,151)
+ for(let i=0;i<3;i++)g.fillText('Flamingo',512,115)
  g.shadowBlur=6;g.fillStyle='#ffe8b2'
  g.font='bold 28px sans-serif'
- g.fillText('H O T E L    ✦    C A S I N O',512,222)
+ g.fillText('H O T E L    ✦    C A S I N O',512,193)
  for(let i=0;i<15;i++){
   const x=i*11+24
-  g.fillRect(x,204,5,14);g.fillRect(1019-x,204,5,14)
+  g.fillRect(x,177,5,14);g.fillRect(1019-x,177,5,14)
  }
  const glass=g.createLinearGradient(0,265,0,518)
  glass.addColorStop(0,'#da7f4e');glass.addColorStop(.35,'#532042')
