@@ -1,0 +1,1 @@
+export function mountGame(){return {destroy(){},busy(){return false}}}

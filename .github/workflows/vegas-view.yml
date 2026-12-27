@@ -1,0 +1,22 @@
+name: Vegas visual checks
+on:
+  push:
+    branches: ['claude/vegas-flamingo-check']
+permissions:
+  contents: read
+jobs:
+  camera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            studio/vegas
+            studio/test
+      - name: Run browser checks in Chrome
+        run: |
+          python3 -m http.server 3617 --directory studio/vegas --bind 127.0.0.1 > /dev/null 2>&1 &
+          npm install --no-save --prefix studio/test --ignore-scripts playwright-core@1.56.1
+          node studio/test/vegas-browser.mjs
