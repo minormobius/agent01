@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>The closing fold · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="accordion.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a><a class="read" href="./#frontier">384 stars</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">3D construction &nbsp; / &nbsp; Ring six</p><h1>The closing fold</h1></div>
+  <div class="seg" aria-label="Choose the center" role="group">
+   <button data-root="534" aria-pressed="false">R534</button>
+   <button data-root="566" aria-pressed="true">R566</button>
+  </div>
+ </div>
+ <div class="work">
+  <section class="sheet" aria-label="Rotatable double fold">
+   <div class="drawing">
+    <canvas id="foldMap" tabindex="0" aria-label="Three consecutive faces. Drag or use the arrow keys to rotate."></canvas>
+    <span id="viewLabel">Loading the sheet…</span><button id="home" aria-label="Reset rotation">Reset</button>
+    <div id="legend"><span>Drag to rotate</span><button id="spread" aria-pressed="true">Spread layers</button></div>
+   </div>
+   <div class="controls">
+    <div class="row"><label for="tight">Opening fraction</label><output id="scale" for="tight">1</output></div>
+    <input id="tight" type="range" min="0" max="16" value="0" step="1" aria-describedby="how">
+    <div class="under"><span id="initial">Original</span><span>Each step halves the parameter</span><span>Tighter</span></div>
+    <div class="seg modes" role="group" aria-label="Continuation at R566">
+     <button data-site="0" aria-pressed="true">Fold only</button>
+     <button data-site="1494" aria-pressed="false">Grow R1494</button>
+     <button data-site="921" aria-pressed="false">Grow R921</button>
+    </div>
+    <p id="how"></p>
+   </div>
+  </section>
+  <section class="readings" aria-label="Measurements and path">
+   <div class="card">
+    <div class="row"><h2>Between layers</h2><span>Edge lengths</span></div>
+    <div id="chords">
+     <div><span id="pairA"></span><strong id="distA"></strong></div>
+     <div><span id="pairB"></span><strong id="distB"></strong></div>
+    </div>
+    <div id="guarantee"><span>Certified clearance above</span><strong id="lower"></strong></div>
+    <p id="measureNote">The two readings measure opposite vertices across each hinge. The clearance bound applies to the whole sheet.</p>
+   </div>
+   <div class="card">
+    <div class="row"><h2>Move the sheet</h2><select id="path" aria-label="Choose path"></select></div>
+    <div class="seg marks" role="group" aria-label="Marked positions">
+     <button data-frame="0">A</button><button data-frame="40">B</button><button data-frame="80">C</button><button data-frame="120">D</button>
+    </div>
+    <div class="row" id="playbar"><button id="play">Play</button><input type="range" id="time" aria-label="Position along path" min="0" max="120" step="1" value="80"></div>
+    <p id="pathNote"></p>
+   </div>
+  </section>
+ </div>
+ <section class="result">
+  <p class="eyebrow">Construction notes</p>
+  <h2>How far can the sheet grow?</h2>
+  <ol>
+   <li><b>Close two folds.</b> At R534 and R566, three faces fold over each other like an accordion. The openings can shrink independently, as close to zero as we want. At zero, the faces coincide.</li>
+   <li><b>Continue one corner.</b> Once R566 is at or below 1/16, either growth button completes a seven-triangle star using vertices in ring seven. Both choices work along all nine paths.</li>
+   <li><b>Check the neighbor.</b> The first two added faces at R1494 already block R921, even if R2422 is free. A joint search must revisit those faces or their support. Finding a choice that lets both neighbors grow is still open.</li>
+  </ol>
+  <p>These are local additions to the <a href="./#frontier">384-star sheet with R565 open</a>. They leave that gap in place. A repeatable construction would also need compatible neighbors and separation from every earlier layer.</p>
+  <a class="source" href="https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/lab/refit/fanlimit/ACCORDION.md">Read the proof and run the checker ↗</a>
+ </section>
+</main>
+<script type="module" src="accordion-view.js"></script>
+</body>
+</html>

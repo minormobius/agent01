@@ -2,6 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
+ ['accordion.html','The closing fold','Tighten R534 or R566 · Compare two continuations into ring seven'],
  ['#frontier','Three ways to reach 384','Move the gap between R565, R566 and R567 · Inspect six blocked tips'],
  ['#six-tips','Six new tips together','R561 and R562 join the four earlier tips · 379 stars · 6 gaps left'],
  ['#four-tips','Four new stars together','R247, R403, R469 and R566 · 377 stars · 8 gaps left'],
