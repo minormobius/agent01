@@ -33,7 +33,7 @@ jobs:
         run: node --test test/chicxulub.test.mjs
 
       - name: Check Vegas geometry, casino games, driving, streets, collisions and flight
-        run: node --test test/vegas.test.mjs test/casino.test.mjs test/drive.test.mjs test/flight.test.mjs test/streets.test.mjs
+        run: node --test test/vegas.test.mjs test/casino.test.mjs test/drive.test.mjs test/flight.test.mjs test/streets.test.mjs test/air.test.mjs
 
       - name: Install wrangler
         run: npm install wrangler
@@ -64,7 +64,15 @@ jobs:
                && curl -fsSI https://studio.mino.mobi/vegas/motor.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/flight.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/streets.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/input.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/pilot.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/aircraft.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/people.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/district.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/shapes.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/fly.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/assets/clearance.json | grep -qi 'json' \
+               && curl -fsSI https://studio.mino.mobi/vegas/assets/airfield.json | grep -qi 'json' \
                && curl -fsSI https://studio.mino.mobi/vegas/assets/streets.json | grep -qi 'json' \
                && curl -fsSL https://studio.mino.mobi/vegas/casino.html | grep -qi '<title>Flamingo Casino' \
                && curl -fsSI https://studio.mino.mobi/vegas/casino-games.js | grep -qi 'javascript' \

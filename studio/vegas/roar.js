@@ -55,3 +55,42 @@ export function soundKit(){
  return {unlock,crash,update,mute(){if(master)master.gain.setTargetAtTime(0,ctx.currentTime,.02)},
   toggle(){on=!on;unlock();return on},dispose(){if(ctx)ctx.close().catch(()=>{})}}
 }
+
+// Band-limited airflow pulsed at blade-pass frequency. A separate, wider
+// band models the wind past the windshield as airspeed increases.
+export function rotorSound(){
+ let ctx,master,noise,rotor,blade,wind,gust,enabled=true
+ function unlock(){
+  if(!enabled)return
+  if(!ctx)try{
+   ctx=new AudioContext()
+   const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate)
+   const samples=buffer.getChannelData(0)
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+   master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination)
+   noise=ctx.createBufferSource();noise.buffer=buffer;noise.loop=true
+   rotor=ctx.createBiquadFilter();rotor.type='lowpass';rotor.frequency.value=135;rotor.Q.value=5
+   const chops=ctx.createGain();chops.gain.value=.46
+   const pulse=ctx.createGain();pulse.gain.value=.42
+   blade=ctx.createOscillator();blade.type='triangle';blade.frequency.value=14.6
+   blade.connect(pulse).connect(chops.gain);blade.start()
+   noise.connect(rotor).connect(chops).connect(master)
+   wind=ctx.createBiquadFilter();wind.type='lowpass';wind.frequency.value=650
+   gust=ctx.createGain();gust.gain.value=.025
+   noise.connect(wind).connect(gust).connect(master)
+   noise.start()
+  }catch{enabled=false;return}
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+ }
+ function update(c,paused){
+  if(!master)return
+  const to=(p,v)=>p.setTargetAtTime(v,ctx.currentTime,.08)
+  const speed=Math.hypot(c.vs,c.vx)/92,lift=Math.abs(c.vh)/27
+  to(master.gain,enabled&&!paused?.68:0)
+  to(blade.frequency,14.64+1.52*lift+.67*speed)
+  to(rotor.frequency,137+88*lift+45*speed)
+  to(wind.frequency,610+1460*speed)
+  to(gust.gain,.033+.116*speed)
+ }
+ return {unlock,update,toggle(){enabled=!enabled;unlock();return enabled},dispose(){ctx?.close().catch(()=>{})}}
+}

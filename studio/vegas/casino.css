@@ -85,3 +85,5 @@ dialog button{margin-top:10px}
  .round{width:39px}
  #cash{font-size:13px}
 }
+
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}

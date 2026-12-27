@@ -15,6 +15,11 @@ export function surface(map){
   g.beginPath();g.moveTo(w[0],w[1]);for(let i=2;i<w.length;i+=2)g.lineTo(w[i],w[i+1])
  }
  for(let p of map.green){path(p);g.fillStyle='#183848';g.fill()}
+ for(const w of map.airfield.paving){path(w);g.fillStyle='#4e485e';g.fill()}
+ for(const [d,w] of map.airfield.lanes){
+  path(w);g.lineWidth=d;g.strokeStyle='#292938';g.stroke()
+  g.lineWidth=.9;g.strokeStyle='#d8a243';g.stroke()
+ }
  g.lineJoin='round'
  for(let [d,w] of map.roads){
   path(w)

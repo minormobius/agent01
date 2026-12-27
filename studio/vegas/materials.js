@@ -50,14 +50,55 @@ return new T.ShaderMaterial({
    float bands=step(.61,r)*line(mod(y+1.8,3.6)-1.8,.27);
    c+=ink*(top*(.54+hotel)+hotel*.45*bands+(.14+hotel*.23)*cols);
    c+=ink*(.18+.26*sin(x*.41))*exp(-y*.046);
-   if(y<5.&&r>.28)c+=light*.4*step(.32,fract(x/6.));
+
    vec3 pale=mix(vec3(.6,.51,.56),ink,.32)*(.53+.68*shade);
    c=mix(c,pale*(1.-glass*.42)+vec3(.13,.22,.29)*glass+ink*top*.21,sun);
+   // Near-field panes, drawn blinds, inset floors and reflected neon.
+   float detail=1.-smoothstep(.055,.33,spread);
+   if(detail>.001){
+    vec2 q=fract(p);
+    float mullion=max(line(f.x,.012),line(f.y-.176,.009));
+    float blind=step(.55,fract(lit*15.))*step(.73-.4*fract(lit*8.),q.y);
+    float drape=step(.21+.16*fract(lit*16.),f.x);
+    float shade=(1.-.69*mullion)*(1.-blind*(.63+.12*sin(q.y*66.)));
+    shade*=1.-drape*(.36+.12*cos(q.x*47.));
+    c*=1.-detail*glass*(1.-shade);
+    c+=detail*glass*(1.-b*.62)*vec3(.08,.12,.19)*q.y;
+    c*=1.-detail*(.34*line(f.y-.46,.016)+.26*line(f.x-.485,.009));
+    if(y<5.5&&h>6.){
+     float bay=mod(x,5.4),post=line(bay-2.7,.13);
+     float metal=max(post,max(line(y-3.42,.051),line(mod(x,1.35)-.675,.034)));
+     float room=hash(vec2(floor(x/5.4),r));
+     vec3 lobby=mix(vec3(.085,.073,.147),light,.39+.21*room);
+     lobby+=vec3(.19,.12,.063)*smoothstep(2.7,3.4,y);
+     lobby*=.6+.4*smoothstep(.75,2.7,y);
+     lobby*=1.-.41*step(y,.8+room)*step(.42,fract(x*.55));
+     lobby+=ink*(.21+.13*sin(x*1.46+y*.42));
+     lobby+=.23*vec3(.3,.65,.83)*pow(abs(sin(x*.38-y*.33)),8.);
+     lobby=mix(lobby,vec3(.095,.071,.126),metal);
+     if(y>3.9)lobby=ink*.21+vec3(.046,.032,.092);
+     lobby+=ink*(line(y-3.93,.068)*1.38+line(y-4.87,.043))*(1.-.56*sun);
+     lobby+=line(y-4.39,.087)*line(mod(x,.63)-.315,.086)*light*(1.1+.47*cos(x*2.-time*2.6))*night;
+     c=mix(c,lobby,detail*(1.-smoothstep(5.,5.5,y)));
+    }
+   }
   }else if(kind<1.5){ // roof
    vec2 p=st.xy;
    float plant=step(.78,hash(floor(p*.14)));
    c=vec3(.093,.071,.145)+ink*(.125+.07*r)+plant*.052;
    c+=.042*hash(floor(p*.4));
+   // Roofing seams and paired cooling fans on mechanical bays.
+   vec2 q=fract(p*.14)-.5;
+   float detail=1.-smoothstep(.35,1.6,fwidth(p.x)+fwidth(p.y));
+   if(detail>.01){
+    c*=1.-.3*detail*max(line(abs(q.x)-.478,.014),line(abs(q.y)-.478,.014));
+    vec2 d=abs(q);
+    float unit=step(d.x,.34)*step(d.y,.18)*plant;
+    float fan=length(vec2(d.x-.17,q.y));
+    vec3 ac=vec3(.39,.345,.45)-.24*(1.-smoothstep(.107,.146,fan));
+    ac+=.081*cos(fan*137.);
+    c=mix(c,ac,unit*detail);
+   }
    c=mix(c,c*1.35+.23,sun);
   }else if(kind<2.5){ // lit trim, signs and trusses
    c*=1.-.3*sun;
@@ -75,7 +116,13 @@ return new T.ShaderMaterial({
    if(x<2.)c=vec3(.21,.20,.18);
    if(x>20.5)c=vec3(.24,.19,.29)+sun*.3;
    c+=line(x-20.5,.24)*vec3(.99,.8,.5);
-   c+=line(x-23.85,.74)*vec3(1.2,.73,.16);
+   if(x>20.5){
+    float seam=max(line(mod(x-20.5,1.5)-.75,.024),line(mod(s,1.5)-.75,.024));
+    c+=.036*hash(floor(vec2(x-.25,s+.75)/1.5));
+    c*=1.-.38*seam;
+    c+=line(x-23.89,.115)*vec3(1.4,.86,.27);
+    c+=line(x-24.2,.024)*vec3(.97,.63,.32);
+   }
    if(x>2.&&x<20.5){
     float dash=line(abs(dx)-1.85,.09)*step(.57,fract(s/9.));
     c+=vec3(.51,.46,.42)*dash;

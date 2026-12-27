@@ -1,4 +1,6 @@
 const icons={
+ sound:'<path d="M4 10h3l5-5v14l-5-5H4zm12-2q4 4 0 8m2-11q7 7 0 14"/>',
+ silent:'<path d="M4 10h3l5-5v14l-5-5H4zm12-1 6 6m0-6-6 6"/>',
  eye:'<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
  eyeOff:'<path d="M3 3l18 18M9 5Q16 3 22 12l-3 4m-3 2Q9 22 2 12l3-4m5 2a3 3 0 0 0 4 4"/>',
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
@@ -7,6 +9,7 @@ const icons={
  exit:'<path d="M8 4v5H3m18 0h-5V4M3 15h5v5m8 0v-5h5"/>',
  info:'<circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5h1m-1-9v.5"/>',
  orbit:'<circle cx="12" cy="12" r="7.6"/><path d="M4 11C-4 18 5 19 14 15s12-12 3-9"/>',
+ fly:'<path d="M2 4h14M9 4v4M3 8h8l4 4 6-2V7m-6 5-3 4H5a4 4 0 0 1-4-4zM5 16v4m6-4v4M2 20h13m-8-12v4H1"/>',
  drive:'<path d="m4 10 2.2-5h11.6L20 10m-16 0h16l1.5 2v5h-19v-5zM5 17v2m14-2v2M6 13h2m8 0h2"/>',
  walk:'<circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-1.5 3 4.5 4 1m-7-5.5-2 7 4 2 2.5 5M10 15l-1.5 4L5 22"/>',
  pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/>',
@@ -49,6 +52,7 @@ if(document.fullscreenEnabled){
 // name, setback along boulevard, lateral camera offset, yaw, pitch, eye height
 export const spots={
  sign:['Welcome sign',17,0,0,.17],
+ heliport:['Airport helipads',-19,461,2.96,-.21,6.5],
  mandalay:['Mandalay Bay',298,-15,-.61,.25,39],
  luxor:['Luxor',286,-16,-.78,.15,75],
  excalibur:['Excalibur',300,-10,-.59,.08,54],

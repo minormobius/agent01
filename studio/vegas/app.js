@@ -1,4 +1,6 @@
+import {capture,bindStick,releasePointers,inputGuard} from './input.js'
 import {streetMap} from './streets.js'
+import {fly} from './fly.js'
 import {driving} from './drive.js'
 import {threshold} from './hotel.js'
 import {Vector3,Raycaster} from './three.js'
@@ -9,7 +11,7 @@ import {$,label,icon,spots} from './controls.js'
 const canvas=$('scene')
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
 const orbit={range:4690,az:-2.08,el:.47}
-const street={s:3280,x:16,yaw:0,pitch:.23,eye:1.76}
+const street={s:3280,x:22.75,yaw:-.14,pitch:.12,eye:1.76}
 const state={...orbit,...street,street:false,day:0,time:1}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const fine=matchMedia('(pointer:fine)').matches
@@ -88,9 +90,10 @@ function play(value){
  refresh()
 }
 function mode(walk){
+ releasePointers();keys.clear()
  if(state.driver){
   const car=state.driver.car
-  const offRoad=car.air||car.roof||car.ramp
+  const offRoad=car.air||car.roof||car.ramp||state.driver.aircraft&&(!car.grounded||car.h>1)
   Object.assign(state,street,{s:car.s,x:car.x,pitch:-.095})
   data.streets.walk(state,-4.9*Math.cos(car.a),-4.9*Math.sin(car.a))
   state.yaw=Math.atan2(car.x-state.x,car.s-state.s)
@@ -109,6 +112,14 @@ function mode(walk){
   (fine?'WASD to move <b></b> Drag to look <b></b> Shift to run':'Stick to move <b></b> Swipe to look <b></b> Pinch for height'):
   (fine?'Drag to rotate <b></b> Scroll to zoom':'Drag to rotate <b></b> Pinch to zoom')
  play(false)
+}
+function takeOff(tour=false){
+ if(state.driver)return
+ mode(true)
+ document.body.classList.remove('cinema')
+ state.driver=fly(view,state.s,keys,()=>mode(true),advance,tour)
+ parked=null
+ canvas.focus();previous=performance.now()
 }
 function getIn(jump,spot){
  if(state.driver)return
@@ -147,6 +158,7 @@ function enterHotel(){
 }
 window.addEventListener('pageshow',()=>{entering=false;keys.clear();stick=[0,0]})
 function controls(){
+ $('fly').onclick=()=>takeOff()
  $('drive').onclick=()=>getIn()
  $('casino').onclick=()=>visit('flamingo')
  $('entry').onclick=enterHotel
@@ -180,8 +192,13 @@ function controls(){
   zoom(Math.exp(-.0016*clamp(e.deltaY*(e.deltaMode===1?16:1),-230,230)))
  }
  canvas.onpointerdown=e=>{
-  canvas.setPointerCapture(e.pointerId)
+  if(e.button!==0)return
   pointers.set(e.pointerId,e)
+  capture(canvas,e,()=>{
+   pointers.delete(e.pointerId)
+   if(!pointers.size)state.driver?.release()
+   if(performance.now()-lastMove>110)spin=0
+  })
   if(!state.street)play(false)
   lastMove=performance.now()
   if(pointers.size===2)dist=pinch()
@@ -212,11 +229,6 @@ function controls(){
   }
   refresh()
  }
- canvas.onlostpointercapture=e=>{
-  pointers.delete(e.pointerId)
-  if(!pointers.size)state.driver?.release()
-  if(performance.now()-lastMove>110)spin=0
- }
  canvas.ondblclick=e=>{
   if(state.street)return
   const ray=new Raycaster()
@@ -238,9 +250,10 @@ function controls(){
   stick=[x*scale/32,-y*scale/32]
   $('knob').style.transform='translate('+x*scale+'px,'+y*scale+'px)'
  }
- joy.onpointerdown=e=>{play(false);joy.setPointerCapture(e.pointerId);moveStick(e)}
- joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))moveStick(e)}
- joy.onlostpointercapture=()=>{advance(performance.now());stick=[0,0];$('knob').style.transform='none'}
+ bindStick(joy,()=>play(false),moveStick,e=>{
+  if(e)advance(performance.now())
+  stick=[0,0];$('knob').style.transform='none'
+ })
  window.onkeydown=e=>{
   if(anyDialog()||e.ctrlKey||e.metaKey||e.altKey)return
   if(state.driver){
@@ -251,6 +264,7 @@ function controls(){
    return
   }
   if(e.target===$('route')&&e.key.startsWith('Arrow'))return
+  if(e.code==='KeyF'&&!e.repeat){takeOff();return}
   if(e.code==='KeyH'||e.key==='Escape'&&document.body.classList.contains('cinema'))$('clean').click()
   else if(e.key==='Escape'&&state.street)mode(false)
   if(e.code==='Space'&&(!e.target.matches('button:focus-visible')||e.target===$('play'))){
@@ -262,7 +276,10 @@ function controls(){
   }
  }
  window.onkeyup=e=>{if(keys.has(e.code)){advance(performance.now());keys.delete(e.code)}}
- window.onblur=()=>{state.driver?.pause();keys.clear();stick=[0,0];spin=0}
+ inputGuard(dialog=>{
+  keys.clear();pointers.clear();stick=[0,0];spin=0
+  if(!dialog)state.driver?.pause()
+ })
  window.onresize=()=>{view.resize(quality);refresh()}
 }
 function update(dt){
@@ -293,7 +310,7 @@ function advance(now){
  previous=now
  if(document.hidden||anyDialog())return
  update(dt)
- if(!reduce&&!state.driver||dirty)state.time+=dt
+ if(!state.driver?.paused&&(!reduce||dirty))state.time+=dt
 }
 function animate(){
  requestAnimationFrame(animate)
@@ -306,7 +323,7 @@ function animate(){
  // For a slower GPU, restore full resolution when the camera settles.
  const scale=state.driver?(fast?.74:.97):fast?.64:1
  if(quality!==scale){quality=scale;view.resize(quality);refresh()}
- if(!dirty&&(state.driver||reduce||!state.street||now-view.last<(slowFrames>=2?1200:66)))return
+ if(!dirty&&(state.driver?.paused||reduce||now-view.last<(slowFrames>=2?250:state.street?50:100)))return
  if(state.street&&!state.driver)sliders()
  if(parked&&(!state.street||Math.hypot(state.x-parked.car.x,wrap(state.s-parked.car.s+L,2*L)-L)>22))parked=null
  view.draw(state,parked);view.last=now
@@ -319,9 +336,11 @@ function fallback(){
  canvas.style.background='center / contain no-repeat url(assets/cover.jpg)'
 }
 try{
- const [city,names,clearance]=await Promise.all(['city','streets','clearance'].map(async file=>
+ const [city,names,clearance,airfield]=await Promise.all(['city','streets','clearance','airfield'].map(async file=>
   (await fetch('assets/'+file+'.json')).json()))
- data={...city,names,clearance}
+ const [,x,s]=airfield.pads.find(([n])=>n===17)
+ data={...city,names,clearance,airfield,buildings:city.buildings.concat(airfield.hangars),
+  landmarks:{...city.landmarks,heliport:[x,s,4]}}
  data.streets=streetMap(data)
  view=init(canvas,data)
  controls()
@@ -331,7 +350,8 @@ try{
  if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
  if(params.get('lap')==='2')state.s+=L
  if(params.has('cruise')){mode(true);play(true)}
- if(params.has('street')){
+ if(params.has('fly'))takeOff(params.has('tour'))
+ else if(params.has('street')){
   const spot=data.streets.start(params.get('street'))
   if(params.get('lap')==='2')spot.s+=L
   Object.assign(state,{x:spot.x,s:spot.s,yaw:spot.a,pitch:0})

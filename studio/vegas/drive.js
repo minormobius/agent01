@@ -1,3 +1,4 @@
+import {holdButtons,releasePointers} from './input.js'
 import {streetGuide} from './street-guide.js'
 import {jumpMenu} from './jump-menu.js'
 import {launchpads,contrails} from './launchpads.js'
@@ -9,8 +10,6 @@ import {soundKit} from './roar.js'
 import {$,icon} from './controls.js'
 
 const glyph={
- sound:'<path d="M4 10h3l5-5v14l-5-5H4zm12-2q4 4 0 8m2-11q7 7 0 14"/>',
- silent:'<path d="M4 10h3l5-5v14l-5-5H4zm12-1 6 6m0-6-6 6"/>',
  cam:'<path d="M3 6h5l2-2h4l2 2h5v13H3z"/><circle cx="12" cy="12" r="4"/>',
  spanner:'<path d="M20.8 7.2a5.7 5.7 0 0 1-7.1 7.2L7.1 21a2.7 2.7 0 0 1-3.9-3.8l6.7-6.7a5.7 5.7 0 0 1 7.3-7.2l-3.8 3.8 3.6 3.6z"/>',
  bolt:'<path d="m14 2-11 12h8l-1 8 11-13h-8z" fill="currentColor"/>'
@@ -146,7 +145,6 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  const hud=cockpit(),render=fleet(scene),audio=soundKit(),fx=sparks(scene),tyres=tyreFX(scene)
  document.body.classList.add('driving')
  if(typeof requestIdleCallback==='function')requestIdleCallback(warmBodies)
- const holds=new Map()
  let changed=true
  let paused=false,bumper=false,dragging=false,az=0,rise=0,slow=0,shake=0,timer=0,flash=0
  let look=0,lastHit=-1,swing=0
@@ -159,8 +157,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  const menu=jumpMenu(hud,sim,id=>{sim.lineUp(id);reposition()},clear)
  const guide=streetGuide(hud,sim,p=>{sim.explore(p);reposition()},clear)
  function releaseAll(){
-  holds.clear();keys.clear()
-  for(const b of hud.querySelectorAll('[data-hold]'))b.classList.remove('down')
+  releasePointers();keys.clear();dragging=false
  }
  function note(message,t=1.65){
   changed=true
@@ -201,24 +198,13 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  $('switchView').onclick=camera
  $('resume').onclick=()=>setPause(false)
  $('engine').onclick=()=>{$('engine').innerHTML=symbol(audio.toggle()?'sound':'silent')}
- for(const b of hud.querySelectorAll('[data-hold]')){
-  b.onpointerdown=e=>{
-   if(paused)return
-   e.preventDefault()
-   advance(performance.now())
-   audio.unlock()
-   b.setPointerCapture(e.pointerId);holds.set(e.pointerId,b.dataset.hold)
-   b.classList.add('down')
-  }
-  b.onlostpointercapture=e=>{
-   advance(performance.now())
-   holds.delete(e.pointerId)
-   if(![...holds.values()].includes(b.dataset.hold))b.classList.remove('down')
-  }
-  b.oncontextmenu=e=>e.preventDefault()
- }
+ const held=holdButtons(hud,advance,()=>{
+  if(paused)return false
+  audio.unlock()
+  return true
+ })
  function update(dt){
-  const down=(name,...codes)=>codes.some(c=>keys.has(c))||[...holds.values()].includes(name)
+  const down=(name,...codes)=>codes.some(c=>keys.has(c))||held(name)
   const input={gas:down('gas','KeyW','ArrowUp'),brake:down('brake','KeyS','ArrowDown'),boost:down('boost','ShiftLeft','ShiftRight'),
    steer:+down('right','KeyD','ArrowRight')-down('left','KeyA','ArrowLeft')}
   if(!changed&&(paused||!sim.moving&&timer<=0&&!input.gas&&!input.brake&&!input.boost))return false
@@ -341,7 +327,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   }
   return paused?0:rush*rush*(car.boosting?1:.64)
  }
- return {update,key,pose,car,pause:()=>setPause(true),
+ return {get paused(){return paused},update,key,pose,car,pause:()=>setPause(true),
   drag(x,y){changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},
   release(){dragging=false},
   destroy(){

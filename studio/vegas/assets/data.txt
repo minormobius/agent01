@@ -95,3 +95,26 @@ Where a drive crosses a building, the model opens a passage up to 6.5 m
 high. Estimated road half-width plus 1.05 m gives clearance on either side
 of the centre line. These connections are game geometry. The model does
 not resolve access restrictions, actual vertical clearances or road levels.
+
+Airport and street life
+-----------------------
+airfield.json uses the southern OpenStreetMap extract listed above and
+the same [x, s] coordinates as city.json. © OpenStreetMap contributors,
+ODbL 1.0. Only the western edge of Harry Reid International Airport fits
+on the strip. The eastern rim expands by up to 330 m along the southern
+1.7 km to show the apron. To regenerate the supplement, pass that local
+OSM extract to studio/tools/vegas-airfield.py.
+
+pads      [reference, x, s, approximate half-width] for 26 helipads.
+          A zero reference means no number was present on the map.
+paving    Four clipped apron polygons.
+lanes     [estimated width, path] for runway and taxiway sections,
+          taxilanes and parking lines. Paths use the city.json format.
+stands    Five parking line endpoints.
+hangars   Four building outlines and estimated heights, as in city.json.
+
+The pad markings, aircraft, flights, people, signals, transit shelters
+and shop windows are artistic additions. Pedestrians follow clear stretches
+along mapped streets. They do not block a drive. The helicopter flies
+relative to the twisting surface. It can hover and land on the same roof
+triangles used for jumps. The routes are fictional and use no live feeds.

@@ -1,3 +1,4 @@
+import {helipads} from './aircraft.js'
 import {massing,roofMap} from './rooftops.js'
 import {entrance} from './hotel.js'
 import {marquees,beam} from './signs.js'
@@ -292,6 +293,7 @@ export function makeCity(data,scene){
  const seeds=data.buildings.map(rand)
  for(base of [0,L]){
   road()
+  helipads(data.airfield,base,quad,dot)
   data.buildings.forEach(([h,w],i)=>podium(w,h,seeds[i],i))
   sights()
  }

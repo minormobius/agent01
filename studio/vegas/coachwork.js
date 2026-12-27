@@ -26,7 +26,7 @@ const colors=[[.86,.92,1],[.62,.09,.23],[.16,.45,.82],[.86,.56,.11],[.075,.088,.
 const bodyVertex=`
  attribute vec3 tint;
  attribute vec2 axle;
- uniform float turn;
+ uniform float turn,steering;
  attribute float kind,scar;
  varying vec3 ink,world,local;
  varying float role,damage;
@@ -35,6 +35,11 @@ const bodyVertex=`
    if(axle.x>0.){
      float a=cos(turn),b=sin(turn);
      p.yz=mat2(a,b,-b,a)*(p.yz-axle)+axle;
+     if(axle.y>0.){
+       vec2 hub=vec2(sign(p.x)*.91,axle.y);
+       float c=cos(steering),d=sin(steering);
+       p.xz=mat2(c,-d,d,c)*(p.xz-hub)+hub;
+     }
    }
    world=(modelMatrix*vec4(p,1.)).xyz;ink=tint;local=position;
    role=kind;damage=scar;
@@ -58,6 +63,15 @@ const bodyFragment=`
   vec3 col=ink*(.44+.43*a+.17*lamp)+spec;
   if(role>.5)col=ink*(.54+.38*a)+spec*.19;
   if(role>1.5)col=ink+spec*.85+vec3(.07,.093,.12)*max(0.,sky);
+  if(role<.5||abs(role-2.)<.1){
+   // Rows of light in the clear coat and the tinted glass. Reflections
+   // move with the chassis even when the driver is orbiting a parked car.
+   vec2 cell=vec2(flank*21.+station*.051+local.x*.32,sky*29.+local.y*.28);
+   vec2 pane=abs(fract(cell)-.5);
+   float windows=step(.26,sin(dot(floor(cell),vec2(13.4,72.1))));
+   windows*=(1.-smoothstep(.19,.32,pane.x))*(1.-smoothstep(.2,.37,pane.y));
+   col+=windows*neon*(1.-smoothstep(.0,.76,abs(sky-.22)))*(.055+.19*rim);
+  }
   if(role>2.5)col=ink;
   if(role>3.5)col=ink*(.76+.64*brake);
   if(role>4.5)col=ink*(.58+.85*max(0.,a))+spec*.86;
@@ -88,8 +102,8 @@ const poolFragment=`
   gl_FragColor=vec4(glow,min(.94,shade*.87+tail*.63+halo*.37));
  }`
 const layouts=new Map()
-function shape(type,low,creased=false){
- const key=type+'-'+low+'-'+creased
+function shape(type,low,creased=false,taxi=false){
+ const key=type+'-'+low+'-'+creased+'-'+taxi
  if(layouts.has(key))return layouts.get(key)
  const xyz=[],rgb=[],role=[],axles=[],indices=[]
  const unique=creased&&!low?new Map():null
@@ -182,18 +196,69 @@ function shape(type,low,creased=false){
   quad(offset(a),offset(b),offset(mix(b,c,.13)),offset(mix(a,d,hero?.314:.13)),paint,0)
   quad(offset(d),offset(c),offset(mix(c,b,.071)),offset(mix(d,a,.045)),paint,0)
   if(!hero)quad(offset(mix(a,d,.435)),offset(mix(a,d,.47)),offset(mix(b,c,.54)),offset(mix(b,c,.49)),dark)
-  if(!low)block(1.018*k,.897,.61,.234,.098,.183,paint,0)
+  if(!low){
+   // Separate mirror arm, housing, silver glass and amber repeater.
+   block(.932*k,.865,.616,.23,.045,.091,dark)
+   block(1.032*k,.916,.61,.234,.112,.156,paint,0)
+   block(1.043*k,.921,.526,.179,.082,.019,steel,5)
+   block(1.056*k,.908,.693,.143,.019,.012,[1.4,.55,.072],3)
+   block(.996*k,.687,1.078,.026,.048,.17,[1.2,.41,.063],3)
+   block(k*.615,.775,-2.366,.356,.009,.01,steel,5)
+   if(!hero){
+    for(const z of [-.78,.18])block(.992*k,.747,z,.034,.039,.161,steel,5)
+    for(const z of [-.994,-.047,.948])block(.992*k,.554,z,.021,.424,.016,dark)
+    block(.988*k,.318,0,.031,.061,1.97,steel,5)
+   }else{
+    block(.963*k,.786,-.616,.029,.029,.168,dark)
+    for(let i=0;i<4;i++)block(.496*k,.854-i*.009,1.084+i*.077,.32,.018,.037,dark)
+   }
+  }
+  if(suv){
+   block(.586*k,H+.095,-.759,.05,.053,2.11,steel,5)
+   for(const z of [-1.61,.12])block(.586*k,H+.051,z,.071,.112,.139,dark)
+   block(.829*k,.833,-2.291,.105,.229,.102,red,4)
+  }
   block(.965*k,.173,0,.072,.11,2.64,dark)
   if(hero){
    quad([.99*k,.27,-.95],[.975*k,.76,-.96],[.955*k,.65,.21],[.966*k,.47,-.41],dark)
    block(.971*k,.215,.02,.041,.026,1.83,paint,0)
   }
  }
+ if(taxi){
+  block(0,H+.051,-.218,.79,.063,.389,dark)
+  block(0,H+.149,-.218,.706,.167,.317,[1.52,1.21,.39],3)
+  for(const k of [-1,1]){
+   for(let j=0;j<20;j++){
+    const z=-.924+j*.096,x=k*(.984+Math.abs(z)*.011)
+    for(let i=0;i<2;i++)block(x,.518+i*.088,z,.027,.09,.097,(i+j)%2?dark:steel)
+   }
+   if(!low){
+    const taxiSign=['111010010010010','010101111101101','101101010101101','111010010010111']
+    taxiSign.forEach((letter,i)=>{
+     for(let j=0;j<15;j++)if(+letter[j]){
+      const x=-k*(i*4+j%3-7)*.035,y=H+.148+(2-Math.floor(j/3))*.023,z=-.218+k*.162
+      quad([x-.018,y-.012,z],[x+.018,y-.012,z],[x+.018,y+.012,z],[x-.018,y+.012,z],dark)
+     }
+    })
+   }
+  }
+ }
+ if(suv||type===3){
+  block(0,H+.025,top,1.47,.058,.25,paint,0)
+  block(0,H+.013,top-.131,.48,.025,.038,red,4)
+ }
  // Bumpers, diffuser, LED blades, plate, exhaust.
  for(const k of [-1,1]){
   block(0,.212,2.236*k,1.934,.113,.22,dark)
   block(0,.426,2.285*k,1.721,.227,.052,dark)
   block(.668*k,.586,2.241,.516,.073,.16,head,3)
+  if(!low){
+   block(.884*k,.532,2.297,.032,.145,.057,head,3)
+   block(.709*k,.331,2.317,.204,.031,.013,head,3)
+   for(let j=0;j<3;j++)block(k*.463,.346+j*.067,2.319,.754,.012,.021,steel,5)
+   block(.814*k,.323,-2.337,.097,.033,.064,red,4)
+   for(let j=0;j<4;j++)block(k*(.319+j*.09),.444,-2.328,.016,.16,.027,[.18,.17,.24],5)
+  }
   block(.652*k,.707,-2.286,.516,.166,.088,dark)
   block(.659*k,.736,-2.34,.468,.056,.026,red,4)
   if(hero){
@@ -214,6 +279,14 @@ function shape(type,low,creased=false){
    }
   })
   for(let j=0;j<6;j++)block((j-2.5)*.203,.177,-2.22,.035,.188,.36,dark)
+  for(const k of [-1,1]){
+   block(.741*k,.253,-2.344,.366,.019,.022,paint,0)
+   block(.823*k,1.127,-2.162,.168,.016,.017,red,4)
+   block(.431*k,.92,-2.126,.326,.029,.023,steel,5)
+   for(let j=0;j<4;j++)block(k*.685,.946+j*.021,-1.968+j*.08,.274,.024,.04,dark)
+  }
+  block(0,1.104,-2.179,.55,.031,.022,red,4)
+  block(0,.584,-2.344,.238,.021,.013,steel,5)
   for(let j=0;j<5;j++)block(0,.983+j*.066,-1.58+j*.207,1.45-j*.065,.041,.102,dark)
   for(let j=0;j<10;j++)block((j-4.5)*.186,1.106,-2.045,.186,.071,.23,dark)
   block(0,1.105,-2.16,1.852,.021,.017,paint,0)
@@ -237,6 +310,10 @@ function shape(type,low,creased=false){
     quad(wheel(a,.36,1.03),wheel(b,.36,1.03),wheel(b,.257,1.039),wheel(a,.257,1.039),rubber)
     tri(wheel(a,.258,1.039),wheel(b,.258,1.039),wheel(a,0,1.039),dark)
     if(!low){
+     quad(wheel(a,.206,1.041),wheel(b,.206,1.041),wheel(b,.129,1.041),wheel(a,.129,1.041),[.25,.24,.31],5)
+     if(j%4===0)quad(wheel(a,.063,1.059),wheel(a+.38,.063,1.059),wheel(a+.38,.039,1.059),wheel(a,.039,1.059),steel,5)
+     if(hero&&j%2===0)quad(wheel(a,.344,1.032),wheel(a+.138,.344,1.032),wheel(a+.138,.328,1.032),wheel(a,.328,1.032),[.13,.12,.15])
+     tri(wheel(a,.038,1.058),wheel(b,.038,1.058),wheel(0,0,1.058),paint,0)
      quad(wheel(a,.261,1.043),wheel(b,.261,1.043),wheel(b,.236,1.043),wheel(a,.236,1.043),steel,5)
      if(j%(hero?4:2)===0)quad(wheel(a,.25,1.044),wheel(a+.151,.25,1.044),wheel(a+.55,.04,1.056),wheel(a-.51,.04,1.056),steel,5)
     }
@@ -269,7 +346,7 @@ export function fleet(scene){
   o.mesh.material.dispose();o.light.material.dispose()
  }
  function add(c,low){
-  const uniforms={turn:{value:0},brake:{value:0},nitro:{value:0},station:{value:0},tick:{value:0},up:{value:new T.Vector3()},right:{value:new T.Vector3()}}
+  const uniforms={steering:{value:0},turn:{value:0},brake:{value:0},nitro:{value:0},station:{value:0},tick:{value:0},up:{value:new T.Vector3()},right:{value:new T.Vector3()}}
   const group=new T.Group()
   const mesh=new T.Mesh(shape(c.type,low),new T.ShaderMaterial({vertexShader:bodyVertex,fragmentShader:bodyFragment,side:T.DoubleSide,uniforms}))
   const light=new T.Mesh(pool,new T.ShaderMaterial({vertexShader:poolVertex,fragmentShader:poolFragment,uniforms,
@@ -282,12 +359,13 @@ export function fleet(scene){
   return o
  }
  function sync(c,o){
-  const original=shape(c.type,o.low,c.dents.length>0)
+  const taxi=c.type===1&&(c.paint===3||c.paint===6)
+  const original=shape(c.type,o.low,c.dents.length>0,taxi)
   if(o.custom)o.mesh.geometry.dispose()
   o.custom=!!(c.dents.length||c.type)
   const g=o.mesh.geometry=o.custom?original.clone():original
   if(c.type){
-   const {kind,tint}=g.attributes,color=colors[c.paint]
+   const {kind,tint}=g.attributes,color=taxi?[1.13,.706,.039]:colors[c.paint]
    for(let i=0;i<kind.count;i++)if(!kind.getX(i))tint.setXYZ(i,...color)
   }
   if(c.dents.length){
@@ -316,6 +394,7 @@ export function fleet(scene){
    const angle=roadAngle(base,c.a),a=Math.cos(angle),b=Math.sin(angle)
    up.set(...base.up);r.set(...base.right);f.set(...base.forward)
    u.up.value.copy(up);u.right.value.copy(r)
+   u.steering.value=(c.steer||0)*.405/(1+Math.abs(c.vs||0)*.027)
    u.turn.value=c.damage?0:(c.travel??c.s*(c.dir||1))/.362;u.tick.value=sim.time;u.station.value=c.s;u.nitro.value=+!!c.boosting;u.brake.value=+!!c.brake
    basis.makeBasis(r.clone().multiplyScalar(a).addScaledVector(f,-b),up,f.clone().multiplyScalar(-a).addScaledVector(r,-b))
    group.quaternion.setFromRotationMatrix(basis)

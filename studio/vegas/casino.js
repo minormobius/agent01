@@ -1,3 +1,4 @@
+import {capture,bindStick,releasePointers,inputGuard} from './input.js'
 import {makeRoom,tables} from './casino-room.js'
 import {wallet,finished} from './casino-rules.js'
 import {mountGame} from './casino-games.js'
@@ -123,7 +124,7 @@ function sit(t){
   $('resume').onclick=()=>{$('guide').close();sit(tables[0])}
   return
  }
- keys.clear();stick=[0,0];drag=null;moving=true
+ releasePointers();stop();moving=true
  $('floor').hidden=true;fx('card')
  const before=performance.now()
  function slide(){
@@ -147,24 +148,24 @@ function back(){
 $('back').onclick=back
 $('center').onclick=()=>{Object.assign(pose,start);render()}
 canvas.onpointerdown=e=>{
- if(table||moving)return
- canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,moved:0}
+ if(table||moving||drag||e.button!==0)return
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0}
+ capture(canvas,e,event=>{
+  const tap=drag&&drag.moved<7&&event?.type==='pointerup'
+  drag=null
+  if(tap&&room){
+   const t=room.pick(event.clientX,event.clientY)
+   if(t)sit(t)
+  }
+ })
 }
 canvas.onpointermove=e=>{
- if(!drag||!canvas.hasPointerCapture(e.pointerId))return
+ if(drag?.id!==e.pointerId)return
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
  drag.moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY
  pose.yaw-=dx*.0046;pose.pitch=Math.min(1.23,Math.max(-1.23,pose.pitch+dy*.0046))
  render()
 }
-canvas.onpointerup=e=>{
- if(drag&&drag.moved<7&&room){
-  const t=room.pick(e.clientX,e.clientY)
-  if(t)sit(t)
- }
- drag=null
-}
-canvas.onpointercancel=()=>drag=null
 const joy=$('stick')
 function moveStick(e){
  const rect=joy.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2
@@ -172,11 +173,9 @@ function moveStick(e){
  stick=[x/d,-y/d]
  joy.firstElementChild.style.transform='translate('+stick[0]*29+'px,'+(-stick[1]*29)+'px)'
 }
-joy.onpointerdown=e=>{joy.setPointerCapture(e.pointerId);moveStick(e)}
-joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))moveStick(e)}
-joy.onlostpointercapture=()=>{stick=[0,0];joy.firstElementChild.style.transform='none'}
+bindStick(joy,()=>{},moveStick,()=>{stick=[0,0];joy.firstElementChild.style.transform='none'})
 function stop(){keys.clear();stick=[0,0];drag=null}
-window.onblur=stop
+inputGuard(stop)
 window.onkeydown=e=>{
  if($('guide').open||e.ctrlKey||e.metaKey||e.altKey||moving)return
  if(e.key==='Escape'&&table){back();return}

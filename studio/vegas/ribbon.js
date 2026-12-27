@@ -4,7 +4,9 @@ export const TAU=2*Math.PI, length=7890, radius=length/TAU
 export const wrap=(s,l=length)=>((s%l)+l)%l
 export function width(s,side=1){
  const v=wrap(s)
- return 530+70*Math.exp(-(((v-3400)/1020)**2))+(side>0?408:0)*Math.exp(-(((v-4810)/544)**2))
+ // East apron at Harry Reid, tapered back to the original rim at both ends.
+ const apron=side>0&&v<1700?330*Math.sin(Math.PI*v/1700)**2:0
+ return 530+apron+70*Math.exp(-(((v-3400)/1020)**2))+(side>0?408:0)*Math.exp(-(((v-4810)/544)**2))
 }
 export function frame(s){
  const a=s/radius, c=Math.cos(a),d=Math.sin(a),q=a*.5-.18

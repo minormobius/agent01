@@ -1,4 +1,7 @@
+import {district} from './district.js'
+import {pedestrians} from './people.js'
 import * as T from './three.js'
+import {airTraffic} from './aircraft.js'
 import {roadFleet} from './coachwork.js'
 import {makeCity} from './model.js'
 import {uniforms} from './materials.js'
@@ -78,12 +81,15 @@ export function init(canvas,data){
   lamps.uniforms.px.value=H
  }
  resize()
- const traffic=roadFleet(scene)
+ const traffic=roadFleet(scene),aviation=airTraffic(scene,data.airfield)
+ const crowds=pedestrians(scene,data.streets)
+ const furniture=district(scene,data.streets)
  function draw(state,parked){
   const {street,s,x,yaw,pitch,range,az,el,day,time,eye}=state
   uniforms.time.value=time;uniforms.street.value=+street;uniforms.sun.value=day
   if(street)paint(state.driver?.car||state)
-  traffic(street&&!state.driver?state:null,parked)
+  const pilot=state.driver?.aircraft
+  traffic(pilot?{...state.driver.car,time}:street&&!state.driver?state:null,parked)
   uniforms.motor.value=street?1:0
   uniforms.rush.value=state.driver?state.driver.pose(camera):0
   if(state.driver){
@@ -100,6 +106,9 @@ export function init(canvas,data){
    camera.up.set(0,1,0);camera.lookAt(0,0,0);camera.rotateZ(camera.aspect<.74?-1.02:-.19)
    camera.fov=2*Math.atan(.345*Math.max(1,(camera.aspect<.74?1.13:1.52)/camera.aspect))*180/Math.PI;camera.near=5
   }
+  aviation(time,camera)
+  crowds(time,street?state.driver?.car||state:null)
+  furniture(street?state.driver?.car||state:null)
   camera.updateProjectionMatrix()
   if(!street){
    camera.projectionMatrix.elements[9]-=camera.aspect<.74?.057:.074
@@ -111,5 +120,5 @@ export function init(canvas,data){
   renderer.render(scene,camera)
   renderer.setRenderTarget(null);renderer.render(stage,flat)
  }
- return {camera,scene,draw,resize,city,roofs,streets:data.streets,triangles}
+ return {camera,scene,draw,resize,city,roofs,airfield:data.airfield,streets:data.streets,triangles}
 }
