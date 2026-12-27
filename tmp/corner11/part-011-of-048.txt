@@ -1,0 +1,29 @@
+source 2ff10ae6c242b89a rule b038cac2cce5e51a
+S 0.25 margin 0.001: 132665 boxes of the grid, 2644 in [0.229167,0.25)
+  2 of 2644, 92s, open 0
+  39 of 2644, 667s, open 0
+  103 of 2644, 863s, open 0
+  156 of 2644, 935s, open 0
+  269 of 2644, 1021s, open 0
+  297 of 2644, 7465s, open 0
+  473 of 2644, 7527s, open 0
+  596 of 2644, 7638s, open 0
+  684 of 2644, 7810s, open 0
+  793 of 2644, 7871s, open 0
+  935 of 2644, 7954s, open 0
+  1087 of 2644, 8014s, open 0
+  1094 of 2644, 8183s, open 0
+  1317 of 2644, 8243s, open 0
+  1527 of 2644, 8319s, open 0
+  1580 of 2644, 12050s, open 0
+  1684 of 2644, 12124s, open 0
+  1698 of 2644, 12184s, open 0
+  1845 of 2644, 12246s, open 0
+  1941 of 2644, 12328s, open 0
+  2053 of 2644, 12446s, open 0
+  2073 of 2644, 12569s, open 0
+  2272 of 2644, 12639s, open 0
+  2390 of 2644, 12699s, open 0
+  2534 of 2644, 18357s, open 0
+  2547 of 2644, 18419s, open 0
+END PROVED: 2644 of 2644 grid boxes, visits 4664082, leaves 2333363, open 0, cut short 0, deepest 142, 18444s; complete below 0.25

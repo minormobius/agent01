@@ -1,0 +1,59 @@
+$ python seven/lab/corner_prove.py 0.25 0.001 36 48 318 seven/lab/sheets/corner_box.rule corner11
+17871 angles, 17871 rectangles, 1507 corners (100 relations, 8206 folds known to 1e-3), 0 bad
+GEOMETRY OK
+656000 ranges, 7647505 points: 0 bad; least room of the direct bound 1.01e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.653 1.906 2.905 5.029
+S 0.25 margin 0.001: 132665 boxes of the grid, 2756 in [0.75,0.770833)
+  39 of 2756, 86s, open 0
+  46 of 2756, 155s, open 0
+  94 of 2756, 3499s, open 0
+  152 of 2756, 3935s, open 0
+  209 of 2756, 4001s, open 0
+  221 of 2756, 5522s, open 0
+  285 of 2756, 5593s, open 0
+  293 of 2756, 5692s, open 0
+  392 of 2756, 7142s, open 0
+  452 of 2756, 7255s, open 0
+  539 of 2756, 7422s, open 0
+  569 of 2756, 7485s, open 0
+  590 of 2756, 7562s, open 0
+  685 of 2756, 7689s, open 0
+  764 of 2756, 8081s, open 0
+  819 of 2756, 8149s, open 0
+  866 of 2756, 8257s, open 0
+  890 of 2756, 8351s, open 0
+  977 of 2756, 8822s, open 0
+  1048 of 2756, 8882s, open 0
+  1076 of 2756, 11435s, open 0
+  1142 of 2756, 12060s, open 0
+  1146 of 2756, 12189s, open 0
+  1152 of 2756, 13304s, open 0
+  1212 of 2756, 13364s, open 0
+  1218 of 2756, 13471s, open 0
+  1269 of 2756, 13621s, open 0
+  1399 of 2756, 13690s, open 0
+  1447 of 2756, 13752s, open 0
+  1550 of 2756, 13813s, open 0
+  1654 of 2756, 13873s, open 0
+  1666 of 2756, 14126s, open 0
+  1740 of 2756, 14189s, open 0
+  1871 of 2756, 14254s, open 0
+  1918 of 2756, 14314s, open 0
+  1924 of 2756, 15891s, open 0
+  1958 of 2756, 15955s, open 0
+  2012 of 2756, 16061s, open 0
+  2023 of 2756, 16121s, open 0
+  2059 of 2756, 16196s, open 0
+  2147 of 2756, 16257s, open 0
+  2253 of 2756, 16319s, open 0
+  2269 of 2756, 16562s, open 0
+  2305 of 2756, 16625s, open 0
+  2325 of 2756, 16697s, open 0
+  2427 of 2756, 16790s, open 0
+  2441 of 2756, 16927s, open 0
+  2447 of 2756, 17017s, open 0
+  2529 of 2756, 17077s, open 0
+CUT SHORT 0.76935507170109074
+  2541 of 2756, 19080s, open 0
+END INCOMPLETE: 2540 of 2756 grid boxes, visits 3990422, leaves 1996469, open 0, cut short 1, deepest 138, 19080s; complete below 0.76935507170109074

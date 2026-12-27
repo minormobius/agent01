@@ -1,0 +1,34 @@
+$ python seven/lab/corner_prove.py 0.25 0.001 30 48 318 seven/lab/sheets/corner_box.rule corner11
+18593 angles, 18593 rectangles, 1502 corners (79 relations, 8192 folds known to 1e-3), 0 bad
+GEOMETRY OK
+844000 ranges, 9837648 points: 0 bad; least room of the direct bound 1.01e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+2648 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 1431 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.653 1.906 2.905 5.029
+S 0.25 margin 0.001: 132665 boxes of the grid, 2848 in [0.625,0.645833)
+  29 of 2848, 181s, open 0
+  96 of 2848, 244s, open 0
+  147 of 2848, 307s, open 0
+  239 of 2848, 404s, open 0
+  316 of 2848, 464s, open 0
+  329 of 2848, 671s, open 0
+  359 of 2848, 2947s, open 0
+  394 of 2848, 3122s, open 0
+  469 of 2848, 3183s, open 0
+  527 of 2848, 3247s, open 0
+  656 of 2848, 3307s, open 0
+  679 of 2848, 3373s, open 0
+  733 of 2848, 7034s, open 0
+  761 of 2848, 10693s, open 0
+  783 of 2848, 10757s, open 0
+  902 of 2848, 10914s, open 0
+  956 of 2848, 11043s, open 0
+  987 of 2848, 11206s, open 0
+  1068 of 2848, 11612s, open 0
+  1161 of 2848, 11674s, open 0
+  1180 of 2848, 13569s, open 0
+  1276 of 2848, 13634s, open 0
+  1306 of 2848, 13694s, open 0
+  1431 of 2848, 13755s, open 0
+CUT SHORT 0.63588908190102011
+  1457 of 2848, 19080s, open 0
+END INCOMPLETE: 1456 of 2848 grid boxes, visits 3133297, leaves 1567365, open 0, cut short 1, deepest 138, 19080s; complete below 0.63588908190102011

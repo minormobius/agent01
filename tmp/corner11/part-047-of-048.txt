@@ -1,0 +1,40 @@
+source 2ff10ae6c242b89a rule b038cac2cce5e51a
+S 0.25 margin 0.001: 132665 boxes of the grid, 2682 in [0.979167,1)
+  232 of 2682, 69s, open 0
+  330 of 2682, 129s, open 0
+  339 of 2682, 475s, open 0
+  416 of 2682, 565s, open 0
+  447 of 2682, 626s, open 0
+  534 of 2682, 686s, open 0
+  541 of 2682, 864s, open 0
+  608 of 2682, 925s, open 0
+  667 of 2682, 995s, open 0
+  769 of 2682, 1059s, open 0
+  923 of 2682, 1120s, open 0
+  1035 of 2682, 1189s, open 0
+  1056 of 2682, 1293s, open 0
+  1162 of 2682, 1666s, open 0
+  1332 of 2682, 1737s, open 0
+  1386 of 2682, 1801s, open 0
+  1391 of 2682, 2802s, open 0
+  1409 of 2682, 2873s, open 0
+  1540 of 2682, 2967s, open 0
+  1589 of 2682, 3036s, open 0
+  1593 of 2682, 3909s, open 0
+  1656 of 2682, 3995s, open 0
+  1684 of 2682, 6666s, open 0
+  1772 of 2682, 6762s, open 0
+  1791 of 2682, 6829s, open 0
+  1856 of 2682, 6892s, open 0
+  1944 of 2682, 6966s, open 0
+  1989 of 2682, 7034s, open 0
+  2038 of 2682, 7099s, open 0
+  2130 of 2682, 7219s, open 0
+  2273 of 2682, 10021s, open 0
+  2328 of 2682, 10082s, open 0
+  2398 of 2682, 10949s, open 0
+  2486 of 2682, 12451s, open 0
+  2539 of 2682, 13738s, open 0
+  2551 of 2682, 18716s, open 0
+  2674 of 2682, 18776s, open 0
+END PROVED: 2682 of 2682 grid boxes, visits 7083676, leaves 3543179, open 0, cut short 0, deepest 142, 18776s; complete below 1

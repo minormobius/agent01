@@ -1,0 +1,48 @@
+source 2ff10ae6c242b89a rule b038cac2cce5e51a
+S 0.25 margin 0.001: 132665 boxes of the grid, 2699 in [0.583333,0.604167)
+  68 of 2699, 65s, open 0
+  87 of 2699, 454s, open 0
+  200 of 2699, 515s, open 0
+  284 of 2699, 577s, open 0
+  339 of 2699, 734s, open 0
+  421 of 2699, 799s, open 0
+  438 of 2699, 1011s, open 0
+  501 of 2699, 1074s, open 0
+  622 of 2699, 5866s, open 0
+  777 of 2699, 5926s, open 0
+  834 of 2699, 10926s, open 0
+  882 of 2699, 10992s, open 0
+  1063 of 2699, 11068s, open 0
+  1084 of 2699, 11915s, open 0
+  1132 of 2699, 11983s, open 0
+  1170 of 2699, 12050s, open 0
+  1203 of 2699, 13131s, open 0
+  1238 of 2699, 13192s, open 0
+  1368 of 2699, 13258s, open 0
+  1411 of 2699, 13745s, open 0
+  1452 of 2699, 14126s, open 0
+  1536 of 2699, 14188s, open 0
+  1576 of 2699, 14433s, open 0
+  1595 of 2699, 14493s, open 0
+  1668 of 2699, 14561s, open 0
+  1686 of 2699, 14666s, open 0
+  1775 of 2699, 14741s, open 0
+  1865 of 2699, 14802s, open 0
+  1900 of 2699, 14866s, open 0
+  1933 of 2699, 15589s, open 0
+  1962 of 2699, 15985s, open 0
+  2021 of 2699, 16059s, open 0
+  2127 of 2699, 16153s, open 0
+  2225 of 2699, 16254s, open 0
+  2229 of 2699, 17376s, open 0
+  2277 of 2699, 17437s, open 0
+  2288 of 2699, 17876s, open 0
+  2311 of 2699, 18027s, open 0
+  2368 of 2699, 18137s, open 0
+  2410 of 2699, 18198s, open 0
+  2466 of 2699, 18258s, open 0
+  2510 of 2699, 18356s, open 0
+  2564 of 2699, 18496s, open 0
+CUT SHORT 0.60369571754358597
+  2646 of 2699, 19080s, open 0
+END INCOMPLETE: 2645 of 2699 grid boxes, visits 3482802, leaves 1742715, open 0, cut short 1, deepest 140, 19080s; complete below 0.60369571754358597
