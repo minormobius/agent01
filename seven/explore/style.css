@@ -228,3 +228,11 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 @media(max-width:1430px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{padding-inline:6px}}
 @media(max-width:820px){.choice{grid-template-columns:repeat(5,minmax(0,1fr))}.choice button{padding-inline:1px;white-space:normal;font-size:.78rem}}
 @media(max-width:570px){#patchTools{flex-direction:column}#patchChoice{font-size:16px}#mixActions button{padding:0 2px;font-size:.8rem}}
+
+#tipControls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#tipControls button{grid-column:span 2;padding:0 4px}
+#tipControls button:nth-child(n+4){grid-column:span 3}
+#with326{width:100%;margin-top:6px}
+@media(max-width:1520px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{padding-inline:4px}}
+@media(max-width:940px){.choice{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.choice button{padding-inline:1px;white-space:normal;font-size:.78rem}.choice #r326{grid-column:1/-1;min-height:33px}}
+@media(max-width:390px){#tipControls button{font-size:.79rem}}

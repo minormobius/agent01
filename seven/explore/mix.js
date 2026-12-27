@@ -34,10 +34,10 @@ export function chooseSheet(book,levels,full,first){
  return {...full,ids,keep,T,holes}
 }
 
-export function patchPanel(book,full,first,reload){
+export function patchPanel(book,full,first,extended,reload){
  const el=id=>document.getElementById(id)
  const all=book.groups.map(g=>g.variants.length-1)
- let levels=all.slice(),focus=10,gaps=false,message=''
+ let extra=false,levels=all.slice(),focus=10,gaps=false,message=''
  const labels=sites=>sites.map(v=>'R'+v).join(' + ')
  const labelsFor=i=>labels(book.groups[i].gains.at(-1))
  const selected=()=>book.groups[focus]
@@ -45,6 +45,9 @@ export function patchPanel(book,full,first,reload){
  const dropdown=el('patchChoice')
  for(const [i,g] of book.groups.entries())dropdown.add(new Option(labelsFor(i),i))
  function refresh(){
+  el('with326').setAttribute('aria-pressed',extra)
+  el('with326').textContent=extra?'Remove R326 from this combination':'Add R326 to this combination'
+  el('with326').hidden=gaps
   dropdown.value=focus
   for(const [i,o] of [...dropdown.options].entries())o.textContent=labelsFor(i)+'  ·  '+book.groups[i].gains[levels[i]].length+'/'+book.groups[i].gains.at(-1).length
   el('patchLevels').replaceChildren()
@@ -68,8 +71,10 @@ export function patchPanel(book,full,first,reload){
   reload(sites()[0])
  }
  dropdown.onchange=()=>{focus=+dropdown.value;message='';refresh()}
- el('mixGaps').onclick=()=>{gaps=!gaps;levels=all.slice();message='';refresh()}
+ el('with326').onclick=()=>{extra=!extra;message='';refresh()}
+ el('mixGaps').onclick=()=>{extra=false;gaps=!gaps;levels=all.slice();message='';refresh()}
  for(const action of ['start','finish','shuffle'])el(action+'Mix').onclick=()=>{
+  if(action!=='shuffle')extra=false
   gaps=false;message=''
   levels=all.map(k=>action==='finish'?k:0)
   if(action==='shuffle'){
@@ -82,7 +87,8 @@ export function patchPanel(book,full,first,reload){
   if(gaps)return 'All 17 gaps stay blocked. Any completion must move at least 17 existing sites by more than 0.00001 edge lengths.'
   const gains=selected().gains[levels[focus]]
   const changes=gains.length?'Closed '+labels(gains)+'. ':'Original positions. '
+  if(extra)return message+changes+'R326 is also closed. '+n+' stars in this fit.'
   return message+changes+book.counts[n].toLocaleString('en-US')+(book.counts[n]===1?' fit has ':' fits have ')+n+' stars.'
  }
- return {sites,hint,refresh,sheet:()=>chooseSheet(book,levels,full,first)}
+ return {sites,hint,refresh,sheet:()=>chooseSheet(book,levels,extra?extended:full,first)}
 }

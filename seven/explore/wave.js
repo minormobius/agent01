@@ -16,6 +16,7 @@ export function proposal(P){
  return [a,b,o.map((x,i)=>x+(p[i]+q[i]+k*n[i])/(2*h))]
 }
 export const jumps={
+ pinch:{face:[326,864,1403],other:[764,1241,470],angle:[.45,.8]},
  long:{face:[328,535,870],other:[1213,1214,459],steps:11,pad:'0.020',angle:[-.15,1]},
  short:{face:[329,536,872],other:[855,1387,322],steps:6,pad:'0.125',angle:[1.5,.15]}
 }
@@ -39,6 +40,7 @@ export function detail(model,previous,wave,paired,frame,mode,restore){
  const {face,other}=jumps[mode]
  const T=[face,other].map(f=>f.map(i=>wave.ids.indexOf(i)))
  const stable=T[0].map(i=>model.stable[i])
+ if(mode==='pinch')for(const v of other)stable.push(previous.P[60][paired.ids.indexOf(v)],model.stable[wave.ids.indexOf(v)])
  other.forEach((v,i)=>{
   const j=paired.ids.indexOf(v)
   stable.push(restore?previous.P[60][j]:model.stable[T[1][i]])
