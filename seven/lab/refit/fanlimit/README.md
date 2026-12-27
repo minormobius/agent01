@@ -4,6 +4,8 @@ Seven around in three dimensions · Research note for independent review · 27 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
+**[Six tips on one sheet](https://proofs.mino.mobi/seven/explore/#six-tips).** Claude’s R561 and R562 join the four tips below. **379 of 385 stars, 1,002 of 1,008 rim sites and 2,228 faces** clear 0.002 on all nine paths. [Proof and limits](#six-tips-on-one-sheet) · Run `python3 -S six_tips.py` here.
+
 **[Four tips on one sheet](https://proofs.mino.mobi/seven/explore/#four-tips).** Claude’s R247 and R403 combine with R469 and R566. All 373 earlier stars survive. **377 of 385 stars, 1,000 of 1,008 rim sites and 2,224 triangles** clear 0.002 on all nine paths. [Proof and limits](#four-tips-on-one-sheet) · Run `python3 -S four_tips.py` here.
 
 **[R469 and R566 close together](https://proofs.mino.mobi/seven/explore/#double-pass).** All 373 earlier stars survive. The nine paths now carry **375 of 385 stars, 998 of 1,008 rim sites and 2,220 faces**. Restoring one old rim edge produces two crossings between marked poses. [Proof and limits](#two-crossings-between-a-and-b) · Run `python3 -S double_pass.py` here.
@@ -45,13 +47,15 @@ The reference is the **refitted** five-ring disk on 617 sites in §15. A fan com
 | R469 and R566 added | 385 | 613 | 375 | 1,615 | 2,220 |
 | Any three of the four tips | 385 | 614 | 376 | 1,616 | 2,222 |
 | All four tips | 385 | 615 | 377 | 1,617 | 2,224 |
+| Any five of the six tips | 385 | 616 | 378 | 1,618 | 2,226 |
+| All six tips | 385 | 617 | 379 | 1,619 | 2,228 |
 | Target | 385 | 623 | 385 | 1,625 | 2,240 |
 
 The 324-star construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. The tests below prove that the 324-star disk also requires a change on ring five or further in. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
 
 ## Replay
 
-Run all twelve commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
+Run all thirteen commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
 
 ```sh
 python3 -S verify_fans.py
@@ -66,6 +70,7 @@ python3 -S two_waves.py
 python3 -S return_fold.py
 python3 -S double_pass.py
 python3 -S four_tips.py
+python3 -S six_tips.py
 ```
 
 The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star, 339-star and 341-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json`  , `explore/lever.json` and `explore/twins.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The sixth checks all 44 unfinished stars on the 341-star fit at the four marks. The seventh checks the patch catalogue, the 368-star fit and the 17-displacement bound. It runs independently of the other commands and uses up to three workers. Add `--write` to it to regenerate `explore/mix.json` and `explore/catalogue.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
@@ -79,6 +84,8 @@ The tenth command independently verifies the 373-star result, including all comp
 The eleventh command verifies the 375-star result, the R409 crossings, all compatible choices and the ten-change bound with up to three workers. Add `--write` to regenerate `explore/double-pass.json` and `explore/pass-choices.json`.
 
 The twelfth command verifies all four closures together, both deductions at R657, all compatible choices and the eight-change bound using up to three workers. It reads `../../corners/r657.json`. Add `--write` to regenerate `explore/four-tips.json` and `explore/tip-choices.json`.
+
+The thirteenth command verifies all six tips, the R561 repair and the remaining six-change bound. It reads both corner files and uses up to three workers. Add `--write` to regenerate `explore/six-tips.json` and `explore/six-choices.json`.
 
 ## How much has to move?
 
@@ -662,3 +669,40 @@ There is also a bound on the sum of Euclidean displacements over the 1,617 curre
 The triangle inequality proves each row. In particular either R945 or R1535 must move by more than **0.10279**. The other five supports each contribute more than 0.00001. Thus the total displacement exceeds **0.40919** in every registration. This sum measures changes between placements without assuming a physical motion joining them.
 
 A full sixth ring would have 1,625 vertices and 2,240 faces. The eight obstructions concern the present geometry. They do not exclude another refit. A construction for infinitely many rings remains open.
+
+## Six tips on one sheet
+
+**Result.** Claude’s second pair, R561 and R562, fits alongside R247, R403, R469 and R566. All 373 earlier stars survive. The nine analytic paths carry **379 of 385 complete stars, 1,002 of 1,008 rim sites and 2,228 unit equilateral triangles**. Clearance between disjoint subfaces stays above 0.002 throughout. Among the 1,619 vertices, 814 differ between every pair of marks and 805 agree at the four marks. The seven original pins and the paths through ring three remain unchanged.
+
+[Toggle all six tips](https://proofs.mino.mobi/seven/explore/#six-tips) · [Joint verifier](six_tips.py) · [Claude’s R561 data](../../corners/r561.json) · [Search and separate numerical check](../../corners/)
+
+### A repair that returns at every mark
+
+The new repair replaces 23 trajectories on the 377-star fit. The six ring-five sites are R344, R345 and R560–R563. The seventeen old rim sites are R910–R916, R1476–R1480, R1482 and R1484–R1487. Adding R1481 closes R561 and adding R1483 closes R562. These 25 labels are disjoint from the combined 114 labels of the four preceding tips and no unit edge joins the two sets.
+
+All 25 positions agree at the four marks. Agreement there alone cannot establish constancy throughout a path. In the rounded viewer the largest sampled excursion from A in this patch is about 0.000000242 at R1487. For a rigorous upper bound on the entire motion, remove the constant term of each coordinate predictor, take the sum of absolute coefficients in each coordinate and form the Euclidean norm of these three sums. Call the result H. Each Chebyshev polynomial has absolute value at most one. On each path the verifier checks that twice H plus two correction allowances of 2.62 × 10⁻⁷ is below 0.000001. Thus **each of the 25 positions moves less than one millionth of an edge between any two times on the same path**. No positive lower bound on this motion is needed. Compared with the previous fit at the same instant, R344 moves more than 1.102 lengths, R561 more than 1.047, R562 more than 0.676 and R913 more than 1.652.
+
+As in the [R657 argument](#two-implications-at-r657), keep either tip within ε of its fitted position and the 23 other sites within ε of either the old or fitted position. The directed unit-edge test uses margin 2ε + 0.000002 on every path. With ε = 0.001, either tip forces the fitted choice at 22 sites, all except R560. With ε = 0.0001, either forces all 23, even without the other tip. The successive numbers after the seed are 3, 4, 5, 6, 4 and 1 for each tip. The last deduction is R1487 starting from R1481 and R1476 starting from R1483. The viewer traces both routes.
+
+### All 64 selections
+
+The R344 group gains four levels after R560 closes. They use the R561 repair with neither tip, just R1481, just R1483 or both. The unchanged domain with neither tip is distinguished from the older R560 level by the displacement at R561. The remaining levels differ in domain. These additions are compatible with all three R452 levels, bringing that pair of groups from ten allowed settings to twenty-two. The thirteen earlier exclusions remain. The checker tests every combination of the six new tip switches, in addition to checking all compatible pairs of face versions across the entire catalogue.
+
+The proof uses the same installation depth 13, marked corrections below 10⁻³³ and continuous corrections below 2.62 × 10⁻⁷. There are 4,037 face versions, 189,817 adaptive tests and maximum dyadic denominator 256. The count of compatible labelled choices is **488,816,640 × 22/10 = 1,075,396,608**, with 324 choices at 377 stars, 26 at 378 and one at 379. These choices come from a finite list of repairs. The count is independent of the choice of motion.
+
+### The last six gaps on this fit
+
+| Parent | Missing tip | Two rim neighbors |
+|---|---|---|
+| R295 | R1272 | R783 and R784 |
+| R483 | R1276 | R786 and R1275 |
+| R534 | R1410 | R869 and R1409 |
+| R535 | R1412 | R870 and R1411 |
+| R565 | R1490 | R918 and R1491 |
+| R582 | R1534 | R945 and R1535 |
+
+At each time on each path, any embedded completion must move **at least six old sites by more than 0.00001**. Start with the eight-change proof and drop R561 and R562. Every new level already has R560 and R344, so the R560 contribution and the tests used only with R344 off are inapplicable. The verifier checks the new patch misses every other applicable support. Across the catalogue add one required change for each open R450, R467, R468 and R560.
+
+On the 379-star fit, the unchanged R483 and R582 chords still force endpoint displacement sums above 0.12548 and 0.20558 respectively. The four other disjoint supports each contribute more than 0.00001. **Total displacement exceeds 0.33110** in every common registration. In particular R945 or R1535 must move by more than 0.10279. The eight-support sum above concerns the earlier 377-star fit.
+
+The remaining six tips would add twelve triangles to finish ring six. The argument leaves open a refit that closes them, and an infinite sheet would still need a continuation argument.

@@ -1,4 +1,4 @@
-"""Install r657.json on Codex's 373-star sheet and certify all nine paths.
+"""Install r657.json and r561.json on Codex's 375-star sheet and certify all nine paths.
 
     python seven/lab/corners/check.py [folder of Codex's fanlimit code]
 
@@ -15,17 +15,20 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 code = Path(sys.argv[1] if len(sys.argv) > 1 else here.parent / "refit/fanlimit").resolve()
-if not (code / "return_fold.py").exists():
+if not (code / "double_pass.py").exists():
     sys.exit("Needs seven/lab/refit/fanlimit from branch claude/seven-frame-refit.")
 sys.path.insert(0, str(code))
 os.chdir(code)
 
+import double_pass
 import mix
 import numpy as np
-import return_fold
 from ripple import R, append_rows, check_tubes, links, read, triangles
 
-DATA = json.loads((here / "r657.json").read_text())
+ROWS = [
+    ("r657.json", {247, 403}, {1067, 1068}, 23),
+    ("r561.json", {561, 562}, {1481, 1483}, 23),
+]
 
 
 def look(paths, index, T):
@@ -59,17 +62,20 @@ def look(paths, index, T):
 
 
 def main():
-    Y, Z, plan, normals, _, active, base, *_ = return_fold.build()
-    Y, Z, plan, normals, active, index, depth = append_rows(
-        Y, plan, active, base, DATA, distance_scale=10**16
-    )
-    before, after = mix.complete(base), mix.complete(index)
-    assert after == before | {247, 403} and len(after) == 375 and depth == 13
-    assert index.keys() - base.keys() == {1067, 1068}
-    moved = {v for v, _ in DATA["order"]} & base.keys()
-    assert len(moved) == 23 and min(moved) >= 232
+    Y, Z, plan, normals, _, active, index, *_ = double_pass.build()
+    for name, gained, tips, count in ROWS:
+        data = json.loads((here / name).read_text())
+        base = index
+        Y, Z, plan, normals, active, index, depth = append_rows(
+            Y, plan, active, base, data, distance_scale=10**16
+        )
+        assert mix.complete(index) == mix.complete(base) | gained and depth == 13
+        assert index.keys() - base.keys() == tips
+        moved = {v for v, _ in data["order"]} & base.keys()
+        assert len(moved) == count and min(moved) >= 232
+    after = mix.complete(index)
     T = [[index[v] for v in t] for t in triangles if set(t) <= index.keys()]
-    assert len(T) == 2220 and len(index) == 1615
+    assert len(after) == 379 and len(T) == 2228 and len(index) == 1619
     nine = read("nine")
     with ProcessPoolExecutor(max_workers=3) as pool:
         paths = list(
@@ -77,7 +83,7 @@ def main():
         )
     assert len(paths) == 9
     check_tubes(paths, T, radius_limit=R // 100, individual=True)
-    print("R247 and R403 closed.", len(after), "stars,", len(index), "vertices,", len(T), "faces.")
+    print("R247, R403, R561 and R562 closed.", len(after), "stars,", len(index), "vertices,", len(T), "faces.")
     print("Still open:", sorted(set(range(232, 617)) - after))
     look(paths, index, T)
 

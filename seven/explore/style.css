@@ -264,3 +264,7 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 #cornerTrace button:disabled{opacity:.45}
 @media(min-width:941px) and (max-width:1320px){.choice{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}.choice #four-tips{grid-column:span 2}.choice button{font-size:.85rem}}
 @media(max-width:940px){.choice #four-tips{white-space:normal}}
+#cornerControls.sixTips .duoRow:first-child{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:940px){.choice{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:941px) and (max-width:1460px){.intro{flex-wrap:wrap}.choice{width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}.choice #four-tips{grid-column:span 1}.choice button{font-size:.85rem}}
+@media(min-width:1461px) and (max-width:2050px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{font-size:.85rem;padding-inline:3px}}

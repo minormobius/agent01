@@ -82,12 +82,38 @@ def deductions(paths, index, base):
     return waves
 
 
-def certify(paths, index, base, p373, p371, p369, stages, plan, Y):
+def certify(paths, index, base, p373, p371, p369, stages, plan, Y, second=None):
     def add_corner(groups, previous):
         assert previous == base
+        edits = {2: [CORNER]}
+        if second:
+            edits[15] = [second]
         owner, first = prior.add_levels(
-            groups, base, index, paths, {2: [CORNER]}, marked=[(row, B) for row in Y]
+            groups, base, index, paths, edits, marked=[(row, B) for row in Y]
         )
+        if second:
+            bank = groups[15]
+            full = bank["variants"].pop()
+            for omit in [{1481, 1483}, {1483}, {1481}, set()]:
+                bank["variants"].append(
+                    {k: v for k, v in full.items() if k not in omit}
+                )
+            assert bank["variants"][3].keys() == bank["variants"][4].keys()
+            assert (bank["variants"][3][561], bank["variants"][4][561]) == (
+                base[561],
+                index[561],
+            )
+            bank["gains"] = [
+                sorted(mix.complete(first | v) - mix.complete(first))
+                for v in bank["variants"]
+            ]
+            assert bank["gains"][3:] == [
+                [344, 560],
+                [344, 560],
+                [344, 560, 561],
+                [344, 560, 562],
+                [344, 560, 561, 562],
+            ]
         group = groups[2]
         assert group["gains"] == [[], [404], [247, 403, 404]]
         # From the full corner remove either tip or both. These private
@@ -126,7 +152,12 @@ def certify(paths, index, base, p373, p371, p369, stages, plan, Y):
         paths, base, p373, p371, p369, stages, plan, Y, extension=add_corner
     )
     counts = doc["counts"]
-    assert max(counts) == 377 and counts[377] == 1 and sum(counts.values()) == 488816640
+    if not second:
+        assert (
+            max(counts) == 377
+            and counts[377] == 1
+            and sum(counts.values()) == 488816640
+        )
     for a, b, k in product(range(3, 6), range(1, 4), range(1, 6)):
         levels = [len(g["variants"]) - 1 for g in doc["groups"]]
         levels[8], levels[3], levels[16], levels[2] = a, 2 if b == 1 else 3, b, k
@@ -158,6 +189,7 @@ def bounds(paths, base, p373, p371, p369, stages):
     print(
         "All choices require eight changes plus one per open R450, R467, R468 and R560."
     )
+    return g, region, off
 
 
 def main():
