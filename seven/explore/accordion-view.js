@@ -1,4 +1,4 @@
-import {accordion,crossingExample,add,sub,dot,mul,cross,unit} from './accordion.js'
+import {accordion,crossingExample,releaseExample,add,sub,dot,mul,cross,unit} from './accordion.js'
 import {regrow} from './rings.js'
 import {patternScene} from './paths.js'
 
@@ -118,7 +118,22 @@ function showPiercing(){
  el('slice').style.left=(t*100)+'%'
  el('where').textContent=(t*100).toFixed(2)+'% along the edge from R'+edge[0]
 }
+let drop=348,variant,exchange
+function showRelease(){
+ if(!exchange)return
+ const {face,edge,weights,gaps,t,sign}=releaseExample(variant,exchange[time],drop)
+ setOn('drop',drop)
+ el('retain').textContent=(385-gaps.length)+' / 385'
+ el('gaps').textContent=gaps.map(i=>'R'+i).join(', ')
+ el('dropA').textContent='R'+face[0]
+ el('dropB').textContent='R'+face[1]
+ el('removed').setAttribute('cx',60+200*weights[1]+100*weights[2])
+ el('removed').setAttribute('cy',202-100*Math.sqrt(3)*weights[2])
+ el('dropEdge').textContent='R'+edge[0]+' to R'+edge[1]+' · '+(t*100).toFixed(2)+'% along'
+ el('branch').textContent=sign>0?'Positive':'Negative'
+}
 function update(){
+ showRelease()
  if(!poses)return
  const exp=steps[root]
  fold=accordion(sheet,poses[time],root,2**(-exp),site)
@@ -149,10 +164,13 @@ function stop(){
  el('play').textContent='Play'
 }
 function choosePath(){
- poses=regrow(patternScene(pattern,+el('path').value),rim,sheet).P
+ const scene=patternScene(pattern,+el('path').value)
+ poses=regrow(scene,rim,sheet).P
+ exchange=regrow(scene,rim,variant).P
  update()
 }
 function start(){
+ buttons('drop',(b,k)=>b.onclick=()=>{drop=k;showRelease()})
  buttons('side',(b,k)=>b.onclick=()=>{side=k;showPiercing()})
  el('turn').oninput=showPiercing
  buttons('root',(b,k)=>b.onclick=()=>{root=k;site=0;reset();update()})
@@ -203,6 +221,6 @@ function start(){
  reset()
  choosePath()
 }
-Promise.all(['patterns','rim','frontier-fit'].map(name=>fetch(name+'.json').then(r=>r.json())))
- .then(data=>{[pattern,rim,sheet]=data;start()})
+Promise.all(['patterns','rim','frontier-fit','open567-fit'].map(name=>fetch(name+'.json').then(r=>r.json())))
+ .then(data=>{[pattern,rim,sheet,variant]=data;start()})
  .catch(()=>{el('viewLabel').textContent='Sheet unavailable. Reload to retry.'})

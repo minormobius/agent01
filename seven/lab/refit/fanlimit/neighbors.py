@@ -1,7 +1,7 @@
 """No joint R1494 and R921 completion in the 40-site neighborhood.
 
 Run with standard Python 3.11+ and assertions enabled. With --paths, also
-reconstruct all nine continuous paths and check their inclusion. See NEIGHBORS.md.
+reconstruct all nine paths, check inclusion and test the other two fits. See NEIGHBORS.md.
 """
 
 import argparse
@@ -393,6 +393,325 @@ def inclusion(paths, index):
     print("All nine paths and 0 < t <= 1 covered. Support padding 1/20000.", flush=True)
 
 
+# A different local obstruction for the R567-open fit. Only the star
+# at C is required, without any placement on the far side of B.
+EAST = [
+    (2422, 3924, 27, 28, 48),
+    (921, 3924, 223, 366, 596),
+    (921, 3924, 28, 48, 83),
+    (921, 2422, 212, 347, 566),
+    (1495, 2423, 223, 366, 596),
+    (921, 2423, 223, 366, 596),
+    (1495, 2423, 223, 224, 366),
+    (921, 2422, 128, 347, 565),
+    (921, 2423, 81, 135, 223),
+    (1495, 2423, 81, 223, 224),
+    (2423, 3924, 81, 135, 223),
+    (921, 3924, 128, 212, 347),
+    (1495, 2423, 566, 1493, 1494),
+    (921, 2422, 13, 47, 80),
+    (921, 2423, 27, 28, 48),
+    (1495, 2423, 27, 28, 48),
+    (921, 2423, 28, 48, 83),
+    (921, 2423, 212, 566, 567),
+    (1494, 2422, 132, 219, 358),
+    (1494, 2422, 47, 80, 134),
+    (921, 2422, 13, 46, 80),
+    (1494, 2422, 46, 80, 133),
+    (1494, 2422, 46, 133, 219),
+    (1494, 2422, 219, 584, 585),
+    (2422, 3924, 223, 366, 596),
+    (2422, 3924, 212, 348, 567),
+    (2423, 3924, 132, 219, 358),
+    (1494, 2422, 81, 135, 223),
+    (1494, 2422, 567, 921, 1495),
+    (921, 3924, 128, 347, 565),
+    (2422, 3924, 128, 347, 565),
+    (2422, 3924, 46, 80, 133),
+    (921, 2423, 128, 346, 565),
+]
+
+
+def other_fits(paths, maps):
+    import last_gap as lg
+
+    by_root = {row[0]: row for row in maps}
+    assert set(by_root) == {566, 567}
+    _, tip, _, _, eps, _ = by_root[566]
+    # check_exchange has already excluded both unit roots at B.
+    assert tip == B and eps == 200 and lg.links[B] == {O, A, C}
+    print(
+        "R566 open. A completed R1494 would require both BA and BC as well as BO.",
+        flush=True,
+    )
+    _, missing, index, *_ = by_root[567]
+    assert missing == 1496
+    support = {i for row in EAST for i in row if i not in (S, L, K)} | {O, B, C, J, E}
+    assert support <= index.keys() and {S, L, K}.isdisjoint(index)
+    base = lg.enclose(paths, index, support, 1000)
+    faces = {tuple(sorted(f)) for f in prev.disk(7)[1] if set(f) <= support | {S, L, K}}
+    assert {f for f in faces if C in f} == {
+        tuple(sorted((C, i, j)))
+        for i, j in zip((O, B, S, K, L, J, E), (B, S, K, L, J, E, O), strict=True)
+    }
+    check_witnesses(EAST, faces)
+    stats = exclude_c(base, EAST)
+    print(
+        "R567 open. R921 excluded with 0.001 padding on",
+        len(support),
+        "sites.",
+        dict(stats),
+        flush=True,
+    )
+    releases(paths, index)
+    alternatives(paths, index, support)
+
+
+def exclude_c(base, rows, *, clearance=False):
+    """Cover both full turns, including the two possible positions of K."""
+
+    def blocked(z):
+        if any(cuts(z, w) for w in rows if K in w):
+            return True
+        if clearance:
+            # The two faces in each test have only C in common.
+            for a, b in ((L, K), (S, K)):
+                for i, j in ((E, O), (E, J), (B, O)):
+                    r = signs(z[C], [z[t] for t in (a, b, i, j)])
+                    if r == [1] * 4 or r == [-1] * 4:
+                        return True
+        return False
+
+    def too_close(x, y):
+        return length(sub(x[0], y[0])) + x[1] + y[1] < ac.GAP
+
+    left = ac.hinge_cover(base, B, C, O)
+    right = ac.hinge_cover(base, C, J, E)
+    stats = Counter()
+
+    def visit(a, d, depth=0):
+        aa, x = left(a)
+        dd, y = right(d)
+        z = base | {S: x, L: y}
+        if clearance and (too_close(x, z[O]) or too_close(y, z[E])):
+            stats["gap"] += 1
+            return
+        if any(cuts(z, w) for w in rows if K not in w):
+            stats["piercing"] += 1
+            return
+        try:
+            roots = ac.third_balls(z[C], dd, aa)
+        except AssertionError:
+            roots = ()
+        if roots is None:
+            stats["no root"] += 1
+            return
+        if clearance and roots and depth >= 14:
+            try:
+                roots = [ac.root(z[C], y, x, sign) for sign in (1, -1)]
+            except AssertionError:
+                # Fall back to the two original enclosures.
+                pass
+        if roots and all(blocked(z | {K: p}) for p in roots):
+            stats["both roots"] += 1
+            return
+        assert depth < 36, (a, d)
+        if depth % 2:
+            for child in halves(d):
+                visit(a, child, depth + 1)
+        else:
+            for child in halves(a):
+                visit(child, d, depth + 1)
+
+    for a in arcs:
+        for d in arcs:
+            visit(a, d)
+    return stats
+
+
+# Deleted site, two signed half tangents in millionths, root sign,
+# missing fifth-ring stars and an edge of the removed star piercing a new face.
+RELEASES = [
+    (219, 15512161, 17307, -1, {358, 359, 567, 584, 585}, (219, 584, C, B, S)),
+    (223, -1054830, 4739, 1, {365, 366, 567, 595, 596}, (223, 596, C, B, S)),
+    (348, -1336168, 3168, -1, {348, 567, 568}, (213, 348, C, S, K)),
+    (596, -1336168, 3168, 1, {366, 567, 595, 596}, (223, 596, C, S, K)),
+]
+
+
+def releases(paths, index):
+    """Restore C on the induced subcomplex, including any free edges."""
+    get = ac.balls(paths, index)
+    tri = {tuple(sorted(f)) for f in prev.disk(7)[1]}
+    edges = {e for f in tri for e in combinations(f, 2)}
+    old = {f for f in tri if set(f) <= index.keys()}
+    old_edges = {e for f in old for e in combinations(f, 2)}
+    assert old_edges == {e for e in edges if set(e) <= index.keys()}
+    z = {i: get(i, 0, 1) for i in index}
+    assert len(old) == 2238 and D % 10**6 == 0
+    for drop, m, n, sign, gaps, w in RELEASES:
+        z[S] = ac.twist(z[B], z[C], z[O], (m * D // 10**6, 0), ONE)[0]
+        z[L] = ac.twist(z[C], z[J], z[E], (n * D // 10**6, 0), ONE)[0]
+        z[K] = ac.root(z[C], z[L], z[S], sign)
+        present = index.keys() - {drop} | {S, K, L}
+        fs = {f for f in tri if set(f) <= present}
+        new = fs - old
+        bare = {e for e in edges if set(e) <= present} - {
+            e for f in fs for e in combinations(f, 2)
+        }
+        assert bare <= old_edges and set().union(*fs, *bare) == present
+        assert len(present) == 1626 and len(fs) == 2235
+        assert new == {(C, B, S), (C, J, L), (C, S, K), (C, L, K)}
+        degrees = Counter(i for f in fs for i in f)
+        assert (
+            degrees[C] == 7 and {i for i in range(232, 617) if degrees[i] != 7} == gaps
+        )
+        assert w[:2] in old_edges and drop in w[:2] and w[2:] in new and cuts(z, w)
+        # Old pairs were checked on the uncut sheet by check_exchange.
+        for f in new:
+            for g in (fs | bare) - {f}:
+                for x, y, hit in ac.split(f, g, {}):
+                    assert not hit
+                    width = ac.GAP + max(z[i][1] for i in x) + max(z[i][1] for i in y)
+                    assert ac.separated(
+                        [z[i][0] for i in x], [z[i][0] for i in y], width
+                    ), (drop, x, y)
+        print(
+            f"Remove R{drop}. R921 complete, {385 - len(gaps)} fifth-ring stars, clearance > 0.002.",
+            flush=True,
+        )
+
+
+# Additional edge-triangle witnesses used after deleting a support site.
+EXTRA = [
+    (46, 80, 921, 1494, 2422),
+    (46, 219, 921, 1494, 2422),
+    (47, 80, 921, 1494, 2422),
+    (80, 133, 921, 1494, 2422),
+    (132, 219, 921, 1494, 2422),
+    (219, 584, 921, 1494, 2422),
+    (223, 596, 921, 1495, 2423),
+    (346, 918, 921, 2423, 3924),
+    (566, 1494, 921, 1495, 2423),
+    (918, 1490, 921, 2423, 3924),
+    (919, 1491, 921, 2423, 3924),
+    (921, 2422, 46, 132, 219),
+    (921, 2422, 128, 212, 347),
+    (921, 2422, 214, 350, 571),
+    (921, 2422, 347, 565, 919),
+    (921, 2422, 347, 566, 920),
+    (921, 2422, 566, 920, 1493),
+    (921, 2423, 13, 47, 80),
+    (921, 2423, 212, 347, 566),
+    (921, 3924, 28, 49, 84),
+    (921, 3924, 212, 347, 566),
+    (921, 3924, 212, 566, 567),
+    (1494, 2422, 80, 220, 221),
+    (1494, 2422, 81, 223, 224),
+    (1494, 2422, 133, 219, 359),
+    (1494, 2422, 212, 347, 566),
+    (1494, 2422, 223, 366, 596),
+    (1494, 2422, 921, 1495, 2423),
+    (1495, 2423, 212, 566, 567),
+    (1495, 2423, 223, 595, 596),
+    (1495, 2423, 596, 969, 1572),
+    (1495, 2423, 921, 1494, 2422),
+    (2422, 3924, 13, 47, 80),
+    (2422, 3924, 45, 130, 214),
+    (2422, 3924, 46, 132, 219),
+    (2422, 3924, 81, 135, 223),
+    (2422, 3924, 129, 214, 350),
+    (2422, 3924, 213, 348, 568),
+    (2422, 3924, 223, 224, 366),
+    (2422, 3924, 223, 595, 596),
+    (2422, 3924, 566, 1493, 1494),
+    (2423, 3924, 28, 48, 83),
+    (2423, 3924, 212, 347, 566),
+    (2423, 3924, 213, 348, 568),
+    (2423, 3924, 219, 584, 585),
+    (2423, 3924, 223, 595, 596),
+]
+
+
+def alternatives(paths, index, support):
+    """Exhaust the other deletions. Test R1496 together with the new star."""
+    import last_gap as lg
+
+    tri = {tuple(sorted(f)) for f in prev.disk(7)[1]}
+    full = lg.enclose(paths, index, set(index), 0)
+    required = {B, C, J, O, E}
+    assert required == {i for f in tri if C in f for i in f} - {S, L, K}
+    todo = support - required - {row[0] for row in RELEASES} - {347}
+    assert len(todo) == 23 and len(support) == 33
+    # Any single deletion outside support preserves the entire obstruction.
+    # Removing R347 would leave only 381 complete fifth-ring stars.
+    remaining = index.keys() - {347} | {S, L, K}
+    degree = Counter(i for f in tri if set(f) <= remaining for i in f)
+    assert {i for i in range(232, 617) if degree[i] != 7} == {347, 565, 566, 567}
+    total = Counter()
+    for drop in sorted(todo):
+        base = {i: p for i, p in full.items() if i != drop}
+        faces = {f for f in tri if set(f) <= base.keys() | {S, L, K}}
+        edges = {e for f in faces for e in combinations(f, 2)}
+        rows = [w for w in EAST + EXTRA if w[:2] in edges and w[2:] in faces]
+        check_witnesses(rows, faces)
+        total.update(exclude_c(base, rows))
+    print("Excluded", len(todo), "other deletions.", dict(total), flush=True)
+
+    # Fixing any four neighbors already fixes the site by trilateration.
+    for drop in {347} | {row[0] for row in RELEASES}:
+        adj = ac.links[drop] & index.keys()
+        assert len(adj) == 7
+        for four in combinations(sorted(adj), 4):
+            assert orientation(*(full[i] for i in four)) in (-1, 1)
+
+    # Only R348 removes an old triangle needed for the earlier exclusions
+    # at R1496. On that sheet only the positive root needs a new test.
+    v = 1496
+    assert ac.links[v] == {E, 922, J}
+    first = (922, v, 212, 213, 348)
+    second = (E, v, 346, 918, 1489)
+    for sign, w in [(1, first), (-1, second)]:
+        pos = ac.root(full[E], full[922], full[J], sign)
+        assert cuts(full | {v: pos}, w)
+    for drop in (219, 223, 347, 348, 596):
+        sites = index.keys() - {drop} | {v}
+        assert ac.links[v] <= sites
+        faces = {f for f in tri if set(f) <= sites}
+        check_witnesses([second] if drop == 348 else [first, second], faces)
+    base = full.copy()
+    del base[348]
+    base[v] = ac.root(base[E], base[922], base[J], 1)
+    faces = {f for f in tri if set(f) <= base.keys() | {S, L, K}}
+    rows = [w for w in EAST if 348 not in w] + [(C, S, E, 922, v)]
+    check_witnesses(rows, faces)
+    print("R348 removed with R1496 present.", dict(exclude_c(base, rows)), flush=True)
+
+    # R347 is the only case requiring a clearance assumption in this cover.
+    del full[347]
+    faces = {f for f in tri if set(f) <= full.keys() | {S, L, K}}
+    assert sum(C in f for f in faces) == 7
+    edges = {e for f in faces for e in combinations(f, 2)}
+    rows = [w for w in EAST + EXTRA if w[:2] in edges and w[2:] in faces]
+    rows.extend(
+        [
+            (L, K, 565, 919, 1491),
+            (O, B, C, S, K),
+            (212, O, C, S, K),
+            (L, K, O, A, B),
+            (C, K, O, A, B),
+            (L, K, O, C, B),
+            (C, K, O, H, A),
+        ]
+    )
+    check_witnesses(rows, faces)
+    print(
+        "R347 excluded at clearance 0.002.",
+        dict(exclude_c(full, rows, clearance=True)),
+        flush=True,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -409,9 +728,13 @@ def main():
     print("Final geometric tests", dict(local_geometry()), flush=True)
     print("The two neighboring stars cannot coexist in this neighborhood.", flush=True)
     if args.paths:
-        paths, index = ac.replay()
+        paths, index, maps = ac.replay(exchanges=True)
         ac.verify_folds(paths, index)
         inclusion(paths, index)
+        other_fits(paths, maps)
+        print(
+            "All three fits exclude the joint R1494 and R921 completion on all nine paths."
+        )
 
 
 if __name__ == "__main__":

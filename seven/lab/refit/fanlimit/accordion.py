@@ -778,13 +778,17 @@ def verify_folds(paths, index):
     print("The two patches are separated by more than one edge along x.")
 
 
-def replay():
+def replay(*, exchanges=False):
     from concurrent.futures import ProcessPoolExecutor
 
     import last_gap
 
     assert last_gap.ERROR * D <= PADS * R and D % 100000 == 0
     Y, Z, plan, normals, T, active, index = last_gap.build()
+    if exchanges:
+        Y, Z, plan, normals, active, maps = last_gap.variants(
+            Y, Z, plan, normals, active, index
+        )
     nine = last_gap.read("nine")
     with ProcessPoolExecutor(3) as pool:
         paths = list(
@@ -795,6 +799,10 @@ def replay():
         )
     assert len(paths) == 9
     last_gap.check_tubes(paths, T, radius_limit=R // 100, individual=True)
+    if exchanges:
+        for row in maps:
+            last_gap.check_exchange(paths, *row)
+        return paths, index, maps
     return paths, index
 
 

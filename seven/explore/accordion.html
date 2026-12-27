@@ -101,7 +101,51 @@
    </div>
   </div>
   <p>Each end can turn through one of two arcs. When both ends use the same arc, the joining edge falls short. When they use different arcs, two faces intersect. The example shows one of those crossings.</p>
-  <a class="source" href="https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/lab/refit/fanlimit/NEIGHBORS.md">Read the obstruction proof and checker</a>
+  <div class="otherFits">
+   <h3>One pair, three different obstructions</h3>
+   <p>Each of the three fits completes 384 stars. On all nine paths of each fit, the same two neighbors cannot both close.</p>
+   <dl>
+    <dt>R565 open</dt><dd>Each neighbor can close separately after tightening. Together they force a short edge or a crossing.</dd>
+    <dt>R566 open</dt><dd>R1494 is missing. Both possible placements send an edge through an old triangle.</dd>
+    <dt>R567 open</dt><dd>R921 alone is blocked. The checker covers both free angles in 940 regions, even allowing 0.001 of an edge in movement at each of 33 old vertices.</dd>
+   </dl>
+  </div>
+  <div class="otherFits" id="releases">
+   <h3>Opening a way through R921</h3>
+   <p>On the R567-open sheet, remove one vertex and its seven faces. Exactly four choices let four new triangles finish R921 with clearance above 0.002. Each works on all nine paths.</p>
+   <div class="example">
+    <div class="diagram">
+     <svg viewBox="0 0 320 235" role="img" aria-label="One new face at R921. The orange dot shows where a removed edge would pierce it.">
+      <rect width="320" height="235" fill="url(#crossgrid)"/>
+      <path d="M60 202 L260 202 L160 28.795 Z" fill="#2a757d" stroke="#89dacd" stroke-width="1.5"/>
+      <path d="M60 202 L210 115.4 M260 202 L110 115.4 M160 28.795 V202" fill="none" stroke="#acd9d9" stroke-dasharray="3 5" opacity=".45"/>
+      <g fill="#ecf7fb" text-anchor="middle" font-size="13" font-weight="600">
+       <text id="dropA" x="60" y="222"></text><text id="dropB" x="260" y="222"></text><text x="160" y="19">R921</text>
+      </g>
+      <circle id="removed" r="5.2" stroke="white" stroke-width="1.7" fill="#fa772a"/>
+     </svg>
+     <div id="dropEdge"></div>
+    </div>
+    <div class="try">
+     <h3>Remove one vertex</h3>
+     <div class="seg" role="group" aria-label="Choose an old vertex to remove">
+      <button data-drop="348" aria-pressed="true">R348</button>
+      <button data-drop="596" aria-pressed="false">R596</button>
+      <button data-drop="219" aria-pressed="false">R219</button>
+      <button data-drop="223" aria-pressed="false">R223</button>
+     </div>
+     <div class="releaseStats" aria-live="polite">
+      <div class="row">Fifth-ring stars <strong id="retain"></strong></div>
+      <div class="row">R3924 root <strong id="branch"></strong></div>
+      <div>Missing stars <strong id="gaps"></strong></div>
+     </div>
+     <p>The orange dot shows where the old edge would pierce this new face if we put the vertex back. The sample follows the path and position above.</p>
+    </div>
+   </div>
+   <p><b>R348 keeps the most stars possible with one removal.</b> Only R348, R567 and R568 are missing. Compare R596. It uses the same angles and switches which side of the plane holds R3924.</p>
+   <p>Putting the missing tip R1496 in as well is impossible with just one removal. If rings one through four stay fixed, putting R348 back at a new position requires moving <b>at least ten old vertices</b>. They include R348, R567, R568, R922 and R1497. All 30 ways to try with nine fail. In 18, R348 has no real position. In 12, neither position gives a unit edge to R567.</p>
+  </div>
+  <a class="source" href="https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/lab/refit/fanlimit/NEIGHBORS.md">Read the proof for all three fits</a>
  </section>
  <section class="result context">
   <p class="eyebrow">Construction notes</p>

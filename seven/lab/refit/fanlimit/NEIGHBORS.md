@@ -8,7 +8,11 @@ Seven around in three dimensions · 27 December 2026 · Computer-assisted proof 
 
 At R566 scales at most 1/16, each star separately has an explicit embedded completion. This is therefore a compatibility obstruction. Even a search allowed to discard both earlier placements and choose all the new faces together cannot complete this pair on the given sheet.
 
-The result is local. It says nothing universal about all double folds, other disks or the existence of an infinite sheet in three dimensions.
+**Corollary for all three 384-star fits.** The same pair is impossible on the other two fits along their nine original paths. On the R566-open fit, R1494 itself is missing and cannot be inserted. On the R567-open fit, even R921 alone cannot be completed. [Proof for those two cases](#the-other-two-fits).
+
+**Construction.** On the R567-open fit, removing one old vertex unlocks R921. The unique best label for preserving fifth-ring stars is R348. It retains 382 of 385. [See the four new constructions](#four-explicit-extensions).
+
+These results concern three particular families. The existence of an infinite sheet in three dimensions remains open.
 
 ## The local statement
 
@@ -91,14 +95,90 @@ These are the signed affine minors in the order E,C,B,X,Y, with common positive 
 
 **The very small positive turn.** When 0 < m ≤ u, put λ = m/u. Then (Q−C)/u = α + λγ. For 0 ≤ λ ≤ 3/4 compare the rays (Q,R,C,O) and (Q,R,C,S). The first three signed minors are respectively positive and negative, so their common fourth minor forces a crossing. For 3/4 ≤ λ ≤ 1 all four signs of the first test are positive. The determinants containing Q and C are linear in their difference after subtracting columns, so checking the generators at the endpoints of each λ interval suffices. The remaining columns still range over their full boxes. This is the case that a fixed angular mesh can miss as u tends to zero.
 
+## The other two fits
+
+Keep the original positions of the two [exchange fits](README.md#one-branch-always-hits-the-star-of-r212), at any time on any of the nine paths. Only the first, R565-open family additionally uses the two tightening motions here.
+
+**R566 open.** B itself is missing. Giving it a complete star requires BA, BC and BO to be unit edges. The two possible solutions at A,C,O have already been excluded by the last-tip calculation in `last_gap.check_exchange`. On one branch BC pierces the old triangle (212,347,566). On the other it pierces (347,919,1492). These triangles are present on this fit and have no vertex in common with BC. The earlier checker allows a displacement of 0.0002 at each supporting site.
+
+**R567 open.** B is present. The missing label here is R1496, which the link at C does not need. Retain only the 33 old sites used by `other_fits` and permit an extra displacement of 0.001 at each site, subject to the unit constraints. Even with this freedom the star at C cannot be completed.
+
+To prove it, enclose those sites over the nine paths with `last_gap.enclose`. S must be on the circle about BC through O. L must be on the circle about CJ through E. Cover the product of their full circles using sixteen pairs of rational quadratic quadrants, alternating bisections between the two variables. For any surviving pair, K is a unit from C,L,S. Test both roots of this three-sphere problem. The 33 edge–triangle witnesses listed in `EAST` use only required faces and edges. The checker validates these incidences against the abstract disk and tests the strict minors on each box. Singular or unresolved boxes must be subdivided.
+
+| Exclusion on the R567-open disk | Terminal boxes |
+|---|---:|
+| Piercing before placing K | 706 |
+| Neither real root exists | 18 |
+| Piercings on both branches | 216 |
+| **Total** | **940** |
+
+This argument leaves R1496 entirely unplaced. The obstruction at R921 is independent of the missing-tip obstruction at R567.
+
+## How much has to come out to let R921 in?
+
+Fix the R567-open sheet at any time on any of its nine paths. A deletion takes out one old vertex and all incident edges and faces. Keep every surviving vertex in its old position, including any edges left without a triangle. Add the three missing neighbors of R921 and their induced faces. Require all seven triangles at R921.
+
+**One deletion is necessary and sufficient. The maximum number of complete fifth-ring stars after one deletion is 382, uniquely attained by removing R348.** Here uniqueness refers to the deleted label. The new placements need not be unique. A removal is an experiment on a punctured sheet. It does not solve the problem of putting that star back.
+
+### Four explicit extensions
+
+Take S = Rot(B,C,O,m/10⁶) and L = Rot(C,J,E,n/10⁶). Choose K at unit distance from C,L,S using the sign of its displacement along (L−C) × (S−C).
+
+| Remove | m | n | Sign | Complete on ring five | Missing on ring five |
+|---|---:|---:|:---:|---:|---|
+| R348 | −1336168 | 3168 | − | **382** | 348, 567, 568 |
+| R596 | −1336168 | 3168 | + | 381 | 366, 567, 595, 596 |
+| R219 | 15512161 | 17307 | − | 380 | 358, 359, 567, 584, 585 |
+| R223 | −1054830 | 4739 | + | 380 | 365, 366, 567, 595, 596 |
+
+R348 and R596 have exactly the same S and L. Reflecting K in the plane of C,L,S exchanges the two new fans. At the negative root the old edge R213–R348 pierces CSK. At the positive root R223–R596 pierces CSK. The checker also verifies an old piercing in each of the last two rows.
+
+The induced complex has 1,626 vertices and 2,235 triangles in each case. Seven old triangles leave and BCS, CSK, CKL and CLJ enter. Both rotation circles preserve the required unit edges. The root test verifies −1/2 < (L−C)·(S−C) < 1 over all nine paths, so the chosen root exists and varies continuously. The uncut replay already bounds the clearance of all retained old subfaces. For every pair involving a new triangle, split common vertices in all ways between the two simplices to obtain the maximal disjoint subfaces. Include old edges that have lost their last incident triangle. For each resulting pair the checker finds an integer direction in which the projected gap, divided by the length of the direction, exceeds 0.002 plus the largest position error on each side. This proves strict clearance above 0.002 throughout the motions.
+
+### Why no other removal can keep as many stars
+
+Of the 1,624 old labels, 1,591 lie outside the 33-site obstruction and leave it intact. Five labels within it are required by the link itself, namely O,B,C,J,E. Deleting any of those precludes the required star. This leaves 28 labels. The table settles four. Removing R347 already loses R347, R565 and R566 in addition to the missing R567. So even if this removal succeeded it could retain at most 381 fifth-ring stars.
+
+For each of the other 23 labels, discard every witness that uses a missing edge or face. Add witnesses from `EXTRA` only when both the edge and triangle survive. Repeat the full two-circle proof, this time on the original paths with no extra displacement. The 23 covers total 10,396 terminal boxes, with 8,437 direct piercings, 204 root exclusions and 1,755 cases of piercing on both branches. None of these deletions can work, even with arbitrarily small clearance.
+
+**At clearance 0.002 these four are the entire list.** To settle R347 at this clearance, run one more cover. In addition to the piercing tests, compare each of the sectors CKL and CSK at C with each of CEO, CBO and CEJ using the four strict signs above. For small boxes the checker can sharpen the two roots with the three unit equations as in the [fold proof](ACCORDION.md). A failed refinement simply leaves the original bounds in use. Finally, an upper distance below 0.002 between S and O, or L and E, excludes that box at the stated clearance. The 4,791 leaves consist of 2,156 direct piercings, 26 root exclusions, 2,558 double-branch exclusions and 51 distance exclusions. This last calculation leaves open what R347 can do at smaller clearances.
+
+### The missing tip still matters
+
+**No single deletion permits both a full R921 and insertion of R1496**, even without a clearance threshold. Require the surviving induced faces through the new tip. Only R219, R223, R347, R348 and R596 need consideration by the preceding clearance-independent tests. Each keeps R567, R922 and R1495. Their three distances determine the two candidates for R1496.
+
+For the negative root in that order, the edge R567–R1496 pierces the triangle (346,918,1489). For the positive root, R922–R1496 pierces (212,213,348). The only exception is the deletion of R348, which removes this second triangle. Put the positive root in place there. In the R921 cover, drop the old witnesses using R348 and add the test of CS against (567,922,1496). This closes the remaining case in 369 boxes, with 329 direct piercings, 13 root exclusions and 27 exclusions on both branches. In particular, changing the new angles alone cannot make these two additions coexist.
+
+There is also a constraint on repairing a hole. At each of these five candidate sites, every four of the seven old neighbors are affinely independent throughout the paths. The checker tests all 35 determinants per site. Distances to four such centers fix a point uniquely by subtracting the squared distance equations. So to change R348 itself while restoring all its incident edges, **at least four of its seven neighbors must move too**. The neighbors are R212, R213, R567, R568, R922, R923 and R1497. Keeping rings one through four fixed leaves only five neighbors available to supply the four changes.
+
+### A refit with the first four rings fixed needs at least ten changes
+
+Fix the center and rings one through four at any pose of the R567-open fit. Restore all old edges and faces. If R348 changes position, **at least ten of the 1,624 old vertices must change**, including R348, R567, R568, R922 and R1497. This is a necessary condition. The proof does not assume that ten changes suffice or that every possible construction must move R348.
+
+R212 and R213 stay fixed. If a third neighbor i of R348 also stays fixed, the only possible new position of R348 is its reflection across the plane through R212, R213 and i. Indeed the three sphere equations fix the orthogonal projection onto that plane and the absolute height above it. The checker verifies that the plane normal has strictly positive squared length, then uses the reflection formula over the enclosures of all nine paths.
+
+| Third neighbor kept fixed | Edge after reflection | Fixed triangle pierced |
+|---|---|---|
+| R567, R568 or R1497 | R212–R348 | (28,83,84) |
+| R922 | R348–R922 | (77,212,213) |
+
+Thus all four labels in the first column must move. R567 has six old neighbors and R568 has seven. Every four within either neighbor set are affinely independent throughout the paths. At least three neighbors of R567 and four of R568 must therefore change. These sets meet only at R348, so at least 3 + 4 − 1 = 6 vertices change in their union. R567, R568 and R1497 are outside this union and all three must change. This gives nine.
+
+Suppose exactly nine vertices change. R348 and R922 already account for two changes among the neighbors of R567. The third must be one of R566, R921 and R1495. R348 accounts for one change among the neighbors of R568. The other three must come from R569, R923, R924, R1498 and R1499. With the inner vertices held fixed, there are only 3 × 10 = **30 possible sets of nine** left by this counting argument. None of these sets works.
+
+With exactly nine changes, R568 has three fixed neighbors, R213 and two of the five candidates. Since R568 changes, it must reflect through their plane. Likewise R567 must reflect through the plane of R212 and the two fixed labels from its three candidates. These normals are nonzero by the same independence tests. This determines both new positions without fitting any free angles.
+
+Now R348 must be at unit distance from R213, R212 and the reflected R568. The first center has unit distance to each of the other two. Use the same three-sphere bounds as before. In six of the ten choices on the R568 side there is no real root, eliminating **18 sets** regardless of what happens at R567. In the remaining **12 sets**, neither branch puts R348 at unit distance from the reflected R567. For each branch the entire distance enclosure is strictly above or strictly below one. The 30 cases exhaust equality, proving the bound of ten.
+
 ## Replay and scope
 
 Run with Python 3.11 or later and assertions enabled from the root of the review branch. No third-party libraries are used.
 
     python3 -S seven/lab/refit/fanlimit/neighbors.py
     python3 -S seven/lab/refit/fanlimit/neighbors.py --paths
+    python3 -S seven/lab/refit/fanlimit/refit348.py
 
-The first command checks the local theorem. The second also replays the original disk proof, the two separate continuations and the inclusion of all nine paths. The viewer uses floating-point samples solely to illustrate the mechanism.
+The first command checks the local theorem. The second also reconstructs the three disks and their continuous lifts. It checks the inclusion, both separate continuations, both exchange fits and the single-vertex classification. The third checks the [ten-change bound](refit348.py) independently of the angle covers. The viewer uses floating-point samples solely to illustrate the mechanism.
 
 | Test | Terminal exclusions |
 |---|---:|

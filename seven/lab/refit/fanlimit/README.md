@@ -4,7 +4,7 @@ Seven around in three dimensions · Research note for independent review · 27 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
-**[Two neighboring stars cannot close together](NEIGHBORS.md).** The R565-open sheet cannot extend through both R1494 and R921 on any of the nine paths, even if all six new labels are chosen together. The calculation only needs 40 old positions and bounds on two hinges. [Examine the crossing](https://proofs.mino.mobi/seven/explore/accordion.html#neighbors).
+**[Two neighboring stars cannot close together](NEIGHBORS.md).** The R565-open sheet cannot extend through both R1494 and R921 on any of the nine paths, even if all six new labels are chosen together. The calculation only needs 40 old positions and bounds on two hinges. The same pair fails on the two exchange fits for different reasons. On the R567-open fit, deleting R348 allows R921 to close while retaining 382 fifth-ring stars, the most possible with one deletion. Moving R348 with all the old faces restored and the first four rings fixed requires at least ten changes. [Examine the crossing](https://proofs.mino.mobi/seven/explore/accordion.html#neighbors).
 
 **[Two shrinking double folds](ACCORDION.md).** R534 and R566 can tighten independently toward zero. Two continuations into ring seven work at arbitrarily small scales. The R1494 continuation blocks R921 with its positions fixed. [Try the construction](https://proofs.mino.mobi/seven/explore/accordion.html).
 
