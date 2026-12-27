@@ -1,0 +1,52 @@
+$ python seven/lab/corner_pool.py 0.25 0.001 2 30 48 315 seven/lab/sheets/corner_box.rule corner12 none
+round 2: 1733 boxes in the list (eb90a95f94d06e7f), 36 here; code e6fbd2f4229dd2c1 rule b038cac2cce5e51a
+18555 angles, 18555 rectangles, 1511 corners (102 relations, 8058 folds known to 1e-3), 0 bad
+GEOMETRY OK
+672000 ranges, 7838029 points: 0 bad; least room of the direct bound 1.02e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+SOUND 660 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 351 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.175 0.505 0.756 1.293
+SOUND 16 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 0 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.001 0.002 0.006 0.015
+OPEN 0.60369571754358597 value -6.5446 0.9990234375 1 0.50000000000088618 0.50000000000098455 0.99999999989995558 0.99999999990001243 0.4999877487823251 0.49998774878241831 0.10511640147217183 0.11505820073608591 0.91164670510605217 0.91472486044734436 0.49031194643043696 0.5
+OPEN 0.60369571754358597 value -6.5446 0.9990234375 1 0.50000000000039391 0.50000000000049238 0.99999999989995558 0.99999999990001243 0.49998774878167274 0.49998774878176588 0.10511640147217183 0.11505820073608591 0.91164670510605217 0.91472486044734436 0.49031194643043696 0.5
+  slice 20, 15 of 36, finished 8, visits 25445, open 2, 130s
+  slice 20, 30 of 36, finished 17, visits 47727, open 2, 260s
+  slice 40, 3 of 12, finished 22, visits 80731, open 2, 420s
+  slice 40, 7 of 12, finished 23, visits 103716, open 2, 549s
+  slice 40, 10 of 12, finished 23, visits 118593, open 2, 669s
+  slice 80, 1 of 10, finished 24, visits 153504, open 2, 812s
+  slice 80, 4 of 10, finished 25, visits 186170, open 2, 992s
+  slice 80, 6 of 10, finished 26, visits 211409, open 2, 1132s
+  slice 80, 8 of 10, finished 26, visits 216892, open 2, 1292s
+  slice 80, 10 of 10, finished 26, visits 271077, open 2, 1452s
+  slice 160, 1 of 8, finished 26, visits 293622, open 2, 1612s
+  slice 160, 2 of 8, finished 26, visits 317672, open 2, 1772s
+  slice 160, 3 of 8, finished 26, visits 350889, open 2, 1932s
+  slice 160, 4 of 8, finished 26, visits 384404, open 2, 2092s
+  slice 160, 5 of 8, finished 26, visits 386175, open 2, 2252s
+  slice 160, 6 of 8, finished 26, visits 395119, open 2, 2412s
+  slice 160, 7 of 8, finished 26, visits 407601, open 2, 2572s
+  slice 160, 8 of 8, finished 26, visits 479093, open 2, 2732s
+  slice 320, 1 of 8, finished 26, visits 524198, open 2, 3052s
+  slice 320, 2 of 8, finished 26, visits 572291, open 2, 3372s
+  slice 320, 3 of 8, finished 26, visits 639136, open 2, 3692s
+  slice 320, 4 of 8, finished 26, visits 709425, open 2, 4012s
+  slice 320, 5 of 8, finished 26, visits 712925, open 2, 4333s
+  slice 320, 6 of 8, finished 26, visits 730805, open 2, 4653s
+  slice 320, 7 of 8, finished 26, visits 775430, open 2, 4973s
+  slice 320, 8 of 8, finished 26, visits 917651, open 2, 5293s
+  slice 640, 1 of 8, finished 26, visits 1007528, open 2, 5933s
+  slice 640, 2 of 8, finished 27, visits 1045360, open 2, 6184s
+  slice 640, 3 of 8, finished 28, visits 1178381, open 2, 6822s
+  slice 640, 4 of 8, finished 28, visits 1310963, open 2, 7462s
+  slice 640, 5 of 8, finished 28, visits 1318040, open 2, 8103s
+  slice 640, 6 of 8, finished 28, visits 1353680, open 2, 8743s
+  slice 640, 7 of 8, finished 28, visits 1474470, open 2, 9383s
+  slice 640, 8 of 8, finished 28, visits 1758636, open 2, 10023s
+  slice 1280, 1 of 6, finished 28, visits 1938173, open 2, 11303s
+  slice 1280, 2 of 6, finished 28, visits 2200524, open 2, 12583s
+  slice 1280, 3 of 6, finished 28, visits 2214570, open 2, 13863s
+  slice 1280, 4 of 6, finished 28, visits 2285825, open 2, 15143s
+  slice 1280, 5 of 6, finished 28, visits 2370955, open 2, 16423s
+  slice 1280, 6 of 6, finished 28, visits 2931811, open 2, 17703s
+  slice 2560, 1 of 6, finished 28, visits 3100134, open 2, 18900s
+WORK in 36 finished 28 left 184 open 2 visits 3100134 deepest 160, 18900s

@@ -1,0 +1,58 @@
+$ python seven/lab/corner_pool.py 0.25 0.001 2 47 48 315 seven/lab/sheets/corner_box.rule corner12 none
+round 2: 1733 boxes in the list (eb90a95f94d06e7f), 36 here; code e6fbd2f4229dd2c1 rule b038cac2cce5e51a
+19045 angles, 19045 rectangles, 1625 corners (105 relations, 8946 folds known to 1e-3), 0 bad
+GEOMETRY OK
+940000 ranges, 10958975 points: 0 bad; least room of the direct bound 1.02e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+SOUND 660 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 369 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.157 0.456 0.688 1.204
+SOUND 16 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 0 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.001 0.001 0.004 0.014
+OPEN 0.60369571754358597 value -6.5446 0.9990234375 1 0.50000000000236311 0.50000000000246159 0.99999999989995558 0.99999999990001243 0.49998774878195229 0.49998774878204549 0.10511640147217183 0.11505820073608591 0.91164670510605217 0.91472486044734436 0.49031194643043696 0.5
+  slice 20, 14 of 36, finished 8, visits 44153, open 1, 128s
+  slice 20, 23 of 36, finished 11, visits 55855, open 1, 252s
+  slice 40, 2 of 13, finished 22, visits 85586, open 1, 395s
+  slice 40, 5 of 13, finished 22, visits 137327, open 1, 515s
+  slice 40, 8 of 13, finished 22, visits 144774, open 1, 636s
+  slice 40, 11 of 13, finished 22, visits 156022, open 1, 756s
+  slice 80, 1 of 13, finished 22, visits 193453, open 1, 916s
+  slice 80, 3 of 13, finished 22, visits 234119, open 1, 1076s
+  slice 80, 5 of 13, finished 22, visits 312817, open 1, 1236s
+  slice 80, 7 of 13, finished 22, visits 320755, open 1, 1396s
+  slice 80, 9 of 13, finished 22, visits 334371, open 1, 1556s
+  slice 80, 11 of 13, finished 22, visits 353714, open 1, 1716s
+  slice 160, 1 of 12, finished 24, visits 384940, open 1, 1842s
+  slice 160, 2 of 12, finished 24, visits 418747, open 1, 2002s
+  slice 160, 3 of 12, finished 24, visits 468758, open 1, 2162s
+  slice 160, 5 of 12, finished 25, visits 592975, open 1, 2348s
+  slice 160, 6 of 12, finished 25, visits 595603, open 1, 2508s
+  slice 160, 7 of 12, finished 25, visits 609423, open 1, 2668s
+  slice 160, 8 of 12, finished 25, visits 622591, open 1, 2828s
+  slice 160, 9 of 12, finished 25, visits 636365, open 1, 2988s
+  slice 160, 10 of 12, finished 25, visits 667634, open 1, 3148s
+  slice 160, 11 of 12, finished 25, visits 678927, open 1, 3308s
+  slice 160, 12 of 12, finished 25, visits 713074, open 1, 3468s
+  slice 320, 1 of 10, finished 25, visits 778801, open 1, 3788s
+  slice 320, 2 of 10, finished 25, visits 877685, open 1, 4108s
+  slice 320, 3 of 10, finished 25, visits 1112813, open 1, 4428s
+  slice 320, 4 of 10, finished 25, visits 1118085, open 1, 4748s
+  slice 320, 5 of 10, finished 25, visits 1145829, open 1, 5068s
+  slice 320, 6 of 10, finished 25, visits 1172098, open 1, 5388s
+  slice 320, 7 of 10, finished 25, visits 1198488, open 1, 5708s
+  slice 320, 8 of 10, finished 25, visits 1299900, open 1, 6028s
+  slice 320, 9 of 10, finished 25, visits 1309598, open 1, 6348s
+  slice 320, 10 of 10, finished 25, visits 1381070, open 1, 6668s
+  slice 640, 1 of 10, finished 25, visits 1516942, open 1, 7308s
+  slice 640, 2 of 10, finished 25, visits 1716670, open 1, 7948s
+  slice 640, 3 of 10, finished 25, visits 2184516, open 1, 8588s
+  slice 640, 4 of 10, finished 25, visits 2194533, open 1, 9228s
+  slice 640, 5 of 10, finished 25, visits 2248645, open 1, 9868s
+  slice 640, 6 of 10, finished 25, visits 2301947, open 1, 10508s
+  slice 640, 7 of 10, finished 25, visits 2356266, open 1, 11148s
+  slice 640, 8 of 10, finished 25, visits 2553179, open 1, 11788s
+  slice 640, 9 of 10, finished 25, visits 2560119, open 1, 12428s
+  slice 640, 10 of 10, finished 25, visits 2703445, open 1, 13068s
+  slice 1280, 1 of 10, finished 25, visits 2972040, open 1, 14348s
+  slice 1280, 2 of 10, finished 25, visits 3374995, open 1, 15628s
+  slice 1280, 3 of 10, finished 25, visits 4263077, open 1, 16908s
+  slice 1280, 4 of 10, finished 25, visits 4282528, open 1, 18188s
+  slice 1280, 5 of 10, finished 25, visits 4340469, open 1, 18900s
+WORK in 36 finished 25 left 222 open 1 visits 4340469 deepest 160, 18900s
