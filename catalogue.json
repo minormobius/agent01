@@ -7822,6 +7822,23 @@
         "animation",
         "science"
       ]
+    },
+    {
+      "n": "vegas",
+      "u": "https://studio.mino.mobi/vegas/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-27",
+      "b": "2026-12-27",
+      "p": "studio",
+      "surface": "studio",
+      "d": "Walk the Las Vegas Strip on a Möbius loop. Spin a neon city built from open maps and lidar, then drop to street level for a 7.89 km half-twist from the Welcome sign to the STRAT.",
+      "tags": [
+        "webgl",
+        "maps",
+        "architecture"
+      ]
     }
   ],
   "notListed": [

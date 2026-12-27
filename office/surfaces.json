@@ -4865,6 +4865,15 @@
    "parent": "studio"
   },
   {
+   "id": "vegas",
+   "name": "vegas",
+   "url": "https://studio.mino.mobi/vegas/",
+   "cat": "games",
+   "commits": 2,
+   "age": "hot",
+   "parent": "studio"
+  },
+  {
    "id": "poll/evaluation.html",
    "name": "evaluation",
    "url": "https://poll.mino.mobi/evaluation.html",

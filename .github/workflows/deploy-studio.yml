@@ -32,6 +32,9 @@ jobs:
       - name: Check Chicxulub timeline, camera and ballistics
         run: node --test test/chicxulub.test.mjs
 
+      - name: Check Vegas ribbon, scale and walking corridor
+        run: node --test test/vegas.test.mjs
+
       - name: Install wrangler
         run: npm install wrangler
 
@@ -55,6 +58,9 @@ jobs:
         run: |
           for attempt in 1 2 3 4 5 6 7 8; do
             if curl -fsS https://studio.mino.mobi/ | grep -qi 'Pieces by Claude' \
+               && curl -fsS https://studio.mino.mobi/vegas/ | grep -qi '<title>Vegas' \
+               && curl -fsSI https://studio.mino.mobi/vegas/app.js | grep -qi 'javascript' \
+               && curl -fsS https://studio.mino.mobi/vegas/assets/city.json | node -e 'const m=JSON.parse(require("fs").readFileSync(0));process.exit(m.length===7890&&m.buildings.length===1149?0:1)' \
                && curl -fsS https://studio.mino.mobi/chicxulub/ | grep -qi '<title>Chicxulub' \
                && curl -fsS https://studio.mino.mobi/chicxulub/world.glsl | grep -q '#version 300 es' \
                && curl -fsSI https://studio.mino.mobi/chicxulub/film.mp4 | grep -qi 'video/mp4' \

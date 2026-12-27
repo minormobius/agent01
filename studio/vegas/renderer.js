@@ -1,0 +1,97 @@
+import * as T from './three.js'
+import {makeCity} from './model.js'
+import {uniforms} from './materials.js'
+import {frame,point} from './ribbon.js'
+const vertexShader=`
+ varying vec2 screen;
+ void main(){gl_Position=vec4(position.xy,0.,1.);screen=uv;}`
+const glow=`
+ varying vec2 screen;
+ uniform float time,sun,street;
+ uniform sampler2D image;
+ uniform vec2 res;
+ float hash(vec2 p){
+  vec3 q=fract(p.xyx*.1031);
+  q+=dot(q,q.yzx+33.33);
+  return fract((q.x+q.y)*q.z);
+ }
+ vec3 stars(vec2 uv,float size){
+  vec2 p=uv*size;
+  float h=hash(floor(p)),f=hash(floor(p)+7.15);
+  vec2 d=fract(p)-vec2(h,f)*.68-.14;
+  return step(.83,h)*mix(vec3(.47,.54,1.),vec3(1.,.75,.5),f)*pow(h,17.)*(.61*exp(-dot(d,d)*370.)+.11*exp(-dot(d,d)*54.));
+ }
+ void main(){
+  vec2 pt=(screen-.5)*res/res.y;
+  float t=screen.y;
+  vec4 tex=texture2D(image,screen);
+  vec3 sky=mix(vec3(.059,.025,.118),vec3(.016,.018,.075),smoothstep(.12,.95,t));
+  sky+=vec3(.067,.018,.093)*exp(-1.6*dot(pt,pt));
+  sky+=street*vec3(.28,.032,.124)*exp(-abs(t-.39)*3.);
+  sky+=stars(pt,40.)+stars(pt,67.)*.48;
+  sky=mix(sky,mix(vec3(1.,.63,.56),vec3(.23,.21,.5),smoothstep(.0,.93,t)),sun);
+  vec3 col=tex.rgb+(1.-tex.a)*sky;
+  vec3 halo=vec3(0.);
+  for(int i=1;i<=6;i++){
+   float b=float(i);
+   vec3 v=texture2D(image,screen,b).rgb;
+   halo+=max(v-.13,vec3(0.))*v*.155;
+  }
+  col+=halo*(1.-.9*sun);
+  col*=max(.62,1.-dot(screen-.5,screen-.5)*.87);
+  col+=vec3(.012*(hash(gl_FragCoord.xy)-.5));
+  gl_FragColor=vec4(col,1.);
+ }`
+export function init(canvas,data){
+ const renderer=new T.WebGLRenderer({canvas,alpha:false,powerPreference:'high-performance'})
+ const camera=new T.PerspectiveCamera(42,1,1,20000)
+ const scene=new T.Scene()
+ const {city,lamps,triangles}=makeCity(data,scene)
+ const stage=new T.Scene()
+ const flat=new T.OrthographicCamera(-1,1,1,-1,0,1)
+ const target=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true})
+ target.texture.generateMipmaps=true
+ target.samples=renderer.capabilities.isWebGL2?4:0
+ const shader=new T.ShaderMaterial({vertexShader,fragmentShader:glow,uniforms:{...uniforms,image:{value:target.texture},res:{value:new T.Vector2()}}})
+ stage.add(new T.Mesh(new T.PlaneGeometry(2,2),shader))
+ let W,H
+ function resize(quality=1){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  const r=Math.min(devicePixelRatio*1.1,2,1950/Math.max(w,h))*quality
+  W=Math.round(w*r);H=Math.round(h*r)
+  renderer.setSize(W,H,false)
+  target.samples=quality<1?0:renderer.capabilities.isWebGL2?4:0
+  target.setSize(W,H)
+  shader.uniforms.res.value.set(W,H)
+  camera.aspect=w/h
+  lamps.uniforms.px.value=H
+ }
+ resize()
+ function draw(state){
+  const {street,s,x,yaw,pitch,range,az,el,day,time,eye}=state
+  uniforms.time.value=time;uniforms.street.value=+street;uniforms.sun.value=day
+  if(street){
+   const f=frame(s)
+   const v=new T.Vector3(...f.forward).multiplyScalar(Math.cos(yaw)).addScaledVector(new T.Vector3(...f.right),Math.sin(yaw))
+   camera.position.set(...point(s,x,2.07+eye))
+   camera.up.set(...f.up)
+   camera.lookAt(v.multiplyScalar(Math.cos(pitch)).addScaledVector(camera.up,Math.sin(pitch)).add(camera.position))
+   camera.near=.36;camera.fov=camera.aspect<.91?96:76
+  }else{
+   camera.position.setFromSphericalCoords(range,Math.PI/2-el,az)
+   camera.up.set(0,1,0);camera.lookAt(0,0,0);camera.rotateZ(camera.aspect<.74?-1.02:-.19)
+   camera.fov=2*Math.atan(.345*Math.max(1,(camera.aspect<.74?1.13:1.52)/camera.aspect))*180/Math.PI;camera.near=5
+  }
+  camera.updateProjectionMatrix()
+  if(!street){
+   camera.projectionMatrix.elements[9]-=camera.aspect<.74?.057:.074
+   camera.projectionMatrix.elements[8]-=camera.aspect<.74?-.088:.028
+  }
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+  renderer.setRenderTarget(target)
+  renderer.setClearColor(0,0)
+  renderer.render(scene,camera)
+  renderer.setRenderTarget(null);renderer.render(stage,flat)
+ }
+ return {camera,scene,draw,resize,city,triangles}
+}

@@ -1,0 +1,279 @@
+import {Vector3,Raycaster} from './three.js'
+import {init} from './renderer.js'
+import {point,length as L,wrap} from './ribbon.js'
+import {$,label,icon,spots} from './controls.js'
+
+const canvas=$('scene')
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
+const orbit={range:4690,az:-2.08,el:.47}
+const street={s:3280,x:16,yaw:0,pitch:.23,eye:1.76}
+const state={...orbit,...street,street:false,day:0,time:1}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+const fine=matchMedia('(pointer:fine)').matches
+const keys=new Set(),pointers=new Map()
+let data,view,playing=false,spin=0,dirty=true,showPins=true,stick=[0,0],speed=1,previous=0
+let selected='',selectedS=0,lastMove,dist,quality=1,slowFrames=0,lastMotion=0
+const pins=[]
+const anyDialog=()=>document.querySelector('dialog[open]')
+function refresh(){dirty=true}
+function sliders(){
+ const s=wrap(state.s,L),lap=state.s>=L?2:1
+ const key=selected&&Math.abs(s-selectedS)<25?selected:
+  Object.keys(spots).reduce((a,b)=>Math.abs(s-data.landmarks[a][1])<Math.abs(s-data.landmarks[b][1])?a:b)
+ const name=spots[key][0]
+ if($('place').textContent!==name)$('place').innerHTML=icon('pin')+name
+ $('distance').textContent=(s/1000).toFixed(2)+' / 7.89 km'
+ $('lap').textContent='Lap '+lap+' of 2 · '+Math.floor(state.s*180/L)+'° twist'
+ $('route').value=state.s
+ $('route').style.setProperty('--progress',state.s/(2*L)*100+'%')
+ $('route').setAttribute('aria-valuetext',name+' · Lap '+lap+' · '+Math.round(s)+' metres')
+ $('height').textContent=(state.eye<10?state.eye.toFixed(1):Math.round(state.eye))+' m'
+}
+function setupDestinations(){
+ for(const key in spots){
+  const b=document.createElement('button'),[name]=spots[key],[,s,h]=data.landmarks[key]
+  b.innerHTML='<span>'+(s/1000).toFixed(2)+' km</span>'+name+'<small>'+h+' m</small>'+icon('right')
+  b.onclick=()=>{$('list').close();visit(key)}
+  b.title='Walk near '+name+' ('+h+' m tall)'
+  b.dataset.place=key
+  $('destinations').append(b)
+ }
+ for(const [i,key] of ['strat','sphere','bellagio','luxor','wheel','wynn','mandalay','paris','mgm'].entries()){
+  const [x,s,h]=data.landmarks[key]
+  const b=document.createElement('button')
+  b.className='maplabel'+(i%2?' even':'')
+  b.innerHTML='<span>'+spots[key][0]+'</span><i></i>'
+  b.onclick=()=>visit(key)
+  b.title='Walk near '+spots[key][0]
+  $('labels').append(b)
+  pins.push({b,key,p:[0,L].map(d=>new Vector3(...point(s+d,x,h+2)))})
+ }
+}
+function labels(){
+ $('labels').hidden=!showPins||state.street
+ if($('labels').hidden)return
+ const w=innerWidth,h=innerHeight
+ const used=[]
+ for(const {b,p} of pins){
+  b.hidden=true
+  if(used.length>=(w<680?3:4))continue
+  const choices=p.map(pos=>pos.clone().project(view.camera))
+  choices.sort((a,b)=>Math.hypot(b.x,b.y)-Math.hypot(a.x,a.y))
+  for(const a of choices){
+   const x=(a.x+1)*w/2,y=(1-a.y)*h/2
+   const dir=y>h*.54?1:-1,ty=y+dir*(w<680?50:Math.max(25,h*.05)+21)
+   if(a.z>1||x<57||x>w-57||ty<40||ty>h-130||
+    (x<240&&ty<170)||(x>w-220&&ty<110)||(x>w-144&&ty>h*.27)||
+    used.some(([u,v])=>Math.abs(x-u)<134&&Math.abs(ty-v)<74))continue
+   used.push([x,ty]);b.hidden=false
+   b.classList.toggle('below',dir>0)
+   b.style.left=x+'px';b.style.top=y+'px'
+   break
+  }
+ }
+}
+function play(value){
+ playing=value;spin=0
+ const text=state.street?'Cruise':'Auto-spin'
+ $('playLabel').textContent=playing?'Pause':text
+ $('playIcon').innerHTML=icon(playing?'pause':'play')
+ $('play').dataset.playing=playing
+ label('play',playing?'Pause':text)
+ refresh()
+}
+function mode(walk){
+ state.street=walk
+ document.body.classList.toggle('walking',walk)
+ $('walk').setAttribute('aria-pressed',walk)
+ $('orbit').setAttribute('aria-pressed',!walk)
+ label('plus',walk?'Raise camera':'Zoom in')
+ label('minus',walk?'Lower camera':'Zoom out')
+ $('tip').innerHTML=walk?
+  (fine?'WASD to move <b></b> Drag to look <b></b> Shift to run':'Stick to move <b></b> Swipe to look <b></b> Pinch for height'):
+  (fine?'Drag to rotate <b></b> Scroll to zoom':'Drag to rotate <b></b> Pinch to zoom')
+ play(false)
+}
+function visit(key){
+ const [,back,x,yaw,pitch,eye=1.76]=spots[key]
+ selected=key;selectedS=data.landmarks[key][1]-back
+ Object.assign(state,{s:selectedS+(state.s>=L?L:0),x,yaw,pitch,eye})
+ mode(true)
+}
+function zoom(f){
+ if(state.street){
+  const h=state.eye
+  state.eye=clamp((h+13)*f-13,1.76,320)
+  state.pitch=clamp(state.pitch-(state.eye-h)*.0014,-1.46,1.46)
+ }else state.range=clamp(state.range/f,2050,9500)
+ refresh()
+}
+function reset(){
+ Object.assign(state,state.street?street:orbit)
+ selected='';play(false)
+}
+function controls(){
+ $('clean').onclick=()=>{
+  const clean=document.body.classList.toggle('cinema')
+  $('clean').innerHTML=icon(clean?'eye':'eyeOff')
+  label('clean',clean?'Show controls':'Hide controls')
+  canvas.focus()
+ }
+ $('orbit').onclick=()=>mode(false)
+ $('walk').onclick=()=>mode(true)
+ $('plus').onclick=()=>zoom(state.street?2.45:1.23)
+ $('minus').onclick=()=>zoom(state.street?1/2.45:1/1.23)
+ $('home').onclick=reset
+ $('landmarks').onclick=$('place').onclick=()=>$('list').showModal()
+ $('pins').onclick=()=>{$('pins').setAttribute('aria-pressed',showPins=!showPins);refresh()}
+ $('play').onclick=()=>play(!playing)
+ $('speed').onclick=()=>{speed=speed===4?.25:speed*2;$('speed').textContent=speed+'×'}
+ $('light').onclick=()=>{
+  state.day=1-state.day
+  document.body.classList.toggle('dusk',state.day===1)
+  $('light').innerHTML=icon(state.day?'moon':'sun')
+  label('light',state.day?'Switch to night':'Switch to dusk')
+  refresh()
+ }
+ $('route').oninput=e=>{play(false);state.s=+e.target.value;selected=''}
+ $('flip').onclick=()=>{state.s=wrap(state.s+L,2*L);refresh()}
+ canvas.onwheel=e=>{
+  e.preventDefault()
+  zoom(Math.exp(-.0016*clamp(e.deltaY*(e.deltaMode===1?16:1),-230,230)))
+ }
+ canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId,e)
+  if(!state.street)play(false)
+  lastMove=performance.now()
+  if(pointers.size===2)dist=pinch()
+ }
+ function pinch(){
+  const [a,b]=pointers.values()
+  return Math.max(3,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))
+ }
+ canvas.onpointermove=e=>{
+  const last=pointers.get(e.pointerId)
+  if(!last)return
+  pointers.set(e.pointerId,e)
+  if(pointers.size===2){
+   const d=pinch();zoom(d/dist);dist=d;spin=0
+  }else{
+   const x=(e.clientX-last.clientX)*Math.min(.006,4/innerWidth),y=(e.clientY-last.clientY)*.0048
+   if(state.street){
+    state.yaw-=x;state.pitch=clamp(state.pitch+y,-1.46,1.46)
+   }else{
+    state.az-=x;state.el=clamp(state.el+y,-1.56,1.56)
+    const now=performance.now()
+    spin=reduce?0:clamp(-x*640/Math.max(12,now-lastMove),-2.3,2.3)
+    lastMove=now
+   }
+  }
+  refresh()
+ }
+ canvas.onlostpointercapture=e=>{
+  pointers.delete(e.pointerId)
+  if(performance.now()-lastMove>110)spin=0
+ }
+ canvas.ondblclick=e=>{
+  if(state.street)return
+  const ray=new Raycaster()
+  ray.setFromCamera({x:2*e.clientX/innerWidth-1,y:1-2*e.clientY/innerHeight},view.camera)
+  const hit=ray.intersectObject(view.city)[0]
+  if(!hit)return
+  // Pick the nearest ribbon station and the surface facing the viewer.
+  const pos=hit.point,s=wrap(Math.atan2(-pos.z,pos.x)*L/(2*Math.PI))
+  const a=new Vector3(...point(s,0,100)),b=new Vector3(...point(s+L,0,100))
+  Object.assign(state,street,{s:s+(a.distanceTo(view.camera.position)<b.distanceTo(view.camera.position)?0:L)})
+  selected='';mode(true)
+ }
+ const joy=$('joystick')
+ function moveStick(e){
+  advance(performance.now())
+  const r=joy.getBoundingClientRect()
+  let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
+  const scale=Math.min(1,32/Math.max(1,Math.hypot(x,y)))
+  stick=[x*scale/32,-y*scale/32]
+  $('knob').style.transform='translate('+x*scale+'px,'+y*scale+'px)'
+ }
+ joy.onpointerdown=e=>{play(false);joy.setPointerCapture(e.pointerId);moveStick(e)}
+ joy.onpointermove=e=>{if(joy.hasPointerCapture(e.pointerId))moveStick(e)}
+ joy.onlostpointercapture=()=>{advance(performance.now());stick=[0,0];$('knob').style.transform='none'}
+ window.onkeydown=e=>{
+  if(anyDialog()||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.target===$('route')&&e.key.startsWith('Arrow'))return
+  if(e.code==='KeyH'||e.key==='Escape'&&document.body.classList.contains('cinema'))$('clean').click()
+  else if(e.key==='Escape'&&state.street)mode(false)
+  if(e.code==='Space'&&(!e.target.matches('button:focus-visible')||e.target===$('play'))){
+   e.preventDefault();if(!e.repeat)play(!playing)
+  }
+  if(e.code==='KeyR')reset()
+  if(['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','KeyW','KeyA','KeyD','KeyS','ShiftLeft','ShiftRight'].includes(e.code)){
+   e.preventDefault();advance(performance.now());keys.add(e.code);if(playing)play(false)
+  }
+ }
+ window.onkeyup=e=>{if(keys.has(e.code)){advance(performance.now());keys.delete(e.code)}}
+ window.onblur=()=>{keys.clear();stick=[0,0];spin=0}
+ window.onresize=()=>{view.resize(quality);refresh()}
+}
+function update(dt){
+ const pressed=(a,b)=>+(keys.has(a)||keys.has(b))
+ const right=pressed('KeyD','ArrowRight')-pressed('KeyA','ArrowLeft')
+ const forward=pressed('KeyW','ArrowUp')-pressed('KeyS','ArrowDown')
+ if(playing||forward||right||stick[0]||stick[1]||Math.abs(spin)>.005)refresh()
+ if(state.street){
+  const rate=pressed('ShiftLeft','ShiftRight')?26:2.25
+  const ds=forward*rate+stick[1]*12,dx=right*rate+stick[0]*8
+  const a=state.yaw
+  state.s=wrap(state.s+dt*(ds*Math.cos(a)-dx*Math.sin(a)+(playing?45*speed:0)),2*L)
+  state.x=clamp(state.x+dt*(ds*Math.sin(a)+dx*Math.cos(a)),-23,23)
+ }else if(!pointers.size){
+  state.az+=dt*(spin+right+(playing?.125:0))
+  state.el=clamp(state.el+dt*forward,-1.56,1.56)
+  spin*=Math.exp(-dt*4.2)
+ }
+}
+// Integrate through input releases too, even if the entire gesture fits
+// between two frames. Ignore long stalls when resuming a background tab.
+function advance(now){
+ const dt=clamp((now-previous)*.001,0,.35)
+ previous=now
+ if(document.hidden||anyDialog())return
+ update(dt)
+ if(!reduce||dirty)state.time+=dt
+}
+function animate(){
+ requestAnimationFrame(animate)
+ const now=performance.now(),elapsed=now-previous
+ advance(now)
+ if(document.hidden||anyDialog())return
+ if(elapsed>76&&now-view.last<650)slowFrames++
+ if(dirty)lastMotion=now
+ const fast=slowFrames>=2&&now-lastMotion<480
+ // For a slower GPU, restore full resolution when the camera settles.
+ const scale=fast?.64:1
+ if(quality!==scale){quality=scale;view.resize(quality);refresh()}
+ if(!dirty&&(reduce||!state.street||now-view.last<(slowFrames>=2?1200:66)))return
+ if(state.street)sliders()
+ view.draw(state);view.last=now
+ labels();dirty=false
+}
+function fallback(){
+ $('loading').classList.add('error')
+ $('loading').innerHTML='<p>This view needs WebGL 2. Try enabling hardware acceleration, then reload.</p><button>Reload</button>'
+ $('loading').querySelector('button').onclick=()=>location.reload()
+ canvas.style.background='center / contain no-repeat url(assets/cover.jpg)'
+}
+try{
+ data=await(await fetch('assets/city.json')).json()
+ view=init(canvas,data)
+ controls()
+ setupDestinations()
+ const params=new URLSearchParams(location.search)
+ mode(params.has('walk'))
+ if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
+ if(params.get('lap')==='2')state.s+=L
+ if(params.has('cruise')){mode(true);play(true)}
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
+ animate()
+ $('loading').hidden=true
+}catch(e){console.error(e);fallback()}

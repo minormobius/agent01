@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 117">
+<defs>
+ <path id="vegas" d="M20 48C-3 37 39 10 52 20S31 87 40 86C46 85 84 22 103 12M65 72C87 70 98 44 84 48C71 51 54 92 81 77C86 74 91 70 96 64M122 52C120 36 96 53 94 69C92 86 118 63 125 44L108 87C100 110 79 112 89 98C94 91 119 77 136 55M161 48C160 31 137 47 132 64C129 81 157 56 162 41C145 80 165 71 188 37C189 34 190 33 193 33C181 35 204 61 183 65C172 67 170 59 177 58C193 56 197 68 216 44M60 95Q116 75 213 76"/>
+ <filter id="blur" x="-40%" width="180%" y="-50%" height="200%"><feGaussianBlur stdDeviation="3.1"/></filter>
+ <path id="spark" d="M0 -19 Q1 -3 4 -3L15 0 4 2Q2 3 0 18Q-1 3 -4 2L-15 0 -4 -2Q-1 -3 0 -19Z"/>
+</defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-3 115 58)">
+ <use href="#vegas" filter="url(#blur)" stroke="#ff0062" stroke-width="9"/>
+ <use href="#vegas" stroke="#ff2776" stroke-width="6.8"/>
+ <use href="#vegas" stroke="#ffddf1" stroke-width="3.2"/>
+</g>
+<use href="#spark" fill="#ffcf81" x="147" y="20"/>
+<use href="#spark" fill="#72efff" transform="translate(208 20) scale(.57)"/>
+<use href="#spark" fill="#ffaece" transform="translate(15 77) scale(.52)"/>
+</svg>

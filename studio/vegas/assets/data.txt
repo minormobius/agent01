@@ -1,0 +1,80 @@
+Vegas Möbius Strip • Field notes and database key
+=================================================
+
+The downloadable city.json is a derivative database under ODbL 1.0.
+© OpenStreetMap contributors
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Coordinates are local metres. In each [x, s] pair, x is offset right of
+the northbound median and s is distance along it. One pass is 7,890 m.
+The simulation repeats these features on the far side of the surface.
+
+landmarks    Name key to [x, s, nominal height]. Includes architectural tips.
+buildings    [roof height, polygon] for each overlapping massing layer.
+             Heights are measured from local ground and are never summed.
+roads        [estimated width, polyline] for mapped roads off the main axis.
+water        Polygons for lakes, pools and other water features.
+green        Selected park, golf course and grass polygons.
+
+Each path is a flat sequence [x0, s0, x1, s1, ...]. Polygon closure is
+implicit. The street, signs, individual landmark models and animated
+light effects are drawn by the renderer. These are exterior models.
+Do not use this artwork for surveying, clearance or navigation.
+
+Map sources
+-----------
+OpenStreetMap API 0.6 XML extracts. The four input bounds are given in
+west, south, east, north order.
+
+-115.183  36.080  -115.155  36.097
+-115.181  36.097  -115.156  36.121
+-115.181  36.121  -115.148  36.135
+-115.174  36.135  -115.145  36.151
+
+We de-duplicated ways by ID. In a local planar approximation, east is
+90,020 times longitude plus 115.17 degrees (add before multiplying),
+and north is 110,960 times latitude minus 36.08 degrees (subtract first).
+The median is a cubic spline fit by eye to the paired carriageways.
+Sample it every half metre northward from 120 to 7,610.5 m. Project
+each vertex to the closest sample, resolving offset and residual length
+with the local tangent. The knots are listed as [north, east] pairs.
+
+[0,-247] [230,-250] [840,-260] [1600,-262] [2450,-268] [3200,-270]
+[3700,-264] [4100,-260] [4290,-250] [4480,-204] [4850,-46] [5200,145]
+[5700,408] [6300,722] [6800,984] [7440,1320] [7900,1558]
+
+Roof heights
+------------
+USGS 3D Elevation Program • public domain
+https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NV_ClarkCo_2_B22/ept.json
+
+1,221 LAZ tiles from levels 4 through 10, with gaps at the fringe.
+33,800,444 in-bounds returns in classes 1, 2 and 17 after filtering.
+The ground comes from class 2. We interpolated holes and smoothed the
+ground surface, then subtracted it from the maximum elevation in each
+2 m cell. Near known tall towers we also checked class 18 returns
+above 148 m against nominal roof heights.
+
+We used the 45th percentile within mapped building outlines as an
+estimate of low podium heights, bounded between 4.5 and 23 m. Higher
+roofs come from cleaned connected contours at 8, 19, 34, 57, 86, 115,
+145, 174 and 202 m. Their nominal heights come from the 68th percentile
+of returns within the corresponding height interval, with overrides
+for identified towers. Roof footprints are simplified by about 2 to 3 m.
+Some towers are split into multiple roof sections. Structures under
+construction, sparse returns and structures smaller than the filtering
+threshold are less reliable. Surface contours can include vegetation.
+
+Custom models use local perpendicular axes for the major freestanding
+landmarks. Other buildings follow the bend at the base and roof. With
+R = 7890 / (2π), a = s / R and q = a / 2 - 0.18, a point of height h
+is mapped by ribbon.js to
+
+r = R + x cos(q) - h sin(q)
+P = ( r cos(a), x sin(q) + h cos(q), -r sin(a) )
+
+This keeps vertical scale and centreline distance exact for the model.
+Along the outside of the curve the same s interval spans more space.
+The inside compresses. P(s + 7890, x, h) = P(s, -x, -h), so travellers
+need two passes to return with their original orientation.
