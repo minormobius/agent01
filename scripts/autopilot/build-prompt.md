@@ -33,9 +33,9 @@ _Regenerated 2026-12-27 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-27, 100 members / 225 posts):
+**Neighborhood spark** (bisk 2026-12-27, 100 members / 232 posts):
 - Mood: Overcast ☁ (trust)
-- Distinctive words: tokens, simcluster, imo
+- Distinctive words: simcluster, imo, llms
 - Top post: "" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
