@@ -41,6 +41,8 @@ So accordions exist and can be surrounded, and no local argument will forbid the
 
 A pleat of n triangles has corners i and i + 6 almost on top of each other, facing the same way. So long pleats look like the case of close pairs with a growing common symmetry, condition 2 in OUTWARD.md. I have not worked that out.
 
+**Update, same day: long pleats can be built.** [pleat.cpp](pleat.cpp) completes the corners along the strip one after another, each a slightly shifted copy of the one three steps back. It made a pleat of 60 triangles with all 58 inner corners complete, 236 faces ([pleat60.txt](pleat60.txt); [pleat_check.py](pleat_check.py) finds no crossing, with exact signs). Every fold is open by 0.0001 or less. Nothing suggests a limit on the length. So the order can not be saved by forbidding pleats, and a builder has a step that repeats. Two cautions. This is one strip with the ring of faces round it, and it grows by a fixed number of faces a step, while a whole sheet has to grow about 2.6 times a ring. And nothing here says that the second ring fits.
+
 ## What is not done
 
 - `layers.py` treats arcs that agree completely or not at all. Limits where arcs overlap in part (two rays less than 60 degrees apart on one great circle) are not in the list. This is a gap in step 2.
