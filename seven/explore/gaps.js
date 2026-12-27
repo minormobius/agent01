@@ -88,3 +88,14 @@ canvas.onkeydown=e=>{
 update()
 reset()
 new ResizeObserver(draw).observe(canvas)
+
+import {depth} from './gaps-stack.js'
+function stack(){
+ const k=+el('radius').value
+ const {faces,layers}=depth(k)
+ el('rings').textContent=k
+ el('minLayers').textContent=layers.toLocaleString('en-US')
+ el('totalFaces').textContent=faces.toLocaleString('en-US')
+}
+el('radius').oninput=stack
+stack()

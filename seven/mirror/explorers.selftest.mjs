@@ -979,3 +979,7 @@ import {sites as gapSites,gapScene,target as gapTarget} from '../explore/gaps-sc
  }
  console.log('Sixteen gaps, 32 displayed piercings and 501 strip faces pass.')
 }
+
+import {depth as stackDepth} from '../explore/gaps-stack.js'
+assert.deepEqual(stackDepth(20),{faces:1601782875n,layers:15740n})
+assert.deepEqual(stackDepth(30),{faces:24230169656000n,layers:105821154n})

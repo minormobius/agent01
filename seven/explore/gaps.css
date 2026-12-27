@@ -15,3 +15,6 @@
  .bar{padding:8px 12px}
  .instrument{min-height:clamp(237px,72vw,340px)}
 }
+#stack .numbers{display:block}
+#stack .numbers strong{font-size:1.8rem}
+#stack .eyebrow{margin-bottom:8px}
