@@ -649,3 +649,52 @@ for(let k=0;k<9;k++){
  for(const v of passBook.waves.flat().slice(1))assert.ok(changed.has(v))
 }
 console.log('R469 and R566, 375 stars, nine stage combinations and the two R409 crossings on nine paths.')
+
+import {tipLevels} from '../explore/four-tips.js'
+const joined=JSON.parse(read('four-tips.json')),tipBook=JSON.parse(read('tip-choices.json'))
+const allTips=maxLevels(tipBook)
+const withTips=mask=>chooseSheet(tipBook,tipLevels(allTips,mask),joined,twins)
+assert.equal(Object.values(tipBook.counts).reduce((a,b)=>a+b,0),488816640)
+assert.equal(tipBook.counts[377],1)
+assert.equal(tipBook.counts[376],25)
+assert.equal(tipBook.conflicts.length,13)
+assert.deepEqual(withTips(15),joined)
+assert.deepEqual(Object.keys(joined.holes).map(Number),[295,483,534,535,561,562,565,582])
+for(const [[i,u],[j,v]] of tipBook.conflicts){
+ const bad=allTips.slice()
+ bad[i]=u;bad[j]=v
+ assert.throws(()=>chooseSheet(tipBook,bad,joined,twins))
+}
+for(const [mask,base] of [[null,returns],[12,pass]]){
+ const doc=withTips(mask)
+ for(const key of ['keep','ids','T','holes'])assert.deepEqual(doc[key],base[key])
+}
+for(let mask=0;mask<16;mask++){
+ const doc=withTips(mask)
+ const n=[0,1,2,3].filter(i=>mask&(1<<i)).length
+ assert.equal(doc.ids.length,1613+n)
+ assert.equal(doc.T.length,2216+2*n)
+ for(const [i,v] of [247,403,469,566].entries()){
+  assert.equal(doc.T.filter(t=>t.includes(v)).length,mask&(1<<i)?7:5)
+ }
+ for(const v of [326,450,468,560,415,409,402,404])assert.equal(doc.T.filter(t=>t.includes(v)).length,7)
+}
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),before=regrow(src,rim,pass)
+ const {P,T,active}=regrow(src,rim,joined)
+ const trial=regrow(src,rim,withTips(k%2?13:14))
+ assert.equal(active.length,814)
+ const changed=new Set(),prior=joined.ids.map(v=>pass.ids.indexOf(v))
+ for(const [m,frame] of P.entries()){
+  unitFaces(frame,T)
+  unitFaces(trial.P[m],trial.T)
+  for(const [i,old] of prior.entries())if(old!==-1&&norm(difference(frame[i],before.P[m][old]))>1e-10)changed.add(joined.ids[i])
+ }
+ assert.equal(changed.size,23)
+ assert.deepEqual([...changed].filter(v=>v<617),[246,247,401,402,403,404])
+ for(const tip of [1067,1068]){
+  assert.deepEqual(tipBook.corner[tip][0],[tip])
+  assert.deepEqual(new Set(tipBook.corner[tip].flat().slice(1)),changed)
+ }
+}
+console.log('Four closures, all 16 tip subsets, both R657 traces and 377 stars on nine paths.')

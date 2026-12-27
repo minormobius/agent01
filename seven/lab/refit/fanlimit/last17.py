@@ -17,6 +17,8 @@ from fans import (
     sub,
     third_balls,
 )
+
+# fans adds the Paper 22 modules to the import path.
 from carry import R, bound, evaluate, sample, speed
 
 
@@ -241,7 +243,9 @@ def catalogue(paths, base, groups, compatible, rows, g, extra):
     on = independent([two, g[415]], {2, 4})
     off = independent([old[i] for i in (254, 403, 415)], {4})
     regions.append(on | off)
-    only_off = {4: off - on}
+    # When a later R404 level replaces the R247/R403 tests, only these
+    # sites are free of the retained R254 and R415 tests in both cases.
+    only_off = {4: off - on, 2: (two | old[403]) - g[415] - old[415] - old[254]}
     for patch, sites in [(8, [468]), (15, [560, 561, 562]), (17, [582])]:
         on = independent([g[i] for i in sites], {patch})
         off = independent(
@@ -258,8 +262,9 @@ def catalogue(paths, base, groups, compatible, rows, g, extra):
 
 def long_chords(paths, base, final, groups):
     """Lower bounds on the larger endpoint displacement in edge units."""
-    from ripple import separation
     from math import isqrt
+
+    from ripple import separation
 
     owner = {v: i for i, g in enumerate(groups) for v in g["variants"][-1]}
     pairs = set()

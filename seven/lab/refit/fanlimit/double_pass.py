@@ -217,8 +217,10 @@ def bounds(paths, index, base, p371, p369, stages):
     assert units >= 6274
     print("New choices require 10 changes plus one per open R450, R467, R468 and R560.")
 
+    return rows, g, region, off
 
-def certify(paths, index, base, p371, p369, stages, plan, Y):
+
+def certify(paths, index, base, p371, p369, stages, plan, Y, extension=None):
     waves = chains(paths, base, index)
     old_pass = crossings(paths, base, index)
     groups, _, _ = mix.options(stages, paths)
@@ -239,6 +241,9 @@ def certify(paths, index, base, p371, p369, stages, plan, Y):
     ]
     assert groups[3]["gains"] == [[], [412], [409, 412], [409, 412]]
     assert groups[16]["gains"] == [[], [568], [568], [566, 568]]
+    additional = []
+    if extension:
+        owner, first, index, additional = extension(groups, index)
     tri, choice = prior.face_versions(groups, owner, first, index, plan)
     clashes = prior.contacts(paths, p369, p371, groups, tri, choice)
     # Recheck inherited conflicts for the added levels.
@@ -253,6 +258,7 @@ def certify(paths, index, base, p371, p369, stages, plan, Y):
         mix.piercing(c, edge + t)
     clashes.append(((3, 3), b, edge, t))
     clashes.append(((3, 2), (16, 3), old_pass[:2], old_pass[2:]))
+    clashes.extend(additional)
     for a, b, e, t in clashes[5:]:
         assert len(set(e + t)) == len(e + t)
         for level, bar in [(a, e), (b, t)]:
@@ -269,8 +275,15 @@ def certify(paths, index, base, p371, p369, stages, plan, Y):
         pick[8], pick[3], pick[16] = stage469, rim, stage566
         assert all(ok(a, b) for a, b in combinations(enumerate(pick), 2))
     counts = mix.distribution(groups, start=342, forbidden=clashes)
-    assert len(tri) == 3628 and len(clashes) == 9
-    assert max(counts) == 375 and counts[375] == 1 and sum(counts.values()) == 143769600
+    print("Face versions", len(tri), flush=True)
+    assert len(clashes) == 9 + len(additional)
+    if not extension:
+        assert len(tri) == 3628
+        assert (
+            max(counts) == 375
+            and counts[375] == 1
+            and sum(counts.values()) == 143769600
+        )
     check_tubes(
         paths,
         tri,
