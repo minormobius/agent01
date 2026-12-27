@@ -947,3 +947,35 @@ import {drawStrip,phase,sample,steps} from '../explore/pulse-scene.js'
  }
  console.log('Pulse, front and binary schedules pass. Sampled unit edges pass in all three views.')
 }
+
+import {sites as gapSites,gapScene,target as gapTarget} from '../explore/gaps-scene.js'
+{
+ assert.equal(gapSites.length,16)
+ for(const site of gapSites)for(const root of [0,1]){
+  for(const [view,count] of [['star',8],['pair',2],['strip',501]]){
+   const s=gapScene(site,root,view)
+   assert.equal(s.faces.length,count)
+   assert.equal(s.colors.length,count)
+   for(const f of s.faces)for(let i=0;i<3;i++){
+    const a=s.points[f[i]],b=s.points[f[(i+1)%3]]
+    assert.ok(Math.abs(Math.hypot(...a.map((v,k)=>v-b[k]))-1)<1e-11)
+   }
+   if(view==='strip')continue
+   const [x,y]=gapTarget(s,360,280,1.25,-1,.94)
+   assert.ok(x>0&&x<360&&y>0&&y<280)
+   if(view==='pair'){
+    // In an equilateral triangle, barycentric coordinates follow from the Gram matrix.
+    const bary=s.faces.map(f=>{
+     const [a,b,c]=f.map(i=>s.points[i])
+     const proj=p=>a.reduce((sum,v,k)=>sum+(s.marker[k]-v)*(p[k]-v),0)
+     const u=(4*proj(b)-2*proj(c))/3,v=(4*proj(c)-2*proj(b))/3
+     const z=1-u-v
+     assert.ok(a.every((t,k)=>Math.abs(z*t+u*b[k]+v*c[k]-s.marker[k])<1e-11))
+     return Math.min(u,v,z)
+    })
+    assert.ok(Math.abs(Math.min(...bary))<1e-11&&Math.max(...bary)>1e-7)
+   }
+  }
+ }
+ console.log('Sixteen gaps, 32 displayed piercings and 501 strip faces pass.')
+}

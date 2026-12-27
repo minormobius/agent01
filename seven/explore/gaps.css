@@ -1,0 +1,17 @@
+#sites{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#sites button{min-height:40px;border-radius:7px;color:var(--sea);background:#e8f0f1;font-weight:650;font-variant-numeric:tabular-nums}
+#sites button[aria-pressed=true]{background:#145865;color:#fff}
+#sites button:hover{box-shadow:inset 0 0 0 2px #359499}
+#sites{margin:13px 0}
+.modes button:disabled{opacity:.48;cursor:default}
+#explain{min-height:2.6em;font-size:.88rem}
+#detail{min-height:4.3em}
+#refit th,#refit td{padding:8px 2px}
+#refit td:last-child{color:var(--sea);font-weight:700;text-align:right}
+@media(max-width:735px){
+ #sites button{min-height:36px}
+ #sites{gap:4px}
+ #explain{min-height:2.8em}
+ .bar{padding:8px 12px}
+ .instrument{min-height:clamp(237px,72vw,340px)}
+}
