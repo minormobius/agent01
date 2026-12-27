@@ -42,7 +42,9 @@ def subset(sel):
     return block, sorted(full)
 
 
-def fit(X, h, sel, reg=0.002, cap=0.005, step=0.22, rad=True, it=105, signs=False):
+def fit(
+    X, h, sel, reg=0.002, cap=0.005, step=0.22, rad=True, it=105, signs=False, beta=0.0
+):
     block, full = subset(sel)
     v = ca.SX.sym("p", 3, len(full) - 1)
     m = ca.SX.sym("m")
@@ -83,6 +85,7 @@ def fit(X, h, sel, reg=0.002, cap=0.005, step=0.22, rad=True, it=105, signs=Fals
                 I.append(
                     ca.cross(A, C)[2]
                     - omega * (C[2] - A[2]) * ca.dot(y[:2], y[:2])
+                    - beta * ca.dot(y[:2], (C - A)[:2])
                     - 0.1 * m
                 )
     z0 = X[full[1:]].ravel()
@@ -131,18 +134,17 @@ def fit(X, h, sel, reg=0.002, cap=0.005, step=0.22, rad=True, it=105, signs=Fals
     return Y, x[-1], max(-min(g), max(abs(g[: len(eq)]))), sol.stats()["iter_count"]
 
 
-def winding(P, h, sel):
+def winding(P, h, sel, beta):
     B, _ = subset(sel)
     R = rim(B)
     cyc = [min(R)]
-    t = 0
     for _ in range(len(R)):
-        u, d = R[cyc[-1]]
+        u, _ = R[cyc[-1]]
         cyc.append(u)
-        t += d
     x = P[cyc, :]
     a = (
         np.arctan2(x[:, 1], x[:, 0])
+        - beta * np.log(np.linalg.norm(x[:, :2], axis=1))
         - (np.arccos(-(1 + 2 * h * h) / (2 * (1 - h * h))) - 2 * np.pi / 3)
         * x[:, 2]
         / h
@@ -185,9 +187,9 @@ def grow(args):
     if not 0 < rise < Fraction(1, 2):
         raise ValueError("require 0 < rise < 1/2")
     h = float(rise)
-    if args.rise:
-        X, m, e, _it = fit(X, h, sel, reg=0.002, cap=0.015, it=170)
-        if e > 1e-6 or winding(X, h, sel) != 1:
+    if args.rise or args.beta != -0.14:
+        X, m, e, _it = fit(X, h, sel, reg=0.002, cap=0.015, it=170, beta=args.beta)
+        if e > 1e-6 or winding(X, h, sel, args.beta) != 1:
             raise RuntimeError("could not refit at requested rise")
     for phase in range(args.passes):
         misses = [v for v in rim4 if v not in sel and (not args.only or v in args.only)]
@@ -201,8 +203,9 @@ def grow(args):
                 cap=rng.choice([0.0002, 0.001, 0.004]),
                 step=rng.uniform(-1, 1),
                 it=130,
+                beta=args.beta,
             )
-            if e < 1e-7 and winding(Y, h, trial) == 1:
+            if e < 1e-7 and winding(Y, h, trial, args.beta) == 1:
                 X, sel = Y, trial
                 print("numerical", phase, sorted(sel), "minimum target", m, flush=True)
     if len(sel) == len(data.get("extra", [])) and not args.rise:
@@ -211,8 +214,10 @@ def grow(args):
     # Set each three-parent branch away from its singular position, then
     # reconstruct from exact guide inputs and run the complete proof.
     for cap in [0.01, 0.001, 0.0001]:
-        Y, m, e, _it = fit(X, h, sel, reg=0.01, cap=cap, it=200, signs=True)
-        if e < 1e-7 and winding(Y, h, sel) == 1:
+        Y, m, e, _it = fit(
+            X, h, sel, reg=0.01, cap=cap, it=200, signs=True, beta=args.beta
+        )
+        if e < 1e-7 and winding(Y, h, sel, args.beta) == 1:
             break
     else:
         raise RuntimeError("final numerical refit failed")
@@ -231,6 +236,12 @@ if __name__ == "__main__":
     parser.add_argument("--start", type=Path, default=here / "partial.json")
     parser.add_argument("--rise", type=Fraction)
     parser.add_argument("--seed", type=int, default=71)
+    parser.add_argument(
+        "--beta",
+        type=float,
+        default=-0.14,
+        help="logarithmic spiral coefficient for rim order",
+    )
     parser.add_argument("--passes", type=int, default=2)
     parser.add_argument("--only", type=int, nargs="+")
     grow(parser.parse_args())

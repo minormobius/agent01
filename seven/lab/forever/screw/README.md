@@ -17,7 +17,7 @@ question remains open.
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 3 | 1/5 | 124.228866 | 21 | 29 | 8 |
 | 4 | 7/500 | 120.019457 | 55 | 76 | 21 |
-| 4 + partial fifth | 1/500 | 120.000397 | 97 | 132 | 35 |
+| 4 + partial fifth | 1/500 | 120.000397 | 101 | 137 | 36 |
 
 The earlier two-ring construction makes the steps summable. Here each
 step has the same strictly positive rise, so both ends escape every
@@ -36,7 +36,7 @@ are needed. No numerical optimizer is part of the proof.
 | ---: | ---: | ---: | --- |
 | 3 | 7 | 6,293 | 172 / 117 / 37 |
 | 4 | 191 | 1,106,066 | 16,651 / 307 / 97 |
-| 4 + partial fifth | 1,294 | 22,555,302 | 256,708 / 521 / 167 |
+| 4 + partial fifth | 1,284 | 24,108,712 | 252,493 / 539 / 173 |
 
 ## 1. Abstract strip
 
@@ -144,25 +144,25 @@ many blocks meet any compact set because the z interval escapes in both
 directions. The continuous injective map is therefore proper and a
 topological embedding.
 
-## 4. Fourteen complete stars into a fifth band
+## 4. Fifteen complete stars into a fifth band
 
 For the third record develop the abstract five-ring strip as in §1.
 Keep the entire four-ring strip, and all faces incident to the following
 fourth-ring types at **every** index.
 
-    23 26 27 28 30 32 40 41 42 45 46 47 48 52
+    23 26 27 28 30 32 40 41 42 43 45 46 47 48 52
 
 The checker constructs the subcomplex using the induced faces on these
 fans and the old vertices. It verifies the resulting links separately.
-In particular, the fourteen links are seven-cycles and the remaining
-twenty fourth-ring links are paths. There are 42 fifth-ring types.
+In particular, the fifteen links are seven-cycles and the remaining
+nineteen fourth-ring links are paths. There are 46 fifth-ring types.
 Some boundary angles of this subcomplex exceed π. Its identification
 in the tiling follows by restriction of the abstract five-ring
 development. The 3D construction uses only the retained subcomplex.
 
 This is a new fit of the whole strip, with smaller positive rise.
-It adds 56 face orbits to the 76 of the four-ring template. It leaves
-twenty stars per step to finish before the fifth ring is complete.
+It adds 61 face orbits to the 76 of the four-ring template. It leaves
+nineteen stars per step to finish before the fifth ring is complete.
 
 ## 5. How the examples were found
 
@@ -180,6 +180,28 @@ the slow twist left after removing the 120° permutation. It helps neighboring
 layers pass in order. Guides and branch signs were extracted from optimized
 representatives. The proof uses direct separation of the actual triangles.
 
+The rim order test for the first fourteen stars used the angle of
+the horizontal projection minus ωz. This measures position in a frame
+moving with the slow twist. To reach type 43 we replaced it by
+
+    arg(x + iy) − ωz − β log r,       r = √(x² + y²),       β = −0.14.
+
+The level lines at fixed height are logarithmic spirals. The optimizer
+encourages this angle to increase along every oriented rim segment by
+testing the derivative at both ends, and checks winding after tripling
+the angle. This permits more movement in the radial direction. Only the
+direct triangle checks certify the result.
+
+**A false positive with all 34 stars.** Dropping the rim order test let
+the optimizer meet the length equations and normal inequalities even
+at full width five. It also folded the interior through itself. Run
+`python3 -S crossing.py` to check the [rejected record](crossing.json)
+separately. With all indices zero the edge 32–20 pierces face 14,41,42.
+The signed volumes at the two endpoints have opposite strict signs.
+The three oriented volumes of the line with successive face edges are
+strictly of one sign, so the point of intersection has three positive
+barycentric coordinates. This rules out that fit only.
+
 The rise in each record is a construction parameter. We have no optimal
 pitch bound. Successively wider strips at different rises alone would not
 give an infinite-width limit. For example, if h tends to zero, spine
@@ -192,7 +214,8 @@ With NumPy and CasADi (including IPOPT) installed, try
 
     OPENBLAS_NUM_THREADS=1 python3 grow.py trial.json --seed 71 --passes 2
 
-The default start is the partial fifth band. Use `--rise 1/1000` to
+The default start is the partial fifth band. Use `--beta 0` to try radial ordering,
+`--rise 1/1000` to
 try a new rise or `--only 21 22` to restrict the proposed stars. The
 fit can move the old vertices. If the search accepts a change, it
 rebuilds the exact choices and checks all pairs before writing a new
