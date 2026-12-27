@@ -161,7 +161,7 @@ export function driving(scene,start,keys,reduce,exit,advance,parked){
  }
  function repair(){
   sim.repair();fx.clear();tyres.clear();timer=slow=flash=shake=look=swing=0;lastHit=-1
-  setPause(false);note('Repaired · Outside lane clear')
+  setPause(false);note('Repaired · Outside lane clear');dashboard()
  }
  function camera(){
   bumper=!bumper;az=rise=0
@@ -228,6 +228,11 @@ export function driving(scene,start,keys,reduce,exit,advance,parked){
   const ratios=[0,15,26,39,53,69,87,106,127]
   const rpm=clamp(v/ratios[g==='R'?1:g],0,1)
   audio.update(sim.moving&&!paused,input.gas||input.boost,rpm,v,car.boosting)
+  dashboard(v,g)
+  render(sim,bumper&&!paused)
+  return true
+ }
+ function dashboard(v=Math.hypot(car.vs,car.vx),g=gear(car.vs)){
   function set(id,text){if($(id).textContent!==text)$(id).textContent=text}
   const health=Math.round(100*(1-car.damage)),charge=Math.round(100*sim.boost)
   set('digits',format(mph(v)));set('gear',String(g))
@@ -242,9 +247,10 @@ export function driving(scene,start,keys,reduce,exit,advance,parked){
   hud.style.setProperty('--flash',flash)
   hud.classList.toggle('boosting',!!car.boosting&&!paused)
   hud.classList.toggle('stopped',paused)
-  render(sim,bumper&&!paused)
-  return true
  }
+ // Present the stored vehicle on entry and on repair, even before the
+ // next animation frame. A parked wreck must never show the default gauges.
+ dashboard()
  function pose(camera){
   const {s,x}=car,b=frame(s)
   const sweep=paused?0:Math.sin(swing*Math.PI/1.7)**2
