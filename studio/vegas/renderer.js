@@ -55,7 +55,7 @@ export function init(canvas,data){
  const renderer=new T.WebGLRenderer({canvas,alpha:false,powerPreference:'high-performance'})
  const camera=new T.PerspectiveCamera(42,1,1,20000)
  const scene=new T.Scene()
- const {city,lamps,triangles}=makeCity(data,scene)
+ const {city,lamps,roofs,triangles}=makeCity(data,scene)
  const stage=new T.Scene()
  const flat=new T.OrthographicCamera(-1,1,1,-1,0,1)
  const target=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true})
@@ -108,5 +108,5 @@ export function init(canvas,data){
   renderer.render(scene,camera)
   renderer.setRenderTarget(null);renderer.render(stage,flat)
  }
- return {camera,scene,draw,resize,city,triangles}
+ return {camera,scene,draw,resize,city,roofs,triangles}
 }

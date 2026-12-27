@@ -1,3 +1,4 @@
+import {massing,roofMap} from './rooftops.js'
 import {entrance} from './hotel.js'
 import {marquees,beam} from './signs.js'
 import * as T from './three.js'
@@ -49,15 +50,12 @@ export function makeCity(data,scene){
    if(i>=1&&i<N-1){tri(n,j,t);tri(n+1,t+1,j+1)}
   }
  }
- function podium(w,h,seed){
-  const points=[]
-  let cx=0,s=0
-  for(let i=0;i<w.length;i+=2){
-   const a=new T.Vector2(w[i],w[i+1])
-   points.push(a);cx+=a.x;s+=a.y
-  }
-  s/=points.length;cx/=points.length
-  if(h>35&&Math.hypot(cx-424,s-4059)<112)return
+ const roofs=roofMap()
+ function podium(w,h,seed,id){
+  const body=massing(w,h,seed,base)
+  if(!body)return
+  roofs.add(body,base,id)
+  const {s,cx,points,top,rows}=body
   let col=palettes[Math.floor(seed*palettes.length)]
   if(h>60){
    if(s<1330)col=palettes[3]
@@ -67,9 +65,6 @@ export function makeCity(data,scene){
    else if(s>5170&&s<5650)col=palettes[5]
    else if(s>5900&&s<6180)col=palettes[0]
   }
-  const rows=T.ShapeUtils.triangulateShape(points,[])
-  for(const a of points){a.x+=(cx-a.x)*(.000024*h+.0007*seed);a.y+=(s-a.y)*(.000024*h+.0007*seed)}
-  const top=points.map(a=>point(a.y+base,a.x,h+1.9))
   const bottom=points.map(a=>point(a.y+base,a.x,-.2))
   const n=p.length/3
   points.forEach((a,i)=>vertex(top[i],col,1,h,seed,a.x,a.y))
@@ -268,7 +263,7 @@ export function makeCity(data,scene){
  const seeds=data.buildings.map(rand)
  for(base of [0,L]){
   road()
-  data.buildings.forEach(([h,w],i)=>podium(w,h,seeds[i]))
+  data.buildings.forEach(([h,w],i)=>podium(w,h,seeds[i],i))
   sights()
  }
  let geometry=new T.BufferGeometry()
@@ -288,5 +283,5 @@ export function makeCity(data,scene){
     void main(){float d=distance(gl_PointCoord,vec2(.5));gl_FragColor=vec4(c,(exp(-d*8.)+.64*exp(-d*d*360.))*smoothstep(.5,.38,d));}`
  })
  scene.add(new T.Points(lightsGeometry,lamps))
- return {city,lamps,triangles:indices.length/3}
+ return {city,lamps,roofs,triangles:indices.length/3}
 }

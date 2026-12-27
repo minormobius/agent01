@@ -319,9 +319,9 @@ export function fleet(scene){
    basis.makeBasis(r.clone().multiplyScalar(a).addScaledVector(f,-b),up,f.clone().multiplyScalar(-a).addScaledVector(r,-b))
    group.quaternion.setFromRotationMatrix(basis)
    group.scale.z=-1
-   group.position.set(...point(c.s,c.x,2.085))
+   group.position.set(...point(c.s,c.x,2.085+(c.h||0)))
    mesh.rotation.set(-c.pitch,0,c.roll)
-   o.light.visible=dist<105
+   o.light.visible=dist<105&&!c.air&&!c.ramp
   }
   for(const [c,o] of drawn)if(!visible.has(c)){remove(o);drawn.delete(c)}
  }

@@ -88,9 +88,11 @@ function play(value){
 function mode(walk){
  if(state.driver){
   const car=state.driver.car
+  const offRoad=car.air||car.roof||car.ramp
   const offset=car.x>0?-2.6:2.6
   Object.assign(state,street,{s:wrap(car.s-5.1,2*L),x:car.x+offset,yaw:-Math.atan2(offset,5.1),pitch:-.095})
   parked=state.driver.destroy();state.driver=null
+  if(offRoad){parked=null;Object.assign(state,street,{s:wrap(car.s,2*L)})}
   keys.clear();pointers.clear();selected=''
  }
  state.street=walk
@@ -104,12 +106,12 @@ function mode(walk){
   (fine?'Drag to rotate <b></b> Scroll to zoom':'Drag to rotate <b></b> Pinch to zoom')
  play(false)
 }
-function getIn(){
+function getIn(jump){
  if(state.driver)return
  const resume=state.street&&parked&&Math.abs(wrap(state.s-parked.car.s+L,2*L)-L)<22
  mode(true);keys.clear();pointers.clear();stick=[0,0]
  document.body.classList.remove('cinema')
- state.driver=driving(view.scene,state.s,keys,reduce,()=>mode(true),advance,resume?parked:null)
+ state.driver=driving(view,state.s,keys,reduce,()=>mode(true),advance,resume?parked:null,jump)
  parked=null
  canvas.focus();previous=performance.now()
 }
@@ -140,7 +142,7 @@ function enterHotel(){
 }
 window.addEventListener('pageshow',()=>{entering=false;keys.clear();stick=[0,0]})
 function controls(){
- $('drive').onclick=getIn
+ $('drive').onclick=()=>getIn()
  $('casino').onclick=()=>visit('flamingo')
  $('entry').onclick=enterHotel
  $('clean').onclick=()=>{
@@ -319,7 +321,7 @@ try{
  if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
  if(params.get('lap')==='2')state.s+=L
  if(params.has('cruise')){mode(true);play(true)}
- if(params.has('drive'))getIn()
+ if(params.has('drive')||params.has('jump'))getIn(params.has('jump')?params.get('jump')||'mgm':null)
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
  animate()
  $('loading').hidden=true

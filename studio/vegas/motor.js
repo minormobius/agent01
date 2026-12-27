@@ -1,3 +1,5 @@
+import {lane as rampLane,halfDeck,span,nextJump,deck,jumps,runUp,kicker,onRamp,skyStep} from './flight.js'
+import {length as L} from './ribbon.js'
 // Road-space dynamics in metres, seconds, kilograms. s is continuous across
 // the join. Fold into the two-lap frame only when drawing or leaving the car.
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
@@ -13,7 +15,7 @@ export const gear=v=>v<-.6?'R':1+[14,25,38,52,68,86,105].filter(a=>a<v).length
 export function vehicle(s,x,type=0,angle=0){
  const mass=[1490,1570,2230,1280][type]
  const w=[1.02,.95,1,.88][type],l=[2.29,2.36,2.56,2.06][type]
- return {s,x,type,mass,w,l,inertia:mass*(w*w+l*l)/3,a:angle,vx:0,vs:0,spin:0,
+ return {s,x,type,mass,w,l,h:0,vh:0,air:null,roof:null,ramp:null,wait:false,inertia:mass*(w*w+l*l)/3,a:angle,vx:0,vs:0,spin:0,
   dents:[],damage:0,front:0,rear:0,left:0,right:0,skid:0,steer:0,roll:0,pitch:0,brake:false}
 }
 function box(c){
@@ -157,7 +159,26 @@ function wall(c){
  const p={x:20.52*n.x,s:support(b,n,{x:0,s:1},-Infinity,Infinity)}
  return resolve(c,null,{p,n,depth})
 }
-export function createRun(start=3280,seed=702){
+// The raised sides and the back of a ramp are solid even if approached
+// by reversing or sliding sideways. Use the road collision damage model.
+function rampWall(c){
+ if(Math.abs(c.x-rampLane)>halfDeck+3)return
+ const {jump,base}=nextJump(c.s-3)
+ const lip=base+jump.lip
+ if(c.s<lip-span)return
+ const b=box(c),dx=b.x-rampLane
+ const side={x:dx>0?-1:1,s:0},back={x:0,s:-1}
+ const edge=halfDeck+radius(b,side)-Math.abs(dx),end=lip+radius(b,back)-b.s
+ if(edge<=0||end<=0)return
+ const u=clamp((c.s-lip+span)/span,0,1)
+ if(deck(u,kicker(jump,base).pitch).h<.18)return
+ const n=edge<end?side:back
+ const t={x:n.s,s:-n.x}
+ const k=support(b,n,t,-Infinity,Infinity)
+ const d=along(b,n)+radius(b,n)
+ return resolve(c,null,{n,depth:Math.min(edge,end),p:at(n.x*d,n.s*d,t,k)})
+}
+export function createRun(start=3280,seed=702,roofs=null){
  const car=vehicle(start,11.25)
  const sim={car,cars:[car],boost:1,peak:0,hits:0,time:0,events:[],moving:false,lock:false}
  let id=1,lag=0
@@ -168,7 +189,7 @@ export function createRun(start=3280,seed=702){
   c.id=id++;c.paint=Math.floor(rand()*7)
   c.dir=dir;c.cruise=13+(20-Math.abs(lane))*.46+rand()*6
   c.lane=lane;c.vs=dir*c.cruise
-  sim.cars.push(c)
+  if(!roofs||lane!==rampLane)sim.cars.push(c)
  }
  const lanes=[-18.65,-14.95,-11.25,-7.55,-3.85,3.85,7.55,11.25,14.95]
  for(const x of lanes){
@@ -178,6 +199,7 @@ export function createRun(start=3280,seed=702){
  function stream(){
   sim.cars=sim.cars.filter(c=>c===car||c.s>car.s-180&&c.s<car.s+540)
   for(const lane of lanes){
+   if(roofs&&lane===rampLane)continue
    let first=Infinity,last=-Infinity
    for(const c of sim.cars)if(c.lane===lane){
     first=Math.min(first,c.s);last=Math.max(last,c.s)
@@ -196,40 +218,50 @@ export function createRun(start=3280,seed=702){
   sim.time+=STEP
   const {cars}=sim
   if(sim.boost>.28)sim.lock=false
-  car.boosting=!!input.boost&&!input.brake&&!sim.lock&&!car.skid
-  sim.boost=clamp(sim.boost+STEP*(car.boosting?-.19:.088),0,1)
+  const elevated=!!(car.air||car.roof)
+  const before=car.s
+  car.boosting=!car.wait&&!!input.boost&&!input.brake&&!sim.lock&&!car.skid
+  sim.boost=clamp(sim.boost+STEP*(car.boosting?(car.air?-.1:-.19):.088),0,1)
   if(!sim.boost)sim.lock=true
-  if(!car.skid)drive(car,input)
+  if(elevated)skyStep(sim,input,STEP,roofs)
+  else if(!car.skid)drive(car,input)
   cars.sort((a,b)=>a.s-b.s)
   for(let i=0;i<cars.length;i++){
    const c=cars[i]
+   if(c===car&&elevated)continue
    if(c!==car&&!c.skid){
     let leader
     for(let k=i+c.dir;cars[k]&&Math.abs(cars[k].s-c.s)<70;k+=c.dir){
      const v=cars[k]
-     if(Math.abs(v.x-c.x)<2.05){leader=v;break}
+     if(!v.air&&!v.roof&&v.h<1.6&&Math.abs(v.x-c.x)<2.05){leader=v;break}
     }
     traffic(c,leader)
    }
    advance(c)
-   record(wall(c),c)
+   if(c===car&&roofs)onRamp(sim,before,STEP)
+   if(!c.air&&!c.ramp){
+    if(roofs)record(rampWall(c),c)
+    record(wall(c),c)
+   }
   }
   for(let i=0;i<cars.length;i++){
    const a=cars[i]
    for(let k=i+1;k<cars.length;k++){
     const b=cars[k]
     if(b.s-a.s>10)break
+    if(a.air||b.air||a.roof||b.roof||Math.abs(a.h-b.h)>1.6)continue
     const hit=contact(a,b)
     if(hit)record(resolve(a,b,hit),a,b)
    }
   }
-  sim.peak=Math.max(sim.peak,mph(car.vs))
+  sim.peak=Math.max(sim.peak,mph(Math.hypot(car.vs,car.vx,car.vh)))
  }
  sim.tick=(dt,input)=>{
   if(input.gas||input.brake||input.boost)sim.moving=true
   if(!sim.moving)return
   lag+=Math.min(.35,dt)
-  while(lag>=STEP){step(input);lag-=STEP}
+  while(lag>=STEP&&sim.moving){step(input);lag-=STEP}
+  if(!sim.moving)lag=0
   stream()
  }
  sim.repair=()=>{
@@ -238,6 +270,20 @@ export function createRun(start=3280,seed=702){
   while(sim.cars.some(c=>c!==car&&Math.abs(c.s-s)<10&&c.x>15.2))s+=10
   Object.assign(car,vehicle(s,18.65),{boosting:false})
   sim.boost=1;sim.moving=false;sim.lock=false;sim.events.length=0
+  sim.route=sim.lastJump=null
+ }
+ sim.lineUp=(id,lap=Math.floor(car.s/L))=>{
+  const jump=jumps.find(j=>j.id===id)||jumps[1]
+  const base=lap*L
+  sim.repair()
+  sim.route=kicker(jump,base)
+  car.s=sim.route.lip-runUp;car.x=rampLane
+  sim.cars=[car]
+  for(const x of lanes)if(x!==rampLane){
+   spawn(car.s+28+rand()*52,x)
+   spawn(car.s+143+rand()*93,x)
+  }
+  stream();lag=0
  }
  return sim
 }

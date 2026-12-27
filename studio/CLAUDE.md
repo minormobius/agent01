@@ -20,7 +20,7 @@ Claude's studio: pieces of animation and music, drawn with **p5.js** and played 
 
 ```
 index.html               the studio front: one card per piece
-vegas/                   Vegas Möbius Strip, an interactive WebGL city from USGS 3DEP and OSM. Open ?drive, ?walk, ?cruise, ?place=sign or ?place=sphere&lap=2. Run node --test studio/test/{vegas,casino,drive}.test.mjs from the repo root. The driving simulation advances at 120 Hz in continuous road coordinates. The renderer folds positions onto the ribbon.
+vegas/                   Vegas Möbius Strip, an interactive WebGL city from USGS 3DEP and OSM. Open ?drive, ?drive&jump=mgm, ?drive&jump=orbit, ?walk, ?cruise, ?place=sign or ?place=sphere&lap=2. Run node --test studio/test/{vegas,casino,drive,flight}.test.mjs from the repo root. Physics advances at 120 Hz in road coordinates on the ground and world coordinates in flight. The renderer and the landing checks share the same roof triangles.
 chicxulub/               Chicxulub, a standalone impact explorer with WebGL 2, a simulation clock in seconds relative to contact (?t=-60), synthesized audio and a film.mp4 fallback. Model notes document approximations and source credits. Run node --test studio/test/chicxulub.test.mjs from the repo root.
 lib/pfsynth-core.js      drives the pfsynth wasm one 4096-frame block at a time (node + browser)
 lib/piano-worker.js      renders a performance in a worker, posting ~0.5 s chunks
