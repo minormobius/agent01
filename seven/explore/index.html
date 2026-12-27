@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="r326" aria-pressed="true">R326 · 369 stars</button>
+  <button id="two-waves" aria-pressed="true">Two waves · 371 stars</button>
+  <button id="r326" aria-pressed="false">R326 · 369</button>
   <button id="mix" aria-pressed="false">Patches</button>
   <button id="wave" aria-pressed="false">Wave</button>
   <button id="regrown" aria-pressed="false">Earlier fits</button>
@@ -66,6 +67,31 @@
   <p id="status" role="status">Loading the sheet…</p>
  </div>
  <div id="wavePanel" hidden>
+  <div id="duoControls" hidden>
+   <div class="duoRow" role="group" aria-label="Repair R468">
+    <button data-contact="468" aria-label="Inspect R468">R468</button>
+    <button data-root="468" data-step="0">Before</button>
+    <button data-root="468" data-step="1">Far side</button>
+    <button data-root="468" data-step="2">Closed</button>
+   </div>
+   <div class="duoRow" role="group" aria-label="Repair R450">
+    <button data-contact="450" aria-label="Inspect R450">R450</button>
+    <button data-root="450" data-step="0">Before</button>
+    <button data-root="450" data-step="1">Far side</button>
+    <button data-root="450" data-step="2">Closed</button>
+   </div>
+   <div class="duoDetail" role="group" aria-label="Inspect the selected repair">
+    <strong id="duoStatus">R468 · 4 edges</strong>
+    <button data-look="cross">Crossing</button><button data-look="clear">Cleared</button>
+   </div>
+   <div class="duoRow">
+    <button data-action="full" aria-label="Both closed">Both</button><button data-look="relay">Trace</button><button data-action="shuffle">Shuffle</button><button data-look="gaps">14 gaps</button>
+   </div>
+   <div id="duoTrace" class="duoDetail" hidden role="group" aria-label="Forced changes">
+    <strong id="duoCount"></strong>
+    <button data-shift="-1">Back</button><button data-shift="1">Next</button>
+   </div>
+  </div>
   <div id="tipControls" hidden role="group" aria-label="R326 repair">
    <button data-tip="old">368 stars</button>
    <button data-tip="fit">369 stars</button>
