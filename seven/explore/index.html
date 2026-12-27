@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="double-pass" aria-pressed="true">New · 375</button>
+  <button id="four-tips" aria-pressed="true">Four tips · 377</button>
+  <button id="double-pass" aria-pressed="false">R409 · 375</button>
   <button id="return-fold" aria-pressed="false">Repairs · 373</button>
   <button id="two-waves" aria-pressed="false">Waves · 371</button>
   <button id="r326" aria-pressed="false">R326 · 369</button>
@@ -69,6 +70,30 @@
   <p id="status" role="status">Loading the sheet…</p>
  </div>
  <div id="wavePanel" hidden>
+  <div id="cornerControls" hidden>
+   <div class="duoRow" role="group" aria-label="Toggle each new star">
+    <button data-switch-tip="0">R247</button>
+    <button data-switch-tip="1">R403</button>
+    <button data-switch-tip="2">R469</button>
+    <button data-switch-tip="3">R566</button>
+   </div>
+   <div class="duoRow" role="group" aria-label="Compare the two pairs">
+    <button data-combo="base">Start · 373</button>
+    <button data-combo="3">247 + 403</button>
+    <button data-combo="12">469 + 566</button>
+    <button data-combo="15">All four</button>
+   </div>
+   <div class="duoDetail" role="group" aria-label="Follow the changes">
+    <button data-follow="0">Trace R247</button>
+    <button data-follow="1">Trace R403</button>
+    <button data-holes>8 gaps</button>
+   </div>
+   <div id="cornerTrace" class="duoDetail" hidden>
+    <strong id="cornerStep"></strong>
+    <button data-advance="-1">Back</button>
+    <button data-advance="1">Next</button>
+   </div>
+  </div>
   <div id="passControls" hidden>
    <div class="duoRow" role="group" aria-label="R469 repair">
     <button data-root="469">R469</button>

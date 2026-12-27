@@ -236,14 +236,14 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 @media(max-width:1520px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{padding-inline:4px}}
 @media(max-width:940px){.choice{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.choice button{padding-inline:1px;white-space:normal;font-size:.78rem}.choice #r326{grid-column:1/-1;min-height:33px}}
 @media(max-width:390px){#tipControls button{font-size:.79rem}}
-#passControls,#returnControls,#duoControls,.duoRow,.duoDetail{display:grid;gap:5px}
+#cornerControls,#passControls,#returnControls,#duoControls,.duoRow,.duoDetail{display:grid;gap:5px}
 .duoRow{grid-template-columns:1fr repeat(3,1.16fr)}
 .duoDetail{grid-template-columns:1.3fr 1fr 1fr;align-items:center}
-#wavePanel #passControls button,#wavePanel #returnControls button,#wavePanel #duoControls button{padding-inline:2px;white-space:normal;font-size:clamp(.76rem,2.7vw,.9rem)}
+#wavePanel #cornerControls button,#wavePanel #passControls button,#wavePanel #returnControls button,#wavePanel #duoControls button{padding-inline:2px;white-space:normal;font-size:clamp(.76rem,2.7vw,.9rem)}
 #wavePanel [data-contact][aria-pressed=true]{background:#006e68}
 #wavePanel [data-look=cross][aria-pressed=true]{background:#97264b}
 #duoStatus{font-size:.8rem}
-@media(max-width:940px){.choice #double-pass{grid-column:span 2}.choice #r326{grid-column:span 1}}
+@media(max-width:940px){.choice #four-tips{grid-column:span 1}.choice #r326{grid-column:span 1}}
 #returnTrace button:disabled,#duoTrace button:disabled{opacity:.48;cursor:default}
 #returnControls strong{align-self:center;font-size:.78rem}
 #returnControls [data-show="cross"][aria-pressed=true]{background:#97264b}
@@ -257,3 +257,10 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 #passTrace button:disabled{opacity:.45}
 @media(min-width:941px) and (max-width:1170px){.choice{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.choice button{font-size:.85rem}}
 @media(min-width:1171px) and (max-width:1820px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{font-size:.86rem;padding-inline:4px}}
+#cornerControls .duoRow{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cornerControls .duoDetail{grid-template-columns:repeat(3,minmax(0,1fr))}
+#cornerControls [data-switch-tip][aria-pressed=true]{background:#006e65}
+#cornerStep{font-size:.82rem}
+#cornerTrace button:disabled{opacity:.45}
+@media(min-width:941px) and (max-width:1320px){.choice{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}.choice #four-tips{grid-column:span 2}.choice button{font-size:.85rem}}
+@media(max-width:940px){.choice #four-tips{white-space:normal}}
