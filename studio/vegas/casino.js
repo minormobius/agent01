@@ -45,6 +45,8 @@ $('help').onclick=()=>{
  info('Flamingo Casino','<p>Walk with WASD, the arrows or the thumbstick. Drag to look around. Tap a felt table or its seat label to sit. You can also press 1 for blackjack or 2 for roulette.</p><p>Walk through the exit behind the lobby or use The Strip to go outside. The circular arrow takes you back to the lobby.</p><p>This is an imagined Flamingo interior. The slot machines and lounge are scenery. Both table games share your $1,000 in play chips. Tap your balance to view or reset the session.</p>')
 }
 $('guide').onclick=e=>{
+ // Clicking an action can replace and resize the dialog before this bubbles.
+ if(e.target!==$('guide'))return
  const r=$('guide').getBoundingClientRect()
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('guide').close()
 }
