@@ -118,7 +118,7 @@ function update(){
  el('distB').textContent=fmt(fold.chords[1])
  // State the exact rational bound. Rounding up could overstate a certified value.
  el('lower').textContent='1 / '+((site?6250:500)*2**exp).toLocaleString('en-US')
- el('how').textContent=site===1494?'Five violet faces complete R1494. The first two already block R921, even with R2422 free.':site===921?'Four violet faces complete R921. This uses a different position for R2422. R1494 stays open.':'Slide right to halve the opening parameter. Both growth options use R566 and begin at 1/16 or tighter.'
+ el('how').textContent=site===1494?'R1494 puts R2422 outside the green band. Even if we free R2422, the first two violet faces already block R921.':site===921?'Four violet faces complete R921 with R2422 inside the green band. R1494 stays open.':'Slide right to halve the opening parameter. Both growth options use R566 and begin at 1/16 or tighter.'
  el('pathNote').textContent=root===566?'R566 barely moves along these paths. Choose R534 to see the openings change from pose to pose.':'R534 moves between marks. Its opening fraction stays fixed as the underlying hinges turn.'
  draw()
 }

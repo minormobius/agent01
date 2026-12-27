@@ -65,3 +65,17 @@
  #chords{margin:12px 0}
  .work{gap:12px}
 }
+
+.angles{border-top:1px solid var(--line);margin:15px 0 0;padding-top:14px;--plum:#724799;--teal:#016f60}
+.angles figcaption{font-size:1rem;font-weight:600}
+.angles p{color:#3b5663;font-size:.86rem;line-height:1.55;margin:8px 0 0}
+.angles p b{color:var(--teal)}
+.angLegend{display:flex;justify-content:space-between;color:var(--plum);font-size:clamp(.76rem,2.4vw,.88rem);font-weight:600;margin:12px 0 0;gap:4px}
+.angLegend span+span{color:var(--teal)}
+.angTrack{height:7px;margin:11px 0 8px;position:relative;background:#e4ebec;border-radius:5px}
+.angTrack i,.angTrack b{position:absolute}
+.angTrack i{left:80.224%;width:8.0984%;top:-4px;bottom:-4px;background:#82d7bf;border-radius:3px}
+.angTrack b{left:15.4526%;top:50%;width:14px;height:14px;background:currentColor;color:var(--plum);transform:translate(-50%,-50%);border:2px solid white;border-radius:100%}
+.angTrack b+b{left:82.2387%;color:var(--teal)}
+.controls:has([data-site="1494"][aria-pressed=true]) .angTrack b:first-of-type,
+.controls:has([data-site="921"][aria-pressed=true]) .angTrack b+b{box-shadow:0 0 0 2px currentColor}

@@ -24,7 +24,14 @@ Write s for the R534 parameter and t for the R566 parameter. Start at s = t = 1.
 
 4. **An earlier obstruction.** Retain just the first two faces BAP and BPQ of the R1494 construction. Even if all retained vertices may move by 0.00005 each, no embedded extension can complete R921. This allows R2422 to be chosen from scratch. The other three added faces are discarded.
 
-All four statements hold at **every time on each of the nine analytic paths**. The new positions vary continuously with the parameters and analytically along the paths. The scale-zero formulas define limits, but the coincident faces there violate embeddedness. The extensions in the table are alternatives. Neither increases the count of fifth-ring stars.
+5. **The shared angle is forced into a short arc.** Remove the entire R1494 continuation. Any embedded completion of R921 on this sheet with 0 < t ≤ 1/16 requires
+
+       109/19 < tan(θ/2) < 929/95
+            0 < tan(φ/2) ≤ 19/1024.
+
+   Here θ rotates R566 about R1494→R921 to place R2422. The angle φ rotates R567 about R921→R1495 to place R2423. Both rotations use the right-hand rule. The first interval runs from about 160.224° to 168.322°, the second from zero to about 2.126°. They are necessary conditions. The R921 continuation realizes a point in this rectangle. This test is for the stated sheet without the extra displacement allowance of statement 4.
+
+All five statements hold at **every time on each of the nine analytic paths**. The new positions vary continuously with the parameters and analytically along the paths. The scale-zero formulas define limits, but the coincident faces there violate embeddedness. The extensions in the table are alternatives. Neither increases the count of fifth-ring stars.
 
 ## Constructing the folds
 
@@ -112,9 +119,28 @@ In `shared`, inflate all retained positions by 1/20000 and cover the product of 
 
 Consequently, looking only for a different position of the shared point cannot repair this particular start. The obstruction concerns the chosen placement of the prefix, not the abstract triangles themselves.
 
+## Restricting both angles before building either fan
+
+The R1494 example uses θ = 2 arctan(11/10), about 95.45°. The R921 example uses θ = 2 arctan(32/5), about 162.24°. We can exclude the first angle for R921 without using **any** of the R1494 additions.
+
+At C write a lower-case letter for the ray vector to the corresponding capital letter. For four columns u,v,w,x take the determinants obtained by deleting one column at a time, multiplying them in order by +, −, −, +. Call these numbers a₁,a₂,a₃,a₄. Cofactor expansion gives
+
+    a₁ u + a₂ v = a₃ w + a₄ x.
+
+If all four signs agree then the sectors uv and wx meet along a nonzero ray. Multiplying by a sufficiently small positive number puts a common point inside both triangles at C. This contradicts embeddedness when the triangles share just C. If the first three signs agree and the fourth coefficient vanishes, the ray w itself is inside the first sector, which is also forbidden.
+
+The checker uses two versions of this observation near φ = 0.
+
+* On the negative side it can exclude a box by testing the four signs for (d,o,l,j). The triangles are CDO and CLJ.
+* On the positive side, take (b,s,l,k) and (b,s,l,j). Whenever the first three signs are positive in the first list and negative in the second, **the same fourth determinant** completes one of the two exclusions regardless of its sign. Thus CBS meets either CLK or CLJ away from C. This handles the transition between two different crossings.
+
+Why can this work uniformly down to a shut fold? Put v = |tan(φ/2)|. The rotation formula gives L − D = v γ for a bounded, directly evaluated vector γ on each side of zero. We already have B − D = t β. Whenever the first and third columns occur together in a minor, subtract the first from the third. This gives v γ or v γ − t β. Check each coefficient vector separately for the required determinant sign. Both v and t are positive in an embedded candidate, since φ = 0 gives L = D. No numerical resolution of the small difference is necessary.
+
+In `angle_window` ordinary edge piercings and this cone test exclude 62 arcs of the second angle. Every remaining arc has 0 ≤ tan(φ/2) ≤ 19/1024 by the homogeneous control points. For (h,p,q) the half-angle tangent is q/(h+p), so the control inequalities persist by convexity. On the second quadrant of θ, the parameter x in [0,1] gives (h,p,q) = (1+x², −2x, 1−x²) and tan(θ/2) = (1+x)/(1−x). The checker covers every other quadrant and the closed complement of (360/512,417/512) in this one. Of the resulting angle boxes 791 fail by direct piercing and 560 fail on both root branches. The two interval bounds in statement 5 follow. They remove over 97% of the shared circle without restricting the shape of a future R1494 fan.
+
 ## The construction plan
 
-1. **Choose the shared vertex first.** Release R2421 and R3922 before committing to the fan at R1494. Keep R2422 free on its circle about R1494–R921. Bound the angles that can finish R921 by sweeping R2423 and solving both roots for R3924. Intersect those angles with the ones that can finish R1494. If the sets are disjoint, change the two hinge angles independently or refit the neighboring support before adding more faces.
+1. **Choose the shared vertex first.** Release R2421 and R3922 before committing to the fan at R1494. Restrict R2422 and R2423 immediately to the two intervals above. Sweep the two free angles for R2421 about BA and R3922 about BP. Solve both roots for R3923 at B,Q,S and both for R3924 at C,L,S. Check the two fans against each other as well as against the retained sheet. If the sets are disjoint, change the two hinge angles independently or refit the neighboring support before adding more faces.
 2. **Test the next shared edges.** For a surviving interval, complete R1493 as well and check both ends of the new strip against the old sheet. Record the boundary angles, the normalized offsets and the half-spaces that earlier faces avoid. Check a whole interval of inputs. A single successful angle can be isolated.
 3. **Prove a repeatable rule.** Find a finite list of such boundary conditions whose outputs satisfy the same list at a smaller scale. Prove that adjacent choices agree, the untouched parts stay separated from future additions, and every pending vertex is eventually completed. A shrinking family on one finite disk does not by itself give that induction.
 4. **In parallel, close ring six.** Neither fold changes R7, R13, R27, R128, R212, R347, R565, R918 or R1491. The [two R565 piercings](README.md#the-last-tip-forces-a-change-on-the-first-fit) survive exactly. A joint solve for R565, R566 and R567 must release part of that support. Track the two faces sharing the R212–R347 edge and the position of R921 together. Retest all old faces on the continuous paths before counting a 385th closure.

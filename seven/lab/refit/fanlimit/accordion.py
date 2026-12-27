@@ -410,6 +410,18 @@ SHARED_WITNESSES = (
 )
 
 
+def hinge_cover(base, i, j, ref):
+    control = circle(base[i], base[j], base[ref])
+
+    @lru_cache(None)
+    def cover(arc):
+        pts = [control(z)[0] for z in arc]
+        mid = pts[1][0]
+        return pts, (mid, max(length(sub(x, mid)) + r for x, r in pts))
+
+    return cover
+
+
 def shared(pts, tri, pad=0):
     c, j, b, s, h, k = 921, 1495, 1494, 2422, 2423, 3924
     fixed = pts.keys() - {s, 3923}
@@ -430,19 +442,8 @@ def shared(pts, tri, pad=0):
         assert len(set(w)) == 5 and w[:2] in bars and w[2:] in required
     base = {i: (x, r + pad) for i, (x, r) in pts.items() if i in fixed}
 
-    def hinge(i, j, ref):
-        control = circle(base[i], base[j], base[ref])
-
-        @lru_cache(None)
-        def cover(arc):
-            pts = [control(z)[0] for z in arc]
-            mid = pts[1][0]
-            return pts, (mid, max(length(sub(x, mid)) + r for x, r in pts))
-
-        return cover
-
-    left = hinge(b, c, 566)
-    right = hinge(c, j, 567)
+    left = hinge_cover(base, b, c, 566)
+    right = hinge_cover(base, c, j, 567)
 
     def visit(a, d, depth):
         ca, sa = left(a)
@@ -471,6 +472,157 @@ def shared(pts, tri, pad=0):
         leaves,
         "padding",
         pad * 10**6 // D,
+        flush=True,
+    )
+
+
+# No prefix faces required. At the center C, rays in a common cone
+# give intersections arbitrarily close to C, independent of clearance.
+def cone_crossing(z, arc, beta):
+    c, j, o, b, d, l, s, k = 921, 1495, 566, 1494, 567, 2423, 2422, 3924
+    if any(p < 0 or 10 * abs(q) > h for h, p, q in arc):
+        return False
+    sign = 1 if all(q >= 0 for _, _, q in arc) else -1
+    if any(sign * q < 0 for _, _, q in arc) or (sign == 1 and k not in z):
+        return False
+    # |tan(phi/2)| <= bound/D by positivity of the homogeneous weights.
+    # At phi=0, L=D already contradicts embeddedness.
+    bound = max(abs(q) * D // (h + p) + 1 for h, p, q in arc)
+    _, gamma = twist(z[c], z[j], z[d], (sign * D, 0), (bound // 2, bound // 2 + 1))
+    offsets = [gamma]
+    zero = ((0, 0, 0), 0)
+
+    def signs(ids, target, count):
+        # For column i omit it and multiply the determinant by +,-,-,+.
+        rays = [diff(z[i], z[c]) for i in ids]
+        for i in range(count):
+            cols = rays.copy()
+            cols.pop(i)
+            # When both the first and third column remain, replace
+            # the third by its difference from the first. Test each
+            # generator of that difference separately.
+            choices = offsets if i in (1, 3) else [None]
+            for shift in choices:
+                if shift is not None:
+                    cols[1 if i == 1 else 2] = shift
+                try:
+                    if orientation(zero, *cols) != target * (-1 if i in (1, 2) else 1):
+                        return False
+                except AssertionError:
+                    return False
+        return True
+
+    if sign < 0:
+        return signs([d, o, l, j], 1, 4)
+    # L-B = |tan(phi/2)| gamma - t beta. The fourth minor is
+    # identical for the two tests, so one of the cones must meet BS.
+    offsets.append(diff(zero, beta))
+    return signs([b, s, l, k], 1, 3) and signs([b, s, l, j], -1, 3)
+
+
+def angle_window(pts, tri, beta):
+    """Necessary angular bounds even if no other ring-seven vertices are kept."""
+    c, j, b, s, l, k = 921, 1495, 1494, 2422, 2423, 3924
+    required = {f for f in tri if set(f) <= pts.keys() | {s, l, k}}
+    assert {f for f in required if c in f} == {
+        (566, 567, 921),
+        (566, 921, 1494),
+        (567, 921, 1495),
+        (921, 1494, 2422),
+        (921, 1495, 2423),
+        (921, 2423, 3924),
+        (921, 2422, 3924),
+    }
+    witnesses = [w for w in SHARED_WITNESSES if not {2421, 3922}.intersection(w)] + [
+        (48, 138, 921, 2423, 3924),
+        (48, 227, 921, 2422, 3924),
+        (2422, 3924, 48, 138, 227),
+        (921, 3924, 48, 138, 227),
+        (2423, 3924, 48, 138, 227),
+        (2422, 3924, 138, 227, 372),
+    ]
+    bars = {e for f in required for e in combinations(f, 2)}
+    for w in witnesses:
+        assert len(set(w)) == 5 and w[:2] in bars and w[2:] in required
+    base = {
+        i: pts[i]
+        for i in set(chain.from_iterable(witnesses)) | {566, 567, c, j, b}
+        if i in pts
+    }
+    assert not base.keys() & {s, l, k, *CASES[534][:2], *CASES[534][4:6]}
+    left = hinge_cover(base, b, c, 566)
+    right = hinge_cover(base, c, j, 567)
+    leaves = Counter()
+
+    def trim(arc, depth=0):
+        # Leave only the first 19 dyadic pieces of quadrant one (of 1024).
+        _, y = right(arc)
+        z = base | {l: y}
+        if cone_crossing(z, arc, beta) or any(
+            cuts(z, w) for w in witnesses if k not in w and s not in w
+        ):
+            leaves["second angle"] += 1
+            return []
+        if all(p > 0 and 0 <= 1024 * q <= 19 * (h + p) for h, p, q in arc):
+            return [arc]
+        assert depth < 16
+        return [v for part in halves(arc) for v in trim(part, depth + 1)]
+
+    allowed = [v for arc in arcs for v in trim(arc)]
+    assert allowed
+
+    def pair(a, d, depth=0):
+        aa, x = left(a)
+        bb, y = right(d)
+        z = base | {s: x, l: y}
+        if any(cuts(z, w) for w in witnesses if k not in w):
+            leaves["piercing"] += 1
+            return
+        try:
+            roots = third_balls(z[c], bb, aa)
+        except AssertionError:
+            roots = ()
+        if roots is None:
+            leaves["no root"] += 1
+            return
+        if roots and all(
+            cone_crossing(z | {k: p}, d, beta)
+            or any(cuts(z | {k: p}, w) for w in witnesses if k in w)
+            for p in roots
+        ):
+            leaves["both roots"] += 1
+            return
+        assert depth < 22, (a, d)
+        if depth % 2:
+            for child in halves(d):
+                pair(a, child, depth + 1)
+        else:
+            for child in halves(a):
+                pair(child, d, depth + 1)
+
+    # In quadrant two a parameter x gives tan(theta/2)=(1+x)/(1-x).
+    # Cover the closed complement of x in (360/512,417/512).
+    def cover(arc, lo, hi):
+        if hi <= 360 or lo >= 417:
+            for d in allowed:
+                pair(arc, d)
+        elif lo < 360 or hi > 417:
+            m = (lo + hi) // 2
+            assert lo < m < hi
+            a, b = halves(arc)
+            cover(a, lo, m)
+            cover(b, m, hi)
+
+    assert arcs[1] == ((1, 0, 1), (1, -1, 1), (2, -2, 0))
+    for i, arc in enumerate(arcs):
+        if i == 1:
+            cover(arc, 0, 512)
+        else:
+            for d in allowed:
+                pair(arc, d)
+    print(
+        "R921 requires 109/19 < tan(theta/2) < 929/95 and 0 < tan(phi/2) <= 19/1024",
+        dict(leaves),
         flush=True,
     )
 
@@ -602,6 +754,7 @@ def check_one(get, index, o, site=None):
         blocked(wide, tri, {2421, 2422, 3922}, D // 50)
         blocked(wide, tri, {2422}, D // 20)
         shared(wide, tri, D // 20000)
+        angle_window({i: wide[i] for i in index}, tri, data(0, 1, 0, 1)[1][b])
     return [wide[i] for f in changed for i in f]
 
 
