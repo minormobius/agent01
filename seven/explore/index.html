@@ -73,19 +73,24 @@
  </div>
  <div id="wavePanel" hidden>
   <div id="frontierControls" hidden>
-   <div class="duoRow" role="group" aria-label="Toggle five private tips on the refitted sheet">
+   <div class="duoRow" role="group" aria-label="Choose which star is open">
+    <button data-gap="565">Open R565</button>
+    <button data-gap="566">Open R566</button>
+    <button data-gap="567">Open R567</button>
+   </div>
+   <div class="duoRow" id="fiveNewTips" role="group" aria-label="Toggle five private tips on the refitted sheet">
     <button data-omit="0">R534</button>
     <button data-omit="1">R295</button>
     <button data-omit="2">R535</button>
     <button data-omit="3">R582</button>
     <button data-omit="4">R483</button>
    </div>
-   <div class="duoRow" role="group" aria-label="Two blocked positions at R565">
+   <div class="duoRow" role="group" aria-label="Two blocked positions at the open star">
     <button data-whole="31">All five</button>
-    <button data-trial="1">R565 · 1</button>
-    <button data-trial="-1">R565 · 2</button>
+    <button data-trial="1">Try tip 1</button>
+    <button data-trial="-1">Try tip 2</button>
    </div>
-   <div class="duoRow" role="group" aria-label="Two consecutive tight folds">
+   <div class="duoRow" id="foldControls" role="group" aria-label="Two consecutive tight folds">
     <button data-stack="534">R534 folds</button>
     <button data-stack="566">R566 folds</button>
    </div>

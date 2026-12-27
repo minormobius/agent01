@@ -4,7 +4,7 @@ Seven around in three dimensions · Research note for independent review · 27 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
-**[One gap at R565](https://proofs.mino.mobi/seven/explore/#frontier).** Claude’s R534, R295 and R535 join R582 and R483. **384 of 385 stars, 1,007 of 1,008 rim sites and 2,238 faces** clear 0.002 on all nine paths. The last tip forces a displacement above 0.007. The two tightest pairs of folds trade places twice or more. [Proof and limits](#one-gap-at-r565) · Run `python3 -S last_gap.py`.
+**[Three ways to reach 384](https://proofs.mino.mobi/seven/explore/#frontier).** Claude’s R534, R295 and R535 join R582 and R483. Two more fits close R565 while opening R566 or R567. Each has **384 of 385 stars, 1,007 of 1,008 rim sites and 2,238 faces** with clearance above 0.002 on all nine paths. Every pair of stars can close together. A single fit with all 385 remains open. [Proof and limits](#one-gap-at-r565) · Run `python3 -S last_gap.py`.
 
 **[Six tips on one sheet](https://proofs.mino.mobi/seven/explore/#six-tips).** Claude’s R561 and R562 join the four tips below. **379 of 385 stars, 1,002 of 1,008 rim sites and 2,228 faces** clear 0.002 on all nine paths. [Proof and limits](#six-tips-on-one-sheet) · Run `python3 -S six_tips.py` here.
 
@@ -711,9 +711,11 @@ The remaining six tips would add twelve triangles to finish ring six. The argume
 
 ## One gap at R565
 
-**Result.** On each of the nine analytic paths through the same four marked placements there is an embedded unit equilateral sheet with 1,624 vertices, 2,238 faces and all but one of the 385 fifth-ring stars complete. Disjoint subfaces stay more than 0.002 apart. There are 1,007 of 1,008 vertices of ring six. The physical vertices in rings zero through three follow the earlier paths, including the seven pins. The sheet is finite.
+**Result.** Three fits close 384 stars each. [Every pair of stars can close together](#three-fits-every-pair-of-stars). The 385th simultaneous closure remains open.
 
-Run `python3 -S seven/lab/refit/fanlimit/last_gap.py` from the repository root on branch `claude/seven-frame-refit` with assertions enabled. The proof uses only the standard library. Add `--write` to regenerate the [viewer](https://proofs.mino.mobi/seven/explore/#frontier) data. The single script reconstructs the witnesses, checks their constraints, checks all nine motions and proves the two statements below. No search or browser code enters the proof.
+On each of the nine analytic paths of the first fit through its four marked placements there is an embedded unit equilateral sheet with 1,624 vertices, 2,238 faces and all but one of the 385 fifth-ring stars complete. Disjoint subfaces stay more than 0.002 apart. There are 1,007 of 1,008 vertices of ring six. The physical vertices in rings zero through three follow the earlier paths, including the seven pins. The sheet is finite.
+
+Run `python3 -S seven/lab/refit/fanlimit/last_gap.py` from the repository root on branch `claude/seven-frame-refit` with assertions enabled. The proof uses only the standard library. Add `--write` to regenerate the [viewer](https://proofs.mino.mobi/seven/explore/#frontier) data. The single script reconstructs the witnesses, checks their constraints, checks all nine motions and proves the displacement and fold bounds below. No search or browser code enters the proof.
 
 ### Installing the five repairs
 
@@ -733,7 +735,7 @@ R535 revises some of the R534 positions. R295 shortens the R786–R1275 chord at
 
 For each path, `verify` checks the polynomial predictor and contraction with the individual bounds on parent-edge lengths. The worst correction is below 0.00000446. The older bound 0.000000262 need not hold after R535. We allow 0.00001 here. The separating projections in `check_tubes` already pad by 0.00002 per point. With the actual final faces, 82,595 adaptive tests suffice, down to dyadic denominator 256. Every earlier star stays complete. Omitting any subset of the five tips from this **final** fit gives 32 certified subcomplexes. The switches remove only tips and their two incident faces. They do not undo the refits.
 
-### The last tip forces a change
+### The last tip forces a change on the first fit
 
 At any time on any of the nine paths, completing the sheet requires moving at least one of R7, R13, R27, R128, R212, R347, R565, R918 and R1491 by **more than 0.007**. The assertion is relative to this placement, even if every other site is free.
 
@@ -746,7 +748,30 @@ Indeed, R1490 must be a unit from R565, R918 and R1491. Because R565 is joined t
 
 These are disjoint simplices in the abstract disk, so either piercing contradicts embeddedness. The two pink triangles in the viewer are rejected trials. The argument leaves larger rearrangements open.
 
+### At least four old vertices must move
+
+Fix any time on any one of the nine certified paths. Compare the labeled vertices of that placement with those of **any embedded realization of the complete sixth disk** in the same coordinate system. Among the 53 old vertices in `repair_cost.SUPPORT`, count how many Euclidean displacements exceed each threshold, measured in edge lengths.
+
+| Threshold | Minimum count | Exception sets checked separately |
+|---|---:|---:|
+| 0.007 | 1 | The nine vertices above suffice |
+| 0.0001 | 3 | 432 pairs |
+| 0.000025 | 4 | 10,182 triples |
+
+The counts are simultaneous lower bounds and need not be added. The new vertex R1490 does not count. All vertices outside the 53 may move arbitrarily. The set consists of the 22 labels in `CORE` and all their neighbors in the full disk, with R1490 deleted.
+
+**Proof.** Suppose at most two or three sites exceed the corresponding threshold. Enlarge the exception set to exactly that size. If it avoids the nine vertices above, the 0.007 result already gives a contradiction. The remaining cases number C(53, k) − C(44, k) for k equal to two or three. For each, discard the positions of all exceptions. Enclose the remaining sites as above with the new displacement allowance. [repair_cost.py](repair_cost.py) eliminates every case using the following tests.
+
+1. Reject a branch if a certified strict piercing occurs between a disjoint edge and triangle of the full disk. When R565, R918 and R1491 have enclosures, test both possible positions for R1490 or prove that neither exists.
+2. An unknown vertex adjacent to three known sites can be recovered by the same three-sphere calculation when one of the three is joined to both others. Keep both root balls unless an additional unit edge is impossible by the triangle inequality. Testing a single choice of centers suffices if **all** its surviving branches are excluded.
+3. For a site joined to both ends of a known unit edge, cover its full circle of radius √3/2. A known third vertex of an equilateral face supplies the reference direction. Use the four rational quadratic arcs and their subdivisions from `fans.py`. Positive weights place an arc in the convex hull of its three control points. A ball around the middle nominal control with radius the maximum of the three center distances plus the corresponding uncertainties encloses that hull.
+4. For two free angles, take the product of two such circles and bisect the angles alternately. In the first case sweep R918 and R1491 about R565–R346 and R565–R919, then solve for R1490. In the second sweep R919 and R1490 about R565–R347 and R565–R918, then solve for R1491. Each solve retains both signs.
+
+All enclosures use integer arithmetic. An inconclusive test or the subdivision depth limit never certifies a branch. Each contradiction uses only necessary conditions on a completion. This bounds the size of a repair around the current fit. It leaves larger refits and the infinite problem open.
+
 ### Two folds trade places
+
+This comparison concerns the first fit with R565 open.
 
 Measure a pair of consecutive folds by the larger of the two distances between opposite vertices. For faces OAB, OBC, OCD the score is max(|A−C|, |B−D|). Each distance equals √3 times the sine of half the hinge opening, with zero denoting a shut fold. This follows by intersecting the two unit spheres centered at the endpoints of the hinge. Both opposite vertices lie on the resulting circle of radius √3/2.
 
@@ -758,3 +783,34 @@ There are 616 complete stars and seven consecutive triples at each. Of those 4,3
 | R566 | 1493, 1494, 921, 567 | (0.01308, 0.01313) | (0.01308, 0.01313) | (0.01308, 0.01313) |
 
 At R566 the two separate chord bounds (0.00223, 0.00229) and (0.01308, 0.01313) hold over the entire paths. At R534 the three entries use exact predictor evaluation at 1/3, 2/3 and 1 on the Chebyshev interval, with the correction allowed at both endpoints of each chord. Continuity gives **at least two ties for the tightest pair on every path** between C and D. This locates two examples for studying nearly shut folds. It supplies no repeatable continuation by itself.
+
+### Three fits, every pair of stars
+
+**Every pair of fifth-ring stars occurs together on some verified sheet.** We have three placements of the labeled sixth disk with exactly one tip deleted. Each supports all nine motions through its own four marks, with the same seven pins and the same trajectories through ring three. Each has 1,624 vertices, 2,238 faces, 816 changing sites and clearance above 0.002. The missing stars are distinct.
+
+| Only gap | Absent tip | Rows refitted from the first placement | Adaptive separation tests |
+|---|---|---:|---:|
+| R565 | R1490 | Base | 82,595 |
+| R566 | R1494 | [123](open566.json) | 82,608 |
+| R567 | R1496 | [97](open567.json) | 82,528 |
+
+The two new fits were found by tracing the last collision after a refit near R212. Removing one private tip from the affected star let R565 close while keeping every star outside the three. In the [viewer](https://proofs.mino.mobi/seven/explore/#frontier), select **Open R565**, **Open R566** or **Open R567**. Each button loads a separate fit. There is no claimed motion between them.
+
+**Proof.** For each alternative start again with the base physical map, delete the indicated tip, remove the labels being replaced and install the replacement rows in order. R1490 is among the replacements. All predecessor, determinant and marked error checks above apply. For efficiency the two sets of auxiliary rows share a single triangular system. The second physical map does not inherit the first alternative's replacements. The checker verifies all physical edges through the predecessor sets, counts complete links and runs the separating projections independently on each face list. All three use the same depth bound 13 and the same correction allowance 0.00001.
+
+Any chosen pair of stars misses at least one of R565, R566, R567. Use the sheet with that gap. Equivalently, all 382 other stars and any two of these three coexist. This does not imply that the triple coexists with the other 382. The missing tips cannot simply be copied between fits.
+
+### One branch always hits the star of R212
+
+For each placement take the two neighbors of the missing tip other than the parent, in increasing label order. The first root uses the positive cross product in this convention. The six strict piercings below hold over all nine paths, including an additional displacement up to the indicated radius at **each** old vertex. These radii are sufficient bounds, not optimal values.
+
+| Gap | Root | Piercing edge | Pierced triangle | Radius |
+|---|---|---|---|---:|
+| R565 | + | R1490–R1491 | R128, **R212**, R347 | 0.007 |
+| R565 | − | R918–R1490 | R7, R13, R27 | 0.007 |
+| R566 | + | R921–R1494 | **R212**, R347, R566 | 0.0002 |
+| R566 | − | R921–R1494 | R347, R919, R1492 | 0.0002 |
+| R567 | + | R922–R1496 | **R212**, R213, R348 | 0.0001 |
+| R567 | − | R567–R1496 | R346, R918, R1489 | 0.0001 |
+
+The same ball and orientation argument as for R565 proves the rows. R212 is a common location of a blocking face in this family. There is no deduction that R212 itself has to move, or that another fit cannot evade all three crossings.

@@ -799,3 +799,25 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Double folds exchange the lead twice between C and D on all nine paths.')
+for(const [root,tip] of [[566,1494],[567,1496]]){
+ const variant=JSON.parse(read('open'+root+'-fit.json'))
+ assert.deepEqual(variant.holes,{[root]:[tip]})
+ for(const v of [565,566,567]){
+  assert.equal(variant.T.filter(t=>t.includes(v)).length,v===root?5:7)
+ }
+ for(let k=0;k<9;k++){
+  const {P,T,active}=regrow(patternScene(patterns,k),rim,variant)
+  assert.equal(active.length,816)
+  assert.equal(T.length,2238)
+  for(const frame of P){
+   unitFaces(frame,T)
+   for(const side of [1,-1]){
+    const trial=tipTrial(variant,{P:frame},side,root)
+    unitFaces(trial.P,trial.T)
+    strictPiercing(...trial.T.flat().slice(1).map(i=>trial.P[i]))
+    if(side===1)assert.ok(trial.T[1].includes(212))
+   }
+  }
+ }
+}
+console.log('Three separate 384-star fits. Both branches blocked at each gap.')
