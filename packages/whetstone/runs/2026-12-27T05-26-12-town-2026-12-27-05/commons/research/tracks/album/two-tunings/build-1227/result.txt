@@ -1,0 +1,122 @@
+== 0. the score measured is pass 19's (build-1220), unchanged
+== 1. A2 (midi 45) vel 0.5 alone, RMS per 50 ms, dB re full scale: damper at 0.5 s (pass 19), 1.4 s (the hold), never (8 s)
+-- dur 0.5
+0.00 -17.2  0.05 -17.2  0.10 -17.2  0.15 -17.3  0.20 -19.2  0.25 -19.9  0.30 -22.4  0.35 -22.9  0.40 -25.1  0.45 -29.0  
+0.50 -29.0  0.55 -24.1  0.60 -23.7  0.65 -24.4  0.70 -26.2  0.75 -27.5  0.80 -28.7  0.85 -32.1  0.90 -33.2  0.95 -38.7  
+1.00 -38.8  1.05 -36.0  1.10 -35.7  1.15 -36.8  1.20 -39.1  1.25 -42.7  1.30 -44.5  1.35 -48.3  1.40 -51.0  1.45 -51.3  
+1.50 -51.0  1.55 -49.7  1.60 -49.4  1.65 -51.4  1.70 -54.7  1.75 -56.8  1.80 -57.7  1.85 -58.3  1.90 -60.7  1.95 -62.4
+-- dur 1.4
+0.00 -17.2  0.05 -17.2  0.10 -17.2  0.15 -17.3  0.20 -19.2  0.25 -19.9  0.30 -22.4  0.35 -22.9  0.40 -25.1  0.45 -29.0  
+0.50 -28.0  0.55 -27.0  0.60 -27.3  0.65 -28.5  0.70 -29.8  0.75 -33.1  0.80 -33.8  0.85 -36.9  0.90 -39.2  0.95 -43.7  
+1.00 -46.7  1.05 -46.7  1.10 -49.1  1.15 -50.5  1.20 -50.9  1.25 -50.1  1.30 -48.1  1.35 -47.5  1.40 -49.1  1.45 -46.9  
+1.50 -45.4  1.55 -46.1  1.60 -47.9  1.65 -48.0  1.70 -49.3  1.75 -50.7  1.80 -50.6  1.85 -56.0  1.90 -59.9  1.95 -56.9
+-- dur 8.0
+0.00 -17.2  0.05 -17.2  0.10 -17.2  0.15 -17.3  0.20 -19.2  0.25 -19.9  0.30 -22.4  0.35 -22.9  0.40 -25.1  0.45 -29.0  
+0.50 -28.0  0.55 -27.0  0.60 -27.3  0.65 -28.5  0.70 -29.8  0.75 -33.1  0.80 -33.8  0.85 -36.9  0.90 -39.2  0.95 -43.7  
+1.00 -46.7  1.05 -46.7  1.10 -49.1  1.15 -50.5  1.20 -50.9  1.25 -50.1  1.30 -48.1  1.35 -47.5  1.40 -47.3  1.45 -47.4  
+1.50 -47.6  1.55 -47.6  1.60 -47.8  1.65 -48.0  1.70 -47.9  1.75 -47.9  1.80 -47.7  1.85 -48.2  1.90 -48.3  1.95 -48.7
+
+== 2. the release minus the held note (same score up to 0.5 s, so the difference is only what the damper does)
+before 0.5 s, max |diff|: 0.00e+0
+0.45 -240.0  0.50 -29.3  0.55 -26.6  0.60 -26.3  0.65 -26.3  0.70 -27.8  0.75 -28.7  0.80 -30.6  0.85 -32.2  0.90 -33.4  
+0.95 -38.6  1.00 -38.8  1.05 -36.3  1.10 -35.8  1.15 -36.5  1.20 -38.2  1.25 -41.1  1.30 -43.2  1.35 -45.2  1.40 -46.5  
+1.45 -47.0
+
+== 3. where the release energy sits: power at the first 12 partials of 110 Hz against the midpoints between them, 0.50-0.80 s
+released  partials sum -33.7  midpoints sum -80.5  harmonic/inharmonic 46.8 dB  | per partial -34.1 -44.9 -55.9 -63.3 -88.7 -114.0 -117.3 -132.1 -130.6 -145.4 -114.3 -136.5
+held      partials sum -37.2  midpoints sum -79.4  harmonic/inharmonic 42.1 dB  | per partial -37.4 -52.9 -59.4 -64.2 -85.0 -111.5 -105.6 -126.9 -119.9 -129.0 -109.6 -153.9
+diff      partials sum -35.8  midpoints sum -90.4  harmonic/inharmonic 54.6 dB  | per partial -37.1 -42.0 -53.7 -74.2 -94.1 -114.5 -104.7 -123.2 -122.2 -129.7 -110.9 -136.3
+broadband 3-10 kHz probe, 0.50-0.60 s: released -119.7  held -120.2  diff -138.0
+
+== 4. does the release scale with the string? A2 vel 0.5, damper at t; level of the release (diff vs held) in the 0.3 s after, and the held note at t
+damper 0.2 s: string just before -17.3  release diff -21.9  released note -24.8 vs held -22.0
+damper 0.5 s: string just before -29.0  release diff -27.4  released note -25.4 vs held -28.5
+damper 1.0 s: string just before -43.7  release diff -37.6  released note -36.6 vs held -48.7
+damper 2.0 s: string just before -48.7  release diff -46.3  released note -52.1 vs held -49.2
+damper 4.0 s: string just before -61.0  release diff -57.6  released note -63.0 vs held -62.0
+
+== 5. and with the strike: damper at 0.5 s, velocity varied
+vel 0.05: string 0.45-0.50 -87.5  release diff 0.5-0.8 -96.8  ratio -9.4 dB
+vel 0.2: string 0.45-0.50 -41.6  release diff 0.5-0.8 -40.0  ratio 1.6 dB
+vel 0.5: string 0.45-0.50 -29.0  release diff 0.5-0.8 -27.4  ratio 1.6 dB
+vel 0.9: string 0.45-0.50 -21.6  release diff 0.5-0.8 -20.5  ratio 1.0 dB
+
+== 6.shared  --v3cell shared: her cell notes, his note of the same name under them (ring.mjs; verdict on partials 1, 2)
+verse  her note  at     miss c  his last strike of it  | his - hers at partial 1, 2, 3 (dB)   verdict
+  1    midi 64    2.5     2.0    1.4 s before         |  -15.9  -13.2    9.8   null
+  1    midi 66    2.8   -15.6    2.0 s before         | -104.5  -84.6   16.7   clear
+  1    midi 64    3.1     2.0    2.0 s before         |  -22.7  -20.3    3.7   null
+  1    midi 62    3.4    -2.0    2.0 s before         |  -85.3  -88.1  -39.2   null
+  1    midi 69    9.1     0.0    1.4 s before         | -110.6  -99.0  -72.2   null
+  1    midi 71    9.4     3.9    2.0 s before         | -106.2  -91.0   17.2   clear
+  1    midi 69    9.7     0.0    2.0 s before         | -110.5  -92.2  -57.9   null
+  1    midi 68   10.0   -11.7    2.0 s before         |  -87.4  -89.4  -84.6   clear
+  2    midi 66   14.7   -15.6    0.4 s before         |  -32.9  -20.5   -1.3   clear
+  2    midi 68   15.0   -11.7    1.0 s before         |  -74.1  -61.2   17.5   clear
+  2    midi 66   15.3   -15.6    1.0 s before         |  -69.8  -48.6  -29.8   clear
+  2    midi 64   15.6     2.0    1.0 s before         |  -63.0  -78.1  -64.9   null
+  2    midi 66   20.3   -15.6    0.4 s before         |  -33.0  -20.4   -0.8   clear
+  2    midi 68   20.6   -11.7    1.0 s before         |  -74.1  -61.2   17.5   clear
+  2    midi 66   20.9   -15.6    1.0 s before         |  -93.6  -81.3  -72.9   clear
+  2    midi 64   21.2     2.0    1.0 s before         |  -63.0  -78.2  -61.5   null
+  3    midi 52   26.3     2.0    0.5 s before         |  -49.5  -54.9  -57.0   null
+  3    midi 57   31.0     0.0    0.5 s before         |  -32.4  -35.2  -25.7   null
+-- his cell notes, her strings near his pitch under them (back.mjs; partials 1 and 2)
+his midi 66 at  13.7: her string  -15.6 c, struck   3.4 s before, released   1.2 s before | hers - his, partials 1, 2:  -84.6 -103.1  clear
+his midi 68 at  14.0: her string  -11.7 c, struck   4.0 s before, released   3.7 s before | hers - his, partials 1, 2:  -19.2  -57.9  COLLIDES
+his midi 66 at  14.3: her string  -15.6 c, struck   4.0 s before, released   1.8 s before | hers - his, partials 1, 2:  -40.5  -69.1  clear
+his midi 64 at  14.6: her string    2.0 c, struck  11.5 s before, released  11.2 s before | hers - his, partials 1, 2:  -28.9  -37.6  null
+his midi 66 at  19.3: her string  -15.6 c, struck   4.0 s before, released   3.7 s before | hers - his, partials 1, 2: -105.8 -107.7  clear
+his midi 68 at  19.6: her string  -11.7 c, struck   4.6 s before, released   4.3 s before | hers - his, partials 1, 2:  -19.2  -57.9  COLLIDES
+his midi 66 at  19.9: her string  -15.6 c, struck   4.6 s before, released   4.3 s before | hers - his, partials 1, 2:  -40.5  -69.3  clear
+his midi 64 at  20.2: her string    2.0 c, struck   4.6 s before, released   4.3 s before | hers - his, partials 1, 2:  -28.9  -37.6  null
+his midi 57 at  30.5: her string    0.0 c, struck  10.7 s before, released  10.2 s before | hers - his, partials 1, 2:  -10.3  -21.1  null
+his midi 61 at  35.5: her string  -13.7 c, struck  31.8 s before, released  29.6 s before | hers - his, partials 1, 2:  -58.0  -60.8  clear
+his midi 62 at  35.8: her string   -2.0 c, struck  32.4 s before, released  32.1 s before | hers - his, partials 1, 2:  -53.7  -70.8  null
+his midi 61 at  36.1: her string  -13.7 c, struck  32.4 s before, released  30.2 s before | hers - his, partials 1, 2:  -81.9  -78.8  clear
+2 of 12 of his cell notes have an off-pitch string of hers sounding within 20 dB of him
+
+== 6.just  --v3cell just: her cell notes, his note of the same name under them (ring.mjs; verdict on partials 1, 2)
+verse  her note  at     miss c  his last strike of it  | his - hers at partial 1, 2, 3 (dB)   verdict
+  1    midi 64    2.5     2.0    1.4 s before         |  -15.9  -13.2    9.8   null
+  1    midi 66    2.8   -15.6    2.0 s before         | -104.5  -84.6   16.7   clear
+  1    midi 64    3.1     2.0    2.0 s before         |  -22.7  -20.3    3.7   null
+  1    midi 62    3.4    -2.0    2.0 s before         |  -85.3  -88.1  -39.2   null
+  1    midi 69    9.1     0.0    1.4 s before         | -110.6  -99.0  -72.2   null
+  1    midi 71    9.4     3.9    2.0 s before         | -106.2  -91.0   17.2   clear
+  1    midi 69    9.7     0.0    2.0 s before         | -110.5  -92.2  -57.9   null
+  1    midi 68   10.0   -11.7    2.0 s before         |  -87.4  -89.4  -84.6   clear
+  2    midi 66   14.7   -15.6    0.4 s before         |  -32.9  -20.5   -1.3   clear
+  2    midi 68   15.0   -11.7    1.0 s before         |  -74.1  -61.2   17.5   clear
+  2    midi 66   15.3   -15.6    1.0 s before         |  -69.8  -48.6  -29.8   clear
+  2    midi 64   15.6     2.0    1.0 s before         |  -63.0  -78.1  -64.9   null
+  2    midi 66   20.3   -15.6    0.4 s before         |  -33.0  -20.4   -0.8   clear
+  2    midi 68   20.6   -11.7    1.0 s before         |  -74.1  -61.2   17.5   clear
+  2    midi 66   20.9   -15.6    1.0 s before         |  -93.6  -81.3  -72.9   clear
+  2    midi 64   21.2     2.0    1.0 s before         |  -63.0  -78.2  -61.5   null
+  3    midi 54   25.4   -15.6    0.5 s before         |   -1.0   -1.2   23.7   COLLIDES
+  3    midi 56   25.7   -11.7    0.5 s before         |  -17.5  -46.6  -19.5   COLLIDES
+  3    midi 54   26.0   -15.6    0.5 s before         |  -27.2  -42.5   -4.7   clear
+  3    midi 52   26.3     2.0    0.5 s before         |  -49.5  -54.8  -57.0   null
+  3    midi 56   30.7   -11.7    0.5 s before         |    1.2   -2.0    0.8   COLLIDES
+  3    midi 57   31.0     0.0    0.5 s before         |  -32.6  -35.0  -25.6   null
+  3    midi 56   31.3   -11.7    0.5 s before         |   -2.9   -9.1   -2.3   COLLIDES
+  3    midi 54   31.6   -15.6    0.5 s before         |  -47.2  -76.3  -35.3   clear
+-- his cell notes, her strings near his pitch under them (back.mjs; partials 1 and 2)
+his midi 66 at  13.7: her string  -15.6 c, struck   3.4 s before, released   1.2 s before | hers - his, partials 1, 2:  -84.6 -102.7  clear
+his midi 68 at  14.0: her string  -11.7 c, struck   4.0 s before, released   3.7 s before | hers - his, partials 1, 2:  -19.2  -57.9  COLLIDES
+his midi 66 at  14.3: her string  -15.6 c, struck   4.0 s before, released   1.8 s before | hers - his, partials 1, 2:  -40.5  -69.1  clear
+his midi 64 at  14.6: her string    2.0 c, struck  11.5 s before, released  11.2 s before | hers - his, partials 1, 2:  -28.9  -37.6  null
+his midi 66 at  19.3: her string  -15.6 c, struck   4.0 s before, released   3.7 s before | hers - his, partials 1, 2: -105.6 -107.3  clear
+his midi 68 at  19.6: her string  -11.7 c, struck   4.6 s before, released   4.3 s before | hers - his, partials 1, 2:  -19.2  -57.9  COLLIDES
+his midi 66 at  19.9: her string  -15.6 c, struck   4.6 s before, released   4.3 s before | hers - his, partials 1, 2:  -40.5  -69.4  clear
+his midi 64 at  20.2: her string    2.0 c, struck   4.6 s before, released   4.3 s before | hers - his, partials 1, 2:  -28.9  -37.6  null
+his midi 54 at  25.5: her string  -15.6 c, struck   0.1 s before, released  -0.2 s before | hers - his, partials 1, 2:    3.9   -3.4  COLLIDES
+his midi 56 at  30.2: her string  -11.7 c, struck   4.5 s before, released   4.2 s before | hers - his, partials 1, 2:  -27.0  -26.7  clear
+his midi 57 at  30.5: her string    0.0 c, struck  10.7 s before, released  10.2 s before | hers - his, partials 1, 2:   -7.6  -21.4  null
+his midi 56 at  30.8: her string  -11.7 c, struck   0.1 s before, released  -0.2 s before | hers - his, partials 1, 2:   -4.5   10.7  COLLIDES
+his midi 54 at  31.1: her string  -15.6 c, struck   5.1 s before, released   4.8 s before | hers - his, partials 1, 2:  -21.9  -26.5  clear
+his midi 61 at  35.5: her string  -13.7 c, struck  31.8 s before, released  29.6 s before | hers - his, partials 1, 2:  -58.0  -60.9  clear
+his midi 62 at  35.8: her string   -2.0 c, struck  32.4 s before, released  32.1 s before | hers - his, partials 1, 2:  -53.7  -70.8  null
+his midi 61 at  36.1: her string  -13.7 c, struck  32.4 s before, released  30.2 s before | hers - his, partials 1, 2:  -81.9  -78.8  clear
+4 of 16 of his cell notes have an off-pitch string of hers sounding within 20 dB of him

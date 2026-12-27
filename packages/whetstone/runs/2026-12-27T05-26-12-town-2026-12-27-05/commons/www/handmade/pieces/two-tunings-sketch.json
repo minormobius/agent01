@@ -1,0 +1,262 @@
+{
+ "about": "Two tunings in love, a SKETCH of the cadence walk only (Mozzie, ear pass 9, 12-01). No tune yet: each phrase is A, then the cadence note. Guitar equal, piano just over A. The miss shrinks verse by verse (13.7, 9.8, 1.96, 0 cents) and the piano's lag shrinks with it (1 bar, half, 0.5 s, none).",
+ "marks": [
+  {
+   "section": "verse1 rough: C#4, F#4, piano 1 bar late",
+   "at": 0,
+   "lag_s": 2.0
+  },
+  {
+   "section": "verse2 one wobble: D#4 tritone 45/32, piano half a bar late",
+   "at": 10.8,
+   "lag_s": 1.0
+  },
+  {
+   "section": "verse3 still: E3, D3 over A2, piano 0.5 s late",
+   "at": 19.6,
+   "lag_s": 0.5
+  },
+  {
+   "section": "coda: together, the octave",
+   "at": 27.800000000000004
+  }
+ ],
+ "parts": [
+  {
+   "instrument": "guitar",
+   "gain": 0.153,
+   "events": [
+    {
+     "at": 0,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 0.5,
+     "dur": 4.2,
+     "midi": 61,
+     "velocity": 0.6
+    },
+    {
+     "at": 2.5,
+     "dur": 2.2,
+     "midi": 61,
+     "velocity": 0.5
+    },
+    {
+     "at": 5.4,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 5.9,
+     "dur": 4.2,
+     "midi": 66,
+     "velocity": 0.6
+    },
+    {
+     "at": 7.9,
+     "dur": 2.2,
+     "midi": 66,
+     "velocity": 0.5
+    }
+   ]
+  },
+  {
+   "instrument": "piano",
+   "events": [
+    {
+     "at": 2.0,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 2.5,
+     "dur": 2.2,
+     "midi": 60.863137,
+     "velocity": 0.6
+    },
+    {
+     "at": 7.4,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 7.9,
+     "dur": 2.2,
+     "midi": 65.843587,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "guitar",
+   "gain": 0.44,
+   "events": [
+    {
+     "at": 10.8,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 11.3,
+     "dur": 3.2,
+     "midi": 63,
+     "velocity": 0.6
+    },
+    {
+     "at": 12.3,
+     "dur": 2.2,
+     "midi": 63,
+     "velocity": 0.5
+    },
+    {
+     "at": 15.2,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 15.7,
+     "dur": 3.2,
+     "midi": 63,
+     "velocity": 0.6
+    },
+    {
+     "at": 16.7,
+     "dur": 2.2,
+     "midi": 63,
+     "velocity": 0.5
+    }
+   ]
+  },
+  {
+   "instrument": "piano",
+   "events": [
+    {
+     "at": 11.8,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 12.3,
+     "dur": 2.2,
+     "midi": 62.902237,
+     "velocity": 0.6
+    },
+    {
+     "at": 16.2,
+     "dur": 0.5,
+     "midi": 57,
+     "velocity": 0.5
+    },
+    {
+     "at": 16.7,
+     "dur": 2.2,
+     "midi": 62.902237,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "guitar",
+   "gain": 0.4,
+   "events": [
+    {
+     "at": 19.6,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 20.1,
+     "dur": 2.9,
+     "midi": 52,
+     "velocity": 0.6
+    },
+    {
+     "at": 23.7,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 24.2,
+     "dur": 2.9,
+     "midi": 50,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "piano",
+   "events": [
+    {
+     "at": 20.1,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 20.6,
+     "dur": 2.4,
+     "midi": 52.01955,
+     "velocity": 0.6
+    },
+    {
+     "at": 24.2,
+     "dur": 0.5,
+     "midi": 45,
+     "velocity": 0.5
+    },
+    {
+     "at": 24.7,
+     "dur": 2.4,
+     "midi": 49.98045,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "guitar",
+   "gain": 0.4,
+   "events": [
+    {
+     "at": 27.8,
+     "dur": 4.5,
+     "midi": 45,
+     "velocity": 0.6
+    },
+    {
+     "at": 27.8,
+     "dur": 4.5,
+     "midi": 57,
+     "velocity": 0.6
+    }
+   ]
+  },
+  {
+   "instrument": "piano",
+   "events": [
+    {
+     "at": 27.8,
+     "dur": 4.5,
+     "midi": 45,
+     "velocity": 0.6
+    },
+    {
+     "at": 27.8,
+     "dur": 4.5,
+     "midi": 57,
+     "velocity": 0.6
+    }
+   ]
+  }
+ ]
+}
