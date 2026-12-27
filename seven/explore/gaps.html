@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>Sixteen gaps · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+ <link rel="stylesheet" href="pleat.css">
+ <link rel="stylesheet" href="pulse.css">
+ <link rel="stylesheet" href="gaps.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#argument">The argument ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Construction &nbsp; / &nbsp; Three dimensions</p><h1>Sixteen gaps</h1></div>
+  <p class="deck">Each gap in the fifth band needs two triangles. There are exactly two ways to place them. Try both and see where the strip gets in its own way.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Interactive geometry">
+   <div class="instrument">
+    <canvas id="mesh" tabindex="0" aria-label="Drag to rotate. Use arrow keys to turn and plus or minus to zoom."></canvas>
+    <div id="notice" role="status">Drawing the strip…</div>
+    <div class="overlay" id="scope"></div>
+    <p class="hint">Drag to turn</p>
+    <div class="ops">
+     <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset</button>
+    </div>
+   </div>
+
+   <div class="bar">
+    <div class="modes" role="group" aria-label="View">
+     <button data-view="star" aria-pressed="true">Star</button>
+     <button data-view="pair" aria-pressed="false">Collision</button>
+     <button data-view="strip" aria-pressed="false">Strip</button>
+    </div>
+    <p id="explain"></p>
+   </div>
+  </section>
+  <section class="panel" aria-label="Try both positions at each gap">
+   <div class="pass"><h2>Choose a gap</h2><span>5 of 7 faces</span></div>
+   <div class="modes" role="group" aria-label="Missing vertex position">
+    <button data-root="0" aria-pressed="true">Root A</button>
+    <button data-root="1" aria-pressed="false">Root B</button>
+   </div>
+   <div id="sites" role="group" aria-label="Unfinished star"></div>
+   <div class="numbers" aria-live="polite">
+    <div><span id="one">Pink face</span><strong id="face"></strong></div>
+    <div><span id="two">Step offset</span><strong id="shift"></strong></div>
+   </div>
+   <p id="detail" class="strip"></p>
+  </section>
+ </div>
+ <section class="notes" id="argument">
+  <div>
+   <p class="eyebrow">What the colors show</p>
+   <h2>Two choices at every gap</h2>
+   <p>The five blue faces form a fan. Its center and both open ends must each be one unit from the new vertex. Three spheres meet at two points, one on each side of the plane through their centers.</p>
+   <p>Gold and teal show the two proposed faces. Pink is an existing face, sometimes hundreds of steps away along the spine. The white circle marks a point where an edge passes through a triangle. Switch to Collision to isolate that pair. The drawing uses rounded positions. The proof checks all 32 crossings with intervals.</p>
+   <p>The refit has 167 of 199 face types through ring five. At each step 18 of 34 stars on the fourth rim are complete. This strip rises by 1/520 of an edge per step. The earlier <a href="pulse.html">traveling pulse</a> uses a different fit at 1/500.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/c35832f1d921934e27c4322b1f2eeb3fd3395824/seven/lab/forever/screw/gates.md">Read the proof and run the checker ↗</a>
+  </div>
+  <div class="panel" id="refit">
+   <h2>How much has to move?</h2>
+   <label for="run">Steps to finish <output id="length">12</output></label>
+   <input type="range" id="run" min="1" max="120" value="12">
+   <table>
+    <thead><tr><th>Move farther than</th><th>At least</th></tr></thead>
+    <tbody>
+     <tr><td>0.0005 edges</td><td><span id="n10"></span> vertices</td></tr>
+     <tr><td>0.002 edges</td><td><span id="n9"></span> vertices</td></tr>
+     <tr><td>0.005 edges</td><td><span id="n6"></span> vertices</td></tr>
+    </tbody>
+   </table>
+   <p>Finishing all gaps across this many consecutive steps forces changes in separate groups of old vertices. The three counts can overlap.</p>
+  </div>
+ </section>
+ <section class="notes">
+  <div>
+   <p class="eyebrow">A limit on growth</p>
+   <h2>Every star casts a shadow</h2>
+   <p>Look from any direction. Adding the projected areas of the seven triangles, counting overlaps, gives at least √2/4 square units. A strip that grows in width has to find room for all those shadows.</p>
+   <p>At this rise, a seven-ring strip whose unwound rim goes around once in angular order would need at least five repeating face types with negative signed projected area. The full-plane question remains open. Independent review is pending.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/53b2280a42b755551384d24cbb5dfb465df2e40d/seven/lab/forever/screw/shadow.md">Follow the shadow argument ↗</a>
+  </div>
+  <div>
+   <p class="eyebrow">A construction target</p>
+   <h2>A stack in every direction</h2>
+   <p>In a large embedded disk, pick any direction to look along. Somewhere in that view many triangles must cover the same small circle of radius 1/64. The faces have to stay in the same order across that circle.</p>
+   <p>As the sheet grows, the number of layers has to grow exponentially. This applies even if faraway faces accumulate in a bounded region.</p>
+  </div>
+ </section>
+</main>
+<script type="module" src="gaps.js"></script>
+</body>
+</html>
