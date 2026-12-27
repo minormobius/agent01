@@ -590,3 +590,62 @@ for(let k=0;k<9;k++){
  for(const chain of levels.waves)for(const v of chain.flat().slice(1))assert.ok(changed.has(v))
 }
 console.log('R560 and R415, 373 stars, six stage combinations and both traces on nine paths.')
+
+import {passLevels} from '../explore/double-pass.js'
+import {passGap} from '../explore/wave.js'
+const pass=JSON.parse(read('double-pass.json')),passBook=JSON.parse(read('pass-choices.json'))
+const fullPass=maxLevels(passBook)
+assert.equal(Object.values(passBook.counts).reduce((a,b)=>a+b,0),143769600)
+assert.equal(passBook.counts[375],1)
+assert.equal(passBook.counts[374],23)
+assert.equal(passBook.conflicts.length,9)
+assert.deepEqual(passBook.waves.map(g=>g.length),[1,3,4,8,7,9,1,1,1,5,4,2,1,1])
+const passSheet=selection=>chooseSheet(passBook,selection,pass,twins)
+assert.deepEqual(passSheet(fullPass),pass)
+assert.deepEqual(Object.keys(pass.holes).map(Number),[247,295,403,483,534,535,561,562,565,582])
+for(const [[i,u],[j,v]] of passBook.conflicts){
+ const bad=fullPass.slice()
+ bad[i]=u;bad[j]=v
+ assert.throws(()=>passSheet(bad))
+}
+const passStages=[]
+for(let a=0;a<=2;a++)for(let b=0;b<=2;b++){
+ const doc=passSheet(passLevels(fullPass,a,b)),gains=Number(a===2)+Number(b===2)
+ assert.equal(doc.ids.length,1613+gains)
+ assert.equal(doc.T.length,2216+2*gains)
+ for(const v of [326,450,468,560,415,409])assert.equal(doc.T.filter(t=>t.includes(v)).length,7)
+ for(const [v,closed] of [[469,a===2],[566,b===2]]){
+  assert.equal(doc.T.filter(t=>t.includes(v)).length,closed?7:5)
+ }
+ if(!a&&!b)for(const key of ['keep','ids','T','holes'])assert.deepEqual(doc[key],returns[key])
+ passStages.push(doc)
+}
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),before=regrow(src,rim,returns)
+ const {P,T,active}=regrow(src,rim,pass)
+ const trial=regrow(src,rim,passStages[k])
+ assert.equal(active.length,812)
+ const changed=new Set(),prior=pass.ids.map(v=>returns.ids.indexOf(v))
+ for(const [m,frame] of P.entries()){
+  unitFaces(frame,T)
+  unitFaces(trial.P[m],trial.T)
+  for(const [i,old] of prior.entries())if(old!==-1){
+   const d=norm(difference(frame[i],before.P[m][old]))
+   if(d>1e-10)changed.add(pass.ids[i])
+  }
+  for(const mode of ['jump469','jump566','pass409'])for(const old of [true,false]){
+   const small=detail({P:frame,stable:P[60]},before,pass,returns,m,mode,old)
+   unitFaces(small.P,small.T)
+   if(mode==='pass409'){
+    const d=passGap(small.P,small.T)
+    if(!old)assert.ok(d>.002)
+    else if([14,24,35].includes(m))assert.ok(d<0)
+    else if([0,13,37,40,80,120].includes(m))assert.ok(d>0)
+   }
+  }
+ }
+ assert.equal(changed.size,87)
+ assert.deepEqual([...changed].filter(v=>v<232),[212,213])
+ for(const v of passBook.waves.flat().slice(1))assert.ok(changed.has(v))
+}
+console.log('R469 and R566, 375 stars, nine stage combinations and the two R409 crossings on nine paths.')

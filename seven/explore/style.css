@@ -236,16 +236,24 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 @media(max-width:1520px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{padding-inline:4px}}
 @media(max-width:940px){.choice{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.choice button{padding-inline:1px;white-space:normal;font-size:.78rem}.choice #r326{grid-column:1/-1;min-height:33px}}
 @media(max-width:390px){#tipControls button{font-size:.79rem}}
-#returnControls,#duoControls,.duoRow,.duoDetail{display:grid;gap:5px}
+#passControls,#returnControls,#duoControls,.duoRow,.duoDetail{display:grid;gap:5px}
 .duoRow{grid-template-columns:1fr repeat(3,1.16fr)}
 .duoDetail{grid-template-columns:1.3fr 1fr 1fr;align-items:center}
-#wavePanel #returnControls button,#wavePanel #duoControls button{padding-inline:2px;white-space:normal;font-size:clamp(.76rem,2.7vw,.9rem)}
+#wavePanel #passControls button,#wavePanel #returnControls button,#wavePanel #duoControls button{padding-inline:2px;white-space:normal;font-size:clamp(.76rem,2.7vw,.9rem)}
 #wavePanel [data-contact][aria-pressed=true]{background:#006e68}
 #wavePanel [data-look=cross][aria-pressed=true]{background:#97264b}
 #duoStatus{font-size:.8rem}
-@media(max-width:940px){.choice #return-fold,.choice #two-waves{grid-column:span 2}.choice #r326{grid-column:span 1}}
+@media(max-width:940px){.choice #double-pass{grid-column:span 2}.choice #r326{grid-column:span 1}}
 #returnTrace button:disabled,#duoTrace button:disabled{opacity:.48;cursor:default}
 #returnControls strong{align-self:center;font-size:.78rem}
 #returnControls [data-show="cross"][aria-pressed=true]{background:#97264b}
 #returnControls [data-site]:not([data-show]):not([data-level])[aria-pressed=true]{background:#006e65}
 @media(max-width:1660px){.intro{flex-wrap:wrap}.choice{width:100%}}
+#passControls [data-root]:not([data-pass]):not([data-phase])[aria-pressed=true]{background:#006e65}
+#passControls [data-pass=old][aria-pressed=true],#passControls [data-pass=cross][aria-pressed=true]{background:#97264b}
+#passTime>div{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#passGap{display:block;text-align:center;padding:.28rem;font-size:.88rem;font-variant-numeric:tabular-nums}
+#passStep{font-size:.82rem}
+#passTrace button:disabled{opacity:.45}
+@media(min-width:941px) and (max-width:1170px){.choice{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.choice button{font-size:.85rem}}
+@media(min-width:1171px) and (max-width:1820px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{font-size:.86rem;padding-inline:4px}}

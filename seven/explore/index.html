@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="return-fold" aria-pressed="true">Two repairs · 373</button>
+  <button id="double-pass" aria-pressed="true">New · 375</button>
+  <button id="return-fold" aria-pressed="false">Repairs · 373</button>
   <button id="two-waves" aria-pressed="false">Waves · 371</button>
   <button id="r326" aria-pressed="false">R326 · 369</button>
   <button id="mix" aria-pressed="false">Patches</button>
@@ -68,6 +69,42 @@
   <p id="status" role="status">Loading the sheet…</p>
  </div>
  <div id="wavePanel" hidden>
+  <div id="passControls" hidden>
+   <div class="duoRow" role="group" aria-label="R469 repair">
+    <button data-root="469">R469</button>
+    <button data-root="469" data-phase="0">Before</button>
+    <button data-root="469" data-phase="1">Far side</button>
+    <button data-root="469" data-phase="2">Closed</button>
+   </div>
+   <div class="duoRow" role="group" aria-label="R566 repair">
+    <button data-root="566">R566</button>
+    <button data-root="566" data-phase="0">Before</button>
+    <button data-root="566" data-phase="1">Far side</button>
+    <button data-root="566" data-phase="2">Closed</button>
+   </div>
+   <div class="duoRow" role="group" aria-label="Compare the selected repair">
+    <button data-pass="cross">Crossing</button>
+    <button data-pass="clear">Repaired</button>
+    <button data-root="566" data-pass="old">Old R409</button>
+    <button data-root="566" data-pass="fixed">New R409</button>
+   </div>
+   <div id="passTime" hidden>
+    <output id="passGap"></output>
+    <div role="group" aria-label="Frames between A and B">
+     <button data-seek="0">A</button><button data-seek="13">13</button><button data-seek="14">14</button><button data-seek="24">24</button><button data-seek="35">35</button><button data-seek="37">37</button><button data-seek="40">B</button>
+    </div>
+   </div>
+   <div class="duoRow">
+    <button data-pass="both">Full fit</button>
+    <button data-root="566" data-pass="trace">Trace 566</button>
+    <button data-pass="gaps">10 gaps</button>
+    <button data-pass="shuffle">Shuffle</button>
+   </div>
+   <div class="duoDetail" id="passTrace" hidden>
+    <strong id="passStep"></strong>
+    <button data-hop="-1">Back</button><button data-hop="1">Next</button>
+   </div>
+  </div>
   <div id="returnControls" hidden>
    <div class="duoRow" role="group" aria-label="R560 repair">
     <button data-site="560" aria-label="Inspect R560">R560</button>

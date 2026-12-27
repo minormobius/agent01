@@ -194,6 +194,7 @@ def bounds(paths, index, base, old, stages):
     assert units >= 3904
     print("R562 chord forces a shift above", units, "/ 100000")
     print("All choices require 12 changes plus one per open R450, R467, R468 and R560.")
+    return rows, g, region, off
 
 
 def certify(paths, index, base, old, stages, plan):

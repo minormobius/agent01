@@ -67,7 +67,7 @@ def extend(groups, base, index, paths):
     return owner, first
 
 
-def add_levels(groups, base, index, paths, revisions):
+def add_levels(groups, base, index, paths, revisions, marked=()):
     for k, steps in revisions.items():
         variants = groups[k]["variants"]
         added = set.union(*steps) - variants[-1].keys()
@@ -89,7 +89,14 @@ def add_levels(groups, base, index, paths, revisions):
             # A differing domain or a strict displacement distinguishes levels.
             assert a.keys() != b.keys() or any(
                 a[i] != b[i]
-                and all(exclude(c[a[i]], c[b[i]], 0, R // 1000) for c in paths)
+                and (
+                    all(exclude(c[a[i]], c[b[i]], 0, R // 1000) for c in paths)
+                    or any(
+                        sum((x - y) ** 2 for x, y in zip(Y[a[i]], Y[b[i]], strict=True))
+                        > (r // 100000) ** 2
+                        for Y, r in marked
+                    )
+                )
                 for i in a
             )
     assert mix.complete(first) == mix.complete(base) - {

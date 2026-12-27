@@ -16,6 +16,9 @@ export function proposal(P){
  return [a,b,o.map((x,i)=>x+(p[i]+q[i]+k*n[i])/(2*h))]
 }
 export const jumps={
+ jump469:{face:[470,1241,1242],other:[296,786,483],angle:[-1.779,-.047]},
+ jump566:{face:[566,1493,1494],other:[366,596,969],angle:[-.471,-.891]},
+ pass409:{face:[568,1499,1498],other:[409,1082,1083],angle:[2.355,-.1875]},
  fold415:{face:[415,1098,1097],other:[94,421,258],angle:[-.9943,1.125]},
  near468:{face:[468,1237,762],other:[466,758,1231],angle:[-2.983,-.9375]},
  far450:{face:[450,1189,1190],other:[127,560,344],angle:[-1.936,-.516]},
@@ -43,7 +46,7 @@ export function detail(model,previous,wave,paired,frame,mode,restore){
  const {face,other}=jumps[mode]
  const T=[face,other].map(f=>f.map(i=>wave.ids.indexOf(i)))
  const stable=T[0].map(i=>model.stable[i])
- if(['pinch','fold415','near468','far450'].includes(mode))for(const v of other)stable.push(previous.P[60][paired.ids.indexOf(v)],model.stable[wave.ids.indexOf(v)])
+ if(['jump469','jump566','pass409','pinch','fold415','near468','far450'].includes(mode))for(const v of other)stable.push(previous.P[60][paired.ids.indexOf(v)],model.stable[wave.ids.indexOf(v)])
  other.forEach((v,i)=>{
   const j=paired.ids.indexOf(v)
   stable.push(restore?previous.P[60][j]:model.stable[T[1][i]])
@@ -66,4 +69,26 @@ export function gateText(frame){
 export function signedGap(P,tip){
  const n=cross(sub(tip,P[297]),sub(P[495],P[303]))
  return dot(n,sub(P[303],P[297]))/Math.hypot(...n)
+}
+
+// Oriented distance of the supporting lines for the R409 comparison.
+// The proof separately encloses both segment parameters throughout A to B.
+export function passGap(P,T){
+ const [[p,q],[,a,b]]=T.map(t=>t.map(i=>P[i]))
+ const n=cross(sub(b,a),sub(q,p))
+ return dot(sub(p,a),n)/Math.hypot(...n)
+}
+export function drawPass(ctx,projection,surface,frame,old){
+ const [t,u]=surface.T
+ for(const [i,j,color] of [[t[0],t[1],'#005949'],[u[1],u[2],old?'#ad174f':'#ae4809']]){
+  ctx.beginPath()
+  ctx.moveTo(...projection[i].slice(0,2))
+  ctx.lineTo(...projection[j].slice(0,2))
+  ctx.lineWidth=6;ctx.strokeStyle='#fff';ctx.stroke()
+  ctx.lineWidth=3.5;ctx.strokeStyle=color;ctx.stroke()
+ }
+ for(const b of document.querySelectorAll('[data-seek]'))b.setAttribute('aria-pressed',+b.dataset.seek===frame)
+ const d=passGap(surface.P,surface.T)
+ document.getElementById('counts').textContent='Frame '+frame+' · '+(old?'Old':'New')+' R409'
+ document.getElementById('passGap').textContent='Signed line distance  '+(d>=0?'+':'−')+Math.abs(d).toFixed(6)
 }

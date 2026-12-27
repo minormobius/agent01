@@ -2,6 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
+ ['#double-pass','Two crossings between A and B','R469 and R566 · 375 stars · 10 gaps left'],
  ['#return-fold','A local repair and a jump across a fold','R560 and R415 · 373 stars · 12 gaps left'],
  ['#two-waves','Two more stars across the folds','R468 and R450 · 371 stars · 14 gaps left'],
  ['#r326','R326 across a fold','369 stars · 11 steps · 16 gaps left'],

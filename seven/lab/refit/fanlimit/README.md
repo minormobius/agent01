@@ -4,6 +4,8 @@ Seven around in three dimensions · Research note for independent review · 27 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
+**[R469 and R566 close together](https://proofs.mino.mobi/seven/explore/#double-pass).** All 373 earlier stars survive. The nine paths now carry **375 of 385 stars, 998 of 1,008 rim sites and 2,220 faces**. Restoring one old rim edge produces two crossings between marked poses. [Proof and limits](#two-crossings-between-a-and-b) · Run `python3 -S double_pass.py` here.
+
 **[R560 and R415 close together](https://proofs.mino.mobi/seven/explore/#return-fold).** All 371 prior stars survive. The nine motions carry **373 of 385 stars, 996 of 1,008 rim sites and 2,216 faces**. One repair stays within four steps. The other reaches seven across a fold. [Proof and limits](#a-local-repair-and-a-jump-across-a-fold) · Run `python3 -S return_fold.py` here.
 
 **[R468 and R450 close in either order](https://proofs.mino.mobi/seven/explore/#two-waves).** Both repairs keep R326 and all earlier stars. Together they reach **371 of 385 stars, 994 of 1,008 rim sites and 2,212 faces** on all nine paths. The new crossings force changes across folds. [Proof and limits](#two-waves-across-the-folds) · Run `python3 -S two_waves.py` here.
@@ -37,13 +39,15 @@ The reference is the **refitted** five-ring disk on 617 sites in §15. A fan com
 | R326 plus both | 385 | 609 | 371 | 1,611 | 2,212 |
 | Either R560 or R415 added | 385 | 610 | 372 | 1,612 | 2,214 |
 | Both added | 385 | 611 | 373 | 1,613 | 2,216 |
+| Either R469 or R566 added | 385 | 612 | 374 | 1,614 | 2,218 |
+| R469 and R566 added | 385 | 613 | 375 | 1,615 | 2,220 |
 | Target | 385 | 623 | 385 | 1,625 | 2,240 |
 
 The 324-star construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. The tests below prove that the 324-star disk also requires a change on ring five or further in. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
 
 ## Replay
 
-Run all ten commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
+Run all eleven commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
 
 ```sh
 python3 -S verify_fans.py
@@ -56,6 +60,7 @@ python3 -S mix.py
 python3 -S r326.py
 python3 -S two_waves.py
 python3 -S return_fold.py
+python3 -S double_pass.py
 ```
 
 The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star, 339-star and 341-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json`  , `explore/lever.json` and `explore/twins.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The sixth checks all 44 unfinished stars on the 341-star fit at the four marks. The seventh checks the patch catalogue, the 368-star fit and the 17-displacement bound. It runs independently of the other commands and uses up to three workers. Add `--write` to it to regenerate `explore/mix.json` and `explore/catalogue.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
@@ -65,6 +70,8 @@ The eighth command replays the catalogue and the new 369-star result independent
 The ninth command independently checks the 371-star construction, the enlarged catalogue, the forced changes across each fold and the remaining displacement bound. It uses up to three workers. Add `--write` to regenerate `explore/two-waves.json` and `explore/wave-choices.json`.
 
 The tenth command independently verifies the 373-star result, including all compatible choices, the deductions from each tip and the twelve-change bound. It uses up to three workers. Add `--write` to regenerate `explore/return-fold.json` and `explore/return-choices.json`.
+
+The eleventh command verifies the 375-star result, the R409 crossings, all compatible choices and the ten-change bound with up to three workers. Add `--write` to regenerate `explore/double-pass.json` and `explore/pass-choices.json`.
 
 ## How much has to move?
 
@@ -527,3 +534,73 @@ R247, R295, R403, R469, R483, R534, R535, R561, R562, R565, R566 and R582 each n
 Start with the earlier 14-change proof. When R560 closes, its changes meet only the applicable R560, R561 and R562 supports. Drop R560 and recheck the latter two with the new coordinates. Their disjoint supports are unchanged. When either new R415 stage is selected, R254 and R404 are on. The alternative supports used only when R254 is off do not enter. Among the applicable supports only R415 is touched. Drop that contribution for both new stages. This leaves the stated count. In the 373-star fit the new R562 chord forces either R914 or R1482 to move by more than 0.03904, since their final distance must be at most √3.
 
 This result concerns finite sheets. Closing the last twelve gaps would finish one more ring. Infinite continuation remains open.
+
+## Two crossings between A and B
+
+**Result.** R469 and R566 close in either order. With both tips installed the nine analytic motions carry **375 of 385 complete stars, 998 of 1,008 rim vertices and 2,220 triangles**. All 373 earlier stars survive. The seven pins stay fixed and the trajectories through ring three are unchanged. Of the 1,615 vertices, 812 differ between every pair of marked poses and 803 agree at all four. Disjoint subfaces stay more than 0.002 apart throughout.
+
+[Explore the two crossings](https://proofs.mino.mobi/seven/explore/#double-pass) · [Replay the proof](double_pass.py) · [R469 data](r469.json) · [R566 data](r566.json)
+
+### Where the repairs reach
+
+Compare the two fits at the same instant on the same path. A step measures graph distance in the abstract disk. The two repairs replace **87 old trajectories** and introduce two private tips. The sets in the five rows are disjoint, and no unit edge joins different rows. The last column counts only replacements.
+
+| Parent | Part | Steps | Tip | Ring four | Ring five | Ring six |
+|---|---|---:|---|---:|---:|---:|
+| R469 | Near | 0–4 | R1240 | 0 | 6 | 18 |
+| R469 | Across the fold | 6–7 | | 0 | 3 | 11 |
+| R566 | Near | 0–5 | R1493 | 2 | 8 | 23 |
+| R566 | Across the fold | 9–10 | | 0 | 2 | 12 |
+| R566 | R409 rim | 11 | | 0 | 0 | 2 |
+
+For R469, the old edge R296–R786 pierces the new face R470–R1241–R1242. Conversely the new edge R1241–R1242 pierces the old face R483–R786–R296. The orientation tests in [mix.py](mix.py) certify both piercings on every path with an additional allowance of 0.03 at each of the five participating points. **If the new face stays within 0.03 at its three vertices, one of R296 or R786 must move by more than 0.03** from the old fit. They are six and seven steps from R469. The chosen repair moves R764 by more than 1.46, R1241 by more than 1.56 and R1242 by more than 1.40.
+
+For R566, the old edge R366–R596 pierces the new face R566–R1493–R1494. The new edge R1493–R1494 also pierces the old face R596–R969–R366. Both tests allow an additional 0.0035 per vertex. The fitted displacement exceeds 0.396 at R566 and 0.041 at R596. On ring four it exceeds 0.151 at R212 and 0.082 at R213.
+
+**Conditional propagation from R1493.** Fix any time. Keep R366 within 0.001 of its unchanged position, R1493 within 0.001 of its fitted position and each of the 47 old sites in the near and far parts of R566 within 0.001 of either its old or fitted position. Then all 47 must use the fitted side. In particular the two changes on ring four follow from these hypotheses.
+
+Use the [unit-edge implication](#what-the-crossing-forces) with predictor margin 0.002002. A new position and an old neighbor fail the unit equation even after both allowances and both path errors. From the tip the successive layer sizes, including the tip, are 1, 3, 4, 8, 7, 9, 1, 1. The first piercing at R566 then forces R596, nine steps away. The next layer sizes starting there are 1, 5, 4, 2, 1, 1. The verifier checks every implication and disjointness of the old and fitted balls at these sites. Select **Trace 566** for the labels. The two sites on the R409 rim have a separate obstruction involving time.
+
+### Why the R409 rim changes
+
+Take the new R566 fit and restore the old positions of R1082 and R1083. Compare the two disjoint abstract edges
+
+- a to b, the old R1082–R1083
+- p to q, the new R568–R1499.
+
+They are apart at all four marks. **On each of the nine paths the open segments meet at least twice between A and B.** With A, B, C and D at frames 0, 40, 80 and 120, one meeting lies in (13, 14) and another in (35, 37). Frames here are a continuous coordinate. The proof gives no upper bound on the number of meetings.
+
+Write u = b − a, v = q − p, w = p − a and n = u × v. Let S = w · n. At S = 0 and n nonzero the two lines meet. The respective parameters on the lines are
+
+    t = ((w × v) · n) / (n · n)
+    s = ((w × u) · n) / (n · n).
+
+The integer check in `crossings` encloses S at the following times on every path.
+
+| Frame | 0 | 13 | 14 | 24 | 35 | 37 | 40 | 80 | 120 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Sign | + | + | − | − | − | + | + | + | + |
+
+To bound the parameters on **all** of [0, 40], divide each frame interval into four equal pieces. Evaluate the polynomial predictors at each midpoint. In the normalized variable (frame − 60)/60 the half-width is 1/480. Give each point a radius r of 0.000021 plus the largest of the four derivative bounds divided by 480, rounded up. The first 0.000001 covers rounding and the verified predictor error. The extra 0.000020 allows continuous perturbations.
+
+The code checks r < 0.01 and midpoint norms below 1.05 for u and v and 1.95 for w. Everywhere in the balls these norms are below 1.1, 1.1 and 2 respectively. Each vector changes by at most 2r. Expanding by differences of factors gives changes at most 4.4r for n, 6.2r for either other cross product and 12r for S. Since the norm of n is below 1.21, either numerator changes by less than 18r and the denominator by less than 11r. Both numerators and their differences from the denominator in the positive direction (denominator minus numerator) exceed 32r at every midpoint. Thus n stays nonzero and both parameters stay strictly between zero and one.
+
+At single frames use the same estimates without the derivative term. The tighter sign brackets use radius 0.000001. The signs at 0, 24 and 40 hold even with radius 0.000021. Continuity proves the two meetings in the indicated brackets for the original comparison. With arbitrary continuous shifts of up to 0.000020 at each of the four endpoints it still proves one in (0, 24) and another in (24, 40).
+
+At B there is also a clearance obstruction. The points at parameters 0.21531 and 0.32919 have predictor distance less than 0.00041, hence actual distance below 0.00042. To achieve 0.002 clearance one endpoint must move by more than 0.00079, by convexity and the triangle inequality. The viewer's **Old R409** mode shows the comparison and reports S divided by the norm of n. **New R409** shows the repaired edge.
+
+### Checking the enlarged catalogue
+
+The search used a continuation from the first marked fit at R469. R566 required a new search with sites on ring four free. The proof starts from the saved high-precision rows. The dependency depth remains 13 and the previous correction bounds below 10⁻³³ at the marks and 2.62 × 10⁻⁷ along the paths apply. A distinct domain or a strict coordinate difference distinguishes levels as labelled motions. At the R409 rim the verifier allows a difference certified at a mark. The count compares motions over the whole interval.
+
+The R467 group expands from four to six levels. The R409 and R568 groups expand from three by two to four by four levels. Previously five pairs were compatible. Now thirteen are compatible. Both levels with R409 closed require R568. The earlier R409 closure also conflicts with the new R566 level by the two meetings just proved. This accounts for all three exclusions in that pair of groups. The other six exclusions persist. Every edge and face uses at most one varying group. The verifier generates 3,628 face versions and checks every pair that can coexist, using 135,932 adaptive tests with maximum dyadic denominator 256.
+
+There are **36,864,000 × 6/4 × 13/5 = 143,769,600** compatible labelled choices. Exactly 252 have 373 stars, 23 have 374 and one has 375. Selecting a different fit is a discrete edit. The continuous proof follows one selected fit at a time.
+
+### Ten gaps remain
+
+R247, R295, R403, R483, R534, R535, R561, R562, R565 and R582 each lack one tip. At every instant of the 375-star fit, **any completion moves at least ten current sites by more than 0.00001** in any common rigid registration. Across the catalogue add one for each open R450, R467, R468 and R560.
+
+Start with the twelve-change proof and drop the R469 and R566 contributions everywhere. The new R467 levels already include R468, so the old off-level tests and the R468 contribution are unused there. Of the applicable supports remaining, the changes at R469 touch only the R483 test. The R566 changes touch only the R565 test. The verifier rechecks both with the same disjoint supports. At R483 both endpoints of the tested chord change together in the far stage. At R565 the relevant changes enter together in the near stage. For the fullest fit the R786–R1275 chord must shorten to at most √3, forcing one endpoint to move by more than 0.06274.
+
+These bounds apply to the stated fits. They leave open both completion of the sixth ring after further refitting and the existence of an infinite embedded sheet.
