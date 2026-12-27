@@ -2,6 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
+ ['pulse.html','A traveling reversal','18 of 34 stars · Send a pulse along the infinite strip or choose a pattern'],
  ['screw.html','The screw strip','Four complete rings along an infinite spine · 15 of 34 stars into a fifth'],
  ['pleat.html','The infinite pleat','A two-ended strip · Two complete rings · Two separate repairs on the million-face sheet'],
  ['accordion.html','The closing fold','One blocked pair on three sheets · Four ways to free R921'],

@@ -924,3 +924,26 @@ for(const [site,width,facesPerStep,stars] of [[0,3,29,8],[1,4,76,21],[2,4,76,21]
  }
 }
 console.log('Three screw fits, repeated edges and fifth-band star counts pass.')
+
+import {drawStrip,phase,sample,steps} from '../explore/pulse-scene.js'
+{
+ const bits=Array.from({length:steps},(_,i)=>i%5===1)
+ assert.ok(sample(.5).value>0&&sample(.7).value<0)
+ for(const mode of ['pulse','front','bits']){
+  for(let j=-140;j<=200;j++){
+   const prev=Array.from({length:steps},(_,i)=>phase(i,j/20,mode,bits))
+   assert.ok(prev.every((v,i)=>v>=0&&v<=1&&(i<3||prev[i-3]-v<=.200000000001)))
+  }
+  const values=Array.from({length:steps},(_,i)=>phase(i,1.4,mode,bits))
+  for(const view of ['true','spread','patch']){
+   const {points,faces,colors}=drawStrip(values,view)
+   assert.equal(faces.length,steps*(view==='patch'?6:146))
+   assert.equal(colors.length,faces.length)
+   for(const f of faces)for(let i=0;i<3;i++){
+    const a=points[f[i]],b=points[f[(i+1)%3]]
+    assert.ok(Math.abs(Math.hypot(...a.map((v,k)=>v-b[k]))-1)<1e-11)
+   }
+  }
+ }
+ console.log('Pulse, front and binary schedules pass. Sampled unit edges pass in all three views.')
+}
