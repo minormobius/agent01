@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>The screw strip · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+ <link rel="stylesheet" href="pleat.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#argument">The argument ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Construction &nbsp; / &nbsp; Three dimensions</p><h1>The screw strip</h1></div>
+  <p class="deck">Four full rings around every vertex of an endless spine in 3D. Each step turns the strip and lifts it a fixed distance. A new fit reaches partway into ring five.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Interactive geometry">
+   <div class="instrument">
+    <canvas id="mesh" tabindex="0" aria-label="Drag to rotate. Use arrow keys to turn and plus or minus to zoom."></canvas>
+    <div id="notice" role="status">Drawing the strip…</div>
+    <div class="overlay" id="scope"></div>
+    <p class="hint">Drag to turn</p>
+    <div class="ops">
+     <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset</button>
+    </div>
+   </div>
+   <div class="bar">
+    <div class="modes" role="group" aria-label="Choose a construction">
+     <button data-site="0" aria-pressed="false">Three rings</button>
+     <button data-site="1" aria-pressed="true">Four rings</button>
+     <button data-site="2" aria-pressed="false">Partial fifth</button>
+    </div>
+    <p id="explain"></p>
+   </div>
+  </section>
+  <section class="panel" aria-label="Controls">
+   <div class="pass"><h2>Along the spine</h2><button id="go">Grow</button></div>
+   <label for="copies">Steps shown <output id="turns"></output></label>
+   <input type="range" id="copies" min="1" max="72" value="12">
+   <label for="rings">Rings shown <output id="width"></output></label>
+   <input type="range" id="rings" min="0" max="4" value="4">
+   <div class="numbers">
+    <div>Faces shown<strong id="count"></strong></div>
+    <div>Rise per step<strong id="rise"></strong></div>
+    <div>Turn per step<strong id="angle"></strong></div>
+    <div>Stars per step<strong id="stars"></strong></div>
+   </div>
+   <p id="detail" class="strip" aria-live="polite"></p>
+  </section>
+ </div>
+ <section class="notes" id="argument">
+  <div>
+   <p class="eyebrow">A repeatable motion</p>
+   <h2>Why does it work forever?</h2>
+   <p>Try three rings and tap Grow. A single block of 29 triangles repeats with a turn of about 124° and a rise of one fifth of an edge. Three steps bring the folds back toward the same side, higher up. Run the motion backwards to extend the other end.</p>
+   <p>At four rings the block has 76 triangles. The rise drops to 7/500 of an edge, so many layers look like one. Drag to look along the folds. The model shows a finite window at true scale, with rounded coordinates. Stars count complete seven-triangle fans per step in the repeating geometry.</p>
+   <p>Each block spans a bounded range of heights. Beyond 191 steps the ranges for the four-ring fit are disjoint. For every closer pair, the checker verifies that the two triangles meet only where they should. The computer-assisted proof awaits independent review.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/6a98b8f8820abc1fc2e0330fcd094ac0be4c447c/seven/lab/forever/screw/README.md">Read the proof and run the checker ↗</a>
+  </div>
+  <div>
+   <p class="eyebrow">The next ring</p>
+   <h2>Nineteen stars to go</h2>
+   <p>The fourth ring has 34 repeating vertex types. To add a fifth ring, each needs seven triangles around it. The partial fifth fit completes 15 types at every step, adding 61 faces. Toggle the ring slider between four and five to see where the new triangles sit.</p>
+   <p>These are three different fits. The partial fifth moves the inner rings and uses a rise of 1/500. Its checker covers 24,108,712 triangle pairs up to symmetry.</p>
+   <p>For the fifteenth star, we changed how the search orders points on the rim. Imagine drawing spirals instead of straight rays from the axis. The rim can follow the curve as it grows. Dropping the ordering rule entirely gave all 34 stars, but one edge <a href="https://github.com/minormobius/agent01/blob/6a98b8f8820abc1fc2e0330fcd094ac0be4c447c/seven/lab/forever/screw/crossing.py">pierced another face</a>.</p>
+   <p>Both ends escape every bounded region, unlike the <a href="pleat.html">earlier two-ring pleat</a>. The sides stay open. If wider fits forced the rise toward zero, spine vertices three steps apart would converge to the same point. A construction of the whole plane must keep distinct points apart.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/6a98b8f8820abc1fc2e0330fcd094ac0be4c447c/seven/lab/forever/screw/grow.py">See the fifth-ring search ↗</a>
+  </div>
+ </section>
+</main>
+<script type="module" src="screw.js"></script>
+</body></html>

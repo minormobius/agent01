@@ -905,3 +905,18 @@ import {decode as decodeReach} from '../explore/reach-mesh.js'
  }
  assert.equal(interior,152240)
 }
+
+import {screwScene} from '../explore/screw-scene.js'
+for(const [site,width,facesPerStep,stars] of [[0,3,29,8],[1,4,76,21],[2,4,76,21],[2,5,137,36]]){
+ const s=screwScene(site,72,width)
+ assert.equal(s.faces.length,72*facesPerStep)
+ assert.equal(s.colors.length,s.faces.length)
+ assert.equal(s.stars,stars)
+ for(const f of s.faces){
+   for(let j=0;j<3;j++){
+     const a=s.points[f[j]],b=s.points[f[(j+1)%3]]
+     assert.ok(Math.abs(Math.hypot(...a.map((x,k)=>x-b[k]))-1)<1e-12)
+   }
+ }
+}
+console.log('Three screw fits, repeated edges and fifth-band star counts pass.')
