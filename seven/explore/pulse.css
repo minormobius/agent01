@@ -1,0 +1,26 @@
+.panel .modes{margin:15px 0 12px}
+.panel h2{font-size:1.45rem}
+.panel label{margin-top:6px}
+.panel{padding:18px}
+.rowtitle,.guide{font-size:.81rem;color:var(--mute)}
+.rowtitle{display:flex;justify-content:space-between;margin:10px 0 6px}
+.rowtitle strong{color:var(--ink)}
+#lanes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+#lanes button{font-size:.7rem;font-weight:600;color:#102c3d;background:#dfe9ed;min-height:31px;border-radius:5px;cursor:default;font-variant-numeric:tabular-nums}
+#lanes button:enabled{border:1px solid #245766;cursor:pointer;min-height:37px}
+#lanes button:enabled:hover{box-shadow:inset 0 0 0 2px white}
+.guide{margin:9px 0 14px;min-height:2.95em}
+.numbers strong{font-size:1.42rem}
+.numbers div{padding-top:7px}
+.numbers{margin-bottom:10px}
+#detail{margin:0;font-size:.85rem}
+.bar .modes button{padding-inline:3px}
+#scrub input{height:30px}
+#lanes button:disabled{opacity:1;-webkit-text-fill-color:#102c3d}
+@media(max-width:735px){
+ .panel{padding:14px}
+ .instrument{min-height:clamp(240px,74vw,345px)}
+ .guide{margin:8px 0}
+ .panel .modes{margin:9px 0 6px}
+ #lanes button{min-height:30px}
+}

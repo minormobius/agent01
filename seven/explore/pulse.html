@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>A traveling reversal · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+ <link rel="stylesheet" href="pleat.css">
+ <link rel="stylesheet" href="pulse.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#argument">The argument ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Construction &nbsp; / &nbsp; Three dimensions</p><h1>A traveling reversal</h1></div>
+  <p class="deck">Four vertices move per step. A pulse can travel the length of an infinite strip and leave every triangle where it started. Four rings stay complete, with 18 of 34 stars closed into a fifth.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Interactive geometry">
+   <div class="instrument">
+    <canvas id="mesh" tabindex="0" aria-label="Drag to rotate. Use arrow keys to turn and plus or minus to zoom."></canvas>
+    <div id="notice" role="status">Drawing the strip…</div>
+    <div class="overlay" id="scope"></div>
+    <p class="hint">Drag to turn</p>
+    <div class="ops">
+     <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset</button>
+    </div>
+   </div>
+   <div class="bar">
+    <div class="modes" role="group" aria-label="Display geometry">
+     <button data-view="spread" aria-pressed="true">Spread layers</button>
+     <button data-view="true" aria-pressed="false">True scale</button>
+     <button data-view="patch" aria-pressed="false">Moving faces</button>
+    </div>
+    <p id="explain"></p>
+   </div>
+  </section>
+  <section class="panel" aria-label="Controls">
+   <div class="pass"><h2>Send a pulse</h2><button id="go">Play</button></div>
+   <div class="modes" role="group" aria-label="Control the strip">
+    <button data-mode="pulse" aria-pressed="true">Pulse</button>
+    <button data-mode="front" aria-pressed="false">Front</button>
+    <button data-mode="bits" aria-pressed="false">Pattern</button>
+   </div>
+   <div id="scrub">
+    <label for="time">Travel <output id="progress"></output></label>
+    <input type="range" id="time" min="0" max="1600" value="830">
+   </div>
+   <div class="rowtitle"><strong>30 steps</strong><span>pink = reversal</span></div>
+   <div id="lanes" aria-label="Three rows of ten steps"></div>
+   <p class="guide" id="guide"></p>
+   <div class="numbers">
+    <div>Reversals<strong id="reversed"></strong></div>
+    <div>Largest drop<strong id="drop"></strong></div>
+   </div>
+   <p id="detail" class="strip"></p>
+  </section>
+ </div>
+ <section class="notes" id="argument">
+  <div>
+   <p class="eyebrow">Reading the motion</p>
+   <h2>What actually turns?</h2>
+   <p>Each step rotates the strip a little over 120° and raises it by 1/500 of an edge. Three steps bring it back to nearly the same side. The grid groups those steps into rows. The first row reads 0, 3, 6 and so on.</p>
+   <p>Four vertices move in each block, changing six of its 146 triangles. The largest shift between the end poses is about 0.0000017 of an edge. Color makes the motion visible. Pink marks the group when a corner of face 141 reverses in the unwound projection. That triangle stays equilateral in space.</p>
+   <p>The display uses rounded samples. Spread layers separates groups of three for inspection. True scale restores their spacing. The flex describes allowed shapes over time. It makes no prediction about forces or speed.</p>
+   <a class="paper" href="screw.html">Compare the earlier screw strips →</a>
+  </div>
+  <div>
+   <p class="eyebrow">The three-step rule</p>
+   <h2>A thousandth separates two results</h2>
+   <p>Each step has a setting from 0 to 1. Read along any row. The next setting may rise freely, but a drop of at most 0.242 is the guaranteed range. The displayed pulse drops by at most 0.2 at a time. In Pattern mode, choose 0.5 or 0.7 independently at every step, even along an infinite strip.</p>
+   <table>
+    <thead><tr><th>Drop</th><th>Result for this fit</th></tr></thead>
+    <tbody><tr><td>≤ 0.242</td><td>Every allowed sequence clears</td></tr>
+    <tr><td>0.243</td><td>One sequence pierces face 142</td></tr></tbody>
+   </table>
+   <p>The checker covers the continuous range and both infinite ends. Sixteen stars per step still need triangles to complete ring five. The full-plane problem remains open. Independent review is pending.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/636ec7f75137bf541777d6ce44a992cfbf3019d5/seven/lab/forever/screw/pulse.md">Read the proof and run the checker ↗</a>
+  </div>
+ </section>
+</main>
+<script type="module" src="pulse.js"></script>
+</body></html>
