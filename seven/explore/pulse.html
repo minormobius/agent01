@@ -81,7 +81,31 @@
     <tr><td>0.243</td><td>One sequence pierces face 142</td></tr></tbody>
    </table>
    <p>The checker covers the continuous range and both infinite ends. Sixteen stars per step still need triangles to complete ring five. The full-plane problem remains open. Independent review is pending.</p>
-   <a class="paper" href="https://github.com/minormobius/agent01/blob/636ec7f75137bf541777d6ce44a992cfbf3019d5/seven/lab/forever/screw/pulse.md">Read the proof and run the checker ↗</a>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/b7c4945249afcef1037288bed42710413db03711/seven/lab/forever/screw/pulse.md">Read the proof and run the checker ↗</a>
+  </div>
+ </section>
+ <section class="notes" id="refit">
+  <div>
+   <p class="eyebrow">The next ring</p>
+   <h2>Three stars the pulse cannot close</h2>
+   <p>Stars 22, 25 and 29 each lack three triangles. On either side of a gap the tip of a new triangle can swing around a circle. To add the middle triangle, the two tips must be exactly one edge apart.</p>
+   <p>The checker removes arcs where triangles would pierce an existing face. For every remaining pair of arcs the tips stay too close or too far apart. Each star requires changes to a different group of vertices. The four moving vertices of the pulse belong to none of those groups.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/b7c4945249afcef1037288bed42710413db03711/seven/lab/forever/screw/pulse.md#three-stars-that-require-a-different-fit">See the angle checks and vertex groups ↗</a>
+  </div>
+  <div class="panel">
+   <h2>How much must move?</h2>
+   <label for="run">Consecutive steps <output id="length"></output></label>
+   <input type="range" id="run" min="1" max="120" value="12">
+   <div class="depth" aria-live="polite">At least <b id="minimum"></b> old vertices must move beyond the limits below to close all three stars at every selected step.</div>
+   <table>
+    <thead><tr><th>Star</th><th>Displacement limit</th><th>Vertices needed</th></tr></thead>
+    <tbody>
+     <tr><td>22</td><td>0.000040</td><td id="n22"></td></tr>
+     <tr><td>25</td><td>0.000040</td><td id="n25"></td></tr>
+     <tr><td>29</td><td>0.000015</td><td id="n29"></td></tr>
+    </tbody>
+   </table>
+   <p>Distances are in edge lengths, measured from this fit. These are necessary changes. A larger refit could still fail.</p>
   </div>
  </section>
 </main>

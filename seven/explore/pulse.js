@@ -128,3 +128,14 @@ canvas.onkeydown=e=>{
 update()
 reset()
 new ResizeObserver(draw).observe(canvas)
+
+function refitBound(){
+ const n=+el('run').value,a=Math.ceil(n/3),b=Math.ceil(n/4)
+ el('length').textContent=n
+ el('n22').textContent=a
+ el('n25').textContent=b
+ el('n29').textContent=b
+ el('minimum').textContent=a+2*b
+}
+el('run').oninput=refitBound
+refitBound()
