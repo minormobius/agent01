@@ -43,7 +43,17 @@ def subset(sel):
 
 
 def fit(
-    X, h, sel, reg=0.002, cap=0.005, step=0.22, rad=True, it=105, signs=False, beta=0.0
+    X,
+    h,
+    sel,
+    reg=0.002,
+    cap=0.005,
+    step=0.22,
+    rad=True,
+    it=105,
+    signs=False,
+    beta=0.0,
+    collar=None,
 ):
     block, full = subset(sel)
     v = ca.SX.sym("p", 3, len(full) - 1)
@@ -77,7 +87,9 @@ def fit(
         N = ca.cross(B - A, C - A)
         for y in (A, B, C):
             I.append(N[2] + omega * (y[0] * N[1] - y[1] * N[0]) - m)
-    if rad:
+    if collar is not None:
+        angles, a0 = collar(X, h, block, point, omega, I, m)
+    elif rad:
         for t, b in rim(block).items():
             A = q[t]
             C = point(b)
@@ -104,7 +116,17 @@ def fit(
                 step,
             ]
     cost = reg * ca.dot(ca.vec(v) - prev, weight * (ca.vec(v) - prev)) - m
-    z = ca.vertcat(ca.vec(v), m)
+    if collar is not None:
+        cost += 0.00005 * ca.sumsqr(angles - a0)
+        z = ca.vertcat(ca.vec(v), angles, m)
+        initial = np.r_[prev, a0, 0.0001]
+        lower = np.r_[np.full(len(prev), -10.0), a0 - 0.58, 0.000001]
+        upper = np.r_[np.full(len(prev), 10.0), a0 + 0.58, cap]
+    else:
+        z = ca.vertcat(ca.vec(v), m)
+        initial = np.r_[prev, 0.0001]
+        lower = np.r_[np.full(len(prev), -10.0), 0.00001]
+        upper = np.r_[np.full(len(prev), 10.0), cap]
     g = ca.vertcat(*eq, *I)
     opts = {
         "print_time": False,
@@ -121,16 +143,16 @@ def fit(
     }
     sol = ca.nlpsol("s", "ipopt", {"x": z, "g": g, "f": cost}, opts)
     z = sol(
-        x0=np.r_[prev, 0.0001],
-        lbx=np.r_[np.full(len(prev), -10.0), 0.00001],
-        ubx=np.r_[np.full(len(prev), 10.0), cap],
+        x0=initial,
+        lbx=lower,
+        ubx=upper,
         lbg=0,
         ubg=[0.0] * len(eq) + [100.0] * len(I),
     )
     x = z["x"].full().ravel()
     g = z["g"].full().ravel()
     Y = X.copy()
-    Y[full[1:]] = x[:-1].reshape(-1, 3)
+    Y[full[1:]] = x[: len(prev)].reshape(-1, 3)
     return Y, x[-1], max(-min(g), max(abs(g[: len(eq)]))), sol.stats()["iter_count"]
 
 

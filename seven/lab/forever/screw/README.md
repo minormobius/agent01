@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Traveling reversal with 18 fifth-band stars](pulse.md) ·
 [Width bounds and a necessary reversal for proper infinite growth](obstruction.md) ·
 [Rotate the strips](https://proofs.mino.mobi/seven/explore/screw.html) ·
 [Previous bounded two-ring pleat](../two-ended/README.md)
@@ -247,6 +248,6 @@ of value −b and two positive corners of values a,c, the negative region
 is a triangle with area fraction b²/((a+b)(c+b)) by affine interpolation.
 The fractions refer to area on the unit triangle before projection.
 
-These are separate poses. We have no certified continuous motion between
-them and no rule yet for repeating these reversals in successively deeper
-bands. They give starting points for testing that approach.
+These three pairs are separate poses. The [18-star refit](pulse.md)
+has a certified continuous motion along the strip. Repeating reversals
+in successively deeper bands remains open.
