@@ -87,16 +87,21 @@
    <h2>Every star casts a shadow</h2>
    <p>Look from any direction. Adding the projected areas of the seven triangles, counting overlaps, gives at least √2/4 square units. A strip that grows in width has to find room for all those shadows.</p>
    <p>At this rise, a seven-ring strip whose unwound rim goes around once in angular order would need at least five repeating face types with negative signed projected area. The full-plane question remains open. Independent review is pending.</p>
-   <a class="paper" href="https://github.com/minormobius/agent01/blob/53b2280a42b755551384d24cbb5dfb465df2e40d/seven/lab/forever/screw/shadow.md">Follow the shadow argument ↗</a>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/fe26bfb1df949cb91c21fe27bd87eec929e9c2d5/seven/lab/forever/screw/shadow.md">Follow the shadow argument ↗</a>
   </div>
-  <div>
+  <div class="panel" id="stack">
    <p class="eyebrow">A construction target</p>
    <h2>A stack in every direction</h2>
    <p>In a large embedded disk, pick any direction to look along. Somewhere in that view many triangles must cover the same small circle of radius 1/64. The faces have to stay in the same order across that circle.</p>
-   <p>As the sheet grows, the number of layers has to grow exponentially. This applies even if faraway faces accumulate in a bounded region.</p>
+   <label for="radius">Graph radius <output id="rings">20</output></label>
+   <input type="range" id="radius" min="10" max="30" value="20">
+   <div class="numbers" aria-live="polite">
+    <div>At least this many layers<strong id="minLayers">15,740</strong></div>
+   </div>
+   <p>A full disk at this radius would have <span id="totalFaces">1,601,782,875</span> faces. These are requirements for a hypothetical sheet.</p>
   </div>
  </section>
 </main>
-<script type="module" src="gaps.js"></script>
+<script type="module" src="gaps.js?v=2"></script>
 </body>
 </html>
