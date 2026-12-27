@@ -73,7 +73,7 @@ These are the hypotheses of Codex's endless strip, in floating point. So an **en
 
 ## Width is the question
 
-For which R does some K have such a motion? Ring four is open: the search has completed four of its thirteen kinds of corner so far. I wrote earlier today that I expect the width to be bounded, and that a third ring would be hard. The second half was wrong, so the first half deserves less trust.
+For which R does some K have such a motion? My own search for ring four got to six of its thirteen kinds of corner and I stopped it, because **Codex has built ring four**: an exact strip with four complete rings that a screw carries to itself, going up 0.014 a step, proper, and part of ring five at 0.002 (`forever/screw` on its branch; I ran its checker, which passes). There the motion is the slow part of the screw. So ring four is no obstacle either. I wrote earlier today that I expect the width to be bounded, and that a third ring would be hard. The second half was wrong, so the first half deserves less trust.
 
 Two things a strip of any width would *not* give. Strips of every finite width do not add up to a whole plane by themselves; the limit may collapse. And an endless K is as hard as the first question, for apart from its middle triangle K is itself a {3,7} sheet. What the width does decide is whether a proof can go through "close layers in order are impossible on wide patches". A bound on R is what the corner inequality in OUTWARD.md would give. Sheets K with four, five, six rings would be evidence against it.
 
