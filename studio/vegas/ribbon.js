@@ -21,3 +21,15 @@ export function point(s,x=0,y=0){
  const r=radius+x*Math.cos(q)-y*Math.sin(q)
  return [r*Math.cos(a),x*Math.sin(q)+y*Math.cos(q),-r*Math.sin(a)]
 }
+
+// Off the centreline, the half-twist gives the road a longitudinal grade.
+// Use the actual tangent plane for wheels, sightlines and the walking view.
+export function roadFrame(s,x){
+ const f=frame(s),q=s/(2*radius)-.18
+ const rise=x/(2*radius),run=1+(x*Math.cos(q)-2.07*Math.sin(q))/radius
+ const stretch=Math.hypot(rise,run)
+ const up=f.up.map((v,i)=>(run*v-rise*f.forward[i])/stretch)
+ const forward=f.forward.map((v,i)=>(run*v+rise*f.up[i])/stretch)
+ return {...f,up,forward,stretch}
+}
+export const roadAngle=(f,a)=>f.stretch?Math.atan2(Math.sin(a),Math.cos(a)*f.stretch):a

@@ -1,6 +1,6 @@
 import * as T from './three.js'
 import {point,length as L,TAU,frame} from './ribbon.js'
-import {jumps,lane,halfDeck,span,deck,kicker} from './flight.js'
+import {jumps,lane,halfDeck,arc,deck,kicker} from './flight.js'
 
 const ice=[.14,1.24,1.38],coral=[1.5,.115,.55],cream=[1.48,1.19,.79]
 const steel=[.134,.12,.22],black=[.045,.032,.094],purple=[.22,.098,.26]
@@ -10,12 +10,16 @@ export function launchpads(scene,roofs){
   for(const p of [a,b,c,a,c,d]){vertices.push(...p);colors.push(...ink)}
  }
  function ramp(r){
-  const first=r.lip-span
-  const P=(x,s,h=0)=>point(first+s,lane+x*halfDeck/3,2.102+h+deck(Math.max(0,s/span),r.pitch).h)
-  const F=(x,s)=>point(first+s,lane+x*halfDeck/3,2.08)
+  function P(x,d,h=0){
+   const p=deck(r,d,x*halfDeck/3)
+   return point(p.s,p.x,2.102+h+p.h)
+  }
+  const F=(x,d)=>P(x,d,d<=22?-deck(r,d,x*halfDeck/3).h-.022:-.48)
   const stripe=(a,b,z,w,h,ink)=>face(P(a,z,h),P(b,z,h),P(b,w,h),P(a,w,h),ink)
-  for(let i=0;i<72;i++){
+  for(let i=0;i<arc*2;i++){
    const s=.5*i,t=s+.5
+   if(s>=22)face(F(-3,s),F(3,s),F(3,t),F(-3,t),steel)
+   if(s===22)face(F(-3,s),F(3,s),P(3,s),P(-3,s),purple)
    stripe(-3,3,s,t,0,i%8===0?steel:black)
    for(const k of [-1,1]){
     const x=k*3
@@ -26,24 +30,24 @@ export function launchpads(scene,roofs){
     face(P(x,s,.19),P(x,s,-.09),P(x,t,-.09),P(x,t,.19),coral)
    }
   }
-  face(P(-3,span),P(3,span),F(3,span),F(-3,span),black)
+  face(P(-3,arc),P(3,arc),F(3,arc),F(-3,arc),black)
   for(const k of [-1,1]){
-   for(let i=-4;i<8;i++){
-    const z=i*4.4+.14,paint=i<0?[.18,.68,.8]:i<4?ice:cream
+   for(let i=-4;i<15;i++){
+    const z=i*4.4+.14,paint=i<0?[.18,.68,.8]:i<7?ice:cream
     // Subdivide the diagonal markings so they hug even the steepest lip.
     for(let j=0;j<6;j++){
      const a=k*1.71*j/6,b=k*1.71*(j+1)/6,t=z+1.2-j*.2
      face(P(a,t,.08),P(b,t-.2,.08),P(b,t+.52,.08),P(a,t+.72,.08),paint)
     }
    }
-   for(const s of [0,9,18,27,35.8]){
-    const a=k*3,b=k*3.29,h=s===35.8?2.15:.9
+   for(const s of [0,9,18,27,36,45,54,63,arc-.2]){
+    const a=k*3,b=k*3.29,h=s===arc-.2?2.15:.9
     face(P(a,s),P(b,s),P(b,s,h),P(a,s,h),coral)
     face(P(a,s,h),P(a,s),P(a,s-.21),P(a,s-.21,h),cream)
    }
    for(let i=0;i<15;i++)stripe(k*2.67,k*2.95,-45+i*3,-43+i*3,.06,coral)
   }
-  for(let j=0;j<20;j++)stripe(-3+j*.3,-2.7+j*.3,35.67,36,.1,j%2?ice:steel)
+  for(let j=0;j<20;j++)stripe(-3+j*.3,-2.7+j*.3,arc-.33,arc,.1,j%2?ice:steel)
  }
  function pad(j,base){
   const pos=(r,a,h)=>{

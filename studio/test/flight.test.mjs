@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {length as L,point} from '../vegas/ribbon.js'
 import {massing,roofMap} from '../vegas/rooftops.js'
-import {jumps,lane,runUp} from '../vegas/flight.js'
+import {jumps,lane,runUp,span} from '../vegas/flight.js'
 import {createRun,STEP} from '../vegas/motor.js'
 
 const map=JSON.parse(readFileSync(new URL('../vegas/assets/city.json',import.meta.url)))
@@ -60,7 +60,7 @@ test('the free drive lane triggers the same ramp, then driving off the roof rest
 test('boost propels the car in flight, steering banks it and braking shortens the arc',()=>{
  const fly=input=>{
   const run=approach()
-  travel(run,3.1)
+  travel(run,3.4)
   assert.ok(run.car.air)
   travel(run,2.4,input)
   assert.ok(run.car.air)
@@ -74,7 +74,7 @@ test('boost propels the car in flight, steering banks it and braking shortens th
 })
 test('a missed landing returns to a standstill even within a long frame',()=>{
  const run=approach()
- travel(run,3.1)
+ travel(run,3.4)
  for(let i=0;i<70&&run.moving;i++)run.tick(.32,{brake:true})
  assert.equal(run.events.at(-1).type,'recover')
  assert.equal(run.car.vs,0)
@@ -114,9 +114,33 @@ test('the original traffic and crash route still work with ramp physics active',
 })
 test('entering a ramp from behind produces a collision, never a launch',()=>{
  const j=jumps.find(j=>j.id==='mgm')
- const run=createRun(j.lip+9,702,roofs)
+ const run=createRun(j.lip-span+31,702,roofs)
  run.car.x=lane
  travel(run,2,{brake:true})
  assert.ok(run.events.some(e=>e.wall&&e.user))
- assert.ok(run.car.s>j.lip&&!run.car.air&&!run.car.ramp)
+ assert.ok(run.car.s>j.lip-span+22&&!run.car.air&&!run.car.ramp)
+})
+test('banked ramps turn continuously and carry their world tangent through the lip',()=>{
+ for(const j of jumps)for(const lap of [0,1]){
+  const run=approach(j.id,lap),c=run.car
+  let steps=0,lastVelocity,bank=0
+  for(let i=0;i<600&&!c.air;i++){
+   const before=point(c.s,c.x,2.07+c.h),yaw=c.a,pitch=c.pitch
+   const speed=Math.hypot(c.vx,c.vs,c.vh)
+   run.tick(STEP,boost)
+   if(!c.ramp&&!c.air)continue
+   steps++
+   bank=Math.max(bank,Math.abs(c.roll))
+   const velocity=point(c.s,c.x,2.07+c.h).map((v,k)=>(v-before[k])/STEP)
+   assert.ok(Math.abs(c.a-yaw)<.012,j.name+' abrupt steering')
+   assert.ok(Math.abs(c.pitch-pitch)<.015,j.name+' abrupt pitch')
+   assert.ok(Math.abs(Math.hypot(...velocity)-speed)<.52,j.name+' launch speed')
+   if(lastVelocity)assert.ok(Math.hypot(...velocity.map((v,k)=>v-lastVelocity[k]))<1.2)
+   lastVelocity=velocity
+  }
+  assert.ok(steps>90&&c.air)
+  assert.ok(bank>0)
+  assert.ok(Math.abs(c.a-j.angles[lap][1]*Math.PI/180)<.002)
+  assert.ok(Math.hypot(...c.air.v.map((v,k)=>v-lastVelocity[k]))<.4)
+ }
 })

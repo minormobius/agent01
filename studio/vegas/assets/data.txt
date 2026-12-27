@@ -78,3 +78,20 @@ This keeps vertical scale and centreline distance exact for the model.
 Along the outside of the curve the same s interval spans more space.
 The inside compresses. P(s + 7890, x, h) = P(s, -x, -h), so travellers
 need two passes to return with their original orientation.
+
+Street access
+-------------
+streets.json and clearance.json supplement city.json under ODbL 1.0,
+© OpenStreetMap contributors. streets.json maps zero-based road indices
+to the name tag from the same source way, or a descriptive service tag
+for some unnamed roads. A missing entry uses a generic label. The 2,852
+driving paths exclude footways and pedestrian areas. They include private
+drives, parking aisles, and roads that end at the model boundary.
+
+clearance.json contains ground-floor outlines for 437 overlapping building
+layers plus shoreline paths. Each floors entry replaces the corresponding
+ground perimeter with zero or more rings. The original roof stays in place.
+Where a drive crosses a building, the model opens a passage up to 6.5 m
+high. Estimated road half-width plus 1.05 m gives clearance on either side
+of the centre line. These connections are game geometry. The model does
+not resolve access restrictions, actual vertical clearances or road levels.

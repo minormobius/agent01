@@ -11,11 +11,12 @@ const palettes=[
  [1,.34,.54],[.39,.49,1.],[.18,.82,.97],[1,.72,.39],
  [.88,.44,1],[1,.45,.24],[1,.83,.59],[.64,.65,1.]
 ]
-const gold=[1.47,.92,.36], pink=[1.55,.14,.56], cyan=[.21,1.1,1.5],lilac=[.69,.39,1.35], white=[1.1,1.,.8],indigo=[.12,.08,.2]
+const steel=[.17,.15,.27],gold=[1.47,.92,.36], pink=[1.55,.14,.56], cyan=[.21,1.1,1.5],lilac=[.69,.39,1.35], white=[1.1,1.,.8],indigo=[.12,.08,.2]
 const scale=(v,k)=>v.map(a=>a*k)
 function interpolate(a,b,t){return a.map((x,i)=>x+(b[i]-x)*t)}
 export function makeCity(data,scene){
  const materialCity=material(surface(data))
+ const streets=data.streets
  const p=[],colors=[],attributes=[],uv=[],indices=[], lights=[],dots=[],sizes=[]
  let base=0
  function vertex(a,c,k=2,h=0,r=0,u=0,v=0){
@@ -65,14 +66,32 @@ export function makeCity(data,scene){
    else if(s>5170&&s<5650)col=palettes[5]
    else if(s>5900&&s<6180)col=palettes[0]
   }
-  const bottom=points.map(a=>point(a.y+base,a.x,-.2))
+  // Give mapped drives under a podium real openings at street level.
+  // Preserve the original roof and add a soffit and recessed ground walls.
+  const floors=data.clearance.floors[id]
+  const low=floors?Math.min(6.5,h-.4):-2.2
+  const bottom=points.map(a=>point(a.y+base,a.x,2+low))
   const n=p.length/3
   points.forEach((a,i)=>vertex(top[i],col,1,h,seed,a.x,a.y))
   for(const [a,b,c] of rows)tri(n+a,n+b,n+c)
+  if(floors){
+   const start=p.length/3
+   points.forEach((a,i)=>vertex(bottom[i],scale(col,.28)))
+   for(const [a,b,c] of rows)tri(start+a,start+c,start+b)
+   for(const ring of floors){
+    let x=ring.at(-2),s=ring.at(-1)
+    for(let i=0;i<ring.length;i+=2){
+     const u=ring[i],v=ring[i+1],d=Math.hypot(u-x,v-s)
+     quad(point(s+base,x,-.3),point(v+base,u,-.3),point(v+base,u,2+low),point(s+base,x,2+low),
+      col,0,h,seed,[0,-2,d,-2,d,low,0,low])
+     x=u;s=v
+    }
+   }
+  }
   let u=0
   for(let i=0;i<points.length;i++){
    const j=(i+1)%points.length, dx=points[i].distanceTo(points[j])
-   quad(bottom[i],bottom[j],top[j],top[i],col,0,h,seed,[u,-2,u+dx,-2,u+dx,h,u,h])
+   quad(bottom[i],bottom[j],top[j],top[i],col,0,h,seed,[u,low,u+dx,low,u+dx,h,u,h])
    if(h>45&&dx>8)rod(top[i],top[j],1.15,scale(col,1.48))
    if(h>90&&i%3===0)dot(top[i],col,9)
    u+=dx
@@ -104,8 +123,9 @@ export function makeCity(data,scene){
     if(i%2===0)dot(a,side<0?cyan:pink,19)
     last={a,b}
    }
-   band(side*23,side*24.8,2.22,gold,2,440)
+
    for(let s=14;s<L;s+=30.65){
+    if(streets.road(s,side*22,3)||streets.road(s,side*28,3))continue
     const P=(x,y,z=0)=>point(s+base+z,(x+21.5)*side,2+y)
     rod(P(0,0),P(0,9.2),.145,[.38,.29,.44])
     rod(P(0,9.2),P(-2,9.7),.12,white)
@@ -133,7 +153,16 @@ export function makeCity(data,scene){
     for(let j=0;j<len;j+=d>=11?18:32){
      const x=w[i-2]+(w[i]-w[i-2])*j/len,s=w[i-1]+(w[i+1]-w[i-1])*j/len
      if(Math.abs(x)<32||Math.abs(x)>width(s,x)-2)continue
-     if(rand()>.35)dot(point(s+base,x,4.5),rand()>.2?gold:lilac,d>=11?7:4)
+     if(rand()>.35){
+      const k=(d/2+.72)*(rand()>.5?1:-1)
+      const u=x+k*(w[i+1]-w[i-1])/len,v=s-k*(w[i]-w[i-2])/len
+      const c=rand()>.26?gold:lilac
+      if(streets.road(v,u,.34)||streets.solid(v,u))continue
+      const h=d>=8?6.2:3.25
+      dot(point(v+base,u,h+2),c,d>=8?5:2.8)
+      rod(point(v+base,u,1.8),point(v+base,u,h+2),.074,steel,.063,3)
+      rod(point(v+base,u,h+1.35),point(v+base,u,h+2.05),.105,c,.105,3)
+     }
     }
    }
   }

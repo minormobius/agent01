@@ -1,6 +1,6 @@
 import * as T from './three.js'
 import {length} from './ribbon.js'
-export const uniforms={time:{value:0},sun:{value:0},street:{value:0},motor:{value:0},rush:{value:0}}
+export const uniforms={paint:{value:null},tile:{value:new T.Vector2()},time:{value:0},sun:{value:0},street:{value:0},motor:{value:0},rush:{value:0}}
 export function material(map){
 return new T.ShaderMaterial({
  uniforms:{...uniforms,ground:{value:map}},side:T.DoubleSide,
@@ -15,7 +15,8 @@ return new T.ShaderMaterial({
  }`,
  fragmentShader:`
  uniform float time,sun,street,motor;
- uniform sampler2D ground;
+ uniform sampler2D ground,paint;
+ uniform vec2 tile;
  varying vec3 ink,v,world;
  varying vec2 st;
  float hash(vec2 a){
@@ -74,6 +75,7 @@ return new T.ShaderMaterial({
    if(x<2.)c=vec3(.21,.20,.18);
    if(x>20.5)c=vec3(.24,.19,.29)+sun*.3;
    c+=line(x-20.5,.24)*vec3(.99,.8,.5);
+   c+=line(x-23.85,.74)*vec3(1.2,.73,.16);
    if(x>2.&&x<20.5){
     float dash=line(abs(dx)-1.85,.09)*step(.57,fract(s/9.));
     c+=vec3(.51,.46,.42)*dash;
@@ -108,6 +110,19 @@ return new T.ShaderMaterial({
    c+=.47*pow(abs(sin(phase*.67)),4.);
   }else if(kind<6.5){ // fountain
    c*=.77+.23*sin(st.x*4.+time*2.);
+  }
+  if(kind>2.5&&kind<4.5&&street>.5&&abs(st.x)>19.9){
+   vec2 uv=(st-tile)/320.;
+   vec2 edge=abs(uv-.5);
+   vec3 coat=texture2D(paint,uv).rgb;
+   float fade=1.-smoothstep(.4,.5,max(edge.x,edge.y));
+   float grit=hash(floor(st*15.));
+   float pool=pow(.5+.5*cos(st.x*.22+st.y*.25),4.);
+   vec3 asphalt=vec3(.091,.079,.142)+.058*grit+sun*.21;
+   asphalt+=night*(vec3(.33,.14,.05)*pool+vec3(.025,.068,.11)*(.5+.5*sin(st.y*.34)));
+   asphalt+=coat.g*vec3(1.1,.64,.25)+coat.b*vec3(.83,.79,.68);
+   if(abs(st.x)>22.7&&abs(st.x)<25.8&&mod(st.y,1.35)<.59)asphalt+=vec3(.47,.45,.43);
+   c=mix(c,asphalt,fade*coat.r);
   }
   float d=length(cameraPosition-world);
   float fog=street*smoothstep(140.,2900.,d)*.73;

@@ -1,3 +1,4 @@
+import {streetMap} from './streets.js'
 import {driving} from './drive.js'
 import {threshold} from './hotel.js'
 import {Vector3,Raycaster} from './three.js'
@@ -23,9 +24,9 @@ function sliders(){
  const s=wrap(state.s,L),lap=state.s>=L?2:1
  const key=selected&&Math.abs(s-selectedS)<25?selected:
   Object.keys(spots).reduce((a,b)=>Math.abs(s-data.landmarks[a][1])<Math.abs(s-data.landmarks[b][1])?a:b)
- $('entry').hidden=Math.abs(s-threshold)>38||state.eye>12||playing
- const name=spots[key][0]
- if($('place').textContent!==name)$('place').innerHTML=icon('pin')+name
+ $('entry').hidden=Math.abs(s-threshold)>38||state.eye>12||playing||Math.abs(state.x)>34
+ const name=Math.abs(state.x)>25?data.streets.road(s,state.x,2)?.name||spots[key][0]:spots[key][0]
+ if($('place').textContent!==name){$('place').innerHTML=icon('pin');$('place').append(name)}
  $('distance').textContent=(s/1000).toFixed(2)+' / 7.89 km'
  $('lap').textContent='Lap '+lap+' of 2 · '+Math.floor(state.s*180/L)+'° twist'
  $('route').value=state.s
@@ -78,6 +79,7 @@ function labels(){
 }
 function play(value){
  playing=value;spin=0
+ if(playing&&state.street&&Math.abs(state.x)>23){state.x=16;state.yaw=0}
  const text=state.street?'Cruise':'Auto-spin'
  $('playLabel').textContent=playing?'Pause':text
  $('playIcon').innerHTML=icon(playing?'pause':'play')
@@ -89,8 +91,10 @@ function mode(walk){
  if(state.driver){
   const car=state.driver.car
   const offRoad=car.air||car.roof||car.ramp
-  const offset=car.x>0?-2.6:2.6
-  Object.assign(state,street,{s:wrap(car.s-5.1,2*L),x:car.x+offset,yaw:-Math.atan2(offset,5.1),pitch:-.095})
+  Object.assign(state,street,{s:car.s,x:car.x,pitch:-.095})
+  data.streets.walk(state,-4.9*Math.cos(car.a),-4.9*Math.sin(car.a))
+  state.yaw=Math.atan2(car.x-state.x,car.s-state.s)
+  state.s=wrap(state.s,2*L)
   parked=state.driver.destroy();state.driver=null
   if(offRoad){parked=null;Object.assign(state,street,{s:wrap(car.s,2*L)})}
   keys.clear();pointers.clear();selected=''
@@ -106,12 +110,13 @@ function mode(walk){
   (fine?'Drag to rotate <b></b> Scroll to zoom':'Drag to rotate <b></b> Pinch to zoom')
  play(false)
 }
-function getIn(jump){
+function getIn(jump,spot){
  if(state.driver)return
- const resume=state.street&&parked&&Math.abs(wrap(state.s-parked.car.s+L,2*L)-L)<22
+ const resume=state.street&&parked&&Math.hypot(state.x-parked.car.x,wrap(state.s-parked.car.s+L,2*L)-L)<22
+ if(!spot&&!resume&&state.street&&Math.abs(state.x)>24)spot={s:state.s,x:state.x,a:state.yaw}
  mode(true);keys.clear();pointers.clear();stick=[0,0]
  document.body.classList.remove('cinema')
- state.driver=driving(view,state.s,keys,reduce,()=>mode(true),advance,resume?parked:null,jump)
+ state.driver=driving(view,state.s,keys,reduce,()=>mode(true),advance,resume?parked:null,jump,spot)
  parked=null
  canvas.focus();previous=performance.now()
 }
@@ -167,7 +172,7 @@ function controls(){
   label('light',state.day?'Switch to night':'Switch to dusk')
   refresh()
  }
- $('route').oninput=e=>{play(false);state.s=+e.target.value;selected=''}
+ $('route').oninput=e=>{play(false);state.s=+e.target.value;state.x=clamp(state.x,-21,21);selected=''}
  $('flip').onclick=()=>{state.s=wrap(state.s+L,2*L);refresh()}
  canvas.onwheel=e=>{
   e.preventDefault()
@@ -270,9 +275,11 @@ function update(dt){
   const rate=pressed('ShiftLeft','ShiftRight')?26:2.25
   const ds=forward*rate+stick[1]*12,dx=right*rate+stick[0]*8
   const a=state.yaw
-  state.s=wrap(state.s+dt*(ds*Math.cos(a)-dx*Math.sin(a)+(playing?45*speed:0)),2*L)
-  state.x=clamp(state.x+dt*(ds*Math.sin(a)+dx*Math.cos(a)),-23,23)
-  if(!playing&&(ds||dx)&&state.x>=21.9&&state.eye<4&&Math.abs(wrap(state.s)-threshold)<3.4)enterHotel()
+  if(ds||dx||playing){
+   data.streets.walk(state,dt*(ds*Math.cos(a)-dx*Math.sin(a)+(playing?45*speed:0)),dt*(ds*Math.sin(a)+dx*Math.cos(a)))
+   state.s=wrap(state.s,2*L)
+  }
+  if(!playing&&(ds||dx)&&state.x>=21.9&&state.x<28&&state.eye<4&&Math.abs(wrap(state.s)-threshold)<3.4)enterHotel()
  }else if(!pointers.size){
   state.az+=dt*(spin+right+(playing?.125:0))
   state.el=clamp(state.el+dt*forward,-1.56,1.56)
@@ -301,7 +308,7 @@ function animate(){
  if(quality!==scale){quality=scale;view.resize(quality);refresh()}
  if(!dirty&&(state.driver||reduce||!state.street||now-view.last<(slowFrames>=2?1200:66)))return
  if(state.street&&!state.driver)sliders()
- if(parked&&(!state.street||Math.abs(wrap(state.s-parked.car.s+L,2*L)-L)>22))parked=null
+ if(parked&&(!state.street||Math.hypot(state.x-parked.car.x,wrap(state.s-parked.car.s+L,2*L)-L)>22))parked=null
  view.draw(state,parked);view.last=now
  labels();dirty=false
 }
@@ -312,7 +319,10 @@ function fallback(){
  canvas.style.background='center / contain no-repeat url(assets/cover.jpg)'
 }
 try{
- data=await(await fetch('assets/city.json')).json()
+ const [city,names,clearance]=await Promise.all(['city','streets','clearance'].map(async file=>
+  (await fetch('assets/'+file+'.json')).json()))
+ data={...city,names,clearance}
+ data.streets=streetMap(data)
  view=init(canvas,data)
  controls()
  setupDestinations()
@@ -321,7 +331,13 @@ try{
  if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
  if(params.get('lap')==='2')state.s+=L
  if(params.has('cruise')){mode(true);play(true)}
- if(params.has('drive')||params.has('jump'))getIn(params.has('jump')?params.get('jump')||'mgm':null)
+ if(params.has('street')){
+  const spot=data.streets.start(params.get('street'))
+  if(params.get('lap')==='2')spot.s+=L
+  Object.assign(state,{x:spot.x,s:spot.s,yaw:spot.a,pitch:0})
+  mode(true)
+  if(!params.has('walk'))getIn(null,spot)
+ }else if(params.has('drive')||params.has('jump'))getIn(params.has('jump')?params.get('jump')||'mgm':null)
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
  animate()
  $('loading').hidden=true

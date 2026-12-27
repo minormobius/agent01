@@ -1,8 +1,9 @@
+import {streetGuide} from './street-guide.js'
 import {jumpMenu} from './jump-menu.js'
 import {launchpads,contrails} from './launchpads.js'
 import * as T from './three.js'
-import {frame,point,length as L,wrap} from './ribbon.js'
-import {createRun,clamp,mph,gear} from './motor.js'
+import {roadFrame,roadAngle,frame,point,length as L,wrap} from './ribbon.js'
+import {createRun,clamp,mph,gear,longitudinal} from './motor.js'
 import {fleet,warmBodies} from './coachwork.js'
 import {soundKit} from './roar.js'
 import {$,icon} from './controls.js'
@@ -136,10 +137,11 @@ function tyreFX(scene){
   puff.dispose();dust.material.dispose();trace.dispose();rubber.material.dispose()
  }}
 }
-export function driving(view,start,keys,reduce,exit,advance,parked,jump){
- const {scene,roofs}=view
- const sim=parked||createRun(start,702,roofs),{car}=sim
+export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
+ const {scene,roofs,streets}=view
+ const sim=parked||createRun(start,702,roofs,streets),{car}=sim
  if(jump)sim.lineUp(jump)
+ else if(spot)sim.explore(spot,0)
  const pads=launchpads(scene,roofs),jets=contrails(scene)
  const hud=cockpit(),render=fleet(scene),audio=soundKit(),fx=sparks(scene),tyres=tyreFX(scene)
  document.body.classList.add('driving')
@@ -148,11 +150,14 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump){
  let changed=true
  let paused=false,bumper=false,dragging=false,az=0,rise=0,slow=0,shake=0,timer=0,flash=0
  let look=0,lastHit=-1,swing=0
- const menu=jumpMenu(hud,sim,id=>{
-  sim.lineUp(id);fx.clear();tyres.clear()
+ function reposition(){
+  fx.clear();tyres.clear()
   timer=slow=flash=shake=look=swing=0;lastHit=-1;bumper=false
   setPause(false);dashboard()
- },()=>{releaseAll();audio.mute()})
+ }
+ const clear=()=>{releaseAll();audio.mute()}
+ const menu=jumpMenu(hud,sim,id=>{sim.lineUp(id);reposition()},clear)
+ const guide=streetGuide(hud,sim,p=>{sim.explore(p);reposition()},clear)
  function releaseAll(){
   holds.clear();keys.clear()
   for(const b of hud.querySelectorAll('[data-hold]'))b.classList.remove('down')
@@ -182,6 +187,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump){
   note(bumper?'Bumper view':'Chase view',1)
  }
  function key(code){
+  if(code==='KeyM'){guide.open();return}
   if(code==='KeyJ'){menu.open();return}
   if(code==='Escape'){exit();return}
   if(code==='Space'||code==='KeyP'){setPause(!paused);return}
@@ -247,8 +253,8 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump){
   }
   sim.events.length=0
   fx.update(elapsed);tyres.update(elapsed,car)
-  const v=Math.hypot(car.vs,car.vx,car.vh),g=gear(car.vs)
-  look+=((!car.air&&!car.roof&&car.vs<-.8?Math.PI:0)-look)*(1-Math.exp(-dt*5))
+  const v=Math.hypot(car.vs,car.vx,car.vh),g=gear(car.air?v:longitudinal(car))
+  look+=((!car.air&&!car.roof&&!car.ramp&&longitudinal(car)<-.8?Math.PI:0)-look)*(1-Math.exp(-dt*5))
   const ratios=[0,15,26,39,53,69,87,106,127]
   const rpm=clamp(v/ratios[g==='R'?1:g],0,1)
   audio.update(sim.moving&&!paused,input.gas||input.boost,rpm,v,car.boosting)
@@ -257,7 +263,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump){
   render(sim,bumper&&!paused)
   return true
  }
- function dashboard(v=Math.hypot(car.vs,car.vx,car.vh),g=gear(car.vs)){
+ function dashboard(v=Math.hypot(car.vs,car.vx,car.vh),g=gear(car.air?v:longitudinal(car))){
   function set(id,text){if($(id).textContent!==text)$(id).textContent=text}
   const health=Math.round(100*(1-car.damage)),charge=Math.round(100*sim.boost)
   set('digits',format(mph(v)));set('gear',String(g))
@@ -267,7 +273,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump){
   $('damage').classList.toggle('hurt',health<65)
   const s=wrap(car.s,L*2)
   $('track').style.setProperty('--position',s/(L*2)*100+'%')
-  menu.update(paused)
+  menu.update(paused);guide.draw(paused)
   $('feedback').hidden=timer<=0||paused
   hud.style.setProperty('--flash',flash)
   hud.classList.toggle('boosting',!!car.boosting&&!paused)
@@ -277,37 +283,42 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump){
  // next animation frame. A parked wreck must never show the default gauges.
  dashboard()
  function pose(camera){
-  const {s,x}=car,b=frame(s)
+  const {s,x}=car,b=car.ramp||car.air||car.roof?frame(s):roadFrame(s,x)
   const sweep=paused?0:Math.sin(swing*Math.PI/1.7)**2
-  const blend=car.air?ease(car.air.time/.47):1
-  const back=car.air||car.roof?car.a*blend:look+.42*clamp(Math.sin(car.a),-.57,.57)+sweep*(x>0?.73:-.73)
-  const heading=(paused&&car.damage>0?0:back)+az
+  const back=car.a+look+sweep*(x>0?.73:-.73)
+  const bearing=(paused&&car.damage>0?0:back)+az
+  const heading=roadAngle(b,bearing)
   const forward=new T.Vector3(...b.forward),right=new T.Vector3(...b.right),up=new T.Vector3(...b.up)
   const pos=new T.Vector3(...point(s,x,2.07+car.h))
   const ahead=forward.multiplyScalar(Math.cos(heading)).addScaledVector(right,Math.sin(heading))
   const narrow=camera.aspect<.85
-  const velocity=clamp(Math.abs(car.vs)/107,0,1),rush=reduce?0:velocity
+  const velocity=clamp(Math.hypot(car.vs,car.vx,car.vh)/107,0,1),rush=reduce?0:velocity
   camera.up.copy(up)
-  if((car.air||car.ramp||car.roof)&&!paused&&!dragging){
+  if(!reduce&&car.ramp)camera.up.applyAxisAngle(ahead,-car.roll*.56)
+  const touchdown=sim.lastJump?.id===-1?ease(1-(sim.time-sim.lastJump.at)/.82):0
+  if((car.air||car.ramp||car.roof||touchdown)&&!paused&&!dragging){
    const ramp=!!car.ramp
    const air=car.air
+   const mix=ramp?ease(car.ramp.d/18):air||car.roof?1:touchdown
+   const blend=(ground,sky)=>ground+(sky-ground)*mix
    const t=air?ease(air.time/1.22):0
    const landed=car.roof?ease((sim.time-sim.lastJump.at)/.84):0
    const approach=clamp((air?-car.vh:sim.lastJump?.impact||0)/34,0,1)
    const dive=.285+approach*.53
    const tilt=ramp?car.pitch:air?(1-t)*car.pitch-t*dive:-dive*(1-landed)-.095*landed
    if(bumper){
-    camera.position.copy(pos).addScaledVector(up,1.33)
-    camera.lookAt(camera.position.clone().addScaledVector(ahead,Math.cos(tilt)).addScaledVector(up,Math.sin(tilt)))
-    camera.fov=narrow?94:79
+    camera.position.copy(pos).addScaledVector(up,blend(1.04,1.33)).addScaledVector(ahead,2.32*(1-mix))
+    camera.lookAt(camera.position.clone().addScaledVector(ahead,Math.cos(tilt*mix)).addScaledVector(up,Math.sin(blend(.033,tilt))))
+    camera.fov=blend((narrow?94:76)+rush*13,narrow?94:79)
    }else{
-    const range=car.roof?10.2-2.8*landed:7+3.2*t
+    const range=car.roof||touchdown?10.2-2.8*landed:7+3.2*t+2.4*Math.max(0,tilt)
     const y=2.2-Math.sin(tilt)*range*(tilt>0?.66:1)+shake*Math.sin(251*sim.time)
-    camera.position.copy(pos).addScaledVector(ahead,-range*Math.max(.68,Math.cos(tilt))).addScaledVector(up,Math.max(-car.h+1.8,y))
-    camera.lookAt(pos.clone().addScaledVector(up,1.02).addScaledVector(ahead,1.15+1.15*(air?t:car.roof?1-landed:0)))
-    camera.fov=(narrow?88:61)+rush*9
+    camera.position.copy(pos).addScaledVector(ahead,-blend((narrow?5.91:7.06)+rush*.27,range*Math.max(.68,Math.cos(tilt))))
+     .addScaledVector(up,blend(narrow?2.85:1.97,Math.max(-car.h+1.8,y)))
+    camera.lookAt(pos.clone().addScaledVector(up,blend(narrow?1.27:.805,1.02)).addScaledVector(ahead,blend(.8,1.15+1.15*(air?t:ramp?0:1-landed))))
+    camera.fov=blend((narrow?85:55)+rush*12,(narrow?88:61)+rush*9)
    }
-   return 0
+   return rush*rush*(car.boosting?1:.64)*(1-mix)
   }
   if(bumper&&!paused){
    camera.position.copy(pos).addScaledVector(ahead,2.32).addScaledVector(up,1.04)
@@ -315,7 +326,13 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump){
    camera.fov=(narrow?94:76)+rush*13
   }else{
    const inspect=paused||dragging,tilt=rise+.14*sweep
-   const radius=(inspect?(narrow?5.75:5.35):narrow?5.91:7.06)+rush*.27
+   let radius=(inspect?(narrow?5.75:5.35):narrow?5.91:7.06)+rush*.27
+   if(!car.air&&!car.roof&&Math.abs(x)>21){
+    for(let d=.5;d<radius;d+=.32){
+     const z=s-d*Math.cos(heading)/b.stretch,u=x-d*Math.sin(heading)
+     if(streets.obstacle(z,u,.28)){radius=Math.max(.2,d-.32);break}
+    }
+   }
    camera.position.copy(pos).addScaledVector(ahead,-radius*Math.cos(tilt))
     .addScaledVector(up,(narrow?2.85:1.97)+Math.sin(tilt)*radius+shake*Math.sin(251*sim.time))
    const aim=inspect?.43:narrow?1.27:.805
@@ -328,7 +345,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump){
   drag(x,y){changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},
   release(){dragging=false},
   destroy(){
-   releaseAll();render(null);fx.dispose();tyres.dispose();audio.dispose();menu.dispose();pads.dispose();jets.dispose();hud.remove();document.body.classList.remove('driving')
+   releaseAll();render(null);fx.dispose();tyres.dispose();audio.dispose();menu.dispose();guide.dispose();pads.dispose();jets.dispose();hud.remove();document.body.classList.remove('driving')
    sim.moving=false
    Object.assign(car,{boosting:false,brake:false,vs:0,vx:0,spin:0,roll:0,pitch:0,skid:0,steer:0})
    return sim

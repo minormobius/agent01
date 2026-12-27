@@ -36,3 +36,44 @@ export function surface(map){
  img.flipY=false;img.anisotropy=4
  return img
 }
+
+// Cache street paint at driving scale. All shoulders go down first, then
+// pavement, then markings, so intersecting ways make one continuous road.
+export function paintStreets(streets,uniforms){
+ const c=document.createElement('canvas')
+ c.width=c.height=1024
+ const g=c.getContext('2d',{alpha:false})
+ const tex=new T.CanvasTexture(c)
+ tex.flipY=false;tex.anisotropy=4
+ uniforms.paint.value=tex
+ const origin=uniforms.tile.value
+ let prev=null
+ return function update(car){
+  const s=(car.s%length+length)%length,x=car.x
+  if(prev&&Math.abs(x-prev.x)<52&&Math.abs(s-prev.s)<52)return
+  prev={s,x}
+  const u=Math.round(x)-160,v=Math.round(s)-160
+  origin.set(u,v)
+  const k=c.width/320
+  g.setTransform(k,0,0,k,-u*k,-v*k)
+  g.fillStyle='#000';g.fillRect(u,v,320,320)
+  const near=new Set()
+  for(let j=v-16;j<v+360;j+=32)for(let i=u-16;i<u+360;i+=32)
+   for(const e of streets.lanes.at(j,i))near.add(e.path)
+  const stroke=(w,d,color)=>{
+   g.lineWidth=d;g.strokeStyle=color
+   g.beginPath();g.moveTo(w[0],w[1])
+   for(let i=2;i<w.length;i+=2)g.lineTo(w[i],w[i+1])
+   g.stroke()
+  }
+  g.lineCap=g.lineJoin='round'
+  for(const {w,d} of near)stroke(w,d+1.45,'#aa5511')
+  for(const {w,d} of near)stroke(w,d+.38,'#ffdf00')
+  for(const {w,d} of near)stroke(w,d-.25,'#ff0000')
+  g.lineCap='butt'
+  g.setLineDash([3.6,4.5])
+  for(const {w,d} of near)if(d>=8)stroke(w,.27,'#ff00ff')
+  g.setLineDash([])
+  tex.needsUpdate=true
+ }
+}

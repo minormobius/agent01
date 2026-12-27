@@ -55,7 +55,7 @@ export function jumpMenu(hud,sim,select,clear){
   }else if(c.ramp){
    title=jump.name
    message='Hold '+thrust
-  }else if(assisted||gap>=0&&gap<240){
+  }else if(assisted||Math.abs(c.x)<21&&Math.cos(c.a)>.84&&gap>=0&&gap<240){
    title=jump.name+'  ·  '+Math.max(0,gap)+' m'
    message=assisted?'Hold '+thrust+' through landing':Math.abs(c.x-lane)<halfDeck?'Boost to launch':'Ramp in the inside lane'
   }
@@ -65,7 +65,10 @@ export function jumpMenu(hud,sim,select,clear){
   info.classList.toggle('down',!!c.roof)
   info.classList.toggle('aloft',!!c.air)
   const s=wrap(c.s,L*2)
-  const route=c.air&&sim.route?jump.name.toUpperCase():'LAS VEGAS BLVD'
+  const local=Math.abs(c.x)>21||Math.abs(Math.cos(c.a))<.65
+  const road=local?sim.streets.road(c.s,c.x,2):null
+  const route=(c.air||c.roof)&&sim.route?jump.name.toUpperCase():
+   road?road.name.toUpperCase():local?'OFF STRIP':'LAS VEGAS BLVD'
   if($('roadLabel').textContent!==route)$('roadLabel').textContent=route
   if(c.air)$('driveLap').textContent=Math.round(c.air.peak)+' M PEAK'
   else $('driveLap').textContent='LAP '+(s>=L?2:1)+' / 2'

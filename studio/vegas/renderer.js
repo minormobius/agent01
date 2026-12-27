@@ -2,7 +2,8 @@ import * as T from './three.js'
 import {roadFleet} from './coachwork.js'
 import {makeCity} from './model.js'
 import {uniforms} from './materials.js'
-import {frame,point} from './ribbon.js'
+import {paintStreets} from './pavement.js'
+import {roadFrame,roadAngle,point} from './ribbon.js'
 const vertexShader=`
  varying vec2 screen;
  void main(){gl_Position=vec4(position.xy,0.,1.);screen=uv;}`
@@ -52,6 +53,7 @@ const glow=`
   gl_FragColor=vec4(col,1.);
  }`
 export function init(canvas,data){
+ const paint=paintStreets(data.streets,uniforms)
  const renderer=new T.WebGLRenderer({canvas,alpha:false,powerPreference:'high-performance'})
  const camera=new T.PerspectiveCamera(42,1,1,20000)
  const scene=new T.Scene()
@@ -80,14 +82,15 @@ export function init(canvas,data){
  function draw(state,parked){
   const {street,s,x,yaw,pitch,range,az,el,day,time,eye}=state
   uniforms.time.value=time;uniforms.street.value=+street;uniforms.sun.value=day
+  if(street)paint(state.driver?.car||state)
   traffic(street&&!state.driver?state:null,parked)
   uniforms.motor.value=street?1:0
   uniforms.rush.value=state.driver?state.driver.pose(camera):0
   if(state.driver){
    camera.near=.105
   }else if(street){
-   const f=frame(s)
-   const v=new T.Vector3(...f.forward).multiplyScalar(Math.cos(yaw)).addScaledVector(new T.Vector3(...f.right),Math.sin(yaw))
+   const f=roadFrame(s,x),angle=roadAngle(f,yaw)
+   const v=new T.Vector3(...f.forward).multiplyScalar(Math.cos(angle)).addScaledVector(new T.Vector3(...f.right),Math.sin(angle))
    camera.position.set(...point(s,x,2.07+eye))
    camera.up.set(...f.up)
    camera.lookAt(v.multiplyScalar(Math.cos(pitch)).addScaledVector(camera.up,Math.sin(pitch)).add(camera.position))
@@ -108,5 +111,5 @@ export function init(canvas,data){
   renderer.render(scene,camera)
   renderer.setRenderTarget(null);renderer.render(stage,flat)
  }
- return {camera,scene,draw,resize,city,roofs,triangles}
+ return {camera,scene,draw,resize,city,roofs,streets:data.streets,triangles}
 }

@@ -1,21 +1,21 @@
 import {length as L,radius,frame,point,wrap,width} from './ribbon.js'
 
-export const lane=3.85,halfDeck=2.22,runUp=91,span=36,rise=16
+export const lane=3.85,halfDeck=2.22,runUp=117,span=62,arc=68
 const rad=Math.PI/180
 // Place the launchers in the inside lane. The two faces share a location
 // but need separate lip angles because a real tangent leaves the ring.
-// [inclination, heading, speed multiplier] describes the shape and kick
+// [inclination, heading, drive force per kg] describes the shape and motor
 // of each fixed launcher. No target coordinates are read by the flight solver.
 export const jumps=[
- ['mandalay','Mandalay Bay',510,1192,-171,143,1091,[56.859,-28.036,.814066],[37.381,-14.972,1.161600]],
- ['mgm','MGM Grand',1840,2365,329,90,1069,[43.338,25.498,.966191],[37.645,34.329,.997489]],
- ['bellagio','Bellagio',3200,3552,-342,129,1103,[70.52,-56.827,.462163],[52.194,-41.319,.546433]],
- ['caesars','Caesars Palace',3425,3955,-299,126,1104,[48.252,-41.437,.580611],[45.648,-29.207,.635806]],
- ['venetian','The Venetian',4080,4607,235,125,1108,[44.426,23.791,.940525],[37.074,17.387,.987399]],
- ['encore','Encore',4995,5565,174,192,1145,[57.888,15.468,.961677],[48.385,6.721,1.046597]],
- ['resorts','Resorts World',5480,6036,-184,205,1146,[57.358,-27.951,.835132],[50.092,-24.532,.875287]],
- ['fontaine','Fontainebleau',6040,6619,117,224,1148,[61.967,7.245,.959654],[56.361,-.049,1.010647]],
- ['orbit','Twist jump',7610,0,0,0,-1,[49,-.801,1.351493],[49,-14.5937,1.351493]]
+ ['mandalay','Mandalay Bay',510,1192,-171,143,1091,[55.694603,-27.316826,-19.623792],[37.09238,-14.633754,2.843529]],
+ ['mgm','MGM Grand',1840,2365,329,90,1069,[36.666638,24.652778,-1.3839],[37.755269,33.226657,-9.785882]],
+ ['bellagio','Bellagio',2950,3552,-342,129,1103,[50.169854,-43.37538,-30.897652],[29.808674,-27.442625,-18.086981]],
+ ['caesars','Caesars Palace',3300,3955,-299,126,1104,[43.328043,-36.384396,-27.96671],[28.15464,-24.063916,-15.727267]],
+ ['venetian','The Venetian',4080,4607,235,125,1108,[43.816904,22.827037,-12.752204],[36.753821,16.925868,-9.520381]],
+ ['encore','Encore',4995,5565,174,192,1145,[60.486775,14.68694,-14.274617],[47.428079,6.575331,-4.848048]],
+ ['resorts','Resorts World',5480,6036,-184,205,1146,[52.411682,-26.534725,-16.518902],[46.019182,-23.78754,-14.338055]],
+ ['fontaine','Fontainebleau',6040,6619,117,224,1148,[60.56587,6.896935,-11.086247],[55.024255,-0.05109,-7.166124]],
+ ['orbit','Twist jump',7610,0,0,0,-1,[47,-0.523375,21],[47,-14.318593,21]]
 ].map(([id,name,lip,s,x,h,roof,one,two])=>({id,name,lip,s,x,h,roof,angles:[one,two]}))
 const limit=(x,a,b)=>Math.max(a,Math.min(b,x))
 export function nextJump(s){
@@ -23,13 +23,50 @@ export function nextJump(s){
  const next=jumps.find(j=>j.lip>=z)
  return {jump:next||jumps[0],base:next?base:base+L}
 }
-export function kicker(jump,base){
- const [pitch,yaw,gain]=jump.angles[Math.abs(Math.round(base/L))%2]
- return {jump,lip:base+jump.lip,base,pitch:pitch*rad,yaw:yaw*rad,gain}
+const curves=new Map()
+const smooth=u=>u*u*(3-2*u)
+function angles(r,u){
+ const t=smooth(limit((u-.21)/.79,0,1))
+ return {yaw:r.yaw*t,pitch:r.pitch*smooth(u),bank:-r.yaw*.55*4*t*(1-t)}
 }
-export function deck(u,pitch){
- const exponent=span*Math.tan(pitch)/rise
- return {h:rise*u**exponent,pitch:Math.atan(exponent*rise/span*u**(exponent-1))}
+// Convert a displacement in the local orthonormal frame into map units.
+// The outside stretches, and both local axes rotate as the sheet twists.
+function move(p,forward,right,up){
+ const q=p.s/(2*radius)-.18
+ const ds=forward/(1+(p.x*Math.cos(q)-(2.07+p.h)*Math.sin(q))/radius)
+ return {s:p.s+ds,x:p.x+right+(2.07+p.h)*ds/(2*radius),h:p.h+up-p.x*ds/(2*radius)}
+}
+export function kicker(jump,base){
+ const lap=Math.abs(Math.round(base/L))%2
+ const [pitch,yaw,motor]=jump.angles[lap]
+ const r={jump,lip:base+jump.lip,base,pitch:pitch*rad,yaw:yaw*rad,motor}
+ const key=[jump.lip,lap,pitch,yaw].join(',')
+ if(!curves.has(key)){
+  // Integrate a unit tangent by arc length, with zero curvature at
+  // either end. The car and the draw mesh share these half-metre samples.
+  let p={s:lap*L+jump.lip-span,x:lane,h:0}
+  const path=[p]
+  for(let i=0;i<arc*2;i++){
+   const a=angles(r,(i+.5)/(arc*2))
+   const step=.5*Math.cos(a.pitch)
+   p=move(p,step*Math.cos(a.yaw),step*Math.sin(a.yaw),.5*Math.sin(a.pitch))
+   path.push(p)
+  }
+  curves.set(key,path)
+ }
+ r.path=curves.get(key)
+ r.offset=base-lap*L
+ return r
+}
+export function deck(r,d,side=0){
+ if(d<0)return {s:r.lip-span+d,x:lane+side,h:0,pitch:0,yaw:0,bank:0}
+ const u=Math.min(d/arc,1),i=Math.min(Math.floor(d*2),r.path.length-2)
+ const a=r.path[i],b=r.path[i+1],t=limit(2*d-i,0,1)
+ const p={s:a.s+r.offset+(b.s-a.s)*t,x:a.x+(b.x-a.x)*t,h:a.h+(b.h-a.h)*t}
+ const {yaw,pitch,bank}=angles(r,u)
+ const x=side*Math.cos(bank),y=side*Math.sin(bank)
+ return {...move(p,-x*Math.sin(yaw)-y*Math.sin(pitch)*Math.cos(yaw),
+  x*Math.cos(yaw)-y*Math.sin(pitch)*Math.sin(yaw),y*Math.cos(pitch)),yaw,pitch,bank}
 }
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const add=(a,b,k)=>{for(let i=0;i<3;i++)a[i]+=k*b[i]}
@@ -74,48 +111,59 @@ export function fly(c,input,dt){
  const old=c.h
  project(c,p)
  c.vs=dot(v,f.forward);c.vx=dot(v,f.right);c.vh=(c.h-old)/dt
- c.a=Math.atan2(c.vx,c.vs)
+ const yaw=Math.atan2(c.vx,c.vs)
+ c.a+=Math.atan2(Math.sin(yaw-c.a),Math.cos(yaw-c.a))
  c.pitch+=(Math.atan2(c.vh,Math.hypot(c.vs,c.vx))*.72-c.pitch)*dt*4
  c.roll+=(-side*.51-c.roll)*dt*4
  c.brake=!!input.brake
  air.peak=Math.max(air.peak,c.h);air.time+=dt;air.g=g
 }
 
-// The powered deck trades road speed for climbing speed and directs the
-// car off the lip. Crossing the launch lane halfway up cannot lift a car.
-export function onRamp(sim,before,dt){
+// Capture the motion as the front crosses the foot of a ramp. Never
+// snap a car sideways to the centreline or turn it at takeoff.
+export function onRamp(sim,before){
  const c=sim.car
- if(!c.ramp){
-  if(sim.route&&(c.s>sim.route.lip-span+1||c.s<sim.route.lip-runUp-5||Math.abs(c.x-lane)>halfDeck))sim.route=null
-  if(Math.abs(c.x-lane)>halfDeck||c.skid||c.vs<=0)return
-  const {jump,base}=nextJump(before)
-  if(before>base+jump.lip-span||c.s<base+jump.lip-span)return
-  c.ramp=kicker(jump,base)
-  sim.route=c.ramp;sim.lastJump=null
- }
- const r=c.ramp
- const u=limit((c.s-r.lip+span)/span,0,1)
- const d=deck(u,r.pitch)
- if(c.s<r.lip-span){
-  c.h=c.pitch=0;c.ramp=sim.route=null
-  return
- }
- c.h=d.h;c.pitch=d.pitch
- if(Math.abs(c.x-lane)>halfDeck){
-  launch(c,c.vs,c.pitch,c.a)
-  return
- }
- if(c.s>=r.lip){
-  const angle=r.yaw+limit(c.a,-.36,.36)
-  const speed=c.vs
-  const strong=speed>=29
-  c.s=r.lip
-  launch(c,speed*(strong?r.gain:1),r.pitch,strong?angle:c.a)
-  sim.boost=1;sim.lock=false
+ if(sim.route&&(c.s>sim.route.lip-span+1||c.s<sim.route.lip-runUp-5||Math.abs(c.x-lane)>halfDeck))sim.route=null
+ if(Math.abs(c.x-lane)>halfDeck||c.skid||c.vs<=0||Math.cos(c.a)<.5)return
+ const {jump,base}=nextJump(before),foot=base+jump.lip-span
+ if(before>foot||c.s<foot)return
+ const r=kicker(jump,base)
+ c.ramp=sim.route=Object.assign(r,{d:c.s-foot,side:c.x-lane,speed:c.vs,slip:c.vx,squat:c.pitch,heading:Math.atan2(Math.sin(c.a),Math.cos(c.a)),roll:c.roll})
+ sim.lastJump=null
+}
+export function climb(sim,input,dt){
+ const c=sim.car,r=c.ramp,u=r.d/arc
+ const powered=c.boosting&&!input.brake
+ const throttle=input.brake?(r.speed>0?-24:-6):powered?26:input.gas?13.3:0
+ // Motor strips act over the length of the deck. Gravity, rolling drag,
+ // driver input and initial momentum all contribute to the launch speed.
+ const gravity=4.65*Math.sin(c.pitch)
+ const force=powered?r.motor*6*u*(1-u)*smooth(limit(r.speed/28,0,1)):0
+ const accel=throttle*(1-.3*c.damage)+force-.00163*r.speed*Math.abs(r.speed)-gravity
+ r.speed=limit(r.speed+accel*dt,-14,133)
+ r.slip+=limit((input.steer||0)*11-r.slip,-23*dt,23*dt)
+ const travel=Math.min(dt,r.speed>0?(arc-r.d)/r.speed:dt)
+ r.d+=r.speed*travel;r.side+=r.slip*travel
+ const p=deck(r,r.d,r.side)
+ c.s=p.s;c.x=p.x;c.h=p.h
+ const capture=smooth(limit(u*4,0,1))
+ const drift=Math.atan2(r.slip,Math.max(1,r.speed*Math.cos(p.pitch)))
+ c.a=p.yaw+r.heading*(1-capture)+drift*capture
+ c.pitch=p.pitch+r.squat*(1-capture)
+ c.roll=p.bank+r.roll*(1-capture);c.brake=!!input.brake
+ const horizontal=r.speed*Math.cos(p.pitch)
+ c.vs=horizontal*Math.cos(p.yaw)-r.slip*Math.sin(p.yaw)
+ c.vx=horizontal*Math.sin(p.yaw)+r.slip*Math.cos(p.yaw)
+ c.vh=r.speed*Math.sin(p.pitch);c.spin=0
+ if(r.d<=0){
+  c.h=c.pitch=c.vh=c.roll=0;c.ramp=sim.route=null
+ }else if(r.d>=arc-1e-8||Math.abs(r.side)>halfDeck){
+  const end=r.d>=arc-1e-8
+  const speed=Math.hypot(c.vs,c.vx,c.vh)
+  launch(c,speed,Math.atan2(c.vh,Math.hypot(c.vs,c.vx)),Math.atan2(c.vx,c.vs))
+  if(end){sim.boost=1;sim.lock=false}
+  if(dt>travel)fly(c,input,dt-travel)
   sim.events.push({type:'launch',speed})
- }else{
-  c.s-=c.vs*dt*(1-Math.cos(c.pitch))
-  c.vs-=Math.sin(c.pitch)*4.65*dt
  }
 }
 function settle(sim,ground,input){
@@ -131,8 +179,9 @@ function settle(sim,ground,input){
   c.vs=c.vx=c.roofSpeed=0
   c.brake=true
   sim.events.push({type:'land',...sim.lastJump})
- }else if(Math.abs(c.x)<=19.4){
-  c.vx=limit(c.vx,-8,8);c.vs=limit(c.vs,-14,115)
+ }else if(Math.abs(c.x)<=19.4||sim.streets?.road(c.s,c.x)){
+  const v=Math.min(Math.hypot(c.vx,c.vs),115)
+  c.vx=v*Math.sin(c.a);c.vs=v*Math.cos(c.a)
   c.skid=.26;c.h=0;sim.route=null
   sim.events.push({type:'road',...sim.lastJump})
  }else recover(sim)

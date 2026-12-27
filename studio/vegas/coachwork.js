@@ -1,5 +1,5 @@
 import * as T from './three.js'
-import {frame,point,TAU} from './ribbon.js'
+import {roadFrame,roadAngle,frame,point,TAU} from './ribbon.js'
 import {clamp} from './motor.js'
 
 // Chassis coordinates: right, up, forward. Use the same plastic displacement
@@ -312,10 +312,11 @@ export function fleet(scene){
    if(!o)o=add(c,low)
    if(o.version!==c.dents.at(-1))sync(c,o)
    const {mesh,group,uniforms:u}=o
-   const base=frame(c.s),a=Math.cos(c.a),b=Math.sin(c.a)
+   const base=c.ramp||c.air||c.roof?frame(c.s):roadFrame(c.s,c.x)
+   const angle=roadAngle(base,c.a),a=Math.cos(angle),b=Math.sin(angle)
    up.set(...base.up);r.set(...base.right);f.set(...base.forward)
    u.up.value.copy(up);u.right.value.copy(r)
-   u.turn.value=c.damage?0:c.s*(c.dir||1)/.362;u.tick.value=sim.time;u.station.value=c.s;u.nitro.value=+!!c.boosting;u.brake.value=+!!c.brake
+   u.turn.value=c.damage?0:(c.travel??c.s*(c.dir||1))/.362;u.tick.value=sim.time;u.station.value=c.s;u.nitro.value=+!!c.boosting;u.brake.value=+!!c.brake
    basis.makeBasis(r.clone().multiplyScalar(a).addScaledVector(f,-b),up,f.clone().multiplyScalar(-a).addScaledVector(r,-b))
    group.quaternion.setFromRotationMatrix(basis)
    group.scale.z=-1
