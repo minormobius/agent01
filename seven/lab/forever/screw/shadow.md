@@ -214,3 +214,54 @@ a common order on patches of fixed physical radius even when the
 spacing becomes exponentially small. Nothing here says that the faces
 in a stack are combinatorial neighbors or that their order extends
 past the edges.
+
+## A sharper layer count
+
+Using all faces gives a larger count for the same disk radius, with
+a weaker transversality guarantee. Let f be the number of faces in
+the graph disk. For any prescribed viewing direction and radius r > 0,
+one common disk of that radius has at least
+
+    V/(18.2 k²) · max(0, 1 − 3r/μ)²     layers,    μ = πV/(9.1 f).
+
+Each counted face has |n·w| > 2√3 r. As above the layers are strictly
+ordered on the closed disk, with slope differences bounded by the
+center height gaps divided by r.
+
+To see this, the projected triangle with parameter j contains a
+centered ellipse of least semiaxis j/3, the image of its incircle.
+For j > 3r take the **open** homothetic copy of the projected triangle
+scaled by 1−3r/j about the projected centroid. Any point inside that
+copy is the center of a closed disk of radius r strictly inside the
+projected triangle. Indeed add the disk by taking convex combinations
+of an interior point of the original triangle and points of its
+inscribed ellipse with weights 1−3r/j and 3r/j.
+
+Thus the available area of centers per triangle is at least
+
+    H(j) = max(0,j−3r)²/(2j),     H(0) = 0.
+
+This function is nondecreasing and convex. Its derivative starts at
+zero on the positive branch and its second derivative there is
+9r²/j³. The aggregate bound gives mean j at least μ. Jensen's
+inequality now gives total available area at least f H(μ), counted
+with multiplicity. Divide by πk² to obtain the displayed bound.
+
+For r = 1/64, [stack.py](stack.py) computes these necessary counts
+using rational arithmetic. They concern hypothetical embeddings.
+
+| Graph radius | Complete vertices V | Faces f | At least this many layers |
+| ---: | ---: | ---: | ---: |
+| 10 | 29,261 | 105,875 | 5 |
+| 12 | 200,593 | 725,760 | 20 |
+| 15 | 3,599,597 | 13,023,472 | 228 |
+| 20 | 442,721,896 | 1,601,782,875 | 15,740 |
+| 25 | 54,451,194,337 | 197,006,271,847 | 1,238,964 |
+| 30 | 6,697,054,182,281 | 24,230,169,656,000 | 105,821,154 |
+
+The first sphere has size 7, the second 21. The same apex and private
+vertex count as in the strip gives sᵢ₊₁ = 3sᵢ − sᵢ₋₁ for i ≥ 2.
+Here V counts the center and spheres before k. Euler's formula and
+edge incidence give f = 2V + sₖ − 2. After cancellation of π in
+the prefactor use π > 3.14159 in μ, then round up to an integer.
+The stack location can change with the direction and radius.
