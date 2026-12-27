@@ -2,7 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
- ['#frontier','One gap at R565','384 complete stars · Five new tips and two crossings at the last gap'],
+ ['#frontier','Three ways to reach 384','Move the gap between R565, R566 and R567 · Inspect six blocked tips'],
  ['#six-tips','Six new tips together','R561 and R562 join the four earlier tips · 379 stars · 6 gaps left'],
  ['#four-tips','Four new stars together','R247, R403, R469 and R566 · 377 stars · 8 gaps left'],
  ['#double-pass','Two crossings between A and B','R469 and R566 · 375 stars · 10 gaps left'],

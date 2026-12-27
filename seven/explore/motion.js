@@ -465,7 +465,7 @@ function load(name,retain=false){
   }
  }
  $('metric').textContent=triple||four?'Distance from pose A':'Distance from start'
- $('title').textContent=rebuild?(fit==='wave'?pair?(finalActive()?'One gap at R565':sixActive()?'Six tips and six gaps':cornerActive()?'Four tips and eight gaps':doubleActive()?'Two crossings between A and B':latest()?'One local repair, one across a fold':'Two waves across the folds'):tip?'Eleven steps to R326':mixing?'Mix 21 patches':'Across the folds':fit==='paired'?'Two stars together':compareFit()?'Six blocked fans':fit==='holes'?'63 sites to place':'Six fans reopened'):rim?'Ring six in progress':five?(depth===5?'Five':'Four')+' rings in motion':nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
+ $('title').textContent=rebuild?(fit==='wave'?pair?(finalActive()?'One gap at R'+duo.gap():sixActive()?'Six tips and six gaps':cornerActive()?'Four tips and eight gaps':doubleActive()?'Two crossings between A and B':latest()?'One local repair, one across a fold':'Two waves across the folds'):tip?'Eleven steps to R326':mixing?'Mix 21 patches':'Across the folds':fit==='paired'?'Two stars together':compareFit()?'Six blocked fans':fit==='holes'?'63 sites to place':'Six fans reopened'):rim?'Ring six in progress':five?(depth===5?'Five':'Four')+' rings in motion':nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
  $('triple').setAttribute('aria-pressed',triple)
  $('four').setAttribute('aria-pressed',four&&!nine)
  $('visits').hidden=!four
@@ -517,8 +517,8 @@ function load(name,retain=false){
     if(pair){
      $('claim').textContent=(wave.ids.length-617)+' of 1,008 rim sites · '+(385-Object.keys(wave.holes).length)+' of 385 stars complete'
      if(finalActive()){
-      $('context').textContent='Claude closed R534, R295 and R535. Refitting six sites on ring four helped close R582 and R483. The 384 stars stay closed on all nine paths with clearance above 0.002.'
-      document.querySelector('.fine').textContent='Both candidate tips at R565 cross the sheet. At least one of nine sites must move more than 0.007 of an edge to finish this fit.'
+      $('context').textContent='Three separate fits each close 384 stars along all nine paths, with clearance above 0.002. Every star closes in at least one fit. None closes all 385.'
+      document.querySelector('.fine').textContent=duo.gap()===565?'Finishing this fit requires moving at least four old sites, one by more than 0.007 of an edge. Both tip positions are blocked.':'This fit closes R565 by refitting '+(duo.gap()===566?123:97)+' sites. Both possible tips at R'+duo.gap()+' cut the sheet. The first hits a face at R212.'
       document.querySelector('.note a').href+='#one-gap-at-r565'
      }else if(sixActive()){
       $('context').textContent='The 25 sites in the R561 and R562 repair each travel less than a millionth of an edge from their starting positions. Claude’s two pairs work together with R469 and R566. All 373 earlier stars stay closed, whichever of the six tips you select.'
@@ -637,7 +637,7 @@ function init(data){
  earlierPair=pairPanel(data[23],added371,twins,reloadPair)
  added373=data[24]
  latestPair=returnPanel(data[25],added373,twins,reloadPair)
- frontierView=frontierPanel(data[32],reloadPair,k=>{stop();show(k)})
+ frontierView=frontierPanel(data[32],reloadPair,k=>{stop();show(k)},data[33],data[34])
  sixTips=cornerPanel(data[31],data[30],twins,reloadPair)
  fourTips=cornerPanel(data[29],data[28],twins,reloadPair)
  newPair=passPanel(data[27],data[26],twins,reloadPair,k=>{stop();show(k)})
@@ -797,6 +797,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure','regrown','limits','frontier','paired','wave','trace','lever','twins','mix','catalogue','r326','two-waves','wave-choices','return-fold','return-choices','double-pass','pass-choices','four-tips','tip-choices','six-tips','six-choices','frontier-fit'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue,r326,waves,choices,latestFit,levels,passFit,passChoices,joinedFit,tipChoices,sixFit,sixChoices,frontierFit])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue,r326,waves,choices,latestFit,levels,passFit,passChoices,joinedFit,tipChoices,sixFit,sixChoices,frontierFit])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure','regrown','limits','frontier','paired','wave','trace','lever','twins','mix','catalogue','r326','two-waves','wave-choices','return-fold','return-choices','double-pass','pass-choices','four-tips','tip-choices','six-tips','six-choices','frontier-fit','open566-fit','open567-fit'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue,r326,waves,choices,latestFit,levels,passFit,passChoices,joinedFit,tipChoices,sixFit,sixChoices,frontierFit,open566,open567])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue,r326,waves,choices,latestFit,levels,passFit,passChoices,joinedFit,tipChoices,sixFit,sixChoices,frontierFit,open566,open567])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })
