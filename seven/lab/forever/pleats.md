@@ -41,7 +41,20 @@ So accordions exist and can be surrounded, and no local argument will forbid the
 
 A pleat of n triangles has corners i and i + 6 almost on top of each other, facing the same way. So long pleats look like the case of close pairs with a growing common symmetry, condition 2 in OUTWARD.md. I have not worked that out.
 
-**Update, same day: long pleats can be built.** [pleat.cpp](pleat.cpp) completes the corners along the strip one after another, each a slightly shifted copy of the one three steps back. It made a pleat of 60 triangles with all 58 inner corners complete, 236 faces ([pleat60.txt](pleat60.txt); [pleat_check.py](pleat_check.py) finds no crossing, with exact signs). Every fold is open by 0.0001 or less. Nothing suggests a limit on the length. So the order can not be saved by forbidding pleats, and a builder has a step that repeats. Two cautions. This is one strip with the ring of faces round it, and it grows by a fixed number of faces a step, while a whole sheet has to grow about 2.6 times a ring. And nothing here says that the second ring fits.
+**Update, same day: long pleats can be built.** [pleat.cpp](pleat.cpp) completes the corners along the strip one after another, each a slightly shifted copy of the one three steps back. It made a pleat of 60 triangles with all 58 inner corners complete, 236 faces ([pleat60.txt](pleat60.txt); [pleat_check.py](pleat_check.py) finds no crossing, with exact signs). Every fold is open by 0.0001 or less. Nothing suggests a limit on the length. So the order can not be saved by forbidding pleats, and a builder has a step that repeats. Two cautions. This is one strip with the ring of faces round it, and it grows by a fixed number of faces a step, while a whole sheet has to grow about 2.6 times a ring. The second ring is the next section.
+
+## The second ring fits, at every length
+
+**A pleat is a stack of one sheet.** Call the sheet K. It has a middle triangle, with five faces at each of its three corners and seven at every other corner. A long pleat is many copies of K, each moved a little from the one below. The middle corners go straight up (corner i + 3 keeps distance 1 to i + 1 and i + 2). So a pleat with R rings exists at *every* length if
+
+1. K, taken R rings out, can be placed without crossing, with independent edge equations, and
+2. K can start to move, faces rigid, middle corners straight up, with **every face going to the same side of itself**.
+
+For a given length take the step small enough. The edges are then solved exactly by Newton's method, and the copies stay apart because the margin in 2 beats the second-order error. Condition 2 is a linear programme.
+
+**Two rings.** [ring2_search.py](ring2_search.py) drew 2,843 random two-ring sheets K. One of them satisfies 2, with margin 0.053 ([ring2_shape.txt](ring2_shape.txt)). [ring2_build.py](ring2_build.py) turns it into pleats of 12, 24 and 60 triangles with both rings complete. The longest has 630 faces and 170 complete corners. [pleat_check.py](pleat_check.py) finds no crossing (exact signs on the stored numbers) and edges right to 3e-16 ([ring2_60.txt](ring2_60.txt)). This is a numerical result, not yet a certificate. The random search was a poor guide: building ring by ring without condition 2 it got no further than 12 triangles.
+
+**So length is not the question. Width is.** For which R does some K have such a motion? If for every R, long pleats of any width exist. If not, pleats are no way round the obstruction. Condition 2 is the same thing as two copies close and *in order*, to first order, and the corner inequality in OUTWARD.md is aimed at exactly that. So I expect the width to be bounded. This is a hope, not a proof: K has three corners with five faces, and it may have shut folds of its own.
 
 ## What is not done
 

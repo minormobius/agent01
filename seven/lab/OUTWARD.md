@@ -377,6 +377,8 @@ This is arithmetic in double precision with padding, not directed rounding, and 
 
 **Round 2 (out-18) closed six more grid boxes and got stuck on the same fault in general.** 45 boxes are left, in 14,304 pieces, many with one ray cut to 1e-10 while others are still 0.03 wide. Vertical rays are not needed for that; a ray near the edge of what is legal does it too. So the cuts have one new rule: a ray narrower than 1/64 of the widest is not cut. On 25 small boxes round the deepest pieces the old cuts closed 20 in 105 seconds, the new ones all 25 in 7. The bound is the same file, included as it stands (`corner_guard.cpp`), and any choice of cut is sound. Before round 3 (out-19, `corner_guard.py`) the slivers are widened again; the script checks that every piece is covered and that no part of the round before is missing. That leaves 2,512 boxes. In a sample about four in five closed within 5 seconds. The slow ones are mostly the upright face with three level rays.
 
+**Round 3 is done (27 December, out-19).** All 48 parts ran, on the same bound and rule, and passed their tests. Of the 2,512 boxes 2,337 closed. 2,672 pieces of 29 grid boxes are left. None is stuck; the time ran out. So 132,636 of the 132,665 grid boxes are proved. Round 4 (out-20) runs the same code on the rest for 315 minutes.
+
 ### What the inequality would settle, and what it would leave
 
 If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:

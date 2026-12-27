@@ -12,7 +12,7 @@ def o(w,x,y,z): a,b,c=s(x,w),s(y,w),s(z,w); return a[0]*(b[1]*c[2]-b[2]*c[1])-a[
 bad=0
 for e in E:
     for t in T:
-        if set(e)&set(t):continue
+        if set(e)&set(t) or any(max(V[e[0]][k],V[e[1]][k])<min(V[v][k] for v in t) or min(V[e[0]][k],V[e[1]][k])>max(V[v][k] for v in t) for k in range(3)):continue
         p,q=X[e[0]],X[e[1]];a,b,c=(X[v] for v in t);u,v=o(a,b,c,p),o(a,b,c,q)
         if u*v>0:continue
         x=[o(p,q,a,b),o(p,q,b,c),o(p,q,c,a)]; bad+=all(z>=0 for z in x) or all(z<=0 for z in x)
