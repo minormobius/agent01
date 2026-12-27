@@ -822,7 +822,7 @@ for(const [root,tip] of [[566,1494],[567,1496]]){
 }
 console.log('Three separate 384-star fits. Both branches blocked at each gap.')
 
-import {accordion,crossingExample} from '../explore/accordion.js'
+import {accordion,crossingExample,releaseExample} from '../explore/accordion.js'
 for(let path=0;path<9;path++){
  const fit=regrow(patternScene(patterns,path),rim,lastFit)
  for(const time of [0,23,40,66,80,100,120]){
@@ -864,3 +864,20 @@ for(let path=0;path<9;path++){
  }
 }
 console.log('Both shrinking folds and both seven-face extensions agree with their unit constraints on all nine paths.')
+const exchange567=JSON.parse(read('open567-fit.json'))
+for(let path=0;path<9;path++){
+ const fit=regrow(patternScene(patterns,path),rim,exchange567)
+ for(const frame of fit.P){
+  for(const [drop,n] of [[348,382],[596,381],[219,380],[223,380]]){
+   const {x,edge,face,weights,t,gaps}=releaseExample(exchange567,frame,drop)
+   assert.equal(385-gaps.length,n)
+   assert.ok(edge.includes(drop)&&weights.every(w=>w>0)&&t>0&&t<1)
+   unitFaces(x,[[921,1494,2422],[921,2422,3924],[921,3924,2423],[921,2423,1495]])
+   for(let i=0;i<3;i++){
+    const p=face.reduce((v,j,k)=>v+x[j][i]*weights[k],0)
+    assert.ok(Math.abs(p-(1-t)*x[edge[0]][i]-t*x[edge[1]][i])<1e-9)
+   }
+  }
+ }
+}
+console.log('All four removals complete R921. Restoring each removed edge pierces a new face.')

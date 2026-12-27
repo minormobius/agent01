@@ -97,3 +97,16 @@
 #where{font-size:.91rem;font-weight:600;background:#fff1e4;color:#873810;padding:10px 12px;border-radius:7px;font-variant-numeric:tabular-nums}
 .result p#sampleNote{color:var(--mute);font-size:.81rem}
 @media(max-width:760px){.example{grid-template-columns:1fr}.try button{font-size:.83rem}#neighbors .example{margin:16px 0}}
+
+.otherFits{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.otherFits h3{margin:0;font-size:1.07rem}
+.otherFits dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:16px 0 4px;font-size:.91rem}
+.otherFits dt{color:var(--sea);font-weight:600}
+.otherFits dd{margin:0;color:#3b5663}
+@media(max-width:570px){.otherFits dl{display:block}.otherFits dt{margin:12px 0 3px}}
+
+#dropEdge{border-top:1px solid #426072;color:#e5f1f5;padding:14px 8px;text-align:center;font-size:.82rem;font-weight:600}
+.releaseStats{display:grid;gap:10px;font-size:.91rem;color:#3b5663;border-left:3px solid var(--sea);padding:8px 14px;background:#edf8f7}
+.releaseStats strong{display:block;color:var(--sea);font-variant-numeric:tabular-nums}
+#retain{font-size:1.18rem}
+#releases .seg button{padding:0 3px}

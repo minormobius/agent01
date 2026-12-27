@@ -80,3 +80,27 @@ export function crossingExample(sheet,frame,right,turn){
  const y={...x,2421:p,[edge[0]]:m,[edge[1]]:n}
  return {x:y,face,edge,t,weights:[1-h-w,w,h],heights:[Math.abs(z(m)),Math.abs(z(n))]}
 }
+
+// Four continuations of R921 after deleting one old vertex.
+// The removed edge is shown in its original position for comparison.
+const releases={
+ 348:[-1336168,3168,-1,[213,348],[2422,3924,921],[348,567,568]],
+ 596:[-1336168,3168,1,[223,596],[2422,3924,921],[366,567,595,596]],
+ 219:[15512161,17307,-1,[219,584],[1494,2422,921],[358,359,567,584,585]],
+ 223:[-1054830,4739,1,[223,596],[1494,2422,921],[365,366,567,595,596]]
+}
+export function releaseExample(sheet,frame,drop){
+ const [m,n,sign,edge,face,gaps]=releases[drop]
+ const x={}
+ for(const id of [566,567,1494,921,1495,...edge])x[id]=frame[sheet.ids.indexOf(id)]
+ x[2422]=rotate(x[1494],x[921],x[566],m/1e6)
+ x[2423]=rotate(x[921],x[1495],x[567],n/1e6)
+ x[3924]=third(x[921],x[2423],x[2422],sign)
+ const [i,j,c]=face.map(k=>x[k]),[a,b]=edge.map(k=>x[k])
+ const u=sub(j,i),v=sub(c,i),normal=cross(u,v)
+ const t=dot(normal,sub(i,a))/dot(normal,sub(b,a))
+ const offset=add(sub(a,i),mul(sub(b,a),t))
+ const w=(4*dot(u,offset)-2*dot(v,offset))/3
+ const h=(4*dot(v,offset)-2*dot(u,offset))/3
+ return {x,edge,face,weights:[1-w-h,w,h],gaps,t,sign}
+}
