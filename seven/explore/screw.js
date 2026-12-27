@@ -4,7 +4,7 @@ import {screwScene} from './screw-scene.js'
 const el=id=>document.getElementById(id)
 const canvas=el('mesh'),ctx=canvas.getContext('2d')
 const steps=el('copies'),rings=el('rings'),choices=document.querySelectorAll('button[data-site]')
-let site=1,scene,yaw,pitch,zoom,frame=0,start,timer
+let site=1,flip=false,scene,yaw,pitch,zoom,frame=0,start,timer
 function draw(){
  if(frame)return
  frame=requestAnimationFrame(()=>{
@@ -18,15 +18,15 @@ function draw(){
  })
 }
 function reset(){
- yaw=.58
- pitch=site===0 ? .34 : .72
+ yaw=[1.87,1.36,.51][site]
+ pitch=[-.32,.8,.8][site]
  zoom=1
  draw()
 }
 function update(){
  const width=+rings.value,n=+steps.value
  const {rise}=strips[site]
- scene=screwScene(site,n,width)
+ scene=screwScene(site,n,width,flip)
  el('turns').textContent=n
  el('width').textContent=['Spine only','1','2','3','4','4 + partial fifth'][width]
  el('scope').textContent=n+(n===1?' step':' steps')+' · True scale'
@@ -35,6 +35,13 @@ function update(){
  el('angle').textContent=(scene.angle*180/Math.PI).toFixed(site===2?4:2)+'°'
  el('stars').textContent=scene.stars
  el('explain').textContent=width===5?'Orange marks the spine and the 61 new faces per step.':'Orange marks the spine. Each band gets lighter toward the rim.'
+ el('ordered').setAttribute('aria-pressed',String(!flip))
+ el('reversed').setAttribute('aria-pressed',String(flip))
+ if(flip){
+   const {fraction}=strips[site].reversed
+   const area=fraction===1?'The whole pink face reverses.':'About '+(100*fraction).toPrecision(3)+'% of the pink face reverses.'
+   el('explain').textContent=width===+rings.max?area+' One such face per step.':'Show the outer band to see the affected face.'
+ }
  el('detail').textContent=[
    'One spine triangle per step. The motion fixes the shape of every following triangle.',
    'Seven triangles meet at each spine vertex. The strip continues past both ends of this window.',
@@ -69,6 +76,8 @@ for(const node of choices)node.onclick=()=>{
  update()
  reset()
 }
+el('ordered').onclick=()=>{flip=false;update()}
+el('reversed').onclick=()=>{flip=true;rings.value=rings.max;update()}
 steps.oninput=()=>{stop();update()}
 rings.oninput=update
 const zoomBy=n=>{zoom=Math.max(.5,Math.min(6,zoom*n));draw()}
