@@ -1,4 +1,4 @@
-import {accordion,add,sub,dot,mul,cross,unit} from './accordion.js'
+import {accordion,crossingExample,add,sub,dot,mul,cross,unit} from './accordion.js'
 import {regrow} from './rings.js'
 import {patternScene} from './paths.js'
 
@@ -98,10 +98,31 @@ function draw(){
  }
  el('viewLabel').textContent=site?'R'+site+' · 7 faces · true scale':exploded?'R'+root+' · layers separated for display':'R'+root+' · true scale'
 }
+let side=0
+function showPiercing(){
+ if(!poses)return
+ const turn=+el('turn').value
+ const {face,edge,t,weights}=crossingExample(sheet,poses[time],side,turn)
+ const x=60+200*weights[1]+100*weights[2]
+ const y=202-100*Math.sqrt(3)*weights[2]
+ setOn('side',side)
+ el('turnLabel').textContent='R'+face[1]
+ el('leftLabel').textContent='R'+face[0]
+ el('rightLabel').textContent='R'+face[1]
+ el('turnValue').textContent='−'+turn.toFixed(1)+'°'
+ el('piercing').setAttribute('cx',x)
+ el('piercing').setAttribute('cy',y)
+ el('leader').setAttribute('d','M41 120 V'+(y-26)+' L'+x+' '+y)
+ el('edgeM').textContent='R'+edge[0]
+ el('edgeN').textContent='R'+edge[1]
+ el('slice').style.left=(t*100)+'%'
+ el('where').textContent=(t*100).toFixed(2)+'% along the edge from R'+edge[0]
+}
 function update(){
  if(!poses)return
  const exp=steps[root]
  fold=accordion(sheet,poses[time],root,2**(-exp),site)
+ showPiercing()
  const [a,b,c,d]=fold.tip
  setOn('root',root);setOn('site',site);setOn('frame',time)
  el('pairA').textContent='R'+a+' to R'+c
@@ -132,6 +153,8 @@ function choosePath(){
  update()
 }
 function start(){
+ buttons('side',(b,k)=>b.onclick=()=>{side=k;showPiercing()})
+ el('turn').oninput=showPiercing
  buttons('root',(b,k)=>b.onclick=()=>{root=k;site=0;reset();update()})
  buttons('site',(b,k)=>b.onclick=()=>{
   site=k

@@ -478,9 +478,10 @@ def shared(pts, tri, pad=0):
 
 # No prefix faces required. At the center C, rays in a common cone
 # give intersections arbitrarily close to C, independent of clearance.
-def cone_crossing(z, arc, beta):
+def cone_crossing(z, arc, beta, *, wider=False):
     c, j, o, b, d, l, s, k = 921, 1495, 566, 1494, 567, 2423, 2422, 3924
-    if any(p < 0 or 10 * abs(q) > h for h, p, q in arc):
+    factor = 3 if wider else 10
+    if any(p < 0 or factor * abs(q) > h for h, p, q in arc):
         return False
     sign = 1 if all(q >= 0 for _, _, q in arc) else -1
     if any(sign * q < 0 for _, _, q in arc) or (sign == 1 and k not in z):
@@ -520,7 +521,17 @@ def cone_crossing(z, arc, beta):
     return signs([b, s, l, k], 1, 3) and signs([b, s, l, j], -1, 3)
 
 
-def angle_window(pts, tri, beta):
+ANGLE_WITNESSES = [w for w in SHARED_WITNESSES if not {2421, 3922}.intersection(w)] + [
+    (48, 138, 921, 2423, 3924),
+    (48, 227, 921, 2422, 3924),
+    (2422, 3924, 48, 138, 227),
+    (921, 3924, 48, 138, 227),
+    (2423, 3924, 48, 138, 227),
+    (2422, 3924, 138, 227, 372),
+]
+
+
+def angle_window(pts, tri, beta, *, neighborhood=False):
     """Necessary angular bounds even if no other ring-seven vertices are kept."""
     c, j, b, s, l, k = 921, 1495, 1494, 2422, 2423, 3924
     required = {f for f in tri if set(f) <= pts.keys() | {s, l, k}}
@@ -533,14 +544,8 @@ def angle_window(pts, tri, beta):
         (921, 2423, 3924),
         (921, 2422, 3924),
     }
-    witnesses = [w for w in SHARED_WITNESSES if not {2421, 3922}.intersection(w)] + [
-        (48, 138, 921, 2423, 3924),
-        (48, 227, 921, 2422, 3924),
-        (2422, 3924, 48, 138, 227),
-        (921, 3924, 48, 138, 227),
-        (2423, 3924, 48, 138, 227),
-        (2422, 3924, 138, 227, 372),
-    ]
+    lo, hi, cap = (356, 420, 20) if neighborhood else (360, 417, 19)
+    witnesses = ANGLE_WITNESSES
     bars = {e for f in required for e in combinations(f, 2)}
     for w in witnesses:
         assert len(set(w)) == 5 and w[:2] in bars and w[2:] in required
@@ -555,15 +560,15 @@ def angle_window(pts, tri, beta):
     leaves = Counter()
 
     def trim(arc, depth=0):
-        # Leave only the first 19 dyadic pieces of quadrant one (of 1024).
+        # Leave only the first cap dyadic pieces of quadrant one (of 1024).
         _, y = right(arc)
         z = base | {l: y}
-        if cone_crossing(z, arc, beta) or any(
+        if cone_crossing(z, arc, beta, wider=neighborhood) or any(
             cuts(z, w) for w in witnesses if k not in w and s not in w
         ):
             leaves["second angle"] += 1
             return []
-        if all(p > 0 and 0 <= 1024 * q <= 19 * (h + p) for h, p, q in arc):
+        if all(p > 0 and 0 <= 1024 * q <= cap * (h + p) for h, p, q in arc):
             return [arc]
         assert depth < 16
         return [v for part in halves(arc) for v in trim(part, depth + 1)]
@@ -601,17 +606,17 @@ def angle_window(pts, tri, beta):
                 pair(child, d, depth + 1)
 
     # In quadrant two a parameter x gives tan(theta/2)=(1+x)/(1-x).
-    # Cover the closed complement of x in (360/512,417/512).
-    def cover(arc, lo, hi):
-        if hi <= 360 or lo >= 417:
+    # Cover the closed complement of x in (lo/512,hi/512).
+    def cover(arc, left_end, right_end):
+        if right_end <= lo or left_end >= hi:
             for d in allowed:
                 pair(arc, d)
-        elif lo < 360 or hi > 417:
-            m = (lo + hi) // 2
-            assert lo < m < hi
+        elif left_end < lo or right_end > hi:
+            m = (left_end + right_end) // 2
+            assert left_end < m < right_end
             a, b = halves(arc)
-            cover(a, lo, m)
-            cover(b, m, hi)
+            cover(a, left_end, m)
+            cover(b, m, right_end)
 
     assert arcs[1] == ((1, 0, 1), (1, -1, 1), (2, -2, 0))
     for i, arc in enumerate(arcs):
@@ -620,6 +625,8 @@ def angle_window(pts, tri, beta):
         else:
             for d in allowed:
                 pair(arc, d)
+    if neighborhood:
+        return leaves
     print(
         "R921 requires 109/19 < tan(theta/2) < 929/95 and 0 < tan(phi/2) <= 19/1024",
         dict(leaves),
@@ -771,7 +778,7 @@ def verify_folds(paths, index):
     print("The two patches are separated by more than one edge along x.")
 
 
-if __name__ == "__main__":
+def replay():
     from concurrent.futures import ProcessPoolExecutor
 
     import last_gap
@@ -788,4 +795,8 @@ if __name__ == "__main__":
         )
     assert len(paths) == 9
     last_gap.check_tubes(paths, T, radius_limit=R // 100, individual=True)
-    verify_folds(paths, index)
+    return paths, index
+
+
+if __name__ == "__main__":
+    verify_folds(*replay())

@@ -79,3 +79,21 @@
 .angTrack b+b{left:82.2387%;color:var(--teal)}
 .controls:has([data-site="1494"][aria-pressed=true]) .angTrack b:first-of-type,
 .controls:has([data-site="921"][aria-pressed=true]) .angTrack b+b{box-shadow:0 0 0 2px currentColor}
+
+#neighbors{scroll-margin-top:12px;margin-bottom:0}
+.example{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(18px,3vw,38px);margin:22px 0}
+.diagram{background:radial-gradient(ellipse at center,#22445c,#102d40 90%);border-radius:12px;overflow:hidden}
+.diagram svg{display:block;width:100%;max-width:446px;margin:auto}
+#edgeLine{padding:14px 18px;display:flex;align-items:center;gap:12px;color:#e5f1f5;font-size:.8rem;font-weight:600;border-top:1px solid #426072}
+.edgeBar{flex:1;height:3px;background:#e7f2ff;position:relative;border-radius:3px}
+#slice{position:absolute;width:12px;height:12px;top:50%;transform:translate(-50%,-50%);border:1.7px solid white;border-radius:100%;background:#fa772a}
+.try h3{font-size:1rem;margin:0}
+.try .seg{margin:16px 0}
+.try button{padding:0 4px}
+.try .row{font-size:.9rem;font-weight:600}
+#turnLabel{font-size:inherit;color:inherit}
+#turnValue{color:var(--sea)}
+#turn{margin:5px 0;width:100%;height:34px;accent-color:#00766b;cursor:pointer}
+#where{font-size:.91rem;font-weight:600;background:#fff1e4;color:#873810;padding:10px 12px;border-radius:7px;font-variant-numeric:tabular-nums}
+.result p#sampleNote{color:var(--mute);font-size:.81rem}
+@media(max-width:760px){.example{grid-template-columns:1fr}.try button{font-size:.83rem}#neighbors .example{margin:16px 0}}

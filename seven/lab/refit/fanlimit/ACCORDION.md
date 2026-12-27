@@ -140,6 +140,8 @@ In `angle_window` ordinary edge piercings and this cone test exclude 62 arcs of 
 
 ## The construction plan
 
+**Update.** [The neighboring stars cannot close together](NEIGHBORS.md) anywhere on these paths, even at the original opening. The first step below is now resolved negatively on the stated neighborhood. The next construction must change the old support or leave the hinge bounds. The angle intervals in this note need to be proved again if the support moves outside its certified bounds.
+
 1. **Choose the shared vertex first.** Release R2421 and R3922 before committing to the fan at R1494. Restrict R2422 and R2423 immediately to the two intervals above. Sweep the two free angles for R2421 about BA and R3922 about BP. Solve both roots for R3923 at B,Q,S and both for R3924 at C,L,S. Check the two fans against each other as well as against the retained sheet. If the sets are disjoint, change the two hinge angles independently or refit the neighboring support before adding more faces.
 2. **Test the next shared edges.** For a surviving interval, complete R1493 as well and check both ends of the new strip against the old sheet. Record the boundary angles, the normalized offsets and the half-spaces that earlier faces avoid. Check a whole interval of inputs. A single successful angle can be isolated.
 3. **Prove a repeatable rule.** Find a finite list of such boundary conditions whose outputs satisfy the same list at a smaller scale. Prove that adjacent choices agree, the untouched parts stay separated from future additions, and every pending vertex is eventually completed. A shrinking family on one finite disk does not by itself give that induction.
