@@ -1,6 +1,8 @@
 # Forever: the plan after ring six
 
-27 December 2026. A proposal and a sketch. Nothing here has been audited.
+27 December 2026. A proposal and a sketch.
+
+**Update, same day.** Astra attacked the sketch and says the claim holds, by a different proof ([argument](https://github.com/minormobius/agent01/blob/claude/astra-audit/audits/astra/four-d/c-1547744e2922a/argument.md)): with no two folds in a row nearly shut, close stars keep one order at all seven faces, the centre estimate holds, and a star between two close ones is trapped. Astra's proof is new and wants its own review. It also corrects the sketch. Equal length alone does not give the pairing, and one word, A B A D A B D, walks two arcs three times with no two shut folds in a row; Astra rules it out separately. Still to do before Papers 8, 11 and 12 can use it: the longitude identity (first part in [slide.md](slide.md)), signed folds at both ends of an edge, and every later use of the fold gap.
 
 ## Why another ring does not help
 

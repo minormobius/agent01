@@ -373,11 +373,13 @@ Of 60 deep pieces 43 finished in 3.3 seconds each before, 56 now, and one that r
 
 This is arithmetic in double precision with padding, not directed rounding, and nobody else has checked the code. Run it with `corner_prove.py` (it repeats the soundness check on the machine it runs on, saves its state every five minutes, goes on where it stopped, and ends early if boxes will not close). out-17 (`corner12`) is the full run now, from nothing. **Until it says PROVED for every part, this is not proved.** Six rules before it looked right and were false.
 
+**Round 1 is done (27 December, out-17).** 132,614 of the 132,665 grid boxes are proved, by one code and one rule on 48 parts; every part passed its angle, cost and soundness tests. 1,733 pieces of 51 boxes are left. In 50 of them no piece failed; the time ran out. One box (0.6036957) had 51 pieces open at the greatest depth, with a useless bound of -6.5. The cause is the search order again: rays 0 and 2 are both nearly vertical, ray 2 was cut to 1e-13 and ray 0 never. With ray 0 cut first, the same prover closes all 51 at first sight (1,938 pieces, one visit each). `corner_cut.py` does this and checks that the pieces cover what they came from; it changes the list of boxes and never the bound. Round 2 is out-18.
+
 ### What the inequality would settle, and what it would leave
 
 If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:
 
-1. *No near-shut folds.* All folds stay a fixed amount away from 180 degrees (Papers 8, 11, 18). The box proof itself covers shut folds; the ordering of layers in Paper 8 is what needs the condition.
+1. *No near-shut folds.* All folds stay a fixed amount away from 180 degrees (Papers 8, 11, 18). The box proof itself covers shut folds; the ordering of layers in Paper 8 is what needs the condition. Astra has a proof that ordering and trapping need less: no *two folds in a row* nearly shut ([forever/](forever/README.md)). The later steps have not been redone with that.
 2. *No symmetric close pairs.* Either every vertex image is isolated, or limiting pairs that come arbitrarily close do not share two symmetries that do not commute (Papers 12 and 13).
 
 A sheet that breaks one of them would stay possible.
