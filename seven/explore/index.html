@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="two-waves" aria-pressed="true">Two waves · 371 stars</button>
+  <button id="return-fold" aria-pressed="true">Two repairs · 373</button>
+  <button id="two-waves" aria-pressed="false">Waves · 371</button>
   <button id="r326" aria-pressed="false">R326 · 369</button>
   <button id="mix" aria-pressed="false">Patches</button>
   <button id="wave" aria-pressed="false">Wave</button>
@@ -67,6 +68,35 @@
   <p id="status" role="status">Loading the sheet…</p>
  </div>
  <div id="wavePanel" hidden>
+  <div id="returnControls" hidden>
+   <div class="duoRow" role="group" aria-label="R560 repair">
+    <button data-site="560" aria-label="Inspect R560">R560</button>
+    <button data-site="560" data-level="0">Before</button>
+    <button data-site="560" data-level="1">Closed</button>
+    <button data-site="560" data-show="trace">Trace</button>
+   </div>
+   <div class="duoRow" role="group" aria-label="R415 repair">
+    <button data-site="415" aria-label="Inspect R415">R415</button>
+    <button data-site="415" data-level="0">Before</button>
+    <button data-site="415" data-level="1">Far side</button>
+    <button data-site="415" data-level="2">Closed</button>
+   </div>
+   <div class="duoRow" role="group" aria-label="R415 fold">
+    <strong>R415 fold</strong>
+    <button data-site="415" data-show="cross">Crossing</button>
+    <button data-site="415" data-show="clear">Cleared</button>
+    <button data-site="415" data-show="trace">Trace</button>
+   </div>
+   <div class="duoDetail">
+    <button data-show="both">Both closed</button>
+    <button data-show="shuffle">Shuffle</button>
+    <button data-show="gaps">12 gaps</button>
+   </div>
+   <div id="returnTrace" class="duoDetail" hidden role="group" aria-label="Forced changes">
+    <strong id="returnCount"></strong>
+    <button data-move="-1">Back</button><button data-move="1">Next</button>
+   </div>
+  </div>
   <div id="duoControls" hidden>
    <div class="duoRow" role="group" aria-label="Repair R468">
     <button data-contact="468" aria-label="Inspect R468">R468</button>
