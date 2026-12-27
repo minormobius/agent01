@@ -2,6 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
+ ['pleat.html','The infinite pleat','A two-ended strip · Two complete rings · Two separate repairs on the million-face sheet'],
  ['accordion.html','The closing fold','One blocked pair on three sheets · Four ways to free R921'],
  ['#frontier','Three ways to reach 384','Move the gap between R565, R566 and R567 · Inspect six blocked tips'],
  ['#six-tips','Six new tips together','R561 and R562 join the four earlier tips · 379 stars · 6 gaps left'],
