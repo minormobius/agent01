@@ -1,6 +1,6 @@
 import * as T from './three.js'
 import {length} from './ribbon.js'
-export const uniforms={time:{value:0},sun:{value:0},street:{value:0}}
+export const uniforms={time:{value:0},sun:{value:0},street:{value:0},motor:{value:0},rush:{value:0}}
 export function material(map){
 return new T.ShaderMaterial({
  uniforms:{...uniforms,ground:{value:map}},side:T.DoubleSide,
@@ -14,7 +14,7 @@ return new T.ShaderMaterial({
   gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
  }`,
  fragmentShader:`
- uniform float time,sun,street;
+ uniform float time,sun,street,motor;
  uniform sampler2D ground;
  varying vec3 ink,v,world;
  varying vec2 st;
@@ -77,6 +77,18 @@ return new T.ShaderMaterial({
    if(x>2.&&x<20.5){
     float dash=line(abs(dx)-1.85,.09)*step(.57,fract(s/9.));
     c+=vec3(.51,.46,.42)*dash;
+    if(motor>.5){
+     vec2 uv=vec2(st.x,s);
+     float grit=hash(floor(uv*vec2(24.,9.)));
+     float lamp=mod(s-14.+15.325,30.65)-15.325;
+     float pool=exp(-abs(lamp)*.3-abs(19.-x)*.19);
+     float glow=pow(max(0.,cos(x*.47+sin(s*.12))*.41+.59),3.);
+     vec3 neon=side>0.?vec3(1.,.09,.34):vec3(.04,.52,1.);
+     c+=vec3(.51,.34,.24)*pool+neon*(.07+glow*.22)*(.33+.55*grit)*night;
+     float stripe=hash(floor(vec2(15.*st.x,s*.61)));
+     c+=.053*(grit-.5)+.039*(stripe-.5);
+     c*=1.-.23*pow(abs(sin(dx*1.7)),7.);
+    }else{
     float z=s-side*time*(9.+lane*.55)+lane*29.;
     float cycle=43.7+6.*lane, k=hash(vec2(lane,floor(z/cycle)));
     float u=mod(z,cycle)-.5*cycle;
@@ -86,6 +98,7 @@ return new T.ShaderMaterial({
      if(abs(dx)<1.1&&abs(u)<2.4)c=vec3(.09,.075,.135)+.22*k;
      c+=lamp*line(abs(dx)-.72,.24)*line(u+side*2.,.65)*1.75;
      c+=lamp*exp(-abs(u+side*2.)*.35)*night*.56;
+    }
     }
    }
    c+=vec3(.7,.35,.16)*night*exp(-abs(x-20.)*.25)*(.55+.45*cos(s*.205));

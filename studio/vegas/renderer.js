@@ -1,4 +1,5 @@
 import * as T from './three.js'
+import {roadFleet} from './coachwork.js'
 import {makeCity} from './model.js'
 import {uniforms} from './materials.js'
 import {frame,point} from './ribbon.js'
@@ -7,7 +8,7 @@ const vertexShader=`
  void main(){gl_Position=vec4(position.xy,0.,1.);screen=uv;}`
 const glow=`
  varying vec2 screen;
- uniform float time,sun,street;
+ uniform float time,sun,street,rush;
  uniform sampler2D image;
  uniform vec2 res;
  float hash(vec2 p){
@@ -36,6 +37,14 @@ const glow=`
    float b=float(i);
    vec3 v=texture2D(image,screen,b).rgb;
    halo+=max(v-.13,vec3(0.))*v*.155;
+  }
+  if(rush>.01){
+   vec2 d=screen-.5;
+   float blur=smoothstep(.17,.6,length(d))*rush;
+   vec3 sum=vec3(0.);
+   for(int i=1;i<=6;i++)sum+=texture2D(image,screen-d*blur*.014*float(i)).rgb;
+   col=mix(col,sum/6.,.61*blur*tex.a);
+   halo+=vec3(.003,.05,.09)*blur;
   }
   col+=halo*(1.-.9*sun);
   col*=max(.62,1.-dot(screen-.5,screen-.5)*.87);
@@ -67,10 +76,16 @@ export function init(canvas,data){
   lamps.uniforms.px.value=H
  }
  resize()
- function draw(state){
+ const traffic=roadFleet(scene)
+ function draw(state,parked){
   const {street,s,x,yaw,pitch,range,az,el,day,time,eye}=state
   uniforms.time.value=time;uniforms.street.value=+street;uniforms.sun.value=day
-  if(street){
+  traffic(street&&!state.driver?state:null,parked)
+  uniforms.motor.value=street?1:0
+  uniforms.rush.value=state.driver?state.driver.pose(camera):0
+  if(state.driver){
+   camera.near=.105
+  }else if(street){
    const f=frame(s)
    const v=new T.Vector3(...f.forward).multiplyScalar(Math.cos(yaw)).addScaledVector(new T.Vector3(...f.right),Math.sin(yaw))
    camera.position.set(...point(s,x,2.07+eye))

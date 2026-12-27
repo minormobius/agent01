@@ -1,3 +1,4 @@
+import {driving} from './drive.js'
 import {threshold} from './hotel.js'
 import {Vector3,Raycaster} from './three.js'
 import {init} from './renderer.js'
@@ -14,6 +15,7 @@ const fine=matchMedia('(pointer:fine)').matches
 const keys=new Set(),pointers=new Map()
 let data,view,playing=false,spin=0,dirty=true,showPins=true,stick=[0,0],speed=1,previous=0
 let selected='',selectedS=0,lastMove,dist,quality=1,slowFrames=0,lastMotion=0
+let parked=null
 const pins=[]
 const anyDialog=()=>document.querySelector('dialog[open]')
 function refresh(){dirty=true}
@@ -84,6 +86,13 @@ function play(value){
  refresh()
 }
 function mode(walk){
+ if(state.driver){
+  const car=state.driver.car
+  const offset=car.x>0?-2.6:2.6
+  Object.assign(state,street,{s:wrap(car.s-5.1,2*L),x:car.x+offset,yaw:-Math.atan2(offset,5.1),pitch:-.095})
+  parked=state.driver.destroy();state.driver=null
+  keys.clear();pointers.clear();selected=''
+ }
  state.street=walk
  document.body.classList.toggle('walking',walk)
  $('walk').setAttribute('aria-pressed',walk)
@@ -95,7 +104,17 @@ function mode(walk){
   (fine?'Drag to rotate <b></b> Scroll to zoom':'Drag to rotate <b></b> Pinch to zoom')
  play(false)
 }
+function getIn(){
+ if(state.driver)return
+ const resume=state.street&&parked&&Math.abs(wrap(state.s-parked.car.s+L,2*L)-L)<22
+ mode(true);keys.clear();pointers.clear();stick=[0,0]
+ document.body.classList.remove('cinema')
+ state.driver=driving(view.scene,state.s,keys,reduce,()=>mode(true),advance,resume?parked:null)
+ parked=null
+ canvas.focus();previous=performance.now()
+}
 function visit(key){
+ if(state.driver)mode(true)
  const [,back,x,yaw,pitch,eye=1.76]=spots[key]
  selected=key;selectedS=data.landmarks[key][1]-back
  Object.assign(state,{s:selectedS+(state.s>=L?L:0),x,yaw,pitch,eye})
@@ -121,6 +140,7 @@ function enterHotel(){
 }
 window.addEventListener('pageshow',()=>{entering=false;keys.clear();stick=[0,0]})
 function controls(){
+ $('drive').onclick=getIn
  $('casino').onclick=()=>visit('flamingo')
  $('entry').onclick=enterHotel
  $('clean').onclick=()=>{
@@ -149,6 +169,7 @@ function controls(){
  $('flip').onclick=()=>{state.s=wrap(state.s+L,2*L);refresh()}
  canvas.onwheel=e=>{
   e.preventDefault()
+  if(state.driver)return
   zoom(Math.exp(-.0016*clamp(e.deltaY*(e.deltaMode===1?16:1),-230,230)))
  }
  canvas.onpointerdown=e=>{
@@ -166,6 +187,9 @@ function controls(){
   const last=pointers.get(e.pointerId)
   if(!last)return
   pointers.set(e.pointerId,e)
+  if(state.driver){
+   state.driver.drag(e.clientX-last.clientX,e.clientY-last.clientY);return
+  }
   if(pointers.size===2){
    const d=pinch();zoom(d/dist);dist=d;spin=0
   }else{
@@ -183,6 +207,7 @@ function controls(){
  }
  canvas.onlostpointercapture=e=>{
   pointers.delete(e.pointerId)
+  if(!pointers.size)state.driver?.release()
   if(performance.now()-lastMove>110)spin=0
  }
  canvas.ondblclick=e=>{
@@ -211,6 +236,13 @@ function controls(){
  joy.onlostpointercapture=()=>{advance(performance.now());stick=[0,0];$('knob').style.transform='none'}
  window.onkeydown=e=>{
   if(anyDialog()||e.ctrlKey||e.metaKey||e.altKey)return
+  if(state.driver){
+   if(e.code==='Tab'||e.code==='Enter')return
+   if(e.code==='Space'&&e.target.matches('button:focus-visible'))return
+   e.preventDefault()
+   if(!e.repeat){advance(performance.now());keys.add(e.code);state.driver.key(e.code)}
+   return
+  }
   if(e.target===$('route')&&e.key.startsWith('Arrow'))return
   if(e.code==='KeyH'||e.key==='Escape'&&document.body.classList.contains('cinema'))$('clean').click()
   else if(e.key==='Escape'&&state.street)mode(false)
@@ -223,10 +255,11 @@ function controls(){
   }
  }
  window.onkeyup=e=>{if(keys.has(e.code)){advance(performance.now());keys.delete(e.code)}}
- window.onblur=()=>{keys.clear();stick=[0,0];spin=0}
+ window.onblur=()=>{state.driver?.pause();keys.clear();stick=[0,0];spin=0}
  window.onresize=()=>{view.resize(quality);refresh()}
 }
 function update(dt){
+ if(state.driver){if(state.driver.update(dt))refresh();return}
  const pressed=(a,b)=>+(keys.has(a)||keys.has(b))
  const right=pressed('KeyD','ArrowRight')-pressed('KeyA','ArrowLeft')
  const forward=pressed('KeyW','ArrowUp')-pressed('KeyS','ArrowDown')
@@ -251,7 +284,7 @@ function advance(now){
  previous=now
  if(document.hidden||anyDialog())return
  update(dt)
- if(!reduce||dirty)state.time+=dt
+ if(!reduce&&!state.driver||dirty)state.time+=dt
 }
 function animate(){
  requestAnimationFrame(animate)
@@ -262,11 +295,12 @@ function animate(){
  if(dirty)lastMotion=now
  const fast=slowFrames>=2&&now-lastMotion<480
  // For a slower GPU, restore full resolution when the camera settles.
- const scale=fast?.64:1
+ const scale=state.driver?(fast?.74:.97):fast?.64:1
  if(quality!==scale){quality=scale;view.resize(quality);refresh()}
- if(!dirty&&(reduce||!state.street||now-view.last<(slowFrames>=2?1200:66)))return
- if(state.street)sliders()
- view.draw(state);view.last=now
+ if(!dirty&&(state.driver||reduce||!state.street||now-view.last<(slowFrames>=2?1200:66)))return
+ if(state.street&&!state.driver)sliders()
+ if(parked&&(!state.street||Math.abs(wrap(state.s-parked.car.s+L,2*L)-L)>22))parked=null
+ view.draw(state,parked);view.last=now
  labels();dirty=false
 }
 function fallback(){
@@ -285,6 +319,7 @@ try{
  if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
  if(params.get('lap')==='2')state.s+=L
  if(params.has('cruise')){mode(true);play(true)}
+ if(params.has('drive'))getIn()
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
  animate()
  $('loading').hidden=true

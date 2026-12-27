@@ -1,0 +1,112 @@
+#drive{color:var(--mint)}
+@media(max-width:1010px){.bar button{padding:0 14px;font-size:14px}}
+@media(max-width:810px){.bar button,#landmarks{padding:0 10px;font-size:13px;gap:5px}}
+@media(max-width:510px),(max-height:620px) and (max-width:684px){
+ .bar button,#landmarks{padding:0 12px;flex-direction:column;gap:3px;font-size:11px;min-width:66px;height:50px}
+ .bar button[aria-pressed=true],.bar{border-radius:20px}
+ #landmarks span{display:none}
+ .bar button svg{width:18px;height:18px}
+ .bar i{margin:0}
+}
+@media(max-width:359px),(max-height:620px) and (max-width:625px){
+ .bar button,#landmarks{min-width:54px;padding:0 7px}
+ .bar{gap:0}
+}
+@media(max-height:620px) and (max-width:570px){
+ .walking .auto,.auto{bottom:calc(var(--bottom) + 71px)}
+ #joystick{bottom:calc(var(--bottom) + 117px)}
+ #casino{bottom:calc(var(--bottom) + 71px);left:calc(var(--pad) + 45px)}
+}
+.driving :is(header,#walkbar,#controls,.auto,#camera,#height,#joystick,#entry,.shade){display:none!important}
+.driving #credit{bottom:5px;right:12px;font-size:9px;left:auto;z-index:2}
+#cockpit{position:fixed;inset:0;pointer-events:none;--edge:max(18px,2.6vw,env(safe-area-inset-left),env(safe-area-inset-right));--ground:max(24px,env(safe-area-inset-bottom));--roof:max(20px,env(safe-area-inset-top));background:linear-gradient(180deg,#050212b0,transparent 22%,transparent 66%,#070411dc);font-variant-numeric:tabular-nums}
+#cockpit:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px #ff4e22;opacity:var(--flash,0)}
+#cockpit.boosting:before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 74px #00f5ff34}
+#cockpit button{pointer-events:auto;touch-action:none;-webkit-touch-callout:none;font-weight:630}
+#raceTop{position:absolute;top:var(--roof);left:var(--edge);right:var(--edge);display:flex;justify-content:space-between}
+#out{padding:0 18px;border-radius:32px}
+#out span{transform:rotate(180deg)}
+.headTools{display:flex;gap:9px}
+#routeStrip{position:absolute;top:var(--roof);left:50%;translate:-50% 0;width:min(25vw,335px);padding:4px 0;color:white;letter-spacing:.115em;text-shadow:0 1px 6px #08041c}
+#routeStrip>div{display:flex;align-items:center;justify-content:space-between;font-size:12px;line-height:22px}
+#driveLap{font-size:11px;color:var(--pink2);font-weight:800}
+#track{position:relative;margin-top:6px;border-radius:4px;height:3px;background:linear-gradient(to right,#ff619e var(--position),#c0bdd24d var(--position))}
+#track:after{content:'';width:2px;height:7px;position:absolute;left:50%;background:white}
+#track i{position:absolute;left:var(--position);translate:-50%;width:8px;height:8px;background:white;box-shadow:0 0 10px 2px #ff549e;border-radius:100%}
+#feedback{position:absolute;left:50%;translate:-50%;top:19%;font-weight:630;white-space:nowrap;font-size:14px;padding:8px 17px;border-radius:99px;background:#220c20dd;color:#ffd8df}
+#instruments{position:absolute;display:flex;align-items:center;left:50%;translate:-50%;bottom:calc(var(--ground) + 39px);gap:26px;text-shadow:1px 2px 7px #13051f;white-space:nowrap}
+#speedo{display:flex;align-items:center;gap:13px;transform:skewX(-9deg)}
+#speedo div{display:grid;place-items:center;gap:4px}
+#speedo small{font-weight:770;letter-spacing:.09em;font-size:12px}
+#gear{border-radius:6px;font-weight:880;text-align:center;line-height:1.2;font-size:18px;width:25px;color:#170617;background:var(--pink2);text-shadow:none}
+#digits{font-size:clamp(52px,min(9.4vh,7.4vw),108px);font-weight:850;letter-spacing:-.06em;line-height:.96}
+#damage,#power{width:clamp(105px,11vw,180px);--ink:#fe9ec1;font-size:12px}
+#power{--ink:var(--mint)}
+#damage.hurt{--ink:#ff733e}
+#instruments b{display:flex;align-items:center;justify-content:center;gap:6px}
+#instruments svg{color:var(--ink)}
+#instruments strong{margin-left:auto;color:var(--ink);font-weight:750}
+#instruments i{display:block;margin-top:7px;height:6px;background:linear-gradient(90deg,var(--ink) var(--value,100%),#958ba792 var(--value,100%));mask:repeating-linear-gradient(110deg,black 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+#driveTip{position:absolute;bottom:var(--ground);display:flex;gap:19px;justify-content:center;width:100%;font-size:12px;color:#efe7fa}
+#driveTip span{display:flex;align-items:center;gap:5px}
+kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#20122ec9;border:1px solid #ffffff59;border-radius:5px;padding:4px 5px}
+#pedals{display:none;position:absolute;bottom:var(--ground);left:var(--edge);right:var(--edge);justify-content:space-between;--dia:clamp(52px,min(15.5vw,17vh),82px)}
+#pedals div{display:flex;align-items:end;gap:8px}
+#pedals button{width:var(--dia);height:var(--dia);border-radius:50%;font-size:13px;border:1.5px solid #fff7;box-shadow:inset 0 0 15px #fff2,0 4px 15px #09092270;background:#0c0a1caa}
+#pedals [data-hold=left] svg{rotate:180deg}
+#pedals svg{width:28px;height:28px}
+#pedals [data-hold=gas]{background:#ff5e9f;color:#180519;font-size:16px;font-weight:800}
+#pedals [data-hold=boost]{position:absolute;bottom:calc(var(--dia) + 11px);right:0;width:auto;height:44px;padding:0 14px;gap:5px;border-radius:30px;background:#07353dd9;color:var(--mint);border-color:#74f6ffb0}
+#pedals [data-hold=boost] svg{width:16px}
+#pedals .down{background:white!important;color:#19091f!important;transform:scale(.93)}
+#pit{position:absolute;bottom:calc(var(--ground) + 6px);text-align:center;left:50%;translate:-50%;width:max-content;border:1px solid #ffe1fa42;border-radius:26px;padding:16px 28px;background:#110922df;box-shadow:0 12px 56px #04021988}
+#pit strong{display:block;font-size:20px}
+#pit span{display:block;font-size:13px;margin:5px auto;color:#e2d9fa}
+#pit div{display:flex;gap:12px;justify-content:center;margin-top:13px}
+#pit button{border-radius:28px;padding:0 16px}
+#resume{background:var(--pink2);color:#13071f}
+.stopped :is(#pedals,#driveTip,#instruments){display:none!important}
+@media(max-width:985px){
+ #routeStrip{left:calc(var(--edge) + 140px);translate:0;width:230px}
+}
+@media(pointer:coarse),(max-width:780px){
+ #pedals{display:flex}
+ #driveTip{display:none}
+ #instruments{bottom:calc(var(--ground) + 6px);gap:14px}
+ #damage,#power{width:80px}
+ #instruments b span{display:none}
+ #digits{font-size:48px}
+}
+@media(max-width:700px){
+ #cockpit{--edge:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));--roof:max(14px,env(safe-area-inset-top))}
+ .headTools{gap:6px}
+ #out{font-size:13px;padding:0 13px;gap:5px}
+ #routeStrip{left:50%;translate:-50%;width:212px;top:calc(var(--roof) + 52px)}
+ #routeStrip>div{font-size:11px}
+ #instruments{gap:6px;flex-direction:column;bottom:var(--ground)}
+ #speedo{gap:7px}
+ #speedo div{gap:2px}
+ #digits{font-size:39px}
+ #speedo small{font-size:9px}
+ #gear{font-size:13px;width:18px}
+ #instruments b:not(#gear){display:none}
+ #instruments i{height:4px;margin:0}
+ #power,#damage{width:82px}
+ #damage{order:1}
+ #feedback{top:22%;font-size:12px}
+}
+@media(max-height:520px){
+ #cockpit{--ground:max(16px,env(safe-area-inset-bottom));--roof:max(10px,env(safe-area-inset-top))}
+ #routeStrip{top:var(--roof);left:calc(var(--edge) + 120px);width:180px;translate:0}
+ #routeStrip>div{font-size:10px}
+ #pedals{--dia:clamp(46px,15vh,67px)}
+ #pedals [data-hold=boost]{height:37px}
+ #pit{bottom:auto;top:calc(var(--roof) + 50px);padding:8px 16px;display:flex;gap:10px;align-items:center}
+ #pit strong,#pit span+span{display:none}
+ #pit div,#pit span{margin:0}
+ #pit button{height:35px}
+ #driveTip{display:none}
+ #instruments{bottom:var(--ground)}
+}
+@media(max-width:620px) and (max-height:520px){#routeStrip{display:none}}
+@media(max-width:370px){#pedals{--dia:49px}#pedals div{gap:5px}#digits{font-size:31px}#power,#damage{width:64px}#pit{padding:15px}}

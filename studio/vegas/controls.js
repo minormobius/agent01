@@ -7,6 +7,7 @@ const icons={
  exit:'<path d="M8 4v5H3m18 0h-5V4M3 15h5v5m8 0v-5h5"/>',
  info:'<circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5h1m-1-9v.5"/>',
  orbit:'<circle cx="12" cy="12" r="7.6"/><path d="M4 11C-4 18 5 19 14 15s12-12 3-9"/>',
+ drive:'<path d="m4 10 2.2-5h11.6L20 10m-16 0h16l1.5 2v5h-19v-5zM5 17v2m14-2v2M6 13h2m8 0h2"/>',
  walk:'<circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-1.5 3 4.5 4 1m-7-5.5-2 7 4 2 2.5 5M10 15l-1.5 4L5 22"/>',
  pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/>',
  up:'<path d="m5 15 7-7 7 7"/>',plus:'<path d="M5 12h14m-7-7v14"/>',minus:'<path d="M5 12h14"/>',

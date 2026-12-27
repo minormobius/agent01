@@ -115,7 +115,7 @@ export function makeCity(data,scene){
     rod(P(0,0),P(0,9.2),.145,[.38,.29,.44])
     rod(P(0,9.2),P(-2,9.7),.12,white)
     dot(P(-2,9.7),gold,4.4)
-    dot(P(-10,1),side===1?pink:gold,5.4)
+    dot(P(-10,1),side===1?pink:gold,-5.4)
     // Palm canopies, each crown curves down toward its tips.
     if(s>780&&s<7350&&rand()>.14){
      const h=7+rand()*6
@@ -281,9 +281,9 @@ export function makeCity(data,scene){
  put(lightsGeometry,'position',lights);put(lightsGeometry,'size',sizes,1);put(lightsGeometry,'tint',dots)
  const lamps=new T.ShaderMaterial({
   uniforms:{...uniforms,px:{value:900}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-  vertexShader:`attribute float size;attribute vec3 tint;varying vec3 c;uniform float px,sun;
-    void main(){gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);float k=px*size/max(1.,gl_Position.w);
-    gl_PointSize=clamp(k*1.8,2.,84.);c=tint*clamp(k,.31,1.)*(1.-.85*sun);}`,
+  vertexShader:`attribute float size;attribute vec3 tint;uniform float motor;varying vec3 c;uniform float px,sun;
+    void main(){gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);float k=px*abs(size)/max(1.,gl_Position.w);
+    gl_PointSize=clamp(k*1.8,2.,84.);c=tint*clamp(k,.31,1.)*(size<0.?1.-motor:1.)*(1.-.85*sun);}`,
   fragmentShader:`varying vec3 c;
     void main(){float d=distance(gl_PointCoord,vec2(.5));gl_FragColor=vec4(c,(exp(-d*8.)+.64*exp(-d*d*360.))*smoothstep(.5,.38,d));}`
  })

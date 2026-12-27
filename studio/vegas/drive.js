@@ -1,0 +1,283 @@
+import * as T from './three.js'
+import {frame,point,length as L,wrap} from './ribbon.js'
+import {createRun,clamp,mph,gear} from './motor.js'
+import {fleet,warmBodies} from './coachwork.js'
+import {soundKit} from './roar.js'
+import {$,icon} from './controls.js'
+
+const glyph={
+ sound:'<path d="M4 10h3l5-5v14l-5-5H4zm12-2q4 4 0 8m2-11q7 7 0 14"/>',
+ silent:'<path d="M4 10h3l5-5v14l-5-5H4zm12-1 6 6m0-6-6 6"/>',
+ cam:'<path d="M3 6h5l2-2h4l2 2h5v13H3z"/><circle cx="12" cy="12" r="4"/>',
+ spanner:'<path d="M20.8 7.2a5.7 5.7 0 0 1-7.1 7.2L7.1 21a2.7 2.7 0 0 1-3.9-3.8l6.7-6.7a5.7 5.7 0 0 1 7.3-7.2l-3.8 3.8 3.6 3.6z"/>',
+ bolt:'<path d="m14 2-11 12h8l-1 8 11-13h-8z" fill="currentColor"/>'
+}
+const symbol=k=>glyph[k]?'<svg aria-hidden="true" viewBox="0 0 24 24">'+glyph[k]+'</svg>':icon(k)
+const tool=(id,k,name)=>'<button class="glass circle" id="'+id+'" aria-label="'+name+'" title="'+name+'">'+symbol(k)+'</button>'
+const format=n=>String(Math.round(n)).padStart(3,'0')
+function cockpit(){
+ const hud=document.createElement('div')
+ hud.id='cockpit'
+ hud.innerHTML=`
+ <div id="raceTop">
+  <button id="out" class="glass" title="Exit car (Esc)"><span>${icon('right')}</span>Exit car</button>
+  <div class="headTools">${tool('engine','sound','Toggle engine sound')}${tool('switchView','cam','Change view (C)')}${tool('fix','spanner','Repair car (R)')}${tool('freeze','pause','Pause (Space)')}</div>
+ </div>
+ <div id="routeStrip"><div><b>LAS VEGAS BLVD</b><span id="driveLap"></span></div><div id="track"><i></i></div></div>
+ <div id="feedback" role="status" hidden></div>
+ <div id="instruments">
+  <div id="damage"><b>${icon('drive')}<span>Body</span> <strong id="health">100%</strong></b><i></i></div>
+  <div id="speedo"><span id="digits">000</span><div><b id="gear">1</b><small>MPH</small></div></div>
+  <div id="power"><b>${symbol('bolt')}<span>Boost</span> <strong id="charge">100%</strong></b><i></i></div>
+ </div>
+ <div id="driveTip"><span><kbd>W</kbd> Gas</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Space</kbd> Pause</span></div>
+ <div id="pedals">
+  <div><button data-hold="left" aria-label="Steer left">${icon('right')}</button><button data-hold="right" aria-label="Steer right">${icon('right')}</button></div>
+  <div><button data-hold="boost" aria-label="Boost">${symbol('bolt')}Boost</button><button data-hold="brake">Brake</button><button data-hold="gas">Gas</button></div>
+ </div>
+ <div id="pit" hidden><strong>Paused</strong><span id="results"></span><span>Drag around the car to inspect damage</span>
+ <div><button class="glass" id="restore">${symbol('spanner')}Repair</button><button id="resume">${symbol('play')}Resume</button></div></div>`
+ document.body.append(hud)
+ return hud
+}
+function sparks(scene){
+ const limit=440,geo=new T.BufferGeometry()
+ const array=new Float32Array(limit*6),inks=new Float32Array(limit*6)
+ const attr=(name,a)=>geo.setAttribute(name,new T.BufferAttribute(a,3))
+ attr('position',array);attr('color',inks)
+ const mesh=new T.LineSegments(geo,new T.LineBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false}))
+ mesh.frustumCulled=false;scene.add(mesh)
+ let list=[]
+ function burst({p,delta},car){
+  for(let i=0;i<Math.min(165,delta*6);i++){
+   const speed=3+Math.random()*Math.min(24,delta*1.6)
+   const theta=Math.random()*6.283
+   list.push({...p,h:.43,vx:speed*Math.sin(theta),vs:speed*Math.cos(theta)+car.vs*.48,vy:Math.random()*9-2,life:.21+Math.random()*.81})
+  }
+  if(list.length>limit)list.splice(0,list.length-limit)
+ }
+ function update(dt){
+  let n=0
+  list=list.filter(v=>(v.life-=dt)>0)
+  for(const v of list){
+   v.x+=dt*v.vx;v.s+=dt*v.vs;v.h+=dt*v.vy;v.vy-=dt*18
+   if(v.h<0){v.h=0;v.vy=-v.vy*.51}
+   array.set(point(v.s,v.x,2.11+v.h),n)
+   array.set(point(v.s-.025*v.vs,v.x-.025*v.vx,2.11+v.h-.025*v.vy),n+3)
+   inks.set([1.86,.48+v.life,.19,.58,.12,.018],n);n+=6
+  }
+  geo.setDrawRange(0,n/3);geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true
+ }
+ return {burst,update,clear(){list=[];update(0)},dispose(){scene.remove(mesh);geo.dispose();mesh.material.dispose()}}
+}
+// Short tyre tracks follow the local surface, including across either join.
+function tyreFX(scene){
+ const puff=new T.BufferGeometry(),trace=new T.BufferGeometry()
+ const pos=new T.BufferAttribute(new Float32Array(110*3),3)
+ const age=new T.BufferAttribute(new Float32Array(110),1)
+ puff.setAttribute('position',pos);puff.setAttribute('age',age)
+ const dust=new T.Points(puff,new T.ShaderMaterial({
+  depthWrite:false,transparent:true,
+  vertexShader:`
+    attribute float age;varying float alpha;
+    void main(){
+     vec4 view=modelViewMatrix*vec4(position,1.);
+     gl_Position=projectionMatrix*view;
+     gl_PointSize=clamp((1.3-age)*420./max(1.,-view.z),1.,124.);
+     alpha=.31*age;
+    }`,
+  fragmentShader:`
+    varying float alpha;
+    void main(){
+     vec2 p=gl_PointCoord-.5;
+     float r=max(0.,1.-dot(p,p)*4.);
+     gl_FragColor=vec4(.72,.68,.79,r*r*alpha);
+    }`
+ }))
+ const rubber=new T.Mesh(trace,new T.MeshBasicMaterial({color:0x050210,side:T.DoubleSide,transparent:true,opacity:.61,depthWrite:false}))
+ const lines=new T.BufferAttribute(new Float32Array(240*6*3),3)
+ trace.setAttribute('position',lines)
+ rubber.frustumCulled=dust.frustumCulled=false
+ scene.add(dust,rubber)
+ let clouds=[],tracks=[],prev=null
+ function update(dt,c){
+  const active=c.skid||c.brake&&c.vs>8||Math.abs(c.roll)>.07
+  if(dt&&active){
+   const wheels=[-1,1].map(k=>{
+    const a=Math.cos(c.a),b=Math.sin(c.a)
+    const x=c.x+k*.864*a-1.46*b,s=c.s-k*.864*b-1.46*a
+    clouds.push({x,s,h:.24,t:1,dx:k*(.74+Math.random()),ds:c.vs*.38})
+    return [-.131,.131].map(q=>point(s-q*b,x+q*a,2.118))
+   })
+   if(prev)wheels.forEach(([a,b],i)=>{
+    const [x,y]=prev[i]
+    tracks.push({points:[...x,...a,...y,...y,...a,...b],t:1.68})
+   })
+   prev=wheels
+  }else if(dt)prev=null
+  tracks=tracks.filter(o=>(o.t-=dt)>0).slice(-240)
+  clouds=clouds.filter(o=>(o.t-=dt*1.34)>0).slice(-110)
+  clouds.forEach((o,i)=>{
+   o.x+=dt*o.dx;o.s+=dt*o.ds;o.h+=dt*.94
+   pos.setXYZ(i,...point(o.s,o.x,2.08+o.h));age.setX(i,o.t)
+  })
+  tracks.forEach((o,i)=>lines.array.set(o.points,i*18))
+  trace.setDrawRange(0,6*tracks.length);puff.setDrawRange(0,clouds.length)
+  lines.needsUpdate=pos.needsUpdate=age.needsUpdate=true
+ }
+ return {update,clear(){clouds=[];tracks=[];prev=null;update(0,{})},dispose(){
+  scene.remove(dust,rubber)
+  puff.dispose();dust.material.dispose();trace.dispose();rubber.material.dispose()
+ }}
+}
+export function driving(scene,start,keys,reduce,exit,advance,parked){
+ const sim=parked||createRun(start),{car}=sim
+ const hud=cockpit(),render=fleet(scene),audio=soundKit(),fx=sparks(scene),tyres=tyreFX(scene)
+ document.body.classList.add('driving')
+ if(typeof requestIdleCallback==='function')requestIdleCallback(warmBodies)
+ const holds=new Map()
+ let changed=true
+ let paused=false,bumper=false,dragging=false,az=0,rise=0,slow=0,shake=0,timer=0,flash=0
+ let look=0,lastHit=-1,swing=0
+ function releaseAll(){
+  holds.clear();keys.clear()
+  for(const b of hud.querySelectorAll('[data-hold]'))b.classList.remove('down')
+ }
+ function note(message,t=1.65){
+  changed=true
+  $('feedback').textContent=message;timer=t
+ }
+ function setPause(value){
+  changed=true;paused=value;releaseAll()
+  $('pit').hidden=!value;$('freeze').innerHTML=symbol(value?'play':'pause')
+  $('freeze').setAttribute('aria-label',value?'Resume':'Pause')
+  $('freeze').title=value?'Resume (Space)':'Pause (Space)'
+  if(value){
+   audio.mute()
+   $('results').textContent='Top speed '+sim.peak+' mph · '+sim.hits+' impact'+(sim.hits===1?'':'s')
+   if(car.damage>0){az=car.a+(car.front>=car.rear?2.49:.66);rise=.19}
+  }else{az=0;rise=0;swing=0;audio.unlock()}
+  $('scene').focus()
+ }
+ function repair(){
+  sim.repair();fx.clear();tyres.clear();timer=slow=flash=shake=look=swing=0;lastHit=-1
+  setPause(false);note('Repaired · Outside lane clear')
+ }
+ function camera(){
+  bumper=!bumper;az=rise=0
+  note(bumper?'Bumper view':'Chase view',1)
+ }
+ function key(code){
+  if(code==='Escape'){exit();return}
+  if(code==='Space'||code==='KeyP'){setPause(!paused);return}
+  if(code==='KeyR'){repair();return}
+  if(code==='KeyC'){camera();return}
+  if(!paused)audio.unlock()
+ }
+ $('out').onclick=exit
+ $('fix').onclick=$('restore').onclick=repair
+ $('freeze').onclick=()=>setPause(!paused)
+ $('switchView').onclick=camera
+ $('resume').onclick=()=>setPause(false)
+ $('engine').onclick=()=>{$('engine').innerHTML=symbol(audio.toggle()?'sound':'silent')}
+ for(const b of hud.querySelectorAll('[data-hold]')){
+  b.onpointerdown=e=>{
+   if(paused)return
+   e.preventDefault()
+   advance(performance.now())
+   audio.unlock()
+   b.setPointerCapture(e.pointerId);holds.set(e.pointerId,b.dataset.hold)
+   b.classList.add('down')
+  }
+  b.onlostpointercapture=e=>{
+   advance(performance.now())
+   holds.delete(e.pointerId)
+   if(![...holds.values()].includes(b.dataset.hold))b.classList.remove('down')
+  }
+  b.oncontextmenu=e=>e.preventDefault()
+ }
+ function update(dt){
+  const down=(name,...codes)=>codes.some(c=>keys.has(c))||[...holds.values()].includes(name)
+  const input={gas:down('gas','KeyW','ArrowUp'),brake:down('brake','KeyS','ArrowDown'),boost:down('boost','ShiftLeft','ShiftRight'),
+   steer:+down('right','KeyD','ArrowRight')-down('left','KeyA','ArrowLeft')}
+  if(!changed&&(paused||!sim.moving&&timer<=0&&!input.gas&&!input.brake&&!input.boost))return false
+  changed=false
+  if(paused)dt=0
+  const elapsed=dt*(slow>0?.26:1)
+  slow=Math.max(0,slow-dt)
+  timer-=dt;swing=Math.max(0,swing-dt);flash=Math.max(0,flash-3*dt);shake*=Math.exp(-dt*5)
+  if(!dragging&&!paused&&sim.moving){
+   az*=Math.exp(-dt*5);rise*=Math.exp(-dt*5)
+  }
+  sim.tick(elapsed,input)
+  for(const e of sim.events){
+   if(e.user){
+    audio.crash(e.delta)
+    if(e.delta>6&&e.time-lastHit>.5){
+     lastHit=e.time
+     if(!reduce){slow=1.06;flash=.69;if(e.delta>15&&!bumper)swing=1.7;shake=Math.min(.19,e.delta*.007)}
+     note((e.wall?'Barrier':'Impact')+' · '+mph(e.v)+' mph closing speed',2.1)
+    }
+   }
+   fx.burst(e,car)
+  }
+  sim.events.length=0
+  fx.update(elapsed);tyres.update(elapsed,car)
+  const v=Math.hypot(car.vs,car.vx),g=gear(car.vs)
+  look+=((car.vs<-.8?Math.PI:0)-look)*(1-Math.exp(-dt*5))
+  const ratios=[0,15,26,39,53,69,87,106,127]
+  const rpm=clamp(v/ratios[g==='R'?1:g],0,1)
+  audio.update(sim.moving&&!paused,input.gas||input.boost,rpm,v,car.boosting)
+  function set(id,text){if($(id).textContent!==text)$(id).textContent=text}
+  const health=Math.round(100*(1-car.damage)),charge=Math.round(100*sim.boost)
+  set('digits',format(mph(v)));set('gear',String(g))
+  set('health',health+'%');set('charge',charge+'%')
+  $('damage').style.setProperty('--value',health+'%')
+  $('power').style.setProperty('--value',charge+'%')
+  $('damage').classList.toggle('hurt',health<65)
+  const s=wrap(car.s,L*2)
+  $('track').style.setProperty('--position',s/(L*2)*100+'%')
+  set('driveLap','LAP '+(s>=L?2:1)+' / 2')
+  $('feedback').hidden=timer<=0||paused
+  hud.style.setProperty('--flash',flash)
+  hud.classList.toggle('boosting',!!car.boosting&&!paused)
+  hud.classList.toggle('stopped',paused)
+  render(sim,bumper&&!paused)
+  return true
+ }
+ function pose(camera){
+  const {s,x}=car,b=frame(s)
+  const sweep=paused?0:Math.sin(swing*Math.PI/1.7)**2
+  const back=look+.42*clamp(Math.sin(car.a),-.57,.57)+sweep*(x>0?.73:-.73)
+  const heading=(paused?0:back)+az
+  const forward=new T.Vector3(...b.forward),right=new T.Vector3(...b.right),up=new T.Vector3(...b.up)
+  const pos=new T.Vector3(...point(s,x,2.07))
+  const ahead=forward.multiplyScalar(Math.cos(heading)).addScaledVector(right,Math.sin(heading))
+  const narrow=camera.aspect<.85
+  const velocity=clamp(Math.abs(car.vs)/107,0,1),rush=reduce?0:velocity
+  camera.up.copy(up)
+  if(bumper&&!paused){
+   camera.position.copy(pos).addScaledVector(ahead,2.32).addScaledVector(up,1.04)
+   camera.lookAt(camera.position.clone().add(ahead).addScaledVector(up,.033-rise))
+   camera.fov=(narrow?94:76)+rush*13
+  }else{
+   const inspect=paused||dragging,tilt=rise+.14*sweep
+   const radius=(inspect?(narrow?5.75:5.35):narrow?5.91:7.06)+rush*.27
+   camera.position.copy(pos).addScaledVector(ahead,-radius*Math.cos(tilt))
+    .addScaledVector(up,(narrow?2.85:1.97)+Math.sin(tilt)*radius+shake*Math.sin(251*sim.time))
+   const aim=inspect?.43:narrow?1.27:.805
+   camera.lookAt(pos.clone().addScaledVector(up,aim).addScaledVector(ahead,inspect?0:.8))
+   camera.fov=(narrow?85:55)+(inspect?0:rush*12)
+  }
+  return paused?0:rush*rush*(car.boosting?1:.64)
+ }
+ return {update,key,pose,car,pause:()=>setPause(true),
+  drag(x,y){changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},
+  release(){dragging=false},
+  destroy(){
+   releaseAll();render(null);fx.dispose();tyres.dispose();audio.dispose();hud.remove();document.body.classList.remove('driving')
+   sim.moving=false
+   Object.assign(car,{boosting:false,brake:false,vs:0,vx:0,spin:0,roll:0,pitch:0,skid:0,steer:0})
+   return sim
+  }}
+}

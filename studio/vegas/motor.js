@@ -1,0 +1,243 @@
+// Road-space dynamics in metres, seconds, kilograms. s is continuous across
+// the join. Fold into the two-lap frame only when drawing or leaving the car.
+export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+const sq=x=>x*x
+const dot=(x,s,n)=>x*n.x+s*n.s
+const arm=(r,n)=>r.s*n.x-r.x*n.s
+const at=(x,s,n,d)=>({x:x+n.x*d,s:s+n.s*d})
+const neg=n=>({x:-n.x,s:-n.s})
+const along=(v,n)=>dot(v.x,v.s,n)
+export const mph=v=>Math.round(Math.abs(v)*2.236936)
+export const gear=v=>v<-.6?'R':1+[14,25,38,52,68,86,105].filter(a=>a<v).length
+
+export function vehicle(s,x,type=0,angle=0){
+ const mass=[1490,1570,2230,1280][type]
+ const w=[1.02,.95,1,.88][type],l=[2.29,2.36,2.56,2.06][type]
+ return {s,x,type,mass,w,l,inertia:mass*(w*w+l*l)/3,a:angle,vx:0,vs:0,spin:0,
+  dents:[],damage:0,front:0,rear:0,left:0,right:0,skid:0,steer:0,roll:0,pitch:0,brake:false}
+}
+function box(c){
+ const u=Math.cos(c.a),v=Math.sin(c.a)
+ const r={x:u,s:-v},f={x:v,s:u}
+ const x=(c.right-c.left)*.5,s=(c.front-c.rear)*.5
+ return {x:c.x-r.x*x-f.x*s,s:c.s-r.s*x-f.s*s,r,f,
+  w:c.w-(c.left+c.right)*.5,l:c.l-(c.front+c.rear)*.5}
+}
+function radius(b,n){return b.w*Math.abs(along(n,b.r))+b.l*Math.abs(along(n,b.f))}
+// Find a contact on the incident face. Clamp its tangent coordinate to
+// the overlap so glancing contacts apply torque about the centre of mass.
+function support(b,n,t,lo,hi){
+ const x=along(n,b.r),s=along(n,b.f)
+ const u=Math.abs(x)<.001?0:Math.sign(x)*b.w
+ const v=Math.abs(s)<.001?0:Math.sign(s)*b.l
+ const k=along(b,t)+u*along(b.r,t)+v*along(b.f,t)
+ return clamp(k,lo,hi)
+}
+export function contact(a,b){
+ if(Math.abs(a.s-b.s)>6||Math.abs(a.x-b.x)>6)return
+ const A=box(a),B=box(b),dx=B.x-A.x,ds=B.s-A.s
+ let depth=Infinity,n
+ for(const axis of [A.r,A.f,B.r,B.f]){
+  const d=dot(dx,ds,axis),gap=radius(A,axis)+radius(B,axis)-Math.abs(d)
+  if(gap<=0)return
+  if(gap<depth){depth=gap;n=d<0?neg(axis):axis}
+ }
+ const t={x:n.s,s:-n.x}
+ const x=along(A,t),y=along(B,t),u=radius(A,t),v=radius(B,t)
+ const lo=Math.max(x-u,y-v),hi=Math.min(x+u,y+v)
+ const edge=Math.abs(along(n,A.r)*along(n,A.f))>.001?A:B
+ const k=Math.abs(along(n,edge.r)*along(n,edge.f))<.001?(lo+hi)/2:
+  support(edge,edge===A?n:neg(n),t,lo,hi)
+ const d=along(A,n)+radius(A,n)-depth*.5
+ return {n,depth,p:at(n.x*d,n.s*d,t,k)}
+}
+function speed(c,r,n){return dot(c.vx,c.vs,n)+arm(r,n)*c.spin}
+function inv(c,r,n){return 1/c.mass+sq(arm(r,n))/c.inertia}
+function kick(c,r,n,j){
+ c.vx+=j*n.x/c.mass;c.vs+=j*n.s/c.mass
+ c.spin=clamp(c.spin+j*arm(r,n)/c.inertia,-5.5,5.5)
+}
+function crush(c,r,n,delta){
+ if(delta<1.6)return
+ const {f,r:side}=box(c)
+ const dx=along(n,side),ds=along(n,f)
+ const x=clamp(along(r,side),-c.w,c.w),s=clamp(along(r,f),-c.l,c.l)
+ // Plastic work increases with energy lost. Limit crush before the cabin.
+ const depth=Math.min(1.05,.042*(delta-1.6))
+ if(Math.abs(ds)>.71){
+  const k=ds>0?'front':'rear'
+  c[k]=Math.min(.85,c[k]+depth*(1-.64*Math.abs(x)/c.w))
+ }else{
+  const k=dx>0?'right':'left'
+  c[k]=Math.min(.34,c[k]+.36*depth)
+ }
+ c.damage=Math.min(1,c.damage+.69*depth)
+ c.dents.push({x,s,dx,ds,depth})
+ if(c.dents.length>16)c.dents.splice(c.dents.findIndex(d=>d.depth===Math.min(...c.dents.map(h=>h.depth))),1)
+ c.skid=Math.max(c.skid,clamp(delta*.052,.14,1.5))
+}
+export function resolve(a,b,{p,n,depth}){
+ const ra={x:p.x-a.x,s:p.s-a.s},rb=b&&{x:p.x-b.x,s:p.s-b.s}
+ const closing=d=>speed(a,ra,d)-(b?speed(b,rb,d):0)
+ const inverse=d=>inv(a,ra,d)+(b?inv(b,rb,d):0)
+ const impulse=(d,j)=>{kick(a,ra,d,-j);if(b)kick(b,rb,d,j)}
+ const v=closing(n)
+ let delta=0
+ if(v>0){
+  const j=v*(v>2?1.17:1)/inverse(n)
+  impulse(n,j)
+  const t={x:n.s,s:-n.x},friction=j*(b?.38:.19)
+  impulse(t,clamp(closing(t)/inverse(t),-friction,friction))
+  delta=j/a.mass
+  crush(a,ra,n,delta)
+  if(b)crush(b,rb,neg(n),j/b.mass)
+ }
+ const split=b?b.mass/(a.mass+b.mass):1
+ const d=depth+.001
+ a.x-=n.x*d*split;a.s-=n.s*d*split
+ if(b){b.x+=n.x*d*(1-split);b.s+=n.s*d*(1-split)}
+ return {p,n,v,delta}
+}
+export const STEP=1/120
+const approach=(a,b,rate)=>a+(b-a)*(1-Math.exp(-rate*STEP))
+const toward=(x,d)=>Math.sign(x)*Math.max(0,Math.abs(x)-d)
+function advance(c){
+ c.s+=c.vs*STEP;c.x+=c.vx*STEP;c.a+=c.spin*STEP
+ if(c.skid>0){
+  c.skid=Math.max(0,c.skid-STEP)
+  c.spin*=.994
+  c.vx=toward(c.vx,4.8*STEP);c.vs=toward(c.vs,4.8*STEP)
+ }
+}
+function drive(c,input){
+ const {gas,brake,steer=0,boost}=input
+ const throttle=gas||boost
+ const v=c.vs,abs=Math.abs(v)
+ c.brake=brake
+ c.steer=approach(c.steer,steer,steer?11:18)
+ // Assisted steering. Centre the wheel on the winding road after release.
+ const reverse=v<-.25
+ const target=c.steer*clamp(13/(abs+8),.092,.65)*Math.min(1,abs*.35)*(reverse?-1:1)
+ const error=Math.atan2(Math.sin(target-c.a),Math.cos(target-c.a))
+ c.spin=approach(c.spin,clamp(error*8.6,-3.1,3.1),15)
+ c.a%=Math.PI*2
+ const damaged=1-.3*c.damage
+ let accel=0
+ if(brake)accel=v>0?-24:-6
+ else if(throttle)accel=(c.boosting?26:13.3)*damaged
+ c.vs=clamp(v+(accel-.00163*v*abs)*STEP,-14,122)
+ if(!throttle&&!brake)c.vs=toward(c.vs,1.75*STEP)
+ const slip=c.vs*Math.tan(clamp(Math.atan2(Math.sin(c.a),Math.cos(c.a)),-.67,.67))-c.vx
+ const grip=clamp(slip*10,-23,23)
+ c.vx+=grip*STEP
+ c.roll=approach(c.roll,-grip*.0034,6)
+ c.pitch=approach(c.pitch,accel*.0018,7)
+}
+function traffic(c,leader){
+ if(c.dents.length){
+  c.vx=toward(c.vx,7*STEP);c.vs=toward(c.vs,7*STEP)
+  c.spin*=.975
+  c.brake=true
+  return
+ }
+ const v=c.vs*c.dir
+ const gap=leader?Math.abs(leader.s-c.s)-leader.l-c.l:Infinity
+ const target=leader?Math.min(c.cruise,Math.max(0,leader.vs*c.dir+(gap-8-.6*v)*.8)):c.cruise
+ c.brake=target<v-2
+ c.vs+=c.dir*clamp(target-v,-10*STEP,3*STEP)
+ const line=c.lane+.28*Math.sin(c.id*4.27+c.s*.022)
+ c.vx=approach(c.vx,(line-c.x)*2,5)
+ c.spin*=.94
+}
+function wall(c){
+ if(Math.abs(c.x)<17.5)return
+ const b=box(c),n={x:Math.sign(c.x),s:0}
+ const depth=b.x*n.x+radius(b,n)-20.52
+ if(depth<=0)return
+ const p={x:20.52*n.x,s:support(b,n,{x:0,s:1},-Infinity,Infinity)}
+ return resolve(c,null,{p,n,depth})
+}
+export function createRun(start=3280,seed=702){
+ const car=vehicle(start,11.25)
+ const sim={car,cars:[car],boost:1,peak:0,hits:0,time:0,events:[],moving:false,lock:false}
+ let id=1,lag=0
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ function spawn(s,lane){
+  const dir=Math.sign(lane),type=1+Math.floor(rand()*3)
+  const c=vehicle(s,lane,type,dir===1?0:Math.PI)
+  c.id=id++;c.paint=Math.floor(rand()*7)
+  c.dir=dir;c.cruise=13+(20-Math.abs(lane))*.46+rand()*6
+  c.lane=lane;c.vs=dir*c.cruise
+  sim.cars.push(c)
+ }
+ const lanes=[-18.65,-14.95,-11.25,-7.55,-3.85,3.85,7.55,11.25,14.95]
+ for(const x of lanes){
+  for(let s=start+(x===11.25?154:14+rand()*91);s<start+470;s+=105+rand()*114)spawn(s,x)
+  for(let s=start-56-rand()*76;s>start-175;s-=110+rand()*75)spawn(s,x)
+ }
+ function stream(){
+  sim.cars=sim.cars.filter(c=>c===car||c.s>car.s-180&&c.s<car.s+540)
+  for(const lane of lanes){
+   let first=Infinity,last=-Infinity
+   for(const c of sim.cars)if(c.lane===lane){
+    first=Math.min(first,c.s);last=Math.max(last,c.s)
+   }
+   if(last<car.s+295)spawn(car.s+390+rand()*98,lane)
+   if(first>car.s-70)spawn(car.s-146-rand()*28,lane)
+  }
+ }
+ function record(e,a,b){
+  if(!e||e.delta<1.6)return
+  const user=a===car||b===car
+  if(user)sim.hits++
+  if(user||Math.abs(car.s-e.p.s)<75)sim.events.push({...e,user,wall:!b,time:sim.time})
+ }
+ function step(input){
+  sim.time+=STEP
+  const {cars}=sim
+  if(sim.boost>.28)sim.lock=false
+  car.boosting=!!input.boost&&!input.brake&&!sim.lock&&!car.skid
+  sim.boost=clamp(sim.boost+STEP*(car.boosting?-.19:.088),0,1)
+  if(!sim.boost)sim.lock=true
+  if(!car.skid)drive(car,input)
+  cars.sort((a,b)=>a.s-b.s)
+  for(let i=0;i<cars.length;i++){
+   const c=cars[i]
+   if(c!==car&&!c.skid){
+    let leader
+    for(let k=i+c.dir;cars[k]&&Math.abs(cars[k].s-c.s)<70;k+=c.dir){
+     const v=cars[k]
+     if(Math.abs(v.x-c.x)<2.05){leader=v;break}
+    }
+    traffic(c,leader)
+   }
+   advance(c)
+   record(wall(c),c)
+  }
+  for(let i=0;i<cars.length;i++){
+   const a=cars[i]
+   for(let k=i+1;k<cars.length;k++){
+    const b=cars[k]
+    if(b.s-a.s>10)break
+    const hit=contact(a,b)
+    if(hit)record(resolve(a,b,hit),a,b)
+   }
+  }
+  sim.peak=Math.max(sim.peak,mph(car.vs))
+ }
+ sim.tick=(dt,input)=>{
+  if(input.gas||input.brake||input.boost)sim.moving=true
+  if(!sim.moving)return
+  lag+=Math.min(.35,dt)
+  while(lag>=STEP){step(input);lag-=STEP}
+  stream()
+ }
+ sim.repair=()=>{
+  // Keep wrecks in the world and find space in the empty outer lane.
+  let s=car.s
+  while(sim.cars.some(c=>c!==car&&Math.abs(c.s-s)<10&&c.x>15.2))s+=10
+  Object.assign(car,vehicle(s,18.65),{boosting:false})
+  sim.boost=1;sim.moving=false;sim.lock=false;sim.events.length=0
+ }
+ return sim
+}
