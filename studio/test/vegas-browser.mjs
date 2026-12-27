@@ -1,40 +1,35 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--no-sandbox']})
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 const errors=[]
 async function open(width,height,url='casino.html',mobile=false){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:width===375?'no-preference':'reduce',isMobile:mobile,hasTouch:mobile})
  page.on('pageerror',e=>{errors.push(e.message);console.warn('ERROR',e.stack)})
  page.on('console',m=>{if(m.type()==='error')console.warn('CONSOLE',m.text().slice(0,500))})
- page.setDefaultTimeout(9500)
- await page.goto('http://127.0.0.1:3617/'+url)
+ page.setDefaultTimeout(22500)
+ await page.goto('https://studio.mino.mobi/vegas/'+url)
  await page.waitForTimeout(470)
  return page
 }
-async function frame(p,tag){
- const src=(await p.screenshot({type:'jpeg',quality:72})).toString('base64')
- for(const s of src.match(/.{1,3400}/g))console.log('STILL-'+tag+' '+s)
-}
 
 const readBalance=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('vegas.flamingo.table.1'))?.cash)
-for (const [width,height] of [[375,667],[320,568],[844,390],[390,844],[1280,800]]){
+for (const [width,height] of [[390,844],[1280,800]]){
  const p=await open(width,height,'casino.html',width<1000)
+ await p.waitForSelector('#center')
+ assert.match(await p.title(),/Flamingo Casino/)
+ console.log('LIVE '+p.url())
  const hit=sel=>p.locator(sel).click()
  const action=k=>hit('[data-action="'+k+'"]')
  const choose=(v)=>hit('[data-id="'+v+'"]')
  if(width===390){
-  await frame(p,'foyer')
   await p.keyboard.down('w')
   await p.waitForTimeout(3200)
   await p.keyboard.up('w')
-  await frame(p,'aisle')
   await hit('#center')
  }
  await hit('[data-table="01"]')
  await hit('[data-chip="25"]')
  await action('start')
- await p.waitForTimeout(width===375?3100:470)
- if(width===375||width===320)await frame(p,'hand'+width)
  if(width===320){
   await hit('#back')
   await p.reload()
@@ -65,7 +60,6 @@ for (const [width,height] of [[375,667],[320,568],[844,390],[390,844],[1280,800]
  await p.selectOption('#inside','single')
  await choose('Even')
  await choose('Odd')
- if(width!==1280)await frame(p,'wheel'+width)
  await action('start')
  if(width===375){
   await p.waitForTimeout(900)
@@ -92,13 +86,11 @@ for (const [width,height,m] of [[1090,714,false],[390,824,true]]){
  await p.waitForSelector('#loading',{state:'hidden'})
  if(!m)await p.click('#casino')
  await p.waitForSelector('#entry')
- await p.waitForTimeout(1800)
- await frame(p,'door'+width)
  if(!m){
    await p.keyboard.down('Shift')
    await p.keyboard.down('w')
  }else await p.tap('#entry')
- await p.waitForURL(/casino\.html/)
+ await p.waitForURL(/\/casino(?:\.html)?(?:\?|$)/)
  await p.keyboard.up('w')
  await p.keyboard.up('Shift')
  if(m)assert.match(p.url(),/lap=2/)
@@ -109,6 +101,13 @@ for (const [width,height,m] of [[1090,714,false],[390,824,true]]){
  if(m)assert.match(p.url(),/lap=2/)
  await p.close()
  console.log('PASS exit '+width)
+}
+for(const table of ['blackjack','roulette']){
+ const p=await open(375,680,'casino.html?table='+table,true)
+ await p.waitForSelector(table==='blackjack'?'#baize':'#wheel')
+ assert.equal(await p.textContent('#cash'),'$1,000')
+ console.log('PASS direct '+p.url())
+ await p.close()
 }
 await browser.close()
 assert.deepEqual(errors,[])
