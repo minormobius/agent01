@@ -37,6 +37,10 @@
      <button data-site="1" aria-pressed="true">Four rings</button>
      <button data-site="2" aria-pressed="false">Partial fifth</button>
     </div>
+    <div class="modes" role="group" aria-label="Choose the projection sign">
+     <button id="ordered" aria-pressed="true">Ordered fit</button>
+     <button id="reversed" aria-pressed="false">Local reversal</button>
+    </div>
     <p id="explain"></p>
    </div>
   </section>
@@ -62,26 +66,27 @@
    <p>Try three rings and tap Grow. A single block of 29 triangles repeats with a turn of about 124° and a rise of one fifth of an edge. Three steps bring the folds back toward the same side, higher up. Run the motion backwards to extend the other end.</p>
    <p>At four rings the block has 76 triangles. The rise drops to 7/500 of an edge, so many layers look like one. Drag to look along the folds. The model shows a finite window at true scale, with rounded coordinates. Stars count complete seven-triangle fans per step in the repeating geometry.</p>
    <p>Each block spans a bounded range of heights. Beyond 191 steps the ranges for the four-ring fit are disjoint. For every closer pair, the checker verifies that the two triangles meet only where they should. The computer-assisted proof awaits independent review.</p>
-   <a class="paper" href="https://github.com/minormobius/agent01/blob/a1923c0a18b600ea4e7473caa3c225c34c37c9dd/seven/lab/forever/screw/README.md">Read the proof and run the checker ↗</a>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/638dc52e4da84c13031b36ffaa0d5eeda913ce65/seven/lab/forever/screw/README.md">Read the proof and run the checker ↗</a>
   </div>
   <div>
    <p class="eyebrow">The next ring</p>
    <h2>Nineteen stars to go</h2>
    <p>The fourth ring has 34 repeating vertex types. To add a fifth ring, each needs seven triangles around it. The partial fifth fit completes 15 types at every step, adding 61 faces. Toggle the ring slider between four and five to see where the new triangles sit.</p>
    <p>These are three different fits. The partial fifth moves the inner rings and uses a rise of 1/500. Its checker covers 24,108,712 triangle pairs up to symmetry.</p>
-   <p>For the fifteenth star, we changed how the search orders points on the rim. Imagine drawing spirals instead of straight rays from the axis. The rim can follow the curve as it grows. Dropping the ordering rule entirely gave all 34 stars, but one edge <a href="https://github.com/minormobius/agent01/blob/a1923c0a18b600ea4e7473caa3c225c34c37c9dd/seven/lab/forever/screw/crossing.py">pierced another face</a>.</p>
+   <p>For the fifteenth star, we changed how the search orders points on the rim. Imagine drawing spirals instead of straight rays from the axis. The rim can follow the curve as it grows. Dropping the ordering rule entirely gave all 34 stars, but one edge <a href="https://github.com/minormobius/agent01/blob/638dc52e4da84c13031b36ffaa0d5eeda913ce65/seven/lab/forever/screw/crossing.py">pierced another face</a>.</p>
    <p>Both ends escape every bounded region, unlike the <a href="pleat.html">earlier two-ring pleat</a>. The sides stay open. If wider fits forced the rise toward zero, spine vertices three steps apart would converge to the same point. A construction of the whole plane must keep distinct points apart.</p>
-   <a class="paper" href="https://github.com/minormobius/agent01/blob/a1923c0a18b600ea4e7473caa3c225c34c37c9dd/seven/lab/forever/screw/grow.py">See the fifth-ring search ↗</a>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/638dc52e4da84c13031b36ffaa0d5eeda913ce65/seven/lab/forever/screw/grow.py">See the fifth-ring search ↗</a>
   </div>
  </section>
  <section id="limit" class="notes">
   <div>
    <p class="eyebrow">A limit on the method</p>
    <h2>Why the folds must turn back</h2>
-   <p>Imagine looking down the axis and undoing the slow twist. All three fits show the same side of every outer triangle in this view. The rim also winds once, in order. These two rules help us avoid crossings, but they force the rise to shrink as the strip widens.</p>
+   <p>Imagine looking down the axis and undoing the slow twist. All three ordered fits show the same side of every outer triangle in this view. The rim also winds once, in order. These two rules help us avoid crossings, but they force the rise to shrink as the strip widens.</p>
    <p>Each triangle takes up a minimum amount of projected area. The number of triangles grows exponentially. The area inside an ordered rim grows at most as the square of the width. At the current four-ring rise this rules out 11 full rings. At the partial-fifth rise it rules out 14.</p>
    <p>Even without rim order, a full sheet repeating this motion would have to show both sides arbitrarily far from the spine if every bounded region meets only finitely many triangles. The general problem remains open.</p>
-   <a class="paper" href="https://github.com/minormobius/agent01/blob/a1923c0a18b600ea4e7473caa3c225c34c37c9dd/seven/lab/forever/screw/obstruction.md">Read the area bound and the infinite case ↗</a>
+   <p>Try <strong>Local reversal</strong>. Two vertices move per step. At three rings an entire face turns back in the projection. At four rings and in the partial fifth, only a small corner does. Pink marks the whole affected triangle. The <a href="https://github.com/minormobius/agent01/blob/638dc52e4da84c13031b36ffaa0d5eeda913ce65/seven/lab/forever/screw/reverse.py">checker</a> verifies the alternate shapes separately. A continuous motion between them is untested.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/638dc52e4da84c13031b36ffaa0d5eeda913ce65/seven/lab/forever/screw/obstruction.md">Read the area bound and the infinite case ↗</a>
   </div>
   <div class="panel">
    <h2>How small must the rise be?</h2>
