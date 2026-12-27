@@ -435,12 +435,25 @@ for(let k=0;k<9;k++){
 }
 console.log('21 patches, three conflicts, 368 stars and 2,206 faces checked on nine paths.')
 
-import {near326,far326,sites326,read326} from '../explore/r326.js'
+import {near326,far326,sites326,read326,corridor326} from '../explore/r326.js'
 const extra=JSON.parse(read('r326.json'))
 const replaced326=new Set([...near326,...far326]),prior=extra.ids.map(v=>mix.ids.indexOf(v))
 assert.deepEqual(extra.ids.filter((v,i)=>prior[i]<0),[1403])
 assert.deepEqual(chooseSheet(catalogue,fullMix,extra,twins),extra)
 assert.equal(sites326(extra,'gaps').length,16)
+const route326=sites326(extra,'route')
+assert.equal(route326.length,12)
+assert.deepEqual([route326[0],route326[5],route326[11]].map(i=>extra.ids[i]),[326,0,764])
+const strip326=corridor326({T:extra.T,stable:extra.ids},route326)
+for(const [i,v] of route326.slice(1).entries()){
+ assert.equal(strip326.T.filter(t=>t.includes(v)&&t.includes(route326[i])).length,2)
+}
+let ball326=new Set([route326[0]])
+for(let i=0;i<11;i++){
+ assert.ok(!ball326.has(route326[11]))
+ ball326=new Set(extra.T.filter(t=>t.some(v=>ball326.has(v))).flat())
+}
+assert.ok(ball326.has(route326[11]))
 assert.equal(extra.T.filter(t=>t.includes(extra.ids.indexOf(326))).length,7)
 for(let k=0;k<9;k++){
  const src=patternScene(patterns,k),before=regrow(src,rim,mix)
