@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Width bounds and a necessary reversal for proper infinite growth](obstruction.md) ·
 [Rotate the strips](https://proofs.mino.mobi/seven/explore/screw.html) ·
 [Previous bounded two-ring pleat](../two-ended/README.md)
 
@@ -202,8 +203,8 @@ The three oriented volumes of the line with successive face edges are
 strictly of one sign, so the point of intersection has three positive
 barycentric coordinates. This rules out that fit only.
 
-The rise in each record is a construction parameter. We have no optimal
-pitch bound. Successively wider strips at different rises alone would not
+The rise in each record is a construction parameter. The [width bounds](obstruction.md) apply under additional
+projection hypotheses. We have no optimal pitch bound. Successively wider strips at different rises alone would not
 give an infinite-width limit. For example, if h tends to zero, spine
 vertices three indices apart coalesce. An infinite construction needs
 control of separation on every previously built finite patch.
