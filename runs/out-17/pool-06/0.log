@@ -1,0 +1,28 @@
+$ python seven/lab/corner_pool.py 0.25 0.001 1 6 48 315 seven/lab/sheets/corner_box.rule corner12 none
+round 1: 132665 boxes in the list (91b23c6a4c4c729c), 2764 here; code e6fbd2f4229dd2c1 rule b038cac2cce5e51a
+20898 angles, 20898 rectangles, 1754 corners (105 relations, 9709 folds known to 1e-3), 0 bad
+GEOMETRY OK
+1018000 ranges, 11869536 points: 0 bad; least room of the direct bound 1.01e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+SOUND 660 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 351 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.175 0.505 0.756 1.293
+SOUND 20 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 33 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.020 0.080 0.089 0.104
+  slice 20, 196 of 2764, finished 195, visits 40707, open 0, 122s
+  slice 20, 416 of 2764, finished 414, visits 78493, open 0, 242s
+  slice 20, 606 of 2764, finished 602, visits 108248, open 0, 373s
+  slice 20, 869 of 2764, finished 862, visits 148621, open 0, 501s
+  slice 20, 1151 of 2764, finished 1142, visits 186921, open 0, 623s
+  slice 20, 1347 of 2764, finished 1337, visits 227625, open 0, 751s
+  slice 20, 1619 of 2764, finished 1606, visits 266688, open 0, 888s
+  slice 20, 1878 of 2764, finished 1863, visits 307893, open 0, 1009s
+  slice 20, 2101 of 2764, finished 2084, visits 343113, open 0, 1129s
+  slice 20, 2360 of 2764, finished 2341, visits 384347, open 0, 1251s
+  slice 20, 2687 of 2764, finished 2666, visits 423303, open 0, 1373s
+  slice 40, 3 of 23, finished 2743, visits 450857, open 0, 1508s
+  slice 40, 9 of 23, finished 2748, visits 472208, open 0, 1632s
+  slice 40, 13 of 23, finished 2750, visits 483941, open 0, 1754s
+  slice 40, 20 of 23, finished 2755, visits 518357, open 0, 1877s
+  slice 80, 2 of 7, finished 2758, visits 529660, open 0, 2038s
+  slice 80, 6 of 7, finished 2762, visits 554080, open 0, 2208s
+  slice 160, 1 of 2, finished 2762, visits 568185, open 0, 2448s
+  slice 320, 1 of 1, finished 2763, visits 587720, open 0, 2856s
+WORK in 2764 finished 2764 left 0 open 0 visits 590722 deepest 96, 2918s

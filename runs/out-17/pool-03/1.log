@@ -1,0 +1,54 @@
+$ python seven/lab/corner_pool.py 0.25 0.001 1 15 48 315 seven/lab/sheets/corner_box.rule corner12 none
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+round 1: 132665 boxes in the list (91b23c6a4c4c729c), 2764 here; code e6fbd2f4229dd2c1 rule b038cac2cce5e51a
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+18201 angles, 18201 rectangles, 1511 corners (90 relations, 8196 folds known to 1e-3), 0 bad
+GEOMETRY OK
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+1146000 ranges, 13362433 points: 0 bad; least room of the direct bound 1.02e-11; on narrow ranges it is 0.0086 better than the tables
+COSTS OK
+SOUND 660 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 369 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.157 0.456 0.688 1.204
+SOUND 20 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 24 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.014 0.031 0.037 0.050
+  slice 20, 197 of 2764, finished 194, visits 24822, open 0, 120s
+  slice 20, 424 of 2764, finished 418, visits 57425, open 0, 245s
+  slice 20, 577 of 2764, finished 570, visits 86848, open 0, 367s
+  slice 20, 769 of 2764, finished 759, visits 114982, open 0, 495s
+  slice 20, 982 of 2764, finished 971, visits 145262, open 0, 617s
+  slice 20, 1177 of 2764, finished 1162, visits 172279, open 0, 754s
+  slice 20, 1403 of 2764, finished 1385, visits 202596, open 0, 874s
+  slice 20, 1505 of 2764, finished 1483, visits 229828, open 0, 1008s
+  slice 20, 1625 of 2764, finished 1602, visits 257842, open 0, 1129s
+  slice 20, 1783 of 2764, finished 1758, visits 295590, open 0, 1263s
+  slice 20, 2017 of 2764, finished 1988, visits 322143, open 0, 1383s
+  slice 20, 2279 of 2764, finished 2247, visits 353319, open 0, 1510s
+  slice 20, 2419 of 2764, finished 2385, visits 384042, open 0, 1633s
+  slice 20, 2569 of 2764, finished 2533, visits 410715, open 0, 1754s
+  slice 20, 2697 of 2764, finished 2659, visits 437846, open 0, 1875s
+  slice 40, 3 of 41, finished 2725, visits 461922, open 0, 2035s
+  slice 40, 7 of 41, finished 2726, visits 485516, open 0, 2166s
+  slice 40, 15 of 41, finished 2732, visits 509676, open 0, 2305s
+  slice 40, 23 of 41, finished 2738, visits 534015, open 0, 2440s
+  slice 40, 29 of 41, finished 2741, visits 571107, open 0, 2599s
+  slice 40, 32 of 41, finished 2741, visits 594317, open 0, 2719s
+  slice 40, 40 of 41, finished 2748, visits 607147, open 0, 2847s
+  slice 80, 2 of 15, finished 2750, visits 648541, open 0, 3034s
+  slice 80, 6 of 15, finished 2753, visits 653842, open 0, 3157s
+  slice 80, 9 of 15, finished 2755, visits 693770, open 0, 3291s
+  slice 80, 11 of 15, finished 2755, visits 717587, open 0, 3451s
+  slice 80, 14 of 15, finished 2757, visits 742752, open 0, 3595s
+  slice 160, 2 of 6, finished 2760, visits 759189, open 0, 3772s
+  slice 160, 4 of 6, finished 2761, visits 807990, open 0, 3941s
+  slice 160, 6 of 6, finished 2762, visits 844031, open 0, 4198s
+  slice 320, 1 of 2, finished 2762, visits 931812, open 0, 4518s
+  slice 320, 2 of 2, finished 2762, visits 1007808, open 0, 4838s
+  slice 640, 1 of 2, finished 2762, visits 1179987, open 0, 5478s
+  slice 640, 2 of 2, finished 2762, visits 1334622, open 0, 6118s
+  slice 1280, 1 of 2, finished 2762, visits 1675264, open 0, 7398s
+  slice 1280, 2 of 2, finished 2762, visits 2134476, open 0, 8678s
+  slice 2560, 1 of 2, finished 2762, visits 3126741, open 0, 11238s
+  slice 2560, 2 of 2, finished 2762, visits 3686892, open 0, 13798s
+  slice 5120, 1 of 2, finished 2762, visits 5250775, open 0, 18900s
+WORK in 2764 finished 2762 left 79 open 0 visits 5250775 deepest 115, 18900s
