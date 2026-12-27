@@ -1,3 +1,4 @@
+import {threshold} from './hotel.js'
 import {Vector3,Raycaster} from './three.js'
 import {init} from './renderer.js'
 import {point,length as L,wrap} from './ribbon.js'
@@ -20,6 +21,7 @@ function sliders(){
  const s=wrap(state.s,L),lap=state.s>=L?2:1
  const key=selected&&Math.abs(s-selectedS)<25?selected:
   Object.keys(spots).reduce((a,b)=>Math.abs(s-data.landmarks[a][1])<Math.abs(s-data.landmarks[b][1])?a:b)
+ $('entry').hidden=Math.abs(s-threshold)>38||state.eye>12||playing
  const name=spots[key][0]
  if($('place').textContent!==name)$('place').innerHTML=icon('pin')+name
  $('distance').textContent=(s/1000).toFixed(2)+' / 7.89 km'
@@ -111,7 +113,16 @@ function reset(){
  Object.assign(state,state.street?street:orbit)
  selected='';play(false)
 }
+let entering=false
+function enterHotel(){
+ if(entering)return
+ entering=true
+ location.href='casino.html'+(state.s>=L?'?lap=2':'')
+}
+window.addEventListener('pageshow',()=>{entering=false;keys.clear();stick=[0,0]})
 function controls(){
+ $('casino').onclick=()=>visit('flamingo')
+ $('entry').onclick=enterHotel
  $('clean').onclick=()=>{
   const clean=document.body.classList.toggle('cinema')
   $('clean').innerHTML=icon(clean?'eye':'eyeOff')
@@ -226,6 +237,7 @@ function update(dt){
   const a=state.yaw
   state.s=wrap(state.s+dt*(ds*Math.cos(a)-dx*Math.sin(a)+(playing?45*speed:0)),2*L)
   state.x=clamp(state.x+dt*(ds*Math.sin(a)+dx*Math.cos(a)),-23,23)
+  if(!playing&&(ds||dx)&&state.x>=21.9&&state.eye<4&&Math.abs(wrap(state.s)-threshold)<3.4)enterHotel()
  }else if(!pointers.size){
   state.az+=dt*(spin+right+(playing?.125:0))
   state.el=clamp(state.el+dt*forward,-1.56,1.56)
@@ -259,7 +271,7 @@ function animate(){
 }
 function fallback(){
  $('loading').classList.add('error')
- $('loading').innerHTML='<p>This view needs WebGL 2. Try enabling hardware acceleration, then reload.</p><button>Reload</button>'
+ $('loading').innerHTML='<p>This view needs WebGL 2. Try enabling hardware acceleration, then reload.</p><button>Reload</button><a href="casino.html">Casino floor</a>'
  $('loading').querySelector('button').onclick=()=>location.reload()
  canvas.style.background='center / contain no-repeat url(assets/cover.jpg)'
 }

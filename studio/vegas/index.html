@@ -20,12 +20,14 @@
 <header>
  <h1><img width="230" height="117" src="assets/logo.svg" alt="Vegas"><span>Möbius Strip</span></h1>
  <nav aria-label="Display">
+  <button class="glass" id="casino" title="Visit the Flamingo casino"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6.6"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2.2 2.2M17 17l2 2M5 19l2-2m10-10 2-2"/><path d="m12 8 3 4-3 4-3-4z" fill="currentColor" stroke="none"/></svg> Casino</button>
   <button class="glass circle" id="clean" data-icon="eyeOff" aria-label="Hide controls"></button>
   <button class="glass circle" id="light" data-icon="sun" aria-label="Switch to dusk"></button>
   <button class="glass circle" id="full" data-icon="full" aria-label="Enter fullscreen"></button>
   <button class="glass circle" id="info" data-icon="info" aria-label="Guide and data sources"></button>
  </nav>
 </header>
+<button hidden id="entry" class="street">Enter Flamingo <span data-icon="right"></span></button>
 <div id="walkbar" class="street glass">
  <div class="line"><button id="place" data-icon="pin"></button><span id="distance"></span></div>
  <input id="route" type="range" min="0" max="15779" aria-label="Travel along both laps of the Strip">
@@ -67,6 +69,8 @@
  <section>
  <h3>One surface, two laps</h3>
  <p>The boulevard twists 180° over 7.89 km, from just south of the Welcome sign to just north of the STRAT. Walk under the tower and the sign comes back into view, upside down relative to where you started. The city repeats on the other side. After 15.78 km even your camera is back upright.</p>
+ <h3>The Flamingo</h3>
+ <p>Choose Casino or find the Flamingo in Landmarks. Walk up the carpet or tap Enter Flamingo, then take a seat at blackjack or roulette. The interior is an imagined gaming floor. You start with $1,000 in play chips.</p>
  <h3>Getting around</h3>
  <p>Drag to spin or look around. Pinch or scroll to zoom in orbit and change height on foot. Choose a landmark or double-click the model to drop into the city. Drag the distance slider to follow the twist, or tap Other lap to see the same spot from the opposite side.</p>
  <p>Use the thumbstick, arrow keys or WASD to move. Hold Shift to go faster. Space starts and stops auto-spin or cruise. Press H to hide the controls or R to reset the view. Escape returns to orbit.</p>

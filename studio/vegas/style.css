@@ -180,3 +180,12 @@ h1 span{white-space:nowrap}
  .bar{padding:4px}
  .bar button,#landmarks{font-size:12px;gap:5px;padding:0 10px;height:34px}
 }
+
+#casino{padding:0 17px;border-radius:28px;border-color:#ff91bd70;color:#ffb0d1;font-weight:620}
+#entry{position:fixed;top:62%;left:50%;translate:-50% 0;padding:0 19px;background:#ffd2df;color:#36072b;border-radius:40px;box-shadow:0 0 35px #ff256066;font-weight:700;white-space:nowrap;z-index:2}
+#entry:hover{background:#fff}
+.cinema #entry,.walking:has(#entry:not([hidden])) #casino{display:none}
+@media(max-width:1170px){.walking #casino{display:none}}
+@media(max-width:680px){#casino{position:fixed;left:calc(var(--pad) + 49px);bottom:calc(var(--bottom) + 111px)}}
+@media(max-height:620px) and (max-width:680px){#casino{left:var(--pad);bottom:calc(var(--bottom) + 54px)}}
+@media(max-height:620px){#entry{top:58%}}
