@@ -1,0 +1,14 @@
+[hidden]{display:none!important}
+.panel h2{font:normal 1.6rem/1.1 Georgia,serif;letter-spacing:-.035em}
+#physical{border:1px solid var(--sea);color:var(--sea);border-radius:8px;font-size:.85rem;padding:10px;min-width:97px}
+.panel label{display:flex;justify-content:space-between;margin-top:16px;font-size:.9rem;font-weight:600}
+.panel output{color:var(--sea)}
+.panel input{display:block;width:100%;height:36px;margin:2px 0 5px;accent-color:var(--sea)}
+.panel .modes{margin:12px 0 20px}
+#disk p{font-size:.94rem;color:var(--mute);padding:12px 0}
+.notes{margin-top:34px}
+.notes a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+.numbers{margin-bottom:14px}
+.overlay,.hint{background:#102a39b0;padding:4px 8px;border-radius:6px}
+.modes button{min-height:42px}
+@media(max-width:735px){.panel label{margin-top:9px}.panel .modes{margin:8px 0 14px}.panel h2{font-size:1.36rem}.notes{margin-top:25px}}

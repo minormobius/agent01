@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>The infinite pleat · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+ <link rel="stylesheet" href="pleat.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#argument">The argument ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Construction &nbsp; / &nbsp; Three dimensions</p><h1>The infinite pleat</h1></div>
+  <p class="deck">Two complete rings around every vertex on an endless spine. The side boundaries are still open. The proof is awaiting independent review.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Interactive geometry">
+   <div class="instrument">
+    <canvas id="mesh" tabindex="0" aria-label="Drag to rotate. Use arrow keys to turn and plus or minus to zoom."></canvas>
+    <div id="notice" role="status">Drawing the strip…</div>
+    <div class="overlay" id="scope"></div>
+    <p class="hint">Drag to turn</p>
+    <div class="ops">
+     <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset</button>
+    </div>
+   </div>
+   <div class="bar">
+    <div class="modes" role="group" aria-label="Choose a construction">
+     <button data-site="0" aria-pressed="true">Pleat</button>
+     <button data-site="1" aria-pressed="false">638182</button>
+     <button data-site="2" aria-pressed="false">642432</button>
+    </div>
+    <p id="explain"></p>
+   </div>
+  </section>
+  <section class="panel" aria-label="Controls">
+   <div id="pleat">
+    <div class="pass"><h2>Open the stack</h2><button id="physical">True scale</button></div>
+    <label for="spacing">Display spacing <output id="sep"></output></label>
+    <input type="range" id="spacing" min="0" max="200" value="162">
+    <label for="copies">Groups of three <output id="turns"></output></label>
+    <input type="range" id="copies" min="0" max="5" value="2">
+    <div class="modes" role="group" aria-label="Rings displayed">
+     <button data-width="0" aria-pressed="false">Spine</button>
+     <button data-width="1" aria-pressed="false">One ring</button>
+     <button data-width="2" aria-pressed="true">Two rings</button>
+    </div>
+   </div>
+   <div id="disk" hidden>
+    <h2 id="center"></h2>
+    <p>Compare the original sheet with the two repairs made together.</p>
+    <div class="modes" role="group" aria-label="Compare the repair">
+     <button data-change="0" aria-pressed="false">Before</button>
+     <button data-change="1" aria-pressed="true">After</button>
+    </div>
+   </div>
+   <div class="numbers">
+    <div>Faces in view<strong id="count"></strong></div>
+    <div><span id="metric"></span><strong id="value"></strong></div>
+   </div>
+   <p id="detail" class="strip" aria-live="polite"></p>
+  </section>
+ </div>
+ <section class="notes" id="argument">
+  <div>
+   <p class="eyebrow">Length</p>
+   <h2>How can the strip go on forever?</h2>
+   <p>Each spine triangle folds almost flat against the last. Every third step, a vertex returns near the same spot, slightly higher. The steps shrink toward both ends in proportion to 1 / (M + |i|)². Their total stays finite.</p>
+   <p>At the true scale of this sample, the layers are closer together than a pixel. The spacing slider separates groups for inspection. Orange marks the spine, turquoise the first ring and pale blue the second.</p>
+   <p>The proof compares every pair of layers, however far apart. It also checks that neither end accumulates on the strip itself. The model shows a finite section with up to 33 spine triangles.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/abac06a510cbd56e312308fb62e3d51cc43b6856/seven/lab/forever/two-ended/README.md">Read the infinite strip proof ↗</a>
+  </div>
+  <div>
+   <p class="eyebrow">Width</p>
+   <h2>What would a third ring take?</h2>
+   <p>Each side still has unfinished stars. The next challenge is to complete another band along the entire pleat while keeping the layers apart. The question for the whole plane remains open.</p>
+   <p>The numbered views show a separate experiment on the <a href="reach.html">million-triangle sheet</a>. We moved eleven vertices and added eleven faces to complete third rings at two sites. This raised the count of three-ring centers from 244 to 246. The biggest complete disk still has seven rings.</p>
+   <p>The two constructions are independent. The numbered views show local neighborhoods, with positions rounded for display.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/238b1aaf6bdb35681927ed5e1ba02f1edc87c597/seven/lab/reach/depth/README.md">Check the two repairs ↗</a>
+  </div>
+ </section>
+</main>
+<script type="module" src="pleat.js"></script>
+</body></html>
