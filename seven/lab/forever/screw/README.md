@@ -223,3 +223,30 @@ rebuilds the exact choices and checks all pairs before writing a new
 file. A failed search is inconclusive. Replay a saved result with
 `python3 -S check.py trial.json`. The optional [viewer exporter](view.py)
 uses rounded positions solely for display.
+
+## Local reversals are possible
+
+Run `python3 -S reverse.py` for three more exact embeddings obtained by
+replacing one guide in each record. The [necessary reversal](obstruction.md)
+concerns the orientation of the projection U. This sign can actually
+change on these strips. Each replacement moves two vertex types at every
+step, leaving the rise, topology and all completed stars unchanged.
+
+| Fit | Types moved | Face number (from zero) | Fraction of that face where J < 0 |
+| --- | --- | ---: | ---: |
+| Three rings | 19, 20 | 28 | 100% |
+| Four rings | 53, 54 | 75 | 0.0912417% to 0.0912418% |
+| Four and partial fifth | 87, 88 | 118 | 0.0033481% to 0.0033482% |
+
+The [checker](reverse.py) replays the entire embedding test on each
+replacement. It also encloses the three Jacobian signs on every noncentral
+face, using the oriented cross product in place of the unit normal.
+The common positive scaling cancels in area ratios. All other noncentral
+faces have strictly positive sign throughout. With one negative corner
+of value −b and two positive corners of values a,c, the negative region
+is a triangle with area fraction b²/((a+b)(c+b)) by affine interpolation.
+The fractions refer to area on the unit triangle before projection.
+
+These are separate poses. We have no certified continuous motion between
+them and no rule yet for repeating these reversals in successively deeper
+bands. They give starting points for testing that approach.

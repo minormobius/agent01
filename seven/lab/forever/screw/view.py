@@ -2,13 +2,21 @@
 
 import json
 
-from check import G, here, realize
+from check import G, Q, here, realize
+from reverse import reversed_fit
 
 
 def sample(name):
     data = json.loads((here / name).read_text())
     points, levels, block, _, _ = realize(data)
+    (new, _, _, _, _), face, ratio = reversed_fit(name)
+    delta = {
+        t: [a.grid() / G for a in p]
+        for t, p in enumerate(new)
+        if any(a.grid() != b.grid() for a, b in zip(p, points[t]))
+    }
     return {
+        "reversed": {"changed": delta, "face": face, "fraction": ratio.lo / Q},
         "rise": data["rise"],
         "complete": data["rings"],
         "extra": data.get("extra", []),
