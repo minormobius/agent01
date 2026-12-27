@@ -1,0 +1,3 @@
+# Pass 10 (tune, Modulo, 12-01). Run from this folder: sh run.sh  (WAV not kept)
+# song.py writes song.json, copied to www/handmade/pieces/two-tunings-pass10.json. Expect sha256 124bcc10…
+python3 -I song.py && node ../../../../../engines/instruments/render.mjs song.json --out /tmp/song.wav --mono >/dev/null && sha256sum /tmp/song.wav && rm -f /tmp/song.wav
