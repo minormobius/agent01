@@ -822,7 +822,7 @@ for(const [root,tip] of [[566,1494],[567,1496]]){
 }
 console.log('Three separate 384-star fits. Both branches blocked at each gap.')
 
-import {accordion} from '../explore/accordion.js'
+import {accordion,crossingExample} from '../explore/accordion.js'
 for(let path=0;path<9;path++){
  const fit=regrow(patternScene(patterns,path),rim,lastFit)
  for(const time of [0,23,40,66,80,100,120]){
@@ -845,6 +845,16 @@ for(let path=0;path<9;path++){
       assert.equal(v.bound,t/6250)
      }
     }
+   }
+  }
+  for(const right of [false,true])for(const turn of [3,5.5,9,11]){
+   const {x,face,edge,t,weights}=crossingExample(lastFit,original,right,turn)
+   unitFaces(x,[[1494,1493,2421],[1494,2421,3922],[1494,3922,3923],[1494,3923,2422],[1494,2422,921]])
+   assert.ok(t>0 && t<1 && Math.min(...weights)>0)
+   for(let i=0;i<3;i++){
+    const p=(1-t)*x[edge[0]][i]+t*x[edge[1]][i]
+    const q=face.reduce((s,v,j)=>s+weights[j]*x[v][i],0)
+    assert.ok(Math.abs(p-q)<1e-10)
    }
   }
   const u=accordion(lastFit,original,566,1/16,1494)

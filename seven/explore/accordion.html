@@ -11,7 +11,7 @@
 <body>
 <header><nav class="wrap" aria-label="Seven around">
  <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
- <a href="./#library">All explorers</a><a class="read" href="./#frontier">384 stars</a>
+ <a href="./#library">All explorers</a><a class="read" href="#neighbors">The crossing ↓</a>
 </nav></header>
 <main class="wrap">
  <div class="intro">
@@ -67,17 +67,53 @@
    </div>
   </section>
  </div>
- <section class="result">
+ <section class="result" id="neighbors">
+  <p class="eyebrow">New result &nbsp; / &nbsp; Ring seven</p>
+  <h2>Two neighbors that cannot close together</h2>
+  <p>At 1/16 opening or tighter, R1494 and R921 can each grow a full star. No placement completes both on this sheet. The obstruction holds along all nine paths, from the original opening down to every positive tightening.</p>
+  <div class="example">
+   <div class="diagram">
+    <svg viewBox="0 0 320 235" role="img" aria-label="Face view of the triangle with the point where the joining edge passes through it">
+     <defs><pattern id="crossgrid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#a3c6da" opacity=".22"/></pattern></defs>
+     <rect width="320" height="235" fill="url(#crossgrid)"/>
+     <path d="M60 202 L260 202 L160 28.795 Z" fill="#2a757d" stroke="#89dacd" stroke-width="1.5"/>
+     <path d="M60 202 L210 115.4 M260 202 L110 115.4 M160 28.795 V202" fill="none" stroke="#acd9d9" stroke-dasharray="3 5" opacity=".45"/>
+     <g fill="#ecf7fb" text-anchor="middle" font-size="13" font-weight="600">
+      <text id="leftLabel" x="60" y="222"></text><text id="rightLabel" x="260" y="222"></text><text x="160" y="19">R1494</text>
+     </g>
+     <path id="leader" stroke="#ffbd76" stroke-width="1.5" fill="none"/>
+     <text x="17" y="112" font-size="13" font-weight="600" fill="#ffcd98">Piercing</text>
+     <circle id="piercing" r="5.2" stroke="white" stroke-width="1.7" fill="#fa772a"/>
+    </svg>
+    <div id="edgeLine"><span id="edgeM"></span><span class="edgeBar"><i id="slice"></i></span><span id="edgeN"></span></div>
+   </div>
+   <div class="try">
+    <h3>Follow the joining edge</h3>
+    <p>R3922 and R3923 are the last two vertices to join around R1494. Here their distance is exactly one. The orange dot marks where their edge passes through another triangle.</p>
+    <div class="seg" role="group" aria-label="Choose which side takes the small turn">
+     <button data-side="0" aria-pressed="true">R3922 first</button>
+     <button data-side="1" aria-pressed="false">R3923 first</button>
+    </div>
+    <div class="row"><label for="turn">Turn at <span id="turnLabel"></span></label><output id="turnValue" for="turn"></output></div>
+    <input type="range" id="turn" min="3" max="11" value="9" step="0.1">
+    <div id="where"></div>
+    <p id="sampleNote">Example at 1/16 opening. Uses the path and position selected above. The checker covers every choice of the new vertices.</p>
+   </div>
+  </div>
+  <p>Each end can turn through one of two arcs. When both ends use the same arc, the joining edge falls short. When they use different arcs, two faces intersect. The example shows one of those crossings.</p>
+  <a class="source" href="https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/lab/refit/fanlimit/NEIGHBORS.md">Read the obstruction proof and checker</a>
+ </section>
+ <section class="result context">
   <p class="eyebrow">Construction notes</p>
   <h2>How far can the sheet grow?</h2>
   <ol>
    <li><b>Close two folds.</b> At R534 and R566, three faces fold over each other like an accordion. The openings can shrink independently, as close to zero as we want. At zero, the faces coincide.</li>
    <li><b>Continue one corner.</b> Once R566 is at or below 1/16, either growth button completes a seven-triangle star using vertices in ring seven. Both choices work along all nine paths.</li>
-   <li><b>Check the neighbor.</b> The first two added faces at R1494 already block R921, even if R2422 is free. A joint search must revisit those faces or their support. Finding a choice that lets both neighbors grow is still open.</li>
+   <li><b>Change the support.</b> Only 40 old positions enter the obstruction, together with bounds on the two hinges. A joint construction must leave that neighborhood or change the hinge geometry.</li>
   </ol>
-  <p>The angle starts at R566 and turns around the edge from R1494 to R921 by the right-hand rule. Only part of the circle is shown. We still need to test which positions inside the band work for both stars.</p>
+  <p>The angle starts at R566 and turns around the edge from R1494 to R921 by the right-hand rule. Only part of the circle is shown. The band is necessary for R921. No point in it works for both stars here.</p>
   <p>These are local additions to the <a href="./#frontier">384-star sheet with R565 open</a>. They leave that gap in place. A repeatable construction would also need compatible neighbors and separation from every earlier layer.</p>
-  <a class="source" href="https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/lab/refit/fanlimit/ACCORDION.md">Read the proof and run the checker ↗</a>
+  <a class="source" href="https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/lab/refit/fanlimit/ACCORDION.md">Read the construction proof and checker</a>
  </section>
 </main>
 <script type="module" src="accordion-view.js"></script>

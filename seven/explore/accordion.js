@@ -58,3 +58,25 @@ export function accordion(sheet,frame,root,t,site=0){
  return {x,fold,back,join,extra,root,site,tip:[a,b,c,d],chords:[norm(sub(x[a],x[c])),norm(sub(x[b],x[d]))],
   bound:t*(site?1/6250:1/500)}
 }
+
+// A mixed pair of outer turns. Complete the middle unit triangle,
+// then intersect its far edge with the plane of the first face.
+export function crossingExample(sheet,frame,right,turn){
+ const {x}=accordion(sheet,frame,566,1/16,921)
+ const b=x[1494],a=x[1493],c=x[921],s=x[2422]
+ const p=rotate(b,a,x[566],32/5)
+ const [i,j,k]=right?[c,s,p]:[a,p,s]
+ const m=rotate(b,j,i,Math.tan(-turn*Math.PI/360))
+ const n=third(b,m,k,-1)
+ const axis=unit(sub(j,i)),up=unit(sub(b,mul(add(i,j),.5)))
+ const normal=unit(cross(axis,up))
+ const z=v=>dot(sub(v,i),normal)
+ const t=z(m)/(z(m)-z(n))
+ const point=add(m,mul(sub(n,m),t))
+ const offset=sub(point,i),h=dot(offset,up)*2/Math.sqrt(3)
+ const w=dot(offset,axis)-h/2
+ const face=right?[921,2422,1494]:[1493,2421,1494]
+ const edge=right?[3923,3922]:[3922,3923]
+ const y={...x,2421:p,[edge[0]]:m,[edge[1]]:n}
+ return {x:y,face,edge,t,weights:[1-h-w,w,h],heights:[Math.abs(z(m)),Math.abs(z(n))]}
+}
