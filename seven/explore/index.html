@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="six-tips" aria-pressed="true">Six tips · 379</button>
+  <button id="frontier" aria-pressed="true">Rim · 384</button>
+  <button id="six-tips" aria-pressed="false">Six tips · 379</button>
   <button id="four-tips" aria-pressed="false">Four tips · 377</button>
   <button id="double-pass" aria-pressed="false">R409 · 375</button>
   <button id="return-fold" aria-pressed="false">Repairs · 373</button>
@@ -71,6 +72,25 @@
   <p id="status" role="status">Loading the sheet…</p>
  </div>
  <div id="wavePanel" hidden>
+  <div id="frontierControls" hidden>
+   <div class="duoRow" role="group" aria-label="Toggle five private tips on the refitted sheet">
+    <button data-omit="0">R534</button>
+    <button data-omit="1">R295</button>
+    <button data-omit="2">R535</button>
+    <button data-omit="3">R582</button>
+    <button data-omit="4">R483</button>
+   </div>
+   <div class="duoRow" role="group" aria-label="Two blocked positions at R565">
+    <button data-whole="31">All five</button>
+    <button data-trial="1">R565 · 1</button>
+    <button data-trial="-1">R565 · 2</button>
+   </div>
+   <div class="duoRow" role="group" aria-label="Two consecutive tight folds">
+    <button data-stack="534">R534 folds</button>
+    <button data-stack="566">R566 folds</button>
+   </div>
+   <output id="compareFolds" hidden></output>
+  </div>
   <div id="cornerControls" hidden>
    <div class="duoRow" role="group" aria-label="Toggle each new star">
     <button data-switch-tip="0">R247</button>

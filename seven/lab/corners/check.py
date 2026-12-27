@@ -1,8 +1,8 @@
-"""Install r657.json and r561.json on Codex's 375-star sheet and certify all nine paths.
+"""Install five patches on Codex's 375-star sheet and certify 382 stars on all nine paths.
 
     python seven/lab/corners/check.py [folder of Codex's fanlimit code]
 
-The exact work is Codex's own: append_rows checks the marks, mix.lift bounds the
+The exact work is Codex's own: append_rows checks the marks, verify bounds the
 path error, check_tubes proves the clearance. The last lines are a separate
 floating-point look at the same paths, sharing none of that code.
 """
@@ -23,12 +23,36 @@ os.chdir(code)
 import double_pass
 import mix
 import numpy as np
-from ripple import R, append_rows, check_tubes, links, read, triangles
+from ripple import (
+    R,
+    append_rows,
+    check_tubes,
+    links,
+    make,
+    polynomial,
+    read,
+    triangles,
+    verify,
+)
 
 ROWS = [
     ("r657.json", {247, 403}, {1067, 1068}, 23),
     ("r561.json", {561, 562}, {1481, 1483}, 23),
+    ("r534.json", {534}, {1410}, 19),
+    ("r295.json", {295}, {1272}, 19),
+    ("r535.json", {535}, {1412}, 20),
 ]
+
+
+def lift(args):
+    """mix.lift with a wider limit. check_tubes pads every point by 2e-5, so a
+    path correction below 1e-5 is safely covered. R535 needs 4.5e-6."""
+    nine, row, Y, Z, plan, normals, active = args
+    p = polynomial(nine, row, (set(range(85)) & active) | set(row["moves"]))
+    c = make(p, Z, plan, normals)
+    error = verify(c, Y, Z, normals, plan, speed_limit=70, error_limit=10**13, edge_bounds=True)
+    print("Path error in units of 1e-18", error, flush=True)
+    return c
 
 
 def look(paths, index, T):
@@ -75,15 +99,15 @@ def main():
         assert len(moved) == count and min(moved) >= 232
     after = mix.complete(index)
     T = [[index[v] for v in t] for t in triangles if set(t) <= index.keys()]
-    assert len(after) == 379 and len(T) == 2228 and len(index) == 1619
+    assert len(after) == 382 and len(T) == 2234 and len(index) == 1622
     nine = read("nine")
     with ProcessPoolExecutor(max_workers=3) as pool:
         paths = list(
-            pool.map(mix.lift, [(nine, r, Y, Z, plan, normals, active) for r in nine["paths"]])
+            pool.map(lift, [(nine, r, Y, Z, plan, normals, active) for r in nine["paths"]])
         )
     assert len(paths) == 9
     check_tubes(paths, T, radius_limit=R // 100, individual=True)
-    print("R247, R403, R561 and R562 closed.", len(after), "stars,", len(index), "vertices,", len(T), "faces.")
+    print("R247, R403, R561, R562, R534, R295 and R535 closed.", len(after), "stars,", len(index), "vertices,", len(T), "faces.")
     print("Still open:", sorted(set(range(232, 617)) - after))
     look(paths, index, T)
 

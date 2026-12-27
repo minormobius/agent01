@@ -747,3 +747,55 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('All 64 tip selections, both R561 and R562 traces, and the motion between marks on nine paths.')
+
+import {frontierSheet,parents as frontierRoots,tipTrial} from '../explore/frontier.js'
+const lastFit=JSON.parse(read('frontier-fit.json'))
+assert.deepEqual(lastFit.holes,{565:[1490]})
+for(let mask=0;mask<32;mask++){
+ const sheet=frontierSheet(lastFit,mask)
+ const n=mask.toString(2).split('1').length-1
+ assert.equal(sheet.ids.length,1619+n)
+ assert.equal(sheet.T.length,2228+2*n)
+ assert.equal(Object.keys(sheet.holes).length,6-n)
+ for(const [i,v] of frontierRoots.entries()){
+  assert.equal(sheet.T.filter(t=>t.includes(v)).length,mask&(1<<i)?7:5)
+ }
+ assert.equal(sheet.T.filter(t=>t.includes(565)).length,5)
+}
+function strictPiercing(p,q,a,b,c){
+ const det=(a,b,c,d)=>{
+  const u=difference(b,a),v=difference(c,a),w=difference(d,a)
+  return u.reduce((s,x,i)=>s+x*(v[(i+1)%3]*w[(i+2)%3]-v[(i+2)%3]*w[(i+1)%3]),0)
+ }
+ assert.ok(det(a,b,c,p)*det(a,b,c,q)<0)
+ const side=det(p,q,a,b)
+ assert.ok(side*det(p,q,b,c)>0&&side*det(p,q,c,a)>0)
+}
+for(let k=0;k<9;k++){
+ const {P,T,active}=regrow(patternScene(patterns,k),rim,lastFit)
+ assert.equal(active.length,816)
+ for(const frame of P){
+  unitFaces(frame,T)
+  for(const side of [1,-1]){
+   const trial=tipTrial(lastFit,{P:frame},side)
+   unitFaces(trial.P,trial.T)
+   const points=trial.T.flat().map(i=>trial.P[i])
+   strictPiercing(...points.slice(1))
+  }
+ }
+}
+console.log('384 stars, all 32 tip subsets and both R565 crossings on all nine paths.')
+import {doubleFold} from '../explore/frontier.js'
+for(let k=0;k<9;k++){
+ const fit=regrow(patternScene(patterns,k),rim,lastFit)
+ for(const [m,root] of [[80,566],[100,534],[120,566]]){
+  const frame={P:fit.P[m]}
+  const a=doubleFold(lastFit,frame,534),b=doubleFold(lastFit,frame,566)
+  for(const part of [a,b]){
+   assert.equal(part.surface.T.length,3)
+   for(const t of part.surface.T)assert.ok(fit.T.some(face=>face.every(i=>t.includes(i))))
+  }
+  assert.equal(a.size<b.size?534:566,root)
+ }
+}
+console.log('Double folds exchange the lead twice between C and D on all nine paths.')

@@ -4,6 +4,8 @@ Seven around in three dimensions · Research note for independent review · 27 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
+**[One gap at R565](https://proofs.mino.mobi/seven/explore/#frontier).** Claude’s R534, R295 and R535 join R582 and R483. **384 of 385 stars, 1,007 of 1,008 rim sites and 2,238 faces** clear 0.002 on all nine paths. The last tip forces a displacement above 0.007. The two tightest pairs of folds trade places twice or more. [Proof and limits](#one-gap-at-r565) · Run `python3 -S last_gap.py`.
+
 **[Six tips on one sheet](https://proofs.mino.mobi/seven/explore/#six-tips).** Claude’s R561 and R562 join the four tips below. **379 of 385 stars, 1,002 of 1,008 rim sites and 2,228 faces** clear 0.002 on all nine paths. [Proof and limits](#six-tips-on-one-sheet) · Run `python3 -S six_tips.py` here.
 
 **[Four tips on one sheet](https://proofs.mino.mobi/seven/explore/#four-tips).** Claude’s R247 and R403 combine with R469 and R566. All 373 earlier stars survive. **377 of 385 stars, 1,000 of 1,008 rim sites and 2,224 triangles** clear 0.002 on all nine paths. [Proof and limits](#four-tips-on-one-sheet) · Run `python3 -S four_tips.py` here.
@@ -706,3 +708,53 @@ At each time on each path, any embedded completion must move **at least six old 
 On the 379-star fit, the unchanged R483 and R582 chords still force endpoint displacement sums above 0.12548 and 0.20558 respectively. The four other disjoint supports each contribute more than 0.00001. **Total displacement exceeds 0.33110** in every common registration. In particular R945 or R1535 must move by more than 0.10279. The eight-support sum above concerns the earlier 377-star fit.
 
 The remaining six tips would add twelve triangles to finish ring six. The argument leaves open a refit that closes them, and an infinite sheet would still need a continuation argument.
+
+## One gap at R565
+
+**Result.** On each of the nine analytic paths through the same four marked placements there is an embedded unit equilateral sheet with 1,624 vertices, 2,238 faces and all but one of the 385 fifth-ring stars complete. Disjoint subfaces stay more than 0.002 apart. There are 1,007 of 1,008 vertices of ring six. The physical vertices in rings zero through three follow the earlier paths, including the seven pins. The sheet is finite.
+
+Run `python3 -S seven/lab/refit/fanlimit/last_gap.py` from the repository root on branch `claude/seven-frame-refit` with assertions enabled. The proof uses only the standard library. Add `--write` to regenerate the [viewer](https://proofs.mino.mobi/seven/explore/#frontier) data. The single script reconstructs the witnesses, checks their constraints, checks all nine motions and proves the two statements below. No search or browser code enters the proof.
+
+### Installing the five repairs
+
+Start with the 379-star map of `six_tips.py`. In order, remove the listed labels from the physical map and append each ordered replacement, including one new tip. Keep every superseded coordinate as an auxiliary variable. A subsequent row can depend on an auxiliary coordinate through an unchanged site. All drawn faces use the final physical map.
+
+| Source | Parent | Tip | Replacement rows including tip | Fourth-ring labels replaced |
+|---|---:|---:|---:|---|
+| Claude, [r534](../../corners/r534.json) | 534 | 1410 | 20 | None |
+| Claude, [r295](../../corners/r295.json) | 295 | 1272 | 20 | None |
+| Claude, [r535](../../corners/r535.json) | 535 | 1412 | 21 | None |
+| [r582](r582.json) | 582 | 1534 | 52 | 132, 219 |
+| [r483](r483.json) | 483 | 1276 | 47 | 108, 109, 180, 181 |
+
+R535 revises some of the R534 positions. R295 shortens the R786–R1275 chord at R483 from above √3 to about 1.594. A direct closure there still collided with moving faces. R582 and R483 were found by relaxing unit-length and separation constraints, then checking the fixed fit at all four marks against the moving sheet. R582 replaces 13 fifth-ring and 36 old rim sites. R483 replaces 11 fifth-ring and 31 old rim sites. Both patches agree at the marks. This does not require them to be stationary between marks.
+
+**Proof.** Each new row sees exactly its two or three previously installed neighbors. The predecessor check implies that every physical edge has its unit constraint. As in Paper 22 §15 the marked squared residuals are below 10⁻⁷⁶, the absolute determinants exceed 0.02, the squared matrix norms are below four and the dependency depth remains 13. The earlier marked correction estimate therefore applies. Exactly 816 physical sites change between every pair of marks.
+
+For each path, `verify` checks the polynomial predictor and contraction with the individual bounds on parent-edge lengths. The worst correction is below 0.00000446. The older bound 0.000000262 need not hold after R535. We allow 0.00001 here. The separating projections in `check_tubes` already pad by 0.00002 per point. With the actual final faces, 82,595 adaptive tests suffice, down to dyadic denominator 256. Every earlier star stays complete. Omitting any subset of the five tips from this **final** fit gives 32 certified subcomplexes. The switches remove only tips and their two incident faces. They do not undo the refits.
+
+### The last tip forces a change
+
+At any time on any of the nine paths, completing the sheet requires moving at least one of R7, R13, R27, R128, R212, R347, R565, R918 and R1491 by **more than 0.007**. The assertion is relative to this placement, even if every other site is free.
+
+Indeed, R1490 must be a unit from R565, R918 and R1491. Because R565 is joined to each of the other two, `third_balls` encloses both possible roots using the two unit vectors from R565. For each old vertex, center a ball on the first path's constant Chebyshev coefficient. Add the maximum coefficient bound for the difference from that center over all nine paths, the correction allowance 0.00001 and the proposed displacement 0.007. The interval orientation test gives strict interior piercings for both candidate balls.
+
+| R1490 root in the order R918, R1491 | Piercing edge | Pierced face |
+|---|---|---|
+| Positive | R1490–R1491 | R128, R212, R347 |
+| Negative | R918–R1490 | R7, R13, R27 |
+
+These are disjoint simplices in the abstract disk, so either piercing contradicts embeddedness. The two pink triangles in the viewer are rejected trials. The argument leaves larger rearrangements open.
+
+### Two folds trade places
+
+Measure a pair of consecutive folds by the larger of the two distances between opposite vertices. For faces OAB, OBC, OCD the score is max(|A−C|, |B−D|). Each distance equals √3 times the sine of half the hinge opening, with zero denoting a shut fold. This follows by intersecting the two unit spheres centered at the endpoints of the hinge. Both opposite vertices lie on the resulting circle of radius √3/2.
+
+There are 616 complete stars and seven consecutive triples at each. Of those 4,312 triples, only two can ever score below 0.02. The verifier rules out all others by bounding at least one chord above 0.02 throughout all nine paths. It uses the constant coefficient and the norm of the remaining coefficients first, then the squared-distance and adaptive time bounds in `exclude` if needed. The two remaining ordered links are as follows.
+
+| Center | A, B, C, D | Score at pose C | Halfway from C to D | Score at pose D |
+|---|---|---|---|---|
+| R534 | 1409, 1410, 869, 535 | (0.0157, 0.0160) | (0.0116, 0.0119) | (0.0143, 0.0146) |
+| R566 | 1493, 1494, 921, 567 | (0.01308, 0.01313) | (0.01308, 0.01313) | (0.01308, 0.01313) |
+
+At R566 the two separate chord bounds (0.00223, 0.00229) and (0.01308, 0.01313) hold over the entire paths. At R534 the three entries use exact predictor evaluation at 1/3, 2/3 and 1 on the Chebyshev interval, with the correction allowed at both endpoints of each chord. Continuity gives **at least two ties for the tightest pair on every path** between C and D. This locates two examples for studying nearly shut folds. It supplies no repeatable continuation by itself.
