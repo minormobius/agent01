@@ -1,0 +1,610 @@
+[
+ {
+  "layer": 8,
+  "vertices": 9830,
+  "faces": 13266,
+  "stars": 3438,
+  "eligible": 2639,
+  "won": 1813,
+  "fail": [],
+  "tips": 2639,
+  "arcs": 604,
+  "longest": 50,
+  "next": 4136
+ },
+ {
+  "layer": 9,
+  "vertices": 12391,
+  "faces": 16602,
+  "stars": 4213,
+  "eligible": 4136,
+  "won": 775,
+  "fail": [
+   2153,
+   112,
+   1096
+  ],
+  "tips": 1269,
+  "arcs": 494,
+  "longest": 16,
+  "next": 1573
+ },
+ {
+  "layer": 10,
+  "vertices": 15142,
+  "faces": 20155,
+  "stars": 5015,
+  "eligible": 1573,
+  "won": 802,
+  "fail": [
+   278,
+   25,
+   468
+  ],
+  "tips": 1285,
+  "arcs": 483,
+  "longest": 21,
+  "next": 1785
+ },
+ {
+  "layer": 11,
+  "vertices": 18477,
+  "faces": 24471,
+  "stars": 5996,
+  "eligible": 1785,
+  "won": 981,
+  "fail": [
+   214,
+   24,
+   566
+  ],
+  "tips": 1537,
+  "arcs": 556,
+  "longest": 26,
+  "next": 2223
+ },
+ {
+  "layer": 12,
+  "vertices": 22502,
+  "faces": 29703,
+  "stars": 7203,
+  "eligible": 2223,
+  "won": 1207,
+  "fail": [
+   288,
+   34,
+   694
+  ],
+  "tips": 1847,
+  "arcs": 640,
+  "longest": 21,
+  "next": 2745
+ },
+ {
+  "layer": 13,
+  "vertices": 27274,
+  "faces": 35900,
+  "stars": 8628,
+  "eligible": 2745,
+  "won": 1425,
+  "fail": [
+   375,
+   51,
+   894
+  ],
+  "tips": 2214,
+  "arcs": 789,
+  "longest": 21,
+  "next": 3194
+ },
+ {
+  "layer": 14,
+  "vertices": 32790,
+  "faces": 43062,
+  "stars": 10274,
+  "eligible": 3194,
+  "won": 1646,
+  "fail": [
+   396,
+   41,
+   1111
+  ],
+  "tips": 2536,
+  "arcs": 890,
+  "longest": 29,
+  "next": 3736
+ },
+ {
+  "layer": 15,
+  "vertices": 39177,
+  "faces": 51363,
+  "stars": 12188,
+  "eligible": 3736,
+  "won": 1914,
+  "fail": [
+   506,
+   59,
+   1257
+  ],
+  "tips": 2945,
+  "arcs": 1031,
+  "longest": 34,
+  "next": 4325
+ },
+ {
+  "layer": 16,
+  "vertices": 46532,
+  "faces": 60913,
+  "stars": 14383,
+  "eligible": 4325,
+  "won": 2195,
+  "fail": [
+   587,
+   73,
+   1470
+  ],
+  "tips": 3393,
+  "arcs": 1198,
+  "longest": 24,
+  "next": 4959
+ },
+ {
+  "layer": 17,
+  "vertices": 54871,
+  "faces": 71740,
+  "stars": 16871,
+  "eligible": 4959,
+  "won": 2488,
+  "fail": [
+   687,
+   76,
+   1708
+  ],
+  "tips": 3857,
+  "arcs": 1369,
+  "longest": 24,
+  "next": 5601
+ },
+ {
+  "layer": 18,
+  "vertices": 64132,
+  "faces": 83749,
+  "stars": 19619,
+  "eligible": 5601,
+  "won": 2748,
+  "fail": [
+   806,
+   99,
+   1948
+  ],
+  "tips": 4286,
+  "arcs": 1538,
+  "longest": 27,
+  "next": 6185
+ },
+ {
+  "layer": 19,
+  "vertices": 74484,
+  "faces": 97190,
+  "stars": 22708,
+  "eligible": 6185,
+  "won": 3089,
+  "fail": [
+   828,
+   110,
+   2158
+  ],
+  "tips": 4763,
+  "arcs": 1674,
+  "longest": 29,
+  "next": 7004
+ },
+ {
+  "layer": 20,
+  "vertices": 85844,
+  "faces": 111936,
+  "stars": 26094,
+  "eligible": 7004,
+  "won": 3386,
+  "fail": [
+   1020,
+   121,
+   2477
+  ],
+  "tips": 5263,
+  "arcs": 1877,
+  "longest": 24,
+  "next": 7606
+ },
+ {
+  "layer": 21,
+  "vertices": 98536,
+  "faces": 128405,
+  "stars": 29871,
+  "eligible": 7606,
+  "won": 3777,
+  "fail": [
+   1007,
+   128,
+   2694
+  ],
+  "tips": 5868,
+  "arcs": 2091,
+  "longest": 24,
+  "next": 8510
+ },
+ {
+  "layer": 22,
+  "vertices": 112454,
+  "faces": 146460,
+  "stars": 34008,
+  "eligible": 8510,
+  "won": 4137,
+  "fail": [
+   1161,
+   145,
+   3067
+  ],
+  "tips": 6462,
+  "arcs": 2325,
+  "longest": 29,
+  "next": 9268
+ },
+ {
+  "layer": 23,
+  "vertices": 127700,
+  "faces": 166224,
+  "stars": 38526,
+  "eligible": 9268,
+  "won": 4518,
+  "fail": [
+   1238,
+   153,
+   3359
+  ],
+  "tips": 7093,
+  "arcs": 2575,
+  "longest": 27,
+  "next": 10096
+ },
+ {
+  "layer": 24,
+  "vertices": 144338,
+  "faces": 187781,
+  "stars": 43445,
+  "eligible": 10096,
+  "won": 4919,
+  "fail": [
+   1478,
+   158,
+   3541
+  ],
+  "tips": 7706,
+  "arcs": 2787,
+  "longest": 29,
+  "next": 11064
+ },
+ {
+  "layer": 25,
+  "vertices": 162289,
+  "faces": 211053,
+  "stars": 48766,
+  "eligible": 11064,
+  "won": 5321,
+  "fail": [
+   1603,
+   182,
+   3958
+  ],
+  "tips": 8322,
+  "arcs": 3001,
+  "longest": 27,
+  "next": 11949
+ },
+ {
+  "layer": 26,
+  "vertices": 181892,
+  "faces": 236487,
+  "stars": 54597,
+  "eligible": 11949,
+  "won": 5831,
+  "fail": [
+   1654,
+   179,
+   4285
+  ],
+  "tips": 9082,
+  "arcs": 3251,
+  "longest": 29,
+  "next": 13101
+ },
+ {
+  "layer": 27,
+  "vertices": 203047,
+  "faces": 263917,
+  "stars": 60872,
+  "eligible": 13101,
+  "won": 6275,
+  "fail": [
+   1913,
+   229,
+   4684
+  ],
+  "tips": 9832,
+  "arcs": 3557,
+  "longest": 24,
+  "next": 14041
+ },
+ {
+  "layer": 28,
+  "vertices": 226111,
+  "faces": 293850,
+  "stars": 67741,
+  "eligible": 14041,
+  "won": 6869,
+  "fail": [
+   1962,
+   243,
+   4967
+  ],
+  "tips": 10707,
+  "arcs": 3838,
+  "longest": 29,
+  "next": 15388
+ },
+ {
+  "layer": 29,
+  "vertices": 250655,
+  "faces": 325683,
+  "stars": 75030,
+  "eligible": 15388,
+  "won": 7289,
+  "fail": [
+   2401,
+   299,
+   5399
+  ],
+  "tips": 11374,
+  "arcs": 4085,
+  "longest": 32,
+  "next": 16374
+ },
+ {
+  "layer": 30,
+  "vertices": 276851,
+  "faces": 359649,
+  "stars": 82800,
+  "eligible": 16374,
+  "won": 7770,
+  "fail": [
+   2433,
+   294,
+   5877
+  ],
+  "tips": 12188,
+  "arcs": 4418,
+  "longest": 37,
+  "next": 17360
+ },
+ {
+  "layer": 31,
+  "vertices": 304893,
+  "faces": 396014,
+  "stars": 91123,
+  "eligible": 17360,
+  "won": 8323,
+  "fail": [
+   2537,
+   264,
+   6236
+  ],
+  "tips": 13032,
+  "arcs": 4709,
+  "longest": 32,
+  "next": 18624
+ },
+ {
+  "layer": 32,
+  "vertices": 334756,
+  "faces": 434720,
+  "stars": 99966,
+  "eligible": 18624,
+  "won": 8843,
+  "fail": [
+   2805,
+   322,
+   6654
+  ],
+  "tips": 13843,
+  "arcs": 5000,
+  "longest": 24,
+  "next": 19863
+ },
+ {
+  "layer": 33,
+  "vertices": 366544,
+  "faces": 475909,
+  "stars": 109367,
+  "eligible": 19863,
+  "won": 9401,
+  "fail": [
+   2952,
+   332,
+   7178
+  ],
+  "tips": 14751,
+  "arcs": 5350,
+  "longest": 29,
+  "next": 21088
+ },
+ {
+  "layer": 34,
+  "vertices": 400678,
+  "faces": 520149,
+  "stars": 119473,
+  "eligible": 21088,
+  "won": 10106,
+  "fail": [
+   3110,
+   343,
+   7529
+  ],
+  "tips": 15842,
+  "arcs": 5736,
+  "longest": 32,
+  "next": 22662
+ },
+ {
+  "layer": 35,
+  "vertices": 436833,
+  "faces": 566998,
+  "stars": 130167,
+  "eligible": 22662,
+  "won": 10694,
+  "fail": [
+   3330,
+   373,
+   8265
+  ],
+  "tips": 16784,
+  "arcs": 6090,
+  "longest": 26,
+  "next": 23975
+ },
+ {
+  "layer": 36,
+  "vertices": 475216,
+  "faces": 616743,
+  "stars": 141529,
+  "eligible": 23975,
+  "won": 11362,
+  "fail": [
+   3671,
+   407,
+   8535
+  ],
+  "tips": 17815,
+  "arcs": 6453,
+  "longest": 29,
+  "next": 25477
+ },
+ {
+  "layer": 37,
+  "vertices": 515719,
+  "faces": 669258,
+  "stars": 153541,
+  "eligible": 25477,
+  "won": 12012,
+  "fail": [
+   3759,
+   447,
+   9259
+  ],
+  "tips": 18815,
+  "arcs": 6803,
+  "longest": 27,
+  "next": 26897
+ },
+ {
+  "layer": 38,
+  "vertices": 558355,
+  "faces": 724511,
+  "stars": 166158,
+  "eligible": 26897,
+  "won": 12617,
+  "fail": [
+   3985,
+   433,
+   9862
+  ],
+  "tips": 19891,
+  "arcs": 7274,
+  "longest": 29,
+  "next": 28088
+ },
+ {
+  "layer": 39,
+  "vertices": 603225,
+  "faces": 782622,
+  "stars": 179399,
+  "eligible": 28088,
+  "won": 13241,
+  "fail": [
+   4087,
+   486,
+   10274
+  ],
+  "tips": 20866,
+  "arcs": 7625,
+  "longest": 29,
+  "next": 29620
+ },
+ {
+  "layer": 40,
+  "vertices": 650491,
+  "faces": 843849,
+  "stars": 193360,
+  "eligible": 29620,
+  "won": 13961,
+  "fail": [
+   4355,
+   508,
+   10796
+  ],
+  "tips": 21973,
+  "arcs": 8012,
+  "longest": 32,
+  "next": 31242
+ },
+ {
+  "layer": 41,
+  "vertices": 700178,
+  "faces": 908230,
+  "stars": 208054,
+  "eligible": 31242,
+  "won": 14694,
+  "fail": [
+   4684,
+   502,
+   11362
+  ],
+  "tips": 23076,
+  "arcs": 8382,
+  "longest": 32,
+  "next": 32923
+ },
+ {
+  "layer": 42,
+  "vertices": 752871,
+  "faces": 976522,
+  "stars": 223653,
+  "eligible": 32923,
+  "won": 15599,
+  "fail": [
+   4855,
+   573,
+   11896
+  ],
+  "tips": 24507,
+  "arcs": 8908,
+  "longest": 27,
+  "next": 34877
+ },
+ {
+  "layer": 43,
+  "vertices": 808242,
+  "faces": 1048304,
+  "stars": 240064,
+  "eligible": 34877,
+  "won": 16411,
+  "fail": [
+   5205,
+   627,
+   12634
+  ],
+  "tips": 25668,
+  "arcs": 9257,
+  "longest": 26,
+  "next": 36857
+ }
+]

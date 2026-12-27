@@ -37,6 +37,7 @@ export const groups={
  ['../frame/','Disk 1094 · All 385 sites','Linked fans, folds and extensions'],
  ['../frame/#crossing-251','The two collisions at site 251','Disk 1094 · Compare crossings'],
  [route(3,'lab'),'Refit the sixth ring','Paper 3 · Site 297 and 69 bridges'],
+ ['reach.html','A million triangles','A partial disk to ring 43 · Seven complete rings · Growth and depth'],
  ['growth.html','Eight layers in space','Seven complete layers and a partial eighth'],
  ['../','Seven at a corner','Fold rules, surfaces, the mason and 4D'],
  ['../circle/','The sheet on 24 circles','Rotating a four-dimensional construction']
