@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader','--no-sandbox']})
 const errors=[]
 async function open(width,height,url='casino.html',mobile=false){
- const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:mobile,hasTouch:mobile})
+ const page=await browser.newPage({viewport:{width,height},reducedMotion:width===375?'no-preference':'reduce',isMobile:mobile,hasTouch:mobile})
  page.on('pageerror',e=>{errors.push(e.message);console.warn('ERROR',e.stack)})
  page.on('console',m=>{if(m.type()==='error')console.warn('CONSOLE',m.text().slice(0,500))})
  page.setDefaultTimeout(9500)
@@ -22,7 +22,6 @@ for (const [width,height] of [[375,667],[320,568],[844,390],[390,844],[1280,800]
  const hit=sel=>p.locator(sel).click()
  const action=k=>hit('[data-action="'+k+'"]')
  const choose=(v)=>hit('[data-id="'+v+'"]')
- if(width===375)await p.emulateMedia({reducedMotion:'no-preference'})
  if(width===390){
   await frame(p,'foyer')
   await p.keyboard.down('w')
