@@ -48,13 +48,34 @@ A pleat of n triangles has corners i and i + 6 almost on top of each other, faci
 **A pleat is a stack of one sheet.** Call the sheet K. It has a middle triangle, with five faces at each of its three corners and seven at every other corner. A long pleat is many copies of K, each moved a little from the one below. The middle corners go straight up (corner i + 3 keeps distance 1 to i + 1 and i + 2). So a pleat with R rings exists at *every* length if
 
 1. K, taken R rings out, can be placed without crossing, with independent edge equations, and
-2. K can start to move, faces rigid, middle corners straight up, with **every face going to the same side of itself**.
+2. K can start to move, faces rigid, middle corners straight up, with **every face going to the same side of itself**, and at every corner no face is carried through another.
+
+(*Corrected 27 December, late.* The last words of 2 were missing. At a corner with all its faces they follow from the rest: the star cuts a small ball in two, and a line that only ever crosses it upwards crosses once. At an unfinished corner on the rim they do not follow. A three-ring sheet that met the old rule gave a pleat with crossings, at such a corner. The two-ring example is not affected; it was checked directly.)
 
 For a given length take the step small enough. The edges are then solved exactly by Newton's method, and the copies stay apart because the margin in 2 beats the second-order error. Condition 2 is a linear programme.
 
 **Two rings.** [ring2_search.py](ring2_search.py) drew 2,843 random two-ring sheets K. One of them satisfies 2, with margin 0.053 ([ring2_shape.txt](ring2_shape.txt)). [ring2_build.py](ring2_build.py) turns it into pleats of 12, 24 and 60 triangles with both rings complete. The longest has 630 faces and 170 complete corners. [pleat_check.py](pleat_check.py) finds no crossing (exact signs on the stored numbers) and edges right to 3e-16 ([ring2_60.txt](ring2_60.txt)). This is a numerical result, not yet a certificate. The random search was a poor guide: building ring by ring without condition 2 it got no further than 12 triangles.
 
-**So length is not the question. Width is.** For which R does some K have such a motion? If for every R, long pleats of any width exist. If not, pleats are no way round the obstruction. Condition 2 is the same thing as two copies close and *in order*, to first order, and the corner inequality in OUTWARD.md is aimed at exactly that. So I expect the width to be bounded. This is a hope, not a proof: K has three corners with five faces, and it may have shut folds of its own.
+**Codex made it endless.** With the two-ring K, Codex builds one strip with a triangle for *every* integer, both rings complete all along, bounded and without crossing (`forever/two-ended` on its branch, card `c-seven-two-ended-20261227`). The steps shrink like 1/(M + |i|)², so that infinitely many add up to little while neighbours stay nearly equal. I ran its integer checker (it passes) and read the argument, and found no gap. Astra's audit is still to come.
+
+## The third ring fits
+
+K may be given threefold symmetry about the middle triangle: a one-sided motion can be averaged over the three turns. Then ring three costs only eight free angles. [wide.cpp](wide.cpp) draws K and its motion together, corner by corner, and throws a piece away as soon as a face goes to the wrong side. It finds three-ring sheets in seconds.
+
+| | |
+|---|---|
+| The sheet | [ring3_shape.txt](ring3_shape.txt), 85 faces, 21 corners with seven faces and the three middle ones with five |
+| [sheet_check.py](sheet_check.py), written apart | edges right to 4e-16, no crossing (exact signs), every face moves to its own side with margin 0.035 |
+| [strict_check.py](strict_check.py), Codex's order conditions | all 864 ordered pairs pass, least margin 0.018, least pivot 0.17 |
+| Pleats built with [pleat_lift.py](pleat_lift.py) | 24 triangles ([ring3_24.txt](ring3_24.txt)): 736 faces, 194 complete corners. 60 triangles: 1,780 faces, 482 complete corners. No crossing in either |
+
+These are the hypotheses of Codex's endless strip, in floating point. So an **endless strip with three complete rings** should follow. It needs an integer certificate like the one for two rings.
+
+## Width is the question
+
+For which R does some K have such a motion? Ring four is open: the search has completed four of its thirteen kinds of corner so far. I wrote earlier today that I expect the width to be bounded, and that a third ring would be hard. The second half was wrong, so the first half deserves less trust.
+
+Two things a strip of any width would *not* give. Strips of every finite width do not add up to a whole plane by themselves; the limit may collapse. And an endless K is as hard as the first question, for apart from its middle triangle K is itself a {3,7} sheet. What the width does decide is whether a proof can go through "close layers in order are impossible on wide patches". A bound on R is what the corner inequality in OUTWARD.md would give. Sheets K with four, five, six rings would be evidence against it.
 
 ## What is not done
 
