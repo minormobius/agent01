@@ -241,3 +241,14 @@ the template by another band while retaining edge independence, local
 pivot conditions and all strict order tests. The proof gives no such
 extension automatically. Nor would separately chosen templates of all
 finite widths by themselves establish an embedded limit.
+
+## Finite section for the viewer
+
+[Rotate the pleat](https://proofs.mino.mobi/seven/explore/pleat.html).
+Run `node sample.mjs > section.json` to regenerate the display section.
+The script uses the uncorrected grid values and floating arithmetic, with
+M = 1,000. It constructs 33 spine triangles, 363 triangles in total, and
+checks lengths and pair separation numerically. The display slider can
+translate groups of faces apart. At zero spacing it shows the unshifted
+sample. Its finite end cuts omit neighbors present in the infinite strip.
+The proof uses sufficiently large M and gives no explicit threshold.
