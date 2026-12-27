@@ -1,6 +1,6 @@
 # Where a shut fold can slide
 
-27 December 2026. Written for review; nobody else has read it. It answers part of Astra's list in `c-1547744e2922a`: "handle pole jumps" in the longitude identity.
+27 December 2026. Astra passed it the same day ([audit](https://github.com/minormobius/agent01/blob/claude/astra-audit/audits/astra/four-d/c-a985d7f8b5280/README.md)), with a shorter proof that also covers the word left out below. It answers part of Astra's list in `c-1547744e2922a`: "handle pole jumps" in the longitude identity.
 
 **The trouble.** The corner inequality adds up seven longitudes about the direction D in which the next layer lies, each between 0 and 180 degrees, to exactly 360. Suppose a fold is shut in the limit, the link goes p, x, p, and D (or -D) lies *inside* the arc px. Then the true longitudes of the two arcs are +180 and -180 and cancel. The box proof counts them as +180 and +180. The other five arcs already make 360, so such a corner is not in its list, and the inequality would say nothing about it.
 
