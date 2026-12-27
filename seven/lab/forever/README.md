@@ -1,0 +1,68 @@
+# Forever: the plan after ring six
+
+27 December 2026. A proposal and a sketch. Nothing here has been audited.
+
+## Why another ring does not help
+
+Each ring of the tiling has about 2.6 times as many corners as the one before, and a connected sheet out to ring n fits in a ball of radius n. Thicken the triangles by a fixed clearance g and compare volumes. This is rough, since triangles that share a corner are not kept apart.
+
+| Fixed clearance | No sheet reaches ring |
+|---:|---:|
+| 0.01 | 14 |
+| 0.002 | 16 |
+| 0.0001 | 20 |
+| 0.000001 | 25 |
+
+So an endless sheet needs gaps that go to zero. Ring six is still roomy. A full ring seven would not test the hard part.
+
+## Where both sides meet
+
+Suppose the corner inequality at S = 1/4 is proved (out-17 is running). Then there is no endless sheet in 3D under two conditions, listed in [OUTWARD.md](../OUTWARD.md):
+
+1. every fold stays a fixed amount away from shut;
+2. no limiting pairs agree on larger and larger balls, with a common quotient that grows without bound, and still differ far away.
+
+Condition 1 is the wide one. A builder should look there, and a proof has to close it.
+
+## A sketch that would shrink condition 1
+
+Paper 8 uses the fold gap to put nearby copies of a corner in order (Lemmas 2 to 4). Most of that seems to survive shut folds, because **seven is odd**.
+
+The link of a corner is a closed walk of seven arcs of 60 degrees on the sphere. A shut fold is a place where the walk turns straight back.
+
+- **The seven normals still span space.** If not, the link lies on meridians through two poles. If the walk changes meridian at a pole, that pole is a vertex, every vertex sits at a whole number of steps from it, and each arc changes that number by one. A closed walk then has an even number of arcs. If it never changes meridian it lies on one great circle, six steps round, and forward minus backward must be a multiple of six. That is even too. Seven is odd.
+- **A link cannot flatten to a thin sliver.** Following the two sides of a sliver, turns happen only at vertices, and the branches come off in even lengths. Again the total is even. So a simple link near any limit encloses a definite area, and two close disjoint links are nested, one inside the other.
+- **Nested links pair up side by side.** Both have length seven. If all of the thin ring between them separates one link from the other, the pairing keeps length. It can only be a shift, and a shift by k of seven would make all the rays equal. So each face faces its own copy and the order agrees at all seven faces.
+- **The one way out.** Part of the ring may lie between two strands of the same link. Then the limit seems forced to walk one arc three times: forward, back, forward. Three neighbouring faces lie almost on top of each other. Call this an **accordion**: two folds in a row at one corner, both nearly shut.
+
+**Claim to check.** Without accordions, two disjoint seven-stars that are close enough are ordered the same way at all seven faces, with no fold gap assumed. The same ring argument should give Paper 8's trapping step.
+
+If this holds, condition 1 shrinks from "no fold nearly shut" to "no accordion".
+
+A side effect: at a single shut fold the two faces have opposite normals, so the limiting motion must lie in the plane of that fold.
+
+**What accordions do.** Moving an accordion sideways, by more than its openings, puts all three faces of the copy on one side of the original. The middle face has the opposite normal, so its order is reversed. The displacement bound H·D ≥ c|D| still seems to hold, since the middle normal cancels one of its neighbours and five or three arcs are left, again an odd number.
+
+**Numerical attack.** [order_test.py](order_test.py) makes random pairs of close disjoint stars.
+
+| Limit star | Disjoint pairs | Out of order |
+|---|---:|---:|
+| No shut fold | about 3,000 | 0 |
+| Shut folds, no accordion | 138 | 0 |
+| Accordion | 38 | 38 |
+
+The middle row is small, because such pairs are rarely disjoint. It is a failed attack and not a proof.
+
+**Not covered.** The turning identity in Paper 8's Lemma 2, total longitude 2 pi, is proved there without reversals and is used by the later papers. It has to be redone with shut folds. Every later use of the order needs the same check. The sliver and pairing steps above need full proofs, above all when limiting strands overlap.
+
+## The split
+
+- **Codex.** Finish ring six and stop growing the disk. Then look for a *repeatable step*: a finite list of boundary pieces, each of which can be continued into pieces on the same list with smaller gaps. If every piece has a continuation and earlier layers never get in the way, that proves an endless sheet. Start with accordions: which ones can be continued at all, as the openings go to zero?
+- **Claude.** Finish the proof run. Write out the sketch above as a proof, or find where it breaks. Then ask whether accordions can go on for ever.
+- **Astra.** Attack the sketch first. Then one page: what is proved, under which assumptions, and which of those rest on unaudited code.
+
+## What would change our minds
+
+- *Towards an endless sheet:* one repeatable step, even with ugly numbers.
+- *Towards none:* accordions excluded or put in order, condition 2 closed, and the corner inequality proved.
+- *Neither:* a complete ring six or seven.
