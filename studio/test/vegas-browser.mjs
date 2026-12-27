@@ -16,10 +16,37 @@ async function frame(p,tag){
  for(const s of src.match(/.{1,3400}/g))console.log('STILL-'+tag+' '+s)
 }
 
-for(const [w,h] of [[950,590],[390,790]]){
- const p=await open(w,h)
- await frame(p,'lobby'+w)
+for(const [w,h] of [[1050,687],[390,830],[740,360]]){
+ const p=await open(w,h,'casino.html',w<740)
+ const hit=sel=>p.locator(sel).click()
+ const action=a=>hit('[data-action="'+a+'"]')
+ await hit('[data-table="01"]')
+ await p.waitForSelector('[data-chip="25"]')
+ if(w===1050)await frame(p,'bet')
+ await hit('[data-chip="25"]')
+ await action('start')
+ await p.waitForTimeout(580)
+ await frame(p,'hand'+w)
+ for(let n=0;n<10;n++){
+  const a=await p.evaluate(()=>[...document.querySelectorAll('[data-action]')].map(b=>b.dataset.action))
+  if(a.includes('repeat'))break
+  if(a.includes('stand'))await action('stand')
+  if(a.includes('decline'))await action('decline')
+  await p.waitForTimeout(300)
+ }
+ await p.waitForSelector('[data-action="repeat"]')
+ if(w===390)await frame(p,'end')
+ await hit('#back')
+ await hit('[data-table="02"]')
+ await hit('[data-chip="25"]')
+ await hit('[data-id="Red"]')
+ await hit('[data-id="29"]')
+ await frame(p,'wheel'+w)
+ await action('start')
+ await p.waitForSelector('[data-action="repeat"]')
+ if(w===390)await frame(p,'land')
  await p.close()
+ console.log('PASS '+w)
 }
 await browser.close()
 assert.deepEqual(errors,[])
