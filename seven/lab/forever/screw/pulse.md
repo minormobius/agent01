@@ -159,3 +159,80 @@ search machine. Different solver versions may return different guides.
 A change to the type 74 guide was then chosen by searching for a sign
 change on face 141. [pulse_view.py](pulse_view.py) exports rounded
 positions for display only.
+
+## Three stars that require a different fit
+
+The following additional obstruction applies to **all** the pulse
+sequences. Fix the labeled strip in any one of them. The stars at 22,
+25 and 29 cannot be completed even individually with the rest of that
+strip fixed. This persists under small changes of specified existing
+vertices. All candidate faces must still be unit equilateral, and all
+given incidences must be retained.
+
+| Star at index 0 | Two exposed edges in order | Existing vertices used | Allowed displacement | Pairs of remaining arcs |
+| ---: | --- | ---: | ---: | ---: |
+| 22 | 35–22, 22–55 | 21 | 0.000040 | 25,311 |
+| 25 | 38–25, 25–58 | 41 | 0.000040 | 6,120 |
+| 29 | 73–29, 29–36 | 34 | 0.000015 | 3,358 |
+
+Displacement is Euclidean in units of one edge. The obstruction at
+a given star holds if every vertex in its listed support stays within
+the given distance of its reference position. No restriction on the
+motion of vertices outside that support is used. Run
+`python3 -S locks.py` for the vertex types and replay. Each support is
+the set of endpoints of the two exposed edges together with the vertices
+of the faces specified for those edges in [obstacles.json](obstacles.json).
+Each triple gives a block shift, a zero-based face number and a piercing
+test. Tests 0–2 take the indicated old edge against the new face.
+Tests 3 and 4 take a new edge from the first or second endpoint to
+the free apex against the old face.
+
+**Proof.** The link is a path with four edges. Completing it requires a
+path of three further edges between its ends. Let A and B be the apices
+of the triangles placed on the two exposed edges. The middle triangle
+requires |A−B| = 1.
+
+For an exposed edge pq let m be its midpoint. Let u be a perpendicular
+of length √3/2 and v = (q−p) × u. The edge is unit, so v is orthogonal
+to u with the same length. Every possible new apex has the form
+
+    m + s ((1−t²)u + 2tv)/(1+t²),     −1 ≤ t ≤ 1,     s = ±1.
+
+Enlarge each existing coordinate by the allowed displacement in both
+directions, independently. All operations use outward integer intervals.
+The denominator of the normalization used to construct u has strictly
+positive lower bound. On each arc test for the same strict segment
+piercing as in the pulse check. Each of the five oriented volumes is
+affine in the free apex. After multiplication by 1+t² its numerator is
+
+    C(1+t²) + s (A′(1−t²) + 2B′t).
+
+Here C is the value of the volume at m, and A′ and B′ are the changes
+when adding u and v, respectively. On [l,r] the three quadratic
+Bernstein coefficients are obtained by replacing t² by xy and 2t by
+x+y at (x,y) = (l,l), (l,r), (r,r). Their interval hull bounds the
+polynomial by the convex hull property. Drop an arc only when the
+strict piercing signs hold throughout. Otherwise bisect through depth
+nine and retain any unresolved arc in full. This procedure never needs
+to prove that a retained arc is feasible.
+
+The [checker](locks.py) encloses |A−B|²−1 for the Cartesian product of
+the retained arcs. Every enclosure excludes zero. None of the support
+vertices is one of the four movable types, so the result holds during
+the entire pulse. Applying the inverse screw to a neighborhood at index
+i preserves Euclidean distances and gives the identical test there.
+
+**A lower bound on refitting.** The three supports use disjoint sets
+of types. In the support of 22 each type occurs at most three times,
+and in each of the other two at most four times. A vertex can therefore
+serve at most three or four translated copies of its own test. To finish
+all three stars across L consecutive indices, at least
+
+    ⌈L/3⌉ + 2⌈L/4⌉
+
+distinct old vertices must exceed their respective displacement bounds.
+All lie between six indices before the run and six after it. The
+comparison is to the fixed labeled reference in a common coordinate
+frame. In particular, a refit cannot finish the fifth band everywhere
+by moving only a finite set of old vertices. This gives no obstruction
+to more extensive refits or other templates.
