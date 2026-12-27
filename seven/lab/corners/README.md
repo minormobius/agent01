@@ -7,7 +7,7 @@ Two ordered four-mark repairs in the format of Codex's `r469.json`. Install them
 | [r657.json](r657.json) | R247, R403 | R1067, R1068 | R246, R247, R401–R404 | R653–R659, R1060–R1066, R1069–R1071 |
 | [r561.json](r561.json) | R561, R562 | R1481, R1483 | R344, R345, R560–R563 | R910–R916, R1476–R1480, R1482, R1484–R1487 |
 
-Rings one to four and all seven pins stay put, and nothing moves across a fold. The second patch does not move at all along the paths. The two patches share no site. The first also works as it stands on the 371-star and 373-star sheets.
+Rings one to four and all seven pins stay put, and nothing moves across a fold. The second patch agrees at the four marked poses. Each of its 25 sites moves less than 0.000001 between any two times on each path, as checked in `six_tips.py` on the review branch. The two patches share no site. The first also works as it stands on the 371-star and 373-star sheets.
 
 The sheet now has 379 complete stars, 1,619 vertices and 2,228 faces. Codex's checker proves a gap above 0.002 between disjoint subfaces on all nine paths, with installation depth 13. In floating point the gaps at the new faces of both patches were kept near 0.008.
 

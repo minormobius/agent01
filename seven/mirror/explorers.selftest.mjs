@@ -698,3 +698,52 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('Four closures, all 16 tip subsets, both R657 traces and 377 stars on nine paths.')
+
+const sixFit=JSON.parse(read('six-tips.json')),sixBook=JSON.parse(read('six-choices.json'))
+const sixHigh=maxLevels(sixBook)
+const sixSheet=mask=>chooseSheet(sixBook,tipLevels(sixHigh,mask),sixFit,twins)
+assert.equal(Object.values(sixBook.counts).reduce((a,b)=>a+b,0),1075396608)
+assert.equal(sixBook.counts[379],1)
+assert.equal(sixBook.counts[378],26)
+assert.deepEqual(sixSheet(63),sixFit)
+assert.deepEqual(Object.keys(sixFit.holes).map(Number),[295,483,534,535,565,582])
+for(const [mask,base] of [[null,returns],[12,pass],[15,joined]]){
+ const doc=sixSheet(mask)
+ for(const key of ['keep','ids','T','holes'])assert.deepEqual(doc[key],base[key])
+}
+for(let mask=0;mask<64;mask++){
+ const doc=sixSheet(mask)
+ const n=[0,1,2,3,4,5].filter(i=>mask&(1<<i)).length
+ assert.equal(doc.ids.length,1613+n)
+ assert.equal(doc.T.length,2216+2*n)
+ for(const [i,v] of [247,403,469,566,561,562].entries()){
+  assert.equal(doc.T.filter(t=>t.includes(v)).length,mask&(1<<i)?7:5)
+ }
+ for(const v of [326,450,468,560,415,409,402,404])assert.equal(doc.T.filter(t=>t.includes(v)).length,7)
+}
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),before=regrow(src,rim,joined)
+ const {P,T,active}=regrow(src,rim,sixFit)
+ const trial=regrow(src,rim,sixSheet(k%2?31:47))
+ assert.equal(active.length,814)
+ const changed=new Set(),prior=sixFit.ids.map(v=>joined.ids.indexOf(v))
+ for(const [m,frame] of P.entries()){
+  unitFaces(frame,T)
+  unitFaces(trial.P[m],trial.T)
+  for(const [i,old] of prior.entries())if(old!==-1&&norm(difference(frame[i],before.P[m][old]))>1e-10)changed.add(sixFit.ids[i])
+ }
+ assert.equal(changed.size,23)
+ assert.deepEqual([...changed].filter(v=>v<617),[344,345,560,561,562,563])
+ for(const tip of [1481,1483]){
+  assert.deepEqual(sixBook.bank[tip][0],[tip])
+  assert.deepEqual(new Set(sixBook.bank[tip].flat().slice(1)),changed)
+  for(const v of sixBook.bank[tip].flat()){
+   const i=sixFit.ids.indexOf(v)
+   for(const m of [40,80,120])assert.deepEqual(P[m][i],P[0][i])
+   const excursion=Math.max(...P.map(frame=>norm(difference(P[0][i],frame[i]))))
+   assert.ok(excursion<1e-6)
+   if(v===1487)assert.ok(excursion>2.4e-7&&excursion<2.5e-7)
+  }
+ }
+}
+console.log('All 64 tip selections, both R561 and R562 traces, and the motion between marks on nine paths.')
