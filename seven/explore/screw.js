@@ -95,3 +95,27 @@ canvas.onkeydown=e=>{
 update()
 reset()
 new ResizeObserver(draw).observe(canvas)
+
+// Formula (2) in obstruction.md, using the same conservative rational
+// bounds as order.py. Round up to three significant figures for display.
+function showBound(){
+ const k=+el('target').value
+ let p=1,q=2,n=0
+ for(let j=1;j<=k;j++){
+   n+=p+q
+   const next=3*q-p
+   p=q
+   q=next
+ }
+ const R=k+.578,B=8*(22/7)*R*R/(3*n)
+ const limit=B/Math.sqrt(3*(1-(B*(R+.289))**2))
+ const digits=2-Math.floor(Math.log10(limit))
+ const bound=Math.ceil(limit*10**digits)/10**digits
+ el('targetLabel').textContent=k
+ el('faceTotal').textContent=n.toLocaleString('en-US')
+ el('ceiling').textContent=bound.toFixed(digits)
+ const ruledOut=['1/5','7/500','1/500'].filter((_,i)=>strips[i].rise[0]/strips[i].rise[1]>=bound)
+ el('comparison').textContent='Rises excluded at this width include '+ruledOut.join(', ')+'.'
+}
+el('target').oninput=showBound
+showBound()
