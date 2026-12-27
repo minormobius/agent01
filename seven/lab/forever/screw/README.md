@@ -10,6 +10,8 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Sixteen two-triangle gaps and a lower bound on refitting](gates.md) ·
+[Minimum shadow and a width-seven reversal count](shadow.md) ·
 [Traveling reversal with 18 fifth-band stars](pulse.md) ·
 [Width bounds and a necessary reversal for proper infinite growth](obstruction.md) ·
 [Rotate the strips](https://proofs.mino.mobi/seven/explore/screw.html) ·

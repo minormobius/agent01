@@ -139,6 +139,12 @@ def realize(data):
     k = data["rings"]
     selected = data.get("extra", [])
     block, parents = extend(k, selected) if selected else build(k)
+    return reconstruct(data, block, parents)
+
+
+def reconstruct(data, block, parents):
+    k = data["rings"]
+    selected = data.get("extra", [])
     dist = topology(k, block, parents, selected)
     h = rat(*data["rise"])
     q, move = step(h)
