@@ -168,3 +168,49 @@ three times on this annulus with the same sign, proving the count.
 
 These tests leave open both a reversal-rich construction and a
 construction dispensing with the ordered rim.
+
+## A common disk for many layers, even without properness
+
+Here is a geometric constraint for an embedded graph disk through
+radius k. Choose **any** viewing direction w. There is a single planar
+disk of radius 1/64 above which at least
+
+    M ≥ √2 V / (336 π k²)
+
+distinct faces contain full affine graphs, all strictly ordered on the
+whole disk. For each such face the absolute normal component along w
+is at least √(2/3)/7. This holds separately for each w. The center
+of the planar disk may depend on w and k.
+
+Indeed each complete star selects a face with j ≥ 1/(7√2) by the
+single-star estimate. At least V/3 distinct faces are selected. Shrink
+each toward its centroid by a factor of two. The projected smaller
+triangle has area j/8 ≥ √2/112. Average their indicator functions over
+the radius k disk to find a point covered by at least the claimed
+number. In space every point of a smaller triangle has distance at least
+√3/12 from the sides of its original triangle. Orthogonal projection
+restricted to its plane has least singular value |n·w| = 2j/√3, with
+n a unit normal. The projection of the original triangle therefore
+contains a disk of radius √2/84 > 1/64 around the common point. The
+smaller radius ensures interior lifts for all faces. Distinct face
+interiors are disjoint, hence their affine heights over the disk cannot
+switch order.
+
+Write the ordered heights in coordinates centered at this point as
+hᵢ + gᵢ·x. Strict order at every point of the closed disk gives
+
+    |gᵢ₊₁ − gᵢ| < 64 (hᵢ₊₁ − hᵢ).
+
+The sum of the slope differences in norm is at most 128k. Moreover,
+for any 2 ≤ m ≤ M, some m consecutive layers span height at the center
+at most 2k(m−1)/(M−m+1). Sum all spans of m layers, observing that
+each consecutive gap is used at most m−1 times. Over the whole disk
+their height span is at most twice this bound, with their slope
+diameter at most 64 times the center bound. Taking m of order √M gives
+exponentially many layers uniformly close in both height and slope.
+
+This supplies a local target for a growth procedure. It must preserve
+a common order on patches of fixed physical radius even when the
+spacing becomes exponentially small. Nothing here says that the faces
+in a stack are combinatorial neighbors or that their order extends
+past the edges.
