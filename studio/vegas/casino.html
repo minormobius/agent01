@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#170c14">
+ <title>Flamingo Casino · Vegas Möbius Strip</title>
+ <link rel="icon" href="assets/mark.svg">
+ <link rel="stylesheet" href="casino.css">
+ <link rel="stylesheet" href="casino-games.css">
+</head>
+<body>
+ <canvas id="room" tabindex="0" aria-label="Walkable casino. Drag to look around and use WASD or the arrow keys to walk."></canvas>
+ <div id="floor">
+  <div id="house"><em>Flamingo</em><small>LAS VEGAS</small></div>
+  <div id="markers"></div>
+  <div id="stick" aria-label="Drag to walk"><div></div></div>
+  <div id="floorTip"><b>Choose a table</b><span id="directions">WASD to walk · Drag to look · Click a table to sit</span></div>
+  <button id="center" aria-label="Return to lobby" title="Return to lobby" class="glass round"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+ </div>
+ <main hidden id="seat"></main>
+ <header>
+  <button class="glass" id="back"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>The Strip</span></button>
+  <div id="tableName" hidden></div>
+  <div class="tools">
+   <button class="glass" id="purse" aria-label="Play balance and session details"><span class="coin">✦</span><span id="cash">$1,000</span><small>PLAY</small></button>
+   <button id="sound" class="glass round" aria-label="Toggle table sounds" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path id="waves" d="M16 9q3 3 0 6m3-9q5 6 0 12"/><path id="muted" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+   <button id="help" class="glass round" aria-label="Rules and controls"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.7 2.7 0 1 1 4.2 2.5q-1.5 1-1.5 2.5m0 2.4v.2"/></svg></button>
+  </div>
+ </header>
+ <dialog id="guide"><button id="close" class="round" aria-label="Close">×</button><article></article></dialog>
+ <div id="notice" hidden role="status"></div>
+ <script type="module" src="casino.js"></script>
+</body>
+</html>

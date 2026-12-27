@@ -59,7 +59,7 @@ export const spots={
  paris:['Eiffel Tower',133,-10,.45,.55],
  bellagio:['Bellagio',160,-13,-.93,.22,16],
  caesars:['Caesars Palace',248,-4,-.66,.18,49],
- flamingo:['Flamingo',156,0,.46,.19],
+ flamingo:['Flamingo',15.4,10,Math.PI/2,.126],
  wheel:['High Roller',380,5,.79,.005,195],
  venice:['The Venetian',134,13,.19,.35],
  sphere:['Sphere',372,10,1.27,.025,288],

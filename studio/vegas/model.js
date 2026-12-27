@@ -1,3 +1,4 @@
+import {entrance} from './hotel.js'
 import {marquees,beam} from './signs.js'
 import * as T from './three.js'
 import {length as L,frame,point,width,TAU} from './ribbon.js'
@@ -263,6 +264,7 @@ export function makeCity(data,scene){
   }
  }
  marquees(scene,rod,dot)
+ entrance(scene,quad,rod,dot)
  const seeds=data.buildings.map(rand)
  for(base of [0,L]){
   road()
