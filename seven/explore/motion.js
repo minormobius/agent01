@@ -2,6 +2,9 @@ import {pairPanel,isPair,cost} from './two-waves.js'
 import {returnPanel,remaining} from './return-fold.js'
 import {passPanel} from './double-pass.js'
 import {cornerPanel} from './four-tips.js'
+import {frontierPanel} from './frontier.js'
+let frontierView
+const finalActive=()=>duo===frontierView
 const cornerActive=()=>duo===fourTips
 const sixActive=()=>duo===sixTips
 let sixTips,fourTips,duo,earlierPair,latestPair,newPair,added371,added373
@@ -323,7 +326,7 @@ function track(i){
    for(const b of $('waveRoots').children)b.setAttribute('aria-pressed',+b.dataset.parent===i)
    const msg=waveMode==='gate'&&flipped?'The reflected fit keeps all 338 earlier stars. Through ring five only R495 changes. On ring six we released 17 positions and added R1280.':waveMode==='gate'?'The signed distance measures the lines through R297–R1280 and R303–R495. Zero marks contact here. The test uses only the five-ring disk and one proposed fan.':waveMode==='trace'?'Assume each of 68 sites stays within 0.0005 of its old or new position. Choosing the new position at any of the first 49 forces all 68 to use the new fit.':jumps[waveMode]?'The two faces are shown alone. The old edge deliberately mixes two fits.':missing?'R'+i+' needs '+missing.map(k=>'R'+k).join(' and ')+'.':i>=232&&i<617?'R'+i+' has all seven faces.'+((gains.includes(i)||i===422||i===555)?' This star was open in the 325-star fit.':''):'Select a fifth-ring parent to inspect its fan.'
    const locked=(isPair(waveMode)&&Object.keys(wave.holes).length===(sixActive()?6:cornerActive()?8:doubleActive()?10:latest()?12:14)||tipActive()||waveMode==='mix'&&Object.keys(wave.holes).length===(wave.holes[326]?17:16))&&missing
-   $('fanStatus').textContent=waveMode==='pass409'?'Only the two faces are shown. The signed distance compares their highlighted lines in 3D.':isPair(waveMode)&&isDetail(waveMode)?'Only the two contact faces are shown. Crossing restores one old face for comparison.':isPair(waveMode)&&latest()&&[560,415].includes(i)&&!missing?'R'+i+' has seven triangles. The new tip is R'+(i===560?1478:1097)+'.':isPair(waveMode)&&[468,450].includes(i)&&!missing?'R'+i+' has seven triangles. The new tip is R'+(i===468?1237:1190)+'.':tracing326()?'Step '+highlights().indexOf(i)+' of 11. The strip shows the faces along one shortest route. Tap a label to follow it.':waveMode==='pinch'?'The two triangles are shown alone. The crossing view deliberately restores the old rim triangle.':tipActive()&&i===326&&tipMode!=='old'?'R1403 completes the seven triangles at R326. The other 368 stars stay closed.':msg+(locked?([326,450,483,562,582].includes(i)?' The two neighbors are too far apart.':' Any available unit attachment pierces the sheet.'):'')
+   $('fanStatus').textContent=finalActive()&&isPair(waveMode)?waveMode==='relay'?'Choose All five to return to the certified sheet.':msg:waveMode==='pass409'?'Only the two faces are shown. The signed distance compares their highlighted lines in 3D.':isPair(waveMode)&&isDetail(waveMode)?'Only the two contact faces are shown. Crossing restores one old face for comparison.':isPair(waveMode)&&latest()&&[560,415].includes(i)&&!missing?'R'+i+' has seven triangles. The new tip is R'+(i===560?1478:1097)+'.':isPair(waveMode)&&[468,450].includes(i)&&!missing?'R'+i+' has seven triangles. The new tip is R'+(i===468?1237:1190)+'.':tracing326()?'Step '+highlights().indexOf(i)+' of 11. The strip shows the faces along one shortest route. Tap a label to follow it.':waveMode==='pinch'?'The two triangles are shown alone. The crossing view deliberately restores the old rim triangle.':tipActive()&&i===326&&tipMode!=='old'?'R1403 completes the seven triangles at R326. The other 368 stars stay closed.':msg+(locked?([326,450,483,562,582].includes(i)?' The two neighbors are too far apart.':' Any available unit attachment pierces the sheet.'):'')
   }else if(fit==='paired'){
    const states={286:'R286 now has all seven triangles. Eight fifth-ring positions were released to close this fan.',287:'R287 stays complete as R286 closes beside it.',327:'R327 stays complete. Its child R868 anchors the triangle that needed to move.',534:'R534 still needs R1410. Its triangle on R868 and R1409 was repositioned.',328:'R328 cannot close while these five rings stay fixed. Its proof requires a shift above 0.00150.',329:'R329 cannot close while these five rings stay fixed. Its proof requires a shift above 0.00005.'}
    $('fanStatus').textContent=edgeMode==='old'?'Restoring R1409 alone drives the pink edge from R534 through the green triangle on R105, R286 and R468. Rotate to see the crossing.':edgeMode==='new'?'The orange triangle turns away from the green one. The two faces stay separated on all nine paths.':states[i]||(missing?'R'+i+' still needs '+missing.map(k=>'R'+k).join(' and ')+'.':'Try Old edge and New edge to compare the same two triangles.')
@@ -364,8 +367,8 @@ function stop(){
 }
 function load(name,retain=false){
  stop()
- if(name==='six-tips'||name==='four-tips'||name==='two-waves'||name==='return-fold'||name==='double-pass'){
-  duo=name==='six-tips'?sixTips:name==='four-tips'?fourTips:name==='double-pass'?newPair:name==='return-fold'?latestPair:earlierPair
+ if(name==='frontier'||name==='six-tips'||name==='four-tips'||name==='two-waves'||name==='return-fold'||name==='double-pass'){
+  duo=name==='frontier'?frontierView:name==='six-tips'?sixTips:name==='four-tips'?fourTips:name==='double-pass'?newPair:name==='return-fold'?latestPair:earlierPair
   view=resetView()
   duo.reset();return
  }
@@ -373,6 +376,8 @@ function load(name,retain=false){
  else if(name==='mix'){waveMode='mix';name='wave';restore=true;retain=false}
  else if(name==='wave'&&!retain)waveMode='sheet'
  const pair=name==='wave'&&retain&&isPair(waveMode)
+ $('frontier').setAttribute('aria-pressed',pair&&finalActive())
+ $('frontierControls').hidden=!pair||!finalActive()
  $('six-tips').setAttribute('aria-pressed',pair&&sixActive())
  $('four-tips').setAttribute('aria-pressed',pair&&cornerActive())
  $('cornerControls').hidden=!pair||!(cornerActive()||sixActive())
@@ -460,7 +465,7 @@ function load(name,retain=false){
   }
  }
  $('metric').textContent=triple||four?'Distance from pose A':'Distance from start'
- $('title').textContent=rebuild?(fit==='wave'?pair?(sixActive()?'Six tips and six gaps':cornerActive()?'Four tips and eight gaps':doubleActive()?'Two crossings between A and B':latest()?'One local repair, one across a fold':'Two waves across the folds'):tip?'Eleven steps to R326':mixing?'Mix 21 patches':'Across the folds':fit==='paired'?'Two stars together':compareFit()?'Six blocked fans':fit==='holes'?'63 sites to place':'Six fans reopened'):rim?'Ring six in progress':five?(depth===5?'Five':'Four')+' rings in motion':nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
+ $('title').textContent=rebuild?(fit==='wave'?pair?(finalActive()?'One gap at R565':sixActive()?'Six tips and six gaps':cornerActive()?'Four tips and eight gaps':doubleActive()?'Two crossings between A and B':latest()?'One local repair, one across a fold':'Two waves across the folds'):tip?'Eleven steps to R326':mixing?'Mix 21 patches':'Across the folds':fit==='paired'?'Two stars together':compareFit()?'Six blocked fans':fit==='holes'?'63 sites to place':'Six fans reopened'):rim?'Ring six in progress':five?(depth===5?'Five':'Four')+' rings in motion':nine?'Nine paths, four poses':four?'Four visits, one sweep':triple?'Three poses, 43 shared sites':'Motion on three rings'
  $('triple').setAttribute('aria-pressed',triple)
  $('four').setAttribute('aria-pressed',four&&!nine)
  $('visits').hidden=!four
@@ -511,7 +516,11 @@ function load(name,retain=false){
    if(fit==='wave'){
     if(pair){
      $('claim').textContent=(wave.ids.length-617)+' of 1,008 rim sites · '+(385-Object.keys(wave.holes).length)+' of 385 stars complete'
-     if(sixActive()){
+     if(finalActive()){
+      $('context').textContent='Claude closed R534, R295 and R535. Refitting six sites on ring four helped close R582 and R483. The 384 stars stay closed on all nine paths with clearance above 0.002.'
+      document.querySelector('.fine').textContent='Both candidate tips at R565 cross the sheet. At least one of nine sites must move more than 0.007 of an edge to finish this fit.'
+      document.querySelector('.note a').href+='#one-gap-at-r565'
+     }else if(sixActive()){
       $('context').textContent='The 25 sites in the R561 and R562 repair each travel less than a millionth of an edge from their starting positions. Claude’s two pairs work together with R469 and R566. All 373 earlier stars stay closed, whichever of the six tips you select.'
       document.querySelector('.fine').textContent='Switching tips compares separate fits. Play follows one fit with clearance above 0.002 on all nine paths. To finish the fullest sheet, six or more current sites must move by over 0.00001. At R582 alone, one neighbor must move by more than 0.10279.'
       document.querySelector('.note a').href+='#six-tips-on-one-sheet'
@@ -573,7 +582,7 @@ function advance(t){
  }
  if(raf)raf=requestAnimationFrame(advance)
 }
-const modes=['six-tips','four-tips','double-pass','return-fold','two-waves','r326','mix','wave','regrown','rim','five','nine','four','wide','short','triple']
+const modes=['frontier','six-tips','four-tips','double-pass','return-fold','two-waves','r326','mix','wave','regrown','rim','five','nine','four','wide','short','triple']
 function jump(){
  const preset=location.hash.slice(1)
  if(modes.includes(preset)){
@@ -628,6 +637,7 @@ function init(data){
  earlierPair=pairPanel(data[23],added371,twins,reloadPair)
  added373=data[24]
  latestPair=returnPanel(data[25],added373,twins,reloadPair)
+ frontierView=frontierPanel(data[32],reloadPair,k=>{stop();show(k)})
  sixTips=cornerPanel(data[31],data[30],twins,reloadPair)
  fourTips=cornerPanel(data[29],data[28],twins,reloadPair)
  newPair=passPanel(data[27],data[26],twins,reloadPair,k=>{stop();show(k)})
@@ -709,7 +719,7 @@ function init(data){
  }
  $('status').hidden=true
  const preset=location.hash.slice(1)
- load(modes.includes(preset)?preset:'six-tips')
+ load(modes.includes(preset)?preset:'frontier')
  for(const b of document.querySelectorAll('[data-layer]'))b.onclick=()=>{
   if(layer!==b.dataset.layer){
    layer=b.dataset.layer
@@ -787,6 +797,6 @@ function init(data){
  }
  new ResizeObserver(()=>paint()).observe(mesh)
 }
-Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure','regrown','limits','frontier','paired','wave','trace','lever','twins','mix','catalogue','r326','two-waves','wave-choices','return-fold','return-choices','double-pass','pass-choices','four-tips','tip-choices','six-tips','six-choices'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue,r326,waves,choices,latestFit,levels,passFit,passChoices,joinedFit,tipChoices,sixFit,sixChoices])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue,r326,waves,choices,latestFit,levels,passFit,passChoices,joinedFit,tipChoices,sixFit,sixChoices])).catch(()=>{
+Promise.all(['tracks','poses','sweep','patterns','radii','rings','rim','fans','trial','closure','regrown','limits','frontier','paired','wave','trace','lever','twins','mix','catalogue','r326','two-waves','wave-choices','return-fold','return-choices','double-pass','pass-choices','four-tips','tip-choices','six-tips','six-choices','frontier-fit'].map(name=>fetch('./'+name+'.json').then(r=>r.json()))).then(([tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue,r326,waves,choices,latestFit,levels,passFit,passChoices,joinedFit,tipChoices,sixFit,sixChoices,frontierFit])=>init([...tracks,poses,sweep,patterns,radii,rings,rim,fans,trial,closure,regrown,limits,frontier,paired,wave,trace,lever,twins,mix,catalogue,r326,waves,choices,latestFit,levels,passFit,passChoices,joinedFit,tipChoices,sixFit,sixChoices,frontierFit])).catch(()=>{
  $('status').innerHTML='Could not load the poses. <a href="../papers/p22/paper.html#figure">Open the embedded viewer</a>.'
 })

@@ -268,3 +268,11 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 @media(max-width:940px){.choice{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:941px) and (max-width:1460px){.intro{flex-wrap:wrap}.choice{width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}.choice #four-tips{grid-column:span 1}.choice button{font-size:.85rem}}
 @media(min-width:1461px) and (max-width:2050px){.intro{flex-wrap:wrap}.choice{width:100%}.choice button{font-size:.85rem;padding-inline:3px}}
+#frontierControls{display:grid;gap:5px}
+#frontierControls .duoRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+#frontierControls .duoRow:first-child{grid-template-columns:repeat(5,minmax(0,1fr))}
+#wavePanel #frontierControls button{padding-inline:1px;min-height:34px}
+#frontierControls [data-omit][aria-pressed=true]{background:#006e65}
+@media(max-width:940px){.choice #six-tips{white-space:normal}}
+#frontierControls .duoRow:last-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}
+#compareFolds{font:600 .82rem/1.6 ui-monospace,monospace;text-align:center;color:#005d56}
