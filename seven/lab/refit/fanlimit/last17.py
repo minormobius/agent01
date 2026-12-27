@@ -241,7 +241,7 @@ def catalogue(paths, base, groups, compatible, rows, g, extra):
     on = independent([two, g[415]], {2, 4})
     off = independent([old[i] for i in (254, 403, 415)], {4})
     regions.append(on | off)
-    only_off = {}
+    only_off = {4: off - on}
     for patch, sites in [(8, [468]), (15, [560, 561, 562]), (17, [582])]:
         on = independent([g[i] for i in sites], {patch})
         off = independent(

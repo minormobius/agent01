@@ -1,7 +1,7 @@
 // Three stages of each repair, on top of the R326 sheet.
 import {chooseSheet,legal} from './mix.js'
 
-export const isPair=mode=>['duo','relay','near468','far450'].includes(mode)
+export const isPair=mode=>['duo','repair','fold415','relay','near468','far450'].includes(mode)
 export const maxLevels=book=>book.groups.map(g=>g.variants.length-1)
 export function pairLevels(levels,a,b){
  const next=levels.slice()

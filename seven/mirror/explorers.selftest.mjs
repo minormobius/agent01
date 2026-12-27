@@ -538,3 +538,55 @@ for(let k=0;k<9;k++){
  assert.deepEqual([...changed].filter(v=>v<617),[344,560,561,562])
 }
 console.log('Two repairs, nine stage combinations, four contact views and 371 stars on all paths.')
+
+import {closureLevels,remaining} from '../explore/return-fold.js'
+const returns=JSON.parse(read('return-fold.json')),levels=JSON.parse(read('return-choices.json'))
+const highest=maxLevels(levels)
+assert.equal(Object.values(levels.counts).reduce((a,b)=>a+b,0),36864000)
+assert.equal(levels.counts[373],1)
+assert.equal(levels.counts[372],19)
+assert.equal(levels.conflicts.length,7)
+assert.deepEqual(levels.waves.map(chain=>chain.map(g=>g.length)),[[1,3,4,5,5,2,1],[1,1,1,5,4,3,1,1]])
+const joinedSheet=selection=>chooseSheet(levels,selection,returns,twins)
+assert.deepEqual(joinedSheet(highest),returns)
+for(const [[i,u],[j,v]] of levels.conflicts){
+ const bad=highest.slice()
+ bad[i]=u;bad[j]=v
+ assert.throws(()=>joinedSheet(bad))
+}
+const joinedStages=[]
+for(let a=0;a<=1;a++)for(let b=0;b<=2;b++){
+ const doc=joinedSheet(closureLevels(highest,a,b)),gains=a+Number(b===2)
+ assert.equal(doc.ids.length,1611+gains)
+ assert.equal(doc.T.length,2212+2*gains)
+ assert.equal(remaining(doc),13-a)
+ for(const v of [326,450,468])assert.equal(doc.T.filter(t=>t.includes(v)).length,7)
+ for(const [v,closed] of [[560,a],[415,b===2]]){
+  assert.equal(doc.T.filter(t=>t.includes(v)).length,closed?7:5)
+ }
+ if(!a&&!b)for(const key of ['keep','ids','T','holes'])assert.deepEqual(doc[key],duet[key])
+ joinedStages.push(doc)
+}
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),before=regrow(src,rim,duet)
+ const {P,T,active}=regrow(src,rim,returns)
+ const trial=regrow(src,rim,joinedStages[k%6])
+ assert.equal(active.length,811)
+ const changed=new Set(),prior=returns.ids.map(v=>duet.ids.indexOf(v))
+ for(const [m,frame] of P.entries()){
+  unitFaces(frame,T)
+  unitFaces(trial.P[m],trial.T)
+  for(const [i,old] of prior.entries())if(old!==-1){
+   const d=norm(difference(frame[i],before.P[m][old]))
+   if(d>1e-10)changed.add(returns.ids[i])
+  }
+  for(const old of [true,false]){
+   const small=detail({P:frame,stable:P[60]},before,returns,duet,m,'fold415',old)
+   unitFaces(small.P,small.T)
+  }
+ }
+ assert.equal(changed.size,41)
+ assert.deepEqual([...changed].filter(v=>v<617),[258,343,344,421,422,559,560,561])
+ for(const chain of levels.waves)for(const v of chain.flat().slice(1))assert.ok(changed.has(v))
+}
+console.log('R560 and R415, 373 stars, six stage combinations and both traces on nine paths.')

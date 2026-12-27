@@ -59,12 +59,20 @@ def extend(groups, base, index, paths):
     assert not variable & (r326.PATCH | set().union(*(links[v] for v in r326.PATCH)))
     for near, far in [(NEAR468, FAR468), (NEAR450, FAR450)]:
         assert not (near & far) and all(links[i].isdisjoint(far) for i in near)
-    for k, steps in REVISIONS.items():
+    assert all(len(groups[k]["variants"]) == 2 for k in REVISIONS)
+    owner, first = add_levels(groups, base, index, paths, REVISIONS)
+    assert groups[8]["gains"] == [[], [467], [467], [467, 468]]
+    assert groups[15]["gains"] == [[], [344], [344]]
+    assert groups[20]["gains"] == [[], [452], [450, 452]]
+    return owner, first
+
+
+def add_levels(groups, base, index, paths, revisions):
+    for k, steps in revisions.items():
         variants = groups[k]["variants"]
         added = set.union(*steps) - variants[-1].keys()
         for v in variants:
             v.update({j: base[j] for j in added if j in base})
-        assert len(variants) == 2
         for step in steps:
             variants.append(variants[-1] | {j: index[j] for j in step})
     owner = {}
@@ -95,9 +103,6 @@ def extend(groups, base, index, paths):
         ]
     for v in range(232, 617):
         assert len({owner[i] for i in (links[v] & index.keys()) - first.keys()}) <= 1
-    assert groups[8]["gains"] == [[], [467], [467], [467, 468]]
-    assert groups[15]["gains"] == [[], [344], [344]]
-    assert groups[20]["gains"] == [[], [452], [450, 452]]
     return owner, first
 
 
@@ -198,9 +203,7 @@ def propagation(paths, base, index):
     return waves
 
 
-def certify(paths, base, index, stages, plan):
-    groups, _, _ = mix.options(stages, paths)
-    owner, first = extend(groups, base, index, paths)
+def face_versions(groups, owner, first, index, plan):
     # Each edge and each face involves at most one varying group.
     # Hence checking the minimum and single-group extensions covers all.
     for i, j in r326.bars:
@@ -215,7 +218,13 @@ def certify(paths, base, index, stages, plan):
                 if labels.issuperset(t)
                 for e in combinations(t, 2)
             } == {(i, j) for i in labels for j in links[i] & labels if i < j}
-    tri, choice = enumerate_faces(groups, owner, index, plan)
+    return enumerate_faces(groups, owner, index, plan)
+
+
+def certify(paths, base, index, stages, plan):
+    groups, _, _ = mix.options(stages, paths)
+    owner, first = extend(groups, base, index, paths)
+    tri, choice = face_versions(groups, owner, first, index, plan)
     clashes = contacts(paths, base, index, groups, tri, choice)
 
     def ok(a, b):
@@ -270,6 +279,7 @@ def displacement(paths, base, index, stages):
         for c in paths
     )
     print("All choices require 14 changes plus one for each open R450, R467 and R468.")
+    return rows, g, region, only_off
 
 
 def main():
