@@ -1,0 +1,86 @@
+"""Install r657.json on Codex's 373-star sheet and certify all nine paths.
+
+    python seven/lab/corners/check.py [folder of Codex's fanlimit code]
+
+The exact work is Codex's own: append_rows checks the marks, mix.lift bounds the
+path error, check_tubes proves the clearance. The last lines are a separate
+floating-point look at the same paths, sharing none of that code.
+"""
+
+import json
+import os
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+code = Path(sys.argv[1] if len(sys.argv) > 1 else here.parent / "refit/fanlimit").resolve()
+if not (code / "return_fold.py").exists():
+    sys.exit("Needs seven/lab/refit/fanlimit from branch claude/seven-frame-refit.")
+sys.path.insert(0, str(code))
+os.chdir(code)
+
+import mix
+import numpy as np
+import return_fold
+from ripple import R, append_rows, check_tubes, links, read, triangles
+
+DATA = json.loads((here / "r657.json").read_text())
+
+
+def look(paths, index, T):
+    """Edges against faces, sampled. Counts piercings and the worst edge length."""
+    C = np.array([[[[float(x) / R for x in a] for a in q] for q in p] for p in paths])
+    T = np.array(T)
+    E = np.array(sorted({tuple(sorted((t[i], t[j]))) for t in T for i, j in ((0, 1), (0, 2), (1, 2))}))
+    hits, worst, times = 0, 0.0, np.linspace(-1, 1, 17)
+    for c in C:
+        for x in times:
+            P = c @ np.polynomial.chebyshev.chebvander([x], 31)[0]
+            worst = max(worst, abs(np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1) - 1).max())
+            mid, cen = P[E].mean(1), P[T].mean(1)
+            for s in range(0, len(E), 400):
+                i, j = np.nonzero(((mid[s : s + 400, None] - cen[None]) ** 2).sum(-1) < 1.17)
+                e, t = E[s + i], T[j]
+                k = ~(e[:, :, None] == t[:, None, :]).any((1, 2))
+                e, t = e[k], t[k]
+                p, q, a, b, d = (P[v] for v in (e[:, 0], e[:, 1], t[:, 0], t[:, 1], t[:, 2]))
+                n = np.cross(b - a, d - a)
+                u, v = ((p - a) * n).sum(1), ((q - a) * n).sum(1)
+                z = u * v < 0
+                y = p[z] + (u[z] / (u[z] - v[z]))[:, None] * (q - p)[z]
+                a, b, d, n = a[z], b[z], d[z], n[z]
+                inside = np.ones(len(y), bool)
+                for f, g in ((a, b), (b, d), (d, a)):
+                    inside &= (np.cross(g - f, y - f) * n).sum(1) > 0
+                hits += int(inside.sum())
+    print(f"Separate look at {len(times)} times on {len(C)} paths: {hits} piercings, worst edge error {worst:.0e}")
+    assert hits == 0 and worst < 1e-6
+
+
+def main():
+    Y, Z, plan, normals, _, active, base, *_ = return_fold.build()
+    Y, Z, plan, normals, active, index, depth = append_rows(
+        Y, plan, active, base, DATA, distance_scale=10**16
+    )
+    before, after = mix.complete(base), mix.complete(index)
+    assert after == before | {247, 403} and len(after) == 375 and depth == 13
+    assert index.keys() - base.keys() == {1067, 1068}
+    moved = {v for v, _ in DATA["order"]} & base.keys()
+    assert len(moved) == 23 and min(moved) >= 232
+    T = [[index[v] for v in t] for t in triangles if set(t) <= index.keys()]
+    assert len(T) == 2220 and len(index) == 1615
+    nine = read("nine")
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        paths = list(
+            pool.map(mix.lift, [(nine, r, Y, Z, plan, normals, active) for r in nine["paths"]])
+        )
+    assert len(paths) == 9
+    check_tubes(paths, T, radius_limit=R // 100, individual=True)
+    print("R247 and R403 closed.", len(after), "stars,", len(index), "vertices,", len(T), "faces.")
+    print("Still open:", sorted(set(range(232, 617)) - after))
+    look(paths, index, T)
+
+
+if __name__ == "__main__":
+    main()
