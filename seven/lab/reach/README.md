@@ -66,10 +66,41 @@ centers are unchanged in the larger proof, whose correction cube is smaller.
 The same exclusions therefore apply here. This argument does not classify
 the 517 gaps needing three triangles or forbid moving the seed.
 
-**Next experiment.** Target a new center with three full rings. Choose a
-center already two edges inside, identify every missing star needed for the
-third ring, and refit their shared tips together with nearby old vertices.
-Measure depth gains and retained stars before rewarding added faces.
+### Targets for a third ring
+
+For a center with two complete rings, enumerate every distinct unfinished
+vertex at distance two. Completing precisely those stars is necessary and
+sufficient to give the center a third ring. The same 45 centers lack just
+one star before and after growth. Among vertices added after the seed, nine
+centers lack two. These are zero-based vertex IDs in the witness.
+
+| Center | Unfinished vertices | Faces needed at each | Exclusions with old vertices fixed |
+| ---: | --- | --- | --- |
+| 59334 | 64445, 81157 | 2, 3 | 64445 fails by angle |
+| 112645 | 106693, 115888 | 3, 4 | open |
+| 214977 | 255525, 266732 | 3, 3 | open |
+| 218847 | 230282, 270198 | 2, 3 | both choices at 230282 cross |
+| 362321 | 405359, 419079 | 3, 4 | open |
+| 385844 | 454767, 461658 | 3, 3 | open |
+| 417405 | 417404, 443953 | 2, 2 | both choices at each vertex cross |
+| 638182 | 717459, 726566 | 2, 3 | one choice at 717459 crosses |
+| 642432 | 692528, 726956 | 3, 3 | open |
+
+Run `node targets.mjs` to enumerate the targets from the viewer's integer
+triangle indices. Only full stars are traversed, so reading the next neighbor
+in each oriented incident face enumerates all seven neighbors. After the
+full proof run `python3 -S blockers.py` to test the two-face gaps using the
+proof witness. For each endpoint and blocker, its full set of earlier
+dependencies reproduces the same Newton center as the complete computation.
+The script uses the interval tests of the seed check. Face IDs 525237 and
+566870 cut the two choices at 417404. Faces 640578 and 540956 cut the two
+at 443953. Thus even the smallest repair, around 417405, requires moving
+old vertices. The open entries carry no claim of feasibility.
+
+**Next experiment.** Start at 638182. One of its two-step choices survives
+the listed exclusions. Test the other gap jointly with it and refit their
+neighborhood as needed. Measure depth gains and retained stars before
+rewarding added faces.
 
 ## How the grower works
 
