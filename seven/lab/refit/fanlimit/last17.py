@@ -182,8 +182,9 @@ def check(paths, index, base, groups, compatible, *, closed326=False):
     assert all(extra.isdisjoint(g[i]) for i in rows.keys() - {247, 403})
     print("Free R657, intervals", n, "support", sorted(extra))
     print(f"At least {count} displacements above 0.00001 throughout all nine motions.")
-    catalogue(paths, base, groups, compatible, rows, g, extra)
+    regions = catalogue(paths, base, groups, compatible, rows, g, extra)
     long_chords(paths, base, index, groups)
+    return rows, g, regions
 
 
 def catalogue(paths, base, groups, compatible, rows, g, extra):
@@ -240,16 +241,19 @@ def catalogue(paths, base, groups, compatible, rows, g, extra):
     on = independent([two, g[415]], {2, 4})
     off = independent([old[i] for i in (254, 403, 415)], {4})
     regions.append(on | off)
+    only_off = {}
     for patch, sites in [(8, [468]), (15, [560, 561, 562]), (17, [582])]:
         on = independent([g[i] for i in sites], {patch})
         off = independent(
             [old[i] for i in sites + ([467] if patch == 8 else [])], {patch}
         )
+        only_off[patch] = off - on
         regions.append(on | off)
-    disjoint(regions)
+    region = disjoint(regions)
     print(
         f"All choices require at least {len(constant)} + 3 + 1 + 3 + 1 = {len(rows)} changes, or {len(rows) + 1} if R467 stays open."
     )
+    return (region, only_off)
 
 
 def long_chords(paths, base, final, groups):

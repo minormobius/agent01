@@ -485,3 +485,56 @@ for(let k=0;k<9;k++){
  assert.deepEqual(changed,replaced326)
 }
 console.log('R326, 369 stars, 11 refitted sites and both sides of the crossing on nine paths.')
+
+import {pairLevels,maxLevels,cost} from '../explore/two-waves.js'
+const duet=JSON.parse(read('two-waves.json')),book=JSON.parse(read('wave-choices.json'))
+const high=maxLevels(book)
+assert.equal(Object.values(book.counts).reduce((a,b)=>a+b,0),15482880)
+assert.equal(book.counts[371],1)
+assert.equal(book.conflicts.length,5)
+assert.deepEqual(book.waves.map(layers=>layers.map(step=>step.length)),[[1,1],[1,4,3,3,2,1]])
+assert.deepEqual(book.waves.map(layers=>layers[0][0]),[1231,560])
+const upgraded=levels=>chooseSheet(book,levels,duet,twins)
+assert.deepEqual(upgraded(high),duet)
+for(const [[i,u],[j,v]] of book.conflicts){
+ const broken=high.slice()
+ broken[i]=u;broken[j]=v
+ assert.ok(!legal(book,broken))
+ assert.throws(()=>upgraded(broken))
+}
+const variants=[]
+for(let a=0;a<3;a++)for(let b=0;b<3;b++){
+ const doc=upgraded(pairLevels(high,a,b)),gains=Number(a===2)+Number(b===2)
+ assert.equal(doc.ids.length,1609+gains)
+ assert.equal(doc.T.length,2208+2*gains)
+ assert.equal(cost(doc),16-gains)
+ assert.ok(!doc.holes[326])
+ for(const [v,step] of [[468,a],[450,b]]){
+  assert.equal(doc.T.filter(t=>t.includes(v)).length,step===2?7:5)
+ }
+ if(!a&&!b)for(const key of ['keep','ids','T','holes'])assert.deepEqual(doc[key],extra[key])
+ variants.push(doc)
+}
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),before=regrow(src,rim,extra)
+ const {P,T,active}=regrow(src,rim,duet)
+ const trial=regrow(src,rim,variants[k])
+ assert.equal(active.length,810)
+ const changed=new Set(),prior=duet.ids.map(v=>extra.ids.indexOf(v))
+ for(const [m,frame] of P.entries()){
+  unitFaces(frame,T)
+  unitFaces(trial.P[m],trial.T)
+  for(const [i,old] of prior.entries())if(old!==-1){
+   const d=norm(difference(frame[i],before.P[m][old]))
+   if(d>1e-10)changed.add(duet.ids[i])
+  }
+  for(const mode of ['near468','far450'])for(const old of [true,false]){
+   const small=detail({P:frame,stable:P[60]},before,duet,extra,m,mode,old)
+   unitFaces(small.P,small.T)
+  }
+ }
+ assert.equal(changed.size,26)
+ for(const v of book.waves.flat(2))assert.ok(changed.has(v))
+ assert.deepEqual([...changed].filter(v=>v<617),[344,560,561,562])
+}
+console.log('Two repairs, nine stage combinations, four contact views and 371 stars on all paths.')

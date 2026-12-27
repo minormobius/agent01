@@ -163,32 +163,40 @@ def piercing(c, ids, k=0, m=1, *, pad=0):
         assert len(signs) == 1
 
 
-def compatible(a, b):
+def compatible(a, b, *, forbidden=blocks):
     if a is None or b is None or a == b:
         return True
-    return a[0] != b[0] and all({a, b} != {p, q} for p, q, _, _ in blocks)
+    return a[0] != b[0] and all({a, b} != {p, q} for p, q, _, _ in forbidden)
 
 
-def distribution(groups):
+def distribution(groups, *, start=341, forbidden=blocks):
     # Convolve the independent components of the conflict graph.
     edges = [set() for g in groups]
-    for (i, _), (j, _), _, _ in blocks:
+    for (i, _), (j, _), _, _ in forbidden:
         edges[i].add(j)
         edges[j].add(i)
-    result = Counter({341: 1})
+    result = Counter({start: 1})
     for comp in components(range(len(groups)), edges):
         indices = sorted(comp)
         factor = Counter()
         for levels in product(*(range(len(groups[i]["variants"])) for i in indices)):
             selections = list(zip(indices, levels))
-            if all(compatible(a, b) for a, b in combinations(selections, 2)):
+            if all(
+                compatible(a, b, forbidden=forbidden)
+                for a, b in combinations(selections, 2)
+            ):
                 factor[sum(len(groups[i]["gains"][k]) for i, k in selections)] += 1
         next_counts = Counter()
         for a, u in result.items():
             for b, v in factor.items():
                 next_counts[a + b] += u * v
         result = next_counts
-    assert min(result) == 341 and max(result) == 368 and sum(result.values()) == 4423680
+    if start == 341:
+        assert (
+            min(result) == 341
+            and max(result) == 368
+            and sum(result.values()) == 4423680
+        )
     print("Star counts", sorted(result.items()))
     return dict(sorted(result.items()))
 

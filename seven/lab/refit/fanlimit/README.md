@@ -4,6 +4,8 @@ Seven around in three dimensions · Research note for independent review · 27 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
+**[R468 and R450 close in either order](https://proofs.mino.mobi/seven/explore/#two-waves).** Both repairs keep R326 and all earlier stars. Together they reach **371 of 385 stars, 994 of 1,008 rim sites and 2,212 faces** on all nine paths. The new crossings force changes across folds. [Proof and limits](#two-waves-across-the-folds) · Run `python3 -S two_waves.py` here.
+
 **[R326 closes across a fold](https://proofs.mino.mobi/seven/explore/#r326).** All 368 completed stars survive. The nine paths now carry **369 of 385 stars, 992 of 1,008 rim sites and 2,208 faces**. The first five rings keep their earlier motions. With three additional rim anchors, the repair must reach 11 edges away and this one does. [Proof and limits](#r326-closes-on-ring-six) · Run `python3 -S r326.py` here.
 
 **Previous fit.** [Mix 21 patches](https://proofs.mino.mobi/seven/explore/#mix) reaches **368 of 385 stars, 991 of 1,008 rim sites and 2,206 faces**. The [patch count](#twenty-one-patches-and-three-crossings) gives 4,423,680 compatible combinations. On the fullest fit [all 17 gaps stay blocked](#the-last-seventeen-gaps). Across [every compatible choice](#the-same-bound-across-all-4423680-choices), any completion moves at least 17 current sites by more than 0.00001, even with all inner rings free. For the 368-star results run `python3 -S mix.py` here.
@@ -29,13 +31,15 @@ The reference is the **refitted** five-ring disk on 617 sites in §15. A fan com
 | Larger refits | 385 | 605 | 367 | 1,607 | 2,204 |
 | R541 closed | 385 | 606 | 368 | 1,608 | 2,206 |
 | R326 closed | 385 | 607 | 369 | 1,609 | 2,208 |
+| R326 plus either R468 or R450 | 385 | 608 | 370 | 1,610 | 2,210 |
+| R326 plus both | 385 | 609 | 371 | 1,611 | 2,212 |
 | Target | 385 | 623 | 385 | 1,625 | 2,240 |
 
 The 324-star construction leaves **63 private sites at 61 stars**. The 59 one-site gaps and two two-site gaps are listed by parent in the viewer data. The tests below prove that the 324-star disk also requires a change on ring five or further in. The exclusion applies to one family of inner placements. It gives no obstruction to an unrelated static disk, a different refit or an infinite sheet in general. A complete moving sixth ring would itself still be finite.
 
 ## Replay
 
-Run all eight commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
+Run all nine commands here using Python 3.11 or newer, with assertions enabled. Only the standard library and the accompanying Paper 22 tree are used. Allow several minutes.
 
 ```sh
 python3 -S verify_fans.py
@@ -46,11 +50,14 @@ python3 -S ripple.py
 python3 -S last44.py
 python3 -S mix.py
 python3 -S r326.py
+python3 -S two_waves.py
 ```
 
 The first command recomputes all nine reference predictors and checks every cell of `angles.json.gz`. The second checks the witness `escape.json` and the new nine paths, including the three new exclusions. The third classifies all unfinished fans of the 324-star fit at the marked placements. The fourth replays the joint fit, the crossing and the remaining two continuous exclusions. The fifth checks the 338-star, 339-star and 341-star fits, both crossings and the time-dependent R297 claims. It can run on its own. Add `--write` to regenerate `explore/wave.json`, `explore/trace.json`  , `explore/lever.json` and `explore/twins.json`. These use the earlier inner-disk and continuation results of Paper 22 as inputs. The searches that found the witnesses are outside the trusted computation. The verifiers compare the viewer files when present. Use `--write` on the second command to regenerate `explore/regrown.json` in a checkout and on the third for `explore/frontier.json`. The same flag on the fourth command regenerates `explore/paired.json`. The sixth checks all 44 unfinished stars on the 341-star fit at the four marks. The seventh checks the patch catalogue, the 368-star fit and the 17-displacement bound. It runs independently of the other commands and uses up to three workers. Add `--write` to it to regenerate `explore/mix.json` and `explore/catalogue.json`. The rows of `explore/limits.json` are the printed triples of parent, millionths and sorted support.
 
 The eighth command replays the catalogue and the new 369-star result independently with up to three workers. It checks the continuous motions, the repair radius at A and B and the remaining displacement bound. Add `--write` to regenerate `explore/r326.json`. The similarly named file in this folder contains high-precision inputs to the proof.
+
+The ninth command independently checks the 371-star construction, the enlarged catalogue, the forced changes across each fold and the remaining displacement bound. It uses up to three workers. Add `--write` to regenerate `explore/two-waves.json` and `explore/wave-choices.json`.
 
 ## How much has to move?
 
@@ -389,3 +396,70 @@ Finally suppose one of the eight rim sites stays fixed. Together with two fixed 
 Consequently **every one of the 4,423,680 compatible choices** admits this repair, gaining exactly one star. The unique largest choice has 369. Each remaining gap there needs one private site. The parents are R247, R295, R403, R415, R450, R468, R469, R483, R534, R535, R560, R561, R562, R565, R566 and R582.
 
 [The displacement replay](last17.py) drops R326 and replaces the two R469 piercing witnesses. The first uses edge (287, 763) against (469, 1240, 764), the second edge (72, 199) against (469, 1239, 1240). The disjoint-support count becomes 8 + 3 + 1 + 3 + 1. At every instant of every updated choice, a complete sixth ring requires **at least 16 existing sites to move by more than 0.00001**, or 17 if R467 is open. This holds even with all inner positions free. The four other long-chord estimates above still apply. These results concern finite fits and leave the infinite sheet open.
+
+## Two waves across the folds
+
+**Result.** Start with the 369-star placement including R326. Each of R468 and R450 can close first, and the second closure keeps the first one. In the combined fit, **all 369 earlier stars survive**. There are 371 complete stars on ring five, 994 rim sites and 2,212 faces. The seven pins and every trajectory through ring four are unchanged. The only changes on ring five are at R344, R560, R561 and R562. The entire fit has 1,611 vertices, of which 810 differ between every pair of marks and 801 agree at the four marks. All nine continuous paths have clearance above 0.002 between disjoint subfaces.
+
+[Open the viewer](https://proofs.mino.mobi/seven/explore/#two-waves). Each row selects a stage. **Before** keeps the earlier fit, **Far side** makes only the remote changes, and **Closed** also installs the local replacement. All nine combinations of these stages work. **Crossing** deliberately shows the conflict that would arise if we installed the local part first. **Cleared** restores the corresponding remote refit. **Trace** steps through a deduction about nearby placements. Play animates one fixed choice of patches. The proof supplies no continuous deformation between different choices.
+
+### What moved
+
+Distances count edges in the full abstract disk from the indicated parent. The columns list old sites whose trajectories are replaced. Each new tip adds two faces.
+
+| Parent | New tip | Within two steps | Across the fold |
+|---|---|---|---|
+| R468 | R1237 | R761, R762, R1235, R1236, R1238 | R1231 and R1232 at distance 4 |
+| R450 | R1190 | R732, R733, R1188, R1189, R1191 | R344, R560, R561, R562 at distance 10 and ten rim sites at distance 11 |
+
+The ten rim sites in the second row are R910–R914, R1477, R1479, R1480, R1482 and R1484. Together the two repairs replace 26 old trajectories. The first revisits R1238 from the R326 patch. R326 retains all seven triangles. The second has a large local change at R1189, which shifts by more than 1.32 edge lengths. There are no unit edges from either local replacement to its own remote part.
+
+### What the crossing forces
+
+Fix any instant on any of the nine paths. Compare positions in the common frame of the 369-star fit and its repair.
+
+* **R468.** The new edge (468, 1237) pierces the old triangle (466, 758, 1231). The piercing survives simultaneous perturbations of at most 0.02 at each of these five positions. Thus, keeping the new edge and the old R466 and R758 within those tolerances forces R1231 more than 0.02 away from its old position. The exhibited changes at R1231 and R1232 both exceed 0.18.
+* **R450.** The old edge (127, 560) pierces the new triangle (450, 1189, 1190). The corresponding tolerance is 0.005. Keeping that triangle and R127 within tolerance forces R560 more than 0.005 away from its old position. The exhibited change at R560 exceeds 0.044.
+
+These use the five alternating orientation signs in [mix.py](mix.py), with the indicated radii added before bounding each determinant. They give a conditional reach of at least four and ten edges respectively. A different local attachment or a change of the stated anchors could escape these implications.
+
+**Propagation under a two-position restriction.** In addition, require each remote vertex to be within 0.001 of either its old or its refitted position. Then *all* the remote vertices must take their refitted positions within 0.001. Starting with the forced endpoint above, the successive new labels are
+
+| Step | R468 | R450 |
+|---|---|---|
+| 1 | R1231 | R560 |
+| 2 | R1232 | R344, R910, R911, R1477 |
+| 3 | | R561, R912, R1479 |
+| 4 | | R562, R913, R1480 |
+| 5 | | R914, R1482 |
+| 6 | | R1484 |
+
+For the proof, draw a directed edge from a remote vertex to its remote neighbor if the distance from the first refitted predictor to the second old predictor differs from one by more than 0.002002 throughout all paths. Allowing 0.001 for each endpoint and 0.000001 for each predictor correction still excludes a unit edge. The old and new balls at each vertex are disjoint by the same test against zero. Every vertex after step one has an incoming edge from the preceding step. This proves the table by induction. The steps count implications. The last step reaches distance 11 from R450 under the stated restrictions.
+
+### Continuous check and count
+
+[The verifier](two_waves.py) appends the ordered rows in [r468.json](r468.json) and [r450.json](r450.json) to the earlier predictor. The installation depth remains 13. The correction bounds are below 10⁻³³ at the marks and below 2.62 × 10⁻⁷ along the paths. We use the earlier marked and path arguments, including all calculation slots even if a face will no longer use them.
+
+With R326 installed, enlarge three of the 21 earlier patch groups. Their levels are cumulative within each row.
+
+| Earlier group | Levels in order |
+|---|---|
+| R467 | Off, R467, remote part of R468, local part of R468 |
+| R344 | Off, R344, remote part of R450 |
+| R452 | Off, R452, local part of R450 |
+
+The last level of R452 requires the last level of R344. At the first two R344 levels the edges (344, 561) and (127, 560) respectively pierce the new face (450, 1189, 1190). Both tests allow 0.005 perturbations. Together with the earlier three exclusions these give five forbidden pairs of levels.
+
+Each label that varies belongs to one group. No edge or face involves two varying groups. The verifier checks the unit constraints in the construction order and that the retained edges are covered by retained faces. It lists 2,961 face versions and checks every pair that can coexist, using 107,021 adaptive tests with maximum dyadic denominator 256. Thus the five exclusions suffice. Different levels differ in domain or in a position separated throughout the motion. For counting stars, the potentially missing neighbors of each parent come from at most one group.
+
+The three old binary groups were independent of the other exclusions. Their eight local choices become 4 × (3 × 3 − 2) = 28. This gives 4,423,680 × 28 / 8 = **15,482,880** compatible labelled choices. The count by complete stars ends with 161 choices at 369, 18 at 370 and **one at 371**. This maximum concerns only this catalogue.
+
+### Fourteen gaps
+
+The remaining parents in the combined fit are R247, R295, R403, R415, R469, R483, R534, R535, R560, R561, R562, R565, R566 and R582. Each is missing one private site.
+
+At every instant, completing the sixth ring from the combined fit requires displacing **at least 14 existing vertices by more than 0.00001** in any common registration, even when all inner sites are free. For any choice in the enlarged catalogue add one to this bound for each of R450, R467 and R468 that is open.
+
+To see this, reuse the disjoint supports in [last17.py](last17.py) with R326 installed. When R467 is on, the remote R468 changes avoid every applicable support. The local changes meet only the R468 support, which can be dropped upon closure. The R450 changes require R344 on. Its remote changes meet only the R560, R561 and R562 supports in use. Rechecking all three exclusions recovers the same three disjoint sets. The local changes meet only the R450 support, discarded upon closure. The alternative supports for earlier levels remain valid because the corresponding replacements are absent. In the combined fit the R562 chord further forces one of R914 and R1482 to move by more than 0.04897. The distance between the two must fall to at most √3.
+
+This is a finite construction with bounds on further repairs. Neither a complete moving sixth ring nor an infinite continuation follows from it.
