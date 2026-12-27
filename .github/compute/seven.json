@@ -1,114 +1,114 @@
 {
- "run": "out-19",
- "why": "The corner inequality at S = 0.25 as a box proof with the 13-term rule, from the start, with a prover that cuts the right ray and ties the folds near poles together (OUTWARD.md, 'A box proof for the corner'). The boxes are now one list, dealt out anew each round to 48 parts on 12 runners. This is round 3: 45 of the 132,665 grid boxes are left, in 2,512 pieces. The bound is the same code; the cuts are new, because the old ones made slivers (corner_guard.py). An empty list would show the inequality for every power up to 1/4 and every cap, up to rounding that is padded, not directed.",
- "minutes": 190,
+ "run": "out-20",
+ "why": "The corner inequality at S = 0.25 as a box proof with the 13-term rule, from the start, with a prover that cuts the right ray and ties the folds near poles together (OUTWARD.md, 'A box proof for the corner'). The boxes are now one list, dealt out anew each round to 48 parts on 12 runners. This is round 4: 29 of the 132,665 grid boxes are left, in 2,672 pieces, none of them stuck. Same code as round 3 (corner_guard.py). An empty list would show the inequality for every power up to 1/4 and every cap, up to rounding that is padded, not directed.",
+ "minutes": 335,
  "groups": [
   {
    "name": "pool-00",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 0 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 12 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 24 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 36 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 0 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 12 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 24 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 36 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-01",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 1 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 13 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 25 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 37 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 1 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 13 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 25 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 37 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-02",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 2 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 14 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 26 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 38 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 2 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 14 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 26 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 38 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-03",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 3 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 15 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 27 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 39 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 3 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 15 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 27 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 39 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-04",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 4 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 16 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 28 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 40 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 4 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 16 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 28 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 40 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-05",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 5 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 17 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 29 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 41 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 5 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 17 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 29 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 41 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-06",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 6 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 18 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 30 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 42 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 6 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 18 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 30 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 42 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-07",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 7 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 19 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 31 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 43 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 7 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 19 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 31 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 43 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-08",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 8 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 20 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 32 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 44 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 8 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 20 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 32 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 44 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-09",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 9 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 21 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 33 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 45 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 9 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 21 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 33 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 45 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-10",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 10 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 22 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 34 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 46 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 10 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 22 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 34 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 46 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   },
   {
    "name": "pool-11",
    "cmds": [
-    "python seven/lab/corner_guard.py 0.25 0.001 3 11 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 23 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 35 48 150 seven/lab/sheets/corner_box.rule corner12 2",
-    "python seven/lab/corner_guard.py 0.25 0.001 3 47 48 150 seven/lab/sheets/corner_box.rule corner12 2"
+    "python seven/lab/corner_guard.py 0.25 0.001 4 11 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 23 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 35 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+    "python seven/lab/corner_guard.py 0.25 0.001 4 47 48 315 seven/lab/sheets/corner_box.rule corner12 2"
    ]
   }
  ]
