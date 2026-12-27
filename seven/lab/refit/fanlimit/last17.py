@@ -1,4 +1,4 @@
-"""Every completion of the 368-star placement moves at least 17 current sites."""
+"""Displacement bounds for the 368-star and 369-star placements."""
 
 import json
 from itertools import combinations
@@ -155,18 +155,22 @@ def shared(paths, index, rows):
     return support, enclose(paths, index, support, test)
 
 
-def check(paths, index, base, groups, compatible):
+def check(paths, index, base, groups, compatible, *, closed326=False):
     assert D % R == 0 and R % 10**6 == 0 and len(paths) == 9
     data = json.loads((here / "locks.json").read_text())
     rows = {int(i): w for i, w in data["singles"].items()}
+    if closed326:
+        del rows[326]
+        rows[469] = [[287, 763, 469, 1240, 764], [72, 199, 469, 1239, 1240]]
+    count = 16 if closed326 else 17
     assert set(rows) == {i for i in range(232, 617) if not links[i] <= index.keys()}
-    assert len(rows) == 17 and {i for i, w in rows.items() if not w} == {
+    assert len(rows) == count and {i for i, w in rows.items() if not w} == {
         326,
         450,
         483,
         562,
         582,
-    }
+    } - ({326} if closed326 else set())
     g = {}
     for i, w in rows.items():
         g[i], n = single(paths, index, i, w)
@@ -177,7 +181,7 @@ def check(paths, index, base, groups, compatible):
     extra, n = shared(paths, index, {int(i): w for i, w in data["circle"].items()})
     assert all(extra.isdisjoint(g[i]) for i in rows.keys() - {247, 403})
     print("Free R657, intervals", n, "support", sorted(extra))
-    print("At least 17 displacements above 0.00001 throughout all nine motions.")
+    print(f"At least {count} displacements above 0.00001 throughout all nine motions.")
     catalogue(paths, base, groups, compatible, rows, g, extra)
     long_chords(paths, base, index, groups)
 
@@ -227,7 +231,7 @@ def catalogue(paths, base, groups, compatible, rows, g, extra):
         return region
 
     constant = rows.keys() - {247, 403, 415, 468, 560, 561, 562, 582}
-    assert len(constant) == 9
+    assert len(constant) == len(rows) - 8
     regions = [independent([g[i] for i in constant], set())]
 
     # If R254 closes then R404 must also close. Otherwise the replacement
@@ -244,7 +248,7 @@ def catalogue(paths, base, groups, compatible, rows, g, extra):
         regions.append(on | off)
     disjoint(regions)
     print(
-        "All choices require at least 9 + 3 + 1 + 3 + 1 = 17 changes, or 18 if R467 stays open."
+        f"All choices require at least {len(constant)} + 3 + 1 + 3 + 1 = {len(rows)} changes, or {len(rows) + 1} if R467 stays open."
     )
 
 
@@ -262,6 +266,8 @@ def long_chords(paths, base, final, groups):
         (562, 914, 1482, 4221),
         (582, 945, 1535, 6581),
     ]:
+        if i == 326 and links[i] <= final.keys():
+            continue
         (j,) = links[i] - final.keys()
         assert all(tuple(sorted((i, j, v))) in faces for v in (a, b))
         assert a in base and b in base and not pairs & {a, b}

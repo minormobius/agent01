@@ -141,12 +141,12 @@ blocks = [
 ]
 
 
-def piercing(c, ids, k=0, m=1):
+def piercing(c, ids, k=0, m=1, *, pad=0):
     h = sample(k, m)
     b = [
         (
             tuple(x // m ** (len(h) - 1) for x in evaluate(c[i], h)),
-            R // 10**6 + 2 + (speed(c[i]) + m - 1) // m,
+            pad + R // 10**6 + 2 + (speed(c[i]) + m - 1) // m,
         )
         for i in ids
     ]
@@ -157,8 +157,8 @@ def piercing(c, ids, k=0, m=1):
         }
     except AssertionError:
         assert m < 4096
-        piercing(c, ids, 2 * k - 1, 2 * m)
-        piercing(c, ids, 2 * k + 1, 2 * m)
+        piercing(c, ids, 2 * k - 1, 2 * m, pad=pad)
+        piercing(c, ids, 2 * k + 1, 2 * m, pad=pad)
     else:
         assert len(signs) == 1
 
@@ -205,18 +205,7 @@ def lift(args):
     return c
 
 
-def main():
-    from concurrent.futures import ProcessPoolExecutor
-
-    Y, Z, plan, normals, T, active, stages = assemble()
-    nine = read("nine")
-    with ProcessPoolExecutor(max_workers=3) as pool:
-        paths = list(
-            pool.map(
-                lift,
-                [(nine, row, Y, Z, plan, normals, active) for row in nine["paths"]],
-            )
-        )
+def verify_catalogue(paths, stages):
     assert len(paths) == 9
     groups, tri, choice = options(stages, paths)
     for a, b, e, t in blocks:
@@ -241,6 +230,22 @@ def main():
         compatible=lambda h, j: compatible(choice[h], choice[j]),
     )
 
+    return groups, tri, choice
+
+
+def main():
+    from concurrent.futures import ProcessPoolExecutor
+
+    Y, Z, plan, normals, T, active, stages = assemble()
+    nine = read("nine")
+    with ProcessPoolExecutor(max_workers=3) as pool:
+        paths = list(
+            pool.map(
+                lift,
+                [(nine, row, Y, Z, plan, normals, active) for row in nine["paths"]],
+            )
+        )
+    groups, _, _ = verify_catalogue(paths, stages)
     check(paths, stages[-1], stages[0], groups, compatible)
     doc = {
         "groups": groups,

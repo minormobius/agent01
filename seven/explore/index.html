@@ -19,7 +19,8 @@
 <div class="intro" id="motion">
  <div><p class="eyebrow">3D sheet &nbsp; / &nbsp; Paper 22</p><h1 id="title">Ring six in progress</h1></div>
  <div class="choice" role="group" aria-label="Choose a disk">
-  <button id="mix" aria-pressed="true">Patches</button>
+  <button id="r326" aria-pressed="true">R326 · 369 stars</button>
+  <button id="mix" aria-pressed="false">Patches</button>
   <button id="wave" aria-pressed="false">Wave</button>
   <button id="regrown" aria-pressed="false">Earlier fits</button>
   <button id="rim" aria-pressed="false">Old rim</button>
@@ -65,11 +66,19 @@
   <p id="status" role="status">Loading the sheet…</p>
  </div>
  <div id="wavePanel" hidden>
+  <div id="tipControls" hidden role="group" aria-label="R326 repair">
+   <button data-tip="old">368 stars</button>
+   <button data-tip="fit">369 stars</button>
+   <button data-tip="gaps">16 gaps</button>
+   <button data-tip="cross">Old edge · crossing</button>
+   <button data-tip="clear">New edge · clear</button>
+  </div>
   <div id="mixPanel" hidden>
    <div id="mixActions" role="group" aria-label="Choose a combination">
     <button id="startMix">Base 341</button><button id="shuffleMix">Shuffle</button>
     <button id="finishMix">All 368</button><button id="mixGaps" aria-pressed="false">17 gaps</button>
    </div>
+   <button id="with326" aria-pressed="false">Add R326 to this combination</button>
    <div id="patchTools">
     <select id="patchChoice" aria-label="Choose a patch"></select>
     <div id="patchLevels" role="group" aria-label="Choose how many stars to close"></div>

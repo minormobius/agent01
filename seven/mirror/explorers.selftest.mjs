@@ -434,3 +434,41 @@ for(let k=0;k<9;k++){
  }
 }
 console.log('21 patches, three conflicts, 368 stars and 2,206 faces checked on nine paths.')
+
+import {near326,far326,sites326,read326} from '../explore/r326.js'
+const extra=JSON.parse(read('r326.json'))
+const replaced326=new Set([...near326,...far326]),prior=extra.ids.map(v=>mix.ids.indexOf(v))
+assert.deepEqual(extra.ids.filter((v,i)=>prior[i]<0),[1403])
+assert.deepEqual(chooseSheet(catalogue,fullMix,extra,twins),extra)
+assert.equal(sites326(extra,'gaps').length,16)
+assert.equal(extra.T.filter(t=>t.includes(extra.ids.indexOf(326))).length,7)
+for(let k=0;k<9;k++){
+ const src=patternScene(patterns,k),before=regrow(src,rim,mix)
+ const {P,T,active}=regrow(src,rim,extra)
+ const levels=fullMix.reduce((a,m,i)=>changePatch(catalogue,a,i,(i*7+k)%(m+1)),none)
+ const composite=chooseSheet(catalogue,levels,extra,twins)
+ const edited=regrow(src,rim,composite)
+ assert.equal(T.length,2208)
+ assert.equal(active.length,810)
+ assert.equal(composite.holes[326],undefined)
+ assert.equal(Object.keys(composite.holes).length,43-levels.reduce((s,p,i)=>s+catalogue.groups[i].gains[p].length,0))
+ const changed=new Set()
+ for(const [m,frame] of P.entries()){
+  assert.equal(frame.length,1609)
+  unitFaces(frame,T)
+  unitFaces(edited.P[m],edited.T)
+  for(const [i,old] of prior.entries())if(old>=0){
+   const d=norm(difference(frame[i],before.P[m][old]))
+   if(d>1e-10)changed.add(extra.ids[i])
+   if(extra.ids[i]===764)assert.ok(d>.70)
+   if(extra.ids[i]===865)assert.ok(d>1.70)
+  }
+  assert.ok(!read326(extra,frame,'fit').includes('NaN'))
+  for(const old of [true,false]){
+   const sheet=detail({P:frame,stable:P[60]},before,extra,mix,m,'pinch',old)
+   unitFaces(sheet.P,sheet.T)
+  }
+ }
+ assert.deepEqual(changed,replaced326)
+}
+console.log('R326, 369 stars, 11 refitted sites and both sides of the crossing on nine paths.')
