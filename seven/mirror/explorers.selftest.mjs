@@ -821,3 +821,36 @@ for(const [root,tip] of [[566,1494],[567,1496]]){
  }
 }
 console.log('Three separate 384-star fits. Both branches blocked at each gap.')
+
+import {accordion} from '../explore/accordion.js'
+for(let path=0;path<9;path++){
+ const fit=regrow(patternScene(patterns,path),rim,lastFit)
+ for(const time of [0,23,40,66,80,100,120]){
+  const original=fit.P[time]
+  for(const root of [534,566]){
+   for(const exp of [0,1,4,8,16]){
+    const t=2**(-exp)
+    const sites=exp>=4&&root===566?[0,921,1494]:[0]
+    for(const site of sites){
+     const v=accordion(lastFit,original,root,t,site)
+     const triangles=[...v.fold,...v.back,...v.join,...v.extra]
+     unitFaces(v.x,triangles)
+     if(exp===0)for(const [k,y] of Object.entries(v.x)){
+      assert.ok(norm(difference(y,original[lastFit.ids.indexOf(Number(k))]))<1e-9)
+     }
+     assert.ok(v.chords.every(h=>h>v.bound&&h<.1*t))
+     if(site){
+      assert.equal(triangles.filter(f=>f.includes(site)).length,7)
+      assert.equal(v.extra.length,site===921?4:5)
+      assert.equal(v.bound,t/6250)
+     }
+    }
+   }
+  }
+  const u=accordion(lastFit,original,566,1/16,1494)
+  const v=accordion(lastFit,original,566,1/16,921)
+  assert.ok(norm(difference(u.x[2422],v.x[2422]))>.9)
+  assert.throws(()=>accordion(lastFit,original,566,1/8,921),RangeError)
+ }
+}
+console.log('Both shrinking folds and both seven-face extensions agree with their unit constraints on all nine paths.')

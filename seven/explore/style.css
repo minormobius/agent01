@@ -276,3 +276,5 @@ footer{font-size:.9rem;color:var(--mute);padding:22px 0 44px;border-top:1px soli
 @media(max-width:940px){.choice #six-tips{white-space:normal}}
 #frontierControls #foldControls{grid-template-columns:repeat(2,minmax(0,1fr))}
 #compareFolds{font:600 .82rem/1.6 ui-monospace,monospace;text-align:center;color:#005d56}
+
+.goAccordion{font-size:.89rem;color:var(--sea);padding:8px 0;text-align:center}

@@ -4,6 +4,8 @@ Seven around in three dimensions · Research note for independent review · 27 D
 
 [Compare the fits](https://proofs.mino.mobi/seven/explore/#regrown) · [Paper 22, §15](https://proofs.mino.mobi/seven/papers/p22/paper#s15) · [Earlier rim](../closure/)
 
+**[Two shrinking double folds](ACCORDION.md).** R534 and R566 can tighten independently toward zero. Two continuations into ring seven work at arbitrarily small scales. The R1494 continuation blocks R921 with its positions fixed. [Try the construction](https://proofs.mino.mobi/seven/explore/accordion.html).
+
 **[Three ways to reach 384](https://proofs.mino.mobi/seven/explore/#frontier).** Claude’s R534, R295 and R535 join R582 and R483. Two more fits close R565 while opening R566 or R567. Each has **384 of 385 stars, 1,007 of 1,008 rim sites and 2,238 faces** with clearance above 0.002 on all nine paths. Every pair of stars can close together. A single fit with all 385 remains open. [Proof and limits](#one-gap-at-r565) · Run `python3 -S last_gap.py`.
 
 **[Six tips on one sheet](https://proofs.mino.mobi/seven/explore/#six-tips).** Claude’s R561 and R562 join the four tips below. **379 of 385 stars, 1,002 of 1,008 rim sites and 2,228 faces** clear 0.002 on all nine paths. [Proof and limits](#six-tips-on-one-sheet) · Run `python3 -S six_tips.py` here.
