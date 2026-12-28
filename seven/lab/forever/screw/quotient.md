@@ -37,6 +37,9 @@ This concerns an infinite multiplicity limit. It does not assert
 periodic positions in an embedding, equal motions on different
 preimages, compactness of K or existence of an embedding.
 
+**Follow-up.** [The two-path argument](one_line.md) rules out a second
+line in these limits, removing the hypothesis on W.
+
 ## 1. Why this is a relevant limit
 
 Root the tiling at a vertex with a marked incident flag. In a
