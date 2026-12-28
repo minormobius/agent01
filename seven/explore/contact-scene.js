@@ -105,3 +105,20 @@ for(const side of ['L','R']){
  for(const j of [-2,2])smaller.push(side+'E'+j)
  for(const j of [-3,-1,1,3])others.push(side+j)
 }
+
+// The outer band forces the same order on the three odd central faces.
+export const bands=[]
+for(const side of ['L','R']){
+ for(const j of [-3,-1,1])bands.push(side+'W'+j)
+ for(const j of [-1,1])bands.push(side+'E'+j)
+}
+export const proofSites=new Set([...smaller,...others,...bands])
+
+// Five spine vertices have two three-step returns. Which lower tip
+// is white depends on the direction of increasing height in copy P.
+export function hingeWindow(side,i,rising){
+ const sites=Array.from({length:5},(_,j)=>side+(i+j))
+ const active=rising?0:1
+ const steps=[0,1].map(j=>[sites[j],sites[j+3]])
+ return {sites,steps,active,tip:steps[active][rising?0:1]}
+}

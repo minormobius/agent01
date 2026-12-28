@@ -1,10 +1,13 @@
 import {raster} from './pleat-scene.js'
 import {target} from './gaps-scene.js'
-import {mapPatch,arc,folded,palette,smaller,others} from './contact-scene.js'
+import {mapPatch,arc,folded,palette,smaller,others,bands,proofSites,hingeWindow} from './contact-scene.js'
+
+import {capacity,stackShare} from './contact-count.js'
 
 const el=id=>document.getElementById(id)
 const canvas=el('mesh'),ctx=canvas.getContext('2d')
-let view='map',mode='single',patch,shape,yaw,pitch,zoom,start,frame=0
+let side='L',rising=true,windowData
+let view=location.hash==='#test'?'test':'map',mode='single',patch,shape,yaw,pitch,zoom,start,frame=0
 function dot([x,y],r,color){
  ctx.beginPath()
  ctx.arc(x,y,r,0,2*Math.PI)
@@ -40,18 +43,38 @@ function tiling(w,h){
  ctx.stroke()
  ctx.lineJoin='round'
  for(const [f,kind] of faces){
+  if(view==='test'&&!f.every(k=>proofSites.has(k)))continue
   const color=palette[kind]
   const core=['left','right','bridge','cap'].includes(kind)
   line(f.flatMap((a,i)=>edge(a,f[(i+1)%3])),1,'#103348','rgba('+color.join(',')+','+(core?1:.55)+')')
  }
  for(const [a,b] of spines){
+  if(view==='test'&&(!proofSites.has(a)||!proofSites.has(b)))continue
   const points=edge(a,b)
   line(points,3.4,'#0f3644')
   line(points,1.5,'#fff')
  }
  if(view==='test'){
-  for(const k of smaller)dot(edge(k,k)[0],3.7,'#fff')
-  for(const k of others)dot(edge(k,k)[0],5.2,'#ff941d')
+  const {steps,active,sites,tip}=windowData
+  const xy=k=>edge(k,k)[0]
+  for(const [j,pair] of steps.entries()){
+   const pts=pair.map(xy)
+   line(pts,5,'#0a3548')
+   ctx.setLineDash(j===active?[]:[4,4])
+   line(pts,2.7,j===active?'#ffeb5b':'#d4edff')
+   ctx.setLineDash([])
+  }
+  for(const k of bands)dot(xy(k),4,'#61d6ff')
+  for(const k of smaller)dot(xy(k),3.8,'#fff')
+  for(const k of others)dot(xy(k),4.7,'#ff941d')
+  for(const k of sites){
+   const [x,y]=xy(k)
+   ctx.beginPath()
+   ctx.arc(x,y,k===tip?9:6.8,0,Math.PI*2)
+   ctx.strokeStyle=k===tip?'#ffeb5b':'#133544'
+   ctx.lineWidth=k===tip?3:1.6
+   ctx.stroke()
+  }
  }else mark(['L0','R0','W0','W-2'].map(k=>edge(k,k)[0]))
 }
 function draw(){
@@ -101,12 +124,23 @@ function update(){
  canvas.style.cursor=map?'auto':'grab'
  canvas.setAttribute('aria-label',map?'Map of two zigzags in the hyperbolic tiling. Plus and minus zoom.':'Rotate the folded geometry by dragging or using arrow keys. Plus and minus zoom.')
  const test=view==='test'
+ el('paneltitle').textContent=test?'Two neighboring folds':'At the joining edge'
  el('normaldata').hidden=test
  el('testdata').hidden=!test
  if(test){
-  el('scope').textContent='Completed join · 30 sites'
-  el('explain').textContent='The 22 white dots include both ends of the joining edge. Orange dots alternate with white along the lines.'
-  canvas.setAttribute('aria-label','22 white sites where gaps shrink faster than the largest gap, and eight orange sites on the zigzags.')
+  const i=Number(el('window').value)
+  windowData=hingeWindow(side,i,rising)
+  const {steps,active,tip}=windowData
+  const label=k=>k.slice(1).replace('-','−')
+  const vector=steps[active].map(label).join(' → ')
+  el('scope').textContent='40 vertices · 50 triangles'
+  el('hint').textContent='Short return'
+  el('explain').textContent='Lines join tips three steps apart. Yellow marks the return controlled by a white dot. The dashed return can be larger.'
+  el('span').textContent=label(side+i)+' to '+label(side+(i+4))
+  el('smallprint').textContent='In the lower copy, the white tip at '+label(tip)+' bounds the '+vector+' return by 1.1 × D. Switch direction to see the other tip take over.'
+  canvas.setAttribute('aria-label','Completed contact on the tiling. '+el('smallprint').textContent)
+  for(const btn of document.querySelectorAll('[data-side]'))btn.setAttribute('aria-pressed',String(btn.dataset.side===side))
+  for(const btn of document.querySelectorAll('[data-run]'))btn.setAttribute('aria-pressed',String((btn.dataset.run==='up')===rising))
  }
  for(const key of ['view','case'])for(const b of document.querySelectorAll('[data-'+key+']'))b.setAttribute('aria-pressed',String(b.dataset[key]===(key==='view'?view:mode)))
  draw()
@@ -120,6 +154,24 @@ for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>{
  update()
 }
 el('amount').oninput=update
+el('window').oninput=update
+for(const b of document.querySelectorAll('[data-side]'))b.onclick=()=>{side=b.dataset.side;update()}
+for(const b of document.querySelectorAll('[data-run]'))b.onclick=()=>{rising=b.dataset.run==='up';update()}
+el('try').onclick=()=>document.querySelector('[data-view="test"]').click()
+function count(){
+ const k=Number(el('radius').value)
+ const {peak,upper}=stackShare(k)
+ el('radiusout').textContent=k
+ el('required').textContent=peak.toLocaleString('en-US')
+ el('maxfit').textContent=capacity.toLocaleString('en-US')
+ el('share').firstElementChild.style.width=upper+'%'
+ el('reading').textContent=peak<=capacity?'At this radius the count still leaves room for this shape throughout the stack.':
+  'At most '+upper+'% of this stack can fit. The rest must fall outside this specific geometry.'
+ for(const b of document.querySelectorAll('[data-radius]'))b.setAttribute('aria-current',String(+b.dataset.radius===k))
+}
+el('radius').oninput=count
+for(const b of document.querySelectorAll('[data-radius]'))b.onclick=()=>{el('radius').value=b.dataset.radius;count()}
+count()
 const zoomBy=x=>{zoom=Math.max(.5,Math.min(5,zoom*x));draw()}
 el('plus').onclick=()=>zoomBy(1.25)
 el('minus').onclick=()=>zoomBy(.8)
