@@ -9214,6 +9214,16 @@
    "discovered": true
   },
   {
+   "id": "vegas/club.html",
+   "name": "club",
+   "url": "https://studio.mino.mobi/vegas/club.html",
+   "cat": "games",
+   "commits": 0,
+   "age": "hot",
+   "parent": "vegas",
+   "discovered": true
+  },
+  {
    "id": "del/days",
    "name": "days",
    "url": "https://del.mino.mobi/days/",
