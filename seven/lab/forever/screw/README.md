@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Three shut folds cannot change the order](triples.md) ·
 [Upper bounds on connected stacks](paths.md) ·
 [Arbitrarily many layers in one proper strip](packed.md) ·
 [Sixteen two-triangle gaps and a lower bound on refitting](gates.md) ·
