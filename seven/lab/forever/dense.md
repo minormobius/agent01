@@ -1,5 +1,7 @@
 # Dense pleats: let the pleat pay its share
 
+**Update, same day.** [crowded.md](crowded.md) goes on from here. Codex has shown that two pleats never share a corner and that the ring round a pleat repeats, which settles most of points 3 and 5 below. Astra has examined point 1, and says what is still needed there.
+
 28 December 2026. A plan with numerical searches behind it. **Nothing here is proved**, and nobody else has read it.
 
 [halves.md](halves.md) left the case where a flat pleat runs within reach of every corner. The first idea was to rule such sheets out. This note tries something easier: leave the pleats in, and count them in the growth argument.

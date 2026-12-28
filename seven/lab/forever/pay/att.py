@@ -1,7 +1,9 @@
 """Attack: pleat corners plus the ring round them, on two-ring sheets that repeat every three steps. Crossings far apart are allowed (that only helps the attack).
-    python att.py <seed> <secs> <share of ring 1 that may be used>"""
+    python att.py <seed> <secs> <share of ring 1 that may be used> [each]
+    each: the share goes to every neighbour on the pleat, so a corner with two such neighbours gives twice"""
 from pc import *; from rings import rd,Tq,ALL
 import sys,time
+EACH=len(sys.argv)>4
 V,U,T=rd('e3'); T=[t for t in T if max(t)<24]; assert len(T)==31
 nb={v:sorted({x for t in T if v in t for x in t if x<v}) for v in range(24)}; dirE={(t[a],t[(a+1)%3]):t[(a+2)%3] for t in T for a in range(3)}
 def star(v):
@@ -32,7 +34,7 @@ def total(X,share):
             r=ST[v]; R=P[:,r]-P[:,v:v+1]; D=Q[:,v]/sp[:,v:v+1]; t=dot(R,D[:,None]); tn=np.roll(t,-1,1); h=dot(np.cross(R,np.roll(R,-1,1)),D[:,None]); ok&=np.abs(np.arctan2(np.maximum(h,0),.5-t*tn).sum(1)-2*np.pi)<1e-3; th=Tq(t,tn)+Tq(t,np.roll(t,1,1)); g=sp[:,r]/sp[:,v:v+1]; w=worst(t,th,g); f=sp[:,v]**S
             if v<3: val=5**.5-7+sum(w[:,j] for j in range(5) if r[j]>2)+2*sum(np.minimum(1,g[:,j])**S for j in range(5) if r[j]<3)
             else: val=5**.5-7+w.sum(1)
-            k=int(v>2); tot[k]+=f*val; wt[k]+=f; vals.append(val)
+            k=int(v>2); c=sum(x<3 for x in r) if v>2 and EACH else 1; tot[k]+=c*f*val; wt[k]+=c*f; vals.append(val)
         y=(tot[0]+share*tot[1])/(wt[0]+share*wt[1]); return np.where(ok&np.isfinite(y),y,1e3),tot/wt,np.array(vals)
 def params(f):  # read a real sheet back into parameters
     V,U,_=rd(f); 
