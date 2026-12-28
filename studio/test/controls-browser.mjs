@@ -74,7 +74,14 @@ try{
  assert.equal(await power(),partial)
  await page.tap('#switchView')
  assert.equal(await power(),partial)
+ // On a slow renderer the previous steering gesture can end next to
+ // a building. Launch from the clear lane to test power before touchdown.
+ await press('#fix')
+ await touch('Start',gas)
+ await touch('End')
+ assert.equal(await power(),partial)
  await page.tap('[data-course=free]')
+ assert.equal(await page.getAttribute('[data-course=free]','aria-pressed'),'true')
  assert.equal(await power(),partial)
  await page.tap('[data-course=cross]')
  assert.equal(await power(),0)
