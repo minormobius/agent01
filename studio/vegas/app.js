@@ -89,11 +89,12 @@ function overlook(id,base){
  selected='';parked=null;mode(true)
 }
 function setupDestinations(){
- for(const [place,title,sub] of [['heists','Heists','Scavenger hunt'],['inside','Grand Canal','The Venetian'],['buildings','All interiors',data.sites.length+' addresses']]){
+ for(const [place,title,sub] of [['races','Midnight Drag','Head-to-head race'],['heists','Heists','Scavenger hunt'],['inside','Grand Canal','The Venetian'],['buildings','All interiors',data.sites.length+' addresses']]){
   const b=document.createElement('button')
   b.dataset.place=place
   b.innerHTML='<span>✧</span>'+title+'<small>'+sub+'</small>'+icon('right')
   b.onclick=()=>{
+   if(place==='races'){$('list').close();return $('races').click()}
    if(place==='heists')return $('heists').click()
    location.href=indoor('venetian',state.s>=L?2:1,2)+(place==='buildings'?'&browse':'')
   }
@@ -266,7 +267,7 @@ function takeOff(tour=false){
  parked=null
  canvas.focus();previous=performance.now()
 }
-function getIn(jump,spot){
+function getIn(jump,spot,race){
  if(state.driver||state.glide)return
  const resume=closeToVehicle()&&!parked.aircraft
  if(!spot&&!resume&&state.street&&(state.roof||Math.abs(state.x)>24)){
@@ -276,6 +277,7 @@ function getIn(jump,spot){
  document.body.classList.remove('cinema')
  state.driver=driving(view,state.s,keys,reduce,()=>mode(true),advance,resume?parked:null,jump,spot)
  parked=null
+ if(race)state.driver.challenge(race)
  canvas.focus();previous=performance.now()
 }
 function visit(key){
@@ -329,6 +331,7 @@ function controls(){
  $('fly').onclick=()=>takeOff()
  $('drive').onclick=()=>getIn()
  $('casino').onclick=()=>visit('flamingo')
+ $('races').onclick=()=>getIn(null,null,'lap')
  $('heists').onclick=()=>location.href='inside.html?heist'+(state.s>=L?'&lap=2':'')
  $('inside').onclick=()=>location.href=indoor('venetian',state.s>=L?2:1,2)
  $('entry').onclick=()=>{
@@ -594,7 +597,8 @@ try{
   if(params.has('wingsuit'))state.suitReady=true
  }
  if(params.has('cruise')&&!onLedge()){mode(true);play(true)}
- if(params.has('fly'))takeOff(params.has('tour'))
+ if(params.has('race'))getIn(null,null,params.get('race')||'lap')
+ else if(params.has('fly'))takeOff(params.has('tour'))
  else if(params.has('street')){
   const spot=data.streets.start(params.get('street'))
   if(params.get('lap')==='2')spot.s+=L

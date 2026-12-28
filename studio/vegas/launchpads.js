@@ -102,7 +102,7 @@ export function launchpads(scene,roofs){
   return ring
  })
  scene.add(guide)
- return {update(sim){
+ return {show(value){mesh.visible=value;guide.visible=false},update(sim){
   const j=sim.route?.jump
   guide.visible=!!(j&&j.roof>=0&&!sim.lastJump&&!sim.car.roof)
   if(!guide.visible)return

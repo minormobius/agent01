@@ -1,3 +1,4 @@
+import {duel} from './drag.js'
 import {navigation} from './navigation.js'
 import {releasePointers} from './input.js'
 import {vehicleControls} from './vehicle-controls.js'
@@ -185,7 +186,25 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   note(bumper?'Bumper view':'Chase view',1)
  }
  const nav=navigation(hud,view,sim,false,()=>setPause(false))
+ let race=null
+ const offer=$('races').cloneNode(true)
+ offer.id='raceOffer';offer.title='Drag race (T)'
+ $('flightNav').append(offer)
+ offer.onclick=()=>challenge()
+ function challenge(id){
+  if(race||car.space||car.air||car.ramp)return
+  clear();fx.clear();tyres.clear();jets.update(sim);pads.show(false)
+  hud.classList.add('racing')
+  race=duel({hud,scene,render,audio,advance,releaseAll,reduce,id,start:car.s,close(finish){
+   race.dispose();race=null
+   hud.classList.remove('racing');pads.show(true)
+   if(finish!=null)sim.explore({s:wrap(finish,L*2),x:11.25,a:0},0)
+   reposition()
+  }})
+ }
  function key(code){
+  if(race)return race.key(code)
+  if(code==='KeyT')return challenge()
   if(nav.key(code))return
   if(code==='KeyM'){guide.open();return}
   if(code==='KeyJ'){menu.open();return}
@@ -207,6 +226,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   return true
  })
  function update(dt){
+  if(race)return race.update(dt)
   const input=controls.read(keys,!!(car.air||car.space))
   if(!changed&&(paused||!sim.moving&&timer<=0&&!input.gas&&!input.brake&&!input.boost))return false
   changed=false
@@ -263,6 +283,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   $('track').style.setProperty('--position',s/(L*2)*100+'%')
   const caption=car.air||car.ramp||car.space?'Bail out':'Exit car'
   if($('out').lastChild.nodeValue!==caption)$('out').lastChild.nodeValue=caption
+  offer.hidden=!!(car.space||car.ramp||car.air)
   menu.update(paused);guide.draw(paused);nav.update(paused)
   $('feedback').hidden=timer<=0||paused
   hud.style.setProperty('--flash',flash)
@@ -273,6 +294,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  // next animation frame. A parked wreck must never show the default gauges.
  dashboard()
  function pose(camera){
+  if(race)return race.pose(camera)
   if(car.space)return nav.pose(camera,bumper&&!paused,az,rise)
   const {s,x}=car,b=car.ramp||car.air||car.roof?frame(s):roadFrame(s,x)
   const sweep=paused?0:Math.sin(swing*Math.PI/1.7)**2
@@ -332,11 +354,13 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   }
   return paused?0:rush*rush*(car.boosting?1:.64)
  }
- return {navigate:nav.choose,pick:nav.pick,beacon:nav.beacon,get paused(){return paused},update,key,pose,car,pause:()=>setPause(true),
-  drag(x,y){changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},
+ return {navigate:id=>!race&&nav.choose(id),pick:(...args)=>!race&&nav.pick(...args),beacon:nav.beacon,challenge,
+  get paused(){return race?race.paused:paused},get car(){return race?race.car:car},
+  update,key,pose,pause:()=>race?race.pause():setPause(true),
+  drag(x,y){if(race)return;changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},
   release(){dragging=false},
   destroy(){
-   releaseAll();render(null);fx.dispose();tyres.dispose();audio.dispose();menu.dispose();guide.dispose();pads.dispose();jets.dispose();hud.remove();document.body.classList.remove('driving')
+   race?.dispose();releaseAll();render(null);fx.dispose();tyres.dispose();audio.dispose();menu.dispose();guide.dispose();pads.dispose();jets.dispose();hud.remove();document.body.classList.remove('driving')
    sim.moving=false
    Object.assign(car,{boosting:false,brake:false,vs:0,vx:0,roofSpeed:0,spin:0,roll:0,pitch:0,skid:0,steer:0})
    return sim

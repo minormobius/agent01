@@ -52,7 +52,16 @@ export function soundKit(){
   to(air.gain,.012+speed*.0014+(boost?.095:0))
   to(wind.frequency,410+speed*9+(boost?1700:0))
  }
- return {unlock,crash,update,mute(){if(master)master.gain.setTargetAtTime(0,ctx.currentTime,.02)},
+ function signal(green){
+  if(!ctx||!on)return
+  const beep=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime
+  beep.frequency.value=green?1100:550
+  const end=t+(green?.32:.13)
+  gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.18,t+.009)
+  gain.gain.exponentialRampToValueAtTime(.0001,end)
+  beep.connect(gain).connect(master);beep.start(t);beep.stop(end)
+ }
+ return {unlock,crash,update,signal,get on(){return on},mute(){if(master)master.gain.setTargetAtTime(0,ctx.currentTime,.02)},
   toggle(){on=!on;unlock();return on},dispose(){if(ctx)ctx.close().catch(()=>{})}}
 }
 

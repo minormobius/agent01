@@ -362,10 +362,10 @@ export function fleet(scene){
   const taxi=c.type===1&&(c.paint===3||c.paint===6)
   const original=shape(c.type,o.low,c.dents.length>0,taxi)
   if(o.custom)o.mesh.geometry.dispose()
-  o.custom=!!(c.dents.length||c.type)
+  o.custom=!!(c.dents.length||c.type||c.livery)
   const g=o.mesh.geometry=o.custom?original.clone():original
-  if(c.type){
-   const {kind,tint}=g.attributes,color=taxi?[1.13,.706,.039]:colors[c.paint]
+  if(c.type||c.livery){
+   const {kind,tint}=g.attributes,color=c.livery||(taxi?[1.13,.706,.039]:colors[c.paint])
    for(let i=0;i<kind.count;i++)if(!kind.getX(i))tint.setXYZ(i,...color)
   }
   if(c.dents.length){
