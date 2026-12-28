@@ -88,3 +88,17 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #candidate-picks button{font-size:1.2rem}
 #candidate-case{width:100%;-webkit-appearance:auto;appearance:auto;padding:0 4px;text-align:center}
 #spread [data-shape]{padding:4px 2px;white-space:nowrap;min-height:44px}
+
+#pairs{scroll-margin-top:12px}
+#block-picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+#block-picks label{display:block;margin:0;color:var(--mute);font-size:.85rem}
+#block-picks select{display:block;width:100%;margin-top:5px;padding:0 10px;color:var(--sea);background:#f2f8f7;font-size:1rem;-webkit-appearance:auto;appearance:auto}
+#block-dots{width:100%;border-collapse:separate;background:#112e40;color:#e8f7fc;border-spacing:0;padding:0 5px 10px;border-radius:0 0 10px 10px;font-size:.8rem;text-align:center}
+#block-dots caption{background:#112e40;color:#ffb87a;font-weight:600;border-radius:10px 10px 0 0;padding:11px 0 6px}
+#block-dots th{padding:5px 0;font-weight:600}
+#block-dots thead{color:#b9d4e1;font-size:.74rem}
+#block-dots td,#block-dots th{border:0;text-align:center}
+#block-dots td{padding:6px 0;font-size:0}
+#block-dots td:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #85adba}
+#block-dots .on:before{background:#55e4c1;border-color:#55e4c1}
+#pairs a{display:inline-block;color:var(--sea);font-weight:600}

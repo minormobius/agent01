@@ -1,4 +1,4 @@
-import {candidates} from './returns-turn.js'
+import {candidates,comparePlacements} from './returns-pairs.js'
 import {joined,unjoined} from './returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
 import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun,nineBits,nineRun,groups,spread} from './returns-scene.js'
@@ -282,6 +282,44 @@ function optionsForPeriod(){
 }
 const choices={3:[0],9:[0,7,3,0]}
 const picker=el('spread-pick')
+const blockA=el('block-a'),blockB=el('block-b')
+for(const pick of [blockA,blockB]){
+ for(const key of Object.keys(candidates))pick.add(new Option(key,key))
+ pick.onchange=compareBlocks
+}
+blockB.value='A10'
+function compareBlocks(){
+ const a=blockA.value,b=blockB.value
+ const {ring,sites,note}=comparePlacements(a,b)
+ const table=el('block-dots')
+ table.replaceChildren()
+ table.createCaption().textContent='Ring '+ring
+ const head=table.createTHead().insertRow()
+ for(const s of ['Block',...sites]){
+  const th=document.createElement('th')
+  th.scope='col'
+  th.textContent=s
+  head.append(th)
+ }
+ const body=table.createTBody()
+ for(const key of [a,b]){
+  const row=body.insertRow()
+  const th=document.createElement('th')
+  th.scope='row'
+  th.textContent=key
+  row.append(th)
+  for(const site of sites){
+   const active=candidates[key][ring-2].ids.includes(site)
+   const td=row.insertCell()
+   td.textContent=active?'Active':'Quiet'
+   td.className=active?'on':'off'
+  }
+ }
+ const title=document.createElement('strong')
+ title.textContent=a!==b?'These placements conflict. ':a==='F'?'A larger block must follow. ':'Same placement. '
+ el('block-result').replaceChildren(title,document.createTextNode(note))
+}
+compareBlocks()
 const casePick=el('candidate-case')
 const titles={A:'Two groups',B:'Right end',C:'Left end',D:'Runs · 44',E:'Runs · 49',F:'Open only'}
 for(const id of Object.keys(candidates)){
