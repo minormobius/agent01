@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Inside the Strip · Vegas Möbius Strip</title>
+<meta name="theme-color" content="#190f1c">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="inside.css">
+</head>
+<body>
+<canvas id="room" tabindex="0" aria-label="Walkable interior. Drag to look, use WASD or the stick to walk."></canvas>
+<div id="hud">
+<header>
+ <a id="street" href="./?walk" title="Return to street"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Strip</span></a>
+ <div id="title"><h1></h1><small id="zone"></small></div>
+ <div class="tools">
+ <button id="help" aria-label="Guide and sources"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg></button>
+ <button id="hide" aria-label="Hide controls"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5"/></svg></button>
+ </div>
+</header>
+<footer>
+ <div id="stick" aria-label="Walk"><span></span></div>
+ <button id="radar" aria-label="Open map"><canvas width="196" height="196"></canvas></button>
+ <button id="use" hidden></button>
+ <nav>
+ <button id="levels"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M7 16V8m-3 3 3-3 3 3m7-3v8m-3-3 3 3 3-3"/></svg><span></span></button>
+ <button id="map"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>Map</button>
+ <button id="places"><svg viewBox="0 0 24 24"><path d="M3 21V9h6m0 12V4l11-2v19M1 21h22M13 8h3m-3 4h3m-3 4h3"/></svg>Buildings</button>
+ </nav>
+</footer>
+</div>
+<dialog>
+ <div class="head"><h2></h2><button id="close" aria-label="Close">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<div id="loading">Opening the doors…</div>
+<script type="module" src="inside.js"></script>
+</body></html>

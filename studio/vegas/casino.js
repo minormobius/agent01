@@ -7,7 +7,12 @@ const storageKey='vegas.flamingo.table.1'
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2})
 const params=new URLSearchParams(location.search)
-function exit(){location.href='./?place=flamingo'+(params.get('lap')==='2'?'&lap=2':'')}
+const lap=params.get('lap')==='2'?'&lap=2':''
+const originHotel=params.get('from')
+const foyer=key=>'inside.html?hotel='+encodeURIComponent(key)+lap
+$('lift').onclick=()=>location.href=foyer('flamingo')+'&lift'
+if(originHotel)$('back').lastElementChild.textContent='Return'
+function exit(){location.href=originHotel?foyer(originHotel):'./?place=flamingo'+lap}
 function club(){
  if(moving||table)return
  moving=true;releasePointers();stop()
@@ -150,7 +155,7 @@ function back(){
  if(game.busy()){notice('Wait for the ball to land');return}
  game.destroy();game=null;table=null
  $('seat').hidden=true;$('seat').innerHTML='';$('floor').hidden=false;$('tableName').hidden=true
- $('back').lastElementChild.textContent='The Strip';balance();render()
+ $('back').lastElementChild.textContent=originHotel?'Return':'The Strip';balance();render()
 }
 $('back').onclick=back
 $('center').onclick=()=>{Object.assign(pose,start);render()}

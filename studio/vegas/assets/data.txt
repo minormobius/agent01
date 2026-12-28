@@ -1,7 +1,7 @@
 Vegas Möbius Strip • Field notes and database key
 =================================================
 
-The downloadable city.json is a derivative database under ODbL 1.0.
+The downloadable map databases are derived from OpenStreetMap under ODbL 1.0.
 © OpenStreetMap contributors
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
@@ -19,7 +19,7 @@ green        Selected park, golf course and grass polygons.
 
 Each path is a flat sequence [x0, s0, x1, s1, ...]. Polygon closure is
 implicit. The street, signs, individual landmark models and animated
-light effects are drawn by the renderer. These are exterior models.
+light effects are drawn by the renderer.
 Do not use this artwork for surveying, clearance or navigation.
 
 Map sources
@@ -131,3 +131,31 @@ The helicopter damps drift to hover. Cross, Land and Orbit are powered
 guidance modes. A picked orbit uses the local street slope and samples
 roof heights for clearance. Decorative objects and traffic in the air
 are outside this collision model.
+
+
+Inside the Strip
+----------------
+addresses.json and rooms.json use the same extracts and projection as
+city.json. © OpenStreetMap contributors, ODbL 1.0.
+
+addresses.json covers 687 building outlines from the game survey. Bridges,
+tanks, a carport and a corridor are excluded. The osm field identifies
+a way or, for a negative value, a relation by its absolute ID. The dims
+field gives the short and long sides of a fitted rectangle in metres.
+Some building uses and names are invented. The x, s and yaw fields give
+a walkable game entrance. The top field gives a reachable roof sample
+for 675 addresses. Its id identifies a model roof, with other providing a
+different index on lap two where needed. Levels are estimated game floors.
+
+The source links point to public references for 37 properties. The
+Venetian and Palazzo share a compressed promenade and a casino level.
+Architectural details, connections, floor layouts, tenant names and
+guest suites are artistic interpretations. Public access to a reference
+does not imply permission to redistribute the original map.
+
+rooms.json contains selected indoor polygons at Fashion Show, the Forum
+Shops, Caesars Forum and Mandalay Bay Convention Center. Each entry is
+[indoor tag, level tag, name or reference, path]. Level 0 appears as
+Level 1 in the game. Mapped rooms shows simplified outlines. Entering
+one uses a fitted rectangle with lower and upper size limits for play.
+These interiors and exits are fictional and unsuitable for navigation.

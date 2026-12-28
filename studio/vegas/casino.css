@@ -93,3 +93,7 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 #club span{color:var(--gold);font-size:18px}
 @media(max-width:860px){#club{right:var(--pad);bottom:calc(var(--bottom) + 52px);font-size:13px;padding:0 13px}}
 @media(max-width:450px) and (min-height:521px){#club{right:calc(var(--pad) + 50px);bottom:var(--bottom)}}
+#lift{position:absolute;right:var(--pad);bottom:calc(var(--bottom) + 54px);color:var(--gold)}
+@media(max-width:860px){#lift{right:calc(var(--pad) + 143px);font-size:13px;padding:0 12px}}
+@media(max-width:450px) and (min-height:521px){#lift{right:var(--pad)}}
+@media(max-height:520px){#lift{right:var(--pad);bottom:calc(var(--bottom) + 103px)}}

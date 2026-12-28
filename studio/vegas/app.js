@@ -1,3 +1,4 @@
+import {closest,indoor,initial,roofId} from './interiors.js'
 import {stand,exitVehicle,towardStrip,edgeDistance,leap,runUp,pull,retry,toggleSuit,glide,walk,toRim} from './parachute.js'
 import {windSound} from './roar.js'
 import {jumps} from './flight.js'
@@ -33,6 +34,7 @@ function closeToVehicle(){
 function onLedge(){
  return !!(state.street&&!state.driver&&!state.glide&&(state.roof||toRim(state)<26))
 }
+let address,returned
 function sliders(){
  const ledge=onLedge(),roof=state.roof
  document.body.classList.toggle('ledge',ledge)
@@ -51,8 +53,14 @@ function sliders(){
  const s=wrap(state.s,L),lap=state.s>=L?2:1
  const key=selected&&Math.abs(s-selectedS)<25?selected:
   Object.keys(spots).reduce((a,b)=>Math.abs(s-data.landmarks[a][1])<Math.abs(s-data.landmarks[b][1])?a:b)
- $('entry').hidden=ledge||Math.abs(s-threshold)>38||state.eye>12||playing||Math.abs(state.x)>34
- const name=roof?(jumps.find(j=>j.roof===roof.id)?.name||'Rooftop'):ledge?'Outer rim':Math.abs(state.x)>25?data.streets.road(s,state.x,2)?.name||spots[key][0]:spots[key][0]
+ const flamingo=!roof&&Math.abs(s-threshold)<=38&&state.x>=-17&&state.x<=26
+ const nearest=flamingo?data.flamingo:roof&&roofId(returned,lap)===roof.id?returned:closest(data.sites,s,state.x,roof,lap)
+ $('entry').hidden=!nearest||state.eye>12||playing||!!state.run||!!parked&&closeToVehicle()
+ if(nearest&&nearest!==address){
+  $('entry').firstChild.textContent='Enter '+nearest.name+' '
+ }
+ address=nearest
+ const name=roof?(nearest?.name||jumps.find(j=>j.roof===roof.id)?.name||'Rooftop'):ledge?'Outer rim':Math.abs(state.x)>25?data.streets.road(s,state.x,2)?.name||spots[key][0]:spots[key][0]
  if($('place').textContent!==name){$('place').innerHTML=icon('pin');$('place').append(name)}
  $('distance').textContent=roof?Math.round(state.h)+' m up':(s/1000).toFixed(2)+' / 7.89 km'
  $('lap').textContent='Lap '+lap+' of 2 · '+Math.floor(state.s*180/L)+'° twist'
@@ -81,6 +89,13 @@ function overlook(id,base){
  selected='';parked=null;mode(true)
 }
 function setupDestinations(){
+ for(const [place,title,sub] of [['inside','Grand Canal','The Venetian'],['buildings','All interiors',data.sites.length+' addresses']]){
+  const b=document.createElement('button')
+  b.dataset.place=place
+  b.innerHTML='<span>✧</span>'+title+'<small>'+sub+'</small>'+icon('right')
+  b.onclick=()=>location.href=indoor('venetian',state.s>=L?2:1,2)+(place==='buildings'?'&browse':'')
+  $('destinations').append(b)
+ }
  const cabaret=document.createElement('button')
  cabaret.dataset.place='club'
  cabaret.innerHTML='<span>✦</span>Knot Room<small>Flamingo cabaret</small>'+icon('right')
@@ -311,7 +326,12 @@ function controls(){
  $('fly').onclick=()=>takeOff()
  $('drive').onclick=()=>getIn()
  $('casino').onclick=()=>visit('flamingo')
- $('entry').onclick=enterHotel
+ $('inside').onclick=()=>location.href=indoor('venetian',state.s>=L?2:1,2)
+ $('entry').onclick=()=>{
+  if(!address)return
+  if(address.key==='flamingo'&&!state.roof)return enterHotel()
+  location.href=indoor(address.key,state.s>=L?2:1,initial(address))
+ }
  $('clean').onclick=()=>{
   const clean=document.body.classList.toggle('cinema')
   $('clean').innerHTML=icon(clean?'eye':'eyeOff')
@@ -438,7 +458,11 @@ function controls(){
   }
   if(e.target===$('route')&&e.key.startsWith('Arrow'))return
   if(e.code==='KeyQ'&&!e.repeat&&onLedge()){$('equip').click();return}
-  if(e.code==='KeyE'&&!e.repeat&&state.street){board();return}
+  if(e.code==='KeyE'&&!e.repeat&&state.street){
+   if(closeToVehicle())board()
+   else if(!$('entry').hidden)$('entry').click()
+   return
+  }
   if(e.code==='KeyF'&&!e.repeat){takeOff();return}
   if(e.code==='KeyH'||e.key==='Escape'&&document.body.classList.contains('cinema'))$('clean').click()
   else if(e.key==='Escape'&&state.street)mode(false)
@@ -529,10 +553,10 @@ function fallback(){
  canvas.style.background='center / contain no-repeat url(assets/cover.jpg)'
 }
 try{
- const [city,names,clearance,airfield]=await Promise.all(['city','streets','clearance','airfield'].map(async file=>
+ const [city,names,clearance,airfield,sites]=await Promise.all(['city','streets','clearance','airfield','addresses'].map(async file=>
   (await fetch('assets/'+file+'.json')).json()))
  const [,x,s]=airfield.pads.find(([n])=>n===17)
- data={...city,names,clearance,airfield,buildings:city.buildings.concat(airfield.hangars),
+ data={...city,names,clearance,airfield,sites,flamingo:sites.find(r=>r.key==='flamingo'),buildings:city.buildings.concat(airfield.hangars),
   landmarks:{...city.landmarks,heliport:[x,s,4]}}
  data.streets=streetMap(data)
  view=init(canvas,data)
@@ -542,6 +566,24 @@ try{
  mode(params.has('walk'))
  if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
  if(params.get('lap')==='2')state.s+=L
+ returned=sites.find(r=>r.key===params.get('door'))
+ if(returned){
+  const base=state.s>=L?L:0
+  const top=params.has('terrace')&&returned.top
+  const p=top||returned
+  const front=!top&&returned.source&&Math.abs(p.x)<25&&returned.key!=='flamingo'
+  Object.assign(state,street,{s:p.s+base,x:front?Math.sign(p.x)*18:p.x,yaw:returned.yaw,pitch:front?.12:0})
+  if(top){
+   stand(state,view.roofs.sample(state.s,state.x))
+   state.yaw=towardStrip(state);state.pitch=-.36
+   if(state.roof){
+    const d=Math.max(0,edgeDistance(state,view.roofs)-2.3)
+    state.s+=d*Math.cos(state.yaw);state.x+=d*Math.sin(state.yaw)
+    stand(state,view.roofs.sample(state.s,state.x))
+   }
+  }
+  mode(true)
+ }
  if(params.has('roof')||params.has('rim')||params.has('wingsuit')){
   const run=params.get('wingsuit')==='wrap'?'wrap':'hotels'
   overlook(params.has('rim')?'rim':params.get('roof')||run,state.s>=L?L:0)

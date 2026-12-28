@@ -1,3 +1,4 @@
+import {fronts} from './fronts.js'
 import {helipads} from './aircraft.js'
 import {massing,roofMap} from './rooftops.js'
 import {entrance} from './hotel.js'
@@ -290,6 +291,7 @@ export function makeCity(data,scene){
  }
  marquees(scene,rod,dot)
  entrance(scene,quad,rod,dot)
+ if(data.sites)fronts(data.sites,scene,rod,quad,dot)
  const seeds=data.buildings.map(rand)
  for(base of [0,L]){
   road()

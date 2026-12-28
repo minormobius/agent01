@@ -284,3 +284,13 @@ html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout
 @media(max-width:365px){
  #glideTools{flex-direction:column-reverse}
 }
+#inside{border-radius:28px;padding:0 16px;color:var(--mint);font-weight:640}
+#entry{max-width:calc(100vw - 36px);white-space:normal;line-height:1.1}
+@media(max-width:850px){#inside{position:fixed;left:var(--pad);top:calc(var(--top) + 112px)}.walking #inside{display:none}}
+@media(max-width:680px){#inside{top:auto;bottom:calc(var(--bottom) + 164px);left:calc(var(--pad) + 49px)}}
+@media(max-height:620px){#inside{top:auto;left:var(--pad);bottom:calc(var(--bottom) + 106px)}.walking #inside{display:none}}
+
+.walking #inside{display:none}
+#entry{width:max-content;top:55%;text-wrap:balance}
+@media(max-width:680px){#entry{top:49%}}
+@media(max-height:480px){#entry{top:51%;max-width:57vw}}
