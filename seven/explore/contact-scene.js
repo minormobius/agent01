@@ -106,13 +106,7 @@ for(const side of ['L','R']){
  for(const j of [-3,-1,1,3])others.push(side+j)
 }
 
-// The outer band forces the same order on the three odd central faces.
-export const bands=[]
-for(const side of ['L','R']){
- for(const j of [-3,-1,1])bands.push(side+'W'+j)
- for(const j of [-1,1])bands.push(side+'E'+j)
-}
-export const proofSites=new Set([...smaller,...others,...bands])
+export const proofSites=new Set([...smaller,...others])
 
 // Five spine vertices have two three-step returns. Which lower tip
 // is white depends on the direction of increasing height in copy P.
@@ -121,4 +115,31 @@ export function hingeWindow(side,i,rising){
  const active=rising?0:1
  const steps=[0,1].map(j=>[sites[j],sites[j+3]])
  return {sites,steps,active,tip:steps[active][rising?0:1]}
+}
+
+// The four W tips over the two returning spine edges, in the order
+// A+, B+, A−, B−. Negative-index occurrences have their own vertices.
+export const tips=[5,11,16,17]
+export const flapColors=[[50,222,190],[255,145,88],[105,186,250],[239,136,197]]
+export function independent(params){
+ const p=template()
+ const h=Math.sqrt(.75)
+ for(const [j,v] of [1,9,2,10].entries()){
+  const a=2*Math.atan(params[j]),side=j%2?1:-1
+  p[tips[j]]=add(p[v],[side*h*Math.cos(a),j<2?-.5:.5,h*Math.sin(a)])
+  p[[7,12,8,13][j]]=third(p[v],p[j<2?3:4],p[tips[j]],j<2?side:-side)
+ }
+ p[14]=third(p[3],p[7],p[12],1)
+ p[15]=third(p[4],p[8],p[13],-1)
+ const faces=[...T,...caps].map((f,i)=>f.map(k=>i===8&&k===5?16:i===16&&k===11?17:k))
+ faces.push([1,16,2],[9,10,17])
+ const colors=faces.map((f,i)=>{
+  const j=tips.findIndex(k=>f.includes(k))
+  if(j>=0)return flapColors[j]
+  if(i>=18)return palette.cap
+  if(i===4||i===5)return palette.bridge
+  if(i===0||i===10)return i===0?palette.left:palette.right
+  return i<10?palette.rimA:palette.rimB
+ })
+ return {points:p.map(([x,y,z])=>[-x,y,z]),faces,colors}
 }

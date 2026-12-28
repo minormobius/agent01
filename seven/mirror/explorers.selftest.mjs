@@ -753,14 +753,13 @@ import {smaller,others} from '../explore/contact-scene.js'
  assert.equal(new Set(sites).size,30)
  assert.ok(sites.every(k=>p[k]))
 }
-import {bands,proofSites,hingeWindow} from '../explore/contact-scene.js'
+import {independent,proofSites,hingeWindow} from '../explore/contact-scene.js'
 import {capacity,stackShare} from '../explore/contact-count.js'
 {
  const {faces,p}=contactMap(false)
- assert.equal(bands.length,10)
- assert.equal(proofSites.size,40)
+ assert.equal(proofSites.size,30)
  assert.ok([...proofSites].every(k=>p[k]))
- assert.equal(faces.filter(([f])=>f.every(k=>proofSites.has(k))).length,50)
+ assert.equal(faces.filter(([f])=>f.every(k=>proofSites.has(k))).length,36)
  for(const side of ['L','R'])for(const i of [-4,-2,0])for(const up of [true,false]){
   const {sites,steps,active,tip}=hingeWindow(side,i,up)
   assert.ok(sites.every(k=>proofSites.has(k)))
@@ -769,20 +768,41 @@ import {capacity,stackShare} from '../explore/contact-count.js'
   assert.equal(steps[active][up?0:1],tip)
   for(const [a,b] of steps)assert.equal(+b.slice(1)-Number(a.slice(1)),3)
  }
- assert.equal(capacity,671088640000000000n)
+ assert.equal(capacity,483183820800000000n)
  assert.equal(stackShare(65).upper,100)
- assert.ok(stackShare(66).upper<94)
+ assert.ok(stackShare(66).upper<68)
  assert.equal(stackShare(70).peak,28396325051293168733n)
  assert.equal(stackShare(80).peak,287765750118329943833943n)
- assert.equal(stackShare(80).upper,.000234)
- console.log('40 vertices, 50 faces, 12 hinge windows and thin-stack bounds pass.')
+ assert.equal(stackShare(80).upper,.000168)
+ console.log('30 vertices, 36 faces, 12 hinge windows and thin-stack bounds pass.')
 }
-import {familyCapacity} from '../explore/contact-count.js'
+import {familyCapacity,flapCapacity} from '../explore/contact-count.js'
 {
- assert.equal(familyCapacity,1123942400000000000000000000000000000000n)
- assert.equal(stackShare(118,true).upper,100)
- assert.ok(stackShare(119,true).upper<65)
- assert.ok(stackShare(120,true).upper<26)
- assert.equal(stackShare(125,true).peak,485810220633392089960557742447145909197283n)
- assert.equal(stackShare(125,true).upper,.231355)
+ assert.equal(familyCapacity,809238528000000000000000000000000000000n)
+ assert.equal(stackShare(118,'family').upper,100)
+ assert.ok(stackShare(119,'family').upper<65)
+ assert.ok(stackShare(120,'family').upper<26)
+ assert.equal(stackShare(125,'family').peak,485810220633392089960557742447145909197283n)
+ assert.equal(stackShare(125,'family').upper,.166576)
+}
+
+{
+ assert.equal(flapCapacity,37748736n*10n**67n)
+ assert.equal(stackShare(205,'free').upper,100)
+ assert.ok(stackShare(206,'free').upper<49)
+ assert.equal(stackShare(210,'free').upper,1.092609)
+ for(let m=0;m<81;m++){
+  const v=[0,1,2,3].map(i=>[.875,1.05,1.875][Math.floor(m/3**i)%3])
+  const {points,faces,colors}=independent(v)
+  assert.equal(points.length,18)
+  assert.equal(faces.length,24)
+  assert.equal(colors.length,24)
+  unitFaces(points,faces)
+  for(const [i,j] of [[5,16],[11,17]])assert.equal(Math.hypot(...points[i].map((x,k)=>x-points[j][k]))<1e-8,v[i===5?0:1]===v[i===5?2:3])
+  if(m===40){
+   const base=contactFold(false,0)
+   for(const [i,p] of base.points.entries())assert.ok(Math.hypot(...p.map((x,k)=>x-points[i][k]))<1e-10)
+  }
+ }
+ console.log('Four independent flaps, 81 combinations, 24 faces and three core packing bounds pass.')
 }

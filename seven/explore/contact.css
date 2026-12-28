@@ -43,3 +43,12 @@
 #counter .modes{margin:0 0 8px}
 #counter #rule{font-size:.78rem;line-height:1.4;margin:6px 0 20px}
 #family{scroll-margin-top:40px}
+#flaps{scroll-margin-top:12px}
+#flapdata label{margin:7px 0 0;font-size:.85rem}
+#flapdata i{display:inline-block;margin-right:8px;width:11px;height:11px;background:var(--flap);border:1px solid #15344655;border-radius:50%}
+#flapdata input{height:32px;margin:0;accent-color:var(--flap)}
+#flapdata .strip{font-size:.85rem;margin:12px 0}
+#flapdata .modes{margin:8px 0}
+#flapdata .paper{margin-top:9px}
+#caution{color:var(--mute);font-size:.82rem;line-height:1.52}
+@media(max-width:360px){#counter .modes button{font-size:.74rem}}
