@@ -98,3 +98,25 @@ export function rimRun(size,first){
  for(const tip of tips)cuts.push(cuts.at(-1)+(tip==='W'?2:3))
  return {tips,cuts,lo:start<0?-1:cuts[start],hi:start<0?-1:cuts[start+span]}
 }
+
+// Disjoint two-edge neighborhoods from ends.md §7. Each list holds the
+// admissible indices of a representative, before reducing modulo the period.
+export const groups={
+ 3:[{name:'E1',positions:[10,11,12,13]}],
+ 9:[
+  {name:'E4',positions:[10,11,12,13]},
+  {name:'E8 / E1',positions:[20,21,22,23,25,26,27,28]},
+  {name:'E5',positions:[35,36,37,38]},
+  {name:'W7–W0',positions:[43,44,45,46,47,48,49,50]}
+ ]
+}
+export function spread(period,choices){
+ const rows=groups[period],length=period*5
+ const centers=rows.map(({positions},j)=>positions[choices[j]]%length)
+ const gaps=rows.map(({positions},j)=>{
+  const next=rows[(j+1)%rows.length].positions
+  return next[0]+(j===rows.length-1?length:0)-positions.at(-1)
+ })
+ const tips=period===3?4:13,extra=centers.length*3,off=tips+extra
+ return {length,centers,gaps,tips,extra,off,total:period+off}
+}

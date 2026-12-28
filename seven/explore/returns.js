@@ -1,4 +1,4 @@
-import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun,nineBits,nineRun} from './returns-scene.js'
+import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun,nineBits,nineRun,groups,spread} from './returns-scene.js'
 
 const el=id=>document.getElementById(id)
 const svg=(parent,name,attrs,text)=>{
@@ -226,7 +226,6 @@ function showRun(){
  const s=el('rim-run'),span=cuts.at(-1),gap=386/span
  const x=i=>67+gap*i
  const nodes=[31,...tips.map((_,i)=>(x(cuts[i])+x(cuts[i+1]))/2),489]
- const forced=lo>=0
  selected('first',firstTip)
  selected('run',runKey)
  el('run-value').textContent=size
@@ -243,6 +242,9 @@ function showRun(){
   const hit=i>=lo&&i<=hi
   svg(s,'circle',{cx:x(i),cy:54,r:hit?10:8,fill:hit?'#ffb87a':'#112e40',stroke:hit?'#ffb87a':'#a9c3d0','stroke-width':2})
  }
+ for(const j of [0,size-1])if(tips[j]==='E'){
+  svg(s,'line',{x1:x(cuts[j]),x2:x(cuts[j+1]),y1:74,y2:74,stroke:'#55e4c1','stroke-linecap':'round','stroke-width':5})
+ }
  nodes.forEach((cx,i)=>{
   const active=i>0&&i<=size
   svg(s,'circle',{cx,cy:138,r:21,fill:active?'#55e4c1':'#112e40',stroke:active?'#55e4c1':'#b2c8d4','stroke-width':2})
@@ -252,13 +254,12 @@ function showRun(){
  label(s,260,27,'SECOND RING', '#cce0e9',18)
  el('run-description').textContent=(names?names.slice(1,-1):tips).join(' · ')+'  /  '+(span+1)+' distinct children'
  const title=document.createElement('strong')
- if(names){
-  title.textContent='More than 2.5% of a parent’s speed. '
-  el('run-result').replaceChildren(title,document.createTextNode('At least one of the '+(hi-lo+1)+' orange candidates must move that fast relative to a green tip it touches.'))
-  return
- }
- title.textContent=forced?'Motion reaches ring two. ':'Still open. '
- el('run-result').replaceChildren(title,document.createTextNode(forced?'At least one of the '+(hi-lo+1)+' orange candidates must be active. The proof counts one.':'This test leaves room for all the children to be inactive. Whether the motion exists is unknown.'))
+ const ends=[tips[0],tips.at(-1)].filter(t=>t==='E').length
+ title.textContent=ends===2?'Both E ends need a child each. ':ends?'The E end needs a child. ':'At least one child must move. '
+ const speed=names?'At least one of the '+(hi-lo+1)+' orange candidates must exceed 2.5% of a parent’s speed. ':''
+ const extra=size===4?'If only one child moves, one of its own children must move too. ':size===6?'The four tips at the W end need a separate child. ':''
+ const key=ends?'Green bars mark the required groups.':''
+ el('run-result').replaceChildren(title,document.createTextNode(speed+extra+key))
 }
 for(const b of document.querySelectorAll('[data-run]'))b.onclick=()=>{
  runKey=b.dataset.run
@@ -271,3 +272,60 @@ for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
 }
 el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
+
+let period=9,focusGroup=3
+const choices={3:[0],9:[0,7,3,0]}
+const picker=el('spread-pick')
+function renderSpread(){
+ const rows=groups[period],row=rows[focusGroup]
+ const {centers,length,gaps,tips,extra,off,total}=spread(period,choices[period])
+ const wheel=el('spread-ring')
+ wheel.replaceChildren()
+ function place(i,r){
+  const a=2*Math.PI*i/length
+  return [200+Math.sin(a)*r,170-Math.cos(a)*r]
+ }
+ const dot=(i,r,size,fill,stroke)=>{
+  const [cx,cy]=place(i,r)
+  svg(wheel,'circle',{cx,cy,r:size,fill,stroke,'stroke-width':2})
+ }
+ svg(wheel,'circle',{cx:200,cy:170,r:131,fill:'none',stroke:'#4a687a','stroke-width':2})
+ for(let i=0;i<length;i++)dot(i,131,period===3?6:4,'#112e40','#7995a6')
+ for(const i of row.positions)dot(i,151,4,'#ffb87a','#ffb87a')
+ centers.forEach((i,j)=>{
+  const color=j===focusGroup?'#ffb87a':'#55e4c1'
+  const [x,y]=place(i-2.29,113),[u,v]=place(i+2.29,113)
+  svg(wheel,'path',{d:'M'+x+','+y+' A113 113 0 0 1 '+u+','+v,stroke:color,'stroke-width':8,'stroke-linecap':'round',fill:'none'})
+  dot(i,131,8,color,color)
+ })
+ label(wheel,200,128,'OFF THE SPINE','#b9d4e1',16)
+ label(wheel,200,183,off+' / '+total,'#fff',45)
+ label(wheel,200,214,centers.length+(period===3?' group':' groups')+' of 3','#55e4c1',18)
+ selected('period',String(period))
+ selected('group',String(focusGroup))
+ picker.max=row.positions.length-1
+ picker.value=choices[period][focusGroup]
+ el('spread-index').textContent=row.name+' · '+centers[focusGroup]
+ el('spread-note').textContent=length+' positions on ring two. Slide between the orange choices. '+(period===3?'The arc follows one possible child of E1.':'Each arc reaches two steps in both directions.')
+ const title=document.createElement('strong')
+ title.textContent='The closest groups can get is '+Math.min(...gaps)+' steps apart. '
+ el('spread-result').replaceChildren(title,document.createTextNode(tips+' active tips plus at least '+extra+' sites farther out give '+off+' off the spine for every '+period+' on it.'))
+}
+function choosePeriod(n){
+ period=n
+ focusGroup=groups[n].length-1
+ const picks=el('group-picks')
+ picks.hidden=n===3
+ picks.replaceChildren()
+ groups[n].forEach(({name},j)=>{
+  const button=document.createElement('button')
+  button.textContent=name
+  button.dataset.group=j
+  button.onclick=()=>{focusGroup=j;renderSpread()}
+  picks.append(button)
+ })
+ renderSpread()
+}
+picker.oninput=()=>{choices[period][focusGroup]=+picker.value;renderSpread()}
+for(const b of document.querySelectorAll('[data-period]'))b.onclick=()=>choosePeriod(+b.dataset.period)
+choosePeriod(period)

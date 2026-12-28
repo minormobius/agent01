@@ -19,7 +19,7 @@
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Flat zigzags</p><h1>The three-step return</h1></div>
-  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a> · <a href="#binary">Nine-step pattern</a></p>
+  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a> · <a href="#binary">Three and nine steps</a></p>
  </div>
  <div class="lab">
   <section class="glass" aria-label="Cross section through a returning edge">
@@ -156,18 +156,46 @@
  </section>
  <section class="notes" id="binary">
   <div>
-   <p class="eyebrow">The second ring &nbsp; / &nbsp; Proof draft</p>
+   <p class="eyebrow">Four rings &nbsp; / &nbsp; Proof draft</p>
    <h2>How far must motion spread?</h2>
-   <p>At least <strong>5/8 of the weight</strong> must leave the spine in the binary case. Each active vertex counts once. An inactive vertex moves negligibly compared with every active vertex.</p>
+   <p>At least <strong>two thirds of the weight</strong> must lie off the spine in the binary case. Each active vertex counts once. Inactive vertices move negligibly compared with every active vertex.</p>
    <div class="figures">
-    <div>First ring alone <strong>4/7 · 57.14%</strong></div>
-    <div>Earlier second-ring count <strong>14/23 · 60.87%</strong></div>
-    <div>New bound for all binary patterns <strong>5/8 · 62.5%</strong></div>
+    <div>All binary patterns <strong>2/3 · 66.67%</strong></div>
+    <div>Three-step pattern <strong>7/10 · 70%</strong></div>
+    <div>Nine-step pattern <strong>25/34 · 73.53%</strong></div>
    </div>
-   <p>This count applies when the number of gaps grows more slowly than every positive power of the magnification. The exponent slider above covers a different weighting rule.</p>
-   <p>One nine-step pattern reached the old lower bound on paper. Its two long runs would have to leave all their children inactive. Neither run can do that in 3D.</p>
-   <p>Each of the three runs needs a different active child. With seven E tips, six W tips and at least three children, that gives <strong>16 off the spine per nine on it</strong>. The share for this pattern alone rises to at least <strong>64%</strong>.</p>
-   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/05b920865cc35a5ad7a463c41d2f7b1e9689cf2c/seven/lab/forever/screw/five.md">Read the five-tip proof →</a><a href="https://github.com/minormobius/agent01/blob/05b920865cc35a5ad7a463c41d2f7b1e9689cf2c/seven/lab/forever/screw/forced.md">Earlier count →</a></div>
+   <p>The key is a local limit. At an active corner away from the spine, five neighbors in a row can’t all stay inactive. Their directions would turn in a plane, 60° at a time. One of the other two neighbors would have to pull the wrong way along a shared edge.</p>
+   <p>That gives every active site on ring two a partner beside it or farther out. Even a pair can’t stop alone. A third site must be active within two edges, somewhere on rings two through four.</p>
+   <p class="fine">These are lower bounds for the zero growth exponent. They leave the existence of an infinite sheet open. The exponent slider above covers a different weighting rule.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md">Read the two-thirds proof →</a><a href="#nine">Inspect the nine steps ↓</a></div>
+  </div>
+  <div class="panel" id="spread">
+   <p class="eyebrow">Ring two &nbsp; / &nbsp; Count each site once</p>
+   <h2>Can the groups overlap?</h2>
+   <div class="modes" role="group" aria-label="Spine pattern">
+    <button data-period="3">Three steps</button><button data-period="9">Nine steps</button>
+   </div>
+   <svg id="spread-ring" viewBox="0 0 400 340" role="img" aria-labelledby="spread-note"></svg>
+   <div class="fine" id="spread-note"></div>
+   <div class="modes" id="group-picks" role="group" aria-label="Group to move"></div>
+   <label for="spread-pick">Candidate child <output id="spread-index"></output></label>
+   <input type="range" id="spread-pick" min="0" max="3" value="0">
+   <div class="strip" id="spread-result" aria-live="polite"></div>
+   <details class="count-proof">
+    <summary>What do the arcs mean?</summary>
+    <p>Imagine wrapping one repeat of the second rim around a circle. Each solid dot selects a possible active child. Its arc covers every position within two steps. A site on ring three or four maps back to ring two by following the first parent each time. An edge then spans at most one step.</p>
+    <p>Separate arcs guarantee separate groups of three. Even across the join, neighboring repeats can choose their children independently. The gap calculation allows every choice. The diagram tests the count alone, without assuming the chosen motion exists.</p>
+   </details>
+  </div>
+ </section>
+ <section class="notes" id="runs">
+  <div>
+   <p class="eyebrow">Nine steps &nbsp; / &nbsp; The first two rings</p>
+   <h2>Why five children become four groups</h2>
+   <p>Follow the two five-tip runs. Each end is an E next to an inactive W, so each end needs a child of its own. That gives four active children on ring two. The short W–E–W run adds a fifth.</p>
+   <p>Two of those children, at E8 and E1, might be close enough to share a partner. Count only one group for those two. The remaining groups are all at least five steps apart, even at the closest possible choices.</p>
+   <p>Four groups of three give <strong>12 active sites</strong> beyond the first rim. Add seven E tips and six W tips to get at least <strong>25 off the spine for every nine on it</strong>.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md#7-counting-separated-groups">Check the spacing →</a><a href="https://github.com/minormobius/agent01/blob/05b920865cc35a5ad7a463c41d2f7b1e9689cf2c/seven/lab/forever/screw/five.md">Earlier speed bound →</a></div>
   </div>
   <div class="panel" id="nine">
    <p class="eyebrow">Nine steps &nbsp; / &nbsp; Three runs</p>
@@ -184,7 +212,7 @@
     <summary>Why can’t all the children stay still?</summary>
     <p>At an active tip, the directions to inactive neighbors lie in a plane perpendicular to the motion. Consecutive directions turn by 60° each. Three turns put two directions exactly opposite each other.</p>
     <p>An E tip has four children. If all four are inactive, its outer two child directions must be opposite. At the middle E this ties the left and right halves together. Checking both possible directions against the adjacent faces rules out every shape of the five-tip run.</p>
-    <p>The orange dots show where the proof requires at least one active child. They are a group of candidates. The drawing shows connections, and the actual triangles can fold in space.</p>
+    <p>Orange dots mark candidates for the speed bound. A green line marks each E end that needs its own active child. The fast child need not be at an end. The drawing shows connections, and the actual triangles can fold in space.</p>
    </details>
    <details id="other-runs" class="count-proof">
     <summary>Try another run length</summary>

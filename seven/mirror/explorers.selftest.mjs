@@ -902,7 +902,7 @@ import {liftedPaths} from '../explore/returns-scene.js'
  console.log('Both lifts leave on opposite sides at all nine path lengths.')
 }
 
-import {rimRun,nineRun,rearrange,offLineShare} from '../explore/returns-scene.js'
+import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '../explore/returns-scene.js'
 {
  for(let pick=1;pick<=7;pick++)for(const blocks of [false,true]){
   const {between,lost,target}=rearrange(blocks,pick)
@@ -937,6 +937,25 @@ import {rimRun,nineRun,rearrange,offLineShare} from '../explore/returns-scene.js
   'W2 E4 W4 E6 W6 E8 W8','W8 E1 W1 E3 W3 E5 W5','E7 W7 E0 W0 E2'
  ])
  assert.equal(new Set(runs.flatMap(a=>a.slice(1,-1))).size,13)
+ for(const period of [3,9]){
+  const rows=rimGroups[period]
+  let count=0
+  function check(choices){
+   if(choices.length<rows.length){
+    rows[choices.length].positions.forEach((_,i)=>check([...choices,i]))
+    return
+   }
+   const {centers,length,gaps,off,total}=spread(period,choices)
+   assert.deepEqual(gaps,period===3?[12]:[7,7,5,5])
+   assert.deepEqual([off,total],period===3?[7,10]:[25,34])
+   const sites=centers.flatMap(i=>[-2,-1,0,1,2].map(j=>(i+j+length)%length))
+   assert.equal(new Set(sites).size,5*rows.length)
+   count++
+  }
+  check([])
+  assert.equal(count,period===3?4:1024)
+ }
+ console.log('Two period counts and 1,028 choices of separated centers pass.')
  console.log('Nine steps, three forced runs and all ten run settings pass.')
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')
 }
