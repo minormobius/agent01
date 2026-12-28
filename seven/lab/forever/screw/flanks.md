@@ -158,7 +158,7 @@ pair. All eight use the last two rows of the table. Their
 reversals use the first two. The two disjoint failures mean
 that adding only one site to any of these sets cannot help.
 
-Hence this repeat test needs **at least 38**. This is a
+Hence this first repeat test needs **at least 38**. This is a
 bound on the specified repeating activity sets only. It does
 not require motions to repeat, and no motion at 38 follows.
 
@@ -247,3 +247,24 @@ checks the explicit sets. The previous command exhausts the
 37-site repeats before the triple test. The interior command
 checks the open count and the eight final obstructions.
 All are computer-assisted results pending independent review.
+
+### Direct repeat count with quiet flanks
+
+Rather than pruning the explicit list, impose all the triple
+rules through centers on ring seven. Start with the 403,722
+clauses of [four §6](four.md#6-testing-repeats-separately)
+with the four-corner rules only through centers on ring six.
+Wrap site indices within each rim of the block, keeping the
+first-rim bits fixed. An exterior site on ring nine is inactive
+under the repeat hypothesis. The new total of 465,009 clauses
+on 23,229 sites is unsatisfiable with a budget of 38.
+
+This raises the **lower bound to 39** for repeats confined
+to rings two through eight. The count allows the three-dimensional
+motion to differ between occurrences. No existence at the
+lower bound follows. For the budget sweep run
+
+    python3 -B flanks.py repeat
+
+The line rejecting 38 suffices here. Any later hit from the
+sweep still has to pass the remaining geometry checks.
