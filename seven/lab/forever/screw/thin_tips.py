@@ -98,23 +98,23 @@ def flex(p, seed, vertical):
         (t - omega * y, u + omega * x, guess[j][2]) for j, (x, y, z) in enumerate(p[:3])
     ]
     for i in range(3, 24):
-        rows = [sub(p[i], p[j]) for j in parents[i]]
-        rhs = [dot(r, v[j]) for r, j in zip(rows, parents[i])]
-        if len(rows) == 2:
-            rows.append(cross(*rows))
-            rhs.append(dot(rows[2], guess[i]))
-        a, b, c = rows
-        dual = [cross(b, c), cross(c, a), cross(a, b)]
-        det = dot(a, dual[0])
-        v.append(
-            scale(
-                tuple(
-                    sum((rhs[j] * dual[j][k] for j in range(3)), zero) for k in range(3)
-                ),
-                reciprocal(det),
-            )
-        )
+        v.append(solve_at(p, v, i, parents[i], guess[i]))
     return v
+
+
+def solve_at(p, v, i, old, hint):
+    rows = [sub(p[i], p[j]) for j in old]
+    rhs = [dot(r, v[j]) for r, j in zip(rows, old)]
+    if len(rows) == 2:
+        rows.append(cross(*rows))
+        rhs.append(dot(rows[2], hint))
+    a, b, c = rows
+    dual = [cross(b, c), cross(c, a), cross(a, b)]
+    det = dot(a, dual[0])
+    return scale(
+        tuple(sum((rhs[j] * dual[j][k] for j in range(3)), zero) for k in range(3)),
+        reciprocal(det),
+    )
 
 
 def motion(p, v):
@@ -229,7 +229,7 @@ def low(x, y):
 
 
 def tanh2(x):
-    return (x - one) * (x + one).inv()
+    return one - two * (x + one).inv()
 
 
 def sech(x):
@@ -282,7 +282,7 @@ def cycle(i):
     return seq
 
 
-def row(p, v, i):
+def link(p, v, i):
     seq = cycle(i)
     speed = norm2(v[i]).root()
     d = scale(v[i], speed.inv())
@@ -298,10 +298,16 @@ def row(p, v, i):
         and turn.lo > 6 * Q
         and turn.hi < 7 * Q
     )
+    return seq, speed, rays, t, hts
+
+
+def row(p, v, i, *, mixed=None):
+    seq, speed, rays, t, hts = link(p, v, i)
     count = 0
     lower = raw = saturated = rat(5).root() - rat(7)
     for k, j in enumerate(seq):
         g = norm2(v[j]).root() * speed.inv()
+        special = None
         if i < 3 and j < 3:
             val = one
             copies = 2
@@ -309,9 +315,14 @@ def row(p, v, i):
             theta = angle(t[k - 1] - half * t[k], hts[k - 1]) + angle(
                 t[(k + 1) % len(seq)] - half * t[k], hts[k]
             )
-            val = kernel(t[k], theta, g)
             copies = 1
-        term = val * low(one, g).root().root()
+            special = mixed(i, j, rays[k], theta) if mixed else None
+            if special is None:
+                val = kernel(t[k], theta, g)
+        if special is not None:
+            val, term = special
+        else:
+            term = val * low(one, g).root().root()
         count += copies
         lower = lower + rat(copies) * low(term, val)
         raw = raw + rat(copies) * term
