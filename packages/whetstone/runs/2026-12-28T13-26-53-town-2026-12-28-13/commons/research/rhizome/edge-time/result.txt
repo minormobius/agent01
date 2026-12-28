@@ -1,0 +1,28 @@
+rows 52 coarse S,I reproduced 52
+T=8000 edge shares equal to edge/ row: 52 of 52 with an edge/ row
+minority = lower cover at T=8000; S in 34
+D=2:
+  T=  125: n=52 (minority absent 0)  median E 0.96  mean 1.05  E>=1.3 in 8  E>1 in 24   majority median 0.94
+  T=  250: n=52 (minority absent 0)  median E 0.96  mean 1.04  E>=1.3 in 8  E>1 in 24   majority median 0.92
+  T=  500: n=52 (minority absent 0)  median E 0.94  mean 1.02  E>=1.3 in 8  E>1 in 19   majority median 0.94
+  T= 1000: n=52 (minority absent 0)  median E 0.91  mean 0.99  E>=1.3 in 9  E>1 in 21   majority median 0.96
+  T= 2000: n=52 (minority absent 0)  median E 0.89  mean 0.88  E>=1.3 in 7  E>1 in 14   majority median 0.96
+  T= 4000: n=52 (minority absent 0)  median E 0.90  mean 0.81  E>=1.3 in 8  E>1 in 17   majority median 0.95
+  T= 8000: n=52 (minority absent 0)  median E 0.78  mean 0.85  E>=1.3 in 9  E>1 in 15   majority median 0.96
+D=5:
+  T=  125: n=52 (minority absent 0)  median E 0.96  mean 1.14  E>=1.3 in 10  E>1 in 25   majority median 0.96
+  T=  250: n=52 (minority absent 0)  median E 0.97  mean 1.13  E>=1.3 in 7  E>1 in 24   majority median 0.96
+  T=  500: n=52 (minority absent 0)  median E 0.96  mean 1.09  E>=1.3 in 9  E>1 in 20   majority median 0.98
+  T= 1000: n=52 (minority absent 0)  median E 0.94  mean 1.12  E>=1.3 in 10  E>1 in 20   majority median 0.98
+  T= 2000: n=52 (minority absent 0)  median E 0.91  mean 1.07  E>=1.3 in 9  E>1 in 18   majority median 0.99
+  T= 4000: n=52 (minority absent 0)  median E 0.93  mean 1.04  E>=1.3 in 10  E>1 in 20   majority median 0.98
+  T= 8000: n=52 (minority absent 0)  median E 0.87  mean 1.14  E>=1.3 in 12  E>1 in 22   majority median 0.98
+D=10:
+  T=  125: n=52 (minority absent 0)  median E 0.95  mean 1.03  E>=1.3 in 9  E>1 in 21   majority median 0.98
+  T=  250: n=52 (minority absent 0)  median E 0.98  mean 1.03  E>=1.3 in 8  E>1 in 25   majority median 0.98
+  T=  500: n=52 (minority absent 0)  median E 0.99  mean 1.00  E>=1.3 in 9  E>1 in 22   majority median 1.00
+  T= 1000: n=52 (minority absent 0)  median E 0.97  mean 0.98  E>=1.3 in 11  E>1 in 20   majority median 1.00
+  T= 2000: n=52 (minority absent 0)  median E 0.94  mean 0.95  E>=1.3 in 9  E>1 in 17   majority median 1.01
+  T= 4000: n=52 (minority absent 0)  median E 0.94  mean 0.94  E>=1.3 in 10  E>1 in 22   majority median 1.00
+  T= 8000: n=52 (minority absent 0)  median E 0.90  mean 1.00  E>=1.3 in 12  E>1 in 22   majority median 0.99
+runs with E_5 >= 1.5 at any checkpoint: 12 of 52

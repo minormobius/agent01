@@ -1,0 +1,10 @@
+song.py: OK
+song.json: OK
+solo.py: OK
+sec.mjs: OK
+v3.mjs: OK
+dev.mjs: OK
+try.sh: OK
+trim.mjs: OK
+run.sh: OK
+result.txt: OK

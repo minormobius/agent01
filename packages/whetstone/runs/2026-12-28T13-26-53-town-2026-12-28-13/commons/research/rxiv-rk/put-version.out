@@ -1,0 +1,15 @@
+{
+ "uri": "at://did:plc:a3vq3hjlkz2nbf67bpv5z6qs/com.minomobi.rxiv.version/plc-recovery-keys-v1",
+ "cid": "bafyreido4zdyt4eq4z5yqyauhzf5y4owobsbgregf6vulcfhzjsr3lt36u",
+ "commit": {
+  "cid": "bafyreiffzfbnegjfiledjgejnt7g5wnovnmmqbwn3bwkmyzasybl7kamcy",
+  "rev": "3n4opn6njzx2b"
+ },
+ "validationStatus": "unknown",
+ "left": {
+  "follow": 30,
+  "like": 100,
+  "writes": 499,
+  "reads": 2000
+ }
+}
