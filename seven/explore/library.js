@@ -2,6 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
+ ['returns.html','The three-step return','Why three disjoint copies force the first ring to repeat · Seven sectors become five'],
  ['contact.html','Two touching pleats','Four independent flaps · Turn each one and compare three limits on stacking'],
  ['layers.html','How many layers?','Sharp limits of six and four · Calculate how often a stack must break'],
  ['gaps.html','Sixteen gaps','167 of 199 faces · Try both ways to close each gap in the fifth band'],

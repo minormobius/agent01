@@ -859,3 +859,30 @@ import {shiftedSlice} from '../explore/contact-scene.js'
  assert.equal(stackShare(145,'shifted').upper,.009939)
  console.log('Shifted center, both section slopes and the three-copy bound pass.')
 }
+
+import {section as exitOrder,fan as quotientFan,returnBound} from '../explore/returns-scene.js'
+{
+ for(let w=1;w<=20;w++)for(let a=0;a<=90;a++){
+  const {lines,cross}=exitOrder(a,w)
+  assert.equal(!!cross,a>=w)
+  for(const [i,{start,end}] of lines.entries()){
+   for(const [x,y] of [start,end])assert.ok(Math.abs(Math.hypot(x-260,y-194)-164)<1e-10)
+   if(i>0)assert.ok(start[1]<lines[i-1].start[1])
+   if(cross&&(i===1||i===2)){
+    const t=(cross[0]-start[0])/(end[0]-start[0])
+    assert.ok(t>0&&t<=1&&Math.abs(start[1]+t*(end[1]-start[1])-cross[1])<1e-10)
+   }
+  }
+ }
+ for(const on of [true,false]){
+  assert.equal(quotientFan(false,on).length,7)
+  assert.equal(quotientFan(true,on).length,on?5:7)
+ }
+ for(const [m,b,first,ppm] of [[250,76,75,67],[100,214,76,189],[50,529,77,466],[25,2000,79,1761]]){
+  assert.equal(returnBound(85,m).perClass,BigInt(b))
+  assert.equal(returnBound(85,m).ppm,ppm)
+  assert.equal(returnBound(first-1,m).ppm,1000000)
+  assert.ok(returnBound(first,m).ppm<1000000)
+ }
+ console.log('Return order, 1,820 sections, five- and seven-stars and four layer bounds pass.')
+}

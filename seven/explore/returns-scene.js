@@ -1,0 +1,38 @@
+import {bounds} from './layers-scene.js'
+
+// Positions along two facing arcs of the slice boundary, in degrees.
+// Increasing angle on either side moves the endpoint down the page.
+// From bottom to top on the right, the order is P0, P3, R0, R3.
+export function section(split,width){
+ const left=[split/2+1.5*width,-split/2+.5*width,split/2-.5*width,-split/2-1.5*width]
+ const point=(degrees,sign)=>{
+  const a=degrees*Math.PI/180
+  return [260+sign*164*Math.cos(a),194+164*Math.sin(a)]
+ }
+ const lines=left.map((a,i)=>({
+  start:point([27,9,-9,-27][i],1),end:point(a,-1),
+  index:i%2?3:0,copy:i<2?'P':'R'
+ }))
+ // The middle two chords are reflections about the horizontal axis.
+ const [x0,y0]=lines[1].start,[x1,y1]=lines[1].end
+ const cross=split<width?null:[x0+(x1-x0)*(y0-194)/(y0-y1),194]
+ return {lines,cross}
+}
+
+export function fan(reduced,onLine){
+ const labels=onLine&&reduced?['1–3',4,5,6,7]:[1,2,3,4,5,6,7]
+ const point=(t,r)=>[150+r*Math.sin(t),136-r*Math.cos(t)]
+ const step=2*Math.PI/labels.length
+ return labels.map((label,i)=>{
+  const mid=(i-(onLine&&!reduced?1:0))*step
+  return {label,central:onLine&&i<(reduced?1:3),p:point(mid-step/2,119),q:point(mid+step/2,119),text:point(mid,71)}
+ })
+}
+
+export function returnBound(k,milli){
+ const perClass=18000n/BigInt(milli-16)
+ const cap=6n*4n*1024n*32768n*3000n**2n*3584n*perClass
+ const {peak}=bounds(k)
+ const ppm=cap>=peak?1000000n:(cap*1000000n+peak-1n)/peak
+ return {perClass,cap,peak,ppm:Number(ppm)}
+}
