@@ -142,7 +142,7 @@ def retain():
                 print(len(s), "kept, rejected through", n, flush=True)
 
 
-def confined(last):
+def confined(last, stop=53):
     ids, rows, order = formula(extra=True)
     out = {i for q, i in ids.items() if q[0] > last}
     order = [i for i in order if i not in out]
@@ -155,9 +155,11 @@ def confined(last):
         assert all(any((abs(v) in model) == (v > 0) for v in r) for r in rows)
     with Solver(name="cadical195", bootstrap_with=rows) as solve, ITotalizer(lits=order, ubound=55) as b:
         solve.append_formula(b.cnf.clauses)
-        for n in range(41, 53):
+        for n in range(41, min(53, stop+1)):
             assert not solve.solve(assumptions=[-b.rhs[n]])
             print("Rejected through", n, flush=True)
+        if stop < 53:
+            return
         while solve.solve(assumptions=[-b.rhs[53]]):
             model = set(solve.get_model())
             selected = sorted(q for q, i in ids.items() if i in model)
@@ -173,4 +175,4 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions")
     for test in argv[1:] or ["witnesses"]:
         {"witnesses": witnesses, "floor": floor, "retain": retain, "six": lambda: confined(6),
-         "seven": lambda: confined(7)}[test]()
+         "seven": lambda: confined(7), "eight": lambda: confined(8, 42)}[test]()

@@ -230,9 +230,11 @@ the interval replay. Then in this directory run
 
 With activity allowed through ring eight the 587,816 clauses
 already reject a budget of 41, raising the earlier bound to **42**.
-Use the following shorter replay for this claim.
+The full 604,542 clauses reject 42 too. This gives **at least 43**
+through ring eight. The replays in order are
 
     python3 -B oneflank.py floor
+    python3 -B oneflank.py eight
 
 The algebra uses SymPy. The counts use python-sat with assertions
 enabled. The solver is trusted for the unsatisfiable bounds. The
