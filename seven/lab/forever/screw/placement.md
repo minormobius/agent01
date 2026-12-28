@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · the sixteen-site placement fails in 3D, at least 11/14 off the spine](nine.md) ·
 [Finite replay](placement.py) · [The two-thirds theorem](ends.md) ·
 [Interactive count](https://proofs.mino.mobi/seven/explore/returns#spread)
 

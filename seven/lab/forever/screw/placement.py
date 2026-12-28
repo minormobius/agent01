@@ -6,7 +6,7 @@ from itertools import product
 class Collar:
     """Each later rim starts at the shared child preceding position zero."""
 
-    def __init__(self, e, w):
+    def __init__(self, e, w, last_ring=6):
         n = len(e)
         assert len(w) == n and n % 2
         self.parents, self.children, self.projection = {}, {}, {}
@@ -14,7 +14,7 @@ class Collar:
         self.on = {(1, i) for i, (k, j) in enumerate(self.rim)
                    if (e if k == 'E' else w)[j] == '1'}
         counts = [1 if k == 'E' else 2 for k, _ in self.rim]
-        for depth in range(1, 7):
+        for depth in range(1, last_ring + 1):
             following = []
             for i, count in enumerate(counts):
                 left = len(following)
