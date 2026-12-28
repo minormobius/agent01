@@ -129,15 +129,20 @@ export function contrails(scene){
  const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({transparent:true,side:T.DoubleSide,
   depthWrite:false,vertexColors:true,blending:T.AdditiveBlending}))
  mesh.frustumCulled=false;scene.add(mesh)
- let history=[]
+ let history=[],previous
  function update(sim){
   const c=sim.car
-  if(!c.air)history=[]
+  if(!c.air||c.air!==previous)history=[]
+  previous=c.air
   if(c.air&&c.boosting&&history[0]?.time!==sim.time){
    const f=frame(c.s),dir=new T.Vector3(...f.forward).multiplyScalar(Math.cos(c.a)).addScaledVector(new T.Vector3(...f.right),Math.sin(c.a))
    const right=new T.Vector3(...f.right).multiplyScalar(Math.cos(c.a)).addScaledVector(new T.Vector3(...f.forward),-Math.sin(c.a))
    const back=new T.Vector3(...c.air.p).addScaledVector(dir,-2.37*Math.cos(c.pitch)-.36*Math.sin(c.pitch))
     .addScaledVector(new T.Vector3(...f.up),.36*Math.cos(c.pitch)-2.37*Math.sin(c.pitch))
+   if(c.space){
+    right.set(1,0,0).applyQuaternion(c.space.q)
+    back.set(0,.36,2.37).applyQuaternion(c.space.q).add(c.space.p)
+   }
    history.unshift({time:sim.time,back,right})
   }
   history=history.filter(v=>sim.time-v.time<.45).slice(0,count)

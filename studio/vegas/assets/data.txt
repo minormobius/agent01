@@ -118,3 +118,16 @@ and shop windows are artistic additions. Pedestrians follow clear stretches
 along mapped streets. They do not block a drive. The helicopter flies
 relative to the twisting surface. It can hover and land on the same roof
 triangles used for jumps. The routes are fictional and use no live feeds.
+
+Open space
+----------
+The same three-dimensional space connects both faces. Positions and
+velocities use metres and seconds in the fixed world frame. The flight
+controls and camera use a vehicle-relative orientation, even where the
+nearest boulevard station changes discontinuously. The car coasts under
+a fictional low-gravity field that attracts it toward nearby pavement and
+toward the center farther away. Open flight provides sustained thrust.
+The helicopter damps drift to hover. Cross, Land and Orbit are powered
+guidance modes. A picked orbit uses the local street slope and samples
+roof heights for clearance. Decorative objects and traffic in the air
+are outside this collision model.

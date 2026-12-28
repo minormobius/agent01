@@ -1,3 +1,4 @@
+import {depart,freeStep} from './space.js'
 import {length as L,radius,frame,point,wrap,width} from './ribbon.js'
 
 export const lane=3.85,halfDeck=2.22,runUp=117,span=62,arc=68
@@ -166,7 +167,7 @@ export function climb(sim,input,dt){
   sim.events.push({type:'launch',speed})
  }
 }
-function settle(sim,ground,input){
+function settle(sim,ground,input,free=false){
  const c=sim.car,{air}=c
  const target=sim.route?.jump
  sim.lastJump={at:sim.time,time:air.time,peak:air.peak,impact:Math.abs(c.vh),id:ground.id,
@@ -179,7 +180,7 @@ function settle(sim,ground,input){
   c.vs=c.vx=c.roofSpeed=0
   c.brake=true
   sim.events.push({type:'land',...sim.lastJump})
- }else if(Math.abs(c.x)<=19.4||sim.streets?.road(c.s,c.x)){
+ }else if(free||Math.abs(c.x)<=19.4||sim.streets?.road(c.s,c.x)){
   const v=Math.min(Math.hypot(c.vx,c.vs),115)
   c.vx=v*Math.sin(c.a);c.vs=v*Math.cos(c.a)
   c.skid=.26;c.h=0;sim.route=null
@@ -215,9 +216,18 @@ function rooftop(sim,input,dt,roofs){
 export function skyStep(sim,input,dt,roofs){
  const c=sim.car
  if(c.roof){rooftop(sim,input,dt,roofs);return}
+ if(c.space){
+  const ground=freeStep(c,input,dt,roofs)
+  if(ground)settle(sim,ground,input,true)
+  return
+ }
  const old=c.h
  fly(c,input,dt)
- if(Math.abs(c.x)>width(c.s,Math.sign(c.x))-3||c.h>780||c.air.time>43){recover(sim);return}
+ if(Math.abs(c.x)>width(c.s,Math.sign(c.x))-7||c.h>460||input.pitch){
+  depart(c)
+  sim.route=null
+  return
+ }
  const ground=roofs.sample(c.s,c.x)
  if(c.h<=ground.h){
   // A side impact cannot promote the car to a roof above it.

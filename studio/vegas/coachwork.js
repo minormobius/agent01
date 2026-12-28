@@ -400,6 +400,14 @@ export function fleet(scene){
    group.quaternion.setFromRotationMatrix(basis)
    group.scale.z=-1
    group.position.set(...point(c.s,c.x,2.085+(c.h||0)))
+   if(c.space){
+    group.position.copy(c.space.p)
+    group.quaternion.copy(c.space.q)
+    group.rotateZ(c.space.bank)
+    u.up.value.set(0,1,0).applyQuaternion(group.quaternion)
+    u.right.value.set(1,0,0).applyQuaternion(group.quaternion)
+    u.station.value=group.position.x+group.position.z
+   }
    mesh.rotation.set(-c.pitch,0,c.roll)
    o.light.visible=dist<105&&!c.air&&!c.ramp
   }

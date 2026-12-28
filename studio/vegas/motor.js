@@ -1,5 +1,6 @@
 import {lane as rampLane,halfDeck,span,nextJump,deck,jumps,runUp,kicker,onRamp,climb,skyStep} from './flight.js'
-import {length as L} from './ribbon.js'
+import {depart,navigate} from './space.js'
+import {length as L,width} from './ribbon.js'
 // Road-space dynamics in metres, seconds, kilograms. s is continuous across
 // the join. Fold into the two-lap frame only when drawing or leaving the car.
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
@@ -15,7 +16,7 @@ export const gear=v=>v<-.6?'R':1+[14,25,38,52,68,86,105].filter(a=>a<v).length
 export function vehicle(s,x,type=0,angle=0){
  const mass=[1490,1570,2230,1280][type]
  const w=[1.02,.95,1,.88][type],l=[2.29,2.36,2.56,2.06][type]
- return {s,x,type,mass,w,l,h:0,vh:0,air:null,roof:null,ramp:null,wait:false,inertia:mass*(w*w+l*l)/3,a:angle,vx:0,vs:0,spin:0,
+ return {s,x,type,mass,w,l,h:0,vh:0,space:null,air:null,roof:null,ramp:null,wait:false,inertia:mass*(w*w+l*l)/3,a:angle,vx:0,vs:0,spin:0,
   dents:[],damage:0,front:0,rear:0,left:0,right:0,skid:0,steer:0,roll:0,pitch:0,brake:false}
 }
 function box(c){
@@ -144,7 +145,7 @@ function streetWall(c,streets){
  const b=box(c)
  let hit
  for(const d of [b.l-b.w,b.w-b.l,0]){
-  const q=at(b.x,b.s,b.f,d),h=streets.obstacle(q.s,q.x,b.w)
+  const q=at(b.x,b.s,b.f,d),h=streets.obstacle(q.s,q.x,b.w,true)
   if(h&&(!hit||h.depth>hit.depth))hit={...h,p:at(q.x,q.s,h.n,b.w)}
  }
  if(hit)return resolve(c,null,hit)
@@ -235,9 +236,11 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
   if(sim.boost>.28)sim.lock=false
   const elevated=!!(car.air||car.roof||car.ramp)
   const before=car.s
-  car.boosting=!car.wait&&!!input.boost&&!input.brake&&!sim.lock&&!car.skid
-  sim.boost=clamp(sim.boost+STEP*(car.boosting?(car.air?-.1:-.19):.088),0,1)
+  car.boosting=!car.wait&&!!input.boost&&!input.brake&&(!sim.lock||!!car.space)&&!car.skid
+  sim.boost=car.space?1:clamp(sim.boost+STEP*(car.boosting?(car.air?-.1:-.19):.088),0,1)
   if(!sim.boost)sim.lock=true
+  // Guided transfers use the same visible exhaust as manual thrust.
+  if(car.space&&car.space.mode!=='free'&&!input.brake)car.boosting=true
   if(car.ramp)climb(sim,input,STEP)
   else if(elevated)skyStep(sim,input,STEP,roofs)
   else if(!car.skid)steerCar(car,input,streets)
@@ -254,7 +257,11 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
     traffic(c,leader)
    }
    advance(c)
-   if(c===car&&roofs)onRamp(sim,before)
+   if(c===car&&roofs){
+    onRamp(sim,before)
+    // The luminous rim is a launch lip. Keep the walking boundary.
+    if(!c.ramp&&Math.abs(c.x)>=width(c.s,Math.sign(c.x))-10)sim.depart()
+   }
    if(!c.air&&!c.ramp){
     if(roofs)record(rampWall(c),c)
     record(streets&&c===car?streetWall(c,streets):wall(c),c)
@@ -280,6 +287,13 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
   while(lag>=STEP&&sim.moving){step(input);lag-=STEP}
   if(!sim.moving)lag=0
   stream()
+ }
+ sim.depart=(mode='free',target)=>{
+  const kick=!car.air&&!car.ramp
+  depart(car,false,kick)
+  navigate(car,mode,target,roofs)
+  sim.boost=1;sim.lock=false;sim.moving=true
+  sim.lastJump=sim.route=null
  }
  sim.repair=()=>{
   // Keep wrecks in the world and find space in the empty outer lane.

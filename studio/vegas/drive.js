@@ -1,3 +1,4 @@
+import {navigation} from './navigation.js'
 import {holdButtons,releasePointers} from './input.js'
 import {streetGuide} from './street-guide.js'
 import {jumpMenu} from './jump-menu.js'
@@ -38,6 +39,7 @@ function cockpit(){
  </div>
  <div id="driveTip"><span><kbd>W</kbd> Gas</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Space</kbd> Pause</span></div>
  <div id="pedals">
+  <div id="pitch"><button data-hold="up" aria-label="Pitch up">↑</button><button data-hold="down" aria-label="Pitch down">↓</button></div>
   <div><button data-hold="left" aria-label="Steer left">${icon('right')}</button><button data-hold="right" aria-label="Steer right">${icon('right')}</button></div>
   <div><button data-hold="boost" aria-label="Boost">${symbol('bolt')}Boost</button><button data-hold="brake">Brake</button><button data-hold="gas">Gas</button></div>
  </div>
@@ -183,7 +185,9 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   bumper=!bumper;az=rise=0
   note(bumper?'Bumper view':'Chase view',1)
  }
+ const nav=navigation(hud,view,sim,false,releaseAll,()=>setPause(false))
  function key(code){
+  if(nav.key(code))return
   if(code==='KeyM'){guide.open();return}
   if(code==='KeyJ'){menu.open();return}
   if(code==='Escape'){exit();return}
@@ -206,6 +210,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  function update(dt){
   const down=(name,...codes)=>codes.some(c=>keys.has(c))||held(name)
   const input={gas:down('gas','KeyW','ArrowUp'),brake:down('brake','KeyS','ArrowDown'),boost:down('boost','ShiftLeft','ShiftRight'),
+   pitch:+down('up','KeyE')-down('down','KeyQ'),
    steer:+down('right','KeyD','ArrowRight')-down('left','KeyA','ArrowLeft')}
   if(!changed&&(paused||!sim.moving&&timer<=0&&!input.gas&&!input.brake&&!input.boost))return false
   changed=false
@@ -259,7 +264,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   $('damage').classList.toggle('hurt',health<65)
   const s=wrap(car.s,L*2)
   $('track').style.setProperty('--position',s/(L*2)*100+'%')
-  menu.update(paused);guide.draw(paused)
+  menu.update(paused);guide.draw(paused);nav.update(paused)
   $('feedback').hidden=timer<=0||paused
   hud.style.setProperty('--flash',flash)
   hud.classList.toggle('boosting',!!car.boosting&&!paused)
@@ -269,6 +274,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  // next animation frame. A parked wreck must never show the default gauges.
  dashboard()
  function pose(camera){
+  if(car.space)return nav.pose(camera,bumper&&!paused,az,rise)
   const {s,x}=car,b=car.ramp||car.air||car.roof?frame(s):roadFrame(s,x)
   const sweep=paused?0:Math.sin(swing*Math.PI/1.7)**2
   const back=car.a+look+sweep*(x>0?.73:-.73)
@@ -327,7 +333,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   }
   return paused?0:rush*rush*(car.boosting?1:.64)
  }
- return {get paused(){return paused},update,key,pose,car,pause:()=>setPause(true),
+ return {navigate:nav.choose,pick:nav.pick,beacon:nav.beacon,get paused(){return paused},update,key,pose,car,pause:()=>setPause(true),
   drag(x,y){changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},
   release(){dragging=false},
   destroy(){

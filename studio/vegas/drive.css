@@ -251,3 +251,68 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
  .aviation .headTools{gap:4px}
  .aviation #tour{padding:0 10px}
 }
+
+/* The same course controls stay in reach in either vehicle. */
+#flightNav,#courseStats,#spaceMap,#spaceKeys,#beacon{position:absolute}
+#flightNav{top:calc(var(--roof) + var(--diam) + 11px);display:flex;align-items:center;padding:4px;border-radius:28px;left:var(--edge);gap:2px}
+#flightNav button{font-size:13px;gap:6px;height:35px;padding:0 12px;border-radius:20px;white-space:nowrap}
+#flightNav svg{height:16px;width:16px}
+#flightNav button:first-child{color:var(--mint)}
+#flightNav button:nth-child(2){color:#ffd594}
+#flightNav button[aria-pressed=true]{background:var(--mint);color:#13132c}
+#flightNav button:hover:not([aria-pressed=true]){background:#ffffff15}
+#courseStats,#spaceKeys{left:50%;translate:-50% 0;text-align:center;text-shadow:0 1px 5px #100423,0 0 8px #100221;white-space:nowrap}
+#courseStats{top:calc(var(--roof) + 56px);font-size:13px}
+#courseStats b{display:block;color:#ffe6af;font-size:15px}
+#courseStats span{font-size:12px}
+#spaceKeys{bottom:var(--ground);font-size:13px}
+#spaceMap{top:calc(var(--roof) + var(--diam) + 14px);left:var(--edge);width:135px;padding:4px 6px 10px;border-radius:22px;font-size:12px;font-weight:720;text-align:center;color:#8ff8ff}
+#spaceMap canvas{display:block;width:100%}
+#beacon{width:21px;height:21px;translate:-50% -50%;border:1px solid #ffdc90;box-shadow:0 0 8px #351549,inset 0 0 5px #24152599;border-radius:50%;display:grid;place-items:center}
+#beacon.picked{border-color:var(--mint)}
+#beacon i{border-radius:50%;width:5px;height:5px;background:#ffdc90}
+#beacon.off{border:none;box-shadow:none}
+#beacon.off i{border-right:3px solid #ffd98f;border-top:3px solid #ffd98f;transform:rotate(45deg);background:none;border-radius:0;width:13px;height:13px;filter:drop-shadow(0 1px 3px #190b36)}
+#cockpit.openSpace #flightNav{left:50%;translate:-50% 0;top:var(--roof)}
+#cockpit:not(.openSpace) :is(#spaceKeys,#spaceMap,#courseStats,#beacon,#pitch,[data-course=land]),
+#cockpit.openSpace :is(#routeStrip,#flightData,#driveTip,#flightKeys,#feedback,#tour,#jumpInfo),
+#cockpit.navPaused :is(#flightNav,#spaceMap,#beacon,#courseStats,#spaceKeys,#flightPads){display:none}
+#pitch{position:absolute;bottom:calc(var(--dia) + 10px);left:0}
+#pitch button{height:46px;border-radius:20px;font-size:22px}
+@media(pointer:coarse),(max-width:860px){#spaceKeys{display:none}}
+@media(max-width:1050px){
+ #cockpit:not(.openSpace) #flightNav{left:50%;translate:-50% 0;top:calc(var(--roof) + var(--diam) + 10px)}
+ #cockpit.aviation:not(.openSpace) #flightNav{top:calc(var(--roof) + var(--diam) + 73px)}
+ #cockpit:not(.openSpace):has(#jumpInfo:not([hidden])) #flightNav{top:calc(var(--roof) + 109px)}
+ #cockpit.openSpace:not(.aviation) #ramps{display:none}
+}
+@media(max-width:850px){
+ #cockpit.openSpace #flightNav{top:calc(var(--roof) + var(--diam) + 8px)}
+ #courseStats{top:calc(var(--roof) + var(--diam) + 63px)}
+ #spaceMap{top:calc(var(--roof) + var(--diam) + 63px);width:100px;font-size:10px;border-radius:16px}
+}
+@media(max-width:700px){
+ #cockpit:not(.openSpace) #flightNav{top:calc(var(--roof) + var(--diam) + 54px)}
+ #cockpit:not(.openSpace):has(#jumpInfo:not([hidden])) #flightNav{top:calc(var(--roof) + 149px)}
+ #flightNav button{font-size:12px;padding:0 10px;height:32px;gap:5px}
+ #flightNav svg{width:15px;height:15px}
+ #spaceMap{width:89px;top:calc(var(--roof) + 151px);padding:2px 4px 7px}
+ #courseStats{top:calc(var(--roof) + var(--diam) + 54px)}
+ #courseStats b{font-size:13px}
+ #courseStats span{font-size:11px}
+}
+@media(max-height:530px){
+ #spaceMap{width:87px;top:calc(var(--roof) + 51px);font-size:10px}
+ #cockpit:not(.openSpace) #flightNav,#cockpit.aviation:not(.openSpace) #flightNav{top:calc(var(--roof) + 44px)}
+ #cockpit:not(.openSpace):has(#jumpInfo:not([hidden])) #flightNav{top:calc(var(--roof) + 84px)}
+ #courseStats{top:calc(var(--roof) + 92px)}
+ #courseStats span{display:none}
+ #pitch button{height:38px}
+ #flightNav button{height:30px;font-size:12px;padding:0 10px}
+}
+@media(max-height:530px) and (min-width:851px){#courseStats{top:calc(var(--roof) + 45px)}}
+@media(max-width:600px) and (max-height:530px){
+ #cockpit.aviation:not(.openSpace) #flightNav{top:calc(var(--roof) + 96px)}
+ #spaceMap{display:none}
+}
+@media(max-width:365px){#flightNav button{padding:0 8px}#flightNav button:first-child svg{display:none}}

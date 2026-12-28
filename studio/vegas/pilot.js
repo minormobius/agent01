@@ -1,3 +1,4 @@
+import {depart,navigate,freeStep,vertical} from './space.js'
 import {length as L,width,wrap} from './ribbon.js'
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
@@ -7,12 +8,31 @@ export function helicopterRun(s,airfield,roofs){
  const pad=airfield.pads.find(([n])=>n===17)
  const c={s}
  function reset(){
-  Object.assign(c,{x:pad[1],s:Math.floor(c.s/L)*L+pad[2],a:-1.12,h:.04,
+  Object.assign(c,{space:null,x:pad[1],s:Math.floor(c.s/L)*L+pad[2],a:-1.12,h:.04,
    vs:0,vx:0,vh:0,turn:0,pitch:0,roll:0,grounded:true,tour:false,climb:0,time:0})
  }
  reset()
+ function release(mode='free',target){
+  depart(c,true,c.grounded)
+  c.climb=0
+  navigate(c,mode,target,roofs)
+ }
  function step(input,dt){
   c.time+=dt
+  if(c.space){
+   const z=c.space
+   // Holding the collective through the transition should keep lifting,
+   // not start a loop. Subsequent presses pitch the nose in open space.
+   if(!input.lift)z.rising=false
+   if(z.rising)z.v.addScaledVector(z.liftAxis,dt*108)
+   const ground=freeStep(c,{steer:input.yaw,pitch:z.rising?0:input.lift,boost:input.fast,
+    gas:input.move>0,brake:input.move<0},dt,roofs)
+   if(ground){
+    c.vx=c.vh=c.vs=0;c.h=ground.h+.04
+    c.grounded=true;c.climb=0;c.tour=false
+   }
+   return
+  }
   if(input.move||input.yaw||input.lift||input.fast)c.tour=false
   const tour=c.tour
   let move=tour?1:input.move||0,lift=input.lift||0
@@ -34,9 +54,9 @@ export function helicopterRun(s,airfield,roofs){
   c.pitch=ease(c.pitch,-throttle*(input.fast?.245:.14)*(c.grounded?0:1),3.1,dt)
   c.roll=ease(c.roll,-c.turn*.32,4,dt)
   const s=c.s+c.vs*dt,edge=width(s,Math.sign(c.x))-11
-  const x=clamp(c.x+c.vx*dt,-edge,edge)
+  const x=c.x+c.vx*dt
   const ceiling=roofs.sample(s,x).h+.04
-  const h=Math.min(670,c.h+c.vh*dt)
+  const h=c.h+c.vh*dt
   // The collective can clear a wall. Horizontal thrust alone cannot.
   if(ceiling>c.h+.85){
    c.vx=c.vs=0;c.h=Math.max(c.h,h)
@@ -44,12 +64,16 @@ export function helicopterRun(s,airfield,roofs){
    return
   }
   c.s=s;c.x=x;c.h=Math.max(ceiling,h)
-  if(c.h>=670)c.vh=Math.min(c.vh,0)
+  if(Math.abs(c.x)>edge||c.h>=380){
+   release()
+   if(lift>0){c.space.rising=true;c.space.liftAxis=vertical(c.space.q)}
+   return
+  }
   if(h<=ceiling&&c.vh<=0){
    c.vs=c.vx=c.vh=0;c.grounded=true;c.climb=0
   }
  }
- return {car:c,reset,tick(dt,input){
+ return {car:c,reset,depart:release,tick(dt,input){
   const n=Math.ceil(Math.min(dt,.35)*90)
   for(let i=0;i<n;i++)step(input,Math.min(dt,.35)/n)
  },pad(){

@@ -40,6 +40,7 @@ export function jumpMenu(hud,sim,select,clear){
  }
  dialog.onclose=()=>$('scene').focus()
  function update(paused){
+  if(sim.car.space){info.hidden=true;return}
   const c=sim.car,{jump,base}=sim.route||nextJump(c.s)
   const gap=Math.round(base+jump.lip-span-c.s),stats=sim.lastJump
   const assisted=sim.route&&!c.air&&!c.roof

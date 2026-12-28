@@ -98,11 +98,11 @@ export function streetMap(data){
  }
  // Closest point on each wall or shoreline to a wheel/foot probe. Keep
  // continuous s in the physics solver, folding only the lookup coordinate.
- function obstacle(s,x,r){
+ function obstacle(s,x,r,openRim=false){
   if(Math.abs(x)<24-r)return
   const z=wrap(s),rim=width(s,Math.sign(x))-7
   let best=r,hit
-  if(Math.abs(x)+r>rim)hit={depth:Math.abs(x)+r-rim,n:{x:Math.sign(x),s:0}}
+  if(!openRim&&Math.abs(x)+r>rim)hit={depth:Math.abs(x)+r-rim,n:{x:Math.sign(x),s:0}}
   for(const e of walls.at(z,x)){
    const t=along(e,x,z)
    const dx=e.x+t*e.dx-x,ds=e.s+t*e.ds-z

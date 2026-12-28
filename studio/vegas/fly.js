@@ -1,3 +1,4 @@
+import {navigation} from './navigation.js'
 import {rotorSound} from './roar.js'
 import * as T from './three.js'
 import {point,frame,length as L,wrap} from './ribbon.js'
@@ -46,7 +47,7 @@ export function fly(view,start,keys,exit,advance,tour){
   $('flyResume').hidden=!value
   $('scene').focus()
  }
- function toggleTour(){release();c.tour=!c.tour;c.climb=0;pause(false)}
+ function toggleTour(){release();if(c.space)sim.reset();c.tour=!c.tour;c.climb=0;pause(false)}
  function camera(){nose=!nose;az=tilt=0;changed=true;$('nose').textContent=nose?'Chase view':'Nose view'}
  function reset(){sim.reset();az=tilt=0;pause(false)}
  $('rotors').onclick=()=>{$('rotors').innerHTML=icon(audio.toggle()?'sound':'silent');audio.update(c,paused)}
@@ -56,7 +57,9 @@ export function fly(view,start,keys,exit,advance,tour){
  $('freeze').onclick=()=>pause(!paused)
  $('flyResume').onclick=()=>pause(false)
  $('out').onclick=exit
+ const nav=navigation(hud,view,sim,true,release,()=>{audio.unlock();pause(false)})
  function key(code){
+  if(nav.key(code))return
   if(code==='Escape'){exit();return}
   audio.unlock()
   if(code==='KeyC')camera()
@@ -78,7 +81,8 @@ export function fly(view,start,keys,exit,advance,tour){
    if(!drag){az*=Math.exp(-dt*4);tilt*=Math.exp(-dt*4)}
   }
   audio.update(c,paused)
-  ship.pose(c.s,c.x,c.h,c.a,c.pitch,c.roll,c.time)
+  ship.pose(c.s,c.x,c.h,c.a,c.pitch,c.roll,c.time,true,c.space)
+  nav.update(paused)
   ship.root.visible=!nose
   const id=sim.pad(),z=wrap(c.s)
   const where=c.grounded?(id!=null?'Helipad '+(id||'LAS'):'Landed'):c.tour?'Strip tour':c.x>300&&z<1600?'Harry Reid':z<2950?'South Strip':z<5070?'Center Strip':'North Strip'
@@ -89,6 +93,7 @@ export function fly(view,start,keys,exit,advance,tour){
  }
  update(0)
  function pose(camera){
+  if(c.space)return nav.pose(camera,nose,az,tilt)
   const f=frame(c.s),angle=c.a+az
   const up=new T.Vector3(...f.up),ahead=new T.Vector3(...f.forward).multiplyScalar(Math.cos(angle)).addScaledVector(new T.Vector3(...f.right),Math.sin(angle))
   const pos=new T.Vector3(...point(c.s,c.x,2.09+c.h))
@@ -105,6 +110,6 @@ export function fly(view,start,keys,exit,advance,tour){
   camera.fov=camera.aspect<.81?82:60
   return 0
  }
- return {get paused(){return paused},car:c,aircraft:true,update,pose,pause,key,drag(dx,dy){drag=true;changed=true;az-=dx*.006;tilt=Math.min(.85,Math.max(-.21,tilt+dy*.005))},
+ return {navigate:nav.choose,pick:nav.pick,beacon:nav.beacon,get paused(){return paused},car:c,aircraft:true,update,pose,pause,key,drag(dx,dy){drag=true;changed=true;az-=dx*.006;tilt=Math.min(.85,Math.max(-.21,tilt+dy*.005))},
   release(){drag=false},destroy(){release();ship.dispose();audio.dispose();hud.remove();document.body.classList.remove('driving');return null}}
 }

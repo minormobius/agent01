@@ -93,9 +93,9 @@ function mode(walk){
  releasePointers();keys.clear()
  if(state.driver){
   const car=state.driver.car
-  const offRoad=car.air||car.roof||car.ramp||state.driver.aircraft&&(!car.grounded||car.h>1)
+  const offRoad=car.space||car.air||car.roof||car.ramp||state.driver.aircraft&&(!car.grounded||car.h>1)
   Object.assign(state,street,{s:car.s,x:car.x,pitch:-.095})
-  data.streets.walk(state,-4.9*Math.cos(car.a),-4.9*Math.sin(car.a))
+  if(!offRoad)data.streets.walk(state,-4.9*Math.cos(car.a),-4.9*Math.sin(car.a))
   state.yaw=Math.atan2(car.x-state.x,car.s-state.s)
   state.s=wrap(state.s,2*L)
   parked=state.driver.destroy();state.driver=null
@@ -194,9 +194,14 @@ function controls(){
  canvas.onpointerdown=e=>{
   if(e.button!==0)return
   pointers.set(e.pointerId,e)
-  capture(canvas,e,()=>{
+  const start=state.driver
+  const single=pointers.size===1
+  capture(canvas,e,event=>{
    pointers.delete(e.pointerId)
-   if(!pointers.size)state.driver?.release()
+   if(!pointers.size){
+    state.driver?.release()
+    if(single&&start===state.driver&&event?.type==='pointerup'&&Math.hypot(event.clientX-e.clientX,event.clientY-e.clientY)<6)start?.pick(event.clientX,event.clientY)
+   }
    if(performance.now()-lastMove>110)spin=0
   })
   if(!state.street)play(false)
@@ -358,6 +363,9 @@ try{
   mode(true)
   if(!params.has('walk'))getIn(null,spot)
  }else if(params.has('drive')||params.has('jump'))getIn(params.has('jump')?params.get('jump')||'mgm':null)
+ if(state.driver){
+  for(const mode of ['space','cross','orbit'])if(params.has(mode))state.driver.navigate(mode==='space'?'free':mode)
+ }
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
  animate()
  $('loading').hidden=true

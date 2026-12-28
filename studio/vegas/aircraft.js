@@ -135,9 +135,13 @@ export function aircraft(scene,paint=0xff4d47,isJet=false){
   return g.mesh()
  })
  strobe.position.set(0,isJet?4.85:3.47,isJet?0:6.32);root.add(strobe)
- return {root,pose(s,x,h,yaw,pitch,roll,time,spinning=true){
-  locate(root,s,x,h,yaw,pitch,roll,h<18)
-  shadow.visible=h<.11
+ return {root,pose(s,x,h,yaw,pitch,roll,time,spinning=true,space=null){
+  if(space){
+   root.position.copy(space.p)
+   root.quaternion.copy(space.q)
+   root.rotateZ(space.bank)
+  }else locate(root,s,x,h,yaw,pitch,roll,h<18)
+  shadow.visible=!space&&h<.11
   shadow.position.y=.12/root.scale.y
   strobe.visible=spinning&&time%1.35<.136
   if(main){

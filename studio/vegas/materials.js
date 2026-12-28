@@ -1,6 +1,6 @@
 import * as T from './three.js'
 import {length} from './ribbon.js'
-export const uniforms={paint:{value:null},tile:{value:new T.Vector2()},time:{value:0},sun:{value:0},street:{value:0},motor:{value:0},rush:{value:0}}
+export const uniforms={spaceMix:{value:0},paint:{value:null},tile:{value:new T.Vector2()},time:{value:0},sun:{value:0},street:{value:0},motor:{value:0},rush:{value:0}}
 export function material(map){
 return new T.ShaderMaterial({
  uniforms:{...uniforms,ground:{value:map}},side:T.DoubleSide,
@@ -14,7 +14,7 @@ return new T.ShaderMaterial({
   gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
  }`,
  fragmentShader:`
- uniform float time,sun,street,motor;
+ uniform float time,sun,street,motor,spaceMix;
  uniform sampler2D ground,paint;
  uniform vec2 tile;
  varying vec3 ink,v,world;
@@ -172,7 +172,7 @@ return new T.ShaderMaterial({
    c=mix(c,asphalt,fade*coat.r);
   }
   float d=length(cameraPosition-world);
-  float fog=street*smoothstep(140.,2900.,d)*.73;
+  float fog=street*(1.-spaceMix*.86)*smoothstep(140.,2900.,d)*.73;
   c=mix(c,mix(vec3(.25,.105,.34),vec3(.92,.58,.62),sun),fog);
   gl_FragColor=vec4(c,1.);
  }`

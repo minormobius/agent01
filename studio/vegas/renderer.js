@@ -12,7 +12,8 @@ const vertexShader=`
  void main(){gl_Position=vec4(position.xy,0.,1.);screen=uv;}`
 const glow=`
  varying vec2 screen;
- uniform float time,sun,street,rush;
+ uniform float time,sun,street,rush,spaceMix,lens;
+ uniform mat3 skyRotation;
  uniform sampler2D image;
  uniform vec2 res;
  float hash(vec2 p){
@@ -26,6 +27,27 @@ const glow=`
   vec2 d=fract(p)-vec2(h,f)*.68-.14;
   return step(.83,h)*mix(vec3(.47,.54,1.),vec3(1.,.75,.5),f)*pow(h,17.)*(.61*exp(-dot(d,d)*370.)+.11*exp(-dot(d,d)*54.));
  }
+ // Three projections blend the star field across the poles. Sample
+ // the galactic band by direction so a roll or a full orbit has no seam.
+ float mist(vec2 p){
+  vec2 i=floor(p),a=fract(p);
+  a=a*a*(3.-2.*a);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),a.x),
+   mix(hash(i+vec2(0.,1.)),hash(i+1.),a.x),a.y);
+ }
+ vec3 deepSky(vec3 d){
+  vec3 weights=pow(abs(d),vec3(6.));
+  weights/=max(.01,weights.x+weights.y+weights.z);
+  vec3 lights=stars(d.xy,52.)*weights.z+stars(d.xz,58.)*weights.y+stars(d.yz,63.)*weights.x;
+  vec2 q=vec2(d.x+.52*d.z,d.y-.45*d.z)*4.2;
+  float f=mist(q)*.47+mist(q*2.18)*.32+mist(q*5.9)*.15+mist(q*13.6)*.06;
+  float a=dot(d,normalize(vec3(.41,.85,-.29)))+.44*(f-.5);
+  float glow=exp(-abs(a)*7.3)*f*f;
+  vec3 tint=mix(vec3(.17,.37,.86),vec3(.81,.165,.47),smoothstep(-.65,.3,d.z));
+  vec3 haze=vec3(.024,.016,.079)+tint*(glow*.91+.07*f);
+  haze+=vec3(.08,.034,.15)*exp(-abs(.18+a)*3.);
+  return haze+lights*(1.5+2.*glow)+stars(d.xy+d.z*.47,96.)*(.39+glow);
+ }
  void main(){
   vec2 pt=(screen-.5)*res/res.y;
   float t=screen.y;
@@ -35,6 +57,10 @@ const glow=`
   sky+=street*vec3(.28,.032,.124)*exp(-abs(t-.39)*3.);
   sky+=stars(pt,40.)+stars(pt,67.)*.48;
   sky=mix(sky,mix(vec3(1.,.63,.56),vec3(.23,.21,.5),smoothstep(.0,.93,t)),sun);
+  if(spaceMix>.001&&tex.a<.999){
+   vec3 ray=normalize(skyRotation*vec3(pt*lens,-1.));
+   sky=mix(sky,deepSky(ray),spaceMix*(1.-sun*.79));
+  }
   vec3 col=tex.rgb+(1.-tex.a)*sky;
   vec3 halo=vec3(0.);
   for(int i=1;i<=6;i++){
@@ -66,7 +92,7 @@ export function init(canvas,data){
  const target=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true})
  target.texture.generateMipmaps=true
  target.samples=renderer.capabilities.isWebGL2?4:0
- const shader=new T.ShaderMaterial({vertexShader,fragmentShader:glow,uniforms:{...uniforms,image:{value:target.texture},res:{value:new T.Vector2()}}})
+ const shader=new T.ShaderMaterial({vertexShader,fragmentShader:glow,uniforms:{...uniforms,skyRotation:{value:new T.Matrix3()},lens:{value:1},image:{value:target.texture},res:{value:new T.Vector2()}}})
  stage.add(new T.Mesh(new T.PlaneGeometry(2,2),shader))
  let W,H
  function resize(quality=1){
@@ -87,7 +113,9 @@ export function init(canvas,data){
  function draw(state,parked){
   const {street,s,x,yaw,pitch,range,az,el,day,time,eye}=state
   uniforms.time.value=time;uniforms.street.value=+street;uniforms.sun.value=day
-  if(street)paint(state.driver?.car||state)
+  const space=state.driver?.car.space
+  uniforms.spaceMix.value=space?T.MathUtils.smoothstep(space.clearance,10,310):0
+  if(street&&(!space||space.clearance<410))paint(state.driver?.car||state)
   const pilot=state.driver?.aircraft
   traffic(pilot?{...state.driver.car,time}:street&&!state.driver?state:null,parked)
   uniforms.motor.value=street?1:0
@@ -115,6 +143,12 @@ export function init(canvas,data){
    camera.projectionMatrix.elements[8]-=camera.aspect<.74?-.088:.028
   }
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+  if(space){
+   camera.updateMatrixWorld()
+   shader.uniforms.skyRotation.value.setFromMatrix4(camera.matrixWorld)
+   shader.uniforms.lens.value=2*Math.tan(camera.fov*Math.PI/360)
+   state.driver.beacon(camera)
+  }
   renderer.setRenderTarget(target)
   renderer.setClearColor(0,0)
   renderer.render(scene,camera)
