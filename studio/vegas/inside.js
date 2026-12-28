@@ -142,7 +142,8 @@ function directory(){
   node('small',list.length+' addresses · south to north by group',results)
   for(const r of list){
    const line=node('div','',results);line.className='item'
-   const b=item(r.name, (r.s/1000).toFixed(2)+' km',()=>enter(r,initial(r)),line)
+   const detail=units[r.key]?'Room map':r.source?'Reference':(r.s/1000).toFixed(2)+' km'
+   const b=item(r.name,detail,()=>enter(r,initial(r)),line)
    b.dataset.hotel=r.key
    route('Street',outside(r,lap),line)
   }

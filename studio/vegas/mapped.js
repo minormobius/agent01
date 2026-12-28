@@ -32,13 +32,44 @@ export function drawUnits(rows,parent,onSelect){
  const a=Math.min(...x)-3,b=Math.max(...s)+3
  svg.setAttribute('viewBox',[a,-b,Math.max(...x)-a+3,b-Math.min(...s)+3].join(' '))
  svg.id='survey'
- parent.append(svg)
+ const frame=document.createElement('div')
+ frame.className='planWindow'
+ frame.append(svg)
+ parent.append(frame)
+ // Keep the touch target on the entire plan. Mobile browsers can otherwise
+ // retarget a tap on a small shop to its larger neighbour.
+ const roomAt=e=>document.elementFromPoint(e.clientX,e.clientY)?.dataset.room
+ let touched
+ svg.onpointerdown=e=>{touched=roomAt(e)}
+ svg.onpointercancel=()=>{touched=undefined}
+ svg.onclick=e=>{
+  const i=touched??roomAt(e)
+  touched=undefined
+  if(i!==undefined&&rows[i])onSelect(rows[i])
+ }
+ const zoom=document.createElement('div')
+ zoom.className='scale'
+ for(const n of [1,2,4,8]){
+  const control=document.createElement('button')
+  control.textContent=n===1?'Fit map':n+'×'
+  control.setAttribute('aria-pressed',n===1)
+  control.onclick=()=>{
+   const fx=(frame.scrollLeft+frame.clientWidth/2)/frame.scrollWidth
+   const fy=(frame.scrollTop+frame.clientHeight/2)/frame.scrollHeight
+   svg.style.width=svg.style.height=(n*100)+'%'
+   frame.scrollLeft=fx*frame.scrollWidth-frame.clientWidth/2
+   frame.scrollTop=fy*frame.scrollHeight-frame.clientHeight/2
+   for(const b of zoom.children)b.setAttribute('aria-pressed',b===control)
+  }
+  zoom.append(control)
+ }
+ parent.append(zoom)
  rows.forEach((r,i)=>{
   const v=document.createElementNS(svg.namespaceURI,'polygon')
   v.setAttribute('points',r.p.map((t,j)=>j%2?-t:t).join(' '))
   v.style.fill=['#c88568','#ca675d','#839ea3','#a9819a','#a49c70'][i%5]
   const label=document.createElementNS(svg.namespaceURI,'title')
-  label.textContent=r.name;v.append(label);v.onclick=()=>onSelect(r)
+  label.textContent=r.name;v.append(label);v.dataset.room=i
   svg.append(v)
  })
 }

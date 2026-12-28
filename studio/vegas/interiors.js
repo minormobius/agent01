@@ -15,7 +15,7 @@ export function closest(sites,s,x,roof,lap=1){
  }
  return hit
 }
-export const titles={resort:'Hotel',shop:'Shop',cafe:'Café',mall:'Shops',garage:'Parking',office:'Offices',expo:'Events',chapel:'Chapel',theater:'Theater',hangar:'Hangar',home:'Residence'}
+export const titles={resort:'Hotel',shop:'Shop',cafe:'Café',mall:'Shops',garage:'Parking',office:'Offices',expo:'Events',chapel:'Chapel',theater:'Theater',hangar:'Hangar',home:'Residence',arcade:'Pinball arcade',station:'Station platform'}
 const atria={bellagio:'Conservatory',luxor:'Pyramid atrium',paris:'Le Boulevard',caesars:'Roman court',flamingo:'Garden promenade',wynn:'Floral atrium',encore:'Garden court',mgm:'Grand arcade',ny:'Village streets',cosmo:'Chandelier lounge',strat:'Observation lounge'}
 export function floors(site){
  const {key,type,levels}=site
@@ -54,7 +54,7 @@ export function plan(site,level,unit){
  if(unit)site={...site,name:unit.name,dims:unit.dims,type:site.type==='mall'?'shop':'expo'}
  const kind=floorKind(site,level),canal=kind==='canal',shared=twins(site.key)&&level<=2
  const small=['home','shop','cafe','office','chapel'].includes(kind)
- const wide=['hangar','garage','expo','theater'].includes(kind)
+ const wide=['hangar','garage','expo','theater','arcade','station'].includes(kind)
  const clamp=(n,min,max)=>Math.max(min,Math.min(n,max))
  const w=unit?clamp(unit.dims[0]/2,kind==='expo'?7.5:5.5,35):canal?11:kind==='suite'?10:small?clamp(site.dims[0]/2,5,10):wide?15:clamp(site.dims[0]/2,9,14)
  const l=unit?clamp(unit.dims[1]/2,7,60):shared?38:kind==='suite'?17:small?clamp(site.dims[1]/2,7,15):wide?24:clamp(site.dims[1]/2,13,26)

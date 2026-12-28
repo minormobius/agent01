@@ -73,6 +73,10 @@ h2{font-size:27px;color:var(--sun)}
  nav{width:auto}nav button{padding:0 10px;height:36px;font-size:12px}
  #use{bottom:calc(var(--bottom) + 55px);height:36px}
 }
-#survey{width:100%;max-height:36dvh;stroke:#211627;stroke-width:.37;margin-top:8px}
+.planWindow{overflow:auto;touch-action:pan-x pan-y;height:36dvh;margin-top:8px;background:#130e19;border-radius:10px}
+#survey{display:block;width:100%;height:100%;stroke:#211627;stroke-width:.37}
+#sheet .scale{display:flex;gap:6px;padding:8px 0}
+#sheet .scale button{justify-content:center;border:0;min-height:40px;padding:6px;border-radius:10px;background:#392d40}
+#sheet .scale button[aria-pressed=true]{background:var(--sun);color:#271524}
 #survey polygon{cursor:pointer}
 #survey polygon:hover{fill:var(--sea)!important}

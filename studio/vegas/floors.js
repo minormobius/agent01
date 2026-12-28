@@ -352,6 +352,65 @@ function expo(k,m,c){
  }
  k.sign(m.site.name,0,4,-l+.24,Math.min(14,w*1.62),1.62)
 }
+function arcade(k,m,rand){
+ const {w,l,block}=m
+ perimeter(k,m,5.6,0x271931)
+ const colors=[0x03bbef,0xff1c62,0xf49513,0x4ce5ac,0x934dff]
+ k.sign('P I N B A L L    /    H A L L   O F   F A M E',0,3.47,-l+.14,13,1.48,0,'#35072c','#ffcab0')
+ for(const d of [-1,1]){
+  for(let row=0;row<3;row++){
+   const x=d*(3.7+4.25*row)
+   k.box(x-d*1.7,5.48,0,.08,.16,2*l,colors[row],1.52)
+   for(let j=-6;j<=6;j++){
+    const z=j*2.74
+    const c=colors[Math.floor(rand()*colors.length)]
+    k.box(x,1.05,z,1.45,.47,.84,ink)
+    k.box(x,.85,z,1.52,.096,.87,c,1)
+    k.box(x+d*.57,1.72,z,.28,1.12,.95,ink)
+    k.box(x+d*.41,1.82,z,.056,.72,.85,c,1.31)
+    k.box(x+d*.409,1.92,z,.066,.41,.69,ink)
+    k.ring(x,1.3,z,.22,c,1.42)
+    for(const a of [-1,1]){
+     for(const b of [-1,1])k.box(x+b*.57,.44,z+a*.34,.061,.88,.067,gold,-1)
+     k.box(x,1.31,z+a*.39,1.46,.065,.061,gold,-1)
+     k.drum(x+.13*d,1.34,z+a*.19,.093,.09,lit,1.37)
+     k.box(x-.46*d,1.34,z+a*.16,.07,.055,.23,c,1.6,-a*d*.41)
+    }
+    for(let a=-1;a<=1;a++)k.orb(x+d*.36,1.92,z+a*.2,.047,.12,.069,a?lit:c,1.53)
+    k.orb(x-d*.25,1.38,z+.14,.07,.07,.07,cream,1.35)
+    block(x,z,1.52,.96)
+   }
+  }
+ }
+ for(let j=-5;j<=5;j++)k.box(0,5.44,j*4,2.7,.06,.09,colors[(j+5)%5],1.72)
+}
+function station(k,m,c){
+ const {w,l,block}=m
+ perimeter(k,m,6.3,0x383943)
+ k.sign(m.site.name.toUpperCase(),0,3.5,-l+.12,10,1.2)
+ for(const d of [-1,1]){
+  k.box(d*5.33,.021,0,.34,.042,l*2,0xffcb45,1.04)
+  k.box(d*10.35,.029,0,9.2,.058,l*2,ink)
+  block(d*10.35,0,9.2,l*2)
+  for(let j=-1;j<=1;j++){
+   const z=j*13,x=8*d
+   k.box(x,1.64,z,3.6,3.12,12.8,cream)
+   k.box(x,1.96,z,3.65,1.55,12.65,ink)
+   k.box(x,.92,z,3.67,.28,12.67,teal)
+   for(const side of [-1,1]){
+    k.box(x,1.68,z+side*3.58,3.7,2.94,2.13,c)
+    for(const a of [-1,1])k.box(x,1.93,z+side*3.58+a*.5,3.75,1.49,.81,ink)
+    k.box(x,1.04,z+6.43,2.73,.12,.1,lit,1.57)
+   }
+  }
+  for(let j=-4;j<=4;j++){
+   k.box(4.25*d,6.16,j*5,.3,.17,4.72,lit,1.61)
+   if(j%2===0)continue
+   column(k,2.72*d,j*5,6.3,.28,gold)
+   block(2.72*d,j*5,.62,.62)
+  }
+ }
+}
 export function build(root,k,map){
  const {site,level,kind,l}=map
  const c=palette(map),rand=rng(site.osm+level*656)
@@ -361,6 +420,8 @@ export function build(root,k,map){
  else if(kind==='hangar'||kind==='garage')utility(k,map,c,rand)
  else if(kind==='theater')auditorium(k,map,c)
  else if(kind==='expo')expo(k,map,c)
+ else if(kind==='arcade')arcade(k,map,rand)
+ else if(kind==='station')station(k,map,c)
  else room(k,map,c,rand)
  if(['mall','casino','gallery','expo'].includes(kind)){
   const x=kind==='casino'?1.39:2.73
