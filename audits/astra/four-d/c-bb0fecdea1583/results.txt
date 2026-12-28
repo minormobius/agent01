@@ -1,0 +1,8 @@
+=== packed ===
+384 labels 499 faces [121686, 1950, 615] pairs by shared labels
+PASS packed.json
+=== windows ===
+block offsets [-2, -1, 0, 1, 2]
+step offsets [-2, -1, 0, 1]
+pairs by common labels [(0, 121686), (1, 1950), (2, 615)]
+min double area, capped strict margins (1e-9 units, floor) [100002, 62409, 71507, 100002]

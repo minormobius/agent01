@@ -1,0 +1,28 @@
+=== paths ===
+Six three-turn words and both hyperbolic bounds pass.
+k, lower, upper, thin upper, path cap, one interval, paths there, breaks
+10 5 95287 74112 136 1 1 0
+15 228 11721125 9116431 202 1 1 0
+20 15740 1441604587 1121248012 268 2 1 0
+25 1238964 177305644662 137904390293 337 97 1 0
+26 2998936 464192204143 361038381000 349 226 1 0
+27 7280508 1215270967781 945210752719 361 527 2 6344
+28 17723455 3181620699211 2474593877164 376 1237 4 32801
+29 43255738 8329591129866 6478570878785 388 2914 8 96636
+30 105821154 21807152690400 16961118759200 403 6890 18 247224
+=== words ===
+3 words 6 lower units 1e-4 4919 witness for minimum lower bound LLR (1, 1, 0)
+6 words 26 lower units 1e-4 9839 witness for minimum lower bound LLRRLL (-1, 2, 1)
+9 words 110 lower units 1e-4 15774 witness for minimum lower bound LLRLLRRLL (1, 2, 1)
+12 words 466 lower units 1e-4 21311 witness for minimum lower bound LLRLLRRLLRLL (2, 4, 1)
+15 words 1974 lower units 1e-4 28527 witness for minimum lower bound LLRLLRLLRRLLRLL (4, 7, 3)
+18 words 8362 lower units 1e-4 35427 witness for minimum lower bound LLRLLRLLRRLLRLLRLL (5, 15, 7)
+21 words 35422 lower units 1e-4 43814 witness for minimum lower bound LLRLLRLLRLLRRLLRLLRLL (13, 35, 15)
+k, (M, cap, thin, paths, breaks) for published, new with old ellipse, new with incenter
+20 (15740, 268, 2, 1, 0) (16861, 211, 2, 1, 0) (27351, 211, 3, 1, 0)
+25 (1238964, 337, 97, 1, 0) (1327181, 265, 104, 1, 0) (2152183, 265, 169, 1, 0)
+26 (2998936, 349, 226, 1, 0) (3212468, 274, 242, 1, 0) (5209149, 274, 392, 2, 5700)
+27 (7280508, 361, 527, 2, 6344) (7798897, 286, 565, 2, 13445) (12645670, 286, 915, 4, 30392)
+28 (17723455, 376, 1237, 4, 32801) (18985407, 295, 1325, 5, 50022) (30782976, 295, 2148, 8, 90014)
+29 (43255738, 388, 2914, 8, 96636) (46335649, 307, 3121, 11, 136083) (75125821, 307, 5060, 17, 229862)
+30 (105821154, 403, 6890, 18, 247224) (113355869, 316, 7380, 24, 343362) (183781752, 316, 11965, 38, 566228)

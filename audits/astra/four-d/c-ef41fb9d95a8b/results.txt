@@ -1,0 +1,9 @@
+=== triples ===
+PPPQQQQP (1, 2)
+PQQPPQQP ()
+PQQQQPPP (2, 3)
+=== orders ===
+12 labeled orders with exits
+('PPPQQQQP', (1, 2)) 4
+('PQQPPQQP', ()) 4
+('PQQQQPPP', (2, 3)) 4

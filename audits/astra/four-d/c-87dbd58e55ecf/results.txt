@@ -1,0 +1,18 @@
+=== contact ===
+joint 18 faces, ordered pairs by overlap [172, 88, 46]
+opening 22 faces, ordered pairs by overlap [276, 128, 58]
+PASS contact
+=== contact_lock ===
+Residual 1-norm < 1e-8
+12 vertices controlled by determinants > 1/5 in magnitude
+10 vertices controlled by determinants > 1/5 in magnitude
+PASS completed contact
+=== contactbound ===
+rotation minors, absolute lower in millionths [649812, 0, 163273]
+min G and U normal products in millionths [226137, 86646]
+row errors in eta M units [(4, 43), (12, 6), (20, 2), (25, 76)]
+l1 residual upper in 1e-15 units 12931
+sum of weighted row error bounds, ceiling 18662
+stage 1 controlled 12 max coefficient 103288
+stage 2 controlled 22 max coefficient 222827
+absorbed coefficient, ceiling 222828

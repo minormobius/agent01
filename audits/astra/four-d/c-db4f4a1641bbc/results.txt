@@ -1,0 +1,7 @@
+=== six ===
+tangent dimension 3
+rank with weighted row 9 rank with all rows 12
+alternating interleavings (with both directions) 4
+6 labels, lost adjacencies for adjacent swaps 2
+20 labels, lost adjacencies for adjacent swaps 9
+100 labels, lost adjacencies for adjacent swaps 49
