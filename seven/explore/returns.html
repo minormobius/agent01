@@ -8,7 +8,7 @@
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="reach.css">
  <link rel="stylesheet" href="pleat.css">
- <link rel="stylesheet" href="returns.css">
+ <link rel="stylesheet" href="returns.css?v=31">
 </head>
 <body>
 <header><nav class="wrap" aria-label="Seven around">
@@ -19,7 +19,7 @@
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Flat zigzags</p><h1>The three-step return</h1></div>
-  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a> · <a href="#binary">Second ring</a></p>
+  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a> · <a href="#binary">Three and nine steps</a></p>
  </div>
  <div class="lab">
   <section class="glass" aria-label="Cross section through a returning edge">
@@ -156,35 +156,114 @@
  </section>
  <section class="notes" id="binary">
   <div>
-   <p class="eyebrow">The second ring &nbsp; / &nbsp; Proof draft</p>
+   <p class="eyebrow">Eight rings &nbsp; / &nbsp; Proof draft</p>
    <h2>How far must motion spread?</h2>
-   <p>In the binary case, at least <strong>14/23 of the weight</strong> lies off the spine. That’s about 60.87%. Each active vertex counts once. An inactive vertex moves negligibly compared with every active one.</p>
+   <p>At least <strong>two thirds of the weight</strong> must lie off the spine in the binary case. Each active vertex counts once. Inactive vertices move negligibly compared with every active vertex.</p>
    <div class="figures">
-    <div>Earlier count <strong>1/2 · 50%</strong></div>
-    <div>Signed directions <strong>4/7 · 57.14%</strong></div>
-    <div>With the second ring <strong>14/23 · 60.87%</strong></div>
+    <div>All binary patterns <strong>2/3 · 66.67%</strong></div>
+    <div>Three-step pattern <strong>7/10 · 70%</strong></div>
+    <div>Nine-step pattern <strong>43/52 · 82.69%</strong></div>
    </div>
-   <p>This count applies when the number of gaps grows more slowly than every positive power of the magnification. The exponent slider above covers a different weighting rule.</p>
-   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/5e6ca3a532e3bcd7caebe484ca081be126204de0/seven/lab/forever/screw/forced.md">Read the 14/23 proof →</a><a href="https://github.com/minormobius/agent01/blob/5e6ca3a532e3bcd7caebe484ca081be126204de0/seven/lab/forever/screw/records.md">Tip heights →</a></div>
+   <p>The key is a local limit. At an active corner away from the spine, five neighbors in a row can’t all stay inactive. Their directions would turn in a plane, 60° at a time. One of the other two neighbors would have to pull the wrong way along a shared edge.</p>
+   <p>A second rule breaks the thin chain. From ring two outward, each active vertex must touch a triangle with all three corners active. Without one, the turns around seven neighbors add up to an odd multiple of 60°. They can’t close.</p>
+   <p class="fine">These are lower bounds for the zero growth exponent. They leave the existence of an infinite sheet open. The exponent slider above covers a different weighting rule.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md">Read the two-thirds proof →</a><a href="#nine">Inspect the nine steps ↓</a></div>
   </div>
-  <div class="panel">
-   <h2>Can the next ring stay still?</h2>
-   <p>Green tips are active. The hollow tips at both ends are inactive. A shared tip W has three children and an unshared tip E has four. Adjacent tips share a child.</p>
+  <div class="panel" id="spread">
+   <p class="eyebrow">Rings two to eight &nbsp; / &nbsp; Proof draft</p>
+   <h2>Which patterns can repeat?</h2>
+   <div class="modes" role="group" aria-label="Spine pattern">
+    <button data-period="3">Three steps</button><button data-period="9">Nine steps</button>
+   </div>
+   <div class="modes" role="group" aria-label="Counting method">
+    <button data-count="outer">Patterns</button><button data-count="minimum">20 fails</button><button data-count="clash">16 fails</button><button data-count="spacing">Spacing</button>
+   </div>
+   <div class="modes" id="pattern-picks" role="group" aria-label="Outer activity pattern">
+    <button data-shape="current">30 sites</button><button data-shape="joined">26 fails</button><button data-shape="open">26 open</button><button data-shape="chain">23 fails</button>
+   </div>
+   <div id="candidate-picks">
+    <button id="previous-case" aria-label="Previous placement">←</button>
+    <select id="candidate-case" aria-label="Choose a 30-site placement"></select>
+    <button id="next-case" aria-label="Next placement">→</button>
+   </div>
+   <svg id="spread-ring" viewBox="0 0 400 340" role="img" aria-labelledby="spread-note"></svg>
+   <div class="fine" id="spread-note"></div>
+   <div class="modes" id="group-picks" role="group" aria-label="Select a run or a pair"></div>
+   <div id="outer-slider" hidden>
+    <label for="outer-pick">Inspect ring <output id="outer-index"></output></label>
+    <input type="range" id="outer-pick" min="2" max="8" value="2">
+   </div>
+   <div id="spacing-slider" hidden><label for="spread-pick">Candidate child <output id="spread-index"></output></label>
+   <input type="range" id="spread-pick" min="0" max="3" value="0"></div>
+   <div class="strip" id="spread-result" aria-live="polite"></div>
+   <a class="fine paper" href="#pairs">Compare two 30-site placements ↓</a>
+   <details class="count-proof">
+    <summary>What do the colors mean?</summary>
+    <p>In <strong>Patterns</strong>, orange marks the selected ring. Each dot is an active site. Lines show edges between displayed sites, with extra space between groups. Choose a letter to compare placements. The digits move the outer groups one step along ring three. The open boundary allows activity in a neighboring block. Repeating the pattern fixes that activity.</p>
+    <p>In <strong>20 fails</strong>, orange marks a run and white outlines show the four sites added to the old placement. This candidate forces an impossible fold.</p>
+    <p><strong>Why 16 fails.</strong> Each red pair lands on the same star of triangles in the limiting sheet. The neighboring open circles in orange mark opposite sides that would both have to stay quiet. The motion at the two visits can have different speeds.</p>
+    <p><strong>Spacing test.</strong> This earlier argument counts groups using only the distance between them. In nine steps it gives a weaker bound because it counts E8 and E1 together.</p>
+    <p>Imagine wrapping one repeat of the second rim around a circle. In the spacing test each solid dot selects a possible active child. Its arc covers every position within two steps. A site on ring three or four maps back to ring two by following the first parent each time. An edge then spans at most one step.</p>
+    <p>Separate arcs guarantee separate groups of three. Even across the join, neighboring repeats can choose their children independently. The gap calculation allows every choice. The diagram tests the count alone, without assuming the chosen motion exists.</p>
+   </details>
+  </div>
+ </section>
+ <section class="notes" id="mixing">
+  <div>
+   <p class="eyebrow">Nine steps &nbsp; / &nbsp; Proof draft</p>
+   <h2>Can the sheet switch patterns?</h2>
+   <p><strong>Every block that reaches the minimum must choose the same 30 sites.</strong> This holds even across the spine or with larger blocks in between. The blocks share the same limiting positions, so a turn forced in one can rule out a choice in another.</p>
+   <p>Of the 78 different pairs, 60 disagree at site 44 or 49. Eight fail one ring farther out. The last ten differ only in the placement of the outer groups. Try A00 and A10 to see how changing a single digit forces a conflict on ring four.</p>
+   <p>At the lower bound, the search for an activity pattern comes down to twelve choices. A motion could still require more sites.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/turn.md#5-no-mixing-at-the-minimum">See why all 78 pairs fail →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/same.py">Check each pair →</a></div>
+  </div>
+  <div class="panel" id="pairs">
+   <p class="eyebrow">All 13 placements &nbsp; / &nbsp; Pair test</p>
+   <h2>Compare two blocks</h2>
+   <div id="block-picks">
+    <label>First block<select id="block-a"></select></label>
+    <label>Second block<select id="block-b"></select></label>
+   </div>
+   <table id="block-dots"></table>
+   <div class="fine">Solid dots are active. Open circles are quiet. The numbers identify sites along the selected ring.</div>
+   <div class="strip" id="block-result" aria-live="polite"></div>
+   <a class="fine paper" href="#spread">View the whole placements ↑</a>
+  </div>
+ </section>
+ <section class="notes" id="runs">
+  <div>
+   <p class="eyebrow">Nine steps &nbsp; / &nbsp; The failed placements</p>
+   <h2>Why the motion has to spread</h2>
+   <p>The first candidate had sixteen active sites on ring two. Sites 15 and 45 visit the same star of triangles. The quiet neighbors on opposite sides would force five quiet directions in a row. Sites 33 and 48 have the same problem.</p>
+   <p>Adding sites 16, 17, 31 and 32 closes those gaps. But the longer runs force two directions to meet at a right angle. One possible fold pulls a shared edge apart. The other cannot fit the spine.</p>
+   <p>One 23-site attempt sends a single chain out to ring eight. Site 261 touches no fully active triangle. The new face rule and the repeated shapes rule out all placements with 25 sites or fewer beyond the first rim.</p>
+   <p>The 26-site repeat fails at site 49. Its two quiet neighbors would force sites 17 and 21 to land at the same point in space. That would put two first-ring edges at angles the folded spine can’t make together.</p>
+   <p>The thirteen active tips now need <strong>at least 30 more sites</strong> through ring eight. That gives <strong>43 off the spine for every nine on it</strong>. Of the thirteen placements at this bound, twelve pass the local tests when repeated. Their 3D motions remain open.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/turn.md">43/52 proof →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/turn.py">All 13 placements →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/odd.md">Why 23 fails →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/fifth.md">Why 20 fails →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/nine.md">Why 16 fails →</a></div>
+  </div>
+  <div class="panel" id="nine">
+   <p class="eyebrow">Nine steps &nbsp; / &nbsp; Three runs</p>
+   <h2>Where must ring two move?</h2>
+   <div class="modes" role="group" aria-label="Select the first tip of a run">
+    <button data-run="E4">From E4</button><button data-run="E1">From E1</button><button data-run="W7">From W7</button>
+   </div>
+   <div id="nine-grid" aria-label="Activity at the nine spine positions"></div>
+   <div class="fine">Dark cells trace the selected run. Follow E to W in the same column, then jump two columns to the next E. After 8, wrap around to 0.</div>
    <svg id="rim-run" viewBox="0 0 520 188" role="img" aria-labelledby="run-description"></svg>
    <div class="fine" id="run-description"></div>
-   <label for="run-size">Active tips <output id="run-value"></output></label>
-   <input id="run-size" type="range" min="2" max="6" value="4">
-   <div class="modes"><button data-first="W">Start on W</button><button data-first="E">Start on E</button></div>
-   <div id="phase-choice" hidden>
-    <p>Only one starting position in the three-step repeat could let these first four tips have no active child. Move away from it to see what changes.</p>
-    <div class="modes"><button data-shift="0">Possible start</button><button data-shift="1">Shifted start</button></div>
-   </div>
    <div id="run-result" class="strip" aria-live="polite"></div>
    <details class="count-proof">
-    <summary>Why do the orange points matter?</summary>
-    <p>A ray from an active tip to an inactive neighbor must be perpendicular to the motion. Consecutive rays like that turn by 60° each, so three turns put two rays exactly opposite each other.</p>
-    <p>For four active tips, keeping all their children inactive would force incompatible angles. In longer runs the shape repeats every three spine steps. This leaves at most one starting position and direction that could avoid the conflict. The diagram reads forward in that direction.</p>
-    <p>The proof counts one child per forced run and checks 27,261 transitions. The drawing shows connections along the rim. The triangles needn’t lie flat.</p>
+    <summary>Why can’t all the children stay still?</summary>
+    <p>At an active tip, the directions to inactive neighbors lie in a plane perpendicular to the motion. Consecutive directions turn by 60° each. Three turns put two directions exactly opposite each other.</p>
+    <p>An E tip has four children. If all four are inactive, its outer two child directions must be opposite. At the middle E this ties the left and right halves together. Checking both possible directions against the adjacent faces rules out every shape of the five-tip run.</p>
+    <p>Orange dots mark candidates for the speed bound. A green line marks each E end that needs its own active child. The fast child need not be at an end. The drawing shows connections, and the actual triangles can fold in space.</p>
+   </details>
+   <details id="other-runs" class="count-proof">
+    <summary>Try another run length</summary>
+    <label for="run-size">Active tips <output id="run-value"></output></label>
+    <input id="run-size" type="range" min="2" max="6" value="5">
+    <div class="modes"><button data-first="W">Start on W</button><button data-first="E">Start on E</button></div>
+    <div class="fine">An inactive tip sits at each end. A shared tip W has three children. An unshared tip E has four. Adjacent tips share a child.</div>
    </details>
   </div>
  </section>
@@ -214,6 +293,6 @@
  </section>
  <footer><a href="contact.html#three">← The earlier three-copy bound</a><a href="./#library">All explorers ↑</a></footer>
 </main>
-<script type="module" src="returns.js"></script>
+<script type="module" src="returns.js?v=31"></script>
 </body>
 </html>

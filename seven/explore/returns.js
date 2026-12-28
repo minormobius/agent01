@@ -1,4 +1,7 @@
-import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun} from './returns-scene.js'
+import {candidates,comparePlacements} from './returns-pairs.js'
+import {joined,unjoined} from './returns-odd.js'
+import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
+import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun,nineBits,nineRun,groups,spread} from './returns-scene.js'
 
 const el=id=>document.getElementById(id)
 const svg=(parent,name,attrs,text)=>{
@@ -196,17 +199,38 @@ function quiet(){
 el('quiet-pick').oninput=quiet
 quiet()
 
-let firstTip='W',runShift=1
+let firstTip='E',runKey='E4'
+function drawActivity(names){
+ const grid=el('nine-grid')
+ grid.replaceChildren()
+ function cell(text,kind,desc){
+  const box=document.createElement('span')
+  box.textContent=text
+  box.className=kind
+  if(desc)box.setAttribute('aria-label',desc)
+  grid.append(box)
+ }
+ cell('','')
+ for(let i=0;i<9;i++)cell(i,'')
+ const active=names?.slice(1,-1)??[]
+ for(const [row,bits] of Object.entries(nineBits)){
+  cell(row,'axis')
+  Array.from(bits).forEach((bit,i)=>{
+   const key=row+i,hit=active.includes(key)
+   cell(bit,hit?'picked':bit==='1'?'active':'inactive',key+(hit?' selected':bit==='1'?' active':' inactive'))
+  })
+ }
+}
 function showRun(){
  const size=+el('run-size').value
- const {tips,cuts,lo,hi}=rimRun(size,firstTip,runShift)
+ const names=runKey?nineRun(runKey):null
+ drawActivity(names)
+ const {tips,cuts,lo,hi}=rimRun(size,firstTip)
  const s=el('rim-run'),span=cuts.at(-1),gap=386/span
  const x=i=>67+gap*i
  const nodes=[31,...tips.map((_,i)=>(x(cuts[i])+x(cuts[i+1]))/2),489]
- const forced=lo>=0
  selected('first',firstTip)
- selected('shift',String(runShift))
- el('phase-choice').hidden=size!==6||firstTip!=='W'
+ selected('run',runKey)
  el('run-value').textContent=size
  s.replaceChildren()
  function line(x1,y1,x2,y2){
@@ -221,18 +245,273 @@ function showRun(){
   const hit=i>=lo&&i<=hi
   svg(s,'circle',{cx:x(i),cy:54,r:hit?10:8,fill:hit?'#ffb87a':'#112e40',stroke:hit?'#ffb87a':'#a9c3d0','stroke-width':2})
  }
+ for(const j of [0,size-1])if(tips[j]==='E'){
+  svg(s,'line',{x1:x(cuts[j]),x2:x(cuts[j+1]),y1:74,y2:74,stroke:'#55e4c1','stroke-linecap':'round','stroke-width':5})
+ }
  nodes.forEach((cx,i)=>{
   const active=i>0&&i<=size
   svg(s,'circle',{cx,cy:138,r:21,fill:active?'#55e4c1':'#112e40',stroke:active?'#55e4c1':'#b2c8d4','stroke-width':2})
-  label(s,cx,146,active?tips[i-1]:tips[i?size-1:0]==='W'?'E':'W',active?'#102a3b':'#cce0e9',23)
+  const name=names?names[i]:active?tips[i-1]:tips[i?size-1:0]==='W'?'E':'W'
+  label(s,cx,145,name,active?'#102a3b':'#cce0e9',names?20:23)
  })
  label(s,260,27,'SECOND RING', '#cce0e9',18)
- el('run-description').textContent=tips.join(' · ')+'  /  '+(span+1)+' distinct children'
+ el('run-description').textContent=(names?names.slice(1,-1):tips).join(' · ')+'  /  '+(span+1)+' distinct children'
  const title=document.createElement('strong')
- title.textContent=forced?'Motion reaches ring two. ':'Still open. '
- el('run-result').replaceChildren(title,document.createTextNode(forced?'At least one of the '+(hi-lo+1)+' orange candidates must be active. The proof counts one.':'This test leaves room for all the children to be inactive. Whether the motion exists is unknown.'))
+ const ends=[tips[0],tips.at(-1)].filter(t=>t==='E').length
+ title.textContent=ends===2?'Both E ends need a child each. ':ends?'The E end needs a child. ':'At least one child must move. '
+ const speed=names?'At least one of the '+(hi-lo+1)+' orange candidates must exceed 2.5% of a parent’s speed. ':''
+ const extra=size===4?'If only one child moves, one of its own children must move too. ':size===6?'The four tips at the W end need a separate child. ':''
+ const key=ends?'Green bars mark the required groups.':''
+ el('run-result').replaceChildren(title,document.createTextNode(speed+extra+key))
 }
-for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{firstTip=b.dataset.first;showRun()}
-for(const b of document.querySelectorAll('[data-shift]'))b.onclick=()=>{runShift=+b.dataset.shift;showRun()}
-el('run-size').oninput=showRun
+for(const b of document.querySelectorAll('[data-run]'))b.onclick=()=>{
+ runKey=b.dataset.run
+ firstTip=runKey[0]
+ el('run-size').value=nineRun(runKey).length-2
+ showRun()
+}
+for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
+ runKey='';firstTip=b.dataset.first;showRun()
+}
+el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
+
+let period=9,focusGroup=0,method='outer',shape='current'
+function optionsForPeriod(){
+ return method==='clash'?clashes:method==='minimum'?testedRuns[period]:groups[period]
+}
+const choices={3:[0],9:[0,7,3,0]}
+const picker=el('spread-pick')
+const blockA=el('block-a'),blockB=el('block-b')
+for(const pick of [blockA,blockB]){
+ for(const key of Object.keys(candidates))pick.add(new Option(key,key))
+ pick.onchange=compareBlocks
+}
+blockB.value='A10'
+function compareBlocks(){
+ const a=blockA.value,b=blockB.value
+ const {ring,sites,note}=comparePlacements(a,b)
+ const table=el('block-dots')
+ table.replaceChildren()
+ table.createCaption().textContent='Ring '+ring
+ const head=table.createTHead().insertRow()
+ for(const s of ['Block',...sites]){
+  const th=document.createElement('th')
+  th.scope='col'
+  th.textContent=s
+  head.append(th)
+ }
+ const body=table.createTBody()
+ for(const key of [a,b]){
+  const row=body.insertRow()
+  const th=document.createElement('th')
+  th.scope='row'
+  th.textContent=key
+  row.append(th)
+  for(const site of sites){
+   const active=candidates[key][ring-2].ids.includes(site)
+   const td=row.insertCell()
+   td.textContent=active?'Active':'Quiet'
+   td.className=active?'on':'off'
+  }
+ }
+ const title=document.createElement('strong')
+ title.textContent=a!==b?'These placements conflict. ':a==='F'?'A larger block must follow. ':'Same placement. '
+ el('block-result').replaceChildren(title,document.createTextNode(note))
+}
+compareBlocks()
+const casePick=el('candidate-case')
+const titles={A:'Two groups',B:'Right end',C:'Left end',D:'Runs · 44',E:'Runs · 49',F:'Open only'}
+for(const id of Object.keys(candidates)){
+ casePick.add(new Option(id+' · '+titles[id[0]],id))
+}
+casePick.onchange=renderSpread
+for(const [id,step] of [['previous-case',-1],['next-case',1]])el(id).onclick=()=>{
+ casePick.selectedIndex=(casePick.selectedIndex+step+casePick.length)%casePick.length
+ renderSpread()
+}
+function showOuter(wheel){
+ const chain=shape==='chain',open=shape==='open'
+ const current=shape==='current',key=casePick.value,edgeCase=current&&key==='F'
+ const rows=current?candidates[key]:chain?outerExample:open?unjoined:joined
+ const slider=el('outer-pick')
+ slider.max=rows.length+1
+ const chosen=+slider.value
+ selected('shape',shape)
+ const y=j=>chain?51+j*40:61+j*(open||edgeCase?85:68)
+ const edge=(x1,y1,x2,y2)=>svg(wheel,'line',{x1,y1,x2,y2,stroke:'#85adba','stroke-width':2})
+ svg(wheel,'rect',{x:8,y:y(chosen-2)-17,width:384,height:34,rx:8,fill:'#234858'})
+ label(wheel,29,23,'RING','#b9d4e1',14)
+ label(wheel,369,23,'SITES','#b9d4e1',14)
+ if(chain)svg(wheel,'line',{x1:265,y1:y(6),x2:265,y2:336,stroke:'#ffb87a','stroke-width':3,'stroke-dasharray':'4 5'})
+ if(chain)label(wheel,139,327,'Fails at ring 4','#ffcf9f',17)
+ for(const [j,row] of rows.entries()){
+  if(j)row.parents.forEach((parents,k)=>{
+   const prev=rows[j-1]
+   for(const p of parents)edge(prev.x[prev.ids.indexOf(p)],y(j-1),row.x[k],y(j))
+  })
+  row.ids.forEach((id,k)=>{
+   if(k&&id===row.ids[k-1]+1)edge(row.x[k-1],y(j),row.x[k],y(j))
+  })
+ }
+ for(const [j,row] of rows.entries()){
+  const color=row.ring===chosen?'#ffb87a':'#55e4c1'
+  label(wheel,22,y(j)+6,row.ring,color,20)
+  label(wheel,378,y(j)+6,row.ids.length,color,20)
+  row.x.forEach(cx=>svg(wheel,'circle',{cx,cy:y(j),r:current?7.5:8,fill:color,stroke:'#112e40','stroke-width':2}))
+ }
+ if(chain){
+  label(wheel,124,184,'23 sites','#fff',32)
+  label(wheel,124,213,'RULED OUT','#ffb2a8',16)
+  svg(wheel,'circle',{cx:265,cy:y(2),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
+ }else if(current){
+  if(edgeCase)label(wheel,200,193,'135 needs the next block','#ffb2a8',16)
+  label(wheel,200,243,key+'  /  '+(edgeCase?'OPEN ONLY':'REPEAT TEST PASSES'),edgeCase?'#ffb2a8':'#55e4c1',16)
+  label(wheel,200,290,'43 / 52','#fff',40)
+  label(wheel,200,319,'LOWER BOUND OFF THE SPINE','#b9d4e1',15)
+ }else{
+  if(open){
+   svg(wheel,'path',{d:'M334 155 L334 185 L305 185',stroke:'#ff9286','stroke-width':2,fill:'none'})
+   label(wheel,194,191,'135 needs two neighbors','#ffb2a8',16)
+  }else{
+   svg(wheel,'circle',{cx:321,cy:y(0),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
+   label(wheel,144,186,'Conflict at site 49','#ffb2a8',18)
+  }
+  label(wheel,200,264,'26 sites','#fff',34)
+  label(wheel,200,298,open?'OPEN BOUNDARY':'RULED OUT IN 3D','#ffb2a8',17)
+ }
+ const {ids}=rows[chosen-2]
+ el('outer-index').textContent=chosen
+ const notes={
+  A:'The two digits move the left and right groups on rings three and four independently.',
+  B:'Five consecutive sites on ring two end at 49. The group on ring four can shift.',
+  C:'Five consecutive sites on ring two begin at 44. The group on ring four can shift.',
+  D:'Two runs of eight on ring two. Site 44 connects to the group reaching ring four.',
+  E:'Two runs of eight on ring two. Site 49 connects to the group reaching ring four.',
+  F:'Site 135 needs site 52 or 136 across the join. Repeating F supplies neither.'
+ }
+ el('spread-note').textContent=current?notes[key[0]]:chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
+ const title=document.createElement('strong')
+ title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
+ const note=current?(edgeCase?'Only the open test passes.':'The activity repeats. A compatible 3D motion remains open.'):chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
+ el('spread-result').replaceChildren(title,document.createTextNode(note))
+}
+function renderSpread(){
+ const rows=optionsForPeriod(),row=rows[focusGroup]
+ selected('period',String(period))
+ selected('group',String(focusGroup))
+ selected('count',method)
+ el('spacing-slider').hidden=method!=='spacing'
+ const {centers,length,gaps,tips,extra,off,total}=spread(period,choices[period])
+ const wheel=el('spread-ring')
+ wheel.replaceChildren()
+ el('candidate-picks').hidden=method!=='outer'||shape!=='current'
+ el('outer-slider').hidden=el('pattern-picks').hidden=method!=='outer'
+ if(method==='outer'){showOuter(wheel);return}
+ function place(i,r){
+  const a=2*Math.PI*i/length
+  return [200+Math.sin(a)*r,170-Math.cos(a)*r]
+ }
+ const dot=(i,r,size,fill,stroke)=>{
+  const [cx,cy]=place(i,r)
+  svg(wheel,'circle',{cx,cy,r:size,fill,stroke,'stroke-width':2})
+ }
+ svg(wheel,'circle',{cx:200,cy:170,r:131,fill:'none',stroke:'#4a687a','stroke-width':2})
+ for(let i=0;i<length;i++)dot(i,131,period===3?6:4,'#112e40','#7995a6')
+ if(method==='clash'){
+  for(const i of rejected)dot(i,131,6,'#55e4c1','#55e4c1')
+  const [start,end]=row.sites
+  const [x,y]=place(start,111),[u,v]=place(end,111)
+  svg(wheel,'path',{d:'M'+x+','+y+' A111 111 0 0 '+(end-start<length/2?1:0)+' '+u+','+v,stroke:'#ff9286','stroke-width':4,'stroke-dasharray':'5 6',fill:'none'})
+  for(const i of row.quiet)dot(i,131,7,'#112e40','#ffb87a')
+  for(const i of row.sites){
+   dot(i,131,8,'#ff9286','#ff9286')
+   const [cx,cy]=place(i,154)
+   label(wheel,cx,cy+6,i,'#ffb2a8',19)
+  }
+  label(wheel,200,134,'RULED OUT','#ffb2a8',17)
+  label(wheel,200,180,'16 sites','#fff',36)
+  label(wheel,200,209,'on ring two','#b9d4e1',17)
+  el('spread-note').textContent='Red dots visit the same 3D position. The orange circles mark inactive neighbors.'
+  const title=document.createElement('strong')
+  title.textContent='Sites '+start+' and '+end+' share a motion axis. '
+  el('spread-result').replaceChildren(title,document.createTextNode('Together, the quiet child rays and neighbors '+row.quiet.join(' and ')+' force five consecutive quiet directions. This violates the local edge test.'))
+  return
+ }
+ if(method==='minimum'){
+  const count=rows.reduce((n,r)=>n+r.sites.length,0)
+  rows.forEach(({sites},j)=>{
+   const color=j===focusGroup?'#ffb87a':'#55e4c1'
+   const [x,y]=place(sites[0]-.22,113),[u,v]=place(sites.at(-1)+.22,113)
+   svg(wheel,'path',{d:'M'+x+','+y+' A113 113 0 0 1 '+u+','+v,stroke:color,'stroke-width':7,'stroke-linecap':'round',fill:'none'})
+   for(const i of sites)dot(i,131,period===3?9:6.5,color,period===9&&additions.includes(i)?'#fff':color)
+  })
+  label(wheel,200,128,period===3?'OFF THE SPINE':'RULED OUT',period===3?'#b9d4e1':'#ffb2a8',16)
+  label(wheel,200,180,period===3?'7 / 10':'20 sites','#fff',period===3?45:36)
+  label(wheel,200,211,period===3?count+' on ring two':'on ring two','#55e4c1',18)
+  el('spread-note').textContent=length+' positions on ring two. '+(period===3?'All three children of W2 are needed at the minimum.':'Orange shows the selected run. White outlines mark the four new sites.')
+  const title=document.createElement('strong')
+  if(period===3){
+   title.textContent='W2 needs sites 8, 9 and 10. '
+   el('spread-result').replaceChildren(title,document.createTextNode('Any other placement requires more active sites within the first six rings. Motion remains open.'))
+  }else{
+   title.textContent=row.sites.length+' sites from '+row.sites[0]+' to '+row.sites.at(-1)+'. '
+   const reason=focusGroup===2?'These wrap to positions 0–3 of the next repeat.':'The new sites '+row.sites.filter(i=>additions.includes(i)).join(' and ')+' connect two groups of three.'
+   el('spread-result').replaceChildren(title,document.createTextNode(reason+' The right-angle test rules out this placement.'))
+  }
+  return
+ }
+ for(const i of row.positions)dot(i,151,4,'#ffb87a','#ffb87a')
+ centers.forEach((i,j)=>{
+  const color=j===focusGroup?'#ffb87a':'#55e4c1'
+  const [x,y]=place(i-2.29,113),[u,v]=place(i+2.29,113)
+  svg(wheel,'path',{d:'M'+x+','+y+' A113 113 0 0 1 '+u+','+v,stroke:color,'stroke-width':8,'stroke-linecap':'round',fill:'none'})
+  dot(i,131,8,color,color)
+ })
+ label(wheel,200,128,'OFF THE SPINE','#b9d4e1',16)
+ label(wheel,200,183,off+' / '+total,'#fff',45)
+ label(wheel,200,214,centers.length+(period===3?' group':' groups')+' of 3','#55e4c1',18)
+ picker.max=row.positions.length-1
+ picker.value=choices[period][focusGroup]
+ el('spread-index').textContent=row.name+' · '+centers[focusGroup]
+ el('spread-note').textContent=length+' positions on ring two. Slide between the orange choices. '+(period===3?'The arc follows one possible child of E1.':'Each arc reaches two steps in both directions.')
+ const title=document.createElement('strong')
+ title.textContent='The spacing test alone gives a minimum gap of '+Math.min(...gaps)+' steps. '
+ el('spread-result').replaceChildren(title,document.createTextNode(tips+' active tips plus at least '+extra+' sites farther out give '+off+' off the spine for every '+period+' on it.'))
+}
+function choosePeriod(n){
+ period=n
+ if(n===3&&method!=='spacing')method='minimum'
+ document.querySelector('[data-count="outer"]').hidden=n===3
+ document.querySelector('[data-count="minimum"]').textContent=n===3?'Minimum':'20 fails'
+ document.querySelector('[data-count="clash"]').hidden=n===3
+ const rows=optionsForPeriod()
+ focusGroup=method==='spacing'?rows.length-1:0
+ const picks=el('group-picks')
+ picks.hidden=n===3||method==='outer'
+ picks.replaceChildren()
+ rows.forEach(({name},j)=>{
+  const button=document.createElement('button')
+  button.textContent=name
+  button.dataset.group=j
+  button.onclick=()=>{focusGroup=j;renderSpread()}
+  picks.append(button)
+ })
+ renderSpread()
+}
+for(const b of document.querySelectorAll('[data-count]'))b.onclick=()=>{
+ method=b.dataset.count
+ choosePeriod(period)
+}
+for(const b of document.querySelectorAll('[data-shape]'))b.onclick=()=>{
+ shape=b.dataset.shape
+ el('outer-pick').value=2
+ renderSpread()
+}
+el('outer-pick').oninput=renderSpread
+picker.oninput=()=>{choices[period][focusGroup]=+picker.value;renderSpread()}
+for(const b of document.querySelectorAll('[data-period]'))b.onclick=()=>{
+ if(period===3&&b.dataset.period==='9'&&method==='minimum')method='outer'
+ choosePeriod(+b.dataset.period)
+}
+choosePeriod(period)

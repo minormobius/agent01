@@ -73,16 +73,50 @@ export function offLineShare(s){
  return {twoStep:1/(1+cost),oneCorner:d**s/(2+d**s),share:B/(2+B),adjacent:C/(2+C)}
 }
 
-// Consecutive active first-rim tips with both flanking tips inactive.
-// Increasing order is the orientation selected in forced.md, section 4.
-export function rimRun(size,first,shift){
+
+// Walk the actual binary pattern, including the inactive tip at either end.
+export const nineBits={V:'111111111',E:'110111101',W:'110110110'}
+export function nineRun(key){
+ const ring=Array.from({length:9},(_,i)=>2*i%9).flatMap(i=>['E'+i,'W'+i])
+ const j=ring.indexOf(key),on=k=>nineBits[k[0]][k[1]]==='1'
+ if(j<0||!on(key)||on(ring.at(j-1)))throw new Error('Expected a run start')
+ const names=[ring.at(j-1),key]
+ for(let k=j+1;on(names.at(-1));k++)names.push(ring[k%ring.length])
+ return names
+}
+
+// Use one of the two one-ended tests in five.md, or the older W E W test.
+export function rimRun(size,first){
  const tips=Array.from({length:size},(_,i)=>(i%2===0)===(first==='W')?'W':'E')
  const endsW=tips.at(-1)==='W'
  let start=-1,span=0
- if(size===4||size===3&&endsW){start=0;span=size}
- else if(size>4&&endsW){start=size-4;span=4}
- else if(size===6&&first==='W'&&shift){start=0;span=4}
+ if(size===3&&endsW){start=0;span=3}
+ else if(size>=4&&first==='W'){start=0;span=4}
+ else if(size>=4&&endsW){start=size-4;span=4}
+ else if(size>=5){start=0;span=5}
  const cuts=[0]
  for(const tip of tips)cuts.push(cuts.at(-1)+(tip==='W'?2:3))
  return {tips,cuts,lo:start<0?-1:cuts[start],hi:start<0?-1:cuts[start+span]}
+}
+
+// Disjoint two-edge neighborhoods from ends.md §7. Each list holds the
+// admissible indices of a representative, before reducing modulo the period.
+export const groups={
+ 3:[{name:'E1',positions:[10,11,12,13]}],
+ 9:[
+  {name:'E4',positions:[10,11,12,13]},
+  {name:'E8 / E1',positions:[20,21,22,23,25,26,27,28]},
+  {name:'E5',positions:[35,36,37,38]},
+  {name:'W7–W0',positions:[43,44,45,46,47,48,49,50]}
+ ]
+}
+export function spread(period,choices){
+ const rows=groups[period],length=period*5
+ const centers=rows.map(({positions},j)=>positions[choices[j]]%length)
+ const gaps=rows.map(({positions},j)=>{
+  const next=rows[(j+1)%rows.length].positions
+  return next[0]+(j===rows.length-1?length:0)-positions.at(-1)
+ })
+ const tips=period===3?4:13,extra=centers.length*3,off=tips+extra
+ return {length,centers,gaps,tips,extra,off,total:period+off}
 }

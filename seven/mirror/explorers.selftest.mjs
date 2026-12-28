@@ -1,3 +1,7 @@
+import {candidates,comparePlacements} from '../explore/returns-pairs.js'
+import {joined,unjoined} from '../explore/returns-odd.js'
+import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
+import {minimumFans} from '../explore/returns-fans.js'
 // Run on the Seven source or the release branch. Pure Node, no browser or network.
 import assert from 'node:assert/strict'
 import {readFileSync, existsSync} from 'node:fs'
@@ -902,7 +906,7 @@ import {liftedPaths} from '../explore/returns-scene.js'
  console.log('Both lifts leave on opposite sides at all nine path lengths.')
 }
 
-import {rimRun,rearrange,offLineShare} from '../explore/returns-scene.js'
+import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '../explore/returns-scene.js'
 {
  for(let pick=1;pick<=7;pick++)for(const blocks of [false,true]){
   const {between,lost,target}=rearrange(blocks,pick)
@@ -922,16 +926,113 @@ import {rimRun,rearrange,offLineShare} from '../explore/returns-scene.js'
  assert.equal(Math.floor(offLineShare(.25).share*10000),2843)
  assert.equal(Math.floor(offLineShare(.25).adjacent*10000),4101)
  assert.equal(Math.floor(offLineShare(1).adjacent*10000),2814)
- for(let size=2;size<=6;size++)for(const first of ['W','E'])for(const shift of [0,1]){
-  const {tips,cuts,lo,hi}=rimRun(size,first,shift)
+ for(let size=2;size<=6;size++)for(const first of ['W','E']){
+  const {tips,cuts,lo,hi}=rimRun(size,first)
   assert.equal(tips.length,size)
   assert.equal(tips[0],first)
   for(let j=0;j<size;j++)assert.equal(cuts[j+1]-cuts[j],tips[j]==='W'?2:3)
-  const expected=first==='W'?[0,8,11,11,shift?11:0]:[0,0,11,0,11]
+  const expected=first==='W'?[0,8,11,11,11]:[0,0,11,14,11]
   assert.equal(lo===-1?0:hi-lo+1,expected[size-2])
   assert.equal(lo<0,hi<0)
   assert.ok(hi<=cuts.at(-1))
  }
+ const runs=['E4','E1','W7'].map(nineRun)
+ assert.deepEqual(runs.map(a=>a.join(' ')),[
+  'W2 E4 W4 E6 W6 E8 W8','W8 E1 W1 E3 W3 E5 W5','E7 W7 E0 W0 E2'
+ ])
+ assert.equal(new Set(runs.flatMap(a=>a.slice(1,-1))).size,13)
+ for(const period of [3,9]){
+  const rows=rimGroups[period]
+  let count=0
+  function check(choices){
+   if(choices.length<rows.length){
+    rows[choices.length].positions.forEach((_,i)=>check([...choices,i]))
+    return
+   }
+   const {centers,length,gaps,off,total}=spread(period,choices)
+   assert.deepEqual(gaps,period===3?[12]:[7,7,5,5])
+   assert.deepEqual([off,total],period===3?[7,10]:[25,34])
+   const sites=centers.flatMap(i=>[-2,-1,0,1,2].map(j=>(i+j+length)%length))
+   assert.equal(new Set(sites).size,5*rows.length)
+   count++
+  }
+  check([])
+  assert.equal(count,period===3?4:1024)
+ }
+ assert.deepEqual(minimumFans[3].flatMap(r=>r.sites),[8,9,10])
+ assert.deepEqual(minimumFans[9].flatMap(r=>r.sites),[13,14,15,18,19,20,28,29,30,33,34,35,45,46,47,48])
+ assert.deepEqual(outerExample.map(r=>r.ids.length),[10,8,1,1,1,1,1])
+ const count=outerExample.reduce((n,r)=>n+r.ids.length,0)
+ assert.equal((13+count)/(22+count),4/5)
+ for(const [j,row] of outerExample.entries()){
+  assert.equal(row.ring,j+2)
+  assert.equal(row.ids.length,row.x.length)
+  if(j)assert.ok(row.parents.flat().every(p=>outerExample[j-1].ids.includes(p)))
+ }
+ for(const [pattern,sizes] of [[joined,[13,9,4]],[unjoined,[13,13]]]){
+  assert.deepEqual(pattern.map(r=>r.ids.length),sizes)
+  assert.equal((13+sizes.reduce((a,b)=>a+b))/(22+26),13/16)
+  for(const [j,r] of pattern.entries()){
+   assert.equal(r.ring,2+j)
+   assert.equal(r.ids.length,r.x.length)
+   assert.equal(new Set(r.ids).size,r.ids.length)
+   if(j){
+    assert.equal(r.parents.length,r.ids.length)
+    assert.ok(r.parents.flat().every(i=>pattern[j-1].ids.includes(i)))
+   }
+  }
+ }
+ assert.deepEqual(Object.keys(candidates),['A00','A01','A10','A11','B0','B1','C0','C1','D0','D1','E0','E1','F'])
+ for(const [name,rows] of Object.entries(candidates)){
+  const sizes=name[0]==='A'?[16,6,8]:name==='F'?[14,16]:[17,9,4]
+  assert.deepEqual(rows.map(r=>r.ids.length),sizes)
+  assert.equal((13+sizes.reduce((a,b)=>a+b))/(22+30),43/52)
+  for(const [j,row] of rows.entries()){
+   assert.equal(row.ring,j+2)
+   assert.equal(row.ids.length,row.x.length)
+   assert.equal(new Set(row.ids).size,row.ids.length)
+   assert.ok(row.x.every((x,k)=>x>=40&&x<=357&&(!k||x-row.x[k-1]>=15)))
+   if(j){
+    assert.equal(row.parents.length,row.ids.length)
+    assert.ok(row.parents.flat().every(p=>rows[j-1].ids.includes(p)))
+   }
+  }
+ }
+ console.log('Thirteen 30-site blocks, 43/52 and all displayed parent references pass.')
+ const pairs=[0,0,0,0,0]
+ for(const [a,rows] of Object.entries(candidates))for(const [b,others] of Object.entries(candidates)){
+  const {ring,sites,note}=comparePlacements(a,b)
+  assert.deepEqual(comparePlacements(a,b),comparePlacements(b,a))
+  assert.ok(note.length)
+  if(a===b)continue
+  const [s,t]=[rows[ring-2].ids,others[ring-2].ids]
+  if(ring===2)assert.ok([44,49].some(i=>s.includes(i)!==t.includes(i)))
+  if(ring===3){
+   const j=sites[0]===114?44:49
+   assert.ok(rows[0].ids.includes(j)&&others[0].ids.includes(j))
+   assert.deepEqual([s,t].map(u=>sites.filter(i=>u.includes(i)).length),[3,3])
+  }
+  if(ring===4){
+   assert.ok(s.includes(sites[3])&&t.includes(sites[3]))
+   assert.ok(s.includes(sites[2])!==t.includes(sites[2]))
+  }
+  if(a<b)pairs[ring]++
+ }
+ assert.deepEqual(pairs.slice(2),[60,8,10])
+ console.log('All 78 placement conflicts and 13 self-comparisons pass.')
+ const survivors=testedRuns[9].flatMap(r=>r.sites)
+ assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
+ assert.deepEqual(additions,[16,17,31,32])
+ assert.equal((13+survivors.length)/(22+survivors.length),11/14)
+ for(const {sites:[a,b],quiet:[x,y]} of clashes){
+  assert.equal((b-a)%15,0)
+  assert.ok(rejected.includes(a)&&rejected.includes(b)&&!rejected.includes(x)&&!rejected.includes(y))
+  assert.equal(x-a,b-y)
+  assert.equal(Math.abs(x-a),1)
+  assert.ok(survivors.includes(x))
+ }
+ console.log('Two period counts and 1,028 choices of separated centers pass.')
+ console.log('Nine steps, three forced runs and all ten run settings pass.')
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')
 }
 
