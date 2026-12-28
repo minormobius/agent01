@@ -428,3 +428,45 @@ spine for 18 on it, a share of **29/35** up to end effects.
 Consequently equality in the limiting share 43/52 excludes F
 altogether. It allows larger blocks of density zero. All
 minimum blocks still agree, even across those exceptions.
+
+## 6. Seven cases up to reading direction
+
+For a repeat through ring eight we can choose which way to
+number the whole spine. Reversing the numbering about V₀ sends
+Eᵢ to E₋ᵢ and Wᵢ to W₋ᵢ₋₂, because Wᵢ touches Vᵢ and Vᵢ₊₂.
+Both words are invariant. In rim order starting at E₀ this
+sends j to −j on the first rim. On each later ring the order
+again reverses. The image of site zero is the last child of
+the image of site zero on the previous
+ring. This gives the following offsets.
+
+| Ring | Period on one path | Image of j modulo the period |
+| ---: | ---: | ---: |
+| 1 | 18 | −j |
+| 2 | 45 | 3−j |
+| 3 | 117 | 10−j |
+| 4 | 306 | 28−j |
+
+For example, ring-two site 0 is shared by the preceding W
+and E₀, so it maps to the other end of the E₀ fan, site 3.
+The children of 3 end at 10 on ring three, and those of 10
+end at 28 on ring four. [The replay](same.py) checks every
+child list in these three transitions, reversing its order.
+The other tested rings are inactive.
+
+| Representative | Read backward |
+| --- | --- |
+| A00 | A11 |
+| A01 | A01 |
+| A10 | A10 |
+| B0 | C1 |
+| B1 | C0 |
+| D0 | E1 |
+| D1 | E0 |
+
+Thus seven searches for motions suffice to cover the twelve
+repeating activity patterns. Reindex the whole comparison,
+reversing the orientation convention if needed as in §5.
+This operation does not authorize different index choices in
+different blocks. It can cut across the ends of an open block,
+so it has not been used to reduce the open enumeration.

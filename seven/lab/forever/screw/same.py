@@ -1,4 +1,4 @@
-"""Check witnesses for the 78 exclusions in turn.md §5. Requires python-sat."""
+"""Check witnesses for the 78 exclusions in turn.md §§5–6. Requires python-sat."""
 
 from collections import Counter
 from itertools import combinations
@@ -52,6 +52,33 @@ def conflict(c, a, b):
     return None
 
 
+def check_reversal(c, blocks):
+    # A different choice of indexing of the whole comparison. Do not
+    # reflect an open block in isolation. Its ends need not be preserved.
+    period = {1: 18, 2: 45, 3: 117, 4: 306}
+    offset = {1: 0, 2: 3, 3: 10, 4: 28}
+
+    def reverse(d, i):
+        return d, (offset[d] - i) % period[d]
+
+    for j in range(period[1]):
+        assert ((1, j) in c.on) == (reverse(1, j) in c.on)
+    for d in range(1, 4):
+        assert c.children[d, period[d] - 1][-1] == (d + 1, period[d + 1])
+        for j in range(period[d]):
+            image = [reverse(*q) for q in c.children[d, j]]
+            other = c.children[reverse(d, j)]
+            assert image == [(h, k % period[h]) for h, k in reversed(other)]
+    pairs = [('A00', 'A11'), ('A01', 'A01'), ('A10', 'A10'),
+             ('B0', 'C1'), ('B1', 'C0'), ('D0', 'E1'), ('D1', 'E0')]
+    assert {k for pair in pairs for k in pair} == set(blocks) - {'F'}
+    for x, y in pairs:
+        assert {reverse(*q) for q in blocks[x]} == {
+            (d, i % period[d]) for d, i in blocks[y]
+        }
+    print("All child links reverse. Twelve repeating placements give seven cases.")
+
+
 def check():
     c = Collar("110111101", "110110110")
     blocks = dict(patterns())
@@ -65,6 +92,7 @@ def check():
     assert len(blocks) == 13
     assert stats == {'missing middle': 60, 'missing extreme': 8, 'opposite ends': 10}
     print("All 78 different pairs excluded.", dict(stats))
+    check_reversal(c, blocks)
 
 
 if __name__ == "__main__":
