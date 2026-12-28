@@ -1,3 +1,4 @@
+import {repeats,conflicts} from '../explore/returns-wheel.js'
 import {candidates,comparePlacements} from '../explore/returns-pairs.js'
 import {joined,unjoined} from '../explore/returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
@@ -1020,6 +1021,31 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
  }
  assert.deepEqual(pairs.slice(2),[60,8,10])
  console.log('All 78 placement conflicts and 13 self-comparisons pass.')
+ assert.equal(Object.keys(repeats).length,36)
+ const seenRepeats=new Set()
+ for(const [key,rows] of Object.entries(repeats)){
+  const sizes=rows.map(r=>r.ids.length)
+  assert.equal(sizes.reduce((a,b)=>a+b),34)
+  assert.equal(rows.length,key.startsWith('W18')?2:/^W(0[6-9]|1[0-3])/.test(key)?4:3)
+  assert.deepEqual(sizes,repeats[key.slice(0,3)].map(r=>r.ids.length))
+  seenRepeats.add(rows.map(r=>r.ids.join(',')).join('/'))
+  for(const [j,row] of rows.entries()){
+   assert.equal(row.ring,j+2)
+   assert.equal(row.ids.length,row.x.length)
+   assert.equal(new Set(row.ids).size,row.ids.length)
+   assert.ok(row.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-row.x[k-1]>=13)))
+   if(j){
+    assert.equal(row.parents.length,row.ids.length)
+    assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+   }
+  }
+ }
+ assert.equal(seenRepeats.size,36)
+ for(const [key,rows] of Object.entries(candidates)){
+  assert.equal(conflicts[key].length,6)
+  for(const [d,i] of conflicts[key])assert.ok(rows[d-2].ids.includes(i))
+ }
+ console.log('36 repeat diagrams, 18 reversal pairs and 13 five-corner conflicts pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])
