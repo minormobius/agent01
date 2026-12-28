@@ -1,5 +1,5 @@
 import {doubleTurn} from './returns-four.js'
-import {repeats,conflicts,tails,blocked,triples} from './returns-wheel.js'
+import {repeats,conflicts,tails,blocked,triples,expansions} from './returns-wheel.js'
 import {candidates,comparePlacements} from './returns-pairs.js'
 import {joined,unjoined} from './returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
@@ -278,7 +278,7 @@ for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
 el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
 
-let period=9,focusGroup=0,method='outer',shape='triple'
+let period=9,focusGroup=0,method='outer',shape='grown'
 function optionsForPeriod(){
  return method==='clash'?clashes:method==='minimum'?testedRuns[period]:groups[period]
 }
@@ -323,6 +323,14 @@ function compareBlocks(){
 }
 compareBlocks()
 const casePick=el('candidate-case')
+const grownPick=el('grown-case')
+const origins={G57:['S02','S07'],G59:['S03','S05']}
+let source=0
+for(const b of document.querySelectorAll('[data-source]'))b.onclick=()=>{
+ source=+b.dataset.source
+ renderSpread()
+}
+grownPick.onchange=renderSpread
 const triplePick=el('triple-case')
 for(const [key,rings] of Object.entries(triples)){
  triplePick.add(new Option(key+' · '+rings.map(r=>r.ids.length).join('/'),key))
@@ -344,20 +352,25 @@ for(const id of Object.keys(candidates)){
 }
 casePick.onchange=renderSpread
 for(const [id,step] of [['previous-case',-1],['next-case',1]])el(id).onclick=()=>{
- const pick=shape==='triple'?triplePick:shape==='tail'?tailPick:shape==='front'?repeatPick:casePick
+ const pick=shape==='grown'?grownPick:shape==='triple'?triplePick:shape==='tail'?tailPick:shape==='front'?repeatPick:casePick
  pick.selectedIndex=(pick.selectedIndex+step+pick.length)%pick.length
  renderSpread()
 }
 function showOuter(wheel){
  const chain=shape==='chain',open=shape==='open'
- const triple=shape==='triple',tail=shape==='tail',front=triple||tail||shape==='front',current=shape==='current'
- const key=triple?triplePick.value:tail?tailPick.value:front?repeatPick.value:casePick.value,edgeCase=current&&key==='F'
- const rows=triple?triples[key]:tail?tails[key]:front?repeats[key]:current?candidates[key]:chain?outerExample:open?unjoined:joined
+ const grown=shape==='grown',triple=shape==='triple',tail=shape==='tail',front=grown||triple||tail||shape==='front',current=shape==='current'
+ const key=grown?grownPick.value:triple?triplePick.value:tail?tailPick.value:front?repeatPick.value:casePick.value,edgeCase=current&&key==='F'
+ const rows=grown?expansions[key]:triple?triples[key]:tail?tails[key]:front?repeats[key]:current?candidates[key]:chain?outerExample:open?unjoined:joined
+ const origin=grown&&source?origins[key][source-1]:null
+ if(grown){
+  selected('source',String(source))
+  for(const b of document.querySelectorAll('[data-source]'))if(+b.dataset.source)b.textContent=origins[key][+b.dataset.source-1]
+ }
  const slider=el('outer-pick')
  slider.max=rows.length+1
  const chosen=+slider.value
  selected('shape',shape)
- const y=j=>tail?43+j*29:front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
+ const y=j=>tail?43+j*29:grown?48+j*41:front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
  const edge=(x1,y1,x2,y2)=>svg(wheel,'line',{x1,y1,x2,y2,stroke:'#85adba','stroke-width':2})
  svg(wheel,'rect',{x:8,y:y(chosen-2)-(tail?13:17),width:384,height:tail?26:34,rx:8,fill:'#234858'})
  label(wheel,29,23,'RING','#b9d4e1',14)
@@ -378,7 +391,7 @@ function showOuter(wheel){
   label(wheel,22,y(j)+6,row.ring,color,20)
   label(wheel,378,y(j)+6,row.ids.length,color,20)
   row.x.forEach((cx,k)=>{
-   const hit=(front||current)?(front?blocked:conflicts)[key].findIndex(([r,i])=>r===row.ring&&i===row.ids[k]):-1
+   const hit=grown?(origin&&triples[origin][j]?.ids.includes(row.ids[k])?0:-1):(front||current)?(front?blocked:conflicts)[key].findIndex(([r,i])=>r===row.ring&&i===row.ids[k]):-1
    svg(wheel,'circle',{cx,cy:y(j),r:front?7:7.5,'data-ring':row.ring,'data-site':row.ids[k],fill:hit<0?color:hit===0||(triple&&hit===4)?'#fff':'#ff9585',stroke:'#112e40','stroke-width':2})
   })
  }
@@ -386,6 +399,10 @@ function showOuter(wheel){
   label(wheel,124,184,'23 sites','#fff',32)
   label(wheel,124,213,'RULED OUT','#ffb2a8',16)
   svg(wheel,'circle',{cx:265,cy:y(2),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
+ }else if(grown){
+  label(wheel,200,253,key+'   /   ACTIVITY TESTS PASS','#55e4c1',16)
+  label(wheel,200,290,source?origin+' + '+(+key.slice(1)-37)+' sites':key.slice(1)+' sites','#fff',29)
+  label(wheel,200,317,'3D MOTION OPEN','#b9d4e1',15)
  }else if(triple){
   label(wheel,200,246,key+'  /  37 SITES  /  RULED OUT IN 3D','#ffb2a8',16)
   label(wheel,200,284,'Two blocked triples','#fff',27)
@@ -417,7 +434,7 @@ function showOuter(wheel){
  el('spread-note').textContent=front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
  const title=document.createElement('strong')
  title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
- const note=triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
+ const note=grown?(origin?'White shows the 37 sites from '+origin+'. The remaining dots show the additions.':'This set contains both '+origins[key].join(' and ')+'. Select either to see what was added.'):triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
  el('spread-result').replaceChildren(title,document.createTextNode(note))
 }
 function renderSpread(){
@@ -429,11 +446,13 @@ function renderSpread(){
  const {centers,length,gaps,tips,extra,off,total}=spread(period,choices[period])
  const wheel=el('spread-ring')
  wheel.replaceChildren()
- el('candidate-picks').hidden=method!=='outer'||!['triple','tail','front','current'].includes(shape)
+ el('candidate-picks').hidden=method!=='outer'||!['grown','triple','tail','front','current'].includes(shape)
  casePick.hidden=shape!=='current'
  repeatPick.hidden=shape!=='front'
  tailPick.hidden=shape!=='tail'
  triplePick.hidden=shape!=='triple'
+ grownPick.hidden=shape!=='grown'
+ el('source-picks').hidden=method!=='outer'||shape!=='grown'
  el('outer-slider').hidden=el('pattern-picks').hidden=method!=='outer'
  if(method==='outer'){showOuter(wheel);return}
  function place(i,r){

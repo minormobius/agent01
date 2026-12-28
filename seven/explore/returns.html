@@ -8,7 +8,7 @@
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="reach.css">
  <link rel="stylesheet" href="pleat.css">
- <link rel="stylesheet" href="returns.css?v=47">
+ <link rel="stylesheet" href="returns.css?v=48">
 </head>
 <body>
 <header><nav class="wrap" aria-label="Seven around">
@@ -169,10 +169,10 @@
    <p>In the nine-step pattern, each block needs at least <strong>36 more active sites</strong> beyond the thirteen first-ring tips. The count through ring eleven allows different patterns in every block.</p>
    <div class="figures">
     <div>One block, rings 2–11 <strong>At least 36</strong></div>
-    <div>Repeating through ring 8 <strong>At least 39</strong></div>
+    <div>Repeating through ring 8 <strong>At least 41</strong></div>
    </div>
    <p>If motion reaches the interior of ring nine, it needs four more sites across rings nine to eleven. With fewer, it ends in a forbidden triple. The second row tests repeating sets with no activity beyond ring eight.</p>
-   <p>Four consecutive corners eliminate all 36 previous placements at 34 sites. None pass at 35. All 90 at 36 fail around a center on ring seven. The sixteen at 37 survive that test, then fail twice on ring two. With this triple rule in place, no set of 38 sites passes.</p>
+   <p>Four consecutive corners eliminate all 36 previous placements at 34 sites. None pass at 35. All 90 at 36 fail around a center on ring seven. The sixteen at 37 survive that test, then fail twice on ring two. With the triple rule in place, no repeat passes through 40 sites.</p>
    <p class="fine">These are lower bounds for the zero growth exponent. They leave the existence of an infinite sheet open. The exponent slider above covers a different weighting rule.</p>
    <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md">Read the two-thirds proof →</a><a href="#nine">Inspect the nine steps ↓</a></div>
   </div>
@@ -186,6 +186,7 @@
     <button data-count="outer">Patterns</button><button data-count="minimum">20 fails</button><button data-count="clash">16 fails</button><button data-count="spacing">Spacing</button>
    </div>
    <div class="modes" id="pattern-picks" role="group" aria-label="Outer activity pattern">
+    <button data-shape="grown"><strong>57/59</strong><span>test</span></button>
     <button data-shape="triple"><strong>37</strong><span>fails</span></button>
     <button data-shape="tail"><strong>36</strong><span>fails</span></button>
     <button data-shape="front"><strong>34</strong><span>fails</span></button>
@@ -197,11 +198,15 @@
    </div>
    <div id="candidate-picks">
     <button id="previous-case" aria-label="Previous placement">←</button>
-    <select id="triple-case" aria-label="Choose a 37-site repeat"></select>
+    <select id="grown-case" aria-label="Choose an expanded pattern"><option value="G57">57 · S02 + S07</option><option value="G59">59 · S03 + S05</option></select>
+    <select hidden id="triple-case" aria-label="Choose a 37-site repeat"></select>
     <select hidden id="tail-case" aria-label="Choose a 36-site repeat"></select>
     <select hidden id="repeat-case" aria-label="Choose a 34-site repeat"></select>
     <select hidden id="candidate-case" aria-label="Choose a 30-site placement"></select>
     <button id="next-case" aria-label="Next placement">→</button>
+   </div>
+   <div id="source-picks" class="modes" role="group" aria-label="Highlight a starting placement">
+    <button data-source="0">All sites</button><button data-source="1">S02</button><button data-source="2">S07</button>
    </div>
    <svg id="spread-ring" viewBox="0 0 400 340" role="img" aria-labelledby="spread-note"></svg>
    <div class="fine" id="spread-note"></div>
@@ -216,7 +221,7 @@
    <a class="fine wheel-link" href="#corners">Why three or four corners fail ↓</a>
    <details class="count-proof">
     <summary>What do the colors mean?</summary>
-    <p>Each dot is an active site. Orange marks the selected ring. Lines show edges, with extra space between groups. Coral marks the excluded corners and white marks their center. S01–S08 show two separate blocked triples. T01–T45 reach ring eight. W01–W18 are the previous 34-site attempts. R reverses the reading direction. For W18 the drawing puts the wraparound group together.</p>
+    <p>Each dot is an active site. In the expanded patterns, select a starting placement to show its 37 sites in white. Orange marks the selected ring. Lines show edges, with extra space between groups. Coral marks the excluded corners and white marks their center. S01–S08 show two separate blocked triples. T01–T45 reach ring eight. W01–W18 are the previous 34-site attempts. R reverses the reading direction. For W18 the drawing puts the wraparound group together.</p>
     <p>In <strong>20 fails</strong>, orange marks a run and white outlines show the four sites added to the old placement. This candidate forces an impossible fold.</p>
     <p><strong>Why 16 fails.</strong> Each red pair lands on the same star of triangles in the limiting sheet. The neighboring open circles in orange mark opposite sides that would both have to stay quiet. The motion at the two visits can have different speeds.</p>
     <p><strong>Spacing test.</strong> This earlier argument counts groups using only the distance between them. In nine steps it gives a weaker bound because it counts E8 and E1 together.</p>
@@ -231,7 +236,9 @@
    <h2>Two triples need separate repairs</h2>
    <p>In S01, look at the white centers 18 and 33. Each has three active children in a row. The neighbors outside each triple are quiet, including three on each flank. The motion equations leave one family of folds. Its rays land on a circle, and two arcs cross unless the first three directions repeat exactly.</p>
    <p>An exact repeat forces a fold back. The two rays on either side of one remaining neighbor would then be more than 120° apart. Two 60° steps can’t span that gap. Each triple needs another active site, and no single site can help both.</p>
-   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/dda5a4d93d0114e40dd0938807142e16d3230f62/seven/lab/forever/screw/flanks.md">Read the triple proof →</a><a href="https://github.com/minormobius/agent01/blob/dda5a4d93d0114e40dd0938807142e16d3230f62/seven/lab/forever/screw/flanks.py">Replay the search →</a></div>
+   <p>Keeping all 37 sites is expensive. In every one of the sixteen cases, even eleven additions leave a conflict. Any repeat below 49 must give up at least one of the old sites.</p>
+   <p>Two larger sets pass the current tests. At 57 sites one set contains both S02 and S07. At 59 a second set contains S03 and S05. Try highlighting each starting placement above. These are patterns of active sites. Whether their triangles can move together in space is open.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/29866645ff5611f3c366cb1bae8e620ae97f201a/seven/lab/forever/screw/flanks.md">Read the triple proof →</a><a href="https://github.com/minormobius/agent01/blob/29866645ff5611f3c366cb1bae8e620ae97f201a/seven/lab/forever/screw/flanks.py">Replay the search →</a></div>
    <p class="eyebrow">Four corners &nbsp; / &nbsp; Proof draft</p>
    <h2>One trip around the star turns twice</h2>
    <p>Pick four consecutive active corners around a center. Each corner has four neighbors outside the star. If they all stay quiet, their rays turn by 60° three times. The first ray points exactly opposite the last.</p>
@@ -338,6 +345,6 @@
  </section>
  <footer><a href="contact.html#three">← The earlier three-copy bound</a><a href="./#library">All explorers ↑</a></footer>
 </main>
-<script type="module" src="returns.js?v=47"></script>
+<script type="module" src="returns.js?v=48"></script>
 </body>
 </html>

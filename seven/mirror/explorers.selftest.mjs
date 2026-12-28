@@ -1,5 +1,5 @@
 import {doubleTurn} from '../explore/returns-four.js'
-import {repeats,conflicts,tails,blocked,triples} from '../explore/returns-wheel.js'
+import {repeats,conflicts,tails,blocked,triples,expansions} from '../explore/returns-wheel.js'
 import {candidates,comparePlacements} from '../explore/returns-pairs.js'
 import {joined,unjoined} from '../explore/returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
@@ -1128,6 +1128,16 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
  }
  console.log('16 double failures at 37 sites pass.')
  console.log('126 four-corner obstructions and 53 projected double turns pass.')
+ for(const [key,parents] of Object.entries({G57:['S02','S07'],G59:['S03','S05']})){
+  const rows=expansions[key]
+  assert.equal(rows.reduce((n,r)=>n+r.ids.length,0),+key.slice(1))
+  for(const name of parents)for(const [j,r] of triples[name].entries())assert.ok(r.ids.every(i=>rows[j].ids.includes(i)))
+  for(const [j,r] of rows.entries()){
+   assert.ok(r.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-r.x[k-1]>=13)))
+   if(j)assert.ok(r.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+  }
+ }
+ console.log('Both expanded patterns contain their two starting placements.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])
