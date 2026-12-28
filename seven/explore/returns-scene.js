@@ -36,3 +36,16 @@ export function returnBound(k,milli){
  const ppm=cap>=peak?1000000n:(cap*1000000n+peak-1n)/peak
  return {perClass,cap,peak,ppm:Number(ppm)}
 }
+
+// The line is drawn horizontally. The vertical scale is schematic.
+// The two prospective ends are reflections about the diagram center.
+export function liftedPaths(length){
+ const vertex=i=>[185+50*i,201+(i%2===0?-20:20)]
+ const spine=Array.from({length:12},(_,i)=>vertex(i-4))
+ const paths=[0,3].map(i=>{
+  const [x,y]=vertex(i),side=Math.sign(y-201)
+  const span=60+8*length
+  return Array.from({length:length+1},(_,j)=>[x+side*42*j/length,y+side*span*j/length])
+ })
+ return {spine,paths}
+}

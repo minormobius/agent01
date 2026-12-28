@@ -23,3 +23,14 @@
 #stack,#star{scroll-margin-top:14px}
 footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;color:var(--sea)}
 @media(max-width:735px){.instrument{min-height:0}.key{gap:15px;font-size:.82rem}.notes{gap:15px}.panel .modes{margin:12px 0}.panel .marks{margin-top:-5px}}
+.deck a{white-space:normal;color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+#paths{scroll-margin:14px}
+#lift{display:block;width:100%;border-radius:10px;background:radial-gradient(ellipse at center,#20495c,#0f283c 80%)}
+#paths .argument a{display:inline-block;margin-top:14px}
+#paradox{min-height:5em}
+#paradox.blocked{background:#faeee7;color:#883e24}
+#paths.notes{display:grid;grid-template-areas:"heading view" "proof view";grid-template-rows:auto 1fr;gap:0 5%;background:none;padding:26px 0 0;border-radius:0;color:inherit;align-items:start}
+.pathheading{grid-area:heading}
+#paths .argument{grid-area:proof}
+#paths .panel{grid-area:view}
+@media(max-width:900px){#paths.notes{grid-template-areas:"heading" "view" "proof";grid-template-rows:auto;gap:14px}#paths .argument p:first-child{margin-top:0}}
