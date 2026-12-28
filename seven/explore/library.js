@@ -2,7 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
- ['contact.html','Two touching pleats','One completed join · Test the hinges and see why other shapes are needed'],
+ ['contact.html','Two touching pleats','Four independent flaps · Turn each one and compare three limits on stacking'],
  ['layers.html','How many layers?','Sharp limits of six and four · Calculate how often a stack must break'],
  ['gaps.html','Sixteen gaps','167 of 199 faces · Try both ways to close each gap in the fifth band'],
  ['pulse.html','A traveling reversal','18 of 34 stars · Send a pulse along the infinite strip or choose a pattern'],

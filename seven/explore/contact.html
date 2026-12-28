@@ -23,7 +23,7 @@
   <p class="deck">Two endless zigzags can come within one edge of each other. Fill the last two stars at this join and only one copy can fit close to the folded shape. <a href="#stack">See the layer count ↓</a></p>
  </div>
  <div class="lab" id="test">
-  <section class="glass" aria-label="Explore the contact">
+  <section id="flaps" class="glass" aria-label="Explore the contact">
    <div class="instrument">
     <canvas id="mesh" tabindex="0" aria-label="Map of two zigzags in the hyperbolic tiling"></canvas>
     <div id="notice" role="status">Drawing the strips…</div>
@@ -35,21 +35,38 @@
    </div>
    <div class="bar">
     <div class="modes" role="group" aria-label="Geometry">
-     <button data-view="map" aria-pressed="true">Tiling map</button>
-     <button data-view="fold" aria-pressed="false">Folded limit</button>
+     <button data-view="map" aria-pressed="true">Tiling</button>
+     <button data-view="fold" aria-pressed="false">Folded</button>
      <button data-view="test" aria-pressed="false">Gap test</button>
+     <button data-view="flaps" aria-pressed="false">4 flaps</button>
     </div>
     <p id="explain"></p>
    </div>
   </section>
   <section class="panel">
    <h2 id="paneltitle">At the joining edge</h2>
-   <div class="modes" role="group" aria-label="Construction">
+   <div id="cases" class="modes" role="group" aria-label="Construction">
     <button data-case="single" aria-pressed="true">One patch</button>
     <button data-case="pair" aria-pressed="false">Two copies</button>
    </div>
+   <div id="flapdata" hidden>
+    <p class="strip">Each colored tip can turn independently. The yellow join stays fixed and the green caps follow.</p>
+    <label for="wing0"><span><i></i>A positive</span><output id="degrees0"></output></label>
+    <input type="range" min="875" max="1875" step="1" id="wing0" value="950">
+    <label for="wing1"><span><i></i>B positive</span><output id="degrees1"></output></label>
+    <input type="range" min="875" max="1875" step="1" id="wing1" value="1680">
+    <label for="wing2"><span><i></i>A negative</span><output id="degrees2"></output></label>
+    <input type="range" min="875" max="1875" step="1" id="wing2" value="1570">
+    <label for="wing3"><span><i></i>B negative</span><output id="degrees3"></output></label>
+    <input type="range" min="875" max="1875" step="1" id="wing3" value="1100">
+    <div class="modes" role="group" aria-label="Flap presets">
+     <button id="equal">All equal</button><button id="vary">Spread out</button>
+    </div>
+    <p id="caution">These are limiting positions. Overlaps can occur. The proof excludes two copies within a millionth of an edge at all 30 vertices.</p>
+    <a class="paper" href="https://github.com/minormobius/agent01/blob/5f91765ead17e295efd619276ca220d234adcce7/seven/lab/forever/screw/free_flaps.md">Read the four-flap proof →</a>
+   </div>
    <div id="testdata" hidden>
-    <p class="strip">At most one copy fits within 1/1,000 of an edge length at all 40 dots. The 10 blue dots force the order. The 22 white dots set the gap scale D.</p>
+    <p class="strip">At most one copy fits within 1/1,000 of an edge length at all 30 dots of the fixed template. D is the largest gap at the 22 white dots.</p>
     <div class="modes" role="group" aria-label="Choose zigzag">
      <button data-side="L" aria-pressed="true">Turquoise</button>
      <button data-side="R" aria-pressed="false">Coral</button>
@@ -61,7 +78,7 @@
      <button data-run="down" aria-pressed="false">Falling</button>
     </div>
     <p id="smallprint" aria-live="polite"></p>
-    <a class="paper" href="https://github.com/minormobius/agent01/blob/50e1728d6ed7969d62cf077de52d78d85a10431b/seven/lab/forever/screw/hinges.md">Read the 40-vertex exclusion proof →</a>
+    <a class="paper" href="https://github.com/minormobius/agent01/blob/5f91765ead17e295efd619276ca220d234adcce7/seven/lab/forever/screw/free_flaps.md">Read the 30-vertex exclusion proof →</a>
    </div>
    <div id="normaldata">
    <div class="numbers">
@@ -86,25 +103,32 @@
    <p class="eyebrow">Thin stacks · Completed contacts</p>
    <span id="family"></span><h2 id="stacktitle">When does the stack need other shapes?</h2>
    <p>Pick a viewing direction. Somewhere in a hypothetical sheet this large, many faces must cover the same tiny disk, their center heights within 1/256 of an edge length. The disk has radius 1/64.</p>
+   <p>Each test counts only the 36 faces in the 30-vertex core. Switching fits also changes the tolerance and the range of radii.</p>
    <div id="fixedfit">
-   <p>Count a face if it belongs to this completed contact. Match that face exactly to the template and allow each of the 40 vertices an error of 1/2,000. Moving, rotating and flipping the patch are all allowed.</p>
-   <a href="https://github.com/minormobius/agent01/blob/50e1728d6ed7969d62cf077de52d78d85a10431b/seven/lab/forever/screw/hinges.md#7-how-many-such-layers-over-one-small-disk">Check the count and fit conditions →</a>
+   <p>Count a face if it belongs to this completed contact. Match that face exactly to the template and allow each of the 30 vertices an error of 1/2,000. Moving, rotating and flipping the patch are all allowed.</p>
+   <a href="https://github.com/minormobius/agent01/blob/5f91765ead17e295efd619276ca220d234adcce7/seven/lab/forever/screw/free_flaps.md#5-thin-stacks">Check the count and fit conditions →</a>
    </div>
    <div id="familyfit" hidden>
-    <p>Each face can choose a different completed contact. The two half-angle tangents can vary independently from 0.524 to 0.526 and from 1.04 to 1.06. All 40 vertices must fit within 1/40,000, including the selected face. Moving, rotating and flipping are allowed.</p>
-    <a href="https://github.com/minormobius/agent01/blob/2b82be02d09177433ef2a8e6f85da62ec6732372/seven/lab/forever/screw/hinge_family.md">Read the interval proof and mixed count →</a>
+    <p>Each face can choose a different completed contact. The two half-angle tangents can vary independently from 0.524 to 0.526 and from 1.04 to 1.06. All 30 vertices must fit within 1/40,000, including the selected face. Moving, rotating and flipping are allowed.</p>
+    <a href="https://github.com/minormobius/agent01/blob/5f91765ead17e295efd619276ca220d234adcce7/seven/lab/forever/screw/free_flaps.md#5-thin-stacks">Read the mixed count →</a>
+   </div>
+   <div id="freefit" hidden>
+    <p>Each layer can use a different placement and four new flap angles. Their half-angle tangents range independently from 7/8 to 15/8. All 30 vertices must fit within 1/4,000,000 of an edge length. The central triangles stay fixed relative to the join.</p>
+    <a href="https://github.com/minormobius/agent01/blob/5f91765ead17e295efd619276ca220d234adcce7/seven/lab/forever/screw/free_flaps.md#5-thin-stacks">See the covering argument →</a>
    </div>
   </div>
   <div class="panel" id="counter">
    <div class="modes" role="group" aria-label="Select fit">
-    <button data-fit="fixed" aria-pressed="true">Fixed shape</button>
-    <button data-fit="family" aria-pressed="false">Two free angles</button>
+    <button data-fit="fixed" aria-pressed="true">Fixed</button>
+    <button data-fit="family" aria-pressed="false">2 angles</button>
+    <button data-fit="free" aria-pressed="false">4 flaps</button>
    </div>
    <p id="rule">Exact face match · Vertex error ≤ 1/2,000</p>
    <label for="radius">Graph radius <output id="radiusout"></output></label>
    <input id="radius" type="range" min="60" max="80" value="70">
    <div class="marks" id="fixedvalues"><button data-radius="60">60</button><button data-radius="66">66</button><button data-radius="70">70</button><button data-radius="75">75</button><button data-radius="80">80</button></div>
    <div id="familyvalues" class="marks" hidden><button data-radius="115">115</button><button data-radius="119">119</button><button data-radius="120">120</button><button data-radius="125">125</button><button data-radius="130">130</button></div>
+   <div id="freevalues" class="marks" hidden><button data-radius="200">200</button><button data-radius="206">206</button><button data-radius="210">210</button><button data-radius="215">215</button><button data-radius="220">220</button></div>
    <div id="numbers" aria-live="polite">
     <p>Layers required in one thin stack<strong id="required"></strong></p>
     <p>Upper bound for this fit<strong id="maxfit"></strong></p>
@@ -124,9 +148,9 @@
   </div>
   <div>
    <p class="eyebrow">The exclusion argument</p>
-   <h2>Why one short return is enough</h2>
+   <h2>Why the middle face matters</h2>
    <p>In the <a id="try" href="#test">gap test</a>, follow five vertices of one zigzag. After three steps, each colored tip almost returns to its starting position. The change in squared distance from the first vertex to the fifth equals twice the dot product of those two return vectors.</p>
-   <p>Two copies cannot weave through each other. Whichever way the lower strip runs, one return is at most 1.1 times the largest gap D at a white dot. The other is small because the folds are nearly shut. Multiplying those bounds leaves too little room for the white dots to separate.</p>
+   <p>When all three faces keep the same order, one return is at most 1.1 times D. If the middle face reverses the order, the gaps at both orange dots must lie almost parallel to the triangle. Either way, the product changes too little to let two copies separate.</p>
    <p>The folded view shows templates. Its slider illustrates the uncapped construction. The new exclusion concerns the completed shape and is awaiting independent review.</p>
    <a href="layers.html">Explore the limits on stacking →</a>
   </div>
