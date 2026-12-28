@@ -50,7 +50,13 @@
 #flapdata .strip{font-size:.85rem;margin:12px 0}
 #flapdata .modes{margin:8px 0}
 #mixed{scroll-margin-top:12px}
-#counter [data-fit=mixed]{grid-column:1/-1}
+#three{position:absolute;top:0;scroll-margin-top:12px}
+#flapdata [aria-label="Flap angle range"]{display:grid;grid-template-columns:repeat(4,1fr)}
+#flapdata [data-band=shifted]{grid-column:1/-1}
+#shiftinfo svg{display:block;width:100%;max-width:300px;margin:auto;font:600 13px system-ui;background:#f4f8f8;border-radius:12px}
+#shiftinfo p{font-size:.85rem;line-height:1.5;color:var(--mute);margin:10px 0}
+#shiftinfo #cutread{color:#13536b;font-weight:600}
+#cut{accent-color:#953759}
 @media(max-width:395px){#flapdata [data-band]{padding-inline:3px}}
 #flapdata .paper{margin-top:9px}
 #caution,#mixinfo{color:var(--mute);font-size:.82rem;line-height:1.52}
