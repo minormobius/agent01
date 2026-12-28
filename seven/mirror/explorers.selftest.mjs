@@ -821,3 +821,22 @@ import {flapAngle} from '../explore/contact-scene.js'
  assert.equal(stackShare(220,'combined').upper,.06378)
  console.log('Bridge and upper angles, 162 settings, joins, half-turn and combined stack count pass.')
 }
+
+import {mixedCapacity} from '../explore/contact-count.js'
+{
+ assert.equal(mixedCapacity,48922361856n*10n**77n)
+ assert.equal(stackShare(237,'mixed').upper,100)
+ assert.equal(stackShare(238,'mixed').upper,40.81642)
+ assert.equal(stackShare(245,'mixed').upper,.052818)
+ const lo=2*Math.atan(.875),mid=2*Math.atan(31/16)
+ const cutoff=.875+(mid-lo)/(Math.PI-lo)
+ assert.equal(flapAngle(.875,'mixed'),lo)
+ assert.ok(Math.abs(flapAngle(cutoff,'mixed')-mid)<1e-12)
+ assert.equal(flapAngle(1.875,'mixed'),Math.PI)
+ for(let k=0;k<81;k++){
+  const values=[0,1,2,3].map(j=>[.875,cutoff,1.875][Math.floor(k/3**j)%3])
+  const {points,faces}=independent(values,'mixed')
+  unitFaces(points,faces)
+ }
+ console.log('Mixed flaps, 81 endpoint and cutoff settings and the radius 238 transition pass.')
+}
