@@ -1,3 +1,4 @@
+import {candidates} from '../explore/returns-turn.js'
 import {joined,unjoined} from '../explore/returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
 import {minimumFans} from '../explore/returns-fans.js'
@@ -981,6 +982,23 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
    }
   }
  }
+ assert.deepEqual(Object.keys(candidates),['A00','A01','A10','A11','B0','B1','C0','C1','D0','D1','E0','E1','F'])
+ for(const [name,rows] of Object.entries(candidates)){
+  const sizes=name[0]==='A'?[16,6,8]:name==='F'?[14,16]:[17,9,4]
+  assert.deepEqual(rows.map(r=>r.ids.length),sizes)
+  assert.equal((13+sizes.reduce((a,b)=>a+b))/(22+30),43/52)
+  for(const [j,row] of rows.entries()){
+   assert.equal(row.ring,j+2)
+   assert.equal(row.ids.length,row.x.length)
+   assert.equal(new Set(row.ids).size,row.ids.length)
+   assert.ok(row.x.every((x,k)=>x>=40&&x<=357&&(!k||x-row.x[k-1]>=15)))
+   if(j){
+    assert.equal(row.parents.length,row.ids.length)
+    assert.ok(row.parents.flat().every(p=>rows[j-1].ids.includes(p)))
+   }
+  }
+ }
+ console.log('Thirteen 30-site blocks, 43/52 and all displayed parent references pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])
