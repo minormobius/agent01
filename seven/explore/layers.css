@@ -1,0 +1,25 @@
+#calc td:last-child{font-weight:650;color:var(--sea)}
+#calc td:first-child{width:53%}
+#calc label{margin-top:18px}
+#calc tr:nth-child(4) td{background:#edf6f6}
+#calc h2{margin-top:0}
+#calc table{font-size:.86rem}
+#span{font-variant-numeric:tabular-nums}
+#squeeze input{margin:1px 0 0}
+#squeeze{margin-bottom:12px}
+#detail{font-size:.92rem;line-height:1.5}
+#disk{color:#486271;font-size:.87rem;line-height:1.55;margin:14px 0}
+#scope{font-variant-numeric:tabular-nums}
+#explain{min-height:2em}
+#calc .guide{min-height:0}
+#calc td{line-height:1.3}
+#argument strong{color:var(--ink)}
+.panel .paper{color:var(--sea)}
+@media(max-width:735px){
+ .bar{padding:10px 12px}
+ .instrument{min-height:clamp(242px,72vw,345px)}
+ #calc table{font-size:.79rem}
+ #calc td:first-child{width:auto}
+ .lab{gap:12px}
+ .bar .modes button{padding-inline:2px}
+}
