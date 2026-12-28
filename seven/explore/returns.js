@@ -1,4 +1,4 @@
-import {section,fan,returnBound} from './returns-scene.js'
+import {section,fan,returnBound,liftedPaths} from './returns-scene.js'
 
 const el=id=>document.getElementById(id)
 const svg=(parent,name,attrs,text)=>{
@@ -85,3 +85,41 @@ for(const b of document.querySelectorAll('[data-jump]'))b.onclick=()=>{el('jump'
 render()
 stars(true)
 count()
+
+let proofStep='join'
+function drawPaths(){
+ const s=el('lift'),n=+el('length').value
+ const {spine,paths}=liftedPaths(n)
+ const both=proofStep!=='start',join=proofStep==='join'
+ const dots=points=>points.map(p=>p.join(',')).join(' ')
+ const stroke=(points,color,size,attrs={})=>svg(s,'polyline',{points:dots(points),fill:'none',stroke:color,'stroke-width':size,'stroke-linejoin':'round','stroke-linecap':'round',...attrs})
+ s.replaceChildren()
+ selected('pair',proofStep)
+ el('steps').textContent=n
+ for(let i=2;i<spine.length;i++){
+  svg(s,'polygon',{points:dots(spine.slice(i-2,i+1)),fill:'#284e63',stroke:'#5c7c8c','stroke-width':1.4})
+ }
+ stroke(spine,'#cee4ec',4)
+ for(const p of spine)svg(s,'circle',{...point(p),r:5,fill:'#cee4ec'})
+ label(s,37,155,'A','#cee4ec',24)
+ label(s,403,46,'SIDE 1','#a7c6d2',18)
+ label(s,117,369,'SIDE 2','#a7c6d2',18)
+ if(join){
+  stroke(paths.map(path=>path[n]),'#ffac9f',4,{'stroke-dasharray':'7 9'})
+  svg(s,'circle',{cx:260,cy:201,r:16,fill:'#963b44',stroke:'white','stroke-width':2.5})
+  label(s,260,209,'×','white',28)
+ }
+ for(const [i,path] of paths.entries()){
+  if(i&&!both)break
+  const color=i?'#ffab6d':'#51e3be',end=path[n]
+  stroke(path,color,4)
+  for(const p of path)svg(s,'circle',{...point(p),r:p===end?9:6,fill:color,stroke:'#102a39','stroke-width':2})
+  label(s,path[0][0],path[0][1]+(i?-15:31),String(i*3),'white',23)
+  label(s,end[0]+(i?27:-27),end[1]+8,'B',color,25)
+ }
+ el('paradox').classList.toggle('blocked',join)
+ el('paradox').textContent=join?'B would have to cross A. The two lines cannot share a vertex, and edges cannot cross in the source plane.':both?'The path from 3 leaves on the other side. The two ends are consecutive in the stack, so both belong to B.':n===1?'One edge joins A to B. This is the touching case. Shift the start by three to lift the path.':'Take a shortest path to a different zigzag. Every intermediate vertex lies off all zigzags.'
+}
+for(const b of document.querySelectorAll('[data-pair]'))b.onclick=()=>{proofStep=b.dataset.pair;drawPaths()}
+el('length').oninput=drawPaths
+drawPaths()

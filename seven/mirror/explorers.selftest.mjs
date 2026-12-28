@@ -886,3 +886,18 @@ import {section as exitOrder,fan as quotientFan,returnBound} from '../explore/re
  }
  console.log('Return order, 1,820 sections, five- and seven-stars and four layer bounds pass.')
 }
+
+import {liftedPaths} from '../explore/returns-scene.js'
+{
+ for(let n=1;n<=9;n++){
+  const {spine,paths:[p,q]}=liftedPaths(n)
+  assert.deepEqual(p[0],spine[4])
+  assert.deepEqual(q[0],spine[7])
+  assert.equal(p.length,n+1)
+  assert.equal(q.length,n+1)
+  for(let j=1;j<=n;j++)assert.ok(p[j][1]<181&&q[j][1]>221)
+  assert.deepEqual(p[n].map((v,i)=>(v+q[n][i])/2),[260,201])
+  assert.deepEqual(spine[5].map((v,i)=>(v+spine[6][i])/2),[260,201])
+ }
+ console.log('Both lifts leave on opposite sides at all nine path lengths.')
+}

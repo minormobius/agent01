@@ -14,12 +14,12 @@
 <header><nav class="wrap" aria-label="Seven around">
  <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
  <a href="./#library">All explorers</a>
- <a class="read" href="#star">Seven to five ↓</a>
+ <a class="read" href="#paths">Two paths ↓</a>
 </nav></header>
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Flat zigzags</p><h1>The three-step return</h1></div>
-  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too.</p>
+  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Why can’t two zigzags coexist?</a></p>
  </div>
  <div class="lab">
   <section class="glass" aria-label="Cross section through a returning edge">
@@ -53,7 +53,7 @@
    <h2>Where do two faces go?</h2>
    <p>On the zigzag, three of the seven triangles at a vertex fold onto a single triangle. Read them as one sector and there are five left. At a vertex off the zigzags, all seven remain.</p>
    <p>In a limit approached by arbitrarily many disjoint copies, the sectors fit together into a surface. Five marks a vertex on a flat zigzag. Two different zigzags cannot pass through the same vertex.</p>
-   <p>If no flap tip W lies on another zigzag, shifting three steps along any zigzag preserves the entire <em>limiting</em> map. Whether the real layers can keep separating forever is open.</p>
+   <p>The argument below rules out a second zigzag in this limit. Shifting three steps along the one remaining zigzag, if there is one, preserves the <em>entire limiting map</em>.</p>
    <a href="https://github.com/minormobius/agent01/blob/c1a3b3ad6ce7b6b23fbd24a6ba0cace176cf79f0/seven/lab/forever/screw/quotient.md">Read the surface argument →</a>
   </div>
   <div class="panel">
@@ -66,6 +66,31 @@
     <div><svg id="after" viewBox="0 0 300 265" role="img" aria-label="Sectors after identification"></svg><span id="degree"></span></div>
    </div>
    <div class="fine" id="starline" aria-live="polite"></div>
+  </div>
+ </section>
+ <section class="notes" id="paths">
+  <div class="pathheading">
+   <p class="eyebrow">The two paths &nbsp; / &nbsp; Proof draft</p>
+   <h2>Can a second zigzag fit?</h2>
+  </div>
+  <div class="argument">
+   <p>Suppose many disjoint copies approach the same whole sheet, with no limit on the number of copies. Draw the shortest path from one flat zigzag A to another, B. Work on the original sheet, before folding.</p>
+   <p>Every third vertex of A represents the same corner on the surface underneath. The visits marked 0 and 3 are consecutive in the stack. No other visit fits between them.</p>
+   <p>Follow the same route on that surface from both visits. The order survives each edge, even at a closed fold. Consecutive visits stay consecutive, so both paths must reach the <em>same</em> zigzag B.</p>
+   <p>But three steps switch sides of A. No connected B can reach both ends without meeting A. That rules out a second flat zigzag at any distance in this limit.</p>
+   <a href="https://github.com/minormobius/agent01/blob/fcab81d9df85723438340d1da1f184a318e5798c/seven/lab/forever/screw/one_line.md">Read the two-path proof →</a>
+  </div>
+  <div class="panel">
+   <div class="modes" role="group" aria-label="Steps of the two-path argument">
+    <button data-pair="start" aria-pressed="false">1 · Path</button>
+    <button data-pair="lift" aria-pressed="false">2 · Lift</button>
+    <button data-pair="join" aria-pressed="true">3 · Join</button>
+   </div>
+   <svg id="lift" viewBox="0 0 520 402" role="img" aria-label="A zigzag divides the sheet, with paths leaving its two sides"></svg>
+   <label for="length">Edges to B <output id="steps"></output></label>
+   <input id="length" type="range" min="1" max="9" value="4">
+   <div id="paradox" class="strip" aria-live="polite"></div>
+   <div class="fine">Schematic of the source plane. The proof allows one flat zigzag. It leaves the existence of an infinite 3D embedding open.</div>
   </div>
  </section>
  <section class="notes" id="stack">
