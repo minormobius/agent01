@@ -122,6 +122,42 @@ quiet children, fixing all eleven pairs of signed unit directions.
 The same argument also fixes the direction pairs (13,28), (14,29),
 (19,34), (20,35) on ring two. The speeds still need to be fitted.
 
+## 4. One local motion test for all 22 remaining sets
+
+Each of the eighteen J sets and the four L sets contains the
+following patch. Eleven active sites on one ring have no active
+children and their lateral neighbors just outside the run are quiet.
+They touch six active parents on the preceding ring. Reading
+left to right, the number of parents at each site is
+
+    eleven sites     21211211212
+    six parents      121121
+
+Thus shared sites occur at offsets 0, 2, 5, 8 and 10. There are
+36 such runs on ring three, four on ring five and twelve on ring
+six. These are 52 occurrences in the lists, counting reversed
+sets separately. The replay checks the whole link of every one
+of the seventeen vertices in each occurrence, wrapping neighbors
+at the block boundary.
+
+The table records which neighbors of each of the six parents
+are active. Order the neighbors as in link, with the parent or
+parents first, then the next lateral neighbor, the children in
+descending order and finally the preceding lateral neighbor.
+
+| Ring of eleven | Six link words from left to right |
+| --- | --- |
+| 3 | 1110001 1111111 1111111 1111111 1111111 1100011 |
+| 5 or 6 | 1110001 1011111 0111111 0111111 0111111 1100011 |
+
+This suggests a single necessary test. Keep the eleven outer
+links, the two end parent links and the common quiet neighbors
+of the remaining parents. Leave the different inward activities
+unconstrained. If this relaxed patch has no motion obeying the
+mean-edge and face rules, all 22 sets fail. Matching link words
+alone do not identify the shapes of patches on different rings.
+Feasibility of this local problem is open.
+
 ## Replay
 
 After the [previous checks](twopins.md), run with assertions

@@ -45,6 +45,49 @@ def check(c, s, last):
                 yield [(d, i), (d, j)], sorted(quiet), a, b, t
 
 
+def terminal(c, supports, last):
+    """Check the entire links at runs of eleven and at their six parents."""
+    from itertools import groupby
+
+    starts, spans = {2: 7}, {2: 45}
+    for d in range(3, last+1):
+        starts[d] = c.children[d-1, starts[d-1]][0][1]+1
+        spans[d] = c.children[d-1, spans[d-1]][0][1]
+    count = {3: 0, 5: 0, 6: 0}
+    for s in supports:
+        on = c.on | s
+
+        def mask(v):
+            def bit(w):
+                r, j = w
+                if 2 <= r <= last:
+                    w = r, starts[r]+(j-starts[r])%spans[r]
+                return str(int(w in on))
+            return ''.join(bit(w) for w in link(c, v))
+
+        per_set = 0
+        for d in range(3, last+1):
+            seq = sorted(i for r, i in s if r == d)
+            for _, g in groupby(enumerate(seq), lambda t: t[1]-t[0]):
+                run = [(d, i) for _, i in g]
+                if len(run) != 11:
+                    continue
+                parents = sorted({w for v in run for w in c.parents[v]})
+                assert all(v in s for v in parents)
+                for group, word in [(run, '21211211212'), (parents, '121121')]:
+                    assert ''.join(str(len(c.parents[v])) for v in group) == word
+                assert [mask(v) for v in run] == [
+                    '1110000' if i == 0 else '1110001' if i in (2, 5, 8) else '1100001'
+                    for i in range(11)]
+                middle = ['1111111']*4 if d == 3 else ['1011111']+['0111111']*3
+                assert [mask(v) for v in parents] == ['1110001']+middle+['1100011']
+                count[d] += 1
+                per_set += 1
+        assert per_set >= 1
+    assert count == ({3: 0, 5: 4, 6: 0} if last == 5 else {3: 36, 5: 0, 6: 12})
+    print("Verified terminal runs of eleven", count)
+
+
 def scan(last):
     lo, hi = {5: (71, 75), 6: (66, 66), 7: (53, 65)}[last]
     ids, rows, order = build(last)
@@ -73,6 +116,8 @@ def scan(last):
             if n < hi:
                 assert not survivors
     assert len(survivors) == {5: 4, 6: 18, 7: 5}[last]
+    if last in (5, 6):
+        terminal(c, survivors, last)
     if last == 6:
         for s in survivors:
             for d, indices, step in [(2, [13, 14, 19, 20], 15), (3, range(39, 50), 39)]:
