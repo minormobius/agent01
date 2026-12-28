@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Critical weights and zero-power counts](scales.md) ·
 [List construction](cuts.md) ·
 [Paper 7, local inequality only](https://proofs.mino.mobi/seven/papers/p7/paper) ·
 [Paper 8, link lemma only](https://proofs.mino.mobi/seven/papers/p8/paper) ·

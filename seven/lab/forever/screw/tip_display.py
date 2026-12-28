@@ -1,8 +1,8 @@
 """Export floating display samples from the interval reconstruction."""
 
 import json
-from credit_caps import certify
 
+from credit_caps import certify
 from thin_tips import (
     Q,
     T,

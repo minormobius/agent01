@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Picking the exponent from actual gaps · pure powers or binary weights](scales.md) ·
 [All caps from a finite list · five two-ring templates](credit_caps.md) ·
 [A signed margin below 1/42 of the central weight](credit.md) ·
 [Edges between tips · 41.01% and 28.14% off the line](adjacent.md) ·
