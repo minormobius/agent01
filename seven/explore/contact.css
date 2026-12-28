@@ -24,3 +24,19 @@
 
 .bar .modes button{font-size:.81rem}
 @media(max-width:360px){.bar .modes button{font-size:.74rem}}
+.deck a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+#test,#stack{scroll-margin-top:12px}
+#testdata .paper{margin-top:0}
+#testdata input{margin-bottom:0}
+#testdata .modes{margin:8px 0}
+#testdata .strip{font-size:.83rem;padding:10px 12px}
+#counter{align-self:start;min-width:0}
+#counter label{font-size:1.1rem;margin-top:0}
+#counter .marks{margin:-6px -6px 8px}
+#numbers p{font-size:.84rem;line-height:1.5;margin:10px 0 0}
+#numbers strong{display:block;color:var(--ink);letter-spacing:-.02em;font-size:clamp(.88rem,1.7vw,1.12rem);overflow-wrap:anywhere}
+#numbers #reading{font-size:.9rem}
+#numbers #maxfit{color:var(--sea)}
+#share{height:12px;background:#e0e8eb;border-radius:4px;overflow:hidden;margin:15px 0 8px}
+#share i{display:block;height:100%;background:var(--sea)}
+@media(max-width:390px){#numbers strong{font-size:.78rem}}

@@ -20,9 +20,9 @@
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Infinite strips</p><h1>Two touching pleats</h1></div>
-  <p class="deck">Two endless zigzags can come within one edge of each other. In the folded limit, each colored zigzag lands on a single triangle.</p>
+  <p class="deck">Two endless zigzags can come within one edge of each other. Fill the last two stars at this join and only one copy can fit close to the folded shape. <a href="#stack">See the layer count ↓</a></p>
  </div>
- <div class="lab">
+ <div class="lab" id="test">
   <section class="glass" aria-label="Explore the contact">
    <div class="instrument">
     <canvas id="mesh" tabindex="0" aria-label="Map of two zigzags in the hyperbolic tiling"></canvas>
@@ -43,19 +43,25 @@
    </div>
   </section>
   <section class="panel">
-   <h2>At the joining edge</h2>
+   <h2 id="paneltitle">At the joining edge</h2>
    <div class="modes" role="group" aria-label="Construction">
     <button data-case="single" aria-pressed="true">One patch</button>
     <button data-case="pair" aria-pressed="false">Two copies</button>
    </div>
    <div id="testdata" hidden>
-    <div class="numbers">
-     <div>White dots<strong>22 sites</strong></div>
-     <div>Orange dots<strong>8 sites</strong></div>
+    <p class="strip">At most one copy fits within 1/1,000 of an edge length at all 40 dots. The 10 blue dots force the order. The 22 white dots set the gap scale D.</p>
+    <div class="modes" role="group" aria-label="Choose zigzag">
+     <button data-side="L" aria-pressed="true">Turquoise</button>
+     <button data-side="R" aria-pressed="false">Coral</button>
     </div>
-    <p class="strip">Suppose two copies could still separate after adding the green faces. Near this exact shape, the gaps at all 22 white dots must become negligible compared with the largest gap on the map’s 30 marked sites.</p>
-    <p id="smallprint">The biggest gap must move to an orange dot. This leaves open whether the gaps at the white dots can stay positive.</p>
-    <a class="paper" href="https://github.com/minormobius/agent01/blob/f543120cd81fa43276d8a8b6de2f7d6f050c6263/seven/lab/forever/screw/contact_lock.md">Check the 30-vertex argument ↗</a>
+    <label for="window">Five vertices <output id="span"></output></label>
+    <input type="range" min="-4" max="0" step="2" value="-2" id="window">
+    <div class="modes" role="group" aria-label="Height along the lower copy">
+     <button data-run="up" aria-pressed="true">Rising</button>
+     <button data-run="down" aria-pressed="false">Falling</button>
+    </div>
+    <p id="smallprint" aria-live="polite"></p>
+    <a class="paper" href="https://github.com/minormobius/agent01/blob/50e1728d6ed7969d62cf077de52d78d85a10431b/seven/lab/forever/screw/hinges.md">Read the 40-vertex exclusion proof →</a>
    </div>
    <div id="normaldata">
    <div class="numbers">
@@ -75,6 +81,26 @@
    </div>
   </section>
  </div>
+ <section id="stack" class="notes" aria-labelledby="stacktitle">
+  <div>
+   <p class="eyebrow">Thin stacks · One specific shape</p>
+   <h2 id="stacktitle">When does the stack need other shapes?</h2>
+   <p>Pick a viewing direction. Somewhere in a hypothetical sheet this large, many faces must cover the same tiny disk, their center heights within 1/256 of an edge length. The disk has radius 1/64.</p>
+   <p>Count a face if it belongs to this completed contact. Match that face exactly to the template and allow each of the 40 vertices an error of 1/2,000. Moving, rotating and flipping the patch are all allowed.</p>
+   <a href="https://github.com/minormobius/agent01/blob/50e1728d6ed7969d62cf077de52d78d85a10431b/seven/lab/forever/screw/hinges.md#7-how-many-such-layers-over-one-small-disk">Check the count and fit conditions →</a>
+  </div>
+  <div class="panel" id="counter">
+   <label for="radius">Graph radius <output id="radiusout"></output></label>
+   <input id="radius" type="range" min="60" max="80" value="70">
+   <div class="marks"><button data-radius="60">60</button><button data-radius="66">66</button><button data-radius="70">70</button><button data-radius="75">75</button><button data-radius="80">80</button></div>
+   <div id="numbers" aria-live="polite">
+    <p>Layers required in one thin stack<strong id="required"></strong></p>
+    <p>Upper bound for this shape<strong id="maxfit"></strong></p>
+    <div id="share"><i></i></div>
+    <p id="reading"></p>
+   </div>
+  </div>
+ </section>
  <section class="notes" id="argument">
   <div>
    <p class="eyebrow">The construction</p>
@@ -82,13 +108,14 @@
    <p>Follow the turquoise line across the tiling. Every three steps its triangles return to the same three positions in the limit. The coral line does the same on another triangle. The yellow faces belong to both strips.</p>
    <p>To separate the triangles, open the turquoise folds by tiny angles that shrink like 1/(H + |i|)². Open the coral ones by 1/(H + |i|)⁴, where i counts steps along the line. For large H even the first turquoise step at the join exceeds the sum of all the coral steps. This keeps the two strips in order as they approach the join.</p>
    <p>Each strip continues forever in both directions. The positions stay bounded. Every spine vertex has seven triangles, but the sheet still has unfinished sides.</p>
-   <a href="https://github.com/minormobius/agent01/blob/42aff7d9c0e6d542103eff5d4d65b8de77556b08/seven/lab/forever/screw/contact.md">Read the proof and run the checks ↗</a>
+   <a href="https://github.com/minormobius/agent01/blob/42aff7d9c0e6d542103eff5d4d65b8de77556b08/seven/lab/forever/screw/contact.md">Read the proof and run the checks →</a>
   </div>
   <div>
-   <p class="eyebrow">The remaining gap</p>
-   <h2>Why the white dots matter</h2>
-   <p>In one patch, four green triangles close the two stars opposite the joining edge. With two nearby copies, the order of the copies changes across both zigzags. That proof requires leaving out the green triangles. The gap test shows why adding them back is difficult for this shape.</p>
-   <p>The slider shows the finite templates used in the proof. The argument applies for sufficiently small positive motion. The display does not resolve the tiny gaps within each pleat or certify a numerical cutoff. The construction is awaiting independent review.</p>
+   <p class="eyebrow">The exclusion argument</p>
+   <h2>Why one short return is enough</h2>
+   <p>In the <a id="try" href="#test">gap test</a>, follow five vertices of one zigzag. After three steps, each colored tip almost returns to its starting position. The change in squared distance from the first vertex to the fifth equals twice the dot product of those two return vectors.</p>
+   <p>Two copies cannot weave through each other. Whichever way the lower strip runs, one return is at most 1.1 times the largest gap D at a white dot. The other is small because the folds are nearly shut. Multiplying those bounds leaves too little room for the white dots to separate.</p>
+   <p>The folded view shows templates. Its slider illustrates the uncapped construction. The new exclusion concerns the completed shape and is awaiting independent review.</p>
    <a href="layers.html">Explore the limits on stacking →</a>
   </div>
  </section>

@@ -753,3 +753,27 @@ import {smaller,others} from '../explore/contact-scene.js'
  assert.equal(new Set(sites).size,30)
  assert.ok(sites.every(k=>p[k]))
 }
+import {bands,proofSites,hingeWindow} from '../explore/contact-scene.js'
+import {capacity,stackShare} from '../explore/contact-count.js'
+{
+ const {faces,p}=contactMap(false)
+ assert.equal(bands.length,10)
+ assert.equal(proofSites.size,40)
+ assert.ok([...proofSites].every(k=>p[k]))
+ assert.equal(faces.filter(([f])=>f.every(k=>proofSites.has(k))).length,50)
+ for(const side of ['L','R'])for(const i of [-4,-2,0])for(const up of [true,false]){
+  const {sites,steps,active,tip}=hingeWindow(side,i,up)
+  assert.ok(sites.every(k=>proofSites.has(k)))
+  assert.ok(smaller.includes(tip))
+  assert.equal(tip,side+(up?i:i+4))
+  assert.equal(steps[active][up?0:1],tip)
+  for(const [a,b] of steps)assert.equal(+b.slice(1)-Number(a.slice(1)),3)
+ }
+ assert.equal(capacity,671088640000000000n)
+ assert.equal(stackShare(65).upper,100)
+ assert.ok(stackShare(66).upper<94)
+ assert.equal(stackShare(70).peak,28396325051293168733n)
+ assert.equal(stackShare(80).peak,287765750118329943833943n)
+ assert.equal(stackShare(80).upper,.000234)
+ console.log('40 vertices, 50 faces, 12 hinge windows and thin-stack bounds pass.')
+}
