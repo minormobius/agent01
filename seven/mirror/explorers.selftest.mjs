@@ -1,3 +1,4 @@
+import {joined,unjoined} from '../explore/returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
 import {minimumFans} from '../explore/returns-fans.js'
 // Run on the Seven source or the release branch. Pure Node, no browser or network.
@@ -966,6 +967,19 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
   assert.equal(row.ring,j+2)
   assert.equal(row.ids.length,row.x.length)
   if(j)assert.ok(row.parents.flat().every(p=>outerExample[j-1].ids.includes(p)))
+ }
+ for(const [pattern,sizes] of [[joined,[13,9,4]],[unjoined,[13,13]]]){
+  assert.deepEqual(pattern.map(r=>r.ids.length),sizes)
+  assert.equal((13+sizes.reduce((a,b)=>a+b))/(22+26),13/16)
+  for(const [j,r] of pattern.entries()){
+   assert.equal(r.ring,2+j)
+   assert.equal(r.ids.length,r.x.length)
+   assert.equal(new Set(r.ids).size,r.ids.length)
+   if(j){
+    assert.equal(r.parents.length,r.ids.length)
+    assert.ok(r.parents.flat().every(i=>pattern[j-1].ids.includes(i)))
+   }
+  }
  }
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])

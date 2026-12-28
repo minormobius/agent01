@@ -76,7 +76,7 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #spread-index{font-variant-numeric:tabular-nums;color:var(--sea)}
 #spread-pick{width:100%;margin:0;min-height:44px;accent-color:var(--sea)}
 #spread-result{margin:0}
-#group-picks[hidden]{display:none}
+#pattern-picks[hidden],#group-picks[hidden]{display:none}
 #group-picks button{padding:4px 2px;white-space:nowrap}
 #nine .modes button{min-height:44px}
 #outer-pick{width:100%;margin:0;min-height:44px;accent-color:var(--sea)}

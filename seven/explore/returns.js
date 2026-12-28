@@ -1,3 +1,4 @@
+import {joined,unjoined} from './returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
 import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun,nineBits,nineRun,groups,spread} from './returns-scene.js'
 
@@ -274,44 +275,60 @@ for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
 el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
 
-let period=9,focusGroup=0,method='outer'
+let period=9,focusGroup=0,method='outer',shape='joined'
 function optionsForPeriod(){
  return method==='clash'?clashes:method==='minimum'?testedRuns[period]:groups[period]
 }
 const choices={3:[0],9:[0,7,3,0]}
 const picker=el('spread-pick')
 function showOuter(wheel){
- const chosen=+el('outer-pick').value
- const y=j=>51+j*40
+ const chain=shape==='chain',open=shape==='open'
+ const rows=chain?outerExample:open?unjoined:joined
+ const slider=el('outer-pick')
+ slider.max=rows.length+1
+ const chosen=+slider.value
+ selected('shape',shape)
+ const y=j=>chain?51+j*40:61+j*(open?85:68)
  const edge=(x1,y1,x2,y2)=>svg(wheel,'line',{x1,y1,x2,y2,stroke:'#85adba','stroke-width':2})
  svg(wheel,'rect',{x:8,y:y(chosen-2)-17,width:384,height:34,rx:8,fill:'#234858'})
- label(wheel,31,23,'RING','#b9d4e1',14)
- label(wheel,361,23,'SITES','#b9d4e1',14)
- svg(wheel,'line',{x1:265,y1:y(6),x2:265,y2:336,stroke:'#ffb87a','stroke-width':3,'stroke-dasharray':'4 5'})
- label(wheel,139,327,'Open beyond ring 8','#ffcf9f',17)
- for(const [j,row] of outerExample.entries()){
+ label(wheel,29,23,'RING','#b9d4e1',14)
+ label(wheel,369,23,'SITES','#b9d4e1',14)
+ if(chain)svg(wheel,'line',{x1:265,y1:y(6),x2:265,y2:336,stroke:'#ffb87a','stroke-width':3,'stroke-dasharray':'4 5'})
+ if(chain)label(wheel,139,327,'Fails at ring 4','#ffcf9f',17)
+ for(const [j,row] of rows.entries()){
   if(j)row.parents.forEach((parents,k)=>{
-   const prev=outerExample[j-1]
+   const prev=rows[j-1]
    for(const p of parents)edge(prev.x[prev.ids.indexOf(p)],y(j-1),row.x[k],y(j))
   })
   row.ids.forEach((id,k)=>{
    if(k&&id===row.ids[k-1]+1)edge(row.x[k-1],y(j),row.x[k],y(j))
   })
  }
- for(const [j,row] of outerExample.entries()){
+ for(const [j,row] of rows.entries()){
   const color=row.ring===chosen?'#ffb87a':'#55e4c1'
-  label(wheel,31,y(j)+6,row.ring,color,20)
-  label(wheel,361,y(j)+6,row.ids.length,color,20)
+  label(wheel,22,y(j)+6,row.ring,color,20)
+  label(wheel,378,y(j)+6,row.ids.length,color,20)
   row.x.forEach(cx=>svg(wheel,'circle',{cx,cy:y(j),r:8,fill:color,stroke:'#112e40','stroke-width':2}))
  }
- label(wheel,124,186,'4 / 5','#fff',39)
- label(wheel,124,213,'OFF THE SPINE','#b9d4e1',15)
- const {ids}=outerExample[chosen-2]
+ if(chain){
+  label(wheel,124,184,'23 sites','#fff',32)
+  label(wheel,124,213,'RULED OUT','#ffb2a8',16)
+  svg(wheel,'circle',{cx:265,cy:y(2),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
+ }else{
+  if(open){
+   svg(wheel,'path',{d:'M334 155 L334 185 L305 185',stroke:'#ff9286','stroke-width':2,fill:'none'})
+   label(wheel,194,191,'135 needs two neighbors','#ffb2a8',16)
+  }
+  label(wheel,200,244,open?'OPEN BOUNDARY':'JOINED REPEAT',open?'#ffb2a8':'#55e4c1',16)
+  label(wheel,200,290,'13 / 16','#fff',40)
+  label(wheel,200,319,'LOWER BOUND OFF THE SPINE','#b9d4e1',15)
+ }
+ const {ids}=rows[chosen-2]
  el('outer-index').textContent=chosen
- el('spread-note').textContent='One possible count with the outer boundary free. Slide to inspect the sites in each ring.'
+ el('spread-note').textContent=chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This pattern needs two more sites in the next block. Repeating it leaves both inactive.':'All 340,697 local checks pass with the ends joined. The 3D motion is still open.'
  const title=document.createElement('strong')
  title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
- const note=chosen<4?'Only the local counting rules have been checked here.':chosen===8?'This site needs another active neighbor outside the test.':'Only one site in this ring keeps the chain going.'
+ const note=chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':chosen===4?'All farther rings stay inactive in this test.':'Slide to follow the clusters into ring four.'
  el('spread-result').replaceChildren(title,document.createTextNode(note))
 }
 function renderSpread(){
@@ -323,7 +340,7 @@ function renderSpread(){
  const {centers,length,gaps,tips,extra,off,total}=spread(period,choices[period])
  const wheel=el('spread-ring')
  wheel.replaceChildren()
- el('outer-slider').hidden=method!=='outer'
+ el('outer-slider').hidden=el('pattern-picks').hidden=method!=='outer'
  if(method==='outer'){showOuter(wheel);return}
  function place(i,r){
   const a=2*Math.PI*i/length
@@ -419,6 +436,11 @@ function choosePeriod(n){
 for(const b of document.querySelectorAll('[data-count]'))b.onclick=()=>{
  method=b.dataset.count
  choosePeriod(period)
+}
+for(const b of document.querySelectorAll('[data-shape]'))b.onclick=()=>{
+ shape=b.dataset.shape
+ el('outer-pick').value=2
+ renderSpread()
 }
 el('outer-pick').oninput=renderSpread
 picker.oninput=()=>{choices[period][focusGroup]=+picker.value;renderSpread()}
