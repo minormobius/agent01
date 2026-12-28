@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · four corners, double winding and 47/56](four.md) · [Three with quiet flanks and 49/58](flanks.md) ·
 [Mobile explorer](https://proofs.mino.mobi/seven/explore/returns#spread) ·
 [Interval proof](wheel.cpp) · [Count](wheel.py) · [Second count](wheel_check.py) ·
 [Former 43/52 bound](turn.md)
