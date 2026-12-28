@@ -33,10 +33,10 @@ _Regenerated 2026-12-28 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-28, 100 members / 247 posts):
+**Neighborhood spark** (bisk 2026-12-28, 100 members / 270 posts):
 - Mood: Overcast ☁ (trust)
-- Distinctive words: llms, idk, ppl
-- Top post: "" — @sneptech.bsky.social
+- Distinctive words: bluesky, llms, simcluster
+- Top post: "i really want to stay out of this but i would like to say that i think "is infrasound dangerous" and "is rape bad" shoul" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
