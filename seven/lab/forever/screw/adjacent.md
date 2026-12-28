@@ -13,7 +13,7 @@ the following fractions of total weight lie **off** the flat zigzag.
 
 | Exponent | Earlier bound | New lower bound | For the full lists |
 | --- | ---: | ---: | --- |
-| 1/4 | 28.43% | **39.25%** | Assuming finite sums at each fixed scale and discount used |
+| 1/4 | 28.43% | **41.01%** | Assuming finite sums at each fixed scale and discount used |
 | 1 | 16.99% | **28.14%** | No additional growth or packing assumption |
 
 Use the [gap count argument](intervals.md) for growth and the exponent-one
@@ -39,8 +39,9 @@ ratios by α,β,γ for w,e,t, respectively. Set
 
     r = α + γ + 2β,   d = 0.182,   q = 1.158.
 
-In this note call a corner quiet when r ≤ q. This uses a larger
+We start with r ≤ q as the quiet condition. This uses a larger
 threshold and includes truncation, compared with [isolated.md](isolated.md).
+Section 4 adds a second case when the unshared tip is very slow.
 
 Work first along a convergent comparison with limiting unit
 central direction U, taking the common sign for the one-sided
@@ -221,7 +222,62 @@ now gives
 
 As in the earlier argument the open marks cover the exact flat
 event. The limiting fraction off the line is at least B/(2+B).
-The rational checks give the bounds in the table.
+This first calculation gives 39.25% at the quarter power and
+28.14% at exponent one. There is a further gain at the quarter power.
+
+## 4. A second quiet case when E barely moves
+
+Enlarge the quiet set to the union
+
+    r ≤ 1.158     or     (r ≤ 1.370 and β ≤ 0.001).
+
+The new part is closed up to the overlap with the old part.
+To prove isolation for the union, a third run of the §2 checker
+uses 2.2 in place of 0.73, C = 2.4, target T = 1.190 and the
+two normal coefficients −2.8 in place of −1.8. It proves
+
+    |x| + |y| + 2.2 |f| + 2.4 max(0, σ a·U) > 1.190,
+
+and the reflected inequality at b. At any limiting root in the
+second case the same two tip edges used for (1) give
+
+    |x| + |y| + 2.2 |f| ≤ h (α+γ) + 3.2 β
+                        ≤ h (r + 1.7 β)
+                        ≤ 0.867 (1.370 + 0.0017) < 1.190.
+
+Thus the four spine products still have the required strict sign.
+The compactness and mean-edge argument in §3 applies to any
+pair of cases. A corner in the added part already sends at least
+P(q), so we need no quantitative neighbor estimate there.
+
+**What a nonquiet root now supplies.** Extend P up to 2 by the
+same formula. By the [two-W estimate](spokes.md) the truncated
+sum α+γ is at least 0.137 on good windows, since the limiting
+constant (2√2−√3)/8 strictly exceeds 0.137 and truncation at
+one preserves the bound. If r > 1.370 then the amount sent is
+at least P(1.370). The remaining nonquiet case has r > q and
+β > 0.001. Keep β separate. The two W contributions together
+give at least P(max(0.137, q−2β)). Thus all nonquiet sources
+supply at least
+
+    D = min of P(1.370) and P(q−2b) + 2 b^s
+        over b in {0.001, (q−1)/2, (q−0.137)/2}.
+
+Indeed between these breakpoints the lower bound is concave in
+β, and beyond the last one it increases. Also D ≥ P(q) by the
+concentration argument of §3. At s = 1/4 the minimum is P(1.370),
+greater than 1.780. At s = 1 the minimum equals q.
+
+Reserve instead
+
+    B* = min of P(q) and (P(r) + 2 H(r)^s D)/(1 + 2 H(r)^s)
+         over r in J.
+
+All old quiet sources still have their four neighbors outside
+the **enlarged** quiet set. They use the same estimates as before
+with surplus D−B*. Added quiet sources need no surplus. No
+neighbor is used more than twice. This proves the off-line
+bound B*/(2+B*) and gives the table at the start.
 
 ## Replay
 
@@ -235,8 +291,14 @@ and overflow trapping enabled.
 [The shape replay](adjacent.cpp) uses outward intervals in units
 of 10⁻⁸, grid vectors at 10⁻⁵ and integer comparisons. A floating
 square-root proposal is accepted only after an integer floor test.
-The two covers have respectively 4,476 excluded and 107,700 passed
-leaves, and 430 excluded and 87,347 passed leaves. Their maximum
-binary depths are 27 and 28. [The endpoint replay](adjacent.py)
+The three covers give the following counts.
+
+| Target | Excluded leaves | Passed leaves | Maximum depth |
+| ---: | ---: | ---: | ---: |
+| 0.960 | 4,476 | 107,700 | 27 |
+| 1.005 | 430 | 87,347 | 28 |
+| 1.190 | 835 | 195,051 | 26 |
+
+[The endpoint replay](adjacent.py)
 checks the constants and uses fourth roots bounded by integer
 fourth-power tests. No optimization software is needed.

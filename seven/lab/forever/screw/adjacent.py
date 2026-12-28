@@ -28,6 +28,9 @@ def geometry():
         assert lo * root(1 - f * f, 2) + F(1, 100) * f / h_hi > d
     assert d < kink < 1 < q < n / h_hi
     assert 0 < (n - h_hi * q) / c < m < 1
+    assert 3 * lo / 4 > F(137, 1000)
+    assert F(32, 10) < F(37, 10) * F(866, 1000)
+    assert h_hi * (F(137, 100) + F(17, 10000)) < F(119, 100)
 
 
 def share(degree, target):
@@ -37,13 +40,22 @@ def share(degree, target):
     def payment(t):
         return power(t) if t <= 1 else 1 + power(t - 1)
 
+    # If beta >= 1/1000 and r >= q, the W sum has these lower bounds.
+    limit = (q - F(137, 1000)) / 2
+    corners = (F(1, 1000), (q - 1) / 2, limit)
+    assert 0 < corners[0] < corners[1] < corners[2] < 1
+    nonquiet = min(
+        payment(F(137, 100)), *(payment(q - 2 * b) + 2 * power(b) for b in corners)
+    )
+    assert nonquiet >= payment(q)
+
     def bound(t):
         y = max(m - h_hi * t, (n - h_hi * t) / c)
         z = 2 * power(y)
-        return (payment(t) + z * payment(q)) / (1 + z)
+        return (payment(t) + z * nonquiet) / (1 + z)
 
-    # The quotient increases in z because payment(q) >= payment(t).
-    B = min(map(bound, (d, kink, 1, q)))
+    # The quotient increases in z because nonquiet >= payment(t).
+    B = min(payment(q), *(bound(t) for t in (d, kink, 1, q)))
     p = B / (2 + B)
     assert p > F(target, 10000)
     print(f"s = 1/{degree}, off-line fraction above {target}/10000")
@@ -53,5 +65,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
     geometry()
-    share(4, 3925)
+    share(4, 4101)
     share(1, 2814)

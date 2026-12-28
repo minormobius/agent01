@@ -54,7 +54,7 @@ const I one = val(Q), half = val(Q / 2), quarter = val(Q / 4),
 const vec<I> a = {one, zero, zero}, b = {half, -h, zero};
 // Each trial proves F(U)>target/G for every unit U in its entire shape box.
 struct Trial {
-  L target, coefficient;
+  L target, coefficient, middle, penalty;
 };
 Trial trial;
 bool certify(array<vec<I>, 6> boxes) {
@@ -119,8 +119,8 @@ int test(I u, I v) {
   auto n = cross(w, e), m = cross(t, b);
   if (n[2].r < 0 || cross(e, t)[2].r < 0)
     return 1;
-  I penalty = val(-18 * Q / 10);
-  return certify({w, t, e * val(73 * Q / 100),
+  I penalty = val(-trial.penalty * Q / 10);
+  return certify({w, t, e * val(trial.middle * Q / 100),
                   a * val(trial.coefficient * Q / 100), n * penalty,
                   m * penalty})
              ? 2
@@ -149,7 +149,8 @@ void sweep(I x, I y, int d) {
   }
 }
 int main() {
-  for (Trial p : {Trial{96000, 100}, Trial{100500, 140}}) {
+  for (Trial p : {Trial{96000, 100, 73, 18}, Trial{100500, 140, 73, 18},
+                  Trial{119000, 240, 220, 28}}) {
     trial = p;
     fill_n(stats, 3, 0);
     depth = 0;
