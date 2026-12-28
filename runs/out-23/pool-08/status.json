@@ -1,0 +1,33 @@
+{
+ "group": "pool-08",
+ "status": [
+  {
+   "cmd": "python seven/lab/corner_fine.py 0.25 0.001 7 8 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19041
+  },
+  {
+   "cmd": "python seven/lab/corner_fine.py 0.25 0.001 7 20 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19036
+  },
+  {
+   "cmd": "python seven/lab/corner_fine.py 0.25 0.001 7 32 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19051
+  },
+  {
+   "cmd": "python seven/lab/corner_fine.py 0.25 0.001 7 44 48 315 seven/lab/sheets/corner_box.rule corner12 2",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19047
+  }
+ ]
+}
