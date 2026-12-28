@@ -192,6 +192,11 @@ For the nine-step exclusion this already suffices. An inactive
 W₂ excludes an all-active second ring on its side. Yet its
 active neighbor E₄ must have an active child by [ends §3](ends.md#3-two-applications).
 There is no condition on more distant first-rim indices.
+The same argument also excludes the earlier [three-step
+word](placement.md) with E = 011 and W = 101. There E₁ is active
+beside a quiet W₁. This conclusion concerns the activity bits.
+The geometric three-step return of the limiting positions is
+unchanged.
 
 For completeness take a path where ring two is quiet. An active
 E cannot border a quiet W by the same test. An isolated active

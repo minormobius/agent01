@@ -182,7 +182,8 @@ Read leftward to 4,3,2 and rightward to 6,7,8. The private
 children at 4,3 and 6,7 are pins. P has three quiet children.
 Thus all 52 recorded occurrences fail. This last application
 can be checked from the listed supports without trusting their
-minimality or the SAT enumeration.
+minimality or the SAT enumeration. Run `python3 -BS eleven.py`
+for that check.
 
 From this directory run the earlier [two-pin replay](twopins.md)
 for the sign and z restriction, then
@@ -198,3 +199,11 @@ depth 10. The second rejects 151,276 boxes by the parent edge,
 924 by the face sign and 285,116 by strict crossing, maximum
 depth 28. There are no unresolved boxes. The final test uses
 437,316 boxes in total.
+
+
+For an optional [symbolic verification](eleven_algebra.py) of §2
+run `python3 -B eleven_algebra.py` with SymPy. This substitutes
+the explicit edge vectors in the original recurrence and reduces
+the numerators by the three radical identities. The interval
+checker itself requires only a C++17 compiler supporting signed
+128-bit integers.
