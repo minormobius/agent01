@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · two sites beyond four tips and 2/3 off the spine](ends.md) ·
 [Geometry replay](rim_stop.cpp) · [Counting replay](five.py) ·
 [Original nine-step word](forced.md#a-nine-step-obstruction-to-improving-this-count-alone) ·
 [Interactive runs](https://proofs.mino.mobi/seven/explore/returns#binary)

@@ -2,7 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
-[Stronger binary count · at least 5/8 off the spine](five.md) ·
+[Stronger binary count · at least 2/3 off the spine](ends.md) ·
 [Ordered lists and cuts](cuts.md) · [Unbounded counts](intervals.md) ·
 [Paper 6](https://proofs.mino.mobi/seven/papers/p6/paper) ·
 [Signed flow](credit.md) · [Finite checks](scales.py)

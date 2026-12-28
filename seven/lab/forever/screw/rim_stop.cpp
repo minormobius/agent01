@@ -1,4 +1,4 @@
-// Integer certificate for forced.md and five.md. Use C++17 with signed
+// Integer certificate for forced.md, five.md and ends.md. Use C++17 with signed
 // overflow checks.
 #ifdef NDEBUG
 #error This proof requires assertions.
@@ -29,6 +29,9 @@ I inv(I a) {
 }
 L down(L n) {
   L p = sqrt((double)n * Q);
+  // Repair a guess rounded up at a near-square before checking it.
+  if (p * p > n * Q)
+    --p;
   assert(p * p <= n * Q && (p + 1) * (p + 1) > n * Q);
   return p;
 }
@@ -83,7 +86,7 @@ I band(L t) { return {-t, t}; }
 // Unit r with b.r=1/2 and v.r=-1/2+e, |e|<=cap/Q.
 // Keep both signs, including a possible repeated root.
 bool ray(V b, V v, I z, int sign, V &r, L cap) {
-  assert(z.l >= -488 * Q / 1000 && z.r <= Q / 2 + cap);
+  assert(z.l >= -9 * Q / 10 && z.r <= Q / 2 + cap);
   I e = band(cap), scale = inv(one + z);
   I t = half - z;
   V center = (b - v) * half;
@@ -151,6 +154,75 @@ bool end_possible(V A, V B, V C, V K, V pa, V pc, V R, I z, bool reverse,
     return true;
   }
   return false;
+}
+
+// At C, check successive oriented faces starting at the ray to Y.
+// The link closes across one or two more inactive children.
+template <size_t N> bool faces(V m, const V (&link)[N]) {
+  for (size_t i = 1; i < N; i++)
+    if (dot(m, cross(link[i - 1], link[i])).r < 0)
+      return false;
+  return true;
+}
+
+// Modes -9 and -8 test the last two cases in ends.md.
+// The letter d is J-L. The four tips are A=W[2], B=E[2], C=W[1], L=E[1].
+int last_child(int mode, V B, V C, V last, V a, V l, V d, I z) {
+  V f = C - last;
+  if (mode == -9) {
+    // The only active child is the last one, on LJ.
+    I j = dot(a, l);
+    j.r = min(j.r, -Q / 4);
+    if (j.l > j.r)
+      return 7;
+    if (j.l <= -9 * Q / 10)
+      return 0; // subdivide rather than invert close to zero
+    for (int sign : {-1, 1}) {
+      V H;
+      if (!ray(l, a, j, sign, H, 0))
+        continue;
+      V link[] = {a, B - C, P[2] - C, P[1] - C, l, H};
+      if (!faces(cross(H, a), link))
+        continue;
+      V u = H - l;
+      if (!unit(u))
+        continue;
+      V n = cross(u, d);
+      V seq[] = {u, f, P[1] - last, d};
+      if (faces(n, seq) || faces(n * val(-Q), seq))
+        return 0;
+    }
+    return 8;
+  }
+  // Isolated child Z on CL, with lateral neighbors G and T inactive.
+  assert(mode == -8);
+  z.r = min(z.r, Q / 2);
+  if (z.l > z.r)
+    return 7;
+  for (int sign : {-1, 1}) {
+    V u;
+    if (!ray(f, d, z, sign, u, 0))
+      continue;
+    V H = u - f, t = (u + d) * val(-Q);
+    if (!unit(H) || !unit(t))
+      continue;
+    I j = dot(H, a);
+    j.l = max(j.l, -Q / 2);
+    j.r = min(j.r, Q / 4);
+    if (j.l > j.r)
+      continue;
+    for (int k : {-1, 1}) {
+      V g;
+      if (!ray(H, a * val(-Q), -j, k, g, 0))
+        continue;
+      if (!holds(dot(t, g), z - half))
+        continue;
+      V link[] = {a, B - C, P[2] - C, P[1] - C, l, H, g};
+      if (faces(cross(g, a), link))
+        return 0;
+    }
+  }
+  return 8;
 }
 
 // Tests -7, -6 and -5 allow nonzero speeds as in five.md.
@@ -233,6 +305,8 @@ int test(array<I, 3> input) {
   V a = x - r;
   if (!unit(a))
     return 6;
+  if (rot == -8 || rot == -9)
+    return last_child(rot, E[2], W[1], E[1], a, l, d, angles[1]);
   if (rot == -2) {
     // With inactive tips on both ends we need a = -l.
     for (auto t : a + l)
@@ -302,7 +376,7 @@ void sweep(array<I, 3> a, int n) {
   sweep(a, n + 1);
 }
 void run(int start, int step) {
-  eps = start <= -6 ? Q / 40 : start == -5 ? Q / 100 : 0;
+  eps = (start == -6 || start == -7) ? Q / 40 : start == -5 ? Q / 100 : 0;
   assert(eps * eps % Q == 0 && (21 * eps) % 10 == 0);
   rot = start;
   delta = step;
@@ -329,4 +403,6 @@ int main() {
   run(-5, 0);
   run(-6, 0);
   run(-7, 0);
+  run(-8, 0);
+  run(-9, 0);
 }
