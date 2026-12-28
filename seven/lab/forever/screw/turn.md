@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · all seven cases fail and the nine-step bound reaches 46/55](wheel.md) ·
 [Mobile explorer](https://proofs.mino.mobi/seven/explore/returns#spread) ·
 [Geometry](rim_stop.cpp) · [Count](turn.py) · [Second count](turn_check.py) ·
 [Previous 13/16 estimate](odd.md)
