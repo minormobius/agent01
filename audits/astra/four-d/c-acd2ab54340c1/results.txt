@@ -1,0 +1,11 @@
+=== spokes ===
+Area identity, maximum > 0.07945, sum > 0.13704.
+Quarter power, two half shares > 0.3042. Off-line fraction > 23.32%.
+=== isolated ===
+Five vertices, determinant squared >= 65/144, at most two senders.
+Quarter power, conditional off-line fraction > 28.43%.
+=== constants ===
+D, m lower in 1e-12 units 137047039647 79459311298
+polygon determinant minimum 65/144 uniform sign slack > 5188 ppm
+single, isolated off-line lower ppm 233258 284316
+single, isolated off-line lower ppm 64129 169943

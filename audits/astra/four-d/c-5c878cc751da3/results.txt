@@ -1,0 +1,10 @@
+=== intervals ===
+Face lower coefficient >= 89999980000001/9999999000000000000 edge upper coefficient <= 737/4999999500
+Full lists, exponent one, off-line fraction > 16.99%.
+Accepted 72287 outside 1565 depth 14 lower bound 689713 / 68719476736
+=== integration ===
+depth 1 largest ratio 2 overlap 2/3 checks pass
+depth 4 largest ratio 16 overlap 14/27 checks pass
+depth 8 largest ratio 256 overlap 758/2187 checks pass
+depth 12 largest ratio 4096 overlap 178/729 checks pass
+net separation above 8.85e-6 with stated 1e-5 margin

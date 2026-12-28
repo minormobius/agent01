@@ -1,0 +1,11 @@
+=== scales ===
+19652 two-slope comparisons
+729 marked weight arrays, smaller-endpoint and full transfers
+binary band, 5/11 by isolation, 1/2 by pairing
+=== count ===
+period 5 admissible 7982 count equalities with sparse sites 10
+period 6 admissible 51524 count equalities with sparse sites 24
+n 4 rare-event multiplier 16 finite weighted product 1
+n 16 rare-event multiplier 65536 finite weighted product 1
+n 128 rare-event multiplier 340282366920938463463374607431768211456 finite weighted product 1
+binary band check passed

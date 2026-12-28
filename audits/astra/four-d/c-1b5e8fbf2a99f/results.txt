@@ -1,0 +1,72 @@
+=== credit ===
+E g<=1 22 leaves, depth 10
+W g<=1 5396 leaves, depth 27
+W g>=1 17 leaves, depth 9
+=== rim_flow ===
+rim 2 period 5 side current bounded by 881967 millionths
+rim 3 period 13 side current bounded by 928572 millionths
+rim 4 period 34 side current bounded by 971429 millionths
+rim 5 period 89 side current bounded by 988889 millionths
+rim 6 period 233 side current bounded by 995727 millionths
+rim 7 period 610 side current bounded by 998364 millionths
+rim 8 period 1597 side current bounded by 999375 millionths
+rim 9 period 4181 side current bounded by 999761 millionths
+rim 10 period 10946 side current bounded by 999909 millionths
+rim 11 period 28657 side current bounded by 999966 millionths
+=== credit_caps ===
+W joint scores in millionths: [11324548, 12386604, 12372113]
+  tip 3 lower, raw, saturated, upper: [102069, 111911, 202821, 212663]
+W all powers lower, millionths [12121250, 12386604, 13078056]
+W minimum combined rows, millionths [12170895, 12459945, 13147132]
+A joint scores in millionths: [11728243, 12274524, 12372120]
+  tip 3 lower, raw, saturated, upper: [680741, 680741, 810312, 810312]
+  tip 4 lower, raw, saturated, upper: [109103, 109103, 316963, 316963]
+  tip 5 lower, raw, saturated, upper: [809310, 809310, 975095, 975095]
+A all powers lower, millionths [12482195, 12274524, 12372120]
+A minimum combined rows, millionths [12596538, 12433323, 12547607]
+E joint scores in millionths: [11336384, 5281609, 10083198]
+  tip 7 lower, raw, saturated, upper: [899548, 899548, 1608281, 1608281]
+E all powers lower, millionths [11374054, 5722150, 10109940]
+E minimum combined rows, millionths [11528756, 5821233, 10261059]
+X joint scores in millionths: [3498097, 8508237, 6363192]
+  tip 6 lower, raw, saturated, upper: [128893, 259445, 184697, 315250]
+X all powers lower, millionths [3300579, 8906623, 6075749]
+X minimum combined rows, millionths [3884733, 8953186, 6444175]
+limit in millionths, conservative, uncapped, saturated, upper
+0 [-245782, -215179, -226967, -196365]
+3 [8388965, 8388965, 8388965, 8388965]
+5 [1410658, 1441032, 1417393, 1447767]
+6 [7866205, 7866205, 7894338, 7894338]
+combined 436167
+finite in millionths, conservative, uncapped, saturated, upper
+0 [-245815, -215182, -227000, -196368]
+3 [8388987, 8388987, 8388987, 8388987]
+5 [1410661, 1441032, 1417395, 1447767]
+6 [7866272, 7866272, 7894406, 7894406]
+combined 437324
+S, uncapped spine and total 917939 1615761
+S all powers lower, millionths [1601077, 6402786, 7912788]
+S minimum combined rows, millionths [1615761, 6830319, 8017257]
+=== extended ===
+wide E g<=1 44 leaves, depth 14
+wide W g<=1 1805 leaves, depth 21
+wide W g>=1 14 leaves, depth 8
+tiny E g<=1 22 leaves, depth 10
+tiny W g<=1 7841 leaves, depth 27
+tiny W g>=1 17 leaves, depth 9
+=== boxes ===
+tiny
+E g<=1 leaves 754 depth 8
+W g<=1 leaves 13549 depth 14
+W g>=1 leaves 25 depth 5
+spine margin in millionths >= 1027
+wide
+E g<=1 leaves 130 depth 8
+W g<=1 leaves 3097 depth 11
+W g>=1 leaves 19 depth 4
+spine margin in millionths >= 1560
+=== continuation ===
+S epsilon 1e-16, revised minimum times 1e9 (1615761052, 1615761053)
+S epsilon 1e-20, revised minimum times 1e9 (1614796116, 1614796117)
+S epsilon 1e-24, revised minimum times 1e9 (1614699623, 1614699624)
+S epsilon 1e-32, revised minimum times 1e9 (1614689009, 1614689010)

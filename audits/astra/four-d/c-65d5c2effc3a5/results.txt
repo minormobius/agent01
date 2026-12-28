@@ -1,0 +1,16 @@
+=== shapes ===
+target 96000/100000, 112175 splits, 4476 excluded, 107700 passed, max depth 27
+target 100500/100000, 87776 splits, 430 excluded, 87347 passed, max depth 28
+target 119000/100000, 195885 splits, 835 excluded, 195051 passed, max depth 26
+=== adjacent ===
+s = 1/4, off-line fraction above 4101/10000
+s = 1/1, off-line fraction above 2814/10000
+=== area ===
+T=9600/10000 outside=4276 proved=49935 depth=13 area=1
+T=10050/10000 outside=337 proved=40326 depth=13 area=1
+T=11900/10000 outside=218 proved=75305 depth=12 area=1
+=== reserve ===
+power 1/4 nonquiet lower ppm 1630469 off-line lower ppm 392581
+power 1/4 nonquiet lower ppm 1779920 off-line lower ppm 410101
+power 1/1 nonquiet lower ppm 1158000 off-line lower ppm 281415
+power 1/1 nonquiet lower ppm 1158000 off-line lower ppm 281415

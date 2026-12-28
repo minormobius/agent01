@@ -1,0 +1,42 @@
+=== flat ===
+s 0.25 turns 2 motions 216 max difference 9.33e-15 sample min 2.666540
+s 0.25 turns 4 motions 216 max difference 9.77e-15 sample min 2.679052
+s 1.0 turns 2 motions 216 max difference 1.02e-14 sample min 2.377399
+s 1.0 turns 4 motions 216 max difference 1.02e-14 sample min 2.381618
+=== thin ===
+W 88.34 (least triangle 0.135)  343.84 (least triangle 0.137)  2775.47 (least triangle 0.133)  45143.14 (least triangle 0.128)  2977368.85 (least triangle 0.120)
+A 55.37 (least triangle 0.055)  177.73 (least triangle 0.142)  1024.65 (least triangle 0.143)  10704.78 (least triangle 0.145)  366581.86 (least triangle 0.146)
+E 4.57 (least triangle 0.061)  6.07 (least triangle 0.081)  8.70 (least triangle 0.105)  14.59 (least triangle 0.128)  34.09 (least triangle 0.114)
+X 2.87 (least triangle 0.070)  3.07 (least triangle 0.109)  3.50 (least triangle 0.134)  4.22 (least triangle 0.141)  5.72 (least triangle 0.117)
+X 4.67 (least triangle 0.077)  5.82 (least triangle 0.105)  8.43 (least triangle 0.116)  13.96 (least triangle 0.128)  30.22 (least triangle 0.139)
+limit in millionths, conservative, uncapped, saturated, upper
+0 [-245782, -215179, -226967, -196365]
+3 [8388965, 8388965, 8388965, 8388965]
+5 [1410658, 1441032, 1417393, 1447767]
+6 [7866205, 7866205, 7894338, 7894338]
+combined 436167
+finite in millionths, conservative, uncapped, saturated, upper
+0 [-245815, -215182, -227000, -196368]
+3 [8388987, 8388987, 8388987, 8388987]
+5 [1410661, 1441032, 1417395, 1447767]
+6 [7866272, 7866272, 7894406, 7894406]
+combined 437324
+S (two tips still) 3.56 (least triangle 0.088)  4.00 (least triangle 0.105)  5.03 (least triangle 0.135)  6.88 (least triangle 0.142)  11.15 (least triangle 0.121)
+=== stars_check ===
+s 0.25: 699 poses, 4 random choices of 1146 numbers: largest gap 2.4e-12, sizes of the true totals 15.51 to 19.75
+=== sweep25 ===
+s 0.25 rule 2: sheets 18, least at the start 2.687, errors: turns 7e-15, folds 4e-16, K 6e-16
+s 0.25 near 2 gens 345: least 2.265 = triangles 4.365 - pleat owes 2.100 | speeds [0.91 0.68 0.81 0.72 0.81 0.62]
+=== sweep1 ===
+s 1 rule 0: sheets 18, least at the start 2.383, errors: turns 7e-15, folds 4e-16, K 6e-16
+s 1 near 2 gens 353: least 1.444 = triangles 3.544 - pleat owes 2.100 | speeds [0.63 0.87 0.71 0.63 0.87 0.7 ]
+=== slow25 ===
+faces .25 at eps (1e-06, 1e-05, 0.0001, 0.001, 0.01, 0.03, 0.1, 0.3, 1, 3) : [1000.       3.561    3.57     3.593    3.625    3.649    3.705    3.838
+    4.073    4.254]
+faces .25 least from there 2.3781 | speeds of pleat, W, E, first turn [0.382  0.5944 0.7187 0.     1.     0.3338 0.     0.6214 0.8104] second [0.382  0.5944 0.7187 0.     0.9058 0.3338 0.     0.5725 0.8285]
+=== certified265 ===
+s 0.265 rule 1: sheets 18, least at the start 2.678, errors: turns 7e-15, folds 4e-16, K 4e-16
+s 0.265 near 2 gens 350: least 2.262 = triangles 4.356 - pleat owes 2.094 | speeds [0.94 0.84 0.93 0.92 0.97 0.92]
+=== certified1 ===
+s 1 rule 1: sheets 18, least at the start 2.374, errors: turns 7e-15, folds 4e-16, K 4e-16
+s 1 near 2 gens 360: least 1.433 = triangles 3.534 - pleat owes 2.101 | speeds [0.69 0.89 0.6  0.71 0.89 0.62]
