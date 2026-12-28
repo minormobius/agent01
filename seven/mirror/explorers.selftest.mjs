@@ -1,4 +1,4 @@
-import {candidates} from '../explore/returns-turn.js'
+import {candidates,comparePlacements} from '../explore/returns-pairs.js'
 import {joined,unjoined} from '../explore/returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
 import {minimumFans} from '../explore/returns-fans.js'
@@ -999,6 +999,27 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
   }
  }
  console.log('Thirteen 30-site blocks, 43/52 and all displayed parent references pass.')
+ const pairs=[0,0,0,0,0]
+ for(const [a,rows] of Object.entries(candidates))for(const [b,others] of Object.entries(candidates)){
+  const {ring,sites,note}=comparePlacements(a,b)
+  assert.deepEqual(comparePlacements(a,b),comparePlacements(b,a))
+  assert.ok(note.length)
+  if(a===b)continue
+  const [s,t]=[rows[ring-2].ids,others[ring-2].ids]
+  if(ring===2)assert.ok([44,49].some(i=>s.includes(i)!==t.includes(i)))
+  if(ring===3){
+   const j=sites[0]===114?44:49
+   assert.ok(rows[0].ids.includes(j)&&others[0].ids.includes(j))
+   assert.deepEqual([s,t].map(u=>sites.filter(i=>u.includes(i)).length),[3,3])
+  }
+  if(ring===4){
+   assert.ok(s.includes(sites[3])&&t.includes(sites[3]))
+   assert.ok(s.includes(sites[2])!==t.includes(sites[2]))
+  }
+  if(a<b)pairs[ring]++
+ }
+ assert.deepEqual(pairs.slice(2),[60,8,10])
+ console.log('All 78 placement conflicts and 13 self-comparisons pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])
