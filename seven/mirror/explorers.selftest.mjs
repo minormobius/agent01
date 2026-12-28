@@ -926,8 +926,13 @@ import {rearrange,offLineShare} from '../explore/returns-scene.js'
 }
 
 import {sheets as tipSheets,faces as tipFaces} from '../explore/tip-data.js'
-import {balances as tipBalances,patch as tipPatch} from '../explore/tip-scene.js'
+import {balances as tipBalances,patch as tipPatch,pairedStar} from '../explore/tip-scene.js'
 {
+ const star=pairedStar()
+ assert.equal(star.points.length,8)
+ assert.equal(star.faces.length,7)
+ assert.equal(star.colors.filter(c=>c[0]!==122).length,3)
+ for(const f of star.faces)for(let j=0;j<3;j++)assert.ok(Math.abs(norm(difference(star.points[f[j]],star.points[f[(j+1)%3]]))-1)<1e-11)
  assert.equal(tipFaces.length,31)
  assert.deepEqual(Object.keys(tipSheets),['W','A','E','X','S'])
  for(const [name,sheet] of Object.entries(tipSheets)){
@@ -936,7 +941,7 @@ import {balances as tipBalances,patch as tipPatch} from '../explore/tip-scene.js
   for(const f of tipFaces)for(let j=0;j<3;j++)assert.ok(Math.abs(norm(difference(sheet.points[f[j]],sheet.points[f[(j+1)%3]]))-1)<1e-11)
   for(let j=3;j<9;j++)assert.equal(tipPatch(name,j).colors.filter(c=>c[0]===255).length,7)
   for(let j=0;j<=100;j++){
-   const {rows,payments,total,pooled,revised,relativeE,credit}=tipBalances(name,j)
+   const {rows,payments,total,pooled,revised,relativeE,credit,pairScores}=tipBalances(name,j)
    const rho=(3-Math.sqrt(5))/2
    const cap=Math.max(...sheet.speeds)**(1-j/100)*Math.min(...sheet.speeds)**(j/100)
    const weight=i=>Math.min(cap,sheet.speeds[i])**.25
@@ -946,6 +951,11 @@ import {balances as tipBalances,patch as tipPatch} from '../explore/tip-scene.js
    assert.ok(credit>=-1e-12&&Math.min(...sheet.flowMin)>1.615761&&pooled>=sheet.flowMin[0]-1e-9)
    if(name==='S'){
     assert.equal(relativeE<=1/42,j<=61)
+    assert.ok(pairScores[0]>3.3&&pairScores[1]>3.3&&pairScores[2]>-2.39)
+    const inbound=sheet.terms[6].find(([k])=>k===0)[1]
+    assert.ok(Math.abs(pairScores.reduce((a,b)=>a+b,0)+inbound+Math.sqrt(5)-7-rows[6])<1e-10)
+    assert.ok(revised+payments[2]>Math.max(.0001,.022*relativeE))
+    assert.deepEqual(sheet.terms[6].filter(([k])=>k!==0&&sheet.speeds[k]>sheet.speeds[6]*256**4).map(([k])=>k).sort((a,b)=>a-b),[5,9,12,18,21])
     if(!j)assert.ok(Math.abs(pooled-sheet.flowMin[0])<1e-10&&revised>.917939)
     if(j===100)assert.ok(revised<0&&pooled>12&&credit===0)
    }
