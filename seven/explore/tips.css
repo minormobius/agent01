@@ -18,3 +18,10 @@
 #owed{color:#974312}
 @media(max-width:575px){.bar .modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.bar .modes button{grid-column:span 2}.bar .modes button:nth-child(n+4){grid-column:span 3}}
 @media(max-width:365px){.payments{grid-template-columns:1fr 1fr;gap:8px}}
+.flow{margin-top:12px;background:#edf7f4;border-radius:9px;padding:12px}
+.flow .payments{grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:5px}
+.flow .payments span{font-size:.77rem;color:#345560}
+.flow .payments b{font-size:.92rem;font-variant-numeric:tabular-nums}
+.flow .negative{color:#974312}
+.flow .guide{font-size:.82rem;color:#345560}
+.combined strong{white-space:nowrap}

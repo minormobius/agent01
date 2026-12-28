@@ -936,7 +936,19 @@ import {balances as tipBalances,patch as tipPatch} from '../explore/tip-scene.js
   for(const f of tipFaces)for(let j=0;j<3;j++)assert.ok(Math.abs(norm(difference(sheet.points[f[j]],sheet.points[f[(j+1)%3]]))-1)<1e-11)
   for(let j=3;j<9;j++)assert.equal(tipPatch(name,j).colors.filter(c=>c[0]===255).length,7)
   for(let j=0;j<=100;j++){
-   const {rows,payments,total}=tipBalances(name,j)
+   const {rows,payments,total,pooled,revised,relativeE,credit}=tipBalances(name,j)
+   const rho=(3-Math.sqrt(5))/2
+   const cap=Math.max(...sheet.speeds)**(1-j/100)*Math.min(...sheet.speeds)**(j/100)
+   const weight=i=>Math.min(cap,sheet.speeds[i])**.25
+   const z=(i,k)=>Math.min(1,weight(k)/weight(i))
+   const direct=sheet.terms[0].reduce((a,[k,v])=>k<3?a:a+z(0,k)*(v+(k===6?-2*rho:rho*(1-z(k,6)))),0)
+   assert.ok(Math.abs(direct-revised)<1e-10&&Math.abs(direct+payments.reduce((a,b)=>a+b,0)-pooled)<1e-10)
+   assert.ok(credit>=-1e-12&&Math.min(...sheet.flowMin)>1.615761&&pooled>=sheet.flowMin[0]-1e-9)
+   if(name==='S'){
+    assert.equal(relativeE<=1/42,j<=61)
+    if(!j)assert.ok(Math.abs(pooled-sheet.flowMin[0])<1e-10&&revised>.917939)
+    if(j===100)assert.ok(revised<0&&pooled>12&&credit===0)
+   }
    assert.ok(total>=sheet.joint[0]-1e-9)
    if(name==='S'){
     assert.ok(sheet.joint[0]<.4374&&rows[0]<-.196)
