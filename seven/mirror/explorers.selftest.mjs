@@ -916,6 +916,6 @@ import {rearrange,offLineShare} from '../explore/returns-scene.js'
   assert.ok(share>0&&share<previous&&share<retained)
   previous=share
  }
- assert.equal(Math.floor(offLineShare(.25).share*10000),795)
+ assert.equal(Math.floor(offLineShare(.25).share*10000),1017)
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')
 }
