@@ -2,6 +2,11 @@
 
 28 December 2026 · Proof draft for independent review
 
+**Follow-up.** [Two pinned fans](eleven.md) exclude all 22 J and L
+cases. [Propagation and binary reversal](outward.md) exclude this
+nine-step word almost surely in the selected D = 0 law. The counts
+below record earlier necessary tests.
+
 [Replay](splitarc.py) · [Two pins](twopins.md) ·
 [Interactive cases](https://proofs.mino.mobi/seven/explore/returns#spread)
 
@@ -156,7 +161,7 @@ of the remaining parents. Leave the different inward activities
 unconstrained. If this relaxed patch has no motion obeying the
 mean-edge and face rules, all 22 sets fail. Matching link words
 alone do not identify the shapes of patches on different rings.
-Feasibility of this local problem is open.
+The [two-fan proof](eleven.md) now excludes embedded limits using just the middle seven sites.
 
 ## Replay
 

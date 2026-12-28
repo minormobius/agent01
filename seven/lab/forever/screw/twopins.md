@@ -2,6 +2,11 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+**Follow-up.** [Two pinned fans](eleven.md) exclude all 22 J and L
+cases. [Propagation and binary reversal](outward.md) exclude this
+nine-step word almost surely in the selected D = 0 law. The counts
+below record earlier necessary tests.
+
 [Local interval replay](twopins.cpp) · [Counting replay](twopins.py) ·
 [Viewer](https://proofs.mino.mobi/seven/explore/returns#spread) ·
 [Previous single-flank test](oneflank.md)

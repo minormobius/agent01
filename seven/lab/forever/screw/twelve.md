@@ -2,6 +2,11 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+**Follow-up.** [Two pinned fans](eleven.md) exclude all 22 J and L
+cases. [Propagation and binary reversal](outward.md) exclude this
+nine-step word almost surely in the selected D = 0 law. The counts
+below record earlier necessary tests.
+
 [One quiet flank](oneflank.md) · [Replay](twelve.py) ·
 [Open patterns O01–O07](https://proofs.mino.mobi/seven/explore/returns#spread) ·
 [Independent review of the previous 49/58 bound](https://github.com/minormobius/agent01/blob/c0570c4272d7f1019075d1833c9273e5c063a4ba/audits/astra/four-d/c-268e4d1c4c349/README.md)
