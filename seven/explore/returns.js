@@ -1,5 +1,5 @@
 import {doubleTurn} from './returns-four.js'
-import {repeats,conflicts,tails,blocked,triples,expansions} from './returns-wheel.js'
+import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from './returns-wheel.js'
 import {candidates,comparePlacements} from './returns-pairs.js'
 import {joined,unjoined} from './returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
@@ -325,7 +325,12 @@ compareBlocks()
 const casePick=el('candidate-case')
 const grownPick=el('grown-case')
 const origins={G57:['S02','S07'],G59:['S03','S05']}
-let source=0
+let source=0,span=0
+const shared=[0,2,5,8,10]
+for(const b of document.querySelectorAll('[data-span]'))b.onclick=()=>{
+ span=+b.dataset.span
+ renderSpread()
+}
 for(const b of document.querySelectorAll('[data-source]'))b.onclick=()=>{
  source=+b.dataset.source
  renderSpread()
@@ -337,7 +342,7 @@ for(const [key,rings] of Object.entries(triples)){
 }
 triplePick.onchange=renderSpread
 const tailPick=el('tail-case')
-for(const [key,rings] of Object.entries(tails)){
+for(const [key,rings] of Object.entries(tails).sort(([a],[b])=>Number(b.startsWith('O'))-Number(a.startsWith('O')))){
  tailPick.add(new Option(key+' · '+rings.map(r=>r.ids.length).join('/'),key))
 }
 tailPick.onchange=renderSpread
@@ -361,16 +366,21 @@ function showOuter(wheel){
  const grown=shape==='grown',triple=shape==='triple',tail=shape==='tail',front=grown||triple||tail||shape==='front',current=shape==='current'
  const key=grown?grownPick.value:triple?triplePick.value:tail?tailPick.value:front?repeatPick.value:casePick.value,edgeCase=current&&key==='F'
  const rows=grown?expansions[key]:triple?triples[key]:tail?tails[key]:front?repeats[key]:current?candidates[key]:chain?outerExample:open?unjoined:joined
- const origin=grown&&source?origins[key][source-1]:null
+ const shallow=grown&&key.startsWith('H53')
+ const origin=grown&&!shallow&&source?origins[key][source-1]:null
+ const focused=k=>(!source||Math.floor(k/11)===source-1)&&(!span||(k%11>=shared[span-1]&&k%11<=shared[span]))
+ const parents=shallow?new Set(rows[1].parents.filter((p,k)=>focused(k)).flat()):null
+ el('gap-picks').hidden=!shallow
  if(grown){
   selected('source',String(source))
-  for(const b of document.querySelectorAll('[data-source]'))if(+b.dataset.source)b.textContent=origins[key][+b.dataset.source-1]
+  for(const b of document.querySelectorAll('[data-source]'))b.textContent=(shallow?['Both runs','Left run','Right run']:['Conflicts',...origins[key]])[+b.dataset.source]
+  selected('span',String(span))
  }
  const slider=el('outer-pick')
  slider.max=rows.length+1
  const chosen=+slider.value
  selected('shape',shape)
- const y=j=>tail?43+j*29:grown?48+j*41:front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
+ const y=j=>shallow?53+j*66:tail?43+j*29:grown?48+j*41:front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
  const edge=(x1,y1,x2,y2)=>svg(wheel,'line',{x1,y1,x2,y2,stroke:'#85adba','stroke-width':2})
  svg(wheel,'rect',{x:8,y:y(chosen-2)-(tail?13:17),width:384,height:tail?26:34,rx:8,fill:'#234858'})
  label(wheel,29,23,'RING','#b9d4e1',14)
@@ -391,18 +401,45 @@ function showOuter(wheel){
   label(wheel,22,y(j)+6,row.ring,color,20)
   label(wheel,378,y(j)+6,row.ids.length,color,20)
   row.x.forEach((cx,k)=>{
-   const hit=grown?(origin&&triples[origin][j]?.ids.includes(row.ids[k])?0:-1):(front||current)?(front?blocked:conflicts)[key].findIndex(([r,i])=>r===row.ring&&i===row.ids[k]):-1
-   svg(wheel,'circle',{cx,cy:y(j),r:front?7:7.5,'data-ring':row.ring,'data-site':row.ids[k],fill:hit<0?color:hit===0||(triple&&hit===4)?'#fff':'#ff9585',stroke:'#112e40','stroke-width':2})
+   const id=row.ids[k]
+   let fill=color
+   if(shallow){
+    if(j===0?!parents.has(id)&&(source||span):!focused(k))fill='#547789'
+    else if(j&&row.parents[k].length===2)fill='#fff'
+   }else if(origin){
+    if(triples[origin][j]?.ids.includes(id))fill='#fff'
+   }else if(front||current){
+    const group=grown?grownConflicts:(front?blocked:conflicts)[key]
+    const hit=group.findIndex(([r,i])=>r===row.ring&&i===id)
+    if(hit>=0)fill=hit===0||((triple||grown)&&hit===4)?'#fff':'#ff9585'
+   }
+   svg(wheel,'circle',{cx,cy:y(j),r:shallow?(j?6.5:5):front?7:7.5,'data-ring':row.ring,'data-site':id,fill,stroke:'#112e40','stroke-width':shallow?1.4:2})
   })
  }
  if(chain){
   label(wheel,124,184,'23 sites','#fff',32)
   label(wheel,124,213,'RULED OUT','#ffb2a8',16)
   svg(wheel,'circle',{cx:265,cy:y(2),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
+ }else if(shallow){
+  for(const start of [0,11]){
+   for(const [k,offset] of shared.entries()){
+    const x=rows[1].x[start+offset]
+    const lit=focused(start+offset)
+    svg(wheel,'line',{x1:x,y1:133,x2:x,y2:142,stroke:lit?'#fff':'#547789','stroke-width':1.6})
+    if(!k)continue
+    const prev=rows[1].x[start+shared[k-1]]
+    const active=lit&&focused(start+shared[k-1])
+    label(wheel,(x+prev)/2,154,offset-shared[k-1],active?'#ffcf9f':'#7192a3',17)
+   }
+  }
+  label(wheel,200,190,'STEPS BETWEEN SHARED CHILDREN','#b9d4e1',14)
+  label(wheel,200,238,span?'Gap '+span+'  ·  '+(shared[span]-shared[span-1])+' steps':source?'11 sites in this run':'Two runs of eleven','#fff',28)
+  label(wheel,200,276,key+'   /   31 + 22 ACTIVE SITES','#55e4c1',17)
+  label(wheel,200,312,'3D MOTION OPEN','#b9d4e1',15)
  }else if(grown){
-  label(wheel,200,253,key+'   /   ACTIVITY TESTS PASS','#55e4c1',16)
-  label(wheel,200,290,source?origin+' + '+(+key.slice(1)-37)+' sites':key.slice(1)+' sites','#fff',29)
-  label(wheel,200,317,'3D MOTION OPEN','#b9d4e1',15)
+  label(wheel,200,253,key+'  /  RULED OUT IN 3D','#ffb2a8',16)
+  label(wheel,200,290,source?origin+' + '+(+key.slice(1)-37)+' sites':'Two blocked triples','#fff',26)
+  label(wheel,200,317,'CENTERS 20 AND 35 ON RING 2','#b9d4e1',15)
  }else if(triple){
   label(wheel,200,246,key+'  /  37 SITES  /  RULED OUT IN 3D','#ffb2a8',16)
   label(wheel,200,284,'Two blocked triples','#fff',27)
@@ -429,12 +466,12 @@ function showOuter(wheel){
  }
  const {ids}=rows[chosen-2]
  el('outer-index').textContent=chosen
- const caption=key.endsWith('R')?'Reversed reading. ':''
+ const caption=key.startsWith('O')?'Open boundary. ':key.endsWith('R')?'Reversed reading. ':''
  const reaches=rows.at(-1).ring
- el('spread-note').textContent=front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
+ el('spread-note').textContent=shallow?caption+'White dots have two parents. Tap a gap below the diagram to compare the same steps in each run.':front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
  const title=document.createElement('strong')
  title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
- const note=grown?(origin?'White shows the 37 sites from '+origin+'. The remaining dots show the additions.':'This set contains both '+origins[key].join(' and ')+'. Select either to see what was added.'):triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
+ const note=shallow?'Shared sites on ring three in this selection are '+rows[1].ids.filter((id,k)=>focused(k)&&rows[1].parents[k].length===2).join(', ')+'.':grown?(origin?'White shows the 37 sites from '+origin+'. The remaining dots show the additions.':'Each coral triple has a quiet flank on the first rim. Switch to '+origins[key].join(' or ')+' to see its 37 starting sites.'):triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
  el('spread-result').replaceChildren(title,document.createTextNode(note))
 }
 function renderSpread(){
@@ -453,6 +490,7 @@ function renderSpread(){
  triplePick.hidden=shape!=='triple'
  grownPick.hidden=shape!=='grown'
  el('source-picks').hidden=method!=='outer'||shape!=='grown'
+ el('gap-picks').hidden=true
  el('outer-slider').hidden=el('pattern-picks').hidden=method!=='outer'
  if(method==='outer'){showOuter(wheel);return}
  function place(i,r){
