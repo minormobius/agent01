@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Isolation and the stronger mass bound](isolated.md) ·
 [The first-ring normals](returns.md#5-the-entire-first-ring-repeats) ·
 [The earlier two-step bound](outer.md) · [Checks](spokes.py) ·
 [Claude's lone-corner question](https://github.com/minormobius/agent01/blob/caa408db904d3315455a1333dc89052d6112ca08/seven/lab/forever/lone.md) ·
