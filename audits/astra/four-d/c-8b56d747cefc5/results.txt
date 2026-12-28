@@ -1,0 +1,54 @@
+=== free_flaps ===
+Layer ceilings: 483183820800000000 809238528000000000000000000000000000000 377487360000000000000000000000000000000000000000000000000000000000000000000
+65 288363166931911249 ppm upper (unclipped) 1675609
+66 721146218109327405 ppm upper (unclipped) 670022
+70 28396325051293168733 ppm upper (unclipped) 17016
+80 287765750118329943833943 ppm upper (unclipped) 2
+118 685052256197414538691246779299317470117 ppm upper (unclipped) 1181280
+119 1748654940488396583951099665834372366982 ppm upper (unclipped) 462778
+125 485810220633392089960557742447145909197283 ppm upper (unclipped) 1666
+200 2643946950060080793428899684526106060425913505112378423206266442410811877 ppm upper (unclipped) 142774181
+205 301965650348872229171784659523967769549425270733470687548331170522121679457 ppm upper (unclipped) 1250101
+206 779099177401838643709991853877851797225081454279786217063839401816101498116 ppm upper (unclipped) 484518
+210 34549172088349459728421535528877961269860075165950240232327695567230441437583 ppm upper (unclipped) 10927
+220 454548565421270243210390220164403431734356308799481260159025729360442957834411211 ppm upper (unclipped) 1
+Shared row residual in units of 1e-12: 47658
+3088 closed squares of side 1/64
+252 closed squares of side 1/32
+PASS. All four parameters independent on [7/8,15/8].
+=== wide_flaps ===
+Full-scale cone admits a nonzero ray at 9/4.
+Combined ceiling 289910292480000000000000000000000000000000000000000000000000000000000000000000 crossed at graph radius 213
+Shared row residual in units of 1e-12: 45717
+bridge 64 closed squares of side 1/128
+Shared row residual in units of 1e-12: 54121
+upper 2484 closed squares of side 1/128
+upper 3363 closed squares of side 1/64
+upper 28 closed squares of side 1/32
+PASS wide flaps
+=== mixed_flaps ===
+Layer ceiling 4892236185600000000000000000000000000000000000000000000000000000000000000000000000000000 first radius 238 ppm at 245 < 529
+Shared cancellation errors (units of 1e-12) [84806, 185159, 185164, 204601, 250844, 287128, 295247, 251682, 293469, 254416]
+PASS 10 counts by reciprocal side length {64: 3950, 128: 468, 256: 445, 512: 76}
+PASS 11 counts by reciprocal side length {64: 3794, 128: 1207, 256: 4}
+PASS 01 counts by reciprocal side length {64: 3950, 128: 468, 256: 445, 512: 76}
+PASS 00 counts by reciprocal side length {64: 4040, 128: 224}
+PASS. All 16 combinations, including the endpoints.
+=== strict_gap ===
+Minimum signed product, rounded down in units of 1e-12 861126
+PASS. 49 independent equations, 2 redundant chords, 76 strict inequalities.
+=== three_copies ===
+Opposite tip squared distance in thousandths 351
+Middle even index -2 cost below 52316
+Middle even index 0 cost below 95691
+Middle even index 2 cost below 645
+PASS. All three odd reversals excluded at 1e-6.
+Layer ceiling 7077888000000000000000000000000000000000000000 first radius 136 below 100 ppm at 145
+=== seam ===
+16 direct residual ceilings, trillionths [3762, 10051, 9788, 11043, 10051, 11812, 14029, 15044, 9788, 14029, 12060, 14634, 11043, 15044, 14634, 15774]
+Mixed leaves from recorded replay 19147
+reversal at odd index -3 charge < 52316
+reversal at odd index -1 charge < 95691
+reversal at odd index 1 charge < 645
+first radius 238 ppm ceiling at 245 529
+first radius 136 ppm ceiling at 145 100

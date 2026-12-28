@@ -1,0 +1,18 @@
+=== hinges ===
+All 29 adjoining template face pairs have opposite tips > 3/4 apart
+132 one-sided tests on 66 coordinates. Residual 1-norm < 1e-6 each
+Maximum Euclidean cost < 928. PASS at eta = 1/1000
+Radius 66: thin stack >= 721,146,218,109,327,405, fitted layers <= 671,088,640,000,000,000
+Radius 70: thin stack >= 28,396,325,051,293,168,733, fitted layers <= 671,088,640,000,000,000
+Radius 80: thin stack >= 287,765,750,118,329,943,833,943, fitted layers <= 671,088,640,000,000,000
+=== hinge_family ===
+100 closed boxes, 13200 signed tests. Opposite tips > 3/4.
+All contractions < 0.936. PASS at eta = 1/10000
+Mixed family cap 1,123,942,400,000,000,000,000,000,000,000,000,000,000
+Radius 119 needs at least 1,748,654,940,488,396,583,951,099,665,834,372,366,982 layers in some thin stack
+Radius 120 needs at least 4,464,538,225,677,608,386,984,025,987,874,791,162,702 layers in some thin stack
+Radius 125 needs at least 485,810,220,633,392,089,960,557,742,447,145,909,197,283 layers in some thin stack
+=== dual ===
+Fixed, max block cost upper (millionths) 927216410
+family eta 1/ 10000 maximum upper in billionths 935784158
+family eta 1/ 9400 maximum upper in billionths 941702118

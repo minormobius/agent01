@@ -1,0 +1,23 @@
+=== returns ===
+P0 P1 P2 Q0 Q1 Q2 +++
+P0 P1 P2 Q2 Q1 Q0 +++
+P0 Q0 Q1 P1 P2 Q2 +-+
+Q0 P0 P1 Q1 Q2 P2 -+-
+Q0 Q1 Q2 P0 P1 P2 ---
+Q2 Q1 Q0 P0 P1 P2 ---
+250 thousandths 76 1974173127671808000000 first radius 75 ppm at 85 <= 67
+100 thousandths 214 5558855912128512000000 first radius 76 ppm at 85 <= 189
+50 thousandths 529 13741284007084032000000 first radius 77 ppm at 85 <= 466
+25 thousandths 2000 51951924412416000000000 first radius 79 ppm at 85 <= 1761
+=== quotient ===
+112 compatible turn orders. No mixed or opposite turns.
+PASS. Link lengths and the unique distinguished sector.
+=== blocks ===
+Six-position shuffles passing local arc tests 32 and geometric signs 30
+Ranks 0 3 separated via middle chain rank 1
+Ranks 1 4 separated via middle chain rank 2
+Ranks 2 5 separated via middle chain rank 3
+delta 1/4 ceiling 1974173127671808000000 first radii using published/slope/incenter counts [75, 75, 75] ppm upper at 85 67
+delta 1/10 ceiling 5558855912128512000000 first radii using published/slope/incenter counts [76, 76, 76] ppm upper at 85 189
+delta 1/20 ceiling 13741284007084032000000 first radii using published/slope/incenter counts [77, 77, 77] ppm upper at 85 466
+delta 1/40 ceiling 51951924412416000000000 first radii using published/slope/incenter counts [79, 79, 78] ppm upper at 85 1761

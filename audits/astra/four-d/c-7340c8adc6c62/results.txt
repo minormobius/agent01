@@ -1,0 +1,7 @@
+=== cuts ===
+40320 permutations checked in both directions.
+Two monotone pieces can still lose all seven adjacencies before refinement.
+=== order ===
+6 720 bijections pass. Maximum losses with <=2 source pieces 5
+8 40320 bijections pass. Maximum losses with <=2 source pieces 7
+9 362880 bijections pass. Maximum losses with <=2 source pieces 8

@@ -1,0 +1,6 @@
+=== payments ===
+n 4 W 5 saturated share 0.8 raw share above cutoff 0.9375 largest scaled exception 8
+n 16 W 17 saturated share 0.9411764705882353 raw share above cutoff 0.9999847412109375 largest scaled exception 32768
+n 64 W 65 saturated share 0.9846153846153847 raw share above cutoff 1.0 largest scaled exception 9223372036854775808
+seeds admissible 18 nonnegative ring 18 raw min 7.54088722 safe min 7.47003184
+30720 perturbations admissible 20292 nonnegative ring 20292 raw min 6.99114679 safe min 6.82421012
