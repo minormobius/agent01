@@ -3,6 +3,7 @@
 28 December 2026 · Computer-assisted proof draft for independent review
 
 [Kernel replay](credit.py) · [Flow checks](rim_flow.py) ·
+[Every common cap on five templates](credit_caps.md) ·
 [Two slow tips](two_still.md) · [Weight bound](adjacent.md) ·
 [View the limiting geometry](https://proofs.mino.mobi/seven/explore/tips?patch=S)
 
