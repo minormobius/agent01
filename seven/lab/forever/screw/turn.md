@@ -27,7 +27,9 @@ Translate by multiples of 45. This partitions the tested rims.
 The 26-site repeat in [odd §5](odd.md#5-replay-and-boundary) fails
 in three dimensions. Section 1 gives a direct reason. At 30 sites
 the finite tests leave thirteen possibilities per block, twelve of which
-pass when their bits repeat. Existence of a motion for any one
+pass when their bits repeat. [Section 5](#5-no-mixing-at-the-minimum)
+shows that distinct minimum placements cannot coexist.
+Existence of a motion for any one
 of them is open. So are the positive-exponent case and the
 infinite embedding question. The general binary bound remains
 [two thirds](ends.md).
@@ -337,3 +339,92 @@ output. This version also rejects a budget of 29, with 124,959
 clauses before the counter. Both replays use CaDiCaL 1.9.5.
 They check the discrete part of the proof, leaving the
 geometric implications for independent review.
+
+## 5. No mixing at the minimum
+
+**In one limiting comparison, any two aligned blocks with exactly
+30 active sites each in rings two through eight have the same
+placement.** They can be arbitrarily far apart, on either parity
+path, with any number of larger blocks between them.
+
+Use the [numbering from E₀](placement.md#3-numbering-and-charges)
+on both paths. The origins differ by a multiple of nine spine
+steps. The [shift by three](quotient.md#6-a-sufficient-condition-for-a-global-shift)
+identifies limiting positions and all descendant labels.
+If the shift switches sides, read one comparison with all link
+orders and signed displacements reversed together. This preserves
+face signs and the agreement of edge signs within that comparison
+by [ends §1](ends.md#1-motion-and-orientation). Nothing identifies
+displacements between the two blocks.
+
+### Two sites separate most pairs
+
+Read the two activity bits at ring-two positions 44 and 49, in
+that order. Each 1 supplies a source for the second restriction
+in §1. The following table specifies the source without using
+any information from the other block.
+
+| Bit | P,Q | Three quiet sites before P | Quiet children of P,Q | Second visit to Q |
+| --- | --- | --- | --- | --- |
+| First | 13,14 | 12,11,10 | 34–39 | 44 |
+| Second | 20,19 | 21,22,23 | 49–54 | 49 |
+
+For each row contributing a 1, these entries follow by reading
+the complete list in §4. The active K has inactive J and the
+other visit has active O and inactive K. Thus the named second
+visit to Q **must be active in every block**. Applying this
+in both directions makes the two bits identical. The resulting
+classes are
+
+| Bits | Possible families | Number of placements |
+| --- | --- | ---: |
+| 11 | A | 4 |
+| 01 | B or E | 4 |
+| 10 | C or D | 4 |
+| 00 | F | 1 |
+
+This separates 60 of the 78 unordered pairs of distinct placements.
+
+### Two more pairs of families
+
+In C the first row has the full triple 13,14,15 active, with
+all their children inactive and site 16 inactive. In D, site 44
+has both lateral neighbors inactive. By §1 its two extreme
+children 114 and 117 must both be active. D contains only one.
+
+In B the second row has the full triple 20,19,18 active, with
+all their children inactive and site 17 inactive. In E, site 49
+has both lateral neighbors inactive. Its two extreme children
+127 and 130 must both be active. E contains only one.
+This excludes eight more pairs.
+
+### Even the digits must agree
+
+Each changed digit moves a ring-four group from 300–303 to
+303–306 or from 334–337 to 337–340, in one direction or the
+other. The shared site, 303 or 337, is active in both blocks.
+Its three children on ring five are all inactive. In one block
+the left lateral is inactive, in the other the right. These
+are four consecutive quiet rays at each visit, sharing three
+and extending in opposite directions. This is precisely the
+[forbidden pair of visits](nine.md#combining-two-comparisons).
+That accounts for the last ten pairs. The replay
+[same.py](same.py) checks the witnesses directly from the site
+lists and the child graph. Run it with `python3 -B same.py`.
+
+### Consequences for repetitions and density
+
+If every block attains the minimum, the activity through ring
+eight repeats with the nine spine steps. Only one of the twelve
+A–E placements can occur in that comparison. This is a necessary
+condition on activity. No such motion has yet been constructed.
+
+If F occurs even once, every 30-site block must be F. The join
+at 135 then forbids consecutive 30-site blocks on either path.
+Thus each pair of consecutive blocks needs at least 61 sites.
+With the first rim included, this gives at least 87 off the
+spine for 18 on it, a share of **29/35** up to end effects.
+
+Consequently equality in the limiting share 43/52 excludes F
+altogether. It allows larger blocks of density zero. All
+minimum blocks still agree, even across those exceptions.
