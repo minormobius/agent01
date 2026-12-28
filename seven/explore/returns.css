@@ -122,3 +122,12 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #spread :is([data-source],[data-span]){min-height:44px;padding:4px 2px}
 
 #spread [data-source][hidden]{display:none}
+
+#eleven,#outward{scroll-margin-top:12px}
+#pierce{display:block;width:100%;background:#112e40;border-radius:12px}
+#eleven .modes button,#outward input,#incline{min-height:44px}
+#eleven .strip,#outward .strip,#eleven .modes{margin:12px 0}
+#eleven .panel p.fine,#outward .panel p.fine{font-size:.84rem}
+#outward .figures div{flex-wrap:wrap}
+#payment-received{margin-left:auto}
+#outward #payment-result{font-variant-numeric:tabular-nums}

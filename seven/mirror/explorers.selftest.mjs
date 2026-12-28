@@ -1,3 +1,4 @@
+import {piercing,terminalRuns} from '../explore/returns-eleven.js'
 import {doubleTurn} from '../explore/returns-four.js'
 import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from '../explore/returns-wheel.js'
 import {candidates,comparePlacements} from '../explore/returns-pairs.js'
@@ -1191,7 +1192,18 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
    if(j)assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
   }
  }
- console.log('All 18 six-ring sets, both K71 failures and four five-ring sets pass.')
+ const patches=Object.entries(expansions).filter(([key])=>/^[JL]/.test(key))
+ assert.equal(patches.length,22)
+ const allRuns=patches.map(([,rows])=>terminalRuns(rows))
+ assert.ok(allRuns.every(r=>r.length>0))
+ assert.deepEqual([3,5,6].map(d=>allRuns.flat().filter(r=>r.ring===d).length),[36,4,12])
+ const cut=piercing()
+ for(const face of cut.faces)for(const [j,u] of face.entries())
+  assert.ok(Math.abs(Math.hypot(...u.map((x,i)=>x-face[(j+1)%3][i]))-1)<1e-11)
+ assert.ok(cut.a[2]<0&&cut.b[2]>0&&cut.t>0&&cut.t<1)
+ assert.ok(cut.weights.every(w=>w>.049))
+ assert.ok(cut.hit.every((x,k)=>Math.abs(x-cut.faces[1].reduce((v,f,i)=>v+cut.weights[i]*f[k],0))<1e-12))
+ console.log('All 52 runs, 22 excluded sets, nine unit faces and a strict crossing pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])
