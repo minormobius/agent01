@@ -19,7 +19,7 @@
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; The first ring</p><h1>One weak neighbor</h1></div>
-  <p class="deck">Can we count on every tip around the central triangle to contribute a balance of at least one? All three shared tips can fall short together. Try changing the weight cap.</p>
+  <p class="deck">Can we count on every tip around the central triangle to contribute a balance of at least one? All three shared tips can fall short together. On “Two slow”, see how one tip can cover a deficit.</p>
  </div>
  <div class="lab">
   <section class="glass" aria-label="Interactive two-ring template">
@@ -37,6 +37,7 @@
      <button data-patch="W" aria-pressed="false">Shared</button>
      <button data-patch="E" aria-pressed="false">Unshared</button>
      <button data-patch="X" aria-pressed="false">Two motions</button>
+     <button data-patch="S" aria-pressed="false">Two slow</button>
     </div>
     <p id="explain">Teal marks the central triangle. Seven orange triangles meet at the selected tip.</p>
    </div>
@@ -49,6 +50,11 @@
    <input type="range" id="cap" min="0" max="100" value="0">
    <div class="marks"><button data-cap="0">Uncapped</button><button data-cap="100">All capped</button></div>
    <div class="strip" id="tip-caption" aria-live="polite"></div>
+   <section id="ledger" hidden>
+    <h3>Who covers corner 0?</h3>
+    <div class="payments"><span>Own <b id="owed"></b></span><span>W3 <b id="w3"></b></span><span>W5 <b id="w5"></b></span><span>E6 <b id="e6"></b></span></div>
+    <p class="guide">Total at this cap <strong id="covered"></strong>. W3 and E6 move less than a quadrillionth as fast as corner 0. At the uncapped end, W5 covers the debt on its own.</p>
+   </section>
    <div class="combined"><span>Lowest combined bound</span><strong id="joint"></strong></div>
    <p class="guide">This lower bound includes each central corner’s own score and its shares from three tips. It holds across all cap settings on this sample.</p>
   </section>
@@ -66,8 +72,9 @@
    <p class="eyebrow">What survives</p>
    <h2>Three neighbors together</h2>
    <p>A negative balance at a central corner can still be covered by the three surrounding tips. Each shared tip gives up to half its balance to each central neighbor. The unshared tip can give its full balance. The smaller endpoint weight limits each payment.</p>
-   <p>All twelve central corners across these four samples clear zero after pooling. Whether <em>every</em> allowed motion does so remains open.</p>
-   <p>Each picture shows a two-ring template for an <a href="pleat.html">infinite strip</a>. In the last example the motion used to score the tips differs from the one used to build the strip. The displays use rounded values. The proof draft uses integer intervals and awaits independent review.</p>
+   <p>All fifteen central corners across these five samples clear zero after pooling. Whether <em>every</em> allowed motion does so remains open.</p>
+   <p>Each picture shows a two-ring template for an <a href="pleat.html">infinite strip</a>. In the last two examples the motion used to score the tips differs from the one used to build the strip. The displays use rounded values. The proof draft uses integer intervals and awaits independent review.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/ed5d6a057b660d217acf691b1ac055d003f0f74d/seven/lab/forever/screw/two_still.md">Why two tips can slow together →</a><br>
    <a class="paper" href="returns.html#outer">Follow the motion off the spine →</a>
   </div>
  </section>

@@ -60,5 +60,15 @@ export function offLineShare(s){
  const cost=2*7**s+(1+2**(1-s))*(56/3)**s
  const d=(2*Math.SQRT2-Math.sqrt(3))/8,q=2/3
  const R=2*(q-d)**s,B=(d**s+R*q**s)/(1+R)
- return {twoStep:1/(1+cost),oneCorner:d**s/(2+d**s),share:B/(2+B)}
+ const payment=x=>x<=1?x**s:1+(x-1)**s
+ const upper=1.158
+ const cuts=[.001,(upper-1)/2,(upper-.137)/2]
+ const nonquiet=Math.min(payment(1.370),...cuts.map(b=>payment(upper-2*b)+2*b**s))
+ const bound=r=>{
+  const y=Math.max(.960-.867*r,(1.005-.867*r)/1.4)
+  const z=2*y**s
+  return (payment(r)+z*nonquiet)/(1+z)
+ }
+ const C=Math.min(payment(upper),...[.182,(1.4*.960-1.005)/(.4*.867),1,upper].map(bound))
+ return {twoStep:1/(1+cost),oneCorner:d**s/(2+d**s),share:B/(2+B),adjacent:C/(2+C)}
 }

@@ -4,7 +4,8 @@ import {tipName,balances,patch} from './tip-scene.js'
 
 const el=id=>document.getElementById(id)
 const canvas=el('mesh'),ctx=canvas.getContext('2d')
-let name='A',tip=sheets.A.tip,yaw,pitch,zoom,frame=0,start
+const requested=new URLSearchParams(location.search).get('patch')
+let name=Object.hasOwn(sheets,requested)?requested:'A',tip=sheets[name].tip,yaw,pitch,zoom,frame=0,start
 const buttons=[]
 for(let j=3;j<=8;j++){
  const btn=document.createElement('button')
@@ -32,7 +33,14 @@ function reset(){
 }
 function score(){
  const position=+el('cap').value
- const {rows,cap}=balances(name,position)
+ const {rows,cap,payments,total}=balances(name,position)
+ el('ledger').hidden=name!=='S'
+ if(name==='S'){
+  const values=[rows[0],...payments,total]
+  for(const [k,id] of ['owed','w3','w5','e6','covered'].entries()){
+   el(id).textContent=(values[k]>0?'+':'')+values[k].toFixed(4)
+  }
+ }
  el('scale').textContent=Number(cap.toPrecision(3)).toString()
  let weak=0
  buttons.forEach((btn,j)=>{
@@ -55,6 +63,9 @@ function update(){
 for(const btn of document.querySelectorAll('[data-patch]'))btn.onclick=()=>{
  name=btn.dataset.patch
  tip=sheets[name].tip
+ const address=new URL(location.href)
+ address.searchParams.set('patch',name)
+ history.replaceState(null,'',address)
  reset()
  update()
 }
