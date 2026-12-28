@@ -1,4 +1,4 @@
-import {section,fan,returnBound,liftedPaths,rearrange,offLineShare} from './returns-scene.js'
+import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun} from './returns-scene.js'
 
 const el=id=>document.getElementById(id)
 const svg=(parent,name,attrs,text)=>{
@@ -195,3 +195,44 @@ function quiet(){
 }
 el('quiet-pick').oninput=quiet
 quiet()
+
+let firstTip='W',runShift=1
+function showRun(){
+ const size=+el('run-size').value
+ const {tips,cuts,lo,hi}=rimRun(size,firstTip,runShift)
+ const s=el('rim-run'),span=cuts.at(-1),gap=386/span
+ const x=i=>67+gap*i
+ const nodes=[31,...tips.map((_,i)=>(x(cuts[i])+x(cuts[i+1]))/2),489]
+ const forced=lo>=0
+ selected('first',firstTip)
+ selected('shift',String(runShift))
+ el('phase-choice').hidden=size!==6||firstTip!=='W'
+ el('run-value').textContent=size
+ s.replaceChildren()
+ function line(x1,y1,x2,y2){
+  svg(s,'line',{x1,y1,x2,y2,stroke:'#6890a3','stroke-width':2})
+ }
+ line(x(0),54,x(span),54)
+ line(nodes[0],138,nodes.at(-1),138)
+ line(nodes[0],138,x(0),54)
+ line(nodes.at(-1),138,x(span),54)
+ for(let i=0;i<size;i++)for(let k=cuts[i];k<=cuts[i+1];k++)line(nodes[i+1],138,x(k),54)
+ for(let i=0;i<=span;i++){
+  const hit=i>=lo&&i<=hi
+  svg(s,'circle',{cx:x(i),cy:54,r:hit?10:8,fill:hit?'#ffb87a':'#112e40',stroke:hit?'#ffb87a':'#a9c3d0','stroke-width':2})
+ }
+ nodes.forEach((cx,i)=>{
+  const active=i>0&&i<=size
+  svg(s,'circle',{cx,cy:138,r:21,fill:active?'#55e4c1':'#112e40',stroke:active?'#55e4c1':'#b2c8d4','stroke-width':2})
+  label(s,cx,146,active?tips[i-1]:tips[i?size-1:0]==='W'?'E':'W',active?'#102a3b':'#cce0e9',23)
+ })
+ label(s,260,27,'SECOND RING', '#cce0e9',18)
+ el('run-description').textContent=tips.join(' · ')+'  /  '+(span+1)+' distinct children'
+ const title=document.createElement('strong')
+ title.textContent=forced?'Motion reaches ring two. ':'Still open. '
+ el('run-result').replaceChildren(title,document.createTextNode(forced?'At least one of the '+(hi-lo+1)+' orange candidates must be active. The proof counts one.':'This test leaves room for all the children to be inactive. Whether the motion exists is unknown.'))
+}
+for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{firstTip=b.dataset.first;showRun()}
+for(const b of document.querySelectorAll('[data-shift]'))b.onclick=()=>{runShift=+b.dataset.shift;showRun()}
+el('run-size').oninput=showRun
+showRun()

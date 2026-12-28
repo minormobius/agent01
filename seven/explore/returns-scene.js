@@ -72,3 +72,17 @@ export function offLineShare(s){
  const C=Math.min(payment(upper),...[.182,(1.4*.960-1.005)/(.4*.867),1,upper].map(bound))
  return {twoStep:1/(1+cost),oneCorner:d**s/(2+d**s),share:B/(2+B),adjacent:C/(2+C)}
 }
+
+// Consecutive active first-rim tips with both flanking tips inactive.
+// Increasing order is the orientation selected in forced.md, section 4.
+export function rimRun(size,first,shift){
+ const tips=Array.from({length:size},(_,i)=>(i%2===0)===(first==='W')?'W':'E')
+ const endsW=tips.at(-1)==='W'
+ let start=-1,span=0
+ if(size===4||size===3&&endsW){start=0;span=size}
+ else if(size>4&&endsW){start=size-4;span=4}
+ else if(size===6&&first==='W'&&shift){start=0;span=4}
+ const cuts=[0]
+ for(const tip of tips)cuts.push(cuts.at(-1)+(tip==='W'?2:3))
+ return {tips,cuts,lo:start<0?-1:cuts[start],hi:start<0?-1:cuts[start+span]}
+}

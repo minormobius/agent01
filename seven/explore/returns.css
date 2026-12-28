@@ -50,3 +50,10 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 .count-proof{margin-top:16px;padding:13px 0;border-block:1px solid var(--line);font-size:.9rem}
 .count-proof summary{cursor:pointer;font-weight:600;color:var(--sea)}
 .notes .count-proof p:not(.eyebrow){font-size:.89rem}
+
+#binary{scroll-margin-top:12px}
+#rim-run{display:block;width:100%;border-radius:12px;background:#112e40;margin-top:12px}
+#run-description{text-align:center;margin:6px 0 14px}
+#run-result{min-height:5.4em;margin-top:12px}
+#binary .modes button{min-height:44px}
+#binary .figures div:last-child strong{color:var(--sea)}
