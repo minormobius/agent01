@@ -901,3 +901,21 @@ import {liftedPaths} from '../explore/returns-scene.js'
  }
  console.log('Both lifts leave on opposite sides at all nine path lengths.')
 }
+
+import {rearrange,offLineShare} from '../explore/returns-scene.js'
+{
+ for(let pick=1;pick<=7;pick++)for(const blocks of [false,true]){
+  const {between,lost,target}=rearrange(blocks,pick)
+  assert.equal(new Set(target).size,8)
+  assert.equal(lost,blocks?1:7)
+  assert.equal(between===0,blocks&&pick!==4)
+ }
+ let previous=1
+ for(let value=1;value<=100;value++){
+  const {share,retained}=offLineShare(value/100)
+  assert.ok(share>0&&share<previous&&share<retained)
+  previous=share
+ }
+ assert.equal(Math.floor(offLineShare(.25).share*10000),795)
+ console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')
+}

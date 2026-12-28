@@ -49,3 +49,15 @@ export function liftedPaths(length){
  })
  return {spine,paths}
 }
+
+export function rearrange(blocks,pick){
+ const target=blocks?[4,3,2,1,5,6,7,8]:[1,3,5,7,2,4,6,8]
+ const gaps=target.slice(1).map((n,i)=>Math.abs(n-target[i])-1)
+ return {target,between:gaps[pick-1],lost:gaps.filter(Boolean).length}
+}
+
+export function offLineShare(s){
+ const retained=(3/56)**s
+ const cost=2*(7**s+2/retained)
+ return {retained,share:1/(1+cost)}
+}

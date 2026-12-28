@@ -1,4 +1,4 @@
-import {section,fan,returnBound,liftedPaths} from './returns-scene.js'
+import {section,fan,returnBound,liftedPaths,rearrange,offLineShare} from './returns-scene.js'
 
 const el=id=>document.getElementById(id)
 const svg=(parent,name,attrs,text)=>{
@@ -123,3 +123,44 @@ function drawPaths(){
 for(const b of document.querySelectorAll('[data-pair]'))b.onclick=()=>{proofStep=b.dataset.pair;drawPaths()}
 el('length').oninput=drawPaths
 drawPaths()
+
+let blocks=false
+function showOrder(){
+ const s=el('ordering'),pick=+el('gap-pick').value
+ const {target,between,lost}=rearrange(blocks,pick)
+ s.replaceChildren()
+ selected('order',blocks?'blocks':'mixed')
+ el('adjacent').textContent=pick+' and '+(pick+1)
+ const x=i=>30+60*(i-1)
+ for(const active of [false,true]){
+  for(let i=1;i<=8;i++){
+   if((i===pick||i===pick+1)!==active)continue
+   const color=i<=4?'#136486':'#ac5518',a=x(i),b=x(target[i-1])
+   svg(s,'path',{d:'M'+a+' 36 C'+a+' 114 '+b+' 126 '+b+' 204',fill:'none',stroke:color,opacity:active?1:.22,'stroke-width':active?5:3})
+   for(const [cx,cy] of [[a,36],[b,204]]){
+    svg(s,'circle',{cx,cy,r:21,fill:active?color:'white',stroke:color,'stroke-width':active?3:1.5})
+    label(s,cx,cy+8,String(i),active?'white':color,23)
+   }
+  }
+ }
+ el('split-report').textContent=(between?(between===1?'One layer slips':between+' layers slip')+' between this pair.':'This pair stays together.')+' Across the list, '+lost+' of 7 pairs split.'
+}
+for(const b of document.querySelectorAll('[data-order]'))b.onclick=()=>{blocks=b.dataset.order==='blocks';showOrder()}
+el('gap-pick').oninput=showOrder
+showOrder()
+
+function percentMinimum(p){
+ return (Math.floor(10000*p)/100).toFixed(2)+'%'
+}
+function share(){
+ const power=+el('power').value,s=power/100
+ const {retained,share:floor}=offLineShare(s)
+ el('s-value').textContent=s.toFixed(2)
+ for(const b of document.querySelectorAll('[data-power]'))b.setAttribute('aria-current',String(+b.dataset.power===power))
+ el('retain').textContent='≥ '+percentMinimum(retained)
+ el('share-report').textContent='At least '+percentMinimum(floor)+' of the total weight lies off the zigzag in this limit.'
+ document.querySelector('.sharebar i').style.width=100*floor+'%'
+}
+for(const b of document.querySelectorAll('[data-power]'))b.onclick=()=>{el('power').value=b.dataset.power;share()}
+el('power').oninput=share
+share()
