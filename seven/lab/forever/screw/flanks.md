@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · either quiet flank suffices, G57 and G59 fail](oneflank.md) ·
 [Previous four-corner theorem](four.md) · [Interval check](four.cpp) ·
 [Count](flanks.py) · [Explorer](https://proofs.mino.mobi/seven/explore/returns#spread)
 
