@@ -1,0 +1,12 @@
+.guide{font-size:.88rem;color:var(--mute);line-height:1.5;margin-top:10px}
+#tip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}
+#tip-grid button{border:1px solid #d6e1e5;border-radius:8px;font-size:.8rem;color:#375567;padding:9px 2px}
+#tip-grid strong{display:block;font-size:1.11rem;margin-top:4px;font-weight:600}
+#tip-grid .low{background:#fff3e8;color:#8c3e13;border-color:#f4d4ba}
+#tip-grid [aria-pressed=true]{outline:2px solid #193749;outline-offset:-2px}
+#tip-grid button:focus-visible{outline:3px solid var(--sea);outline-offset:1px}
+#tip-caption{min-height:5em}
+.combined{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:.9rem}
+.combined strong{font-size:1.2rem;font-weight:600;color:var(--sea)}
+.panel .marks button{font-size:.83rem}
+@media(max-width:735px){.guide{font-size:.83rem}.instrument{min-height:clamp(255px,73vw,370px)}.bar .modes button{line-height:1.15;padding:4px 2px}.bar{padding:8px}.panel .marks button{min-height:40px}.hint{bottom:9px}#tip-grid{margin-top:10px}}
