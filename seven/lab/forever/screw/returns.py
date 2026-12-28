@@ -96,8 +96,12 @@ def count():
             "ppm at 85 <=",
             ppm,
         )
-        if delta == 250:
-            assert first == 75 and ppm <= 67
+        assert (disjoint, first, ppm) == {
+            250: (76, 75, 67),
+            100: (214, 76, 189),
+            50: (529, 77, 466),
+            25: (2000, 79, 1761),
+        }[delta]
 
 
 if __name__ == "__main__":

@@ -293,7 +293,7 @@ Maximality now gives the following ceiling on the counted layers
 | --- | ---: | ---: | ---: |
 | 1/4 | 76 | 75 | 67 |
 | 1/10 | 214 | 76 | 189 |
-| 1/20 | 529 | 78 | 466 |
+| 1/20 | 529 | 77 | 466 |
 | 1/40 | 2000 | 79 | 1761 |
 
 The fraction is for some thin stack in each prescribed direction,
