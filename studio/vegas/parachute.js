@@ -1,7 +1,7 @@
 // The walker's h is the height of their feet, separate from camera height.
-// Under canopy integrate in world metres, even between the two charts.
+// Integrate all three flight modes in world metres, even between charts.
 import {Vector3 as V,Matrix4,Quaternion} from './three.js'
-import {length as L,wrap,width,point,frame} from './ribbon.js'
+import {length as L,wrap,width,point,frame,roadFrame} from './ribbon.js'
 import {chart,nose} from './space.js'
 
 const clamp=(v,min,max)=>Math.max(min,Math.min(v,max))
@@ -54,10 +54,36 @@ export function jump(c,heading=c.yaw,vehicle){
   else v.addScaledVector(f.forward,vehicle.vs).addScaledVector(f.right,vehicle.vx).addScaledVector(f.up,vehicle.vh)
   // A short impulse clears the chassis. Drag takes out airspeed after opening.
   v.addScaledVector(f.up,5)
- }else v.copy(bearing(f,heading)).multiplyScalar(15).addScaledVector(f.up,10)
- c.roof=null;c.eye=1.76;c.yaw=heading;c.pitch=-.15
- c.glide={p,v,f,time:0,opening:0,turn:0,bank:0,look:0,tilt:0,side:0,wraps:0,
-  first:false,dive:false,paused:false,clearance:f.alt,speed:v.length()}
+ }else{
+  v.copy(bearing(f,heading)).multiplyScalar(15)
+  // On the inner airport apron an oblique jump can face a steep grade.
+  // Give feet the same clearance above that slope as on a flat takeoff.
+  const up=new V(...roadFrame(c.s,c.x).up)
+  v.addScaledVector(f.up,10+Math.max(0,-v.dot(up))/up.dot(f.up))
+ }
+ launch(c,{s:c.s,x:c.x,h:c.h,heading,p,v,ready:!!c.suitReady,floor:c.roof?.h||0})
+}
+
+function launch(c,start){
+ const {s,x,h,heading,ready}=start,p=start.p.clone(),v=start.v.clone()
+ const f=field(p,s)
+ Object.assign(c,{s,x,h,roof:null,eye:1.76,yaw:heading,pitch:-.15,run:0,suitReady:false})
+ c.glide={start,p,v,f,time:0,pullTime:null,opening:0,suit:ready,spread:0,impact:null,
+  turn:0,bank:0,look:0,tilt:0,side:0,wraps:0,first:false,dive:false,paused:false,
+  clearance:Math.max(0,f.alt-start.floor),speed:v.length(),peak:v.length(),pitch:0}
+}
+
+export function retry(c){
+ if(c.glide?.impact)launch(c,c.glide.start)
+}
+export function toggleSuit(g){
+ if(!g||g.paused||g.impact||g.pullTime!==null)return
+ g.suit=!g.suit
+}
+export function pull(g){
+ if(!g||g.paused||g.impact||g.pullTime!==null)return
+ g.pullTime=g.time
+ g.dive=false;g.suit=false
 }
 
 export const towardStrip=c=>Math.atan2(-Math.sign(c.x),wrap(c.s)>3600?-1.1:1.1)
@@ -140,49 +166,73 @@ function touchdown(c,world,s,x,floor){
  stand(c,floor)
 }
 
+// Resolve forces in the vertical plane of the flight path. Lift rotates
+// velocity from descent into forward travel (or into a flare). It cannot
+// add energy. Low airspeed limits lift, so holding back eventually stalls.
+function suitForces(horizontal,air,trim,bank){
+ const speed=Math.max(.01,Math.hypot(horizontal,air))
+ const angle=Math.atan2(air,horizontal),cos=horizontal/speed,sin=air/speed
+ const target=-.265-.79*Math.max(trim,0)-.68*Math.min(trim,0)
+ const lift=clamp(9.81*cos+1.75*speed*(target-angle),0,Math.min(45,.016*speed*speed))
+ const drag=speed*speed*(.00086-.00039*trim+.00048*bank*bank)+.003*lift*lift
+ return {forward:-lift*sin-drag*cos,vertical:lift*cos-drag*sin}
+}
+
 function step(c,world,dt,steer,trim){
  const g=c.glide,{p,v,f}=g
  g.time+=dt
- const opening=g.opening=smooth((g.time-.32)/.8)
- g.turn=ease(g.turn,steer*1.27,4.1,dt)
- g.bank=ease(g.bank,-g.turn*.38,4.8,dt)
+ // The clock starts on the pull, never on departure. Lines stretch first.
+ const opening=g.opening=g.pullTime===null?0:smooth((g.time-g.pullTime-.08)/.78)
+ const suit=g.spread=clamp(g.spread+(g.suit?2.9:-4.1)*dt,0,1)
+ g.turn=ease(g.turn,steer*(1.27-.2*suit),4.1+2*suit,dt)
+ g.bank=ease(g.bank,-g.turn*(.38+.56*suit),4.8,dt)
  c.yaw+=g.turn*dt
- const ahead=bearing(f,c.yaw)
  const air=v.dot(f.up),side=v.dot(f.right)
+ const flat=v.clone().addScaledVector(f.up,-air)
+ const horizontal=flat.length()
  const dive=Math.max(0,trim),brake=Math.max(0,-trim)
  const speed=18+13*dive-13*brake
  const sink=5.1+8*dive-2.6*brake+Math.abs(g.bank)*2
  const beyond=Math.abs(f.x)-f.edge
- if(!g.side&&beyond>=-6){
+ if(!g.side&&beyond>=-12){
   g.side=Math.sign(f.x)
   if(g.side*Math.sin(c.yaw)<0)g.side*=-1
  }
  const returning=g.side&&g.side*f.x<0
- const wind=g.side?smooth((beyond+10)/10):0
- // In thin air above the ring, descend faster. Close to the glow a
- // rising current keeps the lines clear of the rim and carries the wing
- // over the unequal margins of both maps.
+ const wind=g.side?smooth((beyond+13)/13):0
  const terminal=sink+Math.max(0,f.alt-280)*.07
- const q=Math.min(45,9.81*(air/terminal)**2)
- let lift=-9.81-(air<0?-q:q)*opening
- if(wind){
-  const cushion=clamp((43-f.alt)*1.1,-terminal,22)
-  const bend=f.out?side*side/Math.max(12,f.alt+2.07):0
-  const normal=(cushion-air)*3-bend
-  lift+=(normal-lift)*wind
+ const ahead=bearing(f,c.yaw)
+ // Body drag, with a steeper and faster head-down tuck on forward input.
+ const fall=55+24*dive-10*brake
+ let normal=-9.81*(1+air*Math.abs(air)/(fall*fall))
+ const free=flat.clone().lerp(ahead.clone().multiplyScalar(7+5*brake),1-Math.exp(-dt*.28))
+ if(suit){
+  const forces=suitForces(horizontal,air,trim,g.bank)
+  normal+=(-9.81+forces.vertical-normal)*suit
+  const yaw=Math.atan2(side,flat.dot(f.forward))
+  const error=c.yaw-yaw
+  const course=yaw+Math.atan2(Math.sin(error),Math.cos(error))*(1-Math.exp(-dt*6))
+  const forward=Math.max(0,horizontal+forces.forward*dt)
+  free.lerp(bearing(f,course).multiplyScalar(forward),suit)
  }
- const target=ahead.multiplyScalar(speed)
+ const drag=clamp(9.81*air*Math.abs(air)/(terminal*terminal),-72,72)
+ normal+=(-9.81-drag-normal)*opening
+ const target=flat.lerp(free,1-opening)
+ target.lerp(ahead.multiplyScalar(speed),1-Math.exp(-dt*opening*2.95))
  if(wind){
-  // A released canopy weathervanes into the current. This prevents
-  // facing backwards and stalling where the flow fades on re-entry.
+  // A rising current keeps the pilot clear of the wider of the two
+  // margins. Preserve more tangential speed with the suit spread.
+  const cushion=clamp((43+30*suit-f.alt)*1.1,-terminal,22+10*suit)
+  const bend=f.out?side*side/Math.max(12,f.alt+2.07):0
+  normal+=((cushion-air)*3-bend-normal)*wind
   const angle=g.side*Math.PI/2-c.yaw
   if(!steer)c.yaw+=clamp(Math.atan2(Math.sin(angle),Math.cos(angle)),-1,1)*wind*dt
-  const flow=g.side*(returning?22:26)
-  target.addScaledVector(f.right,wind*(flow-.75*target.dot(f.right)))
+  const flow=g.side*((returning?22:26)+suit*24)
+  target.addScaledVector(f.right,wind*(flow-.84*target.dot(f.right))*(1-Math.exp(-dt*2.95)))
  }
- const flat=v.clone().addScaledVector(f.up,-air)
- v.addScaledVector(f.up,lift*dt)
- v.addScaledVector(target.sub(flat),1-Math.exp(-dt*(.5+1.95*opening)))
+ v.copy(target).addScaledVector(f.up,air+normal*dt)
+ g.peak=Math.max(g.peak,v.length())
+ g.pitch=ease(g.pitch,Math.atan2(-air,Math.max(4,horizontal)),4.6,dt)
  const next=p.clone().addScaledVector(v,dt),b=field(next,f.s)
  transport(f,b,dt)
  const over=Math.abs(b.x)<=b.edge
@@ -190,14 +240,28 @@ function step(c,world,dt,steer,trim){
  const deck=Math.max(ground.h,over&&Math.abs(b.x)>b.edge-6&&air<=0?1.34:0)
  const wall=over&&b.h<6&&ground.id<0&&obstructed(world,b.s,b.x)
  if(over&&(b.h<=deck||wall)){
-  if(f.h<deck-.65||wall){
+  const facade=f.h<deck-.65||wall
+  // A fast strike is a failed jump. Freeze just before contact so the
+  // exact launch can be retried without replaying the drive or flight.
+  const sideHit=facade&&horizontal>32
+  const floorHit=(!facade||b.h<=0)&&(air < -13.8||horizontal>35)
+  if(sideHit||floorHit){
+   g.impact=sideHit?'Wall strike':g.pullTime===null?'No chute':'Hard landing'
+   g.speed=v.length();g.dive=false
+   return
+  }
+  if(facade){
    // Do not snap up a wall. Stop sideways travel and slide down it.
    const vertical=v.dot(f.up)
    v.copy(f.up).multiplyScalar(vertical)
    const slide=p.clone().addScaledVector(v,dt)
    const below=field(slide,f.s)
    const floor=world.roofs.sample(f.s,f.x)
-   if(below.h<=floor.h){touchdown(c,world,f.s,f.x,floor);return}
+   if(below.h<=floor.h){
+    if(vertical < -13.8)g.impact=g.pullTime===null?'No chute':'Hard landing'
+    else touchdown(c,world,f.s,f.x,floor)
+    return
+   }
    p.copy(slide);g.f=below;c.h=below.h
    g.clearance=below.h-floor.h;g.speed=v.length()
    return
@@ -206,16 +270,16 @@ function step(c,world,dt,steer,trim){
   return
  }
  if(Math.abs(b.s-f.s)>L/2)g.wraps++
- if(g.side&&Math.abs(b.x)<b.edge-10)g.side=0
+ if(g.side&&Math.abs(b.x)<b.edge-13)g.side=0
  g.f=b;p.copy(next)
  Object.assign(c,{s:b.s,x:b.x,h:b.h})
  g.clearance=Math.max(0,b.alt-ground.h)
  g.speed=v.length()
 }
 export function glide(c,world,dt,steer=0,trim=0){
- if(!c.glide||c.glide.paused)return
+ if(!c.glide||c.glide.paused||c.glide.impact)return
  const n=Math.ceil(dt*Math.max(120,c.glide.v.length()*1.5))
- for(let i=0;i<n&&c.glide;i++)step(c,world,dt/n,clamp(steer,-1,1),clamp(trim,-1,1))
+ for(let i=0;i<n&&c.glide&&!c.glide.impact;i++)step(c,world,dt/n,clamp(steer,-1,1),clamp(trim,-1,1))
 }
 
 // A leap from deep inside a hotel needs a run-up. Scan along the chosen

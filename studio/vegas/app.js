@@ -1,4 +1,5 @@
-import {stand,exitVehicle,towardStrip,edgeDistance,leap,runUp,glide,walk,toRim} from './parachute.js'
+import {stand,exitVehicle,towardStrip,edgeDistance,leap,runUp,pull,retry,toggleSuit,glide,walk,toRim} from './parachute.js'
+import {windSound} from './roar.js'
 import {jumps} from './flight.js'
 import {capture,bindStick,releasePointers,inputGuard} from './input.js'
 import {streetMap} from './streets.js'
@@ -10,10 +11,10 @@ import {init} from './renderer.js'
 import {point,length as L,wrap} from './ribbon.js'
 import {$,label,icon,spots} from './controls.js'
 
-const canvas=$('scene')
+const canvas=$('scene'),wind=windSound()
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
 const orbit={range:4690,az:-2.08,el:.47}
-const street={h:0,roof:null,glide:null,run:0,s:3280,x:22.75,yaw:-.14,pitch:.12,eye:1.76}
+const street={suitReady:false,h:0,roof:null,glide:null,run:0,s:3280,x:22.75,yaw:-.14,pitch:.12,eye:1.76}
 const state={...orbit,...street,street:false,day:0,time:1}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const fine=matchMedia('(pointer:fine)').matches
@@ -41,9 +42,10 @@ function sliders(){
   if($('board').textContent!==caption)$('board').textContent=caption
  }
  if(ledge){
-  const title=state.run?'Cancel':'Jump'
+  const title=state.run?'Cancel':state.suitReady?'Wing jump':'Jump'
+  $('equip').setAttribute('aria-pressed',String(state.suitReady))
   if($('leap').lastChild.nodeValue!==title)$('leap').lastChild.nodeValue=title
-  $('roofNote').textContent=state.run?'Running to the ledge · '+Math.ceil(state.run)+' m':roof?'Walk off the edge or jump to glide':'Jump across the rim to change laps'
+  $('roofNote').textContent=state.run?'Run-up · '+Math.ceil(state.run)+' m':state.suitReady?'Wingsuit ready':roof?'Freefall · Manual pull':'Jump to the other lap'
  }
 
  const s=wrap(state.s,L),lap=state.s>=L?2:1
@@ -61,12 +63,16 @@ function sliders(){
 }
 function overlook(id,base){
  Object.assign(state,street)
- const j=jumps.find(j=>j.roof>=0&&j.id===id)||jumps.find(j=>j.id==='encore')
+ const route=id==='hotels'?{roof:'encore',offset:.525}:id==='wrap'?{roof:'resorts',offset:.57}:null
+ state.suitReady=!!route
+ const roof=route?.roof||id
+ const j=jumps.find(j=>j.roof>=0&&j.id===roof)||jumps.find(j=>j.id==='encore')
  if(id==='rim'){
   Object.assign(state,{s:3350+base,x:-588,yaw:-Math.PI/2,pitch:-.25})
  }else{
   Object.assign(state,{s:j.s+base,x:j.x,pitch:-.38})
-  state.yaw=towardStrip(state)
+  // Aim along the Wynn frontage or across the boulevard to the outer rim.
+  state.yaw=towardStrip(state)-(route?.offset||0)
   stand(state,view.roofs.sample(state.s,state.x))
   const d=Math.max(0,edgeDistance(state,view.roofs)-2)
   state.s+=d*Math.cos(state.yaw);state.x+=d*Math.sin(state.yaw)
@@ -75,9 +81,9 @@ function overlook(id,base){
  selected='';parked=null;mode(true)
 }
 function setupDestinations(){
- for(const [id,title,sub] of [['encore','Encore rooftop','Jump'],['rim','Outer rim','Glide']]){
+ for(const [id,title,sub] of [['hotels','Hotel run','Wingsuit'],['wrap','Rim run','Wingsuit'],['encore','Encore rooftop','Freefall'],['rim','Outer rim','Jump']]){
   const b=document.createElement('button')
-  b.innerHTML=icon('chute')+title+'<small>'+sub+'</small>'+icon('right')
+  b.innerHTML=icon(sub==='Wingsuit'?'wingsuit':'chute')+title+'<small>'+sub+'</small>'+icon('right')
   b.onclick=()=>{$('list').close();overlook(id,state.s>=L?L:0)}
   b.dataset.place=id
   $('destinations').append(b)
@@ -165,23 +171,50 @@ function syncGlide(){
   document.body.classList.remove('ledge','cinema')
   $('entry').hidden=true
   instruments()
- }
+ }else wind.update(null)
  refresh()
 }
 function instruments(){
  const g=state.glide
+ wind.update(g)
  const set=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text}
- const name=g.paused?'Paused':g.side?'Rim crossing':g.opening<1?'Opening':g.dive?'Diving':'Gliding'
- set('wingStatus',name+' · Lap '+(wrap(state.s,2*L)>=L?2:1))
+ const packed=g.pullTime===null,open=g.opening>=1
+ const name=g.paused?'Paused':packed?(g.suit?'Wingsuit':'Freefall'):!open?'Opening':g.dive?'Diving':'Canopy'
+ set('wingStatus',name+' · '+(g.side?'Rim':'Lap '+(wrap(state.s,2*L)>=L?2:1)))
+ const sink=-g.v.dot(g.f.up)
+ const low=packed&&!g.side&&sink>3&&g.clearance<Math.max(26,1.8*sink)
+ $('altimeter').classList.toggle('low',low)
+ $('pull').classList.toggle('low',low)
+ $('suit').hidden=!packed
+ $('suit').setAttribute('aria-pressed',String(g.suit))
+ set('suitLabel',g.suit?'Fold suit':'Wingsuit')
+ $('pull').hidden=open
+ $('pull').disabled=!packed
+ set('pullLabel',low?'Pull now':packed?'Pull chute':'Opening')
+ $('dive').hidden=!open
+ $('glideHUD').classList.toggle('crashed',!!g.impact)
+ $('impact').hidden=!g.impact
+ if(g.impact){
+  set('result',g.impact)
+  set('stats',g.time.toFixed(1)+' s in flight · '+Math.round(g.peak*2.237)+' mph peak')
+ }
  set('altitude',Math.round(g.clearance)+' m')
  set('airspeed',Math.round(g.speed*2.237)+' mph')
  set('glideView',g.first?'Chase view':'First person')
  set('glidePause',g.paused?'Resume':'Pause')
  $('dive').setAttribute('aria-pressed',String(g.dive))
 }
+function flightAction(action){
+ const g=state.glide
+ if(!g||g.paused||g.impact)return
+ advance(performance.now())
+ if(state.glide!==g||g.impact)return
+ action(g)
+ instruments();refresh()
+}
 function pauseGlide(value){
  const g=state.glide
- if(!g)return
+ if(!g||g.impact)return
  releasePointers();keys.clear();stick=[0,0];g.paused=value;g.dive=false
  instruments();refresh()
 }
@@ -248,10 +281,24 @@ window.addEventListener('pageshow',()=>{entering=false;keys.clear();stick=[0,0]}
 function controls(){
  $('leap').onclick=jumpNow
  $('board').onclick=board
- $('glideView').onclick=()=>{state.glide.first=!state.glide.first;instruments();refresh()}
+ $('equip').onclick=()=>{state.suitReady=!state.suitReady;sliders();canvas.focus()}
+ $('glideView').onclick=()=>flightAction(g=>{g.first=!g.first})
  $('glidePause').onclick=()=>pauseGlide(!state.glide.paused)
  $('glideReset').onclick=reset
- $('dive').onclick=()=>{state.glide.dive=!state.glide.dive;instruments()}
+ $('wind').onclick=()=>{
+  const on=wind.toggle(state.glide)
+  $('wind').setAttribute('aria-pressed',String(on))
+  $('wind').innerHTML=icon(on?'sound':'silent')
+ }
+ $('pull').onclick=()=>flightAction(pull)
+ $('suit').onclick=()=>flightAction(toggleSuit)
+ $('dive').onclick=()=>flightAction(g=>{g.dive=!g.dive})
+ $('return').onclick=reset
+ $('retry').onclick=()=>{
+  if(!state.glide?.impact)return
+  retry(state);previous=performance.now()
+  canvas.focus();syncGlide()
+ }
  $('fly').onclick=()=>takeOff()
  $('drive').onclick=()=>getIn()
  $('casino').onclick=()=>visit('flamingo')
@@ -369,13 +416,19 @@ function controls(){
    e.preventDefault()
    if(e.repeat)return
    if(e.code==='KeyR'){reset();return}
+   if(state.glide.impact){
+    if(e.code==='Space')$('retry').click()
+    return
+   }
    if(e.code==='KeyP'||e.code==='Escape'){pauseGlide(!state.glide.paused);return}
    if(e.code==='KeyC')$('glideView').click()
-   else if(e.code==='Space')$('dive').click()
+   else if(e.code==='KeyQ')$('suit').click()
+   else if(e.code==='Space')$(state.glide.opening===1?'dive':'pull').click()
    else{advance(performance.now());keys.add(e.code)}
    return
   }
   if(e.target===$('route')&&e.key.startsWith('Arrow'))return
+  if(e.code==='KeyQ'&&!e.repeat&&onLedge()){$('equip').click();return}
   if(e.code==='KeyE'&&!e.repeat&&state.street){board();return}
   if(e.code==='KeyF'&&!e.repeat){takeOff();return}
   if(e.code==='KeyH'||e.key==='Escape'&&document.body.classList.contains('cinema'))$('clean').click()
@@ -403,10 +456,11 @@ function update(dt){
  const forward=pressed('KeyW','ArrowUp')-pressed('KeyS','ArrowDown')
  if(state.glide){
   const g=state.glide
-  if(g.paused)return
+  if(g.paused||g.impact)return
   if(!pointers.size){g.look*=Math.exp(-dt*3);g.tilt*=Math.exp(-dt*3)}
   glide(state,view,dt,right+stick[0],forward+stick[1]+(g.dive?1:0))
   state.s=wrap(state.s,2*L)
+  if(g.impact){releasePointers();keys.clear();stick=[0,0]}
   if(state.glide)instruments()
   else{releasePointers();keys.clear();stick=[0,0];syncGlide()}
   refresh();return
@@ -479,7 +533,11 @@ try{
  mode(params.has('walk'))
  if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
  if(params.get('lap')==='2')state.s+=L
- if(params.has('roof')||params.has('rim'))overlook(params.has('rim')?'rim':params.get('roof'),state.s>=L?L:0)
+ if(params.has('roof')||params.has('rim')||params.has('wingsuit')){
+  const run=params.get('wingsuit')==='wrap'?'wrap':'hotels'
+  overlook(params.has('rim')?'rim':params.get('roof')||run,state.s>=L?L:0)
+  if(params.has('wingsuit'))state.suitReady=true
+ }
  if(params.has('cruise')&&!onLedge()){mode(true);play(true)}
  if(params.has('fly'))takeOff(params.has('tour'))
  else if(params.has('street')){

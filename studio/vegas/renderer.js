@@ -132,6 +132,7 @@ export function init(canvas,data){
   if(state.driver){
    camera.near=.105
   }else if(glide){
+   if(!glide.impact)uniforms.rush.value=.32*T.MathUtils.smoothstep(glide.speed,25,65)
    jumper.pose(state,camera,roofs)
   }else if(street){
    const f=roadFrame(s,x),angle=roadAngle(f,yaw)

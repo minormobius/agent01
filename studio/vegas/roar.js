@@ -94,3 +94,37 @@ export function rotorSound(){
  }
  return {unlock,update,toggle(){enabled=!enabled;unlock();return enabled},dispose(){ctx?.close().catch(()=>{})}}
 }
+
+// Free air rushing past the helmet, then the short pressure pulse of
+// the lines taking the load. Only create audio after an explicit tap.
+export function windSound(){
+ let ctx,filter,gain,enabled=false
+ function update(g){
+  if(!ctx)return
+  const active=enabled&&g&&!g.paused&&!g.impact
+  const speed=active?Math.min(1,g.speed/65):0
+  const snap=active?4*g.opening*(1-g.opening):0
+  const flutter=active?1+.08*Math.sin(14*g.time)+.05*Math.sin(23*g.time):1
+  filter.frequency.setTargetAtTime(260+1750*speed*speed+420*snap,ctx.currentTime,.09)
+  gain.gain.setTargetAtTime((.19*speed*speed+.24*snap)*flutter,ctx.currentTime,.045)
+ }
+ function toggle(g){
+  if(!ctx)try{
+   ctx=new AudioContext()
+   const noise=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate)
+   const samples=noise.getChannelData(0)
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
+   const wind=ctx.createBufferSource()
+   wind.buffer=noise;wind.loop=true
+   filter=ctx.createBiquadFilter();filter.type='lowpass';filter.Q.value=.3
+   gain=ctx.createGain();gain.gain.value=0
+   wind.connect(filter).connect(gain).connect(ctx.destination)
+   wind.start()
+  }catch{ctx=null;return false}
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+  enabled=!enabled
+  update(g)
+  return enabled
+ }
+ return {toggle,update}
+}
