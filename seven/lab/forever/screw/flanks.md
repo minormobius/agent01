@@ -257,14 +257,62 @@ with the four-corner rules only through centers on ring six.
 Wrap site indices within each rim of the block, keeping the
 first-rim bits fixed. An exterior site on ring nine is inactive
 under the repeat hypothesis. The new total of 465,009 clauses
-on 23,229 sites is unsatisfiable with a budget of 38.
+on 23,229 sites is unsatisfiable with budgets from 38 to 40.
 
-This raises the **lower bound to 39** for repeats confined
+This raises the **lower bound to 41** for repeats confined
 to rings two through eight. The count allows the three-dimensional
 motion to differ between occurrences. No existence at the
 lower bound follows. For the budget sweep run
 
     python3 -B flanks.py repeat
 
-The line rejecting 38 suffices here. Any later hit from the
+The line rejecting 40 completes this check. Any hit in a longer
 sweep still has to pass the remaining geometry checks.
+
+### Cost of keeping a discarded pattern
+
+For each of the sixteen 37-site supports in §5 keep all
+thirty-seven bits active. Let every other bit vary freely under
+the same 465,009 clauses. All sixteen tests are unsatisfiable
+through a total of 48. Thus **at least twelve additions** are
+necessary if no existing active site can be dropped. This
+restriction on retaining an entire support is important.
+It gives no bound of 49 for a rearrangement.
+
+    python3 -B flanks.py retain
+
+As a small check on the first two additions, one site must be
+chosen from each fourteen-site list in §4. Each choice has at
+most two neighbors in the 37 sites. The two lists have disjoint
+neighborhoods and no edges between them, so neither choice can
+supply the other's missing third active neighbor. The same
+argument requires two further distinct sites even before the
+larger count.
+
+### Two examples to test in space
+
+A further search retaining each member of the eight pairs
+in the displayed reading direction produced two recurring
+sets. G57 contains S02 and S07, while G59 contains S03 and S05.
+
+| Ring | G57 | G59 |
+| ---: | --- | --- |
+| 2 | 13–21, 28–36, 44–45 | 13–21, 28–36, 44 |
+| 3 | 47–54, 86–93, 114–117 | 47–54, 86–93, 114–116 |
+| 4 | 300–307 | 299–303 |
+| 5 | 793–795, 798–803 | 785–793 |
+| 6 | none | 2062–2068 |
+
+    python3 -B flanks.py expanded
+
+The command checks the two sets against all 465,009 clauses.
+It also tests pairs of active visits to the same ordinary star
+on each active ring from two outward. When two successive
+quiet rays occur in both visits the signed directions agree,
+after the coherent ordering. The union of the two quiet sets
+cannot contain five consecutive rays, by the separate-end
+argument in [nine §1](nine.md#1-same-star-different-motion).
+The shifts on rings 2–6 are 15,39,102,267,699. Both examples
+pass. In particular G57 and G59 are candidates for a continuous
+geometry test. Neither one is a verified motion. No optimality
+is claimed for the two repairs.

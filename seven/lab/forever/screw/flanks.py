@@ -91,7 +91,6 @@ def previous():
     print("Exactly sixteen at 37. Each has two separate obstructions.")
 
 
-
 def build(mode):
     repeat = mode == "repeat"
     ids, rows, order, _, c = extend(mode, 6 if repeat else 5)
@@ -120,7 +119,6 @@ def build(mode):
             rows.append([-ids[q] for q in group] + [ids[q] for q in quiet if q in ids])
     print(mode, len(rows), "clauses with flanks", flush=True)
     return ids, rows, order
-
 
 
 def close_inner(s, c):
@@ -175,11 +173,68 @@ def frontier(mode, start, stop, budget):
                 print("Rejected through", n, flush=True)
 
 
+def retain(budget):
+    """Reject a proposed total when all 37 sites of any one case are retained."""
+    ids, rows, order = build("repeat")
+    c = Collar("110111101", "110110110")
+    with Solver(name="cadical195", bootstrap_with=rows) as solve:
+        with ITotalizer(lits=order, ubound=budget) as bound:
+            solve.append_formula(bound.cnf.clauses)
+            for j, s in enumerate(sorted(cases(), key=sorted), 1):
+                centers = (18, 33) if (2, 44) in s else (15, 30)
+                regions = []
+                for i in centers:
+                    quiet, = [x for g, x in triples(c, (2, i)) if all(v[0] == 3 for v in g)]
+                    region = set(quiet)
+                    for v in quiet:
+                        assert len(set(link(c, v)) & s) <= 2
+                        region.update(link(c, v))
+                    assert all(v in ids for v in region)
+                    regions.append(region)
+                assert not regions[0] & regions[1]
+                forced = [ids[q] for q in sorted(s)]
+                if solve.solve(assumptions=forced + [-bound.rhs[budget]]):
+                    model = set(solve.get_model())
+                    print("Added sites", sorted(q for q, i in ids.items() if i in model and q not in s))
+                    return
+                print(j, "of 16 rejected with total through", budget, flush=True)
+
+
+def expanded():
+    """Check both examples against all clauses, then combine quiet arcs on revisits."""
+    ids, rows, _ = build("repeat")
+    support = [
+        ("13-21,28-36,44-45 47-54,86-93,114-117 300-307 793-795,798-803", 57, [2, 7]),
+        ("13-21,28-36,44 47-54,86-93,114-116 299-303 785-793 2062-2068", 59, [3, 5]),
+    ]
+    c = Collar("110111101", "110110110", last_ring=7)
+    steps = {2: 15, 3: 39, 4: 102, 5: 267, 6: 699}
+    for fields, n, starts in support:
+        chosen = read(fields)
+        assert len(chosen) == n
+        assert all(read(REPS[i-1]) < chosen for i in starts)
+        model = {ids[v] for v in chosen}
+        assert all(any((abs(i) in model) == (i > 0) for i in row) for row in rows)
+        on = chosen | c.on
+        for d, i in chosen:
+            v = d, i
+            assert all(t[0] == 1 or t in ids for t in link(c, v))
+            a = {j for j, t in enumerate(link(c, v)) if t not in on}
+            for k in (1, 2):
+                u = d, i + k * steps[d]
+                if u not in chosen:
+                    continue
+                b = {j for j, t in enumerate(link(c, u)) if t not in on}
+                if any((j+1) % 7 in a & b for j in a & b):
+                    assert not any(all((j+r) % 7 in a | b for r in range(5)) for j in range(7))
+        print(n, "sites pass the listed tests, containing", starts)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
     for test in argv[1:] or ["previous"]:
         {"previous": previous, "cases": cases,
          "open": lambda: frontier("open", 33, 33, 33),
-         "interior": interior,
+         "expanded": expanded, "interior": interior, "retain": lambda: retain(48),
          "repeat": lambda: frontier("repeat", 38, 40, 40)}[test]()
