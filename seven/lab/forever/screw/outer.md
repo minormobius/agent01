@@ -17,7 +17,7 @@ For the two-sided gap lists of [the interval proof](cuts.md),
 this gives an upper bound on the mass carried by the exceptional
 line. For example, at exponent 1/4, when the total capped mass
 diverges at fixed spatial discount followed by discount tending
-to zero, **at least 7.95% of the mass is off the line**. This
+to zero, **at least 10.17% of the mass is off the line**. This
 is a conditional estimate on those averages. It neither ensures
 mass divergence nor settles the required balance inequality.
 
@@ -171,19 +171,47 @@ arbitrarily. Every segment of such a transfer is bounded by a
 constant times the smaller endpoint weight, since the speed
 retained at each step is at least 1/7.
 
-An outer vertex can serve at most two spine vertices directly.
-A W has two such neighbors and an E just one. For each direct
-neighbor x it receives at most 7^s times its own weight from
-x, and contributions through x from at most four other spine
-vertices, each at most (56/3)^s / 2 times its own weight.
-This proves, for any finite selection of sending vertices,
+An outer vertex y can serve at most two spine vertices directly.
+A W has two such neighbors and an E just one. Call a spine
+vertex x a payer at y if it sends its own weight or relays a
+half payment to y. A payer is not quiet outside. It has
+uₓ ≤ 7uᵧ and can contribute at most 7^s times the weight of y
+directly. Write d = 56/3 and q = max(1,2^(1−s)).
+
+**Two senders on a common triangle.** The four possible
+relayed payments through x come from the preceding two and
+the following two spine vertices. Take one of these pairs j,k.
+Each contributing vertex is quiet outside and has speed at most
+d uᵧ. When both contribute there is a stronger inequality
+
+    uⱼ + uₖ ≤ (8/3) uₓ ≤ d uᵧ.
+
+Indeed j and k are adjacent, so their signs from the projection
+lemma are opposite. At x the projections on the two edges toward
+j,k therefore have opposite signs too. Subtract the projections
+and use the mean edge between j and k. This gives
+
+    (3/8)(uⱼ + uₖ) ≤ |(bₓⱼ − bₓₖ) · Dₓ| ≤ uₓ.
+
+Thus their total capped weight before halving is at most
+q d^s times the weight at y. For uᵧ < T use the power inequality
+a^s + b^s ≤ q(a+b)^s for a,b ≥ 0. For uᵧ ≥ T use q d^s ≥ 2.
+The bound covers one contributor as well.
+
+With only one payer, the total cost at y relative to its weight
+is therefore at most 7^s + q d^s. With two payers, they must
+be the endpoints of the base under W, two spine indices apart.
+Each rules out one of the four potential senders to the other
+since a payer cannot be quiet outside. Thus each receives half
+payments from at most one full pair and one singleton. Summing
+over both payers gives the following bound for any finite
+selection of sending vertices
 
     Σ spine weights sent ≤ Cₛ Σ receiving outer weights,
-    Cₛ = 2 (7^s + 2(56/3)^s).
+    Cₛ = 2 · 7^s + (1 + q)(56/3)^s.
 
 Only the displayed senders and receivers enter the sums. The
-inequality follows from b(u) ≤ c^s b(v) for u ≤ c v, c ≥ 1.
-The same argument works for uncapped positive powers.
+same argument works for uncapped positive powers.
 
 ## 4. Application to the gap lists
 
@@ -248,7 +276,14 @@ positive labels.
    Step 2 applies. The receiver is off this line and cannot
    itself be marked. Otherwise there would be another marked
    line within two steps of that same good source.
-5. The count in §3 now bounds receipts at y by Cₛ exp(2η)
+5. For a fixed receiver and a fixed intermediate payer, count
+   each possible sender with the full allowed half payment
+   whenever any marking uses that route. The factor 1/7 in
+   step 4 bounds the sum over its markings by this one half
+   payment. Quiet status, signs and all speeds in §3 are
+   computed in the same two placements after the change of
+   coordinates. They agree even if choices at ties differ.
+   Thus the count in §3 bounds receipts at y by Cₛ exp(2η)
    times its weight. The extra factor accounts for the midpoint
    moving at most two units. Write M for the total weight of
    labels marked at the root. We have proved
@@ -261,7 +296,7 @@ positive labels.
    The same test works when subsequently taking η to zero.
 
 For s = 1/4 this gives an off-line fraction at least
-1/(1+Cₛ) > 0.0795 after the two limits. Nothing in the argument
+1/(1+Cₛ) > 0.1017 after the two limits. Nothing in the argument
 makes that fraction one. This estimate controls weights only.
 A proof of positive combined balance would have to control
 the signed edge terms as well.

@@ -66,11 +66,23 @@ def counts():
             neighbors = {k for tri in incident for tag, k in tri if tag == 0 and k != j}
             assert neighbors == {j - 2, j - 1, j + 1, j + 2}
 
-    a, b = F(1627, 1000), F(2079, 1000)
+    # Position 0 and possibly position 2 pay directly to W. A payer
+    # cannot relay a half payment from another payer. A full pair
+    # costs at most 2^(3/4) before halving at the quarter power.
+    q = F(16818, 10000)
+    assert q**4 > 8 and q < 2
+    for payers in ((0,), (2,), (0, 2)):
+        total = 0
+        for j in payers:
+            for step in (-1, 1):
+                slots = {j + step, j + 2 * step} - set(payers)
+                total += (0, 1, q)[len(slots)]
+        assert total / 2 <= 1 + q
+    a, b = F(16266, 10000), F(20786, 10000)
     assert a**4 > 7 and b**4 > F(56, 3)
-    assert 1 / (1 + 2 * (a + 2 * b)) > F(795, 10000)
+    assert 1 / (1 + 2 * a + (1 + q) * b) > F(1017, 10000)
     print(accepted, "signed windows with a quiet center. At most 2 direct payers.")
-    print("At s=1/4 the limiting off-line mass fraction exceeds 7.95%.")
+    print("At s=1/4 the limiting off-line mass fraction exceeds 10.17%.")
 
 
 if __name__ == "__main__":
