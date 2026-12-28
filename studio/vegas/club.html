@@ -5,14 +5,20 @@
  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
  <meta name="theme-color" content="#0d050e">
  <title>Knot Room · Flamingo · Vegas Möbius Strip</title>
- <meta name="description" content="A robot cabaret inside the Vegas Möbius Strip. Spin a living cinquefoil, follow a dancer over a contorting torus and walk beneath a Möbius stage.">
+ <meta name="description" content="A robot cabaret inside the Vegas Möbius Strip. Spin a living cinquefoil, watch ten robots swim over a contorting torus and walk beneath a Möbius stage.">
  <link rel="icon" href="assets/mark.svg">
  <link rel="stylesheet" href="club.css">
 </head>
 <body>
  <canvas id="stage" tabindex="0" aria-label="The moving Knot Room stage. Drag to look around."></canvas>
  <header>
+  <div class="left">
   <a href="casino.html?club" id="exit" class="glass" aria-label="Return to the casino"><svg viewBox="0 0 24 24"><path d="M20 12H4l7-7M4 12l7 7"/></svg><span>Casino</span></a>
+  <button id="cast" class="glass" title="Switch between ensemble and solo (G)">
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M7 19a5 5 0 0 1 10 0"/><path id="company" d="M6 6a3 3 0 1 0 0 6m12-6a3 3 0 1 1 0 6M2 18q0-4 4-4m16 4q0-4-4-4"/></svg>
+   <span>Ensemble</span><svg class="swap" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>
+  </button>
+  </div>
   <h1><img src="assets/knot-room.svg" alt="Knot Room"><small>Flamingo &nbsp;·&nbsp; Las Vegas</small></h1>
   <div>
    <button id="info" class="glass" aria-label="About the show"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 10h1v6m-1 0h2M12 7v.1"/></svg></button>
@@ -25,8 +31,9 @@
   <div id="deck">
    <nav id="acts" aria-label="Choose the stage"></nav>
    <nav id="views" aria-label="Camera">
+    <button id="above" title="Formation view (A)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 6l.2.2M18 6l-.2.2M18 18l-.2-.2M6 18l.2-.2"/></svg>Above</button>
     <button id="orbit" title="Drag to orbit the whole stage"><svg viewBox="0 0 24 24"><path d="M20 5C13-1-4 14 3 19c6 4 22-8 18-13L20 5"/><circle cx="12" cy="12" r="3"/><circle cx="5.5" cy="10.4" r="1.6" fill="currentColor"/></svg>Orbit</button>
-    <button id="follow" title="Track the performer"><svg viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="10" r="3"/><path d="M7 17a5 5 0 0 1 10 0"/></svg>Follow</button>
+    <button id="follow" title="Follow a performer. Tap again for the next dancer."><svg viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="10" r="3"/><path d="M7 17a5 5 0 0 1 10 0"/></svg>Follow</button>
     <button id="walk" title="Walk with WASD or the stick"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M4 13l2-4 6-2-2 8-5 6m5-7 5 2 2 5M12 7l4 5h4"/></svg>Walk</button>
    </nav>
   </div>
@@ -41,15 +48,16 @@
  <dialog id="program" class="glass">
   <button id="close" aria-label="Close">×</button>
   <small>The Flamingo presents</small>
-  <h2>Miss Calculated</h2>
-  <p>Our mechanical headliner has one hand bolted to a golden pole. Tonight the pole has other plans.</p>
+  <h2>Miss Calculated &amp; Co.</h2>
+  <p>Five coral robots and their five turquoise partners perform a water ballet in midair. Pick a stage to loop that act or switch to Solo for the original pole routine.</p>
+  <button id="all">▶ &nbsp; Play all three acts <span>1:32</span></button>
   <h3>I &nbsp; Cinquefoil</h3>
-  <p>Two turns around the ring, five through its hole. Trace the continuous brass rail through all five crossings of the 5₁ knot.</p>
+  <p>Five pairs open into a pinwheel. Watch the coral dancers take the brass rail at the five high crossings of the 5₁ knot.</p>
   <h3>II &nbsp; Torus</h3>
-  <p>A closed doughnut swells and buckles under a travelling wave. Its one hole stays open throughout.</p>
+  <p>Two rings swim in opposite directions. As the torus buckles, each team takes a turn diving through its centre.</p>
   <h3>III &nbsp; Möbius</h3>
-  <p>The catwalk has a half-twist. Halfway through the act she’s back at the same section, on the underside. It takes another lap to come home.</p>
-  <p class="keys">Drag to look around. Pinch or scroll to zoom. Walk with the stick or WASD. Choose an act with 1–3, pause with Space and hide the controls with H. Tap the stage to bring them back. Switch on the speaker for the house band.</p>
+  <p>Follow a pair along the half-twist. After one circuit they trade sides. It takes two laps to come home.</p>
+  <p class="keys">Choose Above for the patterns, or tap a dancer to follow her. Tap Follow again to move through the cast. In Above, drag across to spin or up to zoom in. Drag to look around in the other views. Pinch or scroll to zoom. Walk with the stick or WASD. Choose an act with 1–3, pause with Space and hide the controls with H. Tap the stage to bring them back. Switch on the speaker for the house band.</p>
   <a id="strip" href="./?place=flamingo">Return to the Strip →</a>
  </dialog>
  <div id="error" hidden>The Knot Room requires WebGL 2. <a href="casino.html">Back to the casino</a></div>

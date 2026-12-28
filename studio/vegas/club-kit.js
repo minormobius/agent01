@@ -73,7 +73,9 @@ const up=new V(0,1,0),axis=new V(),helper=new T.Object3D(),scratch=new T.Color()
 const materialCache=new Map()
 // Submit a whole room or an articulated figure in one draw per primitive.
 // The moving figure rewrites the instance matrices, never the geometries.
-export function kit(parent,ambient=1){
+export function kit(parent,ambient=1,ensemble=false){
+ let frame
+ const local=m=>{frame=m}
  const batches=new Map()
  if(!materialCache.has(ambient))materialCache.set(ambient,new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{ambient:{value:ambient},cut:{value:0}}}))
  const material=materialCache.get(ambient)
@@ -89,6 +91,7 @@ export function kit(parent,ambient=1){
   else helper.position.fromArray(p)
   helper.scale.fromArray(size)
   helper.updateMatrix()
+  if(frame)helper.matrix.premultiply(frame)
   if(!b.mesh){
    b.list.push([helper.matrix.clone(),color,finish])
    return
@@ -110,7 +113,8 @@ export function kit(parent,ambient=1){
  function end(){
   for(const [name,b] of batches){
    if(!b.mesh){
-    const geom=shapes[name]()
+    const geom=ensemble&&name==='sphere'?new T.SphereGeometry(1,12,9):
+     ensemble&&name==='bead'?new T.SphereGeometry(1,7,5):shapes[name]()
     const fin=new T.InstancedBufferAttribute(new Float32Array(b.n),1)
     geom.setAttribute('finish',fin)
     const mesh=b.mesh=new T.InstancedMesh(geom,material,b.n)
@@ -125,5 +129,5 @@ export function kit(parent,ambient=1){
    b.mesh.instanceMatrix.needsUpdate=true
   }
  }
- return {begin,end,part,rod,ring,ball}
+ return {begin,end,part,rod,ring,ball,local}
 }

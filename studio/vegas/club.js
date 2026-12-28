@@ -1,16 +1,20 @@
 import {acts,tau,aisle} from './knot.js'
+import {swimmers} from './chorus.js'
 import {theater} from './club-renderer.js'
 import {capture,releasePointers,bindStick,inputGuard} from './input.js'
 const $=id=>document.getElementById(id)
 const canvas=$('stage'),params=new URLSearchParams(location.search)
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const reset=()=>({yaw:0,pitch:.245,zoom:1})
-const state={act:Math.max(0,acts.findIndex(a=>a.id===params.get('act'))),phase:0,mode:'orbit',light:1,clean:false,
+const solo=params.has('solo')
+const views=['above','orbit','follow','walk']
+const state={solo,lead:0,above:reset(),act:Math.max(0,acts.findIndex(a=>a.id===params.get('act'))),phase:0,mode:views.includes(params.get('view'))?params.get('view'):solo?'orbit':'above',light:1,clean:false,
  orbit:reset(),follow:{yaw:.06,pitch:.04,zoom:1},walk:{x:0,z:10.6,yaw:0,pitch:.28}}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const lap=params.get('lap')==='2'?'&lap=2':''
 $('exit').href='casino.html?club'+lap
 $('strip').href='./?place=flamingo'+lap
+let fullShow=!solo&&!params.has('act'),entering=false
 let show
 try{show=theater(canvas)}catch(e){$('error').hidden=false;throw e}
 const pointers=new Map(),keys=new Set(),joy=$('stick')
@@ -34,22 +38,43 @@ const buttons=acts.map(({id,name},i)=>{
 })
 function select(id){
  if(change)return
- if(reduce){state.act=id;state.phase=0;state.orbit=reset()}
+ fullShow=false;entering=false
+ if(reduce){state.act=id;state.phase=0}
  else change={id,time:0}
  dirty=true;canvas.focus()
 }
-function camera(mode){
+function camera(mode,lead){
+ if(mode==='follow'){
+  if(lead!==undefined)state.lead=lead
+  else if(!state.solo&&state.mode==='follow')state.lead=(state.lead+1)%swimmers
+ }
  stop();releasePointers()
  state.mode=mode
- state.orbit=reset()
+ state.orbit=reset();state.above=reset()
+ if(!state.solo)state.orbit.pitch=.53
  state.follow={yaw:.06,pitch:.04,zoom:1}
  joy.hidden=mode!=='walk'
  dirty=true;canvas.focus()
 }
-for(const id of ['orbit','follow','walk'])$(id).onclick=()=>camera(id)
+for(const id of views)$(id).onclick=()=>camera(id)
+function switchCast(){
+ state.solo=!state.solo;state.lead=0
+ castLabel()
+ const keep=['walk','follow'].includes(state.mode)
+ camera(keep?state.mode:state.solo?'orbit':'above',0)
+}
+$('cast').onclick=switchCast
+camera(state.mode,0)
+function castLabel(){
+ const name=state.solo?'Solo':'Ensemble'
+ $('cast').querySelector('span').textContent=name
+ $('cast').classList.toggle('solo',state.solo)
+ $('cast').setAttribute('aria-label',name+' · Switch to '+(state.solo?'ensemble':'solo'))
+}
+castLabel()
 function controls(){
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===state.act))
- for(const id of ['orbit','follow','walk'])$(id).setAttribute('aria-pressed',id===state.mode)
+ for(const id of views)$(id).setAttribute('aria-pressed',id===state.mode)
  const length=acts[state.act].seconds,pos=state.phase*length
  $('time').value=state.phase*1000
  $('time').style.setProperty('--pos',state.phase*100+'%')
@@ -73,13 +98,20 @@ $('music').onclick=()=>{
  else music()
 }
 function play(value){
- playing=value
+ playing=value;dirty=true
  music()
  $('play').setAttribute('aria-label',playing?'Pause':'Play')
  $('play').innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg>':'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg>'
 }
 play(playing)
 $('play').onclick=()=>play(!playing)
+$('all').onclick=()=>{
+ $('program').close()
+ fullShow=true;entering=false;change=null
+ state.act=0;state.phase=0;state.solo=false;state.light=1
+ speed=1;$('rate').textContent='1×'
+ castLabel();camera('above',0);play(true)
+}
 $('rate').onclick=()=>{speed=speed===1?.5:speed===.5?.25:speed===.25?2:1;$('rate').textContent=speed+'×'}
 $('time').oninput=e=>{
  state.phase=e.target.valueAsNumber/1000
@@ -113,10 +145,17 @@ canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))}
 canvas.onpointerdown=e=>{
  if(e.button!==0)return
  const point={x:e.clientX,y:e.clientY,d:0}
+ if(pointers.size){
+  for(const p of pointers.values())p.d=10
+  point.d=10
+ }
  pointers.set(e.pointerId,point)
  capture(canvas,e,event=>{
-  if(state.clean&&point.d<5&&event?.type==='pointerup')hide()
   pointers.delete(e.pointerId)
+  if(point.d>=5||event?.type!=='pointerup')return
+  if(state.clean){hide();return}
+  const hit=show.pick(point.x,point.y)
+  if(hit>=0)camera('follow',hit)
  })
 }
 canvas.onpointermove=e=>{
@@ -128,6 +167,7 @@ canvas.onpointermove=e=>{
  if(prior){zoom(prior/separation());return}
  const c=state[state.mode],k=Math.min(.009,3.6/innerHeight)
  c.yaw-=dx*k
+ if(state.mode==='above'){zoom(Math.exp(dy*k*.5));return}
  const min=state.mode==='orbit'?-.255:-1.3
  c.pitch=clamp(c.pitch+dy*k,min,1.4)
  dirty=true
@@ -146,6 +186,8 @@ window.onkeydown=e=>{
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)play(!playing);return}
  if(e.repeat)return
  if(['1','2','3'].includes(e.key))select(+e.key-1)
+ if(e.code==='KeyG')switchCast()
+ if(e.code==='KeyA'&&state.mode!=='walk')camera('above')
  if(e.code==='KeyH'||(e.key==='Escape'&&state.clean)){hide();return}
  if(e.key==='Escape'&&state.mode!=='orbit'&&!state.clean)camera('orbit')
  keys.add(e.code)
@@ -170,16 +212,30 @@ function animate(now){
  if(change){
   change.time+=dt
   if(change.time>=.22&&!change.cut){
-   change.cut=true;state.act=change.id;state.phase=0;state.orbit=reset()
+   change.cut=true;state.act=change.id;state.phase=0
   }
   state.light=clamp(Math.abs(change.time-.22)/.22,.04,1)
   if(change.time>=.44)change=null
   dirty=true
  }else if(playing&&!dragging){
-  state.phase=(state.phase+speed*dt/acts[state.act].seconds)%1
+  // Carry fractional time across cuts. Fading inside each act keeps
+  // the 32 + 24 + 36 second programme on the same eight-count clock.
+  const length=acts[state.act].seconds
+  const elapsed=state.phase*length+speed*dt
+  if(elapsed>=length&&fullShow&&!state.solo){
+   state.act=(state.act+1)%acts.length
+   state.phase=(elapsed-length)/acts[state.act].seconds
+   entering=true
+  }else state.phase=(elapsed%length)/length
   dirty=true
  }
  if(!dirty)return
+ if(!change){
+  const length=acts[state.act].seconds
+  if(state.phase*length>.24)entering=false
+  const fade=Math.min(entering?state.phase:1,1-state.phase)*length/.24
+  state.light=fullShow&&!state.solo&&playing&&!dragging&&!reduce?clamp(fade,.08,1):1
+ }
  if(elapsed>65&&elapsed<800&&++slow===8)show.resize(.74)
  controls()
  show.draw(state)

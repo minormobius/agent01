@@ -51,7 +51,7 @@ export function path(act,phase){
   return {c,X,T,N,w,h,rail}
  }
  const u=(knot?1.22:.58)+acts[act].turns*t+.083*sin((act===2?6:5)*t)
- return {act,frame,u,pose:frame(u),t}
+ return {act,frame,u,pose:frame(u),turn,t}
 }
 
 export function orbitPosition(yaw,pitch,distance){

@@ -1,8 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {Group,Vector3} from '../vegas/three.js'
-import {path,acts,tau,aisle} from '../vegas/knot.js'
-import {showgirl} from '../vegas/showgirl.js'
+import {path,acts,tau,aisle,center} from '../vegas/knot.js'
+import {routine,pairs,swimmers} from '../vegas/chorus.js'
+import {showgirl,ensemble} from '../vegas/showgirl.js'
 import {crossedDoor} from '../vegas/hotel.js'
 
 const same=(a,b)=>assert.ok(a.distanceTo(b)<1e-7)
@@ -74,4 +75,79 @@ test('the aisle clears the footlights and booths, and the Flamingo accepts a spr
  assert.ok(crossedDoor(3861,22,3861,22.2))
  assert.ok(!crossedDoor(3866,19,3866,29))
  assert.ok(!crossedDoor(3861,10,3861,19))
+})
+
+const world=(body,local)=>local.clone().applyQuaternion(body.orientation).add(body.position)
+test('ten swimmers close each loop at the wrists and ankles as well as the hips',()=>{
+ for(const act of acts.keys()){
+  const first=routine(path(act,0)),last=routine(path(act,1))
+  assert.equal(first.length,10)
+  assert.equal(first.filter(d=>d.cool).length,5)
+  for(const [i,a] of first.entries()){
+   const b=last[i]
+   for(const key of ['position','X','Y','Z'])same(a[key],b[key])
+   for(const key of ['arms','feet'])for(const side of [0,1])same(world(a,a[key][side]),world(b,b[key][side]))
+  }
+ }
+})
+test('the opening locks five distinct palms to the high crossings, then opens to a ten-spoke wheel',()=>{
+ const curve=path(0,0),cast=routine(curve)
+ const grips=cast.filter(d=>d.grip).map(d=>world(d,d.arms[0]))
+ assert.equal(grips.length,pairs)
+ for(let i=0;i<pairs;i++){
+  const rail=curve.frame((.05+i/pairs)*tau).rail
+  assert.ok(grips.some(p=>p.distanceTo(rail)<1e-6))
+ }
+ const wheel=path(0,.23),inv=wheel.turn.clone().invert()
+ const spokes=routine(wheel).map(d=>{
+  assert.equal(d.grip,null)
+  const v=d.position.clone().sub(center).applyQuaternion(inv)
+  return Math.atan2(v.x,v.z)
+ }).sort((a,b)=>a-b)
+ for(let i=1;i<swimmers;i++)assert.ok(Math.abs(spokes[i]-spokes[i-1]-tau/swimmers)<1e-6)
+})
+test('the teams take turns diving through the torus and trade faces after one Möbius lap',()=>{
+ for(const phase of [.15,.62]){
+  const curve=path(1,phase),inv=curve.turn.clone().invert()
+  for(const d of routine(curve)){
+   const v=d.position.clone().sub(center).applyQuaternion(inv)
+   if(d.cool===(phase>.5))assert.ok(v.y<0&&Math.hypot(v.x,v.z)<1.2)
+   else assert.ok(v.y>2&&Math.hypot(v.x,v.z)>3)
+  }
+ }
+ for(const phase of [0,.07,.21,.32,.49]){
+  const before=routine(path(2,phase)),after=routine(path(2,phase+.5))
+  for(let i=0;i<swimmers;i++)same(before[i].position,after[(i+pairs)%swimmers].position)
+ }
+})
+test('heads, hands, ankles and bodies clear the other swimmers throughout each figure',()=>{
+ for(const act of acts.keys())for(let k=0;k<120;k++){
+  const bodies=routine(path(act,k/120)).map(d=>{
+   const local=[new Vector3(),new Vector3(0,.57,.03),...d.arms,...d.feet]
+   const radius=[.20,.25,.08,.08,.112,.112]
+   return local.map((v,i)=>({p:world(d,v),r:radius[i]}))
+  })
+  for(let i=0;i<swimmers;i++)for(let j=0;j<i;j++){
+   for(const a of bodies[i])for(const b of bodies[j])
+    assert.ok(a.p.distanceTo(b.p)>a.r+b.r)
+  }
+ }
+})
+test('the ensemble reuses the same instance buffers across acts and reverse seeks',()=>{
+ const team=ensemble(new Group())
+ const draw=curve=>team.update(curve,routine(curve))
+ draw(path(0,0))
+ const meshes=team.rig.children,buffers=meshes.map(m=>m.instanceMatrix)
+ assert.ok(meshes.length>0&&meshes.length<20)
+ const snapshot=()=>buffers.map(b=>b.array.slice())
+ const start=snapshot()
+ for(const curve of [path(1,.6),path(2,.36),path(0,.25),path(0,0)]){
+  draw(curve)
+  assert.equal(meshes.length,buffers.length)
+  meshes.forEach((mesh,i)=>{
+   assert.equal(mesh.instanceMatrix,buffers[i])
+   assert.ok(mesh.instanceMatrix.array.every(Number.isFinite))
+  })
+ }
+ assert.deepEqual(snapshot(),start)
 })

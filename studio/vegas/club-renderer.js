@@ -2,7 +2,9 @@ import * as T from './three.js'
 import {path,center,orbitPosition} from './knot.js'
 import {stage} from './club-stage.js'
 import {club} from './club-room.js'
-import {showgirl} from './showgirl.js'
+import {showgirl,ensemble} from './showgirl.js'
+import {routine} from './chorus.js'
+import {water} from './club-water.js'
 
 const V=T.Vector3
 const screenVertex=`
@@ -37,7 +39,7 @@ export function theater(canvas){
  const renderer=new T.WebGLRenderer({canvas,powerPreference:'high-performance'})
  const camera=new T.PerspectiveCamera(51,1,.044,75)
  const scene=new T.Scene(),room=new T.Group()
- const decor=club(room),doll=showgirl(room)
+ const decor=club(room),doll=showgirl(room),team=ensemble(room),pool=water(room)
  const platforms=[0,1,2].map(i=>stage(room,i))
  scene.background=new T.Color(0x060411)
  scene.add(room,decor.floor)
@@ -50,7 +52,7 @@ export function theater(canvas){
  const bloom=full(highlight),finish=full(film)
  const quad=new T.Mesh(new T.PlaneGeometry(2,2),bloom),screen=new T.OrthographicCamera()
  quad.frustumCulled=false
- let aspect,quality=1,lastAct,lastPhase,star
+ let aspect,quality=1,lastAct,lastPhase,lastSolo,cast,curve
  function resize(scale=quality){
   quality=scale
   const ratio=Math.min(2,devicePixelRatio,1900/Math.max(innerWidth,innerHeight))*scale
@@ -64,25 +66,31 @@ export function theater(canvas){
  resize()
  function draw(state){
   const {act,phase,mode,walk,orbit,follow}=state
-  if(act!==lastAct||phase!==lastPhase){
-   const curve=path(act,phase)
+  if(act!==lastAct||phase!==lastPhase||lastSolo!==state.solo){
+   curve=path(act,phase)
    platforms.forEach(({group},i)=>group.visible=i===act)
    platforms[act].update(curve)
-   star=doll.update(curve)
-   lastAct=act;lastPhase=phase
+   doll.rig.visible=state.solo;team.rig.visible=pool.group.visible=!state.solo
+   if(state.solo)cast=[doll.update(curve)]
+   else{
+    cast=routine(curve)
+    team.update(curve,cast)
+    pool.update(curve,cast)
+   }
+   lastAct=act;lastPhase=phase;lastSolo=state.solo
   }
   let cut=0
   camera.up.set(0,1,0)
   const narrow=aspect<.94
   // The orbit crane can pass above the chandelier. Keep the ceiling
   // and the fixtures on our side of the lens out of the proscenium.
-  camera.near=mode==='orbit'?6.1:.044
+  camera.near=mode==='orbit'||mode==='above'?6.1:.044
   if(mode==='walk'){
    camera.fov=narrow?86:69
    camera.position.set(walk.x,1.67,walk.z)
    camera.rotation.set(walk.pitch,-walk.yaw,0,'YXZ')
   }else if(mode==='follow'){
-   const {X,Y,Z,position}=star
+   const {X,Y,Z,position}=cast[state.lead]
    const focus=position.clone().addScaledVector(Y,.03)
    const direction=Z.clone().multiplyScalar(Math.cos(follow.yaw)).addScaledVector(X,Math.sin(follow.yaw))
    direction.multiplyScalar(Math.cos(follow.pitch)).addScaledVector(Y,Math.sin(follow.pitch))
@@ -92,13 +100,24 @@ export function theater(canvas){
    camera.up.copy(Y)
    camera.lookAt(focus)
    camera.fov=narrow?68:61
+  }else if(mode==='above'){
+   // Look along the axis of the entire moving surface. Keep the horizon
+   // stable through its axial spin so that the pattern can rotate in shot.
+   const axis=new V(0,1,0).applyQuaternion(curve.turn)
+   camera.up.crossVectors(axis,new V(1,0,0)).normalize().applyAxisAngle(axis,state.above.yaw)
+   camera.position.copy(center).addScaledVector(axis,14)
+   camera.lookAt(center)
+   camera.fov=2*Math.atan((narrow?.523:.646)*Math.max(1,1/aspect)*state.above.zoom)*180/Math.PI
   }else{
    // Fit the stage in the shorter viewport dimension without moving the
    // camera through the wall on narrow screens.
    const size=Math.max(1,1/aspect)
-   camera.fov=2*Math.atan((narrow?.438:.511)*size*orbit.zoom)*180/Math.PI
+   const span=state.solo?(narrow?.438:.511):(narrow?.527:.64)
+   camera.fov=2*Math.atan(span*size*orbit.zoom)*180/Math.PI
    camera.position.copy(orbitPosition(orbit.yaw,orbit.pitch,12.65))
-   camera.lookAt(center)
+   const aim=center.clone()
+   if(!state.solo&&act!==2)aim.addScaledVector(new V(0,1,0).applyQuaternion(curve.turn),1.5)
+   camera.lookAt(aim)
   }
   platforms[act].group.traverse(m=>{if(m.isMesh)m.material.uniforms.cut.value=cut})
   camera.updateProjectionMatrix()
@@ -120,5 +139,18 @@ export function theater(canvas){
   quad.material=finish
   renderer.setRenderTarget(null);renderer.render(quad,screen)
  }
- return {resize,draw}
+ function pick(x,y){
+  if(!cast)return -1
+  let best=Math.max(28,Math.min(innerWidth,innerHeight)*.065),index=-1
+  cast.forEach(({position,Y},i)=>{
+   for(const d of [-.44,.03,.52]){
+    const v=position.clone().addScaledVector(Y,d).project(camera)
+    if(Math.abs(v.z)>1)continue
+    const distance=Math.hypot((v.x+1)*innerWidth/2-x,(1-v.y)*innerHeight/2-y)
+    if(distance<best){index=i;best=distance}
+   }
+  })
+  return index
+ }
+ return {resize,draw,pick}
 }

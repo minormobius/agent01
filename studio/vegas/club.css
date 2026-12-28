@@ -49,6 +49,8 @@ h3{color:#ffdab4;font-size:15px;margin:18px 0 3px}
 p{margin:0;color:#f2dfe3}
 .keys{font-size:13px;color:#d9b9c4;margin:19px 0;border-top:var(--line);padding-top:15px}
 #strip{color:var(--gold);justify-content:start}
+#all{margin:15px 0 5px;background:linear-gradient(145deg,#ffe1ad,#ffba7f);color:#340f1b;font-weight:680}
+#all span{font-weight:500;padding-left:6px;border-left:1px solid #340f1b45}
 .clean :is(header,footer,#stick){display:none}
 #error{position:fixed;top:40%;text-align:center;width:100%}
 @media(max-width:875px){
@@ -100,3 +102,39 @@ p{margin:0;color:#f2dfe3}
 #music{width:33px;padding:0;color:var(--gold)}
 #music[aria-pressed=true] #mute,#music[aria-pressed=false] #waves{display:none}
 @media(max-height:520px) and (min-width:560px){#timebar{width:min(28%,230px)}#rate{width:36px}#music{width:25px}}
+
+/* Ensemble and solo share the programme and playback controls. */
+#cast{color:var(--gold);gap:7px;width:auto;padding:0 14px}
+#cast.solo #company{display:none}
+#cast .swap{width:16px;height:16px}
+#deck,#timebar{width:min(100%,930px)}
+@media(max-width:930px){
+ #deck nav button{padding:0 11px;gap:6px}
+}
+@media(max-width:810px){
+ #deck nav button{padding:0 8px;gap:4px;font-size:12px}
+}
+@media(max-width:875px){
+ #cast{padding:0;width:44px}
+ #cast span,#cast .swap{display:none}
+}
+@media(max-width:705px){
+ #cast{width:38px}
+ header .left{flex-direction:column}
+ #deck,#timebar{width:min(100%,396px)}
+}
+@media(max-width:362px){
+ #deck nav button{padding:0 4px;font-size:11px}
+}
+@media(max-height:520px) and (min-width:560px){
+ #deck{width:auto}
+ #timebar{width:min(28%,230px)}
+ header .left{flex-direction:row}
+ #cast{height:35px;width:35px;padding:0}
+ #cast span,#cast .swap{display:none}
+ #deck #views button{font-size:0;gap:0;padding:0 8px}
+}
+@media(max-height:520px) and (max-width:704px){
+ #deck #acts button{font-size:0;gap:0;padding:0 6px}
+ #timebar{width:34%}
+}
