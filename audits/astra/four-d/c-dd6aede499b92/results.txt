@@ -1,0 +1,40 @@
+=== orig_box_ends ===
+(-2,0) 518 splits, maximum depth 15
+(-1,0) 44881 splits, maximum depth 25
+(1,-1) 11744 splits, maximum depth 27
+(2,-1) 6780 splits, maximum depth 21
+(0,1) 9096 splits, maximum depth 25
+(1,1) 6667 splits, maximum depth 21
+(2,1) 82799 splits, maximum depth 27
+(-3,0) 45720 splits, maximum depth 25
+(-4,0) 122831 splits, maximum depth 27
+(-5,0) 272403 splits, maximum depth 30
+(-6,0) 381574 splits, maximum depth 32
+(-7,0) 1379 splits, maximum depth 18
+(-8,0) 100081 splits, maximum depth 27
+(-9,0) 122729 splits, maximum depth 28
+=== ends ===
+14 types, 58 transitions. Off spine >= 2/3.
+3 spine sites, 2 E, 2 W. Runs by start: {('W', 0): 4}
+9 spine sites, 7 E, 6 W. Runs by start: {('W', 7): 3, ('E', 1): 5, ('E', 4): 5}
+3 spine, gaps [12] at least 7 off spine
+9 spine, gaps [7, 7, 5, 5] at least 25 off spine
+=== orig_placement ===
+(5, 19) 113 subsets, unique minimum [8, 9, 10]
+3 spine, at least 7 off spine
+(8, 17) 113 subsets, unique minimum [13, 14, 15]
+(18, 30) 9852 subsets, unique minimum [18, 19, 20, 28, 29, 30]
+(31, 40) 113 subsets, unique minimum [33, 34, 35]
+(41, 52) 1028 subsets, unique minimum [45, 46, 47, 48]
+9 spine, at least 29 off spine
+=== chart ===
+1122 sites 3118 clauses, budget 3
+unique at or below budget [(2, 8), (2, 9), (2, 10)]
+748 sites 2056 clauses, budget 3
+unique at or below budget [(2, 13), (2, 14), (2, 15)]
+946 sites 2609 clauses, budget 6
+unique at or below budget [(2, 18), (2, 19), (2, 20), (2, 28), (2, 29), (2, 30)]
+748 sites 2056 clauses, budget 3
+unique at or below budget [(2, 33), (2, 34), (2, 35)]
+924 sites 2556 clauses, budget 4
+unique at or below budget [(2, 45), (2, 46), (2, 47), (2, 48)]

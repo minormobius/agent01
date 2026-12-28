@@ -1,0 +1,23 @@
+=== agree ===
+V prover minus formula: least -2.60e-09 largest -4.39e-10, over 1500 rays; row value agrees with val() to 8.9e-16
+W prover minus formula: least -5.88e-09 largest -5.71e-10, over 2100 rays; row value agrees with val() to 1.8e-15
+E prover minus formula: least -6.01e-09 largest -6.89e-10, over 2100 rays; row value agrees with val() to 1.8e-15
+=== edgecheck ===
+nonzero transfers 66
+V largest per-ray L1 coefficient difference vs JSON 7.513e-12
+V 2400 direct evaluation errors -4.365262373795531e-09 -1.5826105210408128e-13
+W largest per-ray L1 coefficient difference vs JSON 9.976e-12
+W 2400 direct evaluation errors -5.973080696719535e-09 -1.2433475792908037e-13
+E largest per-ray L1 coefficient difference vs JSON 9.976e-12
+E 2400 direct evaluation errors -4.476750969928389e-09 -1.622231149819565e-13
+VW max reversal error 7.5939044830650715e-16
+VE max reversal error 7.074961276554159e-16
+WE max reversal error 7.476658181460039e-16
+admissible five-ray shape checks 6004
+=== tiny ===
+1 g=6.97531820318e-10 a=0.088972563 search=-0.7882202840 formula=+0.8516039184 cpp=+0.8516039145 minlift=0.000265965
+1 g=9.99999e-10 a=0.088972563 search=-0.7882202840 formula=+0.8515994136 cpp=+0.8515994098 minlift=0.000265965
+1 g=1.000001e-09 a=0.088972563 search=+0.8515994136 formula=+0.8515994136 cpp=+0.8515994097 minlift=0.000265965
+2 g=3.79906596866e-10 a=0.32643262 search=+2.1122367462 formula=+1.3960837917 cpp=+1.3960837868 minlift=0.0234236
+2 g=9.99999e-10 a=0.32643262 search=+2.1122367460 formula=+1.3961206551 cpp=+1.3961206501 minlift=0.0234236
+2 g=1.000001e-09 a=0.32643262 search=+1.3961206552 formula=+1.3961206552 cpp=+1.3961206502 minlift=0.0234236

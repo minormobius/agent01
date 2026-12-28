@@ -1,0 +1,7 @@
+=== records ===
+One-percent comparison bounds pass.
+694 278 417 splits, passed, excluded. Maximum depth 18
+=== projections ===
+mode=0 outside=756 proved=346 depth=9 area=1
+mode=1 outside=1098 proved=176104 depth=10 area=1
+mode=2 outside=1701 proved=72025 depth=10 area=1

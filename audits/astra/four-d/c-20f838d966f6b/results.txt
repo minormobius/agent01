@@ -1,0 +1,64 @@
+=== saturation ===
+('E', 1, -315) 31 leaves
+('W', -1, 1410) 52 leaves
+('W', -1, 1260) 40 leaves
+('W', -1, 1040) 50 leaves
+('W', -1, 910) 57 leaves
+('W', -1, 715) 61 leaves
+('W', -1, 580) 65 leaves
+('W', -1, 406) 80 leaves
+('W', -1, 0) 298 leaves
+('W', 1, -330) 2621 leaves
+('wide M', 1) 24 leaves
+('M', 1) 65 leaves
+('wide M', -1) 15 leaves
+('M', -1) 6 leaves
+('L', 1) 18 leaves
+('L-M', 1) 21 leaves
+('L-L', 1) 35 leaves
+('F', -1) 11 leaves
+('F-small', -1) 7 leaves
+('F-M', -1) 8 leaves
+('F-L', -1) 11 leaves
+3 fast, lower in thousandths 4260
+4 fast, lower in thousandths 5765
+5 fast, lower in thousandths 7260
+6 fast, lower in thousandths 8670
+two fast, lower in millionths 3304872
+('one fast', -1) 53 leaves
+('one fast', 1) 206 leaves
+limit in millionths, conservative, uncapped, saturated, upper
+0 [-245782, -215179, -226967, -196365]
+3 [8388965, 8388965, 8388965, 8388965]
+5 [1410658, 1441032, 1417393, 1447767]
+6 [7866205, 7866205, 7894338, 7894338]
+combined 436167
+finite in millionths, conservative, uncapped, saturated, upper
+0 [-245815, -215182, -227000, -196368]
+3 [8388987, 8388987, 8388987, 8388987]
+5 [1410661, 1441032, 1417395, 1447767]
+6 [7866272, 7866272, 7894406, 7894406]
+combined 437324
+verified in S at E6 [5, 9, 12, 18, 21]
+=== pairs ===
+fast pair lower ppm 3305522
+g>=1 one fast pair / M50 / M30 in ppm -2389923 -963146 -36541
+g<=1 one fast pair / M50 / M30 in ppm -2389967 -969509 -59951
+F, F small, F next to M, F next to L
+1446063 1813431 1650704 1808021
+L, L next to M, L next to L
+-314975 -159501 -104017
+W small -329998
+W g >= 1.0 22
+W g >= 2.0 406058
+W g >= 2.5 580827
+W g >= 3.0 715125
+W g >= 4.0 910900
+W g >= 5.0 1040416
+W g >= 8.0 1260937
+W g >= 12.0 1410037
+3 fast with restricted others 4260 FFFMLM
+4 fast with restricted others 5765 FFFFML
+5 fast with restricted others 7260 FFFFFL
+6 fast with restricted others 8670 FFFFFF
+pooled margin per x, binary enhancement ppm 22135 209101

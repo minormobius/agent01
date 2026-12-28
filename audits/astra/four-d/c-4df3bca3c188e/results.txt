@@ -1,0 +1,26 @@
+=== box_forced ===
+E: 327227 splits, 1218 excluded, 326010 passed, maximum depth 21
+W: 144678 splits, 1807 excluded, 142872 passed, maximum depth 22
+=== orig_box_forced ===
+(-2,0) 518 splits, maximum depth 15
+(-1,0) 44881 splits, maximum depth 25
+(1,-1) 11744 splits, maximum depth 27
+(2,-1) 6780 splits, maximum depth 21
+(0,1) 9096 splits, maximum depth 25
+(1,1) 6667 splits, maximum depth 21
+(2,1) 82799 splits, maximum depth 27
+=== orig_forced ===
+6828 states, 27261 transitions, 20 passes
+potential range -22 0
+=== projections ===
+mode=0 outside=756 proved=346 depth=9 area=1
+mode=1 outside=1098 proved=176104 depth=10 area=1
+mode=2 outside=1701 proved=72025 depth=10 area=1
+=== count ===
+6828 vertices 27261 edges, synchronous rounds 39 range -22 0
+14 vertices 58 edges, synchronous rounds 5 range -3 0
+14 vertices 58 edges, synchronous rounds 5 range -1 0
+period 9 first rim 13 suffix marks [2] one per run 16 two per run 19
+period 3 first rim 4 suffix marks [1] one per run 5 two per run 6
+step, transverse, opposite, sign cutoffs pass at 1/40
+step, transverse, opposite, sign cutoffs pass at 1/100

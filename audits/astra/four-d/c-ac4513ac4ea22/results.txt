@@ -1,0 +1,35 @@
+=== orig_box_five ===
+(-2,0) 518 splits, maximum depth 15
+(-1,0) 44881 splits, maximum depth 25
+(1,-1) 11744 splits, maximum depth 27
+(2,-1) 6780 splits, maximum depth 21
+(0,1) 9096 splits, maximum depth 25
+(1,1) 6667 splits, maximum depth 21
+(2,1) 82799 splits, maximum depth 27
+(-3,0) 45720 splits, maximum depth 25
+(-4,0) 122831 splits, maximum depth 27
+=== orig_box_five2 ===
+(-2,0) 518 splits, maximum depth 15
+(-1,0) 44881 splits, maximum depth 25
+(1,-1) 11744 splits, maximum depth 27
+(2,-1) 6780 splits, maximum depth 21
+(0,1) 9096 splits, maximum depth 25
+(1,1) 6667 splits, maximum depth 21
+(2,1) 82799 splits, maximum depth 27
+(-3,0) 45720 splits, maximum depth 25
+(-4,0) 122831 splits, maximum depth 27
+(-5,0) 272403 splits, maximum depth 30
+(-6,0) 381574 splits, maximum depth 32
+(-7,0) 1379 splits, maximum depth 18
+=== five ===
+14 site types, 58 transitions. Off-spine fraction >= 5/8.
+9 spine sites, 7 E, 6 W. Runs by start: {('W', 7): 3, ('E', 1): 5, ('E', 4): 5}
+3 spine sites, 2 E, 2 W. Runs by start: {('W', 0): 4}
+=== count ===
+6828 vertices 27261 edges, synchronous rounds 39 range -22 0
+14 vertices 58 edges, synchronous rounds 5 range -3 0
+14 vertices 58 edges, synchronous rounds 5 range -1 0
+period 9 first rim 13 suffix marks [2] one per run 16 two per run 19
+period 3 first rim 4 suffix marks [1] one per run 5 two per run 6
+step, transverse, opposite, sign cutoffs pass at 1/40
+step, transverse, opposite, sign cutoffs pass at 1/100
