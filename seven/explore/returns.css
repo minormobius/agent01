@@ -68,3 +68,14 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #nine-grid .picked{background:#006f68;font-weight:700;color:#fff}
 #nine .count-proof+.count-proof{margin-top:0;border-top:0}
 #nine #run-result{min-height:0}
+
+#spread,#runs{scroll-margin-top:12px}
+#spread-ring{display:block;background:#112e40;width:100%;border-radius:12px}
+#spread-note{margin:9px 0;text-align:center}
+#spread label{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#spread-index{font-variant-numeric:tabular-nums;color:var(--sea)}
+#spread-pick{width:100%;margin:0;min-height:44px;accent-color:var(--sea)}
+#spread-result{margin:0}
+#group-picks[hidden]{display:none}
+#group-picks button{padding:4px 2px;white-space:nowrap}
+#nine .modes button{min-height:44px}
