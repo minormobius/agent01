@@ -8,7 +8,7 @@
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="reach.css">
  <link rel="stylesheet" href="pleat.css">
- <link rel="stylesheet" href="returns.css?v=49">
+ <link rel="stylesheet" href="returns.css?v=50">
 </head>
 <body>
 <header><nav class="wrap" aria-label="Seven around">
@@ -169,12 +169,12 @@
    <p>In the nine-step pattern, each block needs at least <strong>37 more active sites</strong> beyond the thirteen first-ring tips. The count through ring twelve allows different patterns in every block. The earlier bound was 49/58 through eleven rings.</p>
    <div class="figures">
     <div>One block, rings 2–12 <strong>At least 37</strong></div>
-    <div>Repeating through ring 8 <strong>At least 44</strong></div>
+    <div>Repeating through ring 8 <strong>At least 46</strong></div>
     <div>Repeating through ring 7 <strong>At least 53</strong></div>
    </div>
    <p>An active site inside ring nine costs at least five active sites across rings nine to twelve. Otherwise a short run would end in a forbidden triple or four blocked corners. The last two rows count repeated sets confined through the indicated ring. Only the active sites have to repeat. Their speeds and directions may vary.</p>
    <p>Try <strong>36 fails</strong> in the viewer. O01–O07 are the last seven open placements. Each fails at the white center on ring seven, even allowing help from the next block.</p>
-   <p>In the separate repeat search, four consecutive corners eliminate all 36 previous placements at 34 sites. None pass at 35. All 90 at 36 fail around a center on ring seven. The sixteen at 37 survive that test, then fail twice on ring two. With the new rule, even 43 sites fail through ring eight.</p>
+   <p>In the separate repeat search, four consecutive corners eliminate all 36 previous placements at 34 sites. None pass at 35. All 90 at 36 fail around a center on ring seven. The sixteen at 37 survive that test, then fail twice on ring two. With the new rule, even 45 sites fail through ring eight.</p>
    <p class="fine">These are lower bounds for the zero growth exponent. They leave the existence of an infinite sheet open. The exponent slider above covers a different weighting rule.</p>
    <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/b038d224a3ede06278794c62d2e8230758eb125b/seven/lab/forever/screw/twelve.md">Read the 50/59 proof →</a><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md">Read the two-thirds proof →</a><a href="#nine">Inspect the nine steps ↓</a></div>
   </div>
@@ -245,8 +245,8 @@
    <p>The new proof uses the direction of motion at the center. The exact return forces all seven neighbors to move. On either side of the triple, three quiet neighbors would force a last turn that cannot close. One quiet side rules the pattern out.</p>
    <p>In G57 and G59 the blocked triples reach the first rim. Look at centers 20 and 35 on ring two. The earlier scan skipped this boundary. Keeping every dot in either pattern now costs at least 81 sites in a repeat confined through ring eight.</p>
    <p>Rearrange the dots and confine the repeat through ring seven. Just two patterns pass at the minimum of 53. One reverses the other. Both end at ring three, with two runs of eleven. The shared children are spaced 2, 3, 3, 2 steps apart. Select the middle gaps in the diagram to find their common endpoint.</p>
-   <p>In the left run of H53, look at sites 67, 70 and 73. They can’t all fold onto one point. That would force the two edges from site 70 to its parents to meet at an angle other than 60°. At least one of the two middle gaps must stay open. A full motion is still unknown.</p>
-   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/df11728085fe0587b85201a1aeb44ae9b403ff09/seven/lab/forever/screw/paired.md">Why one gap must stay open →</a><a href="https://github.com/minormobius/agent01/blob/df11728085fe0587b85201a1aeb44ae9b403ff09/seven/lab/forever/screw/oneflank.md">Read the one-sided proof →</a><a href="https://github.com/minormobius/agent01/blob/df11728085fe0587b85201a1aeb44ae9b403ff09/seven/lab/forever/screw/oneflank.py">Replay the search →</a></div>
+   <p>In the left run of H53, look at sites 67, 70 and 73. They can’t all fold onto one point. That would force the two edges from site 70 to its parents to meet at an angle other than 60°. In each run, one of the middle gaps must span more than 1/4000 of an edge length in space. A full motion is still unknown.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/12887c90be74684c87ff8f6a28a0f843d53268ea/seven/lab/forever/screw/paired.md">Why one gap must stay open →</a><a href="https://github.com/minormobius/agent01/blob/12887c90be74684c87ff8f6a28a0f843d53268ea/seven/lab/forever/screw/oneflank.md">Read the one-sided proof →</a><a href="https://github.com/minormobius/agent01/blob/12887c90be74684c87ff8f6a28a0f843d53268ea/seven/lab/forever/screw/oneflank.py">Replay the search →</a></div>
    <p class="eyebrow">Four corners &nbsp; / &nbsp; Proof draft</p>
    <h2>One trip around the star turns twice</h2>
    <p>Pick four consecutive active corners around a center. Each corner has four neighbors outside the star. If they all stay quiet, their rays turn by 60° three times. The first ray points exactly opposite the last.</p>
@@ -353,6 +353,6 @@
  </section>
  <footer><a href="contact.html#three">← The earlier three-copy bound</a><a href="./#library">All explorers ↑</a></footer>
 </main>
-<script type="module" src="returns.js?v=49"></script>
+<script type="module" src="returns.js?v=50"></script>
 </body>
 </html>
