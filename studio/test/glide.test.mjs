@@ -28,6 +28,10 @@ function land(c,seconds=80){
   assert.ok(wing.p.distanceTo(before)<30,'no position jump')
  }
  assert.ok(!c.glide,'expected touchdown')
+ if(!c.roof){
+  assert.ok(!streets.solid(c.s,c.x))
+  assert.ok(!streets.obstacle(c.s,c.x,.44,true))
+ }
  assert.ok(xyz(c).distanceTo(wing.p)<1.7,'feet at touchdown')
  assert.ok(Math.abs(c.h-(c.roof?roofs.sample(c.s,c.x).h:0))<1e-6)
 }
@@ -71,7 +75,7 @@ test('walking off the actual ledge opens a steerable wing, with braking and paus
  land(c)
 })
 test('the glowing rim rolls gravity onto the other lap, including the unequal airport margins',()=>{
- for(const base of [0,L])for(const [z,side] of [[3400,-1],[3400,1],[800,1],[4800,-1],[4800,1],[790,1],[6600,-1]]){
+ for(const base of [0,L])for(const [z,side] of [[3350,-1],[3400,-1],[3400,1],[800,1],[4800,-1],[4800,1],[790,1],[6600,-1]]){
   const s=z+base,c={s,x:side*(width(s,side)-12),h:0,yaw:side*Math.PI/2}
   walk(c,world,0,side*6)
   assert.ok(c.glide)
@@ -96,7 +100,7 @@ test('airborne exits retain world coordinates, even when crossing the axis',()=>
 })
 test('descending beside a taller facade cannot promote feet to its roof',()=>{
  const c={s:3200,x:0,h:35,yaw:Math.PI/2}
- const tall={streets:{solid:()=>false},roofs:{sample:(s,x)=>x>5?{h:200,id:1}:{h:0,id:-1}}}
+ const tall={streets:{solid:()=>false,obstacle:()=>null},roofs:{sample:(s,x)=>x>5?{h:200,id:1}:{h:0,id:-1}}}
  jump(c)
  for(let i=0;c.glide&&i<240;i++)glide(c,tall,.1)
  assert.ok(!c.glide&&c.h===0&&c.x<=5)

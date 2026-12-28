@@ -63,7 +63,7 @@ function overlook(id,base){
  Object.assign(state,street)
  const j=jumps.find(j=>j.roof>=0&&j.id===id)||jumps.find(j=>j.id==='encore')
  if(id==='rim'){
-  Object.assign(state,{s:3400+base,x:-588,yaw:-Math.PI/2,pitch:-.25})
+  Object.assign(state,{s:3350+base,x:-588,yaw:-Math.PI/2,pitch:-.25})
  }else{
   Object.assign(state,{s:j.s+base,x:j.x,pitch:-.38})
   state.yaw=towardStrip(state)

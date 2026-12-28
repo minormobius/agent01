@@ -120,6 +120,26 @@ export function walk(c,world,ds,dx){
  }
 }
 
+// A roof is inset from its facade. At street level use the walker's
+// clearance as well, especially after sliding down a tall wall.
+function obstructed(world,s,x){
+ return world.streets.solid(s,x)||world.streets.obstacle(s,x,.48,true)
+}
+function touchdown(c,world,s,x,floor){
+ if(floor.id<0&&obstructed(world,s,x)){
+  // Find the closest free stance, preferring the approach side. Never
+  // move through another tower or across the rim to resolve a contact.
+  search:for(let r=.28;r<=6;r+=.28)for(let k=0;k<16;k++){
+   const a=c.yaw+k*Math.PI/8
+   const z=s-r*Math.cos(a),u=x-r*Math.sin(a)
+   if(Math.abs(u)>width(z,Math.sign(u))-7||obstructed(world,z,u)||world.roofs.sample(z,u).id>=0)continue
+   s=z;x=u;break search
+  }
+ }
+ Object.assign(c,{s,x,pitch:-.12})
+ stand(c,floor)
+}
+
 function step(c,world,dt,steer,trim){
  const g=c.glide,{p,v,f}=g
  g.time+=dt
@@ -168,21 +188,21 @@ function step(c,world,dt,steer,trim){
  const over=Math.abs(b.x)<=b.edge
  const ground=over?world.roofs.sample(b.s,b.x):{h:0,id:-1}
  const deck=Math.max(ground.h,over&&Math.abs(b.x)>b.edge-6&&air<=0?1.34:0)
- if(over&&b.h<=deck){
-  if(f.h<deck-.65||ground.id<0&&world.streets.solid(b.s,b.x)){
+ const wall=over&&b.h<6&&ground.id<0&&obstructed(world,b.s,b.x)
+ if(over&&(b.h<=deck||wall)){
+  if(f.h<deck-.65||wall){
    // Do not snap up a wall. Stop sideways travel and slide down it.
    const vertical=v.dot(f.up)
    v.copy(f.up).multiplyScalar(vertical)
    const slide=p.clone().addScaledVector(v,dt)
    const below=field(slide,f.s)
    const floor=world.roofs.sample(f.s,f.x)
-   if(below.h<=floor.h){stand(c,floor);return}
+   if(below.h<=floor.h){touchdown(c,world,f.s,f.x,floor);return}
    p.copy(slide);g.f=below;c.h=below.h
    g.clearance=below.h-floor.h;g.speed=v.length()
    return
   }
-  Object.assign(c,{s:b.s,x:b.x,pitch:-.12})
-  stand(c,ground)
+  touchdown(c,world,b.s,b.x,ground)
   return
  }
  if(Math.abs(b.s-f.s)>L/2)g.wraps++

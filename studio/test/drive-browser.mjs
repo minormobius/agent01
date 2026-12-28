@@ -67,10 +67,19 @@ for(const mobile of [true,false]){
   console.log('PASS touch jump, lap 2',await p.innerText('#airStats'))
   assert.equal(await p.getAttribute('#throttle','aria-valuenow'),'0')
   await p.waitForTimeout(650)
+  // Bail out on the first airborne frame. Waiting for a second browser
+  // round trip here can let a slow renderer finish the whole fall.
+  await p.evaluate(()=>{
+   const info=document.getElementById('jumpInfo')
+   const observer=new MutationObserver(()=>{
+    if(!info.classList.contains('aloft'))return
+    observer.disconnect()
+    document.getElementById('out').click()
+   })
+   observer.observe(info,{attributes:true,attributeFilter:['class']})
+  })
   await touch('Start',await point('gas',4))
-  await p.waitForSelector('#jumpInfo.aloft')
   await touch('End')
-  await p.tap('#out')
   await p.waitForSelector('#glideHUD')
   await p.tap('#glideReset')
   await p.waitForSelector('#walkbar')
