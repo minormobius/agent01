@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[A signed margin below 1/42 of the central weight](credit.md) ·
 [Edges between tips · 41.01% and 28.14% off the line](adjacent.md) ·
 [Two tips can stop beside a debtor](two_still.md) ·
 [Counterexamples to a first-ring balance of one](thin_tips.md) ·
