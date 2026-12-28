@@ -912,10 +912,12 @@ import {rearrange,offLineShare} from '../explore/returns-scene.js'
  }
  let previous=1
  for(let value=1;value<=100;value++){
-  const {share,retained}=offLineShare(value/100)
-  assert.ok(share>0&&share<previous&&share<retained)
+  const {share,oneCorner,twoStep}=offLineShare(value/100)
+  assert.ok(twoStep>0&&twoStep<oneCorner&&oneCorner<share&&share<previous)
   previous=share
  }
- assert.equal(Math.floor(offLineShare(.25).share*10000),1017)
+ assert.equal(Math.floor(offLineShare(.25).twoStep*10000),1017)
+ assert.equal(Math.floor(offLineShare(.25).oneCorner*10000),2332)
+ assert.equal(Math.floor(offLineShare(.25).share*10000),2843)
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')
 }

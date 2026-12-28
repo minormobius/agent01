@@ -154,13 +154,43 @@ function percentMinimum(p){
 }
 function share(){
  const power=+el('power').value,s=power/100
- const {retained,share:floor}=offLineShare(s)
+ const {twoStep,oneCorner,share:floor}=offLineShare(s)
  el('s-value').textContent=s.toFixed(2)
  for(const b of document.querySelectorAll('[data-power]'))b.setAttribute('aria-current',String(+b.dataset.power===power))
- el('retain').textContent='≥ '+percentMinimum(retained)
+ el('two-step').textContent='≥ '+percentMinimum(twoStep)
+ el('one-corner').textContent='≥ '+percentMinimum(oneCorner)
+ el('isolated').textContent='≥ '+percentMinimum(floor)
  el('share-report').textContent='At least '+percentMinimum(floor)+' of the total weight lies off the zigzag in this limit.'
+ el('weight-scope').textContent=(s===1?
+  'For the full lists this bound needs no extra growth assumption. At exponent 1, the capped sum is finite at every fixed scale.':
+  'Conditional on the capped sum being finite at each fixed scale for the full lists. This is open at exponent '+s.toFixed(2)+'.')+
+  ' Teal shows the minimum as the cap scale goes to zero, then the spatial discount rate goes to zero.'
  document.querySelector('.sharebar i').style.width=100*floor+'%'
 }
 for(const b of document.querySelectorAll('[data-power]'))b.onclick=()=>{el('power').value=b.dataset.power;share()}
 el('power').oninput=share
 share()
+
+function quiet(){
+ const s=el('quiet-line'),v=+el('quiet-pick').value
+ const xy=i=>[36+56*i, i%2?128:36]
+ const blocked=[v-2,v-1,v+1,v+2]
+ s.replaceChildren()
+ for(let i=0;i<7;i++){
+  svg(s,'polygon',{points:[i,i+1,i+2].map(j=>xy(j).join(',')).join(' '),fill:'#224758',stroke:'#648897','stroke-width':2})
+ }
+ for(const j of blocked){
+  const [x1,y1]=xy(v),[x2,y2]=xy(j)
+  svg(s,'line',{x1,y1,x2,y2,stroke:'#ffb87a','stroke-width':5})
+ }
+ for(let j=0;j<9;j++){
+  const [x,y]=xy(j),fill=j===v?'#55e4c1':blocked.includes(j)?'#ffb87a':'#e0edf1'
+  svg(s,'circle',{cx:x,cy:y,r:22,fill,stroke:'#112f40','stroke-width':3})
+  if(j===v)svg(s,'circle',{cx:x,cy:y,r:27,fill:'none',stroke:fill,'stroke-width':2})
+  label(s,x,y+8,j,'#112f40',25)
+ }
+ el('quiet-number').textContent=v
+ el('quiet-readout').textContent='If '+v+' is quiet, the four orange corners ('+blocked.join(', ')+') cannot be quiet.'
+}
+el('quiet-pick').oninput=quiet
+quiet()
