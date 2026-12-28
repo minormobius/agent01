@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[When the slow tip retains full weight](saturation.md) ·
 [An alternative law without a common cap](scales.md) ·
 [Kernel replay](credit.py) · [Flow checks](rim_flow.py) ·
 [Every common cap on five templates](credit_caps.md) ·

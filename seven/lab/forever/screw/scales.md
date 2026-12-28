@@ -228,7 +228,8 @@ the larger cutoff 42^(−1/D) works too. This includes every
 zero-speed E even if the original speed ratios decay arbitrarily
 slowly. For D = 0 the same estimate applies whenever E is
 inactive. Indeed E then has ratio zero, and any W with positive
-ratio is active. An **active** E of zero relative speed is still
+ratio is active. An **active** E of zero relative speed outside the
+[paired-edge tests](saturation.md) is still
 an open case.
 
 For the mass bound at D = 0, call a sampled spine vertex sparse

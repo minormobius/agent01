@@ -44,7 +44,7 @@ def factors(q0, q1):
     return (u, r, tanh2(u), tanh2(v), tanh2(power(v, 3)), tanh2(r), sec(u), sec(q))
 
 
-def passes(a, r, side, tip, wide):
+def kernel_box(a, r, side, tip, wide, refine=False, ceiling=None):
     eps = small if wide else tiny
     u, z, t1, t2, t6, th, s1, s2 = factors(r.lo, r.hi)
     # r = min(g,1/g)^(1/4), u is r^4
@@ -52,7 +52,7 @@ def passes(a, r, side, tip, wide):
     x = a * m
     # On the W side the two edges to E give x <= h*m + eps/2.
     if tip == "W" and x.lo > (h * m + eps * half).hi:
-        return True
+        return None
     w = a * z
     p = one + rat(side, 10000) * (
         rat(9182) * t1
@@ -68,7 +68,7 @@ def passes(a, r, side, tip, wide):
         + rat(520) * power(a, 3)
         - (rat(14783) * s1 * a + (rat(11094) + rat(4933) * s2) * a * a) * pi.inv()
     )
-    top = pi
+    top = pi if ceiling is None else ceiling
     if tip == "W":
         # sign(t)*fold <= pi/2 - asin((x/2 - eps)/(h*sqrt(1-x*x))).
         # The asin argument increases. Use only the lower endpoint.
@@ -78,7 +78,17 @@ def passes(a, r, side, tip, wide):
             top = pi * half + (rat(12, 1000) if wide else rat(1, 1000000))
         else:
             top = pi * half - y - power(y, 3) * rat(1, 6)
-    K = p + I(-pi.hi, top.hi) * q
+            if refine:
+                top = top - power(y, 5) * rat(3, 40) - power(y, 7) * rat(5, 112)
+    return p + I(-pi.hi, top.hi) * q
+
+
+def passes(a, r, side, tip, wide):
+    K = kernel_box(a, r, side, tip, wide)
+    if K is None:
+        return True
+    u = factors(r.lo, r.hi)[0]
+    m = u if side == 1 else one
     if tip == "E":
         return (K + rat(56 if wide else 34, 100)).lo > 0
     credit = K + rho
