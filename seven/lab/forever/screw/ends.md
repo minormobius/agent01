@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · unique minimum placements and 29/38 for nine steps](placement.md) ·
 [Previous 5/8 bound](five.md) · [Geometry replay](rim_stop.cpp) ·
 [Counting replay](ends.py) · [Explorer](https://proofs.mino.mobi/seven/explore/returns#binary)
 
