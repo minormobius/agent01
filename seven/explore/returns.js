@@ -1,4 +1,5 @@
-import {repeats,conflicts} from './returns-wheel.js'
+import {doubleTurn} from './returns-four.js'
+import {repeats,conflicts,tails,blocked,triples} from './returns-wheel.js'
 import {candidates,comparePlacements} from './returns-pairs.js'
 import {joined,unjoined} from './returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
@@ -277,7 +278,7 @@ for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
 el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
 
-let period=9,focusGroup=0,method='outer',shape='front'
+let period=9,focusGroup=0,method='outer',shape='triple'
 function optionsForPeriod(){
  return method==='clash'?clashes:method==='minimum'?testedRuns[period]:groups[period]
 }
@@ -322,6 +323,16 @@ function compareBlocks(){
 }
 compareBlocks()
 const casePick=el('candidate-case')
+const triplePick=el('triple-case')
+for(const [key,rings] of Object.entries(triples)){
+ triplePick.add(new Option(key+' · '+rings.map(r=>r.ids.length).join('/'),key))
+}
+triplePick.onchange=renderSpread
+const tailPick=el('tail-case')
+for(const [key,rings] of Object.entries(tails)){
+ tailPick.add(new Option(key+' · '+rings.map(r=>r.ids.length).join('/'),key))
+}
+tailPick.onchange=renderSpread
 const repeatPick=el('repeat-case')
 for(const [key,rings] of Object.entries(repeats)){
  repeatPick.add(new Option(key+' · '+rings.map(r=>r.ids.length).join('/'),key))
@@ -333,22 +344,22 @@ for(const id of Object.keys(candidates)){
 }
 casePick.onchange=renderSpread
 for(const [id,step] of [['previous-case',-1],['next-case',1]])el(id).onclick=()=>{
- const pick=shape==='front'?repeatPick:casePick
+ const pick=shape==='triple'?triplePick:shape==='tail'?tailPick:shape==='front'?repeatPick:casePick
  pick.selectedIndex=(pick.selectedIndex+step+pick.length)%pick.length
  renderSpread()
 }
 function showOuter(wheel){
  const chain=shape==='chain',open=shape==='open'
- const front=shape==='front',current=shape==='current'
- const key=front?repeatPick.value:casePick.value,edgeCase=current&&key==='F'
- const rows=front?repeats[key]:current?candidates[key]:chain?outerExample:open?unjoined:joined
+ const triple=shape==='triple',tail=shape==='tail',front=triple||tail||shape==='front',current=shape==='current'
+ const key=triple?triplePick.value:tail?tailPick.value:front?repeatPick.value:casePick.value,edgeCase=current&&key==='F'
+ const rows=triple?triples[key]:tail?tails[key]:front?repeats[key]:current?candidates[key]:chain?outerExample:open?unjoined:joined
  const slider=el('outer-pick')
  slider.max=rows.length+1
  const chosen=+slider.value
  selected('shape',shape)
- const y=j=>front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
+ const y=j=>tail?43+j*29:front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
  const edge=(x1,y1,x2,y2)=>svg(wheel,'line',{x1,y1,x2,y2,stroke:'#85adba','stroke-width':2})
- svg(wheel,'rect',{x:8,y:y(chosen-2)-17,width:384,height:34,rx:8,fill:'#234858'})
+ svg(wheel,'rect',{x:8,y:y(chosen-2)-(tail?13:17),width:384,height:tail?26:34,rx:8,fill:'#234858'})
  label(wheel,29,23,'RING','#b9d4e1',14)
  label(wheel,369,23,'SITES','#b9d4e1',14)
  if(chain)svg(wheel,'line',{x1:265,y1:y(6),x2:265,y2:336,stroke:'#ffb87a','stroke-width':3,'stroke-dasharray':'4 5'})
@@ -367,18 +378,23 @@ function showOuter(wheel){
   label(wheel,22,y(j)+6,row.ring,color,20)
   label(wheel,378,y(j)+6,row.ids.length,color,20)
   row.x.forEach((cx,k)=>{
-   const hit=current?conflicts[key].findIndex(([r,i])=>r===row.ring&&i===row.ids[k]):-1
-   svg(wheel,'circle',{cx,cy:y(j),r:front?7:7.5,fill:hit>0?'#ff9585':hit===0?'#fff':color,stroke:'#112e40','stroke-width':2})
+   const hit=(front||current)?(front?blocked:conflicts)[key].findIndex(([r,i])=>r===row.ring&&i===row.ids[k]):-1
+   svg(wheel,'circle',{cx,cy:y(j),r:front?7:7.5,'data-ring':row.ring,'data-site':row.ids[k],fill:hit<0?color:hit===0||(triple&&hit===4)?'#fff':'#ff9585',stroke:'#112e40','stroke-width':2})
   })
  }
  if(chain){
   label(wheel,124,184,'23 sites','#fff',32)
   label(wheel,124,213,'RULED OUT','#ffb2a8',16)
   svg(wheel,'circle',{cx:265,cy:y(2),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
+ }else if(triple){
+  label(wheel,200,246,key+'  /  37 SITES  /  RULED OUT IN 3D','#ffb2a8',16)
+  label(wheel,200,284,'Two blocked triples','#fff',27)
+  label(wheel,200,315,'CENTERS '+blocked[key][0][1]+' AND '+blocked[key][4][1]+' ON RING 2','#b9d4e1',16)
  }else if(front){
-  label(wheel,200,246,key+'  /  LOCAL REPEAT TEST PASSES','#55e4c1',16)
-  label(wheel,200,288,'34 sites','#fff',36)
-  label(wheel,200,316,'RINGS 2–'+rows.at(-1).ring+'   ·   3D MOTION OPEN','#b9d4e1',15)
+  const [ring,center]=blocked[key][0]
+  label(wheel,200,252,key+'  /  '+(tail?36:34)+' SITES  /  RULED OUT IN 3D','#ffb2a8',16)
+  label(wheel,200,288,'Four quiet arcs','#fff',28)
+  label(wheel,200,316,'AROUND SITE '+center+' ON RING '+ring,'#b9d4e1',16)
  }else if(current){
   label(wheel,200,244,key+'  /  RULED OUT IN 3D','#ffb2a8',17)
   label(wheel,200,282,'Five quiet arcs','#fff',28)
@@ -401,7 +417,7 @@ function showOuter(wheel){
  el('spread-note').textContent=front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
  const title=document.createElement('strong')
  title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
- const note=front?'This is a possible activity pattern. The triangles still need compatible motion in space.':current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
+ const note=triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
  el('spread-result').replaceChildren(title,document.createTextNode(note))
 }
 function renderSpread(){
@@ -413,9 +429,11 @@ function renderSpread(){
  const {centers,length,gaps,tips,extra,off,total}=spread(period,choices[period])
  const wheel=el('spread-ring')
  wheel.replaceChildren()
- el('candidate-picks').hidden=method!=='outer'||!['front','current'].includes(shape)
+ el('candidate-picks').hidden=method!=='outer'||!['triple','tail','front','current'].includes(shape)
  casePick.hidden=shape!=='current'
  repeatPick.hidden=shape!=='front'
+ tailPick.hidden=shape!=='tail'
+ triplePick.hidden=shape!=='triple'
  el('outer-slider').hidden=el('pattern-picks').hidden=method!=='outer'
  if(method==='outer'){showOuter(wheel);return}
  function place(i,r){
@@ -525,3 +543,40 @@ for(const b of document.querySelectorAll('[data-period]'))b.onclick=()=>{
  choosePeriod(+b.dataset.period)
 }
 choosePeriod(period)
+
+function renderTurn(){
+ const z=+el('turn-z').value,steps=+el('turn-count').value
+ const {turns}=doubleTurn(z),s=el('turn-plot'),total=turns.slice(0,steps).reduce((a,b)=>a+b,0)
+ s.replaceChildren()
+ el('turn-param').textContent=z.toFixed(2)
+ el('turn-step').textContent=steps+' / 7'
+ const xy=(degrees,radius)=>{
+  const angle=degrees*Math.PI/180
+  return [200-Math.sin(angle)*radius,166-Math.cos(angle)*radius]
+ }
+ const pos=a=>xy(a,63+a/10)
+ for(const r of [63,99,135])svg(s,'circle',{cx:200,cy:166,r,fill:'none',stroke:'#39596c','stroke-dasharray':'2 5'})
+ svg(s,'line',{x1:200,y1:16,x2:200,y2:113,stroke:'#b9d4e1','stroke-width':1.5,'stroke-dasharray':'4 4'})
+ let start=0
+ for(const [j,turn] of turns.entries()){
+  const path=Array.from({length:45},(_,k)=>pos(start+turn*k/44))
+  const active=j<steps
+  const color=!active?'#466376':j<3?'#55e4c1':'#ffb87a'
+  svg(s,'polyline',{points:path.join(' '),fill:'none',stroke:color,'stroke-width':4,'stroke-linejoin':'round'})
+  const a=start+turn/2,[cx,cy]=pos(a)
+  svg(s,'path',{d:'M-6 -7L4 0L-6 7',transform:'translate('+cx+' '+cy+') rotate('+(-a+180)+')',fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round'})
+  start+=turn
+ }
+ start=0
+ for(let j=0;j<=7;j++){
+  const [cx,cy]=pos(start)
+  svg(s,'circle',{cx,cy,r:11,fill:j===steps?'#fff':'#122e40',stroke:j>steps?'#557589':j>3?'#ffb87a':'#55e4c1','stroke-width':2})
+  label(s,cx,cy+5,j%7,j===steps?'#112e40':'#d9e9ef',14)
+  start+=turns[j]||0
+ }
+ label(s,200,171,Math.round(total)+'°','#fff',26)
+ label(s,200,329,steps===7?'TWO FULL TURNS':'TURN '+steps+'    ·    +'+turns[steps-1].toFixed(1)+'°',steps===7?'#ffb87a':'#d9e9ef',15)
+ el('turn-result').textContent=steps===7?'720° around the axis. An embedded star can wind at most once.':'Through edge '+steps+' the turn is '+total.toFixed(1)+'°. The next edge adds '+turns[steps].toFixed(1)+'°.'
+}
+el('turn-z').oninput=el('turn-count').oninput=renderTurn
+renderTurn()
