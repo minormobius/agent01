@@ -1,0 +1,25 @@
+.instrument{display:grid;place-items:center;min-height:0}
+#section{width:100%;max-width:650px}
+.key,.key span,.pair,.figures div{display:flex;align-items:center}
+.key{justify-content:center;gap:26px;font-size:.88rem;font-weight:600}
+.key i{margin-right:8px;width:13px;height:13px;background:#51e3be;border:1px solid #20435b2b;border-radius:50%}
+.key span+span i{background:#ffab6d}
+.guide{color:var(--mute);line-height:1.58;font-size:.9rem;margin-top:12px}
+.fine{color:var(--mute);font-size:.81rem;line-height:1.55;margin-top:12px}
+#verdict{margin-top:9px}
+#verdict strong{display:block;margin-bottom:3px;font-size:1rem}
+#verdict.blocked{background:#faeee7;color:#883e24}
+.paper{color:var(--sea)}
+.pair{width:100%;text-align:center;color:#284958;font-size:.87rem;font-weight:600;gap:8px}
+.pair div{flex:1;min-width:0}
+.pair svg{width:100%;margin:6px 0}
+.notes .panel{align-self:start}
+.panel label:first-child{margin-top:0}
+.panel .modes:first-child{margin-top:0}
+.panel .marks button{font-size:.86rem}
+.figures{margin-top:14px}
+.figures div{flex-wrap:wrap;justify-content:space-between;gap:3px 10px;font-size:.86rem;color:var(--mute);line-height:1.45;border-top:1px solid var(--line);padding:9px 0}
+.figures strong{color:var(--ink)}
+#stack,#star{scroll-margin-top:14px}
+footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;color:var(--sea)}
+@media(max-width:735px){.instrument{min-height:0}.key{gap:15px;font-size:.82rem}.notes{gap:15px}.panel .modes{margin:12px 0}.panel .marks{margin-top:-5px}}

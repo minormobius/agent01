@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>Three steps back · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+ <link rel="stylesheet" href="pleat.css">
+ <link rel="stylesheet" href="returns.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#star">Seven to five ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Flat zigzags</p><h1>The three-step return</h1></div>
+  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Cross section through a returning edge">
+   <div class="instrument">
+    <svg id="section" viewBox="0 0 520 401" role="img" aria-label="Order of the four strands through a transverse disk"></svg>
+   </div>
+   <div class="bar">
+    <div class="key"><span><i></i>First visit</span><span><i></i>Three steps later</span></div>
+    <p id="explain">The right side shows the spine. Follow the colored strands to the flap exits on the left. Straight chords show endpoint order.</p>
+   </div>
+  </section>
+  <section class="panel">
+   <h2>Can they pass?</h2>
+   <p class="guide">P and R are the bottom and top copies. A middle copy forces both P strands to start below both R strands. Try bringing the exits together.</p>
+   <div class="modes" role="group" aria-label="Exit pattern">
+    <button data-pattern="separate" aria-pressed="true">Different exits</button>
+    <button data-pattern="repeat" aria-pressed="false">Repeat</button>
+   </div>
+   <label for="angle">Exit separation <output id="degrees"></output></label>
+   <input id="angle" type="range" min="0" max="90" value="54" step="1">
+   <label for="width">Drawing offset <output id="offset"></output></label>
+   <input id="width" type="range" min="1" max="20" value="10" step="1">
+   <div class="strip" id="verdict" aria-live="polite"></div>
+   <p class="fine">The offset exaggerates the spacing between copies. In the limit it vanishes. This diagram tests the order of endpoints, without constructing an embedding.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/c1a3b3ad6ce7b6b23fbd24a6ba0cace176cf79f0/seven/lab/forever/screw/returns.md">Read the first-ring proof →</a>
+  </section>
+ </div>
+ <section class="notes" id="star">
+  <div>
+   <p class="eyebrow">The surface underneath</p>
+   <h2>Where do two faces go?</h2>
+   <p>On the zigzag, three of the seven triangles at a vertex fold onto a single triangle. Read them as one sector and there are five left. At a vertex off the zigzags, all seven remain.</p>
+   <p>In a limit approached by arbitrarily many disjoint copies, the sectors fit together into a surface. Five marks a vertex on a flat zigzag. Two different zigzags cannot pass through the same vertex.</p>
+   <p>If no flap tip W lies on another zigzag, shifting three steps along any zigzag preserves the entire <em>limiting</em> map. Whether the real layers can keep separating forever is open.</p>
+   <a href="https://github.com/minormobius/agent01/blob/c1a3b3ad6ce7b6b23fbd24a6ba0cace176cf79f0/seven/lab/forever/screw/quotient.md">Read the surface argument →</a>
+  </div>
+  <div class="panel">
+   <div class="modes" role="group" aria-label="Location of the star">
+    <button data-place="on" aria-pressed="true">On the zigzag</button>
+    <button data-place="off" aria-pressed="false">Off it</button>
+   </div>
+   <div class="pair">
+    <div><svg id="before" viewBox="0 0 300 265" role="img" aria-label="Original seven sectors"></svg>Original star</div>
+    <div><svg id="after" viewBox="0 0 300 265" role="img" aria-label="Sectors after identification"></svg><span id="degree"></span></div>
+   </div>
+   <div class="fine" id="starline" aria-live="polite"></div>
+  </div>
+ </section>
+ <section class="notes" id="stack">
+  <div>
+   <p class="eyebrow">A finite bound</p>
+   <h2>How many tips can miss?</h2>
+   <p>Even when the folds are only close to shut, there’s limited room around the edge. A bigger miss between two visits uses more of that room.</p>
+   <p>Count a layer when it is one of the six inner faces of an eight-face strip. Match that face exactly. The ten spine vertices must fit one triangle within 1/2,000 of an edge. At least one of three returning tips must miss by the selected distance or more.</p>
+   <p>For any viewing direction, some <a href="layers.html">thin stack</a> must meet the count shown here. Its layers cover a disk of radius 1/64, with center heights within 1/256. Other shapes and closer returns remain possible.</p>
+   <a href="https://github.com/minormobius/agent01/blob/c1a3b3ad6ce7b6b23fbd24a6ba0cace176cf79f0/seven/lab/forever/screw/returns.md#6-a-bound-for-a-thin-stack-with-freely-placed-strips">Check the layer count →</a>
+  </div>
+  <div class="panel">
+   <label for="jump">Minimum miss <output id="distance"></output></label>
+   <input id="jump" type="range" min="25" max="500" value="250" step="1">
+   <div class="marks" id="quick"><button data-jump="25">1/40</button><button data-jump="50">1/20</button><button data-jump="100">1/10</button><button data-jump="250">1/4</button><button data-jump="500">1/2</button></div>
+   <label for="radius">Graph radius <output id="size"></output></label>
+   <input id="radius" type="range" min="68" max="95" value="85">
+   <div class="figures">
+    <div>Disjoint strips per placement <strong id="cohort"></strong></div>
+    <div>Layers allowed for this fit <strong id="cap"></strong></div>
+    <div>Layers required in one stack <strong id="required"></strong></div>
+   </div>
+   <div id="meter"><i></i></div>
+   <div class="strip" id="result" aria-live="polite"></div>
+  </div>
+ </section>
+ <footer><a href="contact.html#three">← The earlier three-copy bound</a><a href="./#library">All explorers ↑</a></footer>
+</main>
+<script type="module" src="returns.js"></script>
+</body>
+</html>
