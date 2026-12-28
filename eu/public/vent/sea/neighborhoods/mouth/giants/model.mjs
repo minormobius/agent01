@@ -10,7 +10,7 @@ const water = 1030,
   gravity = 1.315,
   mu = 0.00035,
   bath = 4;
-const bore = 0.025,
+const standardBore = 0.025,
   tip = 0.0025,
   outer = 0.0045,
   crownLength = 0.15;
@@ -60,6 +60,7 @@ function pressure(q, r, length, K) {
 // No extra flow from draft. It may only help pay the resistance of the
 // specified conduits. Bypass any flow that cannot fit under that limit.
 function route(s, o, h) {
+  const bore = o.bore ?? standardBore;
   const core = o.design === 'core',
     r = core ? bore : tip,
     n = core ? 1 : s.n;
@@ -98,9 +99,9 @@ function route(s, o, h) {
     margin: margin(q),
   };
 }
-// Use the existing 3 mm thermal bands and their carbon upkeep with no
-// imported carbon. The crown always costs a fresh skin as it steps up.
-function crown(wall, s, r, dead) {
+// Use the existing 3 mm thermal bands and their carbon upkeep with optional
+// imported carbon in the forest experiment. The crown always costs a fresh skin as it steps up.
+function crown(wall, s, r, dead, collector) {
   const count = 50,
     each = r.topQ / s.n;
   const coldKg = min(0.094 * access * 2 * PI * outer * crownLength, wall.p.bath * 0.001 * access);
@@ -111,7 +112,7 @@ function crown(wall, s, r, dead) {
     areaBands: count,
     coldKg,
     each,
-    imported: 0,
+    imported: collector?.delivery || 0,
     n: s.n,
     dead,
   };
@@ -119,40 +120,50 @@ function crown(wall, s, r, dead) {
     work = 0,
     surplus = 0,
     active = 0,
+    used = 0,
+    sink = 0,
     tipNet = 0;
   for (let j = 0; j < count; j++) {
-    const { b, fixed, cost } = wallBand(wall, supply, j, inlet);
+    const { b, kg, fixed, cost } = wallBand(wall, supply, j, inlet);
+    if (collector) {
+      used += s.n * min(b.importC * 86400, max(0, fixed - 300 * kg));
+      sink += s.n * min(fixed, 2 * wall.p.leak * kg);
+    }
     inlet = b.out;
     tipNet = fixed - cost;
     if (tipNet > 0) active += 3;
     work += s.n * b.work;
     surplus += s.n * tipNet;
   }
-  return { out: inlet, work, surplus, active, tipNet };
+  if (collector) surplus -= collector.area * 0.3 + used * collector.cost;
+  return { out: inlet, work, surplus, active, tipNet, used, sink };
 }
 // Cylinder with a free top, clamped foot, and water-filled pores. Put all
 // submerged weight at the tip to conservatively screen Euler buckling.
-function frame(s, o, h) {
+function frame(s, o, h, collector) {
+  const bore = o.bore ?? standardBore;
   const R = o.radius;
   const A = PI * (R * R - bore * bore),
     I = (PI * (R ** 4 - bore ** 4)) / 4;
   const backbone = A * solid * rock;
   const pipes = s.n * PI * (outer ** 2 - tip ** 2) * rock;
-  const kgM = backbone + pipes;
-  const mass = kgM * h + pipes * crownLength;
+  const collectors = ((collector?.mg || 0) * 1e-6) / crownLength;
+  const kgM = backbone + pipes + collectors;
+  const mass = kgM * h + (pipes + collectors) * crownLength;
   const force = mass * gravity * (1 - water / rock);
   const buckling = (PI * PI * o.E * 1e9 * I) / (4 * (h + crownLength) ** 2);
   const dragMoment = 0.5 * water * 1.2 * speed ** 2 * R * h * h;
   const stress = force / A + (dragMoment * R) / I;
   const safety = min(buckling / force, 1e6 / stress);
   // Per metre, original tissue and mineral matrix price on the fine ducts only.
-  const carbon = (0.16 * pipes * 1e6) / 0.1000869 + (6 * s.n * (2 * PI * outer) * 1e6) / 3.5;
+  let carbon = (0.16 * pipes * 1e6) / 0.1000869 + (6 * s.n * (2 * PI * outer) * 1e6) / 3.5;
+  if (collector) carbon += ((0.16 * collector.mg) / 0.1000869 + (6 * collector.area) / 3.5) / crownLength;
   return { safety, kgM, mass, carbon };
 }
-export function inspect(o, h, s = feed(o.feed), w = createWall(0), dead = false) {
-  const a = frame(s, o, h),
+export function inspect(o, h, s = feed(o.feed), w = createWall(0), dead = false, collector = null) {
+  const a = frame(s, o, h, collector),
     r = route(s, o, h),
-    c = crown(w, s, r, dead);
+    c = crown(w, s, r, dead, collector);
   const mixT = (c.out + bath) / 2;
   const potential = yieldMg(o.alk, mixT);
   const deposit = (r.topQ * 0.001 * seconds * potential * 1e-6 * o.keep) / 100;

@@ -207,3 +207,8 @@ main > * {
 .giants main::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041621 30%,transparent 63%)}
 .giants h1 {font: 116px/.94 Georgia,serif;letter-spacing:-.05em}
 .giants footer::before {background:#88ebd6}
+.forest main {background:#061923}
+.forest main canvas {right:0;width:1200px;top:-15px}
+.forest main::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041621 2%,#041621e8 24%,transparent 63%)}
+.forest h1 {font: 106px/.94 Georgia,serif;letter-spacing:-.05em}
+.forest footer::before {background:#ffb570}

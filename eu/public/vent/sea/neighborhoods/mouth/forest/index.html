@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The feeding grounds · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/" />
+    <meta name="description" content="Grow a forest on 96 Europan springs. Can its krill feed a giant for ten thousand years?" />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/" />
+    <meta property="og:title" content="The feeding grounds · Europa Atlas" />
+    <meta property="og:description" content="Grow a forest on 96 Europan springs. Can its krill feed a giant for ten thousand years?" />
+    <meta property="og:image" content="https://eu.mino.mobi/share/forest.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="An imagined filter feeder swims above golden krill and the green crowns of a simulated vent forest." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The feeding grounds · Europa Atlas" />
+    <meta name="twitter:description" content="Grow a forest on 96 Europan springs. Can its krill feed a giant for ten thousand years?" />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/forest.jpg" />
+    <meta name="twitter:image:alt" content="An imagined filter feeder swims above golden krill and the green crowns of a simulated vent forest." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="../insulation/style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">Europa Atlas</a><a href="../giants/">← Growing giants</a></nav>
+      <header>
+        <div class="tag">Inventing Europa &nbsp; / &nbsp; Speculative ecology</div>
+        <h1>The feeding grounds</h1>
+        <p>
+          Can 96 hot springs grow a forest dense enough to feed a giant? Give the towers the same heat,
+          change the plumbing and watch what happens to the krill.
+        </p>
+      </header>
+      <noscript>JavaScript runs the model. <a href="trials.csv">Read the comparison data</a>.</noscript>
+      <div class="panel" id="lab">
+        <div class="presets" role="group" aria-label="Forest design">
+          <button data-key="paired" aria-pressed="true">Pairs</button>
+          <button data-key="dense">Dense</button>
+          <button data-key="singles">Singles</button>
+          <button data-key="race">Rivals</button>
+          <button data-key="high">No brake</button>
+          <button data-key="clumps">Quartets</button>
+          <button data-key="bare">No roots</button>
+        </div>
+        <div class="stage">
+          <div>
+            <div class="view">
+              <canvas
+                id="scene"
+                width="1200"
+                height="660"
+                role="img"
+                aria-label="Illustrated view of the living towers and shoals"
+              ></canvas>
+              <button id="park">Rook Rift ⇄</button>
+              <p id="status" role="status">Growing the forest…</p>
+            </div>
+            <div class="cursor">
+              <button id="play">Replay</button
+              ><input
+                id="age"
+                type="range"
+                min="0"
+                max="10000"
+                step="50"
+                value="10000"
+                aria-label="Year"
+              /><output id="time" for="age">Year 10,000</output>
+            </div>
+            <p id="design"></p>
+          </div>
+          <div class="ledger" aria-live="polite">
+            <small>Both grounds · Year <span id="date">10,000</span></small>
+            <h2 id="headline">Calculating…</h2>
+            <div class="figures">
+              <div><strong id="tall">—</strong>Stems ≥ 5 m</div>
+              <div><strong id="stock">—</strong>Krill alive</div>
+            </div>
+            <p id="stand"></p>
+            <div class="reading"><span>Hunter’s catch</span><b id="taken"></b></div>
+            <div class="meter"><div id="fill"></div></div>
+            <p id="verdict"></p>
+            <div class="reading"><span>Separate harvest test</span><b id="kg"></b></div>
+            <p id="yield"></p>
+          </div>
+        </div>
+        <div class="controls">
+          <label
+            >Appetite<select id="want">
+              <option value="cold">Cold hunter · 12.2 W</option>
+              <option value="double">Twice as hungry</option>
+              <option value="100">100 W</option>
+              <option value="1000">1 kW</option>
+            </select></label
+          >
+          <label
+            >Krill layer (m)<select id="depth">
+              <option>10</option>
+              <option>15</option>
+              <option>20</option>
+              <option>25</option>
+              <option>30</option>
+              <option>40</option>
+              <option>50</option>
+            </select></label
+          >
+          <label
+            >Food accessible<select id="access">
+              <option value="0.25">25%</option>
+              <option value="0.5">50%</option>
+              <option value="0.75" selected>75%</option>
+              <option value="1">100%</option>
+            </select></label
+          >
+          <label
+            >O₂ accessible<select id="oxygen">
+              <option value="0.25">25%</option>
+              <option value="0.5">50%</option>
+              <option value="0.6">60%</option>
+              <option value="0.65">65%</option>
+              <option value="0.75">75%</option>
+              <option value="1" selected>100%</option>
+            </select></label
+          >
+          <label
+            >Krill respiration<select id="activity">
+              <option value="1">Resting ×1</option>
+              <option value="2" selected>Active ×2</option>
+              <option value="3">Active ×3</option>
+            </select></label
+          >
+          <label
+            >Quarterly take limit<select id="pressure">
+              <option value="0">None</option>
+              <option value="0.2">5%</option>
+              <option value="0.35">8.75%</option>
+              <option value="0.4">10%</option>
+              <option value="0.5" selected>12.5%</option>
+              <option value="0.55">13.75%</option>
+              <option value="0.6">15%</option>
+            </select></label
+          >
+          <label
+            >Buried heat loss<select id="line">
+              <option value="0">None</option>
+              <option value="0.01">~1% / m</option>
+              <option value="0.03">~3% / m</option>
+            </select></label
+          >
+          <label
+            >Stone conductivity<select id="k">
+              <option value="0.65">0.65 W/m·K</option>
+              <option value="1.2">1.2 W/m·K</option>
+            </select></label
+          >
+        </div>
+        <div class="plot">
+          <div class="row">
+            <h3>Krill over ten millennia</h3>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="legend">
+            <span class="ice"><i></i>Replaced</span><span class="warm"><i></i>Caught</span
+            ><span>┄ Appetite</span><span>kg / yr</span>
+          </div>
+          <canvas
+            id="chart"
+            width="1480"
+            height="220"
+            role="img"
+            aria-label="Time series of annual replacement and hunter intake relative to appetite"
+          ></canvas>
+          <div class="axis"><span>Year 0</span><span>5,000</span><span>10,000</span></div>
+          <p id="budget"></p>
+        </div>
+      </div>
+      <p class="caption">
+        One stand in view. Teal crowns are alive. Gold flecks show relative krill abundance. The imagined
+        hunter appears after a century of full rations. Perspective, animal, crowns and swarms are
+        illustrative.
+      </p>
+      <section class="split">
+        <div>
+          <h2>Height costs meals</h2>
+          <p>
+            At year 5,000 the <a href="?stand=dense&amp;age=5000">densest successful stand</a> has 83 live
+            towers at least five metres tall, a typical neighbour just 4.2 m away and enough krill for one
+            hunter. Let it keep climbing and the crowns cool. By year 10,000 the hunter goes hungry.
+          </p>
+          <p>
+            <a href="?stand=paired">Pair the springs</a> and the same amount of water travels up half as
+            many trunks. Each tower sends more heat to its living crown. When it starts losing a fifth of
+            the temperature difference, it stops adding height. The lateral roots collect carbon from the
+            cold current. <a href="?stand=bare">Remove them</a> and replaceable catch falls from 147 to 31
+            kg a year.
+          </p>
+        </div>
+        <div>
+          <h2>Can it find dinner?</h2>
+          <p>
+            One <a href="https://doi.org/10.1242/jeb.242994">Greenland shark study</a> estimated a long-term
+            average of 252 kcal a day for sharks averaging 224 kg. At our assumed food value, that takes
+            120.4 kg of wet krill per year. We borrow the appetite alone.
+          </p>
+          <p>
+            Give the feeder four hours a day to search both grounds. At year 10,000 a 25 m layer still
+            works. <a href="?depth=50">Spread the krill through 50 m</a> and the hunter finds only 66 kg.
+            <a href="?want=double&amp;activity=1">Two rations</a> can fit if the krill run at resting
+            metabolism even while foraging. That is a generous limit.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>How often does it work?</h2>
+        <p>
+          We tried 108 combinations of spring grouping, channel width, crown size, insulation and growth
+          limit. We called a forest dense at 40 living stems at least five metres tall. To pass, it also had
+          to replace a full ration and deliver every quarterly meal for the last century.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Conditions</th>
+              <th>Year 5,000</th>
+              <th>Year 10,000</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>75% food · all O₂</td>
+              <td>18 / 108</td>
+              <td>2 / 108</td>
+            </tr>
+            <tr>
+              <td>Same · take ≤ 10%</td>
+              <td>8 / 108</td>
+              <td>2 / 108</td>
+            </tr>
+            <tr>
+              <td>25% food &amp; O₂</td>
+              <td>0 / 108</td>
+              <td>0 / 108</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Only paired stems with a 6 or 9 mm channel radius passed the late test. The default forest
+          supplies 14.9 W in the harvest test. A 100 W animal would need the output of at least seven such
+          fields, before travel costs. These counts describe a chosen grid. They give no odds for Europa.
+          The appetite leaves little room for migration, growth or breeding.
+        </p>
+      </section>
+      <details>
+        <summary>Where the heat, carbon and oxygen go</summary>
+        <p>
+          All of this ecology is invented. We freeze the simulated
+          <a href="../../?layout=180">two neighbourhoods</a> at field year 250 and replant all outlets.
+          Total input is 236 kW. No new hot water comes from the height of a tower. Each 50 years the
+          <a href="../giants/">giant vent model</a> checks pressure, heat loss, calcite deposition, wear and
+          support. It charges for new ducts and the <a href="../">collector fans</a> on each 15 cm crown.
+          The thermal converter is hypothetical.
+        </p>
+        <p>
+          From 2,000 founders, the six shoals move, eat, respire, reproduce and die every quarter. The model
+          spends available oxygen locally. Hunting begins after 100 years. Two separate runs start from the
+          same founders. In one, a hunter takes only its appetite, subject to prey encounters, oxygen and
+          the take limit. In the other, harvest takes the permitted fraction wherever oxygen allows. We
+          deduct annual stock declines from that harvest. Catch and replacement are trailing century
+          averages in wet mass. Never add them together.
+        </p>
+        <p>
+          The hunter searches 90 m³ an hour at 50% capture efficiency over 6,100 m². The encounter
+          calculation allows repeated passes through the same water. The layer thickness is a choice. For
+          context <a href="https://doi.org/10.1016/j.zool.2009.12.001">whale sharks in Mexico</a> fed among
+          plankton at 4.5 g/m³. Their speed and filtering rates differ from our imagined animal.
+        </p>
+        <p>
+          At <a href="?pressure=0.6">15% each quarter</a> the unrestricted harvest can empty the shoal while
+          an appetite-limited hunter still eats. That cliff follows from the imposed reproductive cap.
+          Oxygen here is a mass budget. We cannot infer dissolved concentrations, breathing ability at
+          pressure, the cost of swimming or a viable breeding population.
+        </p>
+      </details>
+      <footer>
+        <p>
+          <a download href="trials.csv">784 comparisons ↓ CSV</a> &nbsp; · &nbsp;
+          <a download href="forest.zip">Model, inputs and methods ↓ ZIP</a>
+        </p>
+        <a href="../">Grow a living vent →</a> &nbsp; · &nbsp;
+        <a href="../../swim/">Swim the earlier forest →</a>
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

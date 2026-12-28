@@ -107,3 +107,7 @@ The open-water filter calculation does not resolve wake mixing, flow diverted ar
 ## How high can a crown stay alive?
 
 [Growing giants](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/giants/) uses the Rook spring budgets and the living wall solver to compare a central hot channel with separate exposed tubes. [Methods and reproduction](GIANTS.md) describe the independent structural screen, 162 MPa mixing calculation and 1,440 paired scenarios. This test leaves the terrace, prior growth runs and ecology unchanged.
+
+## Can a forest feed a filter feeder?
+
+[The feeding grounds](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/) runs the 96 springs for ten millennia. Compare solitary, competing and fused stems, then follow two separate krill histories under a fixed harvest and a finite seasonal appetite. [Methods and reproduction](FOREST.md) explain the energy and encounter tests.

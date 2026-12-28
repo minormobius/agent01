@@ -1,4 +1,4 @@
-"""Package the insulation, krill or giant vent experiment and its local module dependencies."""
+"""Package the insulation, krill, forest or giant vent experiment and its local module dependencies."""
 from pathlib import Path
 import re
 import sys
@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 root = Path(__file__).resolve().parents[3]
 study = Path('papers/vent/sea')
 mouth = Path('public/vent/sea/neighborhoods/mouth')
-name = 'giants' if '--giants' in sys.argv else 'couriers' if '--couriers' in sys.argv else 'insulation'
+name = 'forest' if '--forest' in sys.argv else 'giants' if '--giants' in sys.argv else 'couriers' if '--couriers' in sys.argv else 'insulation'
 files = {Path('README.md'): study / (name.upper() + '.md')}
 
 
@@ -24,7 +24,11 @@ def include(path):
 
 include(study / (name + '.mjs'))
 include(study / (name + '.test.mjs'))
-if name == 'giants':
+if name == 'forest':
+    include(mouth / 'forest/trials.csv')
+    include(mouth / 'radial.csv')
+    include(study / 'forest-sources.mjs')
+if name in ('forest','giants'):
     include(mouth / 'giants/trials.csv')
     include(study / 'giants-sources.mjs')
     include(study / 'giants-mixing.py')

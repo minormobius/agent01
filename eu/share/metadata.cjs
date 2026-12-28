@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  forest: {
+    path: 'vent/sea/neighborhoods/mouth/forest',
+    heading: 'The feeding<br>grounds',
+    caption: 'Europa · Speculative ecology',
+    title: 'The feeding grounds · Europa Atlas',
+    description: 'Grow a forest on 96 Europan springs. Can its krill feed a giant for ten thousand years?',
+    alt: 'An imagined filter feeder swims above golden krill and the green crowns of a simulated vent forest.',
+  },
   giants: {
     path: 'vent/sea/neighborhoods/mouth/giants',
     heading: 'Growing<br>giants',

@@ -57,6 +57,8 @@ export function annual(o,y,stock,sites,state,profiles,readings,terminal=false){
   if(!terminal&&start>0){
     for(let t=0;t<seasons;t++){
       const local=move(stock,caps,o.mix);
+      // The forest experiment can request a finite ration across all six shoals.
+      const available=o.hunt && y>=100 ? values(m) : null;
       for(let j=0;j<m;j++){
         const a=local[j];herd[j]+=a/seasons;
         if(!a){stock[j]=0;continue}
@@ -77,6 +79,15 @@ export function annual(o,y,stock,sites,state,profiles,readings,terminal=false){
         if(y>=100&&o.pressure){
           const oxygenLeft=Math.max(0,oxidative-met-(grow-gain));
           const biteC=Math.min(o.pressure*stock[j]*carbon/seasons,oxygenLeft/assimilation);
+          if(available){available[j]=biteC;continue}
+          catchC+=biteC;oxygenForCatch+=biteC*assimilation*O2perC;
+          stock[j]-=biteC/carbon
+        }
+      }
+      if(available){
+        const total=sum(available),fraction=total?Math.min(1,o.hunt/total):0;
+        for(let j=0;j<m;j++){
+          const biteC=fraction*available[j];
           catchC+=biteC;oxygenForCatch+=biteC*assimilation*O2perC;
           stock[j]-=biteC/carbon
         }
