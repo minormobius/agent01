@@ -57,3 +57,14 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #run-result{min-height:5.4em;margin-top:12px}
 #binary .modes button{min-height:44px}
 #binary .figures div:last-child strong{color:var(--sea)}
+
+#nine{scroll-margin-top:12px}
+#nine .eyebrow{margin-bottom:9px}
+#nine-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;font-size:.86rem;font-variant-numeric:tabular-nums;text-align:center;color:var(--mute)}
+#nine-grid span{display:grid;place-items:center;border-radius:4px;height:27px}
+#nine-grid .axis{font-weight:600;color:var(--ink)}
+#nine-grid .inactive{border:1px solid var(--line)}
+#nine-grid .active{background:#dff3ef;color:#195b55}
+#nine-grid .picked{background:#006f68;font-weight:700;color:#fff}
+#nine .count-proof+.count-proof{margin-top:0;border-top:0}
+#nine #run-result{min-height:0}
