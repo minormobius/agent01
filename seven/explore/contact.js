@@ -2,7 +2,7 @@ import {raster} from './pleat-scene.js'
 import {target} from './gaps-scene.js'
 import {mapPatch,arc,folded,palette,smaller,others,bands,proofSites,hingeWindow} from './contact-scene.js'
 
-import {capacity,stackShare} from './contact-count.js'
+import {stackShare} from './contact-count.js'
 
 const el=id=>document.getElementById(id)
 const canvas=el('mesh'),ctx=canvas.getContext('2d')
@@ -158,20 +158,46 @@ el('window').oninput=update
 for(const b of document.querySelectorAll('[data-side]'))b.onclick=()=>{side=b.dataset.side;update()}
 for(const b of document.querySelectorAll('[data-run]'))b.onclick=()=>{rising=b.dataset.run==='up';update()}
 el('try').onclick=()=>document.querySelector('[data-view="test"]').click()
+let family=false
+function showCount(id,value){
+ const node=el(id)
+ const exact=value.toLocaleString('en-US')
+ if(!family){node.removeAttribute('title');node.textContent=exact;return}
+ const digits=value.toString()
+ const exponent=document.createElement('sup')
+ exponent.textContent=digits.length-1
+ node.replaceChildren('≈ '+digits[0]+'.'+digits.slice(1,5)+' × 10',exponent)
+ node.title=exact
+}
 function count(){
  const k=Number(el('radius').value)
- const {peak,upper}=stackShare(k)
+ const {peak,upper,cap}=stackShare(k,family)
  el('radiusout').textContent=k
- el('required').textContent=peak.toLocaleString('en-US')
- el('maxfit').textContent=capacity.toLocaleString('en-US')
+ showCount('required',peak)
+ showCount('maxfit',cap)
  el('share').firstElementChild.style.width=upper+'%'
- el('reading').textContent=peak<=capacity?'At this radius the count still leaves room for this shape throughout the stack.':
-  'At most '+upper+'% of this stack can fit. The rest must fall outside this specific geometry.'
+ el('reading').textContent=peak<=cap?'At this radius the count still leaves room for this fit throughout the stack.':
+  'At most '+upper+'% of this stack can fit. The other layers need a different fit.'
  for(const b of document.querySelectorAll('[data-radius]'))b.setAttribute('aria-current',String(+b.dataset.radius===k))
 }
+function chooseFit(variable){
+ family=variable
+ for(const b of document.querySelectorAll('[data-fit]'))b.setAttribute('aria-pressed',String((b.dataset.fit==='family')===family))
+ for(const group of ['fit','values']){
+  el('fixed'+group).hidden=family
+  el('family'+group).hidden=!family
+ }
+ el('rule').textContent=family?'Angles vary by layer · Vertex error ≤ 1/40,000':'Exact face match · Vertex error ≤ 1/2,000'
+ const r=el('radius')
+ r.min=family?115:60
+ r.max=family?130:80
+ r.value=family?125:70
+ count()
+}
+for(const b of document.querySelectorAll('[data-fit]'))b.onclick=()=>chooseFit(b.dataset.fit==='family')
 el('radius').oninput=count
 for(const b of document.querySelectorAll('[data-radius]'))b.onclick=()=>{el('radius').value=b.dataset.radius;count()}
-count()
+chooseFit(location.hash==='#family')
 const zoomBy=x=>{zoom=Math.max(.5,Math.min(5,zoom*x));draw()}
 el('plus').onclick=()=>zoomBy(1.25)
 el('minus').onclick=()=>zoomBy(.8)

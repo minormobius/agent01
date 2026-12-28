@@ -40,3 +40,6 @@
 #share{height:12px;background:#e0e8eb;border-radius:4px;overflow:hidden;margin:15px 0 8px}
 #share i{display:block;height:100%;background:var(--sea)}
 @media(max-width:390px){#numbers strong{font-size:.78rem}}
+#counter .modes{margin:0 0 8px}
+#counter #rule{font-size:.78rem;line-height:1.4;margin:6px 0 20px}
+#family{scroll-margin-top:40px}
