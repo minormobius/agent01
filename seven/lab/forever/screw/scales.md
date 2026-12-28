@@ -230,7 +230,10 @@ slowly. For D = 0 the same estimate applies whenever E is
 inactive. Indeed E then has ratio zero, and any W with positive
 ratio is active. An **active** E of zero relative speed outside the
 [paired-edge tests](saturation.md) is still
-an open case.
+an open case for this original law. [A further selection](records.md)
+removes all these sites when their speed classes have an active
+upper bound. Otherwise normal motions force strictly more than
+half the mass off the line.
 
 For the mass bound at D = 0, call a sampled spine vertex sparse
 if it has exactly one active W and no active E. There is always

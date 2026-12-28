@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Speed jumps move all three tips · height and binary selection](records.md) ·
 [A slow tip can pay at full weight · pair its six remaining edges](saturation.md) ·
 [Picking the exponent from actual gaps · pure powers or binary weights](scales.md) ·
 [All caps from a finite list · five two-ring templates](credit_caps.md) ·
