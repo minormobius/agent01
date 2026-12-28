@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[The surface underneath](quotient.md) ·
 [Crossing test](paths.md) · [Six-face estimate](hinges.md#six-alternating-comparisons-are-impossible) ·
 [Earlier special case](strict_gap.md) · [Arithmetic and orders](returns.py) ·
 [Interactive section](https://proofs.mino.mobi/seven/explore/returns)
