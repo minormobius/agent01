@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Follow-up · the 26-site repeat fails and nine steps require 43/52](turn.md) ·
 [Interactive examples](https://proofs.mino.mobi/seven/explore/returns#spread) ·
 [Regional replay](odd.py) · [Whole-block check](odd_sat.py) ·
 [Previous four-fifths estimate](fifth.md)
@@ -234,6 +235,6 @@ The cyclic pass in [odd_sat.py](odd_sat.py) wraps the neighbor
 indices before forming the clauses and checks the given bits
 directly against all 340,697 clauses. This repeat is imposed
 only for checking examples. The lower bound above allows
-unrestricted activity beyond the block. The surviving bits
-specify where to try to move. Whether one limiting shape and
-compatible 3D directions can realize them is open.
+unrestricted activity beyond the block. The [four-turn proof](turn.md)
+later excludes this example in three dimensions and gives
+a new list of 30-site candidates.

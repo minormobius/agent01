@@ -1,4 +1,4 @@
-// Integer certificate for forced.md, five.md, ends.md and fifth.md. Use C++17 with signed
+// Integer certificate for forced.md, five.md, ends.md, fifth.md and turn.md. Use C++17 with signed
 // overflow checks.
 #ifdef NDEBUG
 #error This proof requires assertions.
@@ -258,6 +258,58 @@ int test(array<I, 3> input) {
       return 2;
     E[i] = P[i] + e;
   }
+  if (rot == -11) {
+    // turn.md. Three consecutive four-ray arcs at P, Q, R.
+    V K = E[0], O = W[2], N = E[2], F = W[1], G = E[1];
+    V v = W[0] - K, b = O - K, nt = N - O;
+    V first = F + (F - G), l = first - N;
+    if (!holds(dot(F - G, N - F), half) || !unit(l) || !unit(nt))
+      return 3;
+    I z = angles[0];
+    z.l = max(z.l, -Q / 2);
+    z.r = min(z.r, Q / 2);
+    if (z.l > z.r)
+      return 4;
+    for (int p : {-1, 1}) {
+      V u;
+      if (!ray(b, v, z, p, u, 0))
+        continue;
+      V B = b - u, V0 = (v + u) * val(-Q); // O-P, T-P
+      if (!unit(B) || !unit(V0))
+        continue;
+      for (int q : {-1, 1}) {
+        V w;
+        if (!ray(B, V0, -z, q, w, 0))
+          continue;
+        V C = B - w, V1 = (V0 + w) * val(-Q); // O-Q, X-Q
+        if (!unit(C) || !unit(V1) || !holds(dot(nt, C + V1), -z))
+          continue;
+        for (int r : {-1, 1}) {
+          V a;
+          if (!ray(C, V1, z, r, a, 0))
+            continue;
+          V D = C - a, V2 = (V1 + a) * val(-Q); // O-R, Y-R
+          if (!unit(D) || !unit(V2))
+            continue;
+          V m = nt + D; // N-R
+          if (!unit(m) || !holds(dot(D, m), half) || !holds(dot(m, V2), -half))
+            continue;
+          V g = V2 * val(-Q) - m; // S-N
+          if (!unit(g) || !holds(dot(g, l), -half))
+            continue;
+          for (int s : {-1, 1}) {
+            V n;
+            if (!ray(D, V2, -z, s, n, 0))
+              continue;
+            V dif = m - n;
+            if (holds(dif[0]) && holds(dif[1]) && holds(dif[2]))
+              return 0;
+          }
+        }
+      }
+    }
+    return 5;
+  }
   if (rot == -10) {
     // K = E[0], J = W[0], O = W[2], N = E[2] in fifth.md.
     // The surviving branch has (J-K).(O-K)=0 and (J-K).(N-O)=-1/2.
@@ -413,4 +465,5 @@ int main() {
   run(-8, 0);
   run(-9, 0);
   run(-10, 0);
+  run(-11, 0);
 }
