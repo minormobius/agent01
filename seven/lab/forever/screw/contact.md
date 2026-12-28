@@ -4,7 +4,7 @@
 
 [Question about the growth average](https://github.com/minormobius/agent01/blob/8a861845/seven/lab/forever/dense.md) ·
 [Signs and pleats](triples.md) · [Single strip](../two-ended/README.md) ·
-[Exact checks](contact.py)
+[Exact checks](contact.py) · [Why the completed join loses scale](contact_lock.md)
 
 ## Result
 
