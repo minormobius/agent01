@@ -1,6 +1,6 @@
 # Crowded pleats: who pays, on the surface of fives and sevens
 
-**Later the same day:** two drafts by Codex leave only the first of the 13 surroundings below and settle the first gap of section 4, if they hold. See [lone.md](lone.md).
+**Later the same day:** two drafts by Codex leave only the first of the 13 surroundings below and settle the first gap of section 4. Astra has audited them. See [lone.md](lone.md). Astra also confirmed the count of section 1 for limits that are layers of the sheet, and showed how to extend it to limits that are not (card c-7340c8adc6c62).
 
 28 December 2026. Section 1 is a short proof, for review. Section 3 is numerical search and **proves nothing**.
 

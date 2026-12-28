@@ -1,7 +1,9 @@
 """One lone pleat, a purely local claim: take any k corners in a row on the pleat, each with its share of ring one (a corner of ring one splits its balance
-equally over its neighbours on the pleat). Is the sum of weight times balance ever negative? Weights are speed^S. The motion is free, the shape repeats.
-    python local.py <seed> <secs> <N, even> <k in a row> [first part of the time, default .3] [quiet]
-    In the first part only the speeds count: as uneven as possible along the pleat, or with 'quiet' one corner as fast as possible against its three outer neighbours."""
+equally over its neighbours on the pleat). Is the sum of weight times balance ever negative? Weights are speed^S. A payment never exceeds the balance times the smaller of the two weights (Astra's rule), so the result also holds for capped weights. The motion is free, the shape repeats.
+    python local.py <seed> <secs> <N, even> <k in a row> [first part of the time, default .3] [quiet | alone | debt | ring]
+    In the first part only the speeds count: as uneven as possible along the pleat, or with 'quiet' one corner as fast as possible against its three outer neighbours,
+    or with 'alone' one corner as fast as possible against the other corners of the pleat.
+    'debt' looks only for the largest debt of a pleat corner, 'ring' only for the poorest corner of ring one."""
 import sys; A0=sys.argv[:]; sys.argv=[A0[0],A0[1],A0[2],A0[3],'1']
 from free_motion import *
 K=int(A0[4]); pre=float(A0[5]) if len(A0)>5 else .3
@@ -19,14 +21,18 @@ def local(X):
         val[:,:,v]=x
     f=u[:,:,:9]**S; e=f*val; a=e[:,:,:3].copy()
     for v,L in PAY.items():
-        for x,k in L: a[:,:,x]+=np.roll(e[:,:,v],k,1)/len(L)
+        for x,k in L: B=np.roll(val[:,:,v],k,1); w=np.roll(f[:,:,v],k,1); a[:,:,x]+=np.where(B>0,np.minimum(w,f[:,:,x]),w)*B/len(L)
     num=0; den=0; at=[(c,0) for c in range(3)]; num=np.zeros((n,N,3)); den=np.zeros((n,N,3))
     for c in range(3):
         x,k=c,0
         for _ in range(K): num[:,:,c]+=np.roll(a[:,:,x],-k,1); den[:,:,c]+=np.roll(f[:,:,x],-k,1); y,q=NX[x]; x,k=y,k+q
-    z=num/den; y=z.min((1,2)); return np.where(ok&np.isfinite(y),y,1e3),z,val,u
+    z=num/den
+    if A0[-1]=='debt': z=val[:,:,:3]
+    if A0[-1]=='ring': z=val[:,:,3:9]
+    y=z.min((1,2)); return np.where(ok&np.isfinite(y),y,1e3),z,val,u
 def spread(sp):
     l=np.log(sp)
+    if A0[-1]=='alone': q=np.sort(l[:,:,:3].reshape(len(l),-1),1); return q[:,-1]-q[:,-2]
     if A0[-1]!='quiet': return l[:,:,:3].max((1,2))-l[:,:,:3].min((1,2))
     o=np.full(l[:,:,:3].shape,-1e9)
     for v,L in PAY.items():
@@ -44,4 +50,4 @@ if __name__=='__main__':
         elif not mode: mode=1; print('first part: factor up to %.3g'%np.exp(-y.min())); y=local(X)[0]; continue
         j=(w-T_*r.gumbel(size=w.shape)).argmin(1); wj=w[a,j]; b=(wj<y)|((wj<1e3)&(wj-y<T_*r.exponential(size=32))); X[b]=Z.reshape(-1,m,D0)[a,j][b]; y[b]=wj[b]; gen+=1
         if gen%20==0 and mode and T_<.08: o=np.argsort(y); X[o[-6:]]=X[o[:6]]; y[o[-6:]]=y[o[:6]]
-    b,x=best; _,z,v,sp=local(x[None]); i=np.unravel_index(z[0].argmin(),z[0].shape); s=np.roll(sp[0],-i[0],0); print('quietest corner here: factor %.3g'%np.exp(spread(sp))[0] if A0[-1]=='quiet' else '','N %d, %d in a row, %d gens: least %.3f at corner %d | speeds of the pleat from there'%(N,K,gen,b,i[1]),(s[:,:3]/s[:,:9].max()).ravel(),'balances',np.roll(v[0],-i[0],0)[:2,:3].ravel(),'ring one',np.roll(v[0],-i[0],0)[0,3:9],flush=True)
+    b,x=best; _,z,v,sp=local(x[None]); i=np.unravel_index(z[0].argmin(),z[0].shape); s=np.roll(sp[0],-i[0],0); print('that factor here %.3g |'%np.exp(spread(sp))[0],'N %d, %d in a row, %d gens: least %.3f at corner %d | speeds of the pleat from there'%(N,K,gen,b,i[1]),(s[:,:3]/s[:,:9].max()).ravel(),'balances',np.roll(v[0],-i[0],0)[:2,:3].ravel(),'ring one',np.roll(v[0],-i[0],0)[0,3:9],flush=True)
