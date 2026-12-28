@@ -1,3 +1,4 @@
+import {piercing,terminalRuns} from './returns-eleven.js'
 import {doubleTurn} from './returns-four.js'
 import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from './returns-split.js'
 import {candidates,comparePlacements} from './returns-pairs.js'
@@ -374,6 +375,7 @@ function showOuter(wheel){
  if(!dense&&source>2)source=0
  const five=grown&&key.startsWith('L')
  const deeper=five||grown&&key.startsWith('J')
+ const ends=deeper?terminalRuns(rows):[]
  const origin=grown&&!shallow&&!dense&&!deeper&&source?origins[key][source-1]:null
  const focused=k=>dense?(!source||Math.floor(k/8)===source-1):(!source||Math.floor(k/11)===source-1)&&(!span||(k%11>=shared[span-1]&&k%11<=shared[span]))
  const parents=shallow||dense?new Set(rows[1].parents.filter((p,k)=>focused(k)).flat()):null
@@ -425,7 +427,11 @@ function showOuter(wheel){
     else if(j===0?!parents.has(id)&&(source||span):!focused(k))fill='#547789'
     else if(j&&row.parents[k].length===2)fill='#fff'
    }else if(deeper){
-    if(j&&row.parents[k].length===2)fill='#fff'
+    const run=ends.find(r=>r.ring===row.ring&&r.ids.includes(id))
+    if(run){
+     const dist=Math.abs(run.ids.indexOf(id)-5)
+     fill=dist===0?'#fff':dist<=2?'#ff9585':color
+    }
    }else if(origin){
     if(triples[origin][j]?.ids.includes(id))fill='#fff'
    }else if(front||current){
@@ -442,8 +448,8 @@ function showOuter(wheel){
   svg(wheel,'circle',{cx:265,cy:y(2),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
  }else if(deeper){
   label(wheel,200,253,key+'  /  '+(five?75:66)+' ACTIVE SITES','#55e4c1',17)
-  label(wheel,200,288,five?'Through ring five':'Through ring six','#fff',27)
-  label(wheel,200,316,'3D MOTION OPEN','#b9d4e1',15)
+  label(wheel,200,288,ends.length===1?'One blocked run':ends.length+' blocked runs','#fff',26)
+  label(wheel,200,316,'RULED OUT IN 3D','#ffb2a8',15)
  }else if(dense){
   const more=source===(key==='K71'?3:1)
   label(wheel,200,245,source?(more?'This run continues':'This run ends here'):'Three runs of eight','#fff',26)
@@ -497,10 +503,10 @@ function showOuter(wheel){
  el('outer-index').textContent=chosen
  const caption=key.startsWith('O')?'Open boundary. ':key.endsWith('R')?'Reversed reading. ':''
  const reaches=rows.at(-1).ring
- el('spread-note').textContent=dense?caption+'The coral sites '+(key==='K71'?'27 and 42':'21 and 51')+' repeat the same star. Their quiet neighbors force six rays into a plane. The last edge cannot move.':shallow?caption+'White dots have two parents. Tap a gap below the diagram to compare the same steps in each run.':front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
+ el('spread-note').textContent=deeper?'Every white center sits between four coral pins. The two fans cannot avoid a crossing.':dense?caption+'The coral sites '+(key==='K71'?'27 and 42':'21 and 51')+' repeat the same star. Their quiet neighbors force six rays into a plane. The last edge cannot move.':shallow?caption+'White dots have two parents. Tap a gap below the diagram to compare the same steps in each run.':front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
  const title=document.createElement('strong')
  title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
- const note=five?'White dots have two active parents. The eleven sites on ring five form one run.':deeper?'White dots have two active parents. Both runs of eleven end on ring three. The shorter group reaches ring six.':dense?'Ring-three sites in this selection are '+rows[1].ids.filter((id,k)=>focused(k)).join(', ')+'.':shallow?'Shared sites on ring three in this selection are '+rows[1].ids.filter((id,k)=>focused(k)&&rows[1].parents[k].length===2).join(', ')+'.':grown?(origin?'White shows the 37 sites from '+origin+'. The remaining dots show the additions.':'Each coral triple has a quiet flank on the first rim. Switch to '+origins[key].join(' or ')+' to see its 37 starting sites.'):triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
+ const note=deeper?'Blocked centers on '+ends.map(v=>'ring '+v.ring+' at '+v.ids[5]).join(', ')+'.':dense?'Ring-three sites in this selection are '+rows[1].ids.filter((id,k)=>focused(k)).join(', ')+'.':shallow?'Shared sites on ring three in this selection are '+rows[1].ids.filter((id,k)=>focused(k)&&rows[1].parents[k].length===2).join(', ')+'.':grown?(origin?'White shows the 37 sites from '+origin+'. The remaining dots show the additions.':'Each coral triple has a quiet flank on the first rim. Switch to '+origins[key].join(' or ')+' to see its 37 starting sites.'):triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
  el('spread-result').replaceChildren(title,document.createTextNode(note))
 }
 function renderSpread(){
@@ -666,3 +672,54 @@ function renderTurn(){
 }
 el('turn-z').oninput=el('turn-count').oninput=renderTurn
 renderTurn()
+
+const cut=piercing()
+let allFaces=false
+function drawPiercing(){
+ const plot=el('pierce'),deg=+el('incline').value
+ el('incline-value').textContent=deg+'°'
+ selected('fans',allFaces?'full':'cut')
+ selected('tilt',String(deg))
+ const angle=deg*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
+ const plane=([x,y,z])=>[x,c*y+s*z]
+ const {faces,hit,a,b}=cut
+ const sample=(allFaces?faces.flat():faces[1].concat([a,b])).map(plane)
+ const xs=sample.map(p=>p[0]),ys=sample.map(p=>p[1])
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
+ const scale=Math.min(317/(x1-x0),213/(y1-y0))
+ const screen=p=>{
+  const [x,y]=plane(p)
+  return [200+scale*(x-(x0+x1)/2),155-scale*(y-(y0+y1)/2)]
+ }
+ plot.replaceChildren()
+ label(plot,200,26,allFaces?'TWO FANS   /   NINE FACES':'ONE EDGE   /   ONE FACE','#b9d4e1',15)
+ const poly=(face,color,opacity,width)=>svg(plot,'polygon',{points:face.map(screen).join(' '),fill:color,'fill-opacity':opacity,stroke:color,'stroke-width':width,'stroke-linejoin':'round'})
+ if(allFaces)faces.forEach((f,i)=>{if(i!==1)poly(f,i===0?'#829daa':i<5?'#569e9e':'#bd896d',.12,1.7)})
+ poly(faces[1],'#55e4c1',.37,3)
+ const edge=(p,q,dash)=>svg(plot,'polyline',{points:[p,q].map(screen).join(' '),stroke:'#ffac70','stroke-linecap':'round','stroke-dasharray':dash?'6 7':'none','stroke-width':4.5})
+ edge(a,hit,true)
+ edge(hit,b,false)
+ for(const v of faces[1])svg(plot,'circle',{...point(screen(v)),r:4,fill:'#55e4c1'})
+ for(const v of [a,b])svg(plot,'circle',{...point(screen(v)),r:5.5,fill:'#ffac70'})
+ svg(plot,'circle',{...point(screen(hit)),r:7,fill:'#fff',stroke:'#112e40','stroke-width':2.5})
+ label(plot,200,301,'CROSSING   /   '+(100*cut.t).toFixed(1)+'% ALONG THE EDGE','#fff',16)
+ el('cut-result').textContent=deg===90?'The green face appears as a line. The orange endpoints lie on opposite sides.':deg===0?'The face is seen straight on. The crossing lies strictly inside all three sides.':'The endpoints are '+(-a[2]).toFixed(3)+' below and '+b[2].toFixed(3)+' above the face, in edge lengths.'
+}
+for(const b of document.querySelectorAll('[data-fans]'))b.onclick=()=>{
+ allFaces=b.dataset.fans==='full'
+ drawPiercing()
+}
+for(const b of document.querySelectorAll('[data-tilt]'))b.onclick=()=>{
+ el('incline').value=b.dataset.tilt
+ drawPiercing()
+}
+el('incline').oninput=drawPiercing
+drawPiercing()
+function payments(){
+ const k=+el('depth-payment').value,n=134*10**k
+ el('payment-count').textContent=n.toLocaleString('en-US')
+ el('payment-received').textContent='≥ '+n.toLocaleString('en-US')
+ el('payment-result').textContent='The probability of sampling ring three in this law is at most 134 divided by '+n.toLocaleString('en-US')+', or '+(100*134/n).toLocaleString('en-US',{maximumFractionDigits:5})+'%.'
+}
+el('depth-payment').oninput=payments
+payments()
