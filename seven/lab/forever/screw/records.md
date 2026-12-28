@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Further bound · at least 14/23 off the spine](forced.md) ·
 [Integer replay](records.py) · [Binary weights](scales.md) ·
 [Signed test at a slow E](saturation.md) · [Five rays](spokes.md)
 
