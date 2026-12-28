@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Arbitrarily many genuine gaps and growth at exponent one](intervals.md) ·
 [Quiet corners are isolated · 28.43% off the line](isolated.md) ·
 [A single spine vertex must move a flap](spokes.md) ·
 [How much motion reaches the first ring](outer.md) ·

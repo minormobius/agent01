@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Full lists at exponent one · 16.99% without a growth hypothesis](intervals.md) ·
 [Single-corner bound](spokes.md) · [Gap lists](cuts.md) ·
 [Marks and multiplicities](outer.md#4-application-to-the-gap-lists) ·
 [Rational checks](isolated.py)
