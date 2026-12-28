@@ -1,0 +1,63 @@
+20 refs; 62 compounds; 28 matched to an ITP results ref
+16-a-hydroxyestriol | C2020 | + | 
+17-a-estradiol | C2009,C2011,C2016 | + | 33788371
+17-dimethylaminoethylamino-17-demethoxygeldanamycin hydrochloride | C2015 | - | 
+2-(2-Hydroxyphenyl)benzoxazole | C2012 | - | 
+2,4-dinitrophenol | C2020 | - | 
+2BAct | C2021 | - | 
+3-(3-hydroxybenzyl)-5-methylbenzo[d]oxazol-2(3H)-one | C2016 | - | 
+4-OH-a-phenyl-N-tert-butyl nitrone | C2004 | - | 
+4-phenylbutyrate | C2019 | - | 38041783
+acarbose | C2009,C2012,C2013 | + | 24245565 30688027 36179270
+a-Ketoglutarate | C2020 | - | 
+aspirin | C2004,C2014 | + | 18631321
+astaxanthin | C2019,ITP 2026 paper | + | 38041783
+b-guanidinopropionic acid | C2015 | - | 
+caffeic acid phenethyl ester | C2005 | - | 
+canagliflozin | C2016,C2020 | + | 32990681 38753230
+candesartan cilexetil | C2016 | - | 
+captopril | C2017 | + | 36179270
+curcumin | C2007 | - | 22451473
+Dichloroacetate | C2021 | - | 
+dimethyl fumarate | C2019 | - | 38041783
+enalapril | C2005 | - | 
+Epicatechin | C2021 | + | 40973907
+fisetin | C2018 | - | 38041783
+fish oil | C2010 | - | 
+Forskolin | C2021 | - | 
+geranylgeranyl acetone | C2016 | - | 
+glycine | C2014 | + | 30916479
+green tea extract | C2007 | - | 22451473
+Halofuginone | C2021 | + | 40973907
+Hydralazine | C2020 | - | 
+INT-767 | C2012 | - | 
+inulin | C2014 | - | 
+L-Leucine | C2017 | - | 
+meclizine | C2019,ITP 2026 paper | + | 38041783
+medium-chain triglyceride | C2007 | - | 22451473
+metformin | C2011 | - | 
+metformin plus rapamycin | C2011 | + | 19587680 20974732 22587563 24341993 33145977 36179270
+methylene blue | C2009 | - | 
+minocycline | C2015 | - | 
+Mitoglitazone | C2021,ITP 2026 paper | + | 40973907
+MitoQ | C2015 | - | 
+mycophenolic acid | C2019 | - | 38041783
+Nebivolol | C2020 | - | 
+nicotinamide riboside | C2016 | - | 33788371
+nitroflurbiprofen | C2004 | - | 
+nordihydroguaiaretic acid | C2004,C2010 | + | 18631321 24245565
+oxaloacetic acid | C2007 | - | 22451473
+PB125 | C2017 | - | 
+protandim | C2011 | + | 
+rapamycin | C2005,C2006,C2009,C2015 | + | 19587680 20974732 22587563 24341993 33145977 36179270
+rapamycin plus acarbose | C2017 | + | 19587680 20974732 22587563 24245565 24341993 30688027 33145977 36179270
+resveratrol | C2006,C2007 | - | 20974732 22451473
+(R/S)-1,3-butanediol | C2017 | + | 
+SG1002 | C2018,C2019 | - | 38041783
+simvastatin | C2006 | - | 20974732
+Sodium thiosulfate | C2020 | - | 38753230
+sulindac | C2017 | - | 
+syringaresinol | C2017 | - | 
+TM5441 | C2014 | - | 
+ursodeoxycholic acid | C2011 | - | 
+ursolic acid | C2013 | - | 

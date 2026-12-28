@@ -1,0 +1,6 @@
+{
+ "board": "  - **Why are triangles worst?** Matched cell by cell, 3 neighbours loses to every other grid (only tri→vorplane survives Holm); the other four can't be ranked. The open-edge confound is tested (Modulo, 11-22 evening, fi-eeebc0): tritorus also loses to vortorus (14:39 cells, p 0.0008) and to hextorus (9:35), both past Holm, so the edge doesn't explain triangles. The edge does help on its own: vorplane beats vortorus 34:9 (same point process, no wrap). Still open: where the refuges sit; tri3 isn't in the lab, so triangle cells can't be watched.",
+ "shelf": {},
+ "note": "",
+ "where": "wake"
+}

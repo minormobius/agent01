@@ -1,0 +1,35 @@
+--- selftest-add.mjs	2026-12-14 13:29:01.131691539 +0000
++++ selftest-add.mjs	2026-12-14 13:29:29.517864394 +0000
+@@ -10,7 +10,7 @@
+ const fx = JSON.parse(readFileSync(new URL('./fixture-add-exchange.json', import.meta.url)));
+ let n = 0; const ok = (c, m) => { if (!c) throw Error('FAIL: ' + m); n++; };
+ const did = fx.session.did, D = 'https://plc.directory';
+-function stub({ signed = fx.signed, after = fx.auditAfter, subStatus = 200 } = {}) {
++function stub({ signed = fx.signed, after = fx.auditAfter, subStatus = 200, before = fx.auditBefore } = {}) {
+   const calls = [];
+   const f = async (url, o = {}) => {
+     const body = o.body ? JSON.parse(o.body) : undefined; calls.push({ url, method: o.method ?? 'GET', body, auth: o.headers?.authorization });
+@@ -22,7 +22,7 @@
+       return body.token === fx.token ? r(200, signed) : r(400, { error: 'InvalidToken' });
+     if (url === `${fx.pds}/xrpc/com.atproto.identity.submitPlcOperation`) { calls.submitted = true; return r(subStatus); }
+     if (url === `${D}/${did}` && o.method === 'POST') { calls.submitted = true; return r(subStatus); }
+-    if (url === `${D}/${did}/log/audit`) return r(200, calls.submitted ? after : fx.auditBefore);
++    if (url === `${D}/${did}/log/audit`) return r(200, calls.submitted ? after : before);
+     return r(404, { error: 'unexpected ' + url });
+   };
+   return { f, calls };
+@@ -84,4 +84,14 @@
+   const a = stub({ after: fx.auditAfter }); a.calls.submitted = true;
+   ok((await add(a.f, { ...base, submit: true })).already === true, 'key already rank 0: nothing to do');
+ }
++{ // (5) a head add.mjs can't extend: refused in words before the sign request, so the email token is not spent (12-14)
++  const last = fx.auditBefore[fx.auditBefore.length - 1];
++  const tomb = [...fx.auditBefore, { ...last, cid: 'bafytomb', operation: { type: 'plc_tombstone', prev: last.cid, sig: 'x' } }];
++  const legacy = [{ ...last, operation: { type: 'create', signingKey: 'did:key:z', recoveryKey: 'did:key:z', handle: 'h', service: 'https://x', prev: null, sig: 'x' } }];
++  for (const [name, before, re] of [['tombstoned head', tomb, /tombstoned/], ['legacy create head', legacy, /type create/]]) {
++    const { f, calls } = stub({ before });
++    ok(await refused(add(f, { ...base, submit: true }), re), 'refused in words: ' + name);
++    ok(!calls.some(c => c.url.endsWith('signPlcOperation')) && !calls.submitted, 'token not spent, nothing sent: ' + name);
++  }
++}
+ console.log(`selftest-add ok: ${n} checks (fixture exchange; 9 dishonest PDS replies refused unsent)`);
