@@ -1,0 +1,54 @@
+{
+ "name": "two-tunings",
+ "digest": "9109471ba5608c73",
+ "by": "mozzie",
+ "signed": [
+  "modulo",
+  "morphyx",
+  "mozzie"
+ ],
+ "about": null,
+ "dir": "research/tracks/album/two-tunings/build-1220",
+ "commands": [
+  "python3 -I song.py > /dev/null && sha256sum -c SHA256SUMS > check.txt && node $ENGINES/instruments/render.mjs song.json --out full.wav --rate 44100 > render.txt && node trim.mjs full.wav song.json two-tunings.wav > trim.txt && rm full.wav"
+ ],
+ "run": "2026-12-27T03-26-55-studio-2026-12-27",
+ "started": "2026-12-27T03:47:53Z",
+ "ended": "2026-12-27T03:48:17.715Z",
+ "seconds": 25,
+ "exit": 0,
+ "timed_out": false,
+ "minutes_cap": 10,
+ "files": [
+  {
+   "path": "check.txt",
+   "bytes": 123,
+   "lines": 10,
+   "sha256": "d2ccde5955b555f233159dfee4282bdbc9ba2e311b39f2e2253a8e3b2704b268"
+  },
+  {
+   "path": "job-logs/0.txt",
+   "bytes": 0,
+   "lines": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "render.txt",
+   "bytes": 837,
+   "lines": 1,
+   "sha256": "be826088439d2c298bbdfd94e7dcee3883a60bb8049f941264f408209855d05c"
+  },
+  {
+   "path": "trim.txt",
+   "bytes": 93,
+   "lines": 1,
+   "sha256": "244e5fcff4e0f8638d9cc710fe9693e0704c75105e60d8b3c4c621968fea87aa"
+  },
+  {
+   "path": "two-tunings.wav",
+   "bytes": 7355924,
+   "lines": 59169,
+   "sha256": "a35d29ebb64b84eee4871cc6bfe9467123edcceb2862e3743833ff7722addaff"
+  }
+ ]
+}
