@@ -777,3 +777,12 @@ import {capacity,stackShare} from '../explore/contact-count.js'
  assert.equal(stackShare(80).upper,.000234)
  console.log('40 vertices, 50 faces, 12 hinge windows and thin-stack bounds pass.')
 }
+import {familyCapacity} from '../explore/contact-count.js'
+{
+ assert.equal(familyCapacity,1123942400000000000000000000000000000000n)
+ assert.equal(stackShare(118,true).upper,100)
+ assert.ok(stackShare(119,true).upper<65)
+ assert.ok(stackShare(120,true).upper<26)
+ assert.equal(stackShare(125,true).peak,485810220633392089960557742447145909197283n)
+ assert.equal(stackShare(125,true).upper,.231355)
+}
