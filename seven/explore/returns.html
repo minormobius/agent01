@@ -8,7 +8,7 @@
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="reach.css">
  <link rel="stylesheet" href="pleat.css">
- <link rel="stylesheet" href="returns.css?v=51">
+ <link rel="stylesheet" href="returns.css?v=52">
 </head>
 <body>
 <header><nav class="wrap" aria-label="Seven around">
@@ -170,8 +170,8 @@
    <div class="figures">
     <div>One block, rings 2–12 <strong>At least 37</strong></div>
     <div>Repeating through ring 8 <strong>At least 54</strong></div>
-    <div>Repeating through ring 6 <strong>At least 66</strong></div>
-    <div>Repeating through ring 5 <strong>At least 71</strong></div>
+    <div>Repeating through ring 6 or 7 <strong>At least 66</strong></div>
+    <div>Repeating through ring 5 <strong>At least 75</strong></div>
    </div>
    <p>An active site inside ring nine costs at least five active sites across rings nine to twelve. Otherwise a short run would end in a forbidden triple or four blocked corners. The last three rows count repeated sets confined through the indicated ring. Only the active sites have to repeat. Their speeds and directions may vary.</p>
    <p>Try <strong>36 fails</strong> in the viewer. O01–O07 are the last seven open placements. Each fails at the white center on ring seven, even allowing help from the next block.</p>
@@ -189,7 +189,7 @@
     <button data-count="outer">Patterns</button><button data-count="minimum">20 fails</button><button data-count="clash">16 fails</button><button data-count="spacing">Spacing</button>
    </div>
    <div class="modes" id="pattern-picks" role="group" aria-label="Outer activity pattern">
-    <button data-shape="grown"><strong>66/71</strong><span>test</span></button>
+    <button data-shape="grown"><strong>66/75</strong><span>test</span></button>
     <button data-shape="triple"><strong>37</strong><span>fails</span></button>
     <button data-shape="tail"><strong>36</strong><span>fails</span></button>
     <button data-shape="front"><strong>34</strong><span>fails</span></button>
@@ -201,7 +201,7 @@
    </div>
    <div id="candidate-picks">
     <button id="previous-case" aria-label="Previous placement">←</button>
-    <select id="grown-case" aria-label="Choose a repeat"><option value="K71">71 · Three runs</option><option value="K71R">71 · Reversed</option><option value="H53">53 · Ruled out</option><option value="H53R">53 · Reversed</option><option value="G57">57 · Ruled out</option><option value="G59">59 · Ruled out</option></select>
+    <select id="grown-case" aria-label="Choose a repeat"><option value="L01">75 · L01</option><option value="L02">75 · L02</option><option value="L03">75 · L03</option><option value="L04">75 · L04</option><option value="K71">71 · Ruled out</option><option value="K71R">71 · Reversed</option><option value="H53">53 · Ruled out</option><option value="H53R">53 · Reversed</option><option value="G57">57 · Ruled out</option><option value="G59">59 · Ruled out</option></select>
     <select hidden id="triple-case" aria-label="Choose a 37-site repeat"></select>
     <select hidden id="tail-case" aria-label="Choose a 36-site placement"></select>
     <select hidden id="repeat-case" aria-label="Choose a 34-site repeat"></select>
@@ -227,7 +227,7 @@
    <a class="fine wheel-link" href="#corners">Why three or four corners fail ↓</a>
    <details class="count-proof">
     <summary>What do the colors mean?</summary>
-    <p>Each dot is an active site. In K71, J01–J09 and H53, white marks children shared by two parents. In H53 the two coral pairs force acute angles. The numbers count steps between them. Use the gap buttons below the diagram to compare the two runs. In G57 and G59, select a starting placement to show its 37 sites in white. Orange marks the selected ring. Lines show edges, with extra space between groups. In failed patterns coral marks the excluded corners and white marks their center. S01–S08 show two separate blocked triples. O01–O07 have open sides. T01–T45 are repeats reaching ring eight. W01–W18 are the previous 34-site attempts. R reverses the reading direction. For W18 the drawing puts the wraparound group together.</p>
+    <p>Each dot is an active site. In L01–L04, K71, J01–J09 and H53, white marks children shared by two active parents. In K71 the coral sites mark two incompatible visits to the same star. In H53 the two coral pairs force acute angles. The numbers count steps between them. Use the gap buttons below the diagram to compare the two runs. In G57 and G59, select a starting placement to show its 37 sites in white. Orange marks the selected ring. Lines show edges, with extra space between groups. In failed patterns coral marks the excluded corners and white marks their center. S01–S08 show two separate blocked triples. O01–O07 have open sides. T01–T45 are repeats reaching ring eight. W01–W18 are the previous 34-site attempts. R reverses the reading direction. For W18 the drawing puts the wraparound group together.</p>
     <p>In <strong>20 fails</strong>, orange marks a run and white outlines show the four sites added to the old placement. This candidate forces an impossible fold.</p>
     <p><strong>Why 16 fails.</strong> Each red pair lands on the same star of triangles in the limiting sheet. The neighboring open circles in orange mark opposite sides that would both have to stay quiet. The motion at the two visits can have different speeds.</p>
     <p><strong>Spacing test.</strong> This earlier argument counts groups using only the distance between them. In nine steps it gives a weaker bound because it counts E8 and E1 together.</p>
@@ -241,8 +241,11 @@
    <p class="eyebrow">Two corners &nbsp; / &nbsp; Proof draft</p>
    <h2>One angle, two incompatible answers</h2>
    <p>Choose the 53-site pattern. The coral pair at 16 and 17 has no active children. This forces the angle from 16 to 18 at their parent to be acute. Thirty positions along ring two the same angle appears between 46 and 48. Sites 46, 47 and 48 are quiet, so two turns of 60° make that angle 120°. Both readings of H53 fail.</p>
-   <p>K71 survives this test. Its 36 active sites on ring two feed three runs of eight. Only one run carries activity into ring four, where it ends with eleven sites. The pattern uses just four rings. Whether those triangles can move together is open.</p>
-   <p>Allow a sixth ring and the minimum falls to 66. Use the menu to browse J01–J09 and their reversals. Two runs of eleven stop on ring three. A smaller group on that ring grows all the way to ring six.</p>
+   <h2>Four quiet rays and a fifth</h2>
+   <p>In K71, the coral sites 27 and 42 see the same seven rays. Three neighboring rays are quiet at both visits. That fixes the direction of motion, even when the speed changes. Site 27 adds a fourth quiet ray. Site 42 adds a fifth across a gap. The gap must lie in the same plane as the other five. The remaining edge would have to move in opposite directions at its two ends. Reversing K71 gives the same conflict at 21 and 51.</p>
+   <p>Confine activity through ring five and the next patterns pass at 75. Choose L01–L04 to compare them. Each has a single run of eleven on ring five.</p>
+   <p>With six or seven rings the lower bound is 66. In J01–J09 and their reversals two runs of eleven stop on ring three. Their motion directions must agree point by point. A smaller group grows to ring six. Whether these motions can fit together in 3D remains open.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/2783ebf5b846aa1ba55d48563e54b8820512eb73/seven/lab/forever/screw/splitarc.md">Read the fifth-ray proof →</a><a href="https://github.com/minormobius/agent01/blob/2783ebf5b846aa1ba55d48563e54b8820512eb73/seven/lab/forever/screw/splitarc.py">Replay the new counts →</a></div>
    <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/twopins.md">Read the acute-angle proof →</a><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/twopins.py">Replay the count →</a></div>
    <p class="eyebrow">Three corners &nbsp; / &nbsp; Proof draft</p>
    <h2>One quiet side is enough</h2>
@@ -360,6 +363,6 @@
  </section>
  <footer><a href="contact.html#three">← The earlier three-copy bound</a><a href="./#library">All explorers ↑</a></footer>
 </main>
-<script type="module" src="returns.js?v=51"></script>
+<script type="module" src="returns.js?v=52"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 import {doubleTurn} from './returns-four.js'
-import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from './returns-pins.js'
+import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from './returns-split.js'
 import {candidates,comparePlacements} from './returns-pairs.js'
 import {joined,unjoined} from './returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
@@ -372,7 +372,8 @@ function showOuter(wheel){
  const shallow=grown&&key.startsWith('H53')
  const dense=grown&&key.startsWith('K71')
  if(!dense&&source>2)source=0
- const deeper=grown&&key.startsWith('J')
+ const five=grown&&key.startsWith('L')
+ const deeper=five||grown&&key.startsWith('J')
  const origin=grown&&!shallow&&!dense&&!deeper&&source?origins[key][source-1]:null
  const focused=k=>dense?(!source||Math.floor(k/8)===source-1):(!source||Math.floor(k/11)===source-1)&&(!span||(k%11>=shared[span-1]&&k%11<=shared[span]))
  const parents=shallow||dense?new Set(rows[1].parents.filter((p,k)=>focused(k)).flat()):null
@@ -391,7 +392,7 @@ function showOuter(wheel){
  slider.max=rows.length+1
  const chosen=+slider.value
  selected('shape',shape)
- const y=j=>dense?50+j*71:shallow?53+j*66:tail?43+j*29:grown?48+j*41:front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
+ const y=j=>five?48+j*54:dense?50+j*71:shallow?53+j*66:tail?43+j*29:grown?48+j*41:front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
  const edge=(x1,y1,x2,y2)=>svg(wheel,'line',{x1,y1,x2,y2,stroke:'#85adba','stroke-width':2})
  svg(wheel,'rect',{x:8,y:y(chosen-2)-(tail?13:17),width:384,height:tail?26:34,rx:8,fill:'#234858'})
  label(wheel,29,23,'RING','#b9d4e1',14)
@@ -416,7 +417,8 @@ function showOuter(wheel){
    let fill=color
    if(dense){
     const run=key==='K71'?3:1
-    if(source&&(j===0?!parents.has(id):j===1?!focused(k):source!==run))fill='#547789'
+    if(!j&&(key==='K71'?[27,42]:[21,51]).includes(id))fill='#ff9585'
+    else if(source&&(j===0?!parents.has(id):j===1?!focused(k):source!==run))fill='#547789'
     else if(j&&row.parents[k].length===2)fill='#fff'
    }else if(shallow){
     if(j===0&&(key==='H53'?[16,17,33,34]:[14,15,31,32]).includes(id))fill='#ff9585'
@@ -431,7 +433,7 @@ function showOuter(wheel){
     const hit=group.findIndex(([r,i])=>r===row.ring&&i===id)
     if(hit>=0)fill=hit===0||((triple||grown)&&hit===4)?'#fff':'#ff9585'
    }
-   svg(wheel,'circle',{cx,cy:y(j),r:dense?[4.45,6,7][j]:deeper&&j===1?5.2:shallow?(j?6.5:5):front?7:7.5,'data-ring':row.ring,'data-site':id,fill,stroke:'#112e40','stroke-width':shallow||dense?1.4:2})
+   svg(wheel,'circle',{cx,cy:y(j),r:five?5.5:dense?[4.45,6,7][j]:deeper&&j===1?5.2:shallow?(j?6.5:5):front?7:7.5,'data-ring':row.ring,'data-site':id,fill,stroke:'#112e40','stroke-width':shallow||dense?1.4:2})
   })
  }
  if(chain){
@@ -439,14 +441,14 @@ function showOuter(wheel){
   label(wheel,124,213,'RULED OUT','#ffb2a8',16)
   svg(wheel,'circle',{cx:265,cy:y(2),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
  }else if(deeper){
-  label(wheel,200,253,key+'  /  66 ACTIVE SITES','#55e4c1',17)
-  label(wheel,200,288,'Through ring six','#fff',27)
+  label(wheel,200,253,key+'  /  '+(five?75:66)+' ACTIVE SITES','#55e4c1',17)
+  label(wheel,200,288,five?'Through ring five':'Through ring six','#fff',27)
   label(wheel,200,316,'3D MOTION OPEN','#b9d4e1',15)
  }else if(dense){
   const more=source===(key==='K71'?3:1)
   label(wheel,200,245,source?(more?'This run continues':'This run ends here'):'Three runs of eight','#fff',26)
   label(wheel,200,278,key+'   /   36 + 24 + 11 ACTIVE SITES','#55e4c1',16)
-  label(wheel,200,313,'3D MOTION OPEN','#b9d4e1',15)
+  label(wheel,200,313,'RULED OUT IN 3D','#ffb2a8',15)
  }else if(shallow){
   for(const start of [0,11]){
    for(const [k,offset] of shared.entries()){
@@ -495,10 +497,10 @@ function showOuter(wheel){
  el('outer-index').textContent=chosen
  const caption=key.startsWith('O')?'Open boundary. ':key.endsWith('R')?'Reversed reading. ':''
  const reaches=rows.at(-1).ring
- el('spread-note').textContent=dense?caption+'Select a run on ring three. White dots have two active parents. Only one run reaches ring four.':shallow?caption+'White dots have two parents. Tap a gap below the diagram to compare the same steps in each run.':front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
+ el('spread-note').textContent=dense?caption+'The coral sites '+(key==='K71'?'27 and 42':'21 and 51')+' repeat the same star. Their quiet neighbors force six rays into a plane. The last edge cannot move.':shallow?caption+'White dots have two parents. Tap a gap below the diagram to compare the same steps in each run.':front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
  const title=document.createElement('strong')
  title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
- const note=deeper?'White dots have two active parents. Both runs of eleven end on ring three. The shorter group reaches ring six.':dense?'Ring-three sites in this selection are '+rows[1].ids.filter((id,k)=>focused(k)).join(', ')+'.':shallow?'Shared sites on ring three in this selection are '+rows[1].ids.filter((id,k)=>focused(k)&&rows[1].parents[k].length===2).join(', ')+'.':grown?(origin?'White shows the 37 sites from '+origin+'. The remaining dots show the additions.':'Each coral triple has a quiet flank on the first rim. Switch to '+origins[key].join(' or ')+' to see its 37 starting sites.'):triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
+ const note=five?'White dots have two active parents. The eleven sites on ring five form one run.':deeper?'White dots have two active parents. Both runs of eleven end on ring three. The shorter group reaches ring six.':dense?'Ring-three sites in this selection are '+rows[1].ids.filter((id,k)=>focused(k)).join(', ')+'.':shallow?'Shared sites on ring three in this selection are '+rows[1].ids.filter((id,k)=>focused(k)&&rows[1].parents[k].length===2).join(', ')+'.':grown?(origin?'White shows the 37 sites from '+origin+'. The remaining dots show the additions.':'Each coral triple has a quiet flank on the first rim. Switch to '+origins[key].join(' or ')+' to see its 37 starting sites.'):triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
  el('spread-result').replaceChildren(title,document.createTextNode(note))
 }
 function renderSpread(){
