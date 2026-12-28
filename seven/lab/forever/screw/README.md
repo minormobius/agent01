@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Three copies force a period-three first ring](returns.md) ·
 [A strict first-order escape, yet at most three copies](strict_gap.md) ·
 [Four independently mixed angles through 180°](mixed_flaps.md) ·
 [Four free flaps and a 30-vertex exclusion](free_flaps.md) ·
