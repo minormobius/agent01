@@ -19,7 +19,7 @@
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Flat zigzags</p><h1>The three-step return</h1></div>
-  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Why can’t two zigzags coexist?</a></p>
+  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a></p>
  </div>
  <div class="lab">
   <section class="glass" aria-label="Cross section through a returning edge">
@@ -91,6 +91,50 @@
    <input id="length" type="range" min="1" max="9" value="4">
    <div id="paradox" class="strip" aria-live="polite"></div>
    <div class="fine">Schematic of the source plane. The proof allows one flat zigzag. It leaves the existence of an infinite 3D embedding open.</div>
+  </div>
+ </section>
+ <section class="notes" id="match">
+  <div>
+   <p class="eyebrow">Tracking the gaps &nbsp; / &nbsp; Proof draft</p>
+   <h2>Who stays next to whom?</h2>
+   <p>To compare gaps across a step on the sheet, follow the same two layers. If a third one slips between them they no longer define a gap. Seeing each group travel in order is only half the test.</p>
+   <p>Try the two arrangements. In the first each color preserves its order, yet every neighboring pair splits. In the second the blue group reverses and the gold group stays together. Only the pair at the cut splits.</p>
+   <p>The proof works in both directions. It bounds the number of cuts needed to keep every group together after a step. If different shapes kept alternating, the two-path argument would force the shapes to agree.</p>
+   <a href="https://github.com/minormobius/agent01/blob/5a93f8d53e8079002cb48ec2026d5ff898c26e53/seven/lab/forever/screw/cuts.md">Read the layer-matching proof →</a>
+  </div>
+  <div class="panel">
+   <div class="modes" role="group" aria-label="Arrangement of the layers">
+    <button data-order="mixed" aria-pressed="true">Interleave</button>
+    <button data-order="blocks" aria-pressed="false">Keep groups</button>
+   </div>
+   <svg id="ordering" viewBox="0 0 480 240" role="img" aria-label="Follow an adjacent pair to its new positions"></svg>
+   <label for="gap-pick">Original pair <output id="adjacent"></output></label>
+   <input id="gap-pick" type="range" min="1" max="7" value="2">
+   <div class="strip" id="split-report" aria-live="polite"></div>
+   <div class="fine">These lines connect ranks in two lists. They don’t represent physical paths on the folded sheet.</div>
+  </div>
+ </section>
+ <section class="notes" id="outer">
+  <div>
+   <p class="eyebrow">The first ring &nbsp; / &nbsp; Proof draft</p>
+   <h2>How much motion gets out?</h2>
+   <p>Compare two close placements of a nearly flat zigzag. If the three outer neighbors of a moving spine vertex barely move, its motion points the same way along both edges of a central triangle. All three vertices cannot do this. Their signs would have to alternate around an odd loop.</p>
+   <p>So a vertex in the first ring must move by at least <strong>3/56</strong> of the original displacement within two steps. This estimate uses a fit within 1/1,000 of an edge and a displacement at most that large throughout the patch.</p>
+   <p>What does that mean across the whole sheet? Give larger gaps more weight, up to a cap. The slider changes the exponent applied to the gap. Higher exponents give the smaller gaps less influence.</p>
+   <a href="https://github.com/minormobius/agent01/blob/5a93f8d53e8079002cb48ec2026d5ff898c26e53/seven/lab/forever/screw/outer.md">Read the displacement and weight bounds →</a>
+  </div>
+  <div class="panel">
+   <label for="power">Gap exponent <output id="s-value"></output></label>
+   <input id="power" type="range" min="1" max="100" value="25">
+   <div class="marks"><button data-power="10">0.10</button><button data-power="25">0.25</button><button data-power="50">0.50</button><button data-power="100">1.00</button></div>
+   <div class="figures">
+    <div>Directly to the ring <strong>1/7</strong></div>
+    <div>Via a spine neighbor <strong>3/8 × 1/7</strong></div>
+    <div>Weight retained in two steps <strong id="retain"></strong></div>
+   </div>
+   <div class="sharebar"><i></i></div>
+   <div id="share-report" class="strip" aria-live="polite"></div>
+   <div class="fine">Teal marks the guaranteed minimum off the zigzag. This uses the new gap lists and assumes their total weight grows without bound at fixed spatial discount, followed by the discount rate tending to zero.</div>
   </div>
  </section>
  <section class="notes" id="stack">

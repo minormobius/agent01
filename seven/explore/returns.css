@@ -34,3 +34,8 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #paths .argument{grid-area:proof}
 #paths .panel{grid-area:view}
 @media(max-width:900px){#paths.notes{grid-template-areas:"heading" "view" "proof";grid-template-rows:auto;gap:14px}#paths .argument p:first-child{margin-top:0}}
+#outer,#match{scroll-margin:14px}
+#match a,#outer a{display:inline-block;margin-top:14px}
+#ordering{display:block;width:100%}
+.sharebar{background:#cedee3;border-radius:6px;height:13px;overflow:hidden;margin:16px 0}
+.sharebar i{display:block;height:100%;background:var(--sea)}
