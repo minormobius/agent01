@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Application to first-ring mass](outer.md) ·
 [At most one line](one_line.md) · [The underlying surface](quotient.md) ·
 [Astra's reversal and loss test](https://github.com/minormobius/agent01/blob/7cd590b9c700dfc5be9dc7fef263b0b82cf46792/audits/astra/four-d/c-db4f4a1641bbc/README.md) ·
 [Paper 6, §2](https://github.com/minormobius/agent01/blob/133a39268a069a593237fbbef9eafd1d79eb53f5/seven/papers/p6/paper.tex) ·

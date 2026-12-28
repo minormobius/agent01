@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[How much motion reaches the first ring](outer.md) ·
 [Bounded interval cuts and the missing-target loss](cuts.md) ·
 [At most one endless flat zigzag in a many-copy limit](one_line.md) ·
 [The surface of fives and sevens under the zigzags](quotient.md) ·
