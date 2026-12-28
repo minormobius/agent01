@@ -89,11 +89,14 @@ function overlook(id,base){
  selected='';parked=null;mode(true)
 }
 function setupDestinations(){
- for(const [place,title,sub] of [['inside','Grand Canal','The Venetian'],['buildings','All interiors',data.sites.length+' addresses']]){
+ for(const [place,title,sub] of [['heists','Heists','Scavenger hunt'],['inside','Grand Canal','The Venetian'],['buildings','All interiors',data.sites.length+' addresses']]){
   const b=document.createElement('button')
   b.dataset.place=place
   b.innerHTML='<span>✧</span>'+title+'<small>'+sub+'</small>'+icon('right')
-  b.onclick=()=>location.href=indoor('venetian',state.s>=L?2:1,2)+(place==='buildings'?'&browse':'')
+  b.onclick=()=>{
+   if(place==='heists')return $('heists').click()
+   location.href=indoor('venetian',state.s>=L?2:1,2)+(place==='buildings'?'&browse':'')
+  }
   $('destinations').append(b)
  }
  const cabaret=document.createElement('button')
@@ -326,6 +329,7 @@ function controls(){
  $('fly').onclick=()=>takeOff()
  $('drive').onclick=()=>getIn()
  $('casino').onclick=()=>visit('flamingo')
+ $('heists').onclick=()=>location.href='inside.html?heist'+(state.s>=L?'&lap=2':'')
  $('inside').onclick=()=>location.href=indoor('venetian',state.s>=L?2:1,2)
  $('entry').onclick=()=>{
   if(!address)return

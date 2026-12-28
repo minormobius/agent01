@@ -80,3 +80,6 @@ h2{font-size:27px;color:var(--sun)}
 #sheet .scale button[aria-pressed=true]{background:var(--sun);color:#271524}
 #survey polygon{cursor:pointer}
 #survey polygon:hover{fill:var(--sea)!important}
+
+#heist{position:absolute;top:calc(max(20px,env(safe-area-inset-top)) + 52px);color:var(--sun);width:auto;padding:0 14px}
+@media(max-width:690px),(max-height:530px){#heist{top:calc(max(14px,env(safe-area-inset-top)) + 46px);width:39px;height:39px;padding:0}#heist span{display:none}}

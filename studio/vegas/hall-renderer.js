@@ -88,10 +88,10 @@ export function theater(canvas){
  quad.frustumCulled=false
  renderer.autoClear=false
  let map,quality=1
- function resize(scale=quality){
+ function resize(scale=quality,width=innerWidth,height=innerHeight){
   quality=scale
-  const d=Math.min(devicePixelRatio,2,1800/Math.max(innerWidth,innerHeight))*quality
-  const w=Math.round(innerWidth*d),h=Math.round(innerHeight*d)
+  const d=Math.min(devicePixelRatio,2,1800/Math.max(width,height))*quality
+  const w=Math.max(2,Math.round(width*d)),h=Math.max(2,Math.round(height*d))
   renderer.setSize(w,h,false);tex.samples=quality<1?0:4;tex.setSize(w,h);mirror.setSize(Math.round(w*.48),Math.round(h*.48))
   camera.aspect=u.aspect.value=w/h;u.res.value.set(w,h)
   camera.fov=w<h?84:69;u.lens.value=2*Math.tan(camera.fov*Math.PI/360)

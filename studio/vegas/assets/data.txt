@@ -159,3 +159,15 @@ Shops, Caesars Forum and Mandalay Bay Convention Center. Each entry is
 Level 1 in the game. Mapped rooms shows simplified outlines. Entering
 one uses a fitted rectangle with lower and upper size limits for play.
 These interiors and exits are fictional and unsuitable for navigation.
+
+Heists
+------
+The Heists mode uses 27 hotels, the Pinball Hall of Fame and the four
+properties with mapped rooms. At those four, the pass puzzle shows a
+fragment of the OpenStreetMap survey, © OpenStreetMap contributors,
+ODbL 1.0. The walkable areas are generated as described above. Case
+placements, security devices, passes and exit gates exist only in the game.
+
+A challenge link stores the seed, property, difficulty and lap. Opening
+one starts the same job from the beginning. The collection saves your best
+star count for each of six gems on this device. Casino funds are separate.

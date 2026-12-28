@@ -233,6 +233,7 @@ function controls(){
  }
  $('#use').onclick=()=>act?.()
  $('#help').onclick=guide;$('#places').onclick=directory;$('#map').onclick=$('#radar').onclick=floorMap
+ $('#heist').onclick=()=>location.href='?heist&hotel='+nowSite.key+(lap===2?'&lap=2':'')
  $('#hide').onclick=hide;$('#levels').onclick=elevator
  inputGuard(stop)
  bindStick(joy,()=>{},e=>{
@@ -294,7 +295,8 @@ function frame(now){
  player?.(t,p);view.draw(p,t);updateHUD();dirty=false
  $('#loading').hidden=true
 }
-try{
+if(query.has('heist'))await import('./heist.js')
+else try{
  [sites,units]=await Promise.all(['addresses','rooms'].map(async name=>(await fetch('assets/'+name+'.json')).json()))
  view=theater(canvas);controls()
  enter(get(query.get('hotel')),+query.get('floor'))
