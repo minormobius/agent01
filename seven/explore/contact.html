@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>Two touching pleats · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+ <link rel="stylesheet" href="pleat.css">
+ <link rel="stylesheet" href="pulse.css">
+ <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#argument">The argument ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Infinite strips</p><h1>Two touching pleats</h1></div>
+  <p class="deck">Two endless zigzags can come within one edge of each other. In the folded limit, each colored zigzag lands on a single triangle.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Explore the contact">
+   <div class="instrument">
+    <canvas id="mesh" tabindex="0" aria-label="Map of two zigzags in the hyperbolic tiling"></canvas>
+    <div id="notice" role="status">Drawing the strips…</div>
+    <div class="overlay" id="scope"></div>
+    <p class="hint" id="hint"></p>
+    <div class="ops">
+     <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset</button>
+    </div>
+   </div>
+   <div class="bar">
+    <div class="modes" role="group" aria-label="Geometry">
+     <button data-view="map" aria-pressed="true">Tiling map</button>
+     <button data-view="fold" aria-pressed="false">Folded limit</button>
+     <button data-view="test" aria-pressed="false">Gap test</button>
+    </div>
+    <p id="explain"></p>
+   </div>
+  </section>
+  <section class="panel">
+   <h2>At the joining edge</h2>
+   <div class="modes" role="group" aria-label="Construction">
+    <button data-case="single" aria-pressed="true">One patch</button>
+    <button data-case="pair" aria-pressed="false">Two copies</button>
+   </div>
+   <div id="testdata" hidden>
+    <div class="numbers">
+     <div>White dots<strong>22 sites</strong></div>
+     <div>Orange dots<strong>8 sites</strong></div>
+    </div>
+    <p class="strip">Suppose two copies could still separate after adding the green faces. Near this exact shape, the gaps at all 22 white dots must become negligible compared with the largest gap on the map’s 30 marked sites.</p>
+    <p id="smallprint">The biggest gap must move to an orange dot. This leaves open whether the gaps at the white dots can stay positive.</p>
+    <a class="paper" href="https://github.com/minormobius/agent01/blob/f543120cd81fa43276d8a8b6de2f7d6f050c6263/seven/lab/forever/screw/contact_lock.md">Check the 30-vertex argument ↗</a>
+   </div>
+   <div id="normaldata">
+   <div class="numbers">
+    <div>Faces at each end<strong>7 of 7</strong></div>
+    <div>At each white dot<strong id="stars"></strong></div>
+   </div>
+   <div id="scrub" hidden>
+    <label for="amount">Motion parameter <output id="param"></output></label>
+    <input type="range" min="0" max="30" value="20" id="amount" aria-label="Move the second template">
+   </div>
+   <p id="detail" class="strip" aria-live="polite"></p>
+   <div class="key">
+    <span><i></i><i></i> Pleats</span><span><i></i> Shared faces</span><span id="legend"></span>
+   </div>
+   <p id="guide"></p>
+   <a class="paper" href="#argument">How both lines can keep going ↓</a>
+   </div>
+  </section>
+ </div>
+ <section class="notes" id="argument">
+  <div>
+   <p class="eyebrow">The construction</p>
+   <h2>Give the two pleats different spacings</h2>
+   <p>Follow the turquoise line across the tiling. Every three steps its triangles return to the same three positions in the limit. The coral line does the same on another triangle. The yellow faces belong to both strips.</p>
+   <p>To separate the triangles, open the turquoise folds by tiny angles that shrink like 1/(H + |i|)². Open the coral ones by 1/(H + |i|)⁴, where i counts steps along the line. For large H even the first turquoise step at the join exceeds the sum of all the coral steps. This keeps the two strips in order as they approach the join.</p>
+   <p>Each strip continues forever in both directions. The positions stay bounded. Every spine vertex has seven triangles, but the sheet still has unfinished sides.</p>
+   <a href="https://github.com/minormobius/agent01/blob/42aff7d9c0e6d542103eff5d4d65b8de77556b08/seven/lab/forever/screw/contact.md">Read the proof and run the checks ↗</a>
+  </div>
+  <div>
+   <p class="eyebrow">The remaining gap</p>
+   <h2>Why the white dots matter</h2>
+   <p>In one patch, four green triangles close the two stars opposite the joining edge. With two nearby copies, the order of the copies changes across both zigzags. That proof requires leaving out the green triangles. The gap test shows why adding them back is difficult for this shape.</p>
+   <p>The slider shows the finite templates used in the proof. The argument applies for sufficiently small positive motion. The display does not resolve the tiny gaps within each pleat or certify a numerical cutoff. The construction is awaiting independent review.</p>
+   <a href="layers.html">Explore the limits on stacking →</a>
+  </div>
+ </section>
+</main>
+<script type="module" src="contact.js"></script>
+</body>
+</html>

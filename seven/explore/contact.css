@@ -1,0 +1,26 @@
+#scope{font-size:.77rem}
+#hint{font-size:.8rem}
+#explain{min-height:2em}
+#guide,#smallprint{color:var(--mute);font-size:.86rem;line-height:1.56;margin:12px 0}
+#detail{line-height:1.55}
+.panel .paper{color:var(--sea);font-size:.92rem}
+#scrub{margin:12px 0}
+.key,.key span{display:flex;align-items:center}
+.key{flex-wrap:wrap;gap:8px 15px;margin:15px 0;color:#385365;font-size:.8rem}
+.key i{background:#2dd3bd;border:1px solid #11384644;width:12px;height:12px;border-radius:3px;margin-right:4px}
+.key i+i{background:#ff8266}
+.key span:nth-child(2) i{background:#ffd255}
+.key #legend i{background:#d2ef9c}
+.key #legend i.copy{background:#e4f5ff}
+.notes p:not(.eyebrow){margin:12px 0}
+@media(max-width:735px){
+ .bar{padding:10px 12px}
+ .instrument{min-height:clamp(290px,85vw,395px)}
+ .lab{gap:12px}
+ .notes{gap:24px}
+ .overlay{left:9px;top:9px}
+ .hint{left:9px;bottom:14px}
+}
+
+.bar .modes button{font-size:.81rem}
+@media(max-width:360px){.bar .modes button{font-size:.74rem}}
