@@ -237,7 +237,7 @@ function manual(z,input,dt){
  q.multiply(new Quaternion().setFromAxisAngle(Y,-z.turn*dt))
  q.multiply(new Quaternion().setFromAxisAngle(X,z.tilt*dt)).normalize()
  const dir=nose(q)
- const power=boost?95:gas?48:0
+ const power=boost?95:48*(gas||0)
  // RCS jets steer thrust, without rotating inertia on a camera drag.
  // Lift support lets the helicopter hover. The car coasts in low gravity.
  const at=chart(p)
@@ -246,8 +246,8 @@ function manual(z,input,dt){
  gravity.addScaledVector(p,-(1-pull)*3.35/Math.max(350,p.length()))
  z.gravity=gravity.length()
  if(brake){
-  v.multiplyScalar(Math.exp(-dt*2.6))
-  if(z.aircraft)v.addScaledVector(dir,-dt*59)
+  v.multiplyScalar(Math.exp(-dt*2.6*brake))
+  if(z.aircraft)v.addScaledVector(dir,-dt*59*brake)
  }else if(power){
   const along=v.dot(dir)
   v.addScaledVector(v.clone().addScaledVector(dir,-along),-dt*1.8)

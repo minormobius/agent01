@@ -82,3 +82,19 @@ test('pedestrian routes use the sidewalks on both sides and on cross streets',()
   }
  }
 })
+test('partial throttle, diagonal bank and pitch, then hands-off hover',()=>{
+ const sim=helicopterRun(0,field,roofs),c=sim.car
+ run(sim,2,{lift:1})
+ run(sim,3,{move:.5})
+ assert.ok(Math.abs(Math.hypot(c.vx,c.vs)-22)<.3)
+ run(sim,1,{move:.5,yaw:.5,lift:.5})
+ assert.ok(c.turn>.5&&c.turn<.6&&c.roll<-.12)
+ assert.ok(c.vh>12&&c.vh<14&&c.pitch>.16)
+ run(sim,5)
+ assert.ok(Math.hypot(c.vx,c.vs,c.vh)<.01)
+ assert.ok(Math.abs(c.pitch)+Math.abs(c.roll)<.01)
+ sim.reset()
+ run(sim,.5,{move:.3})
+ run(sim,4)
+ assert.ok(c.h<20&&c.vh<.01,'cutting power cancels the takeoff climb')
+})

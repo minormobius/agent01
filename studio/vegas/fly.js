@@ -2,7 +2,8 @@ import {navigation} from './navigation.js'
 import {rotorSound} from './roar.js'
 import * as T from './three.js'
 import {point,frame,length as L,wrap} from './ribbon.js'
-import {holdButtons,releasePointers} from './input.js'
+import {releasePointers} from './input.js'
+import {vehicleControls} from './vehicle-controls.js'
 import {aircraft} from './aircraft.js'
 import {helicopterRun} from './pilot.js'
 import {$,icon} from './controls.js'
@@ -16,7 +17,6 @@ export function fly(view,start,keys,exit,advance,tour){
  const hud=document.createElement('div')
  hud.id='cockpit'
  hud.className='aviation'
- const pedal=(name,label,text)=>'<button data-hold="'+name+'" aria-label="'+label+'">'+text+'</button>'
  hud.innerHTML=`
  <div id="raceTop">
   <button id="out" class="glass"><span>${icon('right')}</span>Exit flight</button>
@@ -29,17 +29,12 @@ export function fly(view,start,keys,exit,advance,tour){
  </div>
  <div id="flightData" class="glass"><b id="sector"></b><span id="telemetry"></span></div>
  <div id="flightKeys"><span>W / S &nbsp; Fly</span><span>A / D &nbsp; Turn</span><span>E / Q &nbsp; Rise / descend</span><span>Shift &nbsp; Boost</span><span>C &nbsp; View</span></div>
- <div id="flightPads">
-  <div>${pedal('left','Turn left','↶')}${pedal('right','Turn right','↷')}
-   ${pedal('reverse','Reverse','Back')}${pedal('forward','Fly forward','Fly')}</div>
-  <div>${pedal('fast','Boost','Boost')}${pedal('rise','Climb','↑')}${pedal('drop','Descend','↓')}</div>
- </div>
  <button class="glass" id="nose">Nose view</button>
  <button class="glass" id="flyResume" hidden>Resume flight</button>`
  document.body.classList.add('driving');document.body.append(hud)
  let paused=false,nose=false,changed=true,az=0,tilt=0,drag=false
- const held=holdButtons(hud,advance,()=>{if(paused)return false;audio.unlock();return true})
- function release(){keys.clear();releasePointers();drag=false}
+ const controls=vehicleControls(hud,advance,()=>{if(paused)return false;audio.unlock();return true},true)
+ function release(){keys.clear();releasePointers();controls.reset();drag=false}
  function pause(value=true){
   release();paused=value;changed=true;audio.update(c,paused)
   $('freeze').innerHTML=icon(value?'play':'pause')
@@ -57,7 +52,7 @@ export function fly(view,start,keys,exit,advance,tour){
  $('freeze').onclick=()=>pause(!paused)
  $('flyResume').onclick=()=>pause(false)
  $('out').onclick=exit
- const nav=navigation(hud,view,sim,true,release,()=>{audio.unlock();pause(false)})
+ const nav=navigation(hud,view,sim,true,()=>{audio.unlock();pause(false)})
  function key(code){
   if(nav.key(code))return
   if(code==='Escape'){exit();return}
@@ -70,14 +65,11 @@ export function fly(view,start,keys,exit,advance,tour){
  function update(dt){
   if(paused&&!changed)return false
   changed=false
-  const down=(n,...codes)=>+(held(n)||codes.some(k=>keys.has(k)))
   if(!paused){
-   sim.tick(dt,{
-    move:down('forward','KeyW','ArrowUp')-down('reverse','KeyS','ArrowDown'),
-    yaw:down('right','KeyD','ArrowRight')-down('left','KeyA','ArrowLeft'),
-    lift:down('rise','KeyE')-down('drop','KeyQ'),
-    fast:down('fast','ShiftLeft','ShiftRight')
-   })
+   const {gas,brake,boost,steer,pitch}=controls.read(keys)
+   const flying=!c.grounded
+   sim.tick(dt,{move:gas-brake,yaw:steer,lift:pitch,fast:boost})
+   if(flying&&c.grounded)controls.reset()
    if(!drag){az*=Math.exp(-dt*4);tilt*=Math.exp(-dt*4)}
   }
   audio.update(c,paused)
@@ -97,7 +89,7 @@ export function fly(view,start,keys,exit,advance,tour){
   const f=frame(c.s),angle=c.a+az
   const up=new T.Vector3(...f.up),ahead=new T.Vector3(...f.forward).multiplyScalar(Math.cos(angle)).addScaledVector(new T.Vector3(...f.right),Math.sin(angle))
   const pos=new T.Vector3(...point(c.s,c.x,2.09+c.h))
-  const pitch=Math.max(-.21,Math.min(1.1,tilt+.24*Math.min(1,c.h/100)))
+  const pitch=Math.max(-.6,Math.min(1.2,tilt+.24*Math.min(1,c.h/100)-c.pitch*(nose?.88:.28)))
   camera.up.copy(up).applyAxisAngle(ahead,-c.roll*.44)
   if(nose){
    camera.position.copy(pos).addScaledVector(up,2)

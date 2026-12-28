@@ -23,10 +23,10 @@ export function helicopterRun(s,airfield,roofs){
    const z=c.space
    // Holding the collective through the transition should keep lifting,
    // not start a loop. Subsequent presses pitch the nose in open space.
-   if(!input.lift)z.rising=false
-   if(z.rising)z.v.addScaledVector(z.liftAxis,dt*108)
+   if(!(input.lift>0))z.rising=false
+   if(z.rising)z.v.addScaledVector(z.liftAxis,dt*108*input.lift)
    const ground=freeStep(c,{steer:input.yaw,pitch:z.rising?0:input.lift,boost:input.fast,
-    gas:input.move>0,brake:input.move<0},dt,roofs)
+    gas:Math.max(0,input.move||0),brake:Math.max(0,-input.move||0)},dt,roofs)
    if(ground){
     c.vx=c.vh=c.vs=0;c.h=ground.h+.04
     c.grounded=true;c.climb=0;c.tour=false
@@ -37,7 +37,7 @@ export function helicopterRun(s,airfield,roofs){
   const tour=c.tour
   let move=tour?1:input.move||0,lift=input.lift||0
   if((move||input.fast)&&c.grounded)c.climb=c.h+108
-  if(lift)c.climb=0
+  if(lift||(!move&&!input.fast))c.climb=0
   if(tour)c.climb=194
   const auto=c.climb?clamp((c.climb-c.h)/22,-.7,1):0
   if(!tour&&c.climb&&Math.abs(c.climb-c.h)<.8)c.climb=0
@@ -51,7 +51,8 @@ export function helicopterRun(s,airfield,roofs){
   c.vs=ease(c.vs,thrust*Math.cos(c.a),1.68,dt)
   c.vx=ease(c.vx,thrust*Math.sin(c.a),1.68,dt)
   c.vh=ease(c.vh,(lift||auto)*27,3.5,dt)
-  c.pitch=ease(c.pitch,-throttle*(input.fast?.245:.14)*(c.grounded?0:1),3.1,dt)
+  const pitch=lift*.52-throttle*(input.fast?.245:.14)
+  c.pitch=ease(c.pitch,pitch*clamp(c.h/8,0,1),3.1,dt)
   c.roll=ease(c.roll,-c.turn*.32,4,dt)
   const s=c.s+c.vs*dt,edge=width(s,Math.sign(c.x))-11
   const x=c.x+c.vx*dt
@@ -75,7 +76,12 @@ export function helicopterRun(s,airfield,roofs){
  }
  return {car:c,reset,depart:release,tick(dt,input){
   const n=Math.ceil(Math.min(dt,.35)*90)
-  for(let i=0;i<n;i++)step(input,Math.min(dt,.35)/n)
+  for(let i=0;i<n;i++){
+   const flying=!c.grounded
+   step(input,Math.min(dt,.35)/n)
+   // Let the controller zero a latched throttle before another takeoff.
+   if(flying&&c.grounded)break
+  }
  },pad(){
   return airfield.pads.find(([,x,s])=>Math.hypot(c.x-x,wrap(c.s)-s)<5)?.[0]
  }}

@@ -188,7 +188,7 @@ function controls(){
  $('flip').onclick=()=>{state.s=wrap(state.s+L,2*L);refresh()}
  canvas.onwheel=e=>{
   e.preventDefault()
-  if(state.driver)return
+  if(state.driver||e.ctrlKey||e.metaKey)return
   zoom(Math.exp(-.0016*clamp(e.deltaY*(e.deltaMode===1?16:1),-230,230)))
  }
  canvas.onpointerdown=e=>{
@@ -248,17 +248,15 @@ function controls(){
  }
  const joy=$('joystick')
  function moveStick(e){
-  advance(performance.now())
   const r=joy.getBoundingClientRect()
   let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2
   const scale=Math.min(1,32/Math.max(1,Math.hypot(x,y)))
   stick=[x*scale/32,-y*scale/32]
   $('knob').style.transform='translate('+x*scale+'px,'+y*scale+'px)'
  }
- bindStick(joy,()=>play(false),moveStick,e=>{
-  if(e)advance(performance.now())
+ bindStick(joy,()=>play(false),moveStick,()=>{
   stick=[0,0];$('knob').style.transform='none'
- })
+ },advance)
  window.onkeydown=e=>{
   if(anyDialog()||e.ctrlKey||e.metaKey||e.altKey)return
   if(state.driver){

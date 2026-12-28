@@ -6,7 +6,7 @@ function release(id,event){
  const owner=owners.get(id)
  if(!owner)return
  owners.delete(id)
- // A dialog can replace a pedal under a still-held finger. Some browsers
+ // A dialog can replace a control under a still-held finger. Some browsers
  // send the resulting click to the new UI even after releasePointerCapture.
  if(!event||event.type==='lostpointercapture'){
   interrupted.add(id)
@@ -22,43 +22,36 @@ export function capture(element,e,end){
  const id=e.pointerId
  release(id)
  owners.set(id,{element,type:e.pointerType,end})
- // If capture fails, never leave a pedal armed.
+ // If capture fails, never leave a control armed.
  try{element.setPointerCapture(id)}catch{release(id)}
 }
 export function releasePointers(){
  for(const id of [...owners.keys()])release(id)
 }
-export function bindStick(element,start,move,reset){
+// Each stick or slider owns one contact. A different finger can still drag
+// the scene. Integrate previous input before applying a change between frames.
+export function bindStick(el,start,move,reset,advance){
  let active=null
- element.onpointerdown=e=>{
+ el.onpointerdown=e=>{
   if(active!==null||e.button!==0)return
   e.preventDefault()
+  advance?.(performance.now())
+  if(start()===false)return
   active=e.pointerId
-  start()
-  move(e)
-  capture(element,e,end=>{active=null;reset(end)})
+  el.classList.add('active')
+  capture(el,e,event=>{
+   active=null
+   el.classList.remove('active')
+   if(event)advance?.(performance.now())
+   reset(event)
+  })
+  if(active!==null)move(e,true)
  }
- element.onpointermove=e=>{if(e.pointerId===active)move(e)}
-}
-export function holdButtons(hud,advance,press){
- const held=new Map()
- for(const b of hud.querySelectorAll('[data-hold]')){
-  b.onpointerdown=e=>{
-   if(e.button!==0)return
-   e.preventDefault()
-   advance(performance.now())
-   if(!press())return
-   const id=e.pointerId
-   held.set(id,b)
-   b.classList.add('down')
-   capture(b,e,event=>{
-    if(event)advance(performance.now())
-    held.delete(id)
-    if(![...held.values()].includes(b))b.classList.remove('down')
-   })
-  }
+ el.onpointermove=e=>{
+  if(e.pointerId!==active)return
+  advance?.(performance.now())
+  if(active!==null)move(e,false)
  }
- return name=>[...held.values()].some(b=>b.dataset.hold===name)
 }
 window.addEventListener('pointerdown',e=>{
  release(e.pointerId);interrupted.delete(e.pointerId);lastUp=undefined
@@ -104,9 +97,21 @@ export function inputGuard(stop){
  })
  for(const type of ['selectstart','dragstart'])document.addEventListener(type,e=>e.preventDefault())
  document.addEventListener('contextmenu',e=>{
-  if(e.target.closest('canvas,button,#joystick,#stick')){e.preventDefault();releasePointers()}
+  if(e.target.closest('canvas,button,#joystick,#stick,#yoke,#throttle')){e.preventDefault();releasePointers()}
  })
+ // Keep browser gestures out of the simulation. Pointer events still
+ // reach the scene for camera gestures and independent thumb controls.
+ const block={capture:true,passive:false}
+ for(const type of ['gesturestart','gesturechange','gestureend']){
+  window.addEventListener(type,e=>e.preventDefault(),block)
+ }
+ window.addEventListener('touchmove',e=>{
+  if(e.cancelable&&e.touches.length>1)e.preventDefault()
+ },block)
+ window.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)e.preventDefault()
+ },block)
  window.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.code==='KeyA')e.preventDefault()
+  if((e.ctrlKey||e.metaKey)&&['KeyA','Equal','Minus','Digit0','NumpadAdd','NumpadSubtract','Numpad0'].includes(e.code))e.preventDefault()
  },true)
 }

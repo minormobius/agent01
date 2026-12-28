@@ -130,7 +130,7 @@ function steerCar(c,input,streets){
  // Give the pedal more travel in narrow streets. Boost always has full power.
  const boulevard=clamp((25-Math.abs(c.x))/4,0,1)*Math.cos(c.a)**2
  const power=c.boosting?26:boost?13.3:7.6+5.7*boulevard
- const accel=brake?(v>0?-24:-6):boost||gas?power*(1-.3*c.damage):0
+ const accel=brake?(v>0?-24:-6)*brake:power*(boost?1:gas||0)*(1-.3*c.damage)
  let speed=clamp(v+(accel-.00163*v*abs)*STEP,-14,122)
  if(!gas&&!boost&&!brake)speed=toward(speed,2.7*STEP)
  if(!asphalt)speed=toward(speed,STEP*(1+abs*.4))

@@ -1,9 +1,10 @@
 @font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--gold:#f8cf90;--ivory:#fff5dc;--pink:#ff76a2;--mint:#84f6ca;--line:#fee3bc38;--dark:#190d1a;--pad:clamp(16px,2.2vw,38px);--top:max(20px,env(safe-area-inset-top));--bottom:max(20px,env(safe-area-inset-bottom))}
+html,body,dialog{touch-action:pan-x pan-y}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#1e0b1a;color:var(--ivory);font:540 14px Inter,sans-serif;user-select:none;-webkit-user-select:none}
 [hidden]{display:none!important}
-button{border:1px solid transparent;padding:0 17px;background:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;color:inherit;font:inherit;min-height:44px;border-radius:25px;touch-action:manipulation;cursor:pointer;transition:background-color .16s,box-shadow .16s}
+button{border:1px solid transparent;padding:0 17px;background:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;color:inherit;font:inherit;min-height:44px;border-radius:25px;touch-action:pan-x pan-y;cursor:pointer;transition:background-color .16s,box-shadow .16s}
 button:disabled{opacity:.44;cursor:default}
 button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}

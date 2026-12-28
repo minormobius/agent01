@@ -1,9 +1,10 @@
 @font-face{font-family:Inter;src:url(assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--pad:clamp(22px,3.15vw,62px);--top:max(env(safe-area-inset-top),30px);--bottom:max(env(safe-area-inset-bottom),28px);--pink:#ff5599;--pink2:#ff86b9;--mint:#73f5fa;--thin:rgba(223,208,255,.19);--bg:#0a0716;--diam:46px}
+html,body,dialog{touch-action:pan-x pan-y}
 *{box-sizing:border-box}
 body{background:var(--bg);color:#fff8ff;font:500 14px/1.4 Inter,sans-serif;margin:0;user-select:none;-webkit-user-select:none;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:var(--diam);padding:0;transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s,transform .2s;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:var(--diam);padding:0;transition:color .2s,background-color .2s,border-color .2s,box-shadow .2s,transform .2s;touch-action:pan-x pan-y}
 button:active{transform:scale(.96)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 svg{height:20px;width:20px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

@@ -35,10 +35,10 @@ try{
    assert.equal(await page.getAttribute(course(name),'aria-pressed'),'true')
   }
   async function checkTargets(){
-   const misses=await page.locator('#cockpit button').evaluateAll(buttons=>buttons.filter(b=>{
+   const misses=await page.locator('#cockpit button,#throttle,#yoke').evaluateAll(buttons=>buttons.filter(b=>{
     const r=b.getBoundingClientRect()
     return r.width&&r.height&&!b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
-   }).map(b=>b.id||b.dataset.hold||b.dataset.course))
+   }).map(b=>b.id||b.dataset.course))
    assert.deepEqual(misses,[])
   }
   await page.goto(base+'?drive')
@@ -55,17 +55,14 @@ try{
   assert.equal(await page.innerText('#spaceMap span'),'Free flight')
   if(mobile){
    const client=await page.context().newCDPSession(page)
-   const pos=async (key,id)=>{
-    const r=await page.locator('[data-hold="'+key+'"]').boundingBox()
-    return {id,x:r.x+r.width/2,y:r.y+r.height/2}
-   }
-   const pitch=await pos('up',1),boost=await pos('boost',2)
+   const stick=await page.locator('#yoke').boundingBox(),rail=await page.locator('#throttle .rail').boundingBox()
+   const pitch={x:stick.x+stick.width/2,y:stick.y+15,id:1},boost={x:rail.x+rail.width/2,y:rail.y,id:2}
    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pitch]})
    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[pitch,boost]})
    await advance(.7)
-   assert.equal(await page.locator('[data-hold].down').count(),2)
+   assert.equal(await page.locator('#throttle.active,#yoke.active').count(),2)
    await client.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]})
-   assert.equal(await page.locator('[data-hold].down').count(),0)
+   assert.equal(await page.locator('#throttle.active,#yoke.active').count(),0)
   }
   await page.keyboard.press('r')
   await advance(.1)

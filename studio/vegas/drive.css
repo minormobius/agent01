@@ -19,7 +19,7 @@
 }
 .driving :is(header,#walkbar,#controls,.auto,#camera,#height,#joystick,#entry,.shade){display:none!important}
 .driving #credit{bottom:5px;right:12px;font-size:9px;left:auto;z-index:2}
-#cockpit{position:fixed;inset:0;pointer-events:none;--edge:max(18px,2.6vw,env(safe-area-inset-left),env(safe-area-inset-right));--ground:max(24px,env(safe-area-inset-bottom));--roof:max(20px,env(safe-area-inset-top));background:linear-gradient(180deg,#050212b0,transparent 22%,transparent 66%,#070411dc);font-variant-numeric:tabular-nums}
+#cockpit{--stick-size:clamp(100px,min(32vw,30vh),148px);position:fixed;inset:0;pointer-events:none;--edge:max(18px,2.6vw,env(safe-area-inset-left),env(safe-area-inset-right));--ground:max(24px,env(safe-area-inset-bottom));--roof:max(20px,env(safe-area-inset-top));background:linear-gradient(180deg,#050212b0,transparent 22%,transparent 66%,#070411dc);font-variant-numeric:tabular-nums}
 #cockpit:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px #ff4e22;opacity:var(--flash,0)}
 #cockpit.boosting:before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 74px #00f5ff34}
 #cockpit button{pointer-events:auto;touch-action:none;-webkit-touch-callout:none;font-weight:630}
@@ -50,27 +50,17 @@
 #driveTip{position:absolute;bottom:var(--ground);display:flex;gap:19px;justify-content:center;width:100%;font-size:12px;color:#efe7fa}
 #driveTip span{display:flex;align-items:center;gap:5px}
 kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#20122ec9;border:1px solid #ffffff59;border-radius:5px;padding:4px 5px}
-#pedals{display:none;position:absolute;bottom:var(--ground);left:var(--edge);right:var(--edge);justify-content:space-between;--dia:clamp(52px,min(15.5vw,17vh),82px)}
-#pedals div{display:flex;align-items:end;gap:8px}
-#pedals button{width:var(--dia);height:var(--dia);border-radius:50%;font-size:13px;border:1.5px solid #fff7;box-shadow:inset 0 0 15px #fff2,0 4px 15px #09092270;background:#0c0a1caa}
-#pedals [data-hold=left] svg{rotate:180deg}
-#pedals svg{width:28px;height:28px}
-#pedals [data-hold=gas]{background:#ff5e9f;color:#180519;font-size:16px;font-weight:800}
-#pedals [data-hold=boost]{position:absolute;bottom:calc(var(--dia) + 11px);right:0;width:auto;height:44px;padding:0 14px;gap:5px;border-radius:30px;background:#07353dd9;color:var(--mint);border-color:#74f6ffb0}
-#pedals [data-hold=boost] svg{width:16px}
-#pedals .down{background:white!important;color:#19091f!important;transform:scale(.93)}
 #pit{position:absolute;bottom:calc(var(--ground) + 6px);text-align:center;left:50%;translate:-50%;width:max-content;border:1px solid #ffe1fa42;border-radius:26px;padding:16px 28px;background:#110922df;box-shadow:0 12px 56px #04021988}
 #pit strong{display:block;font-size:20px}
 #pit span{display:block;font-size:13px;margin:5px auto;color:#e2d9fa}
 #pit div{display:flex;gap:12px;justify-content:center;margin-top:13px}
 #pit button{border-radius:28px;padding:0 16px}
 #resume{background:var(--pink2);color:#13071f}
-.stopped :is(#pedals,#driveTip,#instruments){display:none!important}
+.stopped :is(#driveTip,#instruments){display:none!important}
 @media(max-width:985px){
  #routeStrip{left:calc(var(--edge) + 140px);translate:0;width:230px}
 }
 @media(pointer:coarse),(max-width:780px){
- #pedals{display:flex}
  #driveTip{display:none}
  #instruments{bottom:calc(var(--ground) + 6px);gap:14px}
  #damage,#power{width:80px}
@@ -99,8 +89,6 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
  #cockpit{--ground:max(16px,env(safe-area-inset-bottom));--roof:max(10px,env(safe-area-inset-top))}
  #routeStrip{top:var(--roof);left:calc(var(--edge) + 120px);width:180px;translate:0}
  #routeStrip>div{font-size:10px}
- #pedals{--dia:clamp(46px,15vh,67px)}
- #pedals [data-hold=boost]{height:37px}
  #pit{bottom:auto;top:calc(var(--roof) + 50px);padding:8px 16px;display:flex;gap:10px;align-items:center}
  #pit strong,#pit span+span{display:none}
  #pit div,#pit span{margin:0}
@@ -109,7 +97,7 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
  #instruments{bottom:var(--ground)}
 }
 @media(max-width:620px) and (max-height:520px){#routeStrip{display:none}}
-@media(max-width:370px){#pedals{--dia:49px}#pedals div{gap:5px}#digits{font-size:31px}#power,#damage{width:64px}#pit{padding:15px}}
+@media(max-width:370px){#digits{font-size:31px}#power,#damage{width:64px}#pit{padding:15px}}
 
 /* Launch selector and telemetry */
 #ramps{margin:0 auto 0 9px;border-radius:30px;color:#afffff;padding:0 16px;border-color:#71f5ff70;gap:8px}
@@ -169,7 +157,7 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
 }
 
 /* Rotating map in the driver's line of sight */
-#radar{--size:clamp(112px,13vw,160px);display:block;position:absolute;left:var(--edge);bottom:calc(var(--ground) + 14px);width:var(--size);height:var(--size);border-radius:50%;box-shadow:0 4px 24px #080317a8;border:1px solid #edeaff73;background:#100f25}
+#radar{--size:clamp(112px,13vw,160px);display:block;position:absolute;left:var(--edge);bottom:calc(var(--ground) + var(--stick-size) + 24px);width:var(--size);height:var(--size);border-radius:50%;box-shadow:0 4px 24px #080317a8;border:1px solid #edeaff73;background:#100f25}
 #radar canvas{display:block;width:100%;height:100%;border-radius:50%;opacity:.92}
 #radar span{position:absolute;bottom:-6px;left:50%;translate:-50%;border-radius:20px;background:#121127;border:1px solid #ccbaff70;color:white;font-size:12px;display:flex;align-items:center;gap:4px;padding:5px 9px 5px 12px}
 #radar span svg{width:13px;height:13px;color:var(--mint)}
@@ -188,7 +176,7 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
 #streets .key i:nth-child(3){background:#73668e}
 #streets .key i:nth-child(4){background:#ffc254}
 @media(pointer:coarse),(max-width:760px){
- #radar{--size:clamp(82px,22vw,114px);bottom:calc(var(--ground) + clamp(52px,min(15.5vw,17vh),82px) + 30px)}
+ #radar{--size:clamp(82px,22vw,114px)}
  #radar span{font-size:11px;gap:1px;padding:4px 5px 4px 10px}
 }
 @media(max-width:440px){
@@ -197,7 +185,7 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
  #streets .choices button{height:42px}
 }
 @media(max-height:540px){
- #radar{--size:clamp(64px,22vh,90px);bottom:calc(var(--ground) + 21vh + 13px)}
+ #radar{--size:clamp(64px,22vh,90px)}
  #streets{padding:8px 15px;max-height:94dvh}
  #streets .choices button{height:36px}
  #streets p{font-size:11px;margin:4px 0}
@@ -214,23 +202,14 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
 #flightKeys{bottom:var(--ground);display:flex;gap:22px;white-space:nowrap;text-shadow:0 2px 5px #120820;font-size:13px}
 #flyResume{top:44%}
 #nose{bottom:calc(var(--ground) + 36px);height:38px;font-size:13px;white-space:nowrap}
-#flightPads{display:none;position:absolute;bottom:var(--ground);left:var(--edge);right:var(--edge);justify-content:space-between}
-#flightPads div{display:grid;grid-template-columns:repeat(2,clamp(54px,16vw,78px));gap:8px}
-#flightPads button{height:clamp(54px,14vw,68px);border-radius:19px;background:#19132dc9;border:1px solid #ffffff4a;font-size:14px;box-shadow:inset 0 1px #fff1}
-#flightPads button:is([data-hold=rise],[data-hold=drop],[data-hold=left],[data-hold=right]){font-size:26px}
-#flightPads [data-hold=forward]{background:#fcb951df;color:#240e20}
-#flightPads [data-hold=fast]{grid-column:span 2;color:var(--mint);background:#0c3143d9;border-color:#73f5fa9c}
-#flightPads button.down{background:var(--mint);color:#15102a}
 @media(max-width:975px){
  #flightData{top:calc(var(--roof) + var(--diam) + 12px)}
 }
 @media(pointer:coarse),(max-width:860px){
  #flightKeys{display:none}
- #flightPads{display:flex}
  #nose{bottom:var(--ground)}
 }
 @media(max-width:600px){
- #nose{bottom:calc(var(--ground) + 164px)}
  #tour{padding:0 12px}
  .bar button,#landmarks{min-width:clamp(47px,15vw,66px);padding:0 7px}
  .bar{gap:0}
@@ -238,12 +217,10 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
 @media(max-height:520px){
  #flightData{top:var(--roof);padding:3px 10px;left:calc(50% - 42px);min-width:162px}
  #flightData b,#flightData span{font-size:11px}
- #flightPads button{height:49px}
  #nose{bottom:var(--ground)}
 }
 @media(max-width:600px) and (max-height:520px){
  #flightData{left:50%;top:calc(var(--roof) + var(--diam) + 5px)}
- #nose{bottom:calc(var(--ground) + 115px)}
 }
 @media(max-width:374px){
  .aviation #out{padding:0 9px}
@@ -274,11 +251,9 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
 #beacon.off{border:none;box-shadow:none}
 #beacon.off i{border-right:3px solid #ffd98f;border-top:3px solid #ffd98f;transform:rotate(45deg);background:none;border-radius:0;width:13px;height:13px;filter:drop-shadow(0 1px 3px #190b36)}
 #cockpit.openSpace #flightNav{left:50%;translate:-50% 0;top:var(--roof)}
-#cockpit:not(.openSpace) :is(#spaceKeys,#spaceMap,#courseStats,#beacon,#pitch,[data-course=land]),
+#cockpit:not(.openSpace) :is(#spaceKeys,#spaceMap,#courseStats,#beacon,[data-course=land]),
 #cockpit.openSpace :is(#routeStrip,#flightData,#driveTip,#flightKeys,#feedback,#tour,#jumpInfo),
-#cockpit.navPaused :is(#flightNav,#spaceMap,#beacon,#courseStats,#spaceKeys,#flightPads){display:none}
-#pitch{position:absolute;bottom:calc(var(--dia) + 10px);left:0}
-#pitch button{height:46px;border-radius:20px;font-size:22px}
+#cockpit.navPaused :is(#flightNav,#spaceMap,#beacon,#courseStats,#spaceKeys,#throttle,#yoke){display:none}
 @media(pointer:coarse),(max-width:860px){#spaceKeys{display:none}}
 @media(max-width:1050px){
  #cockpit:not(.openSpace) #flightNav{left:50%;translate:-50% 0;top:calc(var(--roof) + var(--diam) + 10px)}
@@ -307,7 +282,6 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
  #cockpit:not(.openSpace):has(#jumpInfo:not([hidden])) #flightNav{top:calc(var(--roof) + 84px)}
  #courseStats{top:calc(var(--roof) + 92px)}
  #courseStats span{display:none}
- #pitch button{height:38px}
  #flightNav button{height:30px;font-size:12px;padding:0 10px}
 }
 @media(max-height:530px) and (min-width:851px){#courseStats{top:calc(var(--roof) + 45px)}}
@@ -316,3 +290,39 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
  #spaceMap{display:none}
 }
 @media(max-width:365px){#flightNav button{padding:0 8px}#flightNav button:first-child svg{display:none}}
+
+/* Vehicle controls. The rail and stick own their full touch areas, including
+   the labels, without blocking look gestures between or above them. */
+#yoke,#throttle{position:absolute;bottom:var(--ground);pointer-events:auto;touch-action:none;-webkit-touch-callout:none;cursor:grab;background:linear-gradient(145deg,#2a203dcf,#0f0b20ea);border:1px solid #efe6ff61;box-shadow:0 5px 20px #08041b70,inset 0 1px 3px #fff1;backdrop-filter:blur(9px)}
+#yoke *,#throttle *{pointer-events:none}
+#yoke.active,#throttle.active{cursor:grabbing;border-color:var(--mint)}
+#yoke{left:var(--edge);width:var(--stick-size);height:var(--stick-size);border-radius:50%;display:grid;place-items:center}
+#yoke svg{width:100%;height:100%;fill:none;stroke:#f5eaff35;stroke-width:1;stroke-linecap:round}
+#yoke .axis{stroke:#fff9ff;stroke-width:2;stroke-linejoin:round}
+#yoke:not(.pitchable) .vertical{visibility:hidden}
+#yoke i{position:absolute;width:35%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#776990,#29213f 82%);border:1.5px solid #e8daffdb;box-shadow:0 3px 9px #04061fb8,inset 0 1px 4px #fff5;display:grid;place-items:center}
+#yoke i:after{content:'';width:21%;aspect-ratio:1;border-radius:50%;background:var(--mint);box-shadow:0 0 11px #72f4fb}
+#yoke.active i{border-color:var(--mint);box-shadow:0 0 17px #6af5ff64,inset 0 2px 9px #70fcff66}
+#throttle{--accent:var(--mint);right:var(--edge);width:72px;height:clamp(216px,35vh,296px);border-radius:30px}
+#throttle.negative{--accent:#ff86ad}
+#throttle.neutral{--accent:#f5eeff}
+#throttle.boost{--accent:#ffd075;border-color:#ffd075b3}
+#throttle .rail{position:absolute;inset:23px 0}
+#throttle .rail:before,#throttle .rail i{content:'';position:absolute;left:50%;translate:-50%;width:5px;top:0;bottom:0;background:#a99ac459;border-radius:10px}
+#throttle .rail:after{content:'';position:absolute;inset:12% 29% 9%;background:repeating-linear-gradient(#e6deff6b 0 1px,transparent 1px 8.33%);mask:linear-gradient(90deg,#000 24%,transparent 24% 76%,#000 76%)}
+#throttle .rail i{top:min(var(--zero),var(--level));bottom:calc(100% - max(var(--zero),var(--level)));background:var(--accent);box-shadow:0 0 10px #73f5fa60}
+#throttle b,#throttle strong{position:absolute;left:50%;translate:-50% -50%;border-radius:16px;display:grid;place-items:center;z-index:1}
+#throttle b{font-size:10px;letter-spacing:.065em;text-transform:uppercase;font-weight:780}
+#throttle .top{top:0;color:#ffd075}
+#throttle .idle{top:var(--zero);height:24px;width:78%;font-size:12px;letter-spacing:0;background:#292039;border:1px solid #d2c4df80}
+#throttle .reverse{top:100%;color:#ff9bbe}
+#throttle strong{top:var(--level);width:88%;height:32px;font-size:14px;color:#110c23;background:var(--accent);box-shadow:0 2px 8px #10062799,inset 0 2px 2px #fff7}
+#throttle.boost .top,#throttle.neutral .idle,#throttle.low .reverse{visibility:hidden}
+@media(max-width:700px){
+ #nose,#instruments{left:calc(50% + var(--stick-size)/2 - 36px)}
+ #nose{padding:0 12px}
+}
+@media(max-height:530px){
+ #throttle{height:clamp(202px,55vh,246px)}
+ #radar{bottom:calc(var(--ground) + var(--stick-size) + 15px)}
+}

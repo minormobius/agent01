@@ -1,5 +1,6 @@
 import {navigation} from './navigation.js'
-import {holdButtons,releasePointers} from './input.js'
+import {releasePointers} from './input.js'
+import {vehicleControls} from './vehicle-controls.js'
 import {streetGuide} from './street-guide.js'
 import {jumpMenu} from './jump-menu.js'
 import {launchpads,contrails} from './launchpads.js'
@@ -38,11 +39,6 @@ function cockpit(){
   <div id="power"><b>${symbol('bolt')}<span>Boost</span> <strong id="charge">100%</strong></b><i></i></div>
  </div>
  <div id="driveTip"><span><kbd>W</kbd> Gas</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Shift</kbd> Boost</span><span><kbd>Space</kbd> Pause</span></div>
- <div id="pedals">
-  <div id="pitch"><button data-hold="up" aria-label="Pitch up">↑</button><button data-hold="down" aria-label="Pitch down">↓</button></div>
-  <div><button data-hold="left" aria-label="Steer left">${icon('right')}</button><button data-hold="right" aria-label="Steer right">${icon('right')}</button></div>
-  <div><button data-hold="boost" aria-label="Boost">${symbol('bolt')}Boost</button><button data-hold="brake">Brake</button><button data-hold="gas">Gas</button></div>
- </div>
  <div id="pit" hidden><strong>Paused</strong><span id="results"></span><span>Drag around the car to inspect damage</span>
  <div><button class="glass" id="restore">${symbol('spanner')}Repair</button><button id="resume">${symbol('play')}Resume</button></div></div>`
  document.body.append(hud)
@@ -159,7 +155,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  const menu=jumpMenu(hud,sim,id=>{sim.lineUp(id);reposition()},clear)
  const guide=streetGuide(hud,sim,p=>{sim.explore(p);reposition()},clear)
  function releaseAll(){
-  releasePointers();keys.clear();dragging=false
+  releasePointers();keys.clear();controls.reset();dragging=false
  }
  function note(message,t=1.65){
   changed=true
@@ -185,7 +181,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   bumper=!bumper;az=rise=0
   note(bumper?'Bumper view':'Chase view',1)
  }
- const nav=navigation(hud,view,sim,false,releaseAll,()=>setPause(false))
+ const nav=navigation(hud,view,sim,false,()=>setPause(false))
  function key(code){
   if(nav.key(code))return
   if(code==='KeyM'){guide.open();return}
@@ -202,16 +198,13 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  $('switchView').onclick=camera
  $('resume').onclick=()=>setPause(false)
  $('engine').onclick=()=>{$('engine').innerHTML=symbol(audio.toggle()?'sound':'silent')}
- const held=holdButtons(hud,advance,()=>{
+ const controls=vehicleControls(hud,advance,()=>{
   if(paused)return false
   audio.unlock()
   return true
  })
  function update(dt){
-  const down=(name,...codes)=>codes.some(c=>keys.has(c))||held(name)
-  const input={gas:down('gas','KeyW','ArrowUp'),brake:down('brake','KeyS','ArrowDown'),boost:down('boost','ShiftLeft','ShiftRight'),
-   pitch:+down('up','KeyE')-down('down','KeyQ'),
-   steer:+down('right','KeyD','ArrowRight')-down('left','KeyA','ArrowLeft')}
+  const input=controls.read(keys,!!(car.air||car.space))
   if(!changed&&(paused||!sim.moving&&timer<=0&&!input.gas&&!input.brake&&!input.boost))return false
   changed=false
   if(paused)dt=0
@@ -225,6 +218,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   for(const e of sim.events){
    if(e.type){
     if(e.type==='recover'){note('Missed the landing · Back on the Strip',2.8);releaseAll()}
+    if(e.type==='land')controls.reset()
     if(e.type==='land'||e.type==='road'){
      if(!reduce)shake=.083
      audio.crash(Math.min(e.impact*.34,7))

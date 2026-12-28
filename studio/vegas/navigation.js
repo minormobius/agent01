@@ -54,7 +54,7 @@ function instrument(canvas){
  }
 }
 
-export function navigation(hud,view,sim,pilot,clear,resume){
+export function navigation(hud,view,sim,pilot,resume){
  const c=sim.car
  hud.insertAdjacentHTML('beforeend',`
   <div id="flightNav" class="glass" aria-label="Open space">
@@ -70,8 +70,9 @@ export function navigation(hud,view,sim,pilot,clear,resume){
  const drawMap=instrument($('spaceMap').firstElementChild)
  const buttons=hud.querySelectorAll('[data-course]')
  function choose(mode,target){
-  clear()
-  resume()
+  // Keep manual throttle and steering through a launch. Guided courses
+  // first clear all input so the previous setting cannot override them.
+  if(mode!=='free'||hud.classList.contains('navPaused'))resume()
   sim.depart(mode,target)
   $('scene').focus()
  }
@@ -93,8 +94,6 @@ export function navigation(hud,view,sim,pilot,clear,resume){
   const z=c.space
   if(hud.classList.contains('openSpace')!==!!z){
    buttons[0].querySelector('span').textContent=z?'Free':pilot?'Free flight':'Jump'
-   if(pilot)for(const [id,name,pitch] of [['rise','Climb','Pitch up'],['drop','Descend','Pitch down']])
-    hud.querySelector('[data-hold='+id+']').setAttribute('aria-label',z?pitch:name)
   }
   hud.classList.toggle('openSpace',!!z)
   hud.classList.toggle('navPaused',paused)

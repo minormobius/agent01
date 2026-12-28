@@ -71,6 +71,7 @@ jobs:
                && curl -fsSI https://studio.mino.mobi/vegas/district.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/shapes.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/fly.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/vehicle-controls.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/space.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/navigation.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/assets/clearance.json | grep -qi 'json' \

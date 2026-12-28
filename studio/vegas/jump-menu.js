@@ -4,7 +4,7 @@ import {$,icon} from './controls.js'
 
 const glyph='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M4 15Q13 14 17 8l4-5m-6 0h6v6M17 12v3"/></svg>'
 export function jumpMenu(hud,sim,select,clear){
- const thrust=matchMedia('(pointer: coarse)').matches?'Boost':'Shift'
+ const thrust=matchMedia('(pointer: coarse)').matches?'Set to Boost':'Hold Shift'
  const button=document.createElement('button')
  button.className='glass';button.id='ramps'
  button.innerHTML=glyph+'Ramps';button.title='Choose a ramp (J)'
@@ -14,9 +14,9 @@ export function jumpMenu(hud,sim,select,clear){
  dialog.setAttribute('aria-labelledby','jumpTitle')
  dialog.innerHTML=`
   <div class="title"><h2 id="jumpTitle">Rooftop runs</h2><button aria-label="Close">${icon('close')}</button></div>
-  <p>Pick a ramp to line up. Hold <strong>Boost</strong> or <strong>Shift</strong> from the start through touchdown for the marked roof.</p>
+  <p>Pick a ramp to line up. Set the slider to <strong>Boost</strong> or hold <strong>Shift</strong> from the start through touchdown for the marked roof.</p>
   <div id="runs">${jumps.map(j=>'<button data-run="'+j.id+'">'+glyph+'<b>'+j.name+'</b><span>'+(j.roof<0?'Cross the twist':j.h+' m')+'</span>'+icon('right')+'</button>').join('')}</div>
-  <p>Steer in the air to change course. Brake to drop faster. On a roof, release the controls, then drive again to leave the pad.</p>`
+  <p>Steer in the air to change course. Brake to drop faster. The slider resets on the roof. Accelerate again to leave the pad.</p>`
  document.body.append(dialog)
  const info=document.createElement('div')
  info.id='jumpInfo';info.hidden=true
@@ -52,13 +52,13 @@ export function jumpMenu(hud,sim,select,clear){
   }else if(c.roof){
    title=stats.success?jump.name+' · Landed':'Rooftop landing'
    message=Math.round(c.h)+' m  ·  '+stats.time.toFixed(1)+' s in air'
-   if(c.wait&&sim.time-stats.at>1.7)message='Release pedals to drive'
+   if(c.wait&&sim.time-stats.at>1.7)message='Release keys to drive'
   }else if(c.ramp){
    title=jump.name
-   message='Hold '+thrust
+   message=thrust
   }else if(assisted||Math.abs(c.x)<21&&Math.cos(c.a)>.84&&gap>=0&&gap<240){
    title=jump.name+'  ·  '+Math.max(0,gap)+' m'
-   message=assisted?'Hold '+thrust+' through landing':Math.abs(c.x-lane)<halfDeck?'Boost to launch':'Ramp in the inside lane'
+   message=assisted?thrust+' through landing':Math.abs(c.x-lane)<halfDeck?'Boost to launch':'Ramp in the inside lane'
   }
   info.hidden=!title||paused
   if($('airLabel').textContent!==title)$('airLabel').textContent=title

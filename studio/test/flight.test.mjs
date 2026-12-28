@@ -144,3 +144,23 @@ test('banked ramps turn continuously and carry their world tangent through the l
   assert.ok(Math.hypot(...c.air.v.map((v,k)=>v-lastVelocity[k]))<.4)
  }
 })
+test('slider power scales acceleration, braking and reverse on the road and roof',()=>{
+ for(const roof of [false,true]){
+  const speed=(value,initial=0)=>{
+   const run=approach(),c=run.car
+   if(roof){
+    travel(run,16)
+    assert.ok(c.roof)
+    travel(run,.1,{})
+    c.roofSpeed=initial
+   }else c.vs=initial
+   run.tick(STEP,{gas:Math.max(value,0),brake:Math.max(-value,0)})
+   return roof?c.roofSpeed:c.vs
+  }
+  for(const sign of [-1,1]){
+   assert.ok(speed(sign)*sign>0)
+   assert.ok(Math.abs(speed(.5*sign)-speed(sign)*.5)<.00001)
+  }
+  assert.ok(speed(-1,12)<speed(-.5,12))
+ }
+})

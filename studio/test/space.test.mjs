@@ -159,3 +159,19 @@ test('round the rim in world space, then land on the reverse face without follow
  assert.ok(!c.space&&Math.abs(Math.abs(c.s-s)-L)<.1)
  assert.ok(Math.abs(c.x-18.65)<.3)
 })
+test('open space preserves fractional thrust and brake input in both vehicles',()=>{
+ for(const make of [car,heli]){
+  function forward(move){
+   const sim=make(0)
+   sim.car.h=180
+   sim.depart()
+   const z=sim.car.space,dir=nose(z.q)
+   z.v.copy(dir).multiplyScalar(move<0?32:0)
+   sim.tick(.1,make===car?{gas:Math.max(0,move),brake:Math.max(0,-move)}:{move})
+   return z.v.dot(dir)
+  }
+  const half=forward(.5),full=forward(1)
+  assert.ok(half>2&&Math.abs(half/full-.5)<.02)
+  assert.ok(forward(-1)<forward(-.5))
+ }
+})

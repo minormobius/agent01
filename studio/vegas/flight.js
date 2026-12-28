@@ -95,17 +95,17 @@ export function fly(c,input,dt){
  const f=frame(c.s),angle=c.s/radius
  const g=4.65+.62*Math.cos(angle)+.36*Math.sin(2*angle)
  const speed=Math.hypot(...v)
- const push=c.boosting?6.2:0
+ const push=c.boosting?6.2:input.boost?0:2.5*(input.gas||0)
  const side=input.steer||0
  // A weak attraction to the twisted sheet, plus centreline attraction
  // and a radial pull. Tangential thrust and banking still change the arc.
  const r=Math.max(300,Math.hypot(p[0],p[2]))
  const inward=.78*dot(v,f.forward)**2/r
  const turn=side*11.6
- const drag=.0012*speed+(input.brake?.26:0)
+ const drag=.0012*speed+.26*(input.brake||0)
  add(v,v,-dt*drag)
  add(v,f.origin,-dt*inward/radius)
- add(v,f.up,dt*(-g+push*.12-(input.brake?5.5:0)))
+ add(v,f.up,dt*(-g+push*.12-5.5*(input.brake||0)))
  add(v,f.right,dt*(Math.cos(c.a)*turn+Math.sin(c.a)*push-.0028*c.x))
  add(v,f.forward,dt*(Math.cos(c.a)*push-Math.sin(c.a)*turn))
  add(p,v,dt)
@@ -135,7 +135,7 @@ export function onRamp(sim,before){
 export function climb(sim,input,dt){
  const c=sim.car,r=c.ramp,u=r.d/arc
  const powered=c.boosting&&!input.brake
- const throttle=input.brake?(r.speed>0?-24:-6):powered?26:input.gas?13.3:0
+ const throttle=input.brake?(r.speed>0?-24:-6)*input.brake:powered?26:13.3*(input.gas||0)
  // Motor strips act over the length of the deck. Gravity, rolling drag,
  // driver input and initial momentum all contribute to the launch speed.
  const gravity=4.65*Math.sin(c.pitch)
@@ -200,7 +200,7 @@ function rooftop(sim,input,dt,roofs){
  c.a+=(input.steer||0)*1.97*dt
  c.brake=!!input.brake
  const speed=c.roofSpeed
- const accel=input.brake?(speed>0?-26:-6):c.boosting?26:input.gas?11:-Math.sign(speed)*Math.min(10,Math.abs(speed)/dt)
+ const accel=input.brake?(speed>0?-26:-6)*input.brake:c.boosting?26:input.gas?11*input.gas:-Math.sign(speed)*Math.min(10,Math.abs(speed)/dt)
  c.roofSpeed=limit(speed+dt*accel,-7,50)
  if(!c.roofSpeed)return
  c.vs=c.roofSpeed*Math.cos(c.a);c.vx=c.roofSpeed*Math.sin(c.a)
