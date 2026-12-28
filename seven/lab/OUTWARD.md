@@ -381,6 +381,8 @@ This is arithmetic in double precision with padding, not directed rounding, and 
 
 **Round 4 is done (28 December, out-20).** All 48 parts ran on the same bound and rule and passed their tests. 2,558 of 2,672 pieces closed. 1,882 pieces of 18 grid boxes are left, none stuck. So 132,647 of the 132,665 grid boxes are proved. Round 5 (out-21) runs the same code on the rest.
 
+**Round 5 is done (28 December, out-21).** All 48 parts ran on the same bound and rule and passed their tests. 2,213 pieces of 11 grid boxes are left, none stuck. So 132,654 of the 132,665 grid boxes are proved. There are more pieces than before, but they are far smaller: the volume left went from 5.8e-7 after round 3 to 3.7e-10 after round 4 and 7.5e-12 now. Most of what is left lies round one kind of corner, with heights near (0.867, 0.69, -0.255, 0, 0, 0, 0). There the true value is about 0.05 in a sample of 60 pieces, against the 0.001 to be shown, so it is slow to cut but not a counterexample. Round 6 (out-22) runs the same code on the rest.
+
 ### What the inequality would settle, and what it would leave
 
 If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:
