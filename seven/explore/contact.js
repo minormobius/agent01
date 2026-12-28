@@ -1,6 +1,6 @@
 import {raster} from './pleat-scene.js'
 import {target} from './gaps-scene.js'
-import {mapPatch,arc,folded,palette,smaller,others,independent,flapAngle,tips,flapColors,proofSites,hingeWindow} from './contact-scene.js'
+import {mapPatch,arc,folded,palette,smaller,others,independent,flapAngle,shiftedSlice,tips,flapColors,proofSites,hingeWindow} from './contact-scene.js'
 
 import {stackShare} from './contact-count.js'
 
@@ -8,8 +8,8 @@ const el=id=>document.getElementById(id)
 const canvas=el('mesh'),ctx=canvas.getContext('2d')
 let side='L',rising=true,windowData
 const sliders=tips.map((_,j)=>el('wing'+j))
-let activeTip=0,band=location.hash==='#mixed'?'mixed':'original'
-let view=location.hash==='#test'?'test':['#flaps','#mixed'].includes(location.hash)?'flaps':'map',mode='single',patch,shape,yaw,pitch,zoom,start,frame=0
+let activeTip=0,band=location.hash==='#three'?'shifted':location.hash==='#mixed'?'mixed':'original'
+let view=location.hash==='#test'?'test':['#flaps','#mixed','#three'].includes(location.hash)?'flaps':'map',mode='single',patch,shape,yaw,pitch,zoom,start,frame=0
 function dot([x,y],r,color){
  ctx.beginPath()
  ctx.arc(x,y,r,0,2*Math.PI)
@@ -105,7 +105,7 @@ function draw(){
    mark([0,6,3,4].map(i=>xy[i]))
    if(view==='flaps'){
     for(const [j,i] of tips.entries())dot(xy[i],5.5,'rgb('+flapColors[j].join(',')+')')
-    if(activeTip!==null){
+    if(activeTip!==null&&band!=='shifted'){
      const [x,y]=xy[tips[activeTip]]
      ctx.beginPath()
      ctx.arc(x,y,9,0,2*Math.PI)
@@ -143,7 +143,10 @@ function update(){
  el('flapdata').hidden=!free
  el('normaldata').hidden=test||free
  if(free){
-  el('paneltitle').textContent='Turn the four flaps'
+  const shifted=band==='shifted'
+  el('shiftinfo').hidden=!shifted
+  el('freecontrols').hidden=shifted
+  el('paneltitle').textContent=shifted?'Where the fourth copy fails':'Turn the four flaps'
   const degrees=value=>(180/Math.PI*flapAngle(value,band)).toFixed(2)+'°'
   const mixed=band==='mixed'
   const high=mixed?sliders.filter(s=>flapAngle(+s.value/1000,band)>2*Math.atan(31/16)).length:band==='upper'?4:0
@@ -153,6 +156,11 @@ function update(){
   for(const b of document.querySelectorAll('[data-band]'))b.setAttribute('aria-pressed',String(b.dataset.band===band))
   el('scope').textContent='30 vertices · Folded limit'
   el('explain').textContent='Drag to rotate. The four dots mark the flap tips, even when hidden. The white ring follows your last adjustment.'
+  if(shifted){
+   el('explain').textContent='Drag to rotate. The green and blue dots mark the two tips in the slice.'
+   el('beta').textContent='tan(α/2) = 0.54 · 18 gaps tested'
+   updateSlice()
+  }
   sliders.forEach((s,j)=>{
    const angle=(180/Math.PI*flapAngle(+s.value/1000,band)).toFixed(2)+'°'
    el('degrees'+j).value=angle
@@ -208,7 +216,21 @@ for(const b of document.querySelectorAll('[data-band]'))b.onclick=()=>{
 }
 el('equal').onclick=()=>preset([1050,1050,1050,1050])
 el('vary').onclick=()=>preset([875,1875,1875,875])
-function flapFit(){return band==='mixed'?'mixed':band==='original'?'free':'combined'}
+function updateSlice(){
+ const distance=+el('cut').value/1000,x=190-210*distance
+ const slice=shiftedSlice(distance)
+ for(const [j,part] of ['high','low'].entries()){
+  const {run,rise,height}=slice[j]
+  el(part+'ray').setAttribute('d','M190 200L'+(190-210*run)+' '+(200-210*rise))
+  el(part+'spot').setAttribute('cx',x)
+  el(part+'spot').setAttribute('cy',200-210*height)
+ }
+ el('cutline').setAttribute('d','M'+x+' '+(200-210*slice[0].height)+' V'+(200-210*slice[1].height))
+ el('cutout').textContent=distance.toFixed(3)
+ el('cutread').textContent='Positive height '+slice[0].height.toFixed(3)+' · Negative height '+slice[1].height.toFixed(3)
+}
+el('cut').oninput=updateSlice
+function flapFit(){return band==='shifted'?'shifted':band==='mixed'?'mixed':band==='original'?'free':'combined'}
 let fit='fixed'
 function showCount(id,value){
  const node=el(id)
@@ -235,6 +257,7 @@ const options={
  fixed:[60,80,70,'Exact face match · Vertex error ≤ 1/2,000'],
  family:[115,130,125,'Angles vary by layer · Vertex error ≤ 1/40,000'],
  free:[200,220,210,'Original range · Vertex error ≤ 1/4,000,000'],
+ shifted:[133,150,145,'Shifted center · Vertex error ≤ 1/4,000,000'],
  mixed:[235,250,245,'Mixed angles · Vertex error ≤ 1/40,000,000'],
  combined:[210,225,220,'Three ranges · Vertex error ≤ 1/4,000,000']
 }

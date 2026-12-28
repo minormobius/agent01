@@ -25,6 +25,7 @@
  <div class="lab" id="test">
   <section id="flaps" class="glass" aria-label="Explore the contact">
    <div class="instrument" id="mixed">
+    <span id="three"></span>
     <canvas id="mesh" tabindex="0" aria-label="Map of two zigzags in the hyperbolic tiling"></canvas>
     <div id="notice" role="status">Drawing the strips…</div>
     <div class="overlay" id="scope"></div>
@@ -55,23 +56,47 @@
      <button data-band="bridge" aria-pressed="false">Bridge</button>
      <button data-band="upper" aria-pressed="false">Upper</button>
      <button data-band="mixed" aria-pressed="false">Mixed</button>
+     <button data-band="shifted" aria-pressed="false">Shift the center · 3-copy bound</button>
     </div>
     <p id="beta" aria-live="polite"></p>
-    <label for="wing0"><span><i></i>A positive</span><output id="degrees0"></output></label>
-    <input type="range" min="875" max="1875" step="1" id="wing0" value="950">
-    <label for="wing1"><span><i></i>B positive</span><output id="degrees1"></output></label>
-    <input type="range" min="875" max="1875" step="1" id="wing1" value="1680">
-    <label for="wing2"><span><i></i>A negative</span><output id="degrees2"></output></label>
-    <input type="range" min="875" max="1875" step="1" id="wing2" value="1570">
-    <label for="wing3"><span><i></i>B negative</span><output id="degrees3"></output></label>
-    <input type="range" min="875" max="1875" step="1" id="wing3" value="1100">
-    <div class="modes" role="group" aria-label="Flap presets">
-     <button id="equal">All equal</button><button id="vary">Spread out</button>
+    <div id="shiftinfo" hidden>
+     <svg viewBox="0 0 284 223" role="img" aria-label="Slice through the returning edge. The positive flap is steeper than the negative flap.">
+      <path d="M12 200H274" stroke="#bbcfd3" stroke-dasharray="4 4"/>
+      <path d="M190 200H274" stroke="#34475a" stroke-width="3"/>
+      <path id="highray" stroke="#008676" stroke-width="4"/>
+      <path id="lowray" stroke="#3372ae" stroke-width="4"/>
+      <text x="155" y="28" fill="#006356">Positive</text>
+      <text x="15" y="75" fill="#255489">Negative</text>
+      <text x="208" y="189" fill="#34475a">Center</text>
+      <text x="181" y="217" fill="#34475a">Edge</text>
+      <path id="cutline" stroke="#953759" stroke-width="2" stroke-dasharray="4 2"/>
+      <circle id="highspot" r="4" fill="#008676"/>
+      <circle id="lowspot" r="4" fill="#3372ae"/>
+     </svg>
+     <label for="cut">Distance from edge <output id="cutout"></output></label>
+     <input type="range" id="cut" min="20" max="210" value="100" step="1">
+     <p id="cutread" aria-live="polite"></p>
+     <p>The two flaps leave the same edge at different slopes. The positive end must be higher than the negative end of every copy. A fourth copy would force the opposite order.</p>
+     <p>At most three copies fit within a millionth of an edge at all 30 vertices. This limiting shape can overlap.</p>
+     <a class="paper" href="https://github.com/minormobius/agent01/blob/6dd174ce7c5ba7ddd26f82f1a75b4663abbf3d59/seven/lab/forever/screw/strict_gap.md">Read the three-copy proof →</a>
     </div>
-    <p id="mixinfo" hidden>Each flap can cross 125.40° on its own. For each flap above that cutoff, the proof drops two gaps from the maximum. All 30 vertices still have to fit within 1/10,000,000 of an edge. These limiting shapes can overlap.</p>
-    <a id="mixproof" class="paper" hidden href="https://github.com/minormobius/agent01/blob/553562f5ac89975e9504916f69c7c53f31e13577/seven/lab/forever/screw/mixed_flaps.md">Read the proof for all four angles →</a>
-    <p id="caution">These are limiting positions. Overlaps can occur. For each choice in one range, at most one copy fits within a millionth of an edge at all 30 vertices.</p>
-    <a class="paper" href="https://github.com/minormobius/agent01/blob/1827cdd4177ad8127d20f9078f3bc796cc925ac5/seven/lab/forever/screw/wide_flaps.md" id="wideproof">Read the proof through 180° →</a>
+    <div id="freecontrols">
+     <label for="wing0"><span><i></i>A positive</span><output id="degrees0"></output></label>
+     <input type="range" min="875" max="1875" step="1" id="wing0" value="950">
+     <label for="wing1"><span><i></i>B positive</span><output id="degrees1"></output></label>
+     <input type="range" min="875" max="1875" step="1" id="wing1" value="1680">
+     <label for="wing2"><span><i></i>A negative</span><output id="degrees2"></output></label>
+     <input type="range" min="875" max="1875" step="1" id="wing2" value="1570">
+     <label for="wing3"><span><i></i>B negative</span><output id="degrees3"></output></label>
+     <input type="range" min="875" max="1875" step="1" id="wing3" value="1100">
+     <div class="modes" role="group" aria-label="Flap presets">
+      <button id="equal">All equal</button><button id="vary">Spread out</button>
+     </div>
+     <p id="mixinfo" hidden>Each flap can cross 125.40° on its own. For each flap above that cutoff, the proof drops two gaps from the maximum. All 30 vertices still have to fit within 1/10,000,000 of an edge. These limiting shapes can overlap.</p>
+     <a id="mixproof" class="paper" hidden href="https://github.com/minormobius/agent01/blob/553562f5ac89975e9504916f69c7c53f31e13577/seven/lab/forever/screw/mixed_flaps.md">Read the proof for all four angles →</a>
+     <p id="caution">These are limiting positions. Overlaps can occur. For each choice in one range, at most one copy fits within a millionth of an edge at all 30 vertices.</p>
+     <a class="paper" href="https://github.com/minormobius/agent01/blob/1827cdd4177ad8127d20f9078f3bc796cc925ac5/seven/lab/forever/screw/wide_flaps.md" id="wideproof">Read the proof through 180° →</a>
+    </div>
    </div>
    <div id="testdata" hidden>
     <p class="strip">At most one copy fits within 1/1,000 of an edge length at all 30 dots of the fixed template. D is the largest gap at the 22 white dots.</p>
@@ -124,6 +149,10 @@
     <p>Each layer can use a different placement and four new flap angles. Their half-angle tangents range independently from 7/8 to 15/8. All 30 vertices must fit within 1/4,000,000 of an edge length. The central triangles stay fixed relative to the join.</p>
     <a href="https://github.com/minormobius/agent01/blob/5f91765ead17e295efd619276ca220d234adcce7/seven/lab/forever/screw/free_flaps.md#5-thin-stacks">See the covering argument →</a>
    </div>
+   <div id="shiftedfit" hidden>
+    <p>Keep the shifted center and both pairs of flap angles fixed. Each layer can choose its placement. All 30 vertices must fit within 1/4,000,000 of an edge. As many as three copies may count at a common placement.</p>
+    <a href="https://github.com/minormobius/agent01/blob/6dd174ce7c5ba7ddd26f82f1a75b4663abbf3d59/seven/lab/forever/screw/strict_gap.md#5-thin-stacks-and-replay">Check the three-copy count →</a>
+   </div>
    <div id="mixedfit" hidden>
     <p>Each layer can set each of its four angles anywhere from 82.37° to 180° and choose a new placement. The central geometry and the choice of sphere intersections stay fixed. All 30 vertices must fit within 1/40,000,000 of an edge length.</p>
     <a href="https://github.com/minormobius/agent01/blob/553562f5ac89975e9504916f69c7c53f31e13577/seven/lab/forever/screw/mixed_flaps.md#counting-fitted-layers">Check the mixed-angle ceiling →</a>
@@ -139,7 +168,8 @@
     <button data-fit="family" aria-pressed="false">2 angles</button>
     <button data-fit="free" aria-pressed="false">4 flaps · Original</button>
     <button data-fit="combined" aria-pressed="false">One range per layer</button>
-    <button data-fit="mixed" aria-pressed="false">Mix angles across all ranges</button>
+    <button data-fit="mixed" aria-pressed="false">Mixed angles</button>
+    <button data-fit="shifted" aria-pressed="false">Shifted center</button>
    </div>
    <p id="rule">Exact face match · Vertex error ≤ 1/2,000</p>
    <label for="radius">Graph radius <output id="radiusout"></output></label>
@@ -147,6 +177,7 @@
    <div class="marks" id="fixedvalues"><button data-radius="60">60</button><button data-radius="66">66</button><button data-radius="70">70</button><button data-radius="75">75</button><button data-radius="80">80</button></div>
    <div id="familyvalues" class="marks" hidden><button data-radius="115">115</button><button data-radius="119">119</button><button data-radius="120">120</button><button data-radius="125">125</button><button data-radius="130">130</button></div>
    <div id="freevalues" class="marks" hidden><button data-radius="200">200</button><button data-radius="206">206</button><button data-radius="210">210</button><button data-radius="215">215</button><button data-radius="220">220</button></div>
+   <div id="shiftedvalues" class="marks" hidden><button data-radius="133">133</button><button data-radius="136">136</button><button data-radius="140">140</button><button data-radius="145">145</button><button data-radius="150">150</button></div>
    <div id="mixedvalues" class="marks" hidden><button data-radius="235">235</button><button data-radius="238">238</button><button data-radius="240">240</button><button data-radius="245">245</button><button data-radius="250">250</button></div>
    <div id="combinedvalues" class="marks" hidden><button data-radius="211">211</button><button data-radius="213">213</button><button data-radius="216">216</button><button data-radius="221">221</button><button data-radius="225">225</button></div>
    <div id="numbers" aria-live="polite">

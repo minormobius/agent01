@@ -18,8 +18,8 @@ function third(a,b,c,sign){
  return add(a,add(m,scale(n,sign*Math.sqrt((1-dot(m,m))/d))))
 }
 
-export function template(t=0){
- const a=2*Math.atan(21/40)+t,b=2*Math.atan(21/20)+.55*t,h=Math.sqrt(.75)
+export function template(t=0,center=21/40){
+ const a=2*Math.atan(center)+t,b=2*Math.atan(21/20)+.55*t,h=Math.sqrt(.75)
  const O=[0,0,0],R=[1,0,0],V=[-h*Math.cos(a),.5,h*Math.sin(a)]
  const W=third(O,R,V,1),Z=[V[0]-h*Math.cos(b),0,V[2]+h*Math.sin(b)],E=third(V,W,Z,-1)
  const p=[O,V,flip(V),W,flip(W),Z,R,E,flip(E)]
@@ -131,10 +131,10 @@ export function flapAngle(value,range){
  return 2*Math.atan(value)
 }
 export function independent(params,range='original'){
- const p=template()
+ const p=template(0,range==='shifted'?27/50:21/40)
  const h=Math.sqrt(.75)
  for(const [j,v] of [1,9,2,10].entries()){
-  const a=flapAngle(params[j],range),side=j%2?1:-1
+  const a=range==='shifted'?shiftAngle(j):flapAngle(params[j],range),side=j%2?1:-1
   p[tips[j]]=add(p[v],[side*h*Math.cos(a),j<2?-.5:.5,h*Math.sin(a)])
   p[[7,12,8,13][j]]=third(p[v],p[j<2?3:4],p[tips[j]],j<2?side:-side)
  }
@@ -151,4 +151,14 @@ export function independent(params,range='original'){
   return i<10?palette.rimA:palette.rimB
  })
  return {points:p.map(([x,y,z])=>[-x,y,z]),faces,colors}
+}
+
+function shiftAngle(j){return 2*Math.atan(j<2?43/20:21/20)}
+// Perpendicular cut in unit coordinates, through the edge midpoint.
+export function shiftedSlice(distance){
+ const a=2*Math.atan(27/50),h=Math.sqrt(.75)
+ return [0,2].map(j=>{
+  const angle=shiftAngle(j)-a
+  return {run:h*Math.cos(angle),rise:h*Math.sin(angle),height:distance*Math.tan(angle)}
+ })
 }

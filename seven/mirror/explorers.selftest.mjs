@@ -840,3 +840,22 @@ import {mixedCapacity} from '../explore/contact-count.js'
  }
  console.log('Mixed flaps, 81 endpoint and cutoff settings and the radius 238 transition pass.')
 }
+
+import {shiftedSlice} from '../explore/contact-scene.js'
+{
+ const {points,faces}=independent([],'shifted')
+ unitFaces(points,faces)
+ const mid=points[1].map((x,k)=>(x+points[2][k])/2)
+ for(const [j,i] of [5,16].entries()){
+  const {run,rise,height}=shiftedSlice(.1)[j]
+  const v=points[i].map((x,k)=>x-mid[k])
+  const c=points[0].map((x,k)=>x-mid[k])
+  assert.ok(Math.abs(run+v.reduce((s,x,k)=>s+x*c[k],0)/Math.sqrt(.75))<1e-10)
+  assert.ok(Math.abs(Math.hypot(run,rise)-Math.sqrt(.75))<1e-10)
+  assert.ok(j===0?height>.33:height<.08)
+ }
+ assert.equal(stackShare(135,'shifted').upper,100)
+ assert.equal(stackShare(136,'shifted').upper,47.380064)
+ assert.equal(stackShare(145,'shifted').upper,.009939)
+ console.log('Shifted center, both section slopes and the three-copy bound pass.')
+}
