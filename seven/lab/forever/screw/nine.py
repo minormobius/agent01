@@ -9,15 +9,15 @@ A, B, C, D = (7, 17), (18, 30), (31, 40), (41, 51)
 LEFT, RIGHT = range(43, 46), range(48, 51)
 
 
-def implications(c, pins, absent):
+def implications(c, pins, absent, bounds=D):
     """For each selected vertex, every listed set needs an active member."""
     extra = {}
     for i, side in absent:
         # Deny a specified pin at a particular position in its own group.
         extra[2, i] = [c.children[2, i] + [(2, i + side)]]
     for source, side in pins:
-        # Use a pin from A or C on its repeated star in D.
-        i = next(k for k in range(D[0], D[1] + 1) if (k - source) % 15 == 0)
+        # Transfer a pin to its repeated star in the requested interval.
+        i, = [k for k in range(bounds[0], bounds[1] + 1) if (k - source) % 15 == 0]
         q = c.children[2, i]
         assert len(q) == 3 and side in (-1, 1)
         arc = [(2, i + side)] + (q[::-1] if side == 1 else q)
@@ -32,8 +32,16 @@ def implications(c, pins, absent):
     return extra
 
 
-def search(c, bounds, windows, cap, *, pins=(), absent=(), required=None):
-    extra = implications(c, pins, absent)
+def search(c, bounds, windows, cap, *, pins=(), absent=(), required=None,
+           deny_fan=(), required_sites=None):
+    extra = implications(c, pins, absent, bounds)
+    for i, side in deny_fan:
+        # Negate the sufficient hypothesis of the new angle test (fifth.md).
+        # The neighboring private child i-side is forced active by the
+        # five-neighbor rule if i is active and all these sites are quiet.
+        quiet = ([(2, i + side * j) for j in (1, 2, 3)] +
+                 c.children[2, i] + c.children[2, i - side])
+        extra.setdefault((2, i), []).append(quiet)
     seen, passed, cache = set(), set(), {}
 
     def inside(x):
@@ -87,6 +95,9 @@ def search(c, bounds, windows, cap, *, pins=(), absent=(), required=None):
     if required is not None:
         assert len(required) == cap
         expected.add(frozenset((2, i) for i in required))
+    if required_sites is not None:
+        assert required is None and len(required_sites) == cap
+        expected.add(frozenset(required_sites))
     assert passed == expected, (bounds, windows, cap, len(passed))
     print(bounds, 'cap', cap, 'tested', len(seen), 'passing', len(passed))
     return len(seen)

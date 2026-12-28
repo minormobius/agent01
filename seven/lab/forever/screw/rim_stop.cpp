@@ -1,4 +1,4 @@
-// Integer certificate for forced.md, five.md and ends.md. Use C++17 with signed
+// Integer certificate for forced.md, five.md, ends.md and fifth.md. Use C++17 with signed
 // overflow checks.
 #ifdef NDEBUG
 #error This proof requires assertions.
@@ -258,6 +258,13 @@ int test(array<I, 3> input) {
       return 2;
     E[i] = P[i] + e;
   }
+  if (rot == -10) {
+    // K = E[0], J = W[0], O = W[2], N = E[2] in fifth.md.
+    // The surviving branch has (J-K).(O-K)=0 and (J-K).(N-O)=-1/2.
+    if (!holds(angles[0]))
+      return 3;
+    return holds(dot(W[0] - E[0], E[2] - W[2]), -half) ? 0 : 4;
+  }
   if (rot <= -4 && rot >= -6) {
     V K = W[0], A = E[0], B = W[2], C = E[2], D = W[1], F = E[1];
     I z = angles[2];
@@ -405,4 +412,5 @@ int main() {
   run(-7, 0);
   run(-8, 0);
   run(-9, 0);
+  run(-10, 0);
 }

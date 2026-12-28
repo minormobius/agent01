@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · the twenty-site placement fails, at least four fifths off the spine](fifth.md) ·
 [Replay](nine.py) · [Previous sixteen-site test](placement.md) ·
 [Local motion rules](ends.md) ·
 [Interactive count](https://proofs.mino.mobi/seven/explore/returns#spread)
