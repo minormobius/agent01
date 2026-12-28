@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · both five-tip runs force children, 5/8 off the spine](five.md) ·
 [Direction certificate](forced.cpp) · [Second ring](rim_stop.cpp) ·
 [Counting certificate](forced.py) · [Tip heights and selection](records.md) ·
 [Gap law](scales.md) · [Two slow tips in a finite example](two_still.md)

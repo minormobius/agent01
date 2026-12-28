@@ -1,4 +1,4 @@
-// Integer certificate for forced.md, second ring. Use C++17 with signed
+// Integer certificate for forced.md and five.md. Use C++17 with signed
 // overflow checks.
 #ifdef NDEBUG
 #error This proof requires assertions.
@@ -72,12 +72,69 @@ bool unit(V &v) {
   }
   return true;
 }
-// rot = -2 tests three active tips, -1 tests four. Otherwise
-// the second starting label is rot and its step is delta.
+
+// Unit r with b.r=1/2 and v.r=-1/2, where z=b.v lies in [-.488,.5].
+// Include both branches and the repeated root at z=.5.
+bool ray(V b, V v, I z, int sign, V &r) {
+  assert(z.l >= -488 * Q / 1000 && z.r <= Q / 2);
+  I t = (half - z) * inv(one + z);
+  assert(t.r >= 0);
+  I f = {down(max(0LL, t.l)), down(t.r) + 1};
+  r = ((b - v) * half + cross(b, v) * (sign < 0 ? -f : f)) * inv(one - z);
+  return unit(r);
+}
+
+// One end of E W E W E, with shared child ray R at the middle E.
+// The second call sees the same middle star in reverse.
+// Only the first call assumes an inactive preceding W (at K).
+bool end_possible(V A, V B, V C, V K, V pa, V pc, V R, I z, bool first) {
+  V v = K - A, b = B - A, l = C - B;
+  if (first)
+    z.l = max(z.l, -Q / 4);
+  z.r = min(z.r, Q / 2);
+  if (z.l > z.r)
+    return false;
+  V y = l + R;
+  if (!unit(y) || dot(y, b).r < Q / 4)
+    return false;
+  for (int sign : {-1, 1}) {
+    V u;
+    if (!ray(b, v, z, sign, u))
+      continue;
+    V x = u - b;
+    if (!unit(x) || !holds(dot(x, y), -half) || dot(x, l).l > -Q / 4)
+      continue;
+    V ub = cross(x, y);
+    if (!unit(ub))
+      continue;
+    if (dot(ub, cross(l, pc - B)).r < 0 ||
+        dot(ub, cross(pc - B, pa - B)).r < 0 ||
+        dot(ub, cross(pa - B, A - B)).r < 0)
+      continue;
+    if (first) {
+      V ua = cross(u, v);
+      if (!unit(ua))
+        continue;
+      if (dot(ua, cross(b, pa - A)).r < 0 || dot(ua, cross(pa - A, v)).r < 0)
+        continue;
+      // When z<1/2 the sign of ua.b is -sign. The two products
+      // along the same oriented edge cannot be strictly opposite.
+      I p = dot(ub, b);
+      if (z.r < Q / 2 && ((sign == -1 && p.r < 0) || (sign == 1 && p.l > 0)))
+        continue;
+    }
+    return true;
+  }
+  return false;
+}
+
+// Tests -4 and -3 are the five- and four-tip tests of five.md.
+// -2 and -1 are the original three and four. Nonnegative starts
+// check pairs of directed starts for the original count.
 int rot, delta;
 int test(array<I, 3> input) {
   V W[3], E[3];
-  I c[3], s[3];
+  I c[3], s[3], angles[3];
   for (int i = 0; i < 3; i++) {
     auto p = trig(input[i]);
     c[i] = p.first;
@@ -95,12 +152,29 @@ int test(array<I, 3> input) {
     z.r = min(z.r, 7 * Q / 8);
     if (z.l > z.r)
       return 1;
+    angles[i] = z;
     I f = root((z + half) * inv(one - z));
     V e = ((w + t) * half - cross(w, t) * f) * inv(one + z);
     e[2].l = max(e[2].l, 816 * Q / 1000);
     if (!unit(e) || cross(w, e)[2].r < 0 || cross(e, t)[2].r < 0)
       return 2;
     E[i] = P[i] + e;
+  }
+  if (rot == -4) {
+    V K = W[0], A = E[0], B = W[2], C = E[2], D = W[1], F = E[1];
+    I z = angles[2];
+    z.r = min(z.r, Q / 2);
+    if (z.l > z.r)
+      return 3;
+    for (int sign : {-1, 1}) {
+      V r;
+      if (!ray(B - C, D - C, z, sign, r))
+        continue;
+      if (end_possible(A, B, C, K, P[0], P[2], r, angles[0], true) &&
+          end_possible(F, D, C, K, P[1], P[2], r * val(-Q), angles[1], false))
+        return 0;
+    }
+    return 4;
   }
   V v = W[2] - E[0], b = E[2] - W[2], r = W[1] - E[2], l = E[1] - W[1],
     d = W[0] - E[1];
@@ -141,9 +215,11 @@ int test(array<I, 3> input) {
   // Four active tips. The Gram determinant after projecting
   // a, l and d perpendicular to the ray to the last shared child vanishes.
   I y = dot(l, d);
-  if (y.l > Q / 4 || y.r < -Q / 2)
+  // Without inactivity at J we still have y<=7/8 by the shape bound.
+  L ceiling = rot == -3 ? 7 * Q / 8 : Q / 4;
+  if (y.l > ceiling || y.r < -Q / 2)
     return 8;
-  y.r = min(y.r, Q / 4);
+  y.r = min(y.r, ceiling);
   y.l = max(y.l, -Q / 2);
   I j = y - half;
   I p = dot(a, d) + half * j, q = half * y + quarter;
@@ -201,4 +277,6 @@ int main() {
     for (int start = 0; start < 3; start++)
       if (step != -1 || start != 0)
         run(start, step);
+  run(-3, 0);
+  run(-4, 0);
 }
