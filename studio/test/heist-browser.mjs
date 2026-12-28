@@ -93,7 +93,7 @@ try{
  await tick()
  await tap('pause')
  await p.getByText('Free roam this floor').tap()
- await p.waitForSelector('#places')
+ await p.waitForSelector('#places');await ready()
  assert.match(await p.innerText('h1'),/Caesars Forum/)
  console.log('PASS mapped floor, pass, room change, rotation and free roam')
  assert.deepEqual(errors,[])
