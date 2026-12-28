@@ -983,3 +983,36 @@ import {sites as gapSites,gapScene,target as gapTarget} from '../explore/gaps-sc
 import {depth as stackDepth} from '../explore/gaps-stack.js'
 assert.deepEqual(stackDepth(20),{faces:1601782875n,layers:15740n})
 assert.deepEqual(stackDepth(30),{faces:24230169656000n,layers:105821154n})
+
+import {star as layerStar,bounds as layerBounds} from '../explore/layers-scene.js'
+{
+ for(const n of [4,6])for(const t of [.00002,.002,.0024]){
+  const s=layerStar(n,t)
+  assert.equal(s.faces.length,7)
+  const count=s.faces.filter((f,i)=>{
+   const u=f.map(j=>s.points[j])
+   let inside=true
+   const det=([x,,z],[X,,Z])=>x*Z-X*z
+   const sign=Math.sign(det(u[1],u[2]))
+   for(let j=0;j<3;j++){
+    const a=u[j],b=u[(j+1)%3],d=b.map((x,k)=>x-a[k])
+    assert.ok(Math.abs(Math.hypot(...d)-1)<1e-12)
+    const p=[.5-a[0],0,-a[2]]
+    if(sign*det(d,p)<=Math.hypot(d[0],d[2])/64)inside=false
+   }
+   if(inside){
+    const a=u[1],b=u[2],z=s.section[i].height
+    assert.ok(Math.abs(z*det(a,b)-.5*(a[1]*b[2]-b[1]*a[2]))<1e-12)
+   }
+   return inside
+  }).length
+  assert.equal(count,n)
+  const heights=s.section.map(p=>p.height)
+  assert.ok(heights.every((x,i)=>!i||x>heights[i-1]))
+  assert.equal(heights.at(-1)-heights[0]<=1/256,n===4)
+ }
+ assert.deepEqual(layerBounds(30),{layers:105821154n,upper:21807152690400n,thin:16961118759200n,cap:403n,peak:6890n,parts:18n,breaks:247224n})
+ assert.equal(layerBounds(26).breaks,0n)
+ assert.equal(layerBounds(27).breaks,6344n)
+ console.log('Sharp layer examples, their disk coverage and path counts pass.')
+}

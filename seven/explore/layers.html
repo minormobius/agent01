@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>How many layers? · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+ <link rel="stylesheet" href="pleat.css">
+ <link rel="stylesheet" href="pulse.css">
+ <link rel="stylesheet" href="layers.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#argument">The argument ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Stack limits</p><h1>How many layers?</h1></div>
+  <p class="deck">Six faces of one star can cover the same little disk. Squeeze the layers close enough and the limit drops to four. Both limits are sharp.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Interactive geometry">
+   <div class="instrument">
+    <canvas id="mesh" tabindex="0" aria-label="Drag to rotate. Use arrow keys to turn and plus or minus to zoom."></canvas>
+    <div id="notice" role="status">Drawing the star…</div>
+    <div class="overlay" id="scope"></div>
+    <p class="hint" id="hint">Drag to turn</p>
+    <div class="ops" id="ops">
+     <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset</button>
+    </div>
+   </div>
+
+
+   <div class="bar">
+    <div class="modes" role="group" aria-label="Display">
+     <button data-view="model" aria-pressed="true">Rotate in 3D</button>
+     <button data-view="section" aria-pressed="false">Cross section</button>
+    </div>
+    <p id="explain"></p>
+   </div>
+  </section>
+  <section class="panel">
+   <h2>Try both limits</h2>
+   <div class="modes" role="group" aria-label="Example">
+    <button data-n="6" aria-pressed="true">Six layers</button>
+    <button data-n="4" aria-pressed="false">Four close layers</button>
+   </div>
+   <div id="squeeze" hidden>
+    <label for="pinch">Tighter <span>Wider</span></label>
+    <input aria-label="Open the four folds" type="range" id="pinch" min="20" max="2400" value="2000">
+   </div>
+   <div class="numbers" aria-live="polite">
+    <div>Faces covering disk<strong id="count"></strong></div>
+    <div>Height span<strong id="span"></strong></div>
+   </div>
+   <p id="detail" class="strip"></p>
+   <p id="disk">Each edge is one unit. Look along the dotted line. Every colored face covers the disk of radius 1/64 centered on that line. A thin stack spans at most 1/256 in height at the center.</p>
+   <a class="paper" href="#calc">Test the bounds by radius ↓</a>
+  </section>
+ </div>
+ <section class="notes" id="argument">
+  <div>
+   <p class="eyebrow">From one star to a whole sheet</p>
+   <h2>How often must the sheet return?</h2>
+   <p>Choose a direction and look at a large disk of triangles. Somewhere in that view many faces must cover the same little disk. The <a href="gaps.html#stack">shadow argument</a> gives a lower bound on their number. Can they all be part of one long fold?</p>
+   <p>Take a thin stack. Join faces that share an edge. Along three consecutive faces the height must keep going up or keep going down. Otherwise the outer two cross. That rules out both a branch and a loop. What remains is a collection of paths.</p>
+   <p>Five consecutive layers at one vertex would turn too far to close the star. So a path can never make three left turns or three right turns in a row. In the underlying hyperbolic tiling, every three turns then force progress away from the start.</p>
+   <p><strong>The path limit grows linearly.</strong> The number of layers required grows exponentially. This forces breaks between neighboring layers in the height order. The sheet may connect them elsewhere.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/05013b3c24c2985686a52762f23fc92890332fe1/seven/lab/forever/screw/paths.md">Read the path proof and sharp examples ↗</a>
+  </div>
+  <div class="panel" id="calc">
+   <h2>Count the breaks</h2>
+   <label for="radius">Graph radius <output id="rings">30</output></label>
+   <input type="range" id="radius" min="10" max="30" value="30">
+   <table aria-live="polite"><tbody>
+    <tr><td>Layers required somewhere</td><td id="layers"></td></tr>
+    <tr><td>Whole stack at most</td><td id="upper"></td></tr>
+    <tr><td>Thin stack at most</td><td id="thin"></td></tr>
+    <tr><td>One thin path at most</td><td id="cap"></td></tr>
+    <tr><td>Layers in one thin interval at least</td><td id="peak"></td></tr>
+    <tr><td>Paths there at least</td><td id="parts"></td></tr>
+    <tr><td>Breaks in all layers at least</td><td id="breaks"></td></tr>
+   </tbody></table>
+   <p class="guide">A break means consecutive layers share no edge. Zero means this test forces no break. The counts apply to hypothetical disks in the regular tiling.</p>
+  </div>
+ </section>
+ <section class="notes">
+  <div>
+   <p class="eyebrow">The remaining question</p>
+   <h2>A narrow strip can keep stacking</h2>
+   <p>One unbounded strip with four full rings around its spine packs arbitrarily many layers above the same small disk. They get closer together as they travel away in space. The strip still has two unfinished sides.</p>
+   <p>To rule out the whole plane we would need to control how many separate paths can come back over the same spot. The current upper bound on the total leaves that question open. These proofs are awaiting independent review.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/05013b3c24c2985686a52762f23fc92890332fe1/seven/lab/forever/screw/packed.md">Read the construction and run the checks ↗</a>
+  </div>
+ </section>
+</main>
+<script type="module" src="layers.js"></script>
+</body>
+</html>
