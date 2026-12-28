@@ -64,7 +64,7 @@ function diagram(line,mirror){
    row.parents=ids.map(i=>parents[mod(i,n)].map(j=>pc.first+mod(j-pc.first,pc.n)).filter(j=>prev.ids.includes(j)))
   }
   const x=[0]
-  for(let j=1;j<ids.length;j++)x.push(x[j-1]+(ids.length>19?(connected[j]?13.5:18):connected[j]?15:22))
+  for(let j=1;j<ids.length;j++)x.push(x[j-1]+(ids.length>25?(connected[j]?10:29):ids.length>19?(connected[j]?13.5:18):connected[j]?15:22))
   if(!prev){
    row.x=x.map(t=>44+312*t/x.at(-1))
   }else{
@@ -239,4 +239,21 @@ for(const mirror of [false,true]){
 export const expansions={
  G57:diagram('13-21,28-36,44-45 47-54,86-93,114-117 300-307 793-795,798-803',false),
  G59:diagram('13-21,28-36,44 47-54,86-93,114-116 299-303 785-793 2062-2068',false),
+}
+
+// One reversal pair after the one-sided test. Keep cyclic runs together.
+const shallow='13-30,33-45 65-75,104-114'
+expansions.H53=diagram(shallow,false)
+expansions.H53R=diagram(shallow,true)
+export const grownConflicts=[[2,20],[2,21],[3,54],[3,53],[2,35],[2,36],[3,93],[3,92]]
+
+// Seven possible ends of a 36-site open block before testing ring-seven centers.
+// Each row gives the ring-five site, then the first site on rings six to eight.
+const ends=[[793,2076,5436,14234],[793,2077,5439,14242],[794,2078,5441,14247],
+ [794,2079,5444,14255],[794,2080,5447,14263],[795,2081,5449,14268],[795,2082,5452,14276]]
+for(const [index,[a,b,c,d]] of ends.entries()){
+ const name='O0'+(index+1)
+ const base='13-15,18-20,28-30,33-35,44-45,48-51 115-116,130-135 303 '
+ tails[name]=diagram(base+a+' '+b+'-'+(b+1)+' '+c+'-'+(c+2)+' '+d+'-'+(d+2),false)
+ blocked[name]=[[7,c+1],[7,c+2],[8,d+2],[8,d+1],[8,d]]
 }

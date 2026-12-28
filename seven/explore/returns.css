@@ -116,3 +116,7 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #pattern-picks:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 
 #source-picks[hidden]{display:none}
+
+#gap-picks[hidden]{display:none}
+#gap-picks:not([hidden]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:8px 0}
+#spread :is([data-source],[data-span]){min-height:44px;padding:4px 2px}

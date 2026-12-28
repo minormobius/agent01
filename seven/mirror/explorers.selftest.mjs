@@ -1,5 +1,5 @@
 import {doubleTurn} from '../explore/returns-four.js'
-import {repeats,conflicts,tails,blocked,triples,expansions} from '../explore/returns-wheel.js'
+import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from '../explore/returns-wheel.js'
 import {candidates,comparePlacements} from '../explore/returns-pairs.js'
 import {joined,unjoined} from '../explore/returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
@@ -1047,8 +1047,8 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
   for(const [d,i] of conflicts[key])assert.ok(rows[d-2].ids.includes(i))
  }
  console.log('36 repeat diagrams, 18 reversal pairs and 13 five-corner conflicts pass.')
- assert.equal(Object.keys(tails).length,90)
- assert.equal(Object.keys(blocked).length,142)
+ assert.equal(Object.keys(tails).length,97)
+ assert.equal(Object.keys(blocked).length,149)
  const tailSet=new Set()
  for(const rows of Object.values(tails)){
   assert.equal(rows.length,7)
@@ -1061,7 +1061,7 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
    if(j)assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
   }
  }
- assert.equal(tailSet.size,90)
+ assert.equal(tailSet.size,97)
  // Rebuild each link from parent counts independently of the layout.
  const levels=[null,Array.from({length:36},(_,i)=>({parents:Array(1+i%2)}))]
  for(let d=1;d<=8;d++){
@@ -1127,9 +1127,13 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
   assert.equal(outside.size,28)
  }
  console.log('16 double failures at 37 sites pass.')
- console.log('126 four-corner obstructions and 53 projected double turns pass.')
+ console.log('133 four-corner obstructions and 53 projected double turns pass.')
  for(const [key,parents] of Object.entries({G57:['S02','S07'],G59:['S03','S05']})){
   const rows=expansions[key]
+  for(const [d,i] of grownConflicts)assert.ok(rows[d-2].ids.includes(i))
+  for(const [d,lo,hi] of [[2,22,23],[2,37,38],[3,55,57],[3,94,96],[4,136,143],[4,238,245]]){
+   assert.ok(rows[d-2].ids.every(j=>j<lo||j>hi))
+  }
   assert.equal(rows.reduce((n,r)=>n+r.ids.length,0),+key.slice(1))
   for(const name of parents)for(const [j,r] of triples[name].entries())assert.ok(r.ids.every(i=>rows[j].ids.includes(i)))
   for(const [j,r] of rows.entries()){
@@ -1137,7 +1141,23 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
    if(j)assert.ok(r.parents.flat().every(i=>rows[j-1].ids.includes(i)))
   }
  }
- console.log('Both expanded patterns contain their two starting placements.')
+ for(const key of ['H53','H53R']){
+  const rows=expansions[key]
+  assert.deepEqual(rows.map(r=>r.ids.length),[31,22])
+  const [inner,outer]=rows
+  for(const r of rows){
+   assert.ok(r.x.every((x,i)=>x>=43.99&&x<=356.01&&(!i||x-r.x[i-1]>9.5)))
+  }
+  assert.deepEqual(outer.ids.filter((i,j)=>!outer.connected[j]),[outer.ids[0],outer.ids[11]])
+  for(const start of [0,11]){
+   const parents=outer.parents.slice(start,start+11)
+   assert.deepEqual(parents.map(p=>p.length),[2,1,2,1,1,2,1,1,2,1,2])
+   assert.equal(new Set(parents.flat()).size,6)
+   assert.ok(parents.flat().every(i=>inner.ids.includes(i)))
+  }
+  for(let j=0;j<11;j++)assert.equal((outer.ids[j+11]-outer.ids[j]+117)%117,39)
+ }
+ console.log('Both exclusions and both 53-site diagrams with 2,3,3,2 gaps pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])
