@@ -46,7 +46,7 @@ def share(degree, target):
     B = min(map(bound, (d, kink, 1, q)))
     p = B / (2 + B)
     assert p > F(target, 10000)
-    print("s = 1/%d, off-line fraction above %d/10000" % (degree, target))
+    print(f"s = 1/{degree}, off-line fraction above {target}/10000")
 
 
 if __name__ == "__main__":
