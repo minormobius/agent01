@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Application to layer matching](cuts.md) ·
 [The surface of fives and sevens](quotient.md) ·
 [First-ring and block comparisons](returns.md) ·
 [Finite checks](one_line.py) · [Explore the two paths](https://proofs.mino.mobi/seven/explore/returns#paths)
