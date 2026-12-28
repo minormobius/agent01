@@ -19,7 +19,7 @@
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Flat zigzags</p><h1>The three-step return</h1></div>
-  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a></p>
+  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a> · <a href="#binary">Second ring</a></p>
  </div>
  <div class="lab">
   <section class="glass" aria-label="Cross section through a returning edge">
@@ -150,8 +150,42 @@
     <p>Either one list already has infinitely many gaps, or every list is finite. In the latter case the sheet grows exponentially while the number of lists in reach grows only cubically. Both cases force arbitrarily many gaps in a unit ball.</p>
     <a href="https://github.com/minormobius/agent01/blob/a3728ca57fd10987e6db5dd9f321c5c9fe2c5097/seven/lab/forever/screw/intervals.md">Read the gap count proof →</a>
    </details>
-   <p>The newest bound uses the two unit edges joining the tips. If the corner isn’t quiet, one tip alone can’t account for the whole sum. Keeping the contributions separate raises the weight we can guarantee.</p>
+   <p>The fourth bound uses the two unit edges joining the tips. If the corner isn’t quiet, one tip alone can’t account for the whole sum. Keeping the contributions separate raises the weight we can guarantee.</p>
    <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/ec2eb211e394b28279423f6135d4e130c9d527f3/seven/lab/forever/screw/adjacent.md">Edges between tips →</a><a href="tips.html">Test the six tips →</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/outer.md">Two steps</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/spokes.md">One corner</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/isolated.md">Isolation proof →</a></div>
+  </div>
+ </section>
+ <section class="notes" id="binary">
+  <div>
+   <p class="eyebrow">The second ring &nbsp; / &nbsp; Proof draft</p>
+   <h2>How far must motion spread?</h2>
+   <p>In the binary case, at least <strong>14/23 of the weight</strong> lies off the spine. That’s about 60.87%. Each active vertex counts once. An inactive vertex moves negligibly compared with every active one.</p>
+   <div class="figures">
+    <div>Earlier count <strong>1/2 · 50%</strong></div>
+    <div>Signed directions <strong>4/7 · 57.14%</strong></div>
+    <div>With the second ring <strong>14/23 · 60.87%</strong></div>
+   </div>
+   <p>This count applies when the number of gaps grows more slowly than every positive power of the magnification. The exponent slider above covers a different weighting rule.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/5e6ca3a532e3bcd7caebe484ca081be126204de0/seven/lab/forever/screw/forced.md">Read the 14/23 proof →</a><a href="https://github.com/minormobius/agent01/blob/5e6ca3a532e3bcd7caebe484ca081be126204de0/seven/lab/forever/screw/records.md">Tip heights →</a></div>
+  </div>
+  <div class="panel">
+   <h2>Can the next ring stay still?</h2>
+   <p>Green tips are active. The hollow tips at both ends are inactive. A shared tip W has three children and an unshared tip E has four. Adjacent tips share a child.</p>
+   <svg id="rim-run" viewBox="0 0 520 188" role="img" aria-labelledby="run-description"></svg>
+   <div class="fine" id="run-description"></div>
+   <label for="run-size">Active tips <output id="run-value"></output></label>
+   <input id="run-size" type="range" min="2" max="6" value="4">
+   <div class="modes"><button data-first="W">Start on W</button><button data-first="E">Start on E</button></div>
+   <div id="phase-choice" hidden>
+    <p>Only one starting position in the three-step repeat could let these first four tips have no active child. Move away from it to see what changes.</p>
+    <div class="modes"><button data-shift="0">Possible start</button><button data-shift="1">Shifted start</button></div>
+   </div>
+   <div id="run-result" class="strip" aria-live="polite"></div>
+   <details class="count-proof">
+    <summary>Why do the orange points matter?</summary>
+    <p>A ray from an active tip to an inactive neighbor must be perpendicular to the motion. Consecutive rays like that turn by 60° each, so three turns put two rays exactly opposite each other.</p>
+    <p>For four active tips, keeping all their children inactive would force incompatible angles. In longer runs the shape repeats every three spine steps. This leaves at most one starting position and direction that could avoid the conflict. The diagram reads forward in that direction.</p>
+    <p>The proof counts one child per forced run and checks 27,261 transitions. The drawing shows connections along the rim. The triangles needn’t lie flat.</p>
+   </details>
   </div>
  </section>
  <section class="notes" id="stack">

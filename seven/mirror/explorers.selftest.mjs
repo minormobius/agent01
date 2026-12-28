@@ -902,7 +902,7 @@ import {liftedPaths} from '../explore/returns-scene.js'
  console.log('Both lifts leave on opposite sides at all nine path lengths.')
 }
 
-import {rearrange,offLineShare} from '../explore/returns-scene.js'
+import {rimRun,rearrange,offLineShare} from '../explore/returns-scene.js'
 {
  for(let pick=1;pick<=7;pick++)for(const blocks of [false,true]){
   const {between,lost,target}=rearrange(blocks,pick)
@@ -922,12 +922,27 @@ import {rearrange,offLineShare} from '../explore/returns-scene.js'
  assert.equal(Math.floor(offLineShare(.25).share*10000),2843)
  assert.equal(Math.floor(offLineShare(.25).adjacent*10000),4101)
  assert.equal(Math.floor(offLineShare(1).adjacent*10000),2814)
+ for(let size=2;size<=6;size++)for(const first of ['W','E'])for(const shift of [0,1]){
+  const {tips,cuts,lo,hi}=rimRun(size,first,shift)
+  assert.equal(tips.length,size)
+  assert.equal(tips[0],first)
+  for(let j=0;j<size;j++)assert.equal(cuts[j+1]-cuts[j],tips[j]==='W'?2:3)
+  const expected=first==='W'?[0,8,11,11,shift?11:0]:[0,0,11,0,11]
+  assert.equal(lo===-1?0:hi-lo+1,expected[size-2])
+  assert.equal(lo<0,hi<0)
+  assert.ok(hi<=cuts.at(-1))
+ }
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')
 }
 
 import {sheets as tipSheets,faces as tipFaces} from '../explore/tip-data.js'
-import {balances as tipBalances,patch as tipPatch} from '../explore/tip-scene.js'
+import {balances as tipBalances,patch as tipPatch,pairedStar} from '../explore/tip-scene.js'
 {
+ const star=pairedStar()
+ assert.equal(star.points.length,8)
+ assert.equal(star.faces.length,7)
+ assert.equal(star.colors.filter(c=>c[0]!==122).length,3)
+ for(const f of star.faces)for(let j=0;j<3;j++)assert.ok(Math.abs(norm(difference(star.points[f[j]],star.points[f[(j+1)%3]]))-1)<1e-11)
  assert.equal(tipFaces.length,31)
  assert.deepEqual(Object.keys(tipSheets),['W','A','E','X','S'])
  for(const [name,sheet] of Object.entries(tipSheets)){
@@ -936,7 +951,7 @@ import {balances as tipBalances,patch as tipPatch} from '../explore/tip-scene.js
   for(const f of tipFaces)for(let j=0;j<3;j++)assert.ok(Math.abs(norm(difference(sheet.points[f[j]],sheet.points[f[(j+1)%3]]))-1)<1e-11)
   for(let j=3;j<9;j++)assert.equal(tipPatch(name,j).colors.filter(c=>c[0]===255).length,7)
   for(let j=0;j<=100;j++){
-   const {rows,payments,total,pooled,revised,relativeE,credit}=tipBalances(name,j)
+   const {rows,payments,total,pooled,revised,relativeE,credit,pairScores}=tipBalances(name,j)
    const rho=(3-Math.sqrt(5))/2
    const cap=Math.max(...sheet.speeds)**(1-j/100)*Math.min(...sheet.speeds)**(j/100)
    const weight=i=>Math.min(cap,sheet.speeds[i])**.25
@@ -946,6 +961,11 @@ import {balances as tipBalances,patch as tipPatch} from '../explore/tip-scene.js
    assert.ok(credit>=-1e-12&&Math.min(...sheet.flowMin)>1.615761&&pooled>=sheet.flowMin[0]-1e-9)
    if(name==='S'){
     assert.equal(relativeE<=1/42,j<=61)
+    assert.ok(pairScores[0]>3.3&&pairScores[1]>3.3&&pairScores[2]>-2.39)
+    const inbound=sheet.terms[6].find(([k])=>k===0)[1]
+    assert.ok(Math.abs(pairScores.reduce((a,b)=>a+b,0)+inbound+Math.sqrt(5)-7-rows[6])<1e-10)
+    assert.ok(revised+payments[2]>Math.max(.0001,.022*relativeE))
+    assert.deepEqual(sheet.terms[6].filter(([k])=>k!==0&&sheet.speeds[k]>sheet.speeds[6]*256**4).map(([k])=>k).sort((a,b)=>a-b),[5,9,12,18,21])
     if(!j)assert.ok(Math.abs(pooled-sheet.flowMin[0])<1e-10&&revised>.917939)
     if(j===100)assert.ok(revised<0&&pooled>12&&credit===0)
    }

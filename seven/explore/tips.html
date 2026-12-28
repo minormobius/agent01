@@ -32,6 +32,13 @@
     </div>
    </div>
    <div class="bar">
+    <div id="paired" hidden>
+     <div class="rays">
+      <span>W5 + 12<b id="p0"></b></span><span>18 + 21<b id="p1"></b></span><span>9 + W3<b id="p2"></b></span>
+     </div>
+     <p class="guide">Each colored triangle joins two rays from E6. Five outer neighbors move over four billion times faster than E6. W3 can move at any speed.</p>
+    </div>
+    <button id="pair-toggle" aria-pressed="false" hidden>Pair the six rays at E6</button>
     <div class="modes" role="group" aria-label="Choose a template">
      <button data-patch="A" aria-pressed="true">Three low</button>
      <button data-patch="W" aria-pressed="false">Shared</button>
@@ -53,6 +60,10 @@
    <section id="ledger" hidden>
     <h3>Who covers corner 0?</h3>
     <div class="payments"><span>Own <b id="owed"></b></span><span>W3 <b id="w3"></b></span><span>W5 <b id="w5"></b></span><span>E6 <b id="e6"></b></span></div>
+    <div id="alone" hidden>
+     <span>Revised corner + E6 alone</span><strong id="solo"></strong>
+     <p class="guide" id="guarantee"></p>
+    </div>
     <p class="guide">Original total <strong id="covered"></strong>. W3 and E6 move less than a quadrillionth as fast as corner 0.</p>
     <div class="flow">
      <div class="payments"><span>Edge credit <b id="credit"></b></span><span>Before tips <b id="revised"></b></span><span>With tips <b id="pooled"></b></span></div>
@@ -78,9 +89,11 @@
    <p>A negative balance at a central corner can still be covered by the three surrounding tips. Each shared tip gives up to half its balance to each central neighbor. The unshared tip can give its full balance. The smaller endpoint weight limits each payment.</p>
    <p>The revised score also counts a credit from unequal weights along edges. The same amount is debited at the other end of each transfer. When E6 has at most 1/42 of the weight of corner 0, the revised corner clears zero before using any of the original tip balances.</p>
    <p>Try “Two slow” with all weights capped. The credit disappears, and the tips cover the deficit. All fifteen sample corners clear zero after pooling at every cap. Whether <em>every</em> allowed motion does so remains open.</p>
+   <p>On “Two slow”, pair the six rays at E6. Each pair of fast neighbors scores above 3.30. A fast neighbor paired with any other neighbor scores above −2.39. Together they give more than 4.21 before the contribution from corner 0. E6 alone can cover the revised corner at every cap.</p>
    <p>To check every cap, it suffices to try each of the 24 vertex speeds. Between two consecutive speeds, the score is a straight line when plotted against the reciprocal fourth root of the cap.</p>
    <p>Each picture shows a two-ring template for an <a href="pleat.html">infinite strip</a>. In the last two examples the motion used to score the tips differs from the one used to build the strip. The displays use rounded values. The proof draft uses integer intervals and awaits independent review.</p>
-   <a class="paper" href="https://github.com/minormobius/agent01/blob/6d4692c3c513ea3cae4f885c7fc855103e296671/seven/lab/forever/screw/credit.md">How the edge credit works →</a><br>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/23193b132ab40913343838c383c110535ed78ee9/seven/lab/forever/screw/saturation.md">How a slow tip pays at full weight →</a><br>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/23193b132ab40913343838c383c110535ed78ee9/seven/lab/forever/screw/credit.md">How the edge credit works →</a><br>
    <a class="paper" href="https://github.com/minormobius/agent01/blob/6d4692c3c513ea3cae4f885c7fc855103e296671/seven/lab/forever/screw/credit_caps.md">Check all caps on five templates →</a><br>
    <a class="paper" href="https://github.com/minormobius/agent01/blob/ed5d6a057b660d217acf691b1ac055d003f0f74d/seven/lab/forever/screw/two_still.md">Why two tips can slow together →</a><br>
    <a class="paper" href="returns.html#outer">Follow the motion off the spine →</a>
