@@ -5,6 +5,11 @@
 [Construction and notation](contact.md) · [Integer checker](contact_lock.py) ·
 [Weights](contact_lock.json)
 
+**Follow-up.** The [two-hinge argument](hinges.md) eliminates the
+eight odd gaps from the error terms. It excludes a pair entirely
+within 1/1000 of this particular completed template. See also
+[Astra’s audit and sharper scale estimate](https://github.com/minormobius/agent01/blob/7cd590b9c700dfc5be9dc7fef263b0b82cf46792/audits/astra/four-d/c-87dbd58e55ecf/README.md).
+
 The [two touching pleats](contact.md) admit disjoint pairs approaching
 the same limit, with a strictly positive separating speed at every
 face. A single realization also allows the two stars opposite the

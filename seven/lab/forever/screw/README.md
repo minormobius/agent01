@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Only one copy fits this completed contact](hinges.md) ·
 [Two endless pleats can touch](contact.md) ·
 [Three shut folds cannot change the order](triples.md) ·
 [Upper bounds on connected stacks](paths.md) ·

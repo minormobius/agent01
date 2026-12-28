@@ -22,8 +22,8 @@ There are two versions of the result.
   on the boundary, with five incident faces each.
 * For a **single** embedded realization we can complete both of these
   stars to seven as well, still with arbitrarily tight folds along
-  both lines. We have no claim about moving two copies past these
-  two completed stars.
+  both lines. A [subsequent exclusion proof](hinges.md) rules out
+  two copies near this completed template.
 
 These are bounded, nonproper embeddings. Both versions have further
 boundary. This answers the local contact question in the growth
@@ -282,5 +282,5 @@ faces with opposite signs. Every other edge has equal signs on its
 two faces, since the band uses steps of two and the two glued triangles
 are even on both sides. This proves the claimed changes. In particular
 the contact persists in a limit of actual pairs, with all spine
-vertices complete. The missing stars in the pair case are the next
-test for the growth argument.
+vertices complete. See the [40-vertex test](hinges.md) for the obstruction when both
+missing stars are filled in this geometry.
