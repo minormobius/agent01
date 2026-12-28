@@ -8,7 +8,7 @@ from pysat.card import ITotalizer
 from pysat.solvers import Solver
 
 
-def build():
+def build(*, faces=False, cyclic=False):
     # Each star has an ordered list of children, then the next lateral,
     # the parents in reverse order and the previous lateral.
     n = 30
@@ -36,7 +36,29 @@ def build():
     ids = {v: i + 1 for i, v in enumerate(inside)}
     rows = []
 
+    if cyclic:
+        # Optional repeat of the activity bits. Charge all wraparound
+        # neighbors to this same block. No activity past the tested rims.
+        spans = {}
+        for depth in range(2, 9):
+            sites = sorted(i for d, i in inside if d == depth)
+            assert sites == list(range(sites[0], sites[-1] + 1))
+            spans[depth] = (sites[0], len(sites))
+        assert [spans[d][1] for d in (2, 3, 4)] == [45, 117, 306]
+
+        def wrap(q):
+            d, i = q
+            if d == 1:
+                return d, i % 18
+            if d == 9:
+                fixed[q] = False
+                return q
+            lo, length = spans[d]
+            return d, lo + (i - lo) % length
+
     def rule(hyp, alternatives):
+        if cyclic:
+            hyp, alternatives = list(map(wrap, hyp)), list(map(wrap, alternatives))
         # All members of hyp active implies some alternative active.
         if any(q not in ids and not fixed.get(q, False) for q in hyp):
             return
@@ -47,6 +69,9 @@ def build():
 
     for q in ids:
         seq = link[q] * 2
+        if faces:
+            for i in range(7):
+                rule([q], [seq[i+j] for j in (1, 3, 5, 6)])
         for j in range(7):
             rule([q], seq[j:j + 5])
         if len(parents[q]) == 1:
@@ -68,6 +93,10 @@ def build():
                         for t in range(j, j + 3):
                             for k in [j - 1, j + 4]:
                                 rule([v, u], source[j:j + 4] + target[t:t + 2] + [target[k]])
+                if faces and len(parents[v]) == 1:
+                    # Flat fan at a repeat with all four children quiet.
+                    m, e = family[u][1:3]
+                    rule([v, m], family[v] + family[m] + family[e])
                 if len(parents[v]) == 2:
                     for side in [-1, 1]:
                         arc = family[v] + [(d, v[1] + side)]

@@ -33,7 +33,7 @@ def implications(c, pins, absent, bounds=D):
 
 
 def search(c, bounds, windows, cap, *, pins=(), absent=(), required=None,
-           deny_fan=(), required_sites=None):
+           deny_fan=(), required_sites=None, faces=False):
     extra = implications(c, pins, absent, bounds)
     for i, side in deny_fan:
         # Negate the sufficient hypothesis of the new angle test (fifth.md).
@@ -56,6 +56,10 @@ def search(c, bounds, windows, cap, *, pins=(), absent=(), required=None,
             rows = [(link * 2)[j:j + 5] for j in range(7)]
             if len(parents) == 1:
                 rows.append(parents + children)
+            if faces:
+                # Complements of maximal independent sets in the seven-cycle.
+                rows.extend([link[(j + step) % 7] for step in (1, 3, 5, 6)]
+                            for j in range(7))
             rows.extend(extra.get(x, ()))
             tests = []
             for row in rows:

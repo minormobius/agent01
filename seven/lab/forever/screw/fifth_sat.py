@@ -14,8 +14,8 @@ EXAMPLE = {
 }
 
 
-def check():
-    ids, rows, order = build()
+def formula(*, faces=False, cyclic=False):
+    ids, rows, order = build(faces=faces, cyclic=cyclic)
     c = Collar('110111101', '110110110')
     for i, step, target in [(13, 1, (43, 44)), (28, 1, (43, 44)),
                             (20, -1, (49, 50)), (35, -1, (49, 50))]:
@@ -23,6 +23,11 @@ def check():
         choices = ([(2, i - step * j) for j in (1, 2, 3)] +
                    c.children[x] + c.children[y] + [(2, j) for j in target])
         rows.append([-ids[x], -ids[y]] + [ids[q] for q in choices])
+    return ids, rows, order
+
+
+def check():
+    ids, rows, order = formula()
     example = {ids[d, i] for d, indices in EXAMPLE.items() for i in indices}
     assert len(example) == 23
     with Solver(name='cadical195', bootstrap_with=rows) as solve:

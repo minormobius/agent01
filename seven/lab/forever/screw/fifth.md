@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Follow-up · the chain fails and the nine-step bound reaches 13/16](odd.md) ·
 [Shape certificate](rim_stop.cpp) · [Finite count](fifth.py) ·
 [Optional whole-block check](fifth_sat.py) · [Earlier twenty-site test](nine.md) ·
 [Explore the patterns](https://proofs.mino.mobi/seven/explore/returns#spread)
@@ -26,7 +27,7 @@ No repetition of motions or outer activity is assumed.
 This is specific to the nine-step word. The general binary
 bound remains [two thirds](ends.md). A 23-site example below
 passes the finite implications with an unrestricted exterior.
-Whether the bound is attainable by a 3D comparison is open.
+The [active triangle test](odd.md) later rules it out.
 The positive-exponent law and infinite embedding problem also
 remain open.
 
