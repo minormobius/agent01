@@ -319,6 +319,29 @@ so all preserve expectations by binary reversal. Consequently
 which proves the result. In fact only the first two rings were
 used to receive the right side.
 
+## A nine-step obstruction to improving this count alone
+
+The finite counting problem attains equality on the following
+word, repeated with period nine. Column zero has phase zero.
+
+    i     0 1 2 3 4 5 6 7 8
+    V     1 1 1 1 1 1 1 1 1
+    E     1 1 0 1 1 1 1 0 1
+    W     1 1 0 1 1 0 1 1 0
+
+There are seven E and six W. The remaining unit comes from the
+run W₇ E₀ W₀ between inactive E₇ and E₂, writing indices modulo
+nine. Each parity path also has two runs of the form E W E W E
+per cycle, starting at indices 4 and 1 modulo nine. Neither
+five-tip run gets a mark. The replay verifies the entire cycle,
+including the suffix states. Summing a proposed stronger
+potential bound along it would give a contradiction.
+
+This gives a concrete target for a further geometric test.
+The word satisfies the counting rules. We have no realization
+of it by a compatible motion, and it need not be the only
+cycle attaining equality.
+
 ## Replay
 
 In this directory with assertions enabled run

@@ -49,11 +49,42 @@ def graph():
                 assert not (end_w and end_e)
                 cost = e + right + end_w + end_e
                 edges.append((3 * i + phase, 3 * j + (phase + 1) % 3, v, cost))
-    return 3 * len(states), edges
+    return states, edges
+
+
+def tight_word(states, edges):
+    # A periodic word for the finite count. No geometry is assumed here.
+    e = list(map(int, "110111101"))
+    w = list(map(int, "110110110"))
+
+    def letter(i):
+        i %= 9
+        left = w[i - 2]
+        x = (1, e[i], left, w[i], not (e[i] and left), not (e[i] and w[i]))
+        suffix = 0
+        while suffix < 7:
+            value = (w if suffix % 2 == 0 else e)[(i - 2 * (suffix // 2)) % 9]
+            if not value:
+                break
+            suffix += 1
+        return x, suffix
+
+    path = [
+        3 * states.index((letter(i - 2), letter(i - 1))) + i % 3 for i in range(10)
+    ]
+    total = 0
+    for i, (source, target) in enumerate(zip(path, path[1:])):
+        assert source % 3 == i % 3
+        ((v, cost),) = [(v, c) for a, b, v, c in edges if a == source and b == target]
+        assert v == 1 and cost == e[i] + w[i] + (i == 2)
+        total += cost
+    assert total == 14 and path[0] == path[-1]
+    print("Nine-step cycle with 14 counted sites off the spine")
 
 
 def check():
-    n, edges = graph()
+    states, edges = graph()
+    n = 3 * len(states)
     d = [0] * n
     for it in range(n):
         changed = False
@@ -69,6 +100,7 @@ def check():
         assert 9 * cost - 14 * v >= d[j] - d[i]
     print(n, "states,", len(edges), "transitions,", it + 1, "passes")
     print("potential range", min(d), max(d))
+    tight_word(states, edges)
 
 
 if __name__ == "__main__":
