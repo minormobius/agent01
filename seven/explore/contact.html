@@ -50,7 +50,12 @@
     <button data-case="pair" aria-pressed="false">Two copies</button>
    </div>
    <div id="flapdata" hidden>
-    <p class="strip">Each colored tip can turn independently. The yellow join stays fixed and the green caps follow.</p>
+    <div class="modes" role="group" aria-label="Flap angle range">
+     <button data-band="original" aria-pressed="true">Original</button>
+     <button data-band="bridge" aria-pressed="false">Bridge</button>
+     <button data-band="upper" aria-pressed="false">Upper</button>
+    </div>
+    <p id="beta" aria-live="polite"></p>
     <label for="wing0"><span><i></i>A positive</span><output id="degrees0"></output></label>
     <input type="range" min="875" max="1875" step="1" id="wing0" value="950">
     <label for="wing1"><span><i></i>B positive</span><output id="degrees1"></output></label>
@@ -62,8 +67,8 @@
     <div class="modes" role="group" aria-label="Flap presets">
      <button id="equal">All equal</button><button id="vary">Spread out</button>
     </div>
-    <p id="caution">These are limiting positions. Overlaps can occur. The proof excludes two copies within a millionth of an edge at all 30 vertices.</p>
-    <a class="paper" href="https://github.com/minormobius/agent01/blob/5f91765ead17e295efd619276ca220d234adcce7/seven/lab/forever/screw/free_flaps.md">Read the four-flap proof →</a>
+    <p id="caution">These are limiting positions. Overlaps can occur. For each choice in one range, at most one copy fits within a millionth of an edge at all 30 vertices.</p>
+    <a class="paper" href="https://github.com/minormobius/agent01/blob/1827cdd4177ad8127d20f9078f3bc796cc925ac5/seven/lab/forever/screw/wide_flaps.md">Read the proof through 180° →</a>
    </div>
    <div id="testdata" hidden>
     <p class="strip">At most one copy fits within 1/1,000 of an edge length at all 30 dots of the fixed template. D is the largest gap at the 22 white dots.</p>
@@ -116,12 +121,17 @@
     <p>Each layer can use a different placement and four new flap angles. Their half-angle tangents range independently from 7/8 to 15/8. All 30 vertices must fit within 1/4,000,000 of an edge length. The central triangles stay fixed relative to the join.</p>
     <a href="https://github.com/minormobius/agent01/blob/5f91765ead17e295efd619276ca220d234adcce7/seven/lab/forever/screw/free_flaps.md#5-thin-stacks">See the covering argument →</a>
    </div>
+   <div id="combinedfit" hidden>
+    <p>Each layer may pick the original, bridge or upper range, then set its four angles independently within that one range. All 30 vertices must fit within 1/4,000,000 of an edge length. Each layer may choose a new placement.</p>
+    <a href="https://github.com/minormobius/agent01/blob/1827cdd4177ad8127d20f9078f3bc796cc925ac5/seven/lab/forever/screw/wide_flaps.md#a-combined-layer-count">Read the combined count →</a>
+   </div>
   </div>
   <div class="panel" id="counter">
    <div class="modes" role="group" aria-label="Select fit">
     <button data-fit="fixed" aria-pressed="true">Fixed</button>
     <button data-fit="family" aria-pressed="false">2 angles</button>
-    <button data-fit="free" aria-pressed="false">4 flaps</button>
+    <button data-fit="free" aria-pressed="false">4 flaps · Original</button>
+    <button data-fit="combined" aria-pressed="false">All 3 ranges</button>
    </div>
    <p id="rule">Exact face match · Vertex error ≤ 1/2,000</p>
    <label for="radius">Graph radius <output id="radiusout"></output></label>
@@ -129,6 +139,7 @@
    <div class="marks" id="fixedvalues"><button data-radius="60">60</button><button data-radius="66">66</button><button data-radius="70">70</button><button data-radius="75">75</button><button data-radius="80">80</button></div>
    <div id="familyvalues" class="marks" hidden><button data-radius="115">115</button><button data-radius="119">119</button><button data-radius="120">120</button><button data-radius="125">125</button><button data-radius="130">130</button></div>
    <div id="freevalues" class="marks" hidden><button data-radius="200">200</button><button data-radius="206">206</button><button data-radius="210">210</button><button data-radius="215">215</button><button data-radius="220">220</button></div>
+   <div id="combinedvalues" class="marks" hidden><button data-radius="211">211</button><button data-radius="213">213</button><button data-radius="216">216</button><button data-radius="221">221</button><button data-radius="225">225</button></div>
    <div id="numbers" aria-live="polite">
     <p>Layers required in one thin stack<strong id="required"></strong></p>
     <p>Upper bound for this fit<strong id="maxfit"></strong></p>
@@ -151,6 +162,7 @@
    <h2>Why the middle face matters</h2>
    <p>In the <a id="try" href="#test">gap test</a>, follow five vertices of one zigzag. After three steps, each colored tip almost returns to its starting position. The change in squared distance from the first vertex to the fifth equals twice the dot product of those two return vectors.</p>
    <p>When all three faces keep the same order, one return is at most 1.1 times D. If the middle face reverses the order, the gaps at both orange dots must lie almost parallel to the triangle. Either way, the product changes too little to let two copies separate.</p>
+   <p>In the upper range two outer vertices can move while passing every test on the 22 white dots. Measuring the gaps at 14 of the dots instead still rules out a second copy. <a href="https://github.com/minormobius/agent01/blob/1827cdd4177ad8127d20f9078f3bc796cc925ac5/seven/lab/forever/screw/wide_flaps.md#why-the-previous-linear-test-actually-fails">See the two moving vertices →</a></p>
    <p>The folded view shows templates. Its slider illustrates the uncapped construction. The new exclusion concerns the completed shape and is awaiting independent review.</p>
    <a href="layers.html">Explore the limits on stacking →</a>
   </div>

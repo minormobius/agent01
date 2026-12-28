@@ -806,3 +806,18 @@ import {familyCapacity,flapCapacity} from '../explore/contact-count.js'
  }
  console.log('Four independent flaps, 81 combinations, 24 faces and three core packing bounds pass.')
 }
+import {flapAngle} from '../explore/contact-scene.js'
+{
+ assert.ok(Math.abs(flapAngle(1.875,'original')-flapAngle(.875,'bridge'))<1e-12)
+ assert.ok(Math.abs(flapAngle(1.875,'bridge')-flapAngle(.875,'upper'))<1e-12)
+ assert.equal(flapAngle(1.875,'upper'),Math.PI)
+ for(const mode of ['bridge','upper'])for(let k=0;k<81;k++){
+  const values=[0,1,2,3].map(j=>[.875,1.375,1.875][Math.floor(k/3**j)%3])
+  const {points,faces}=independent(values,mode)
+  unitFaces(points,faces)
+ }
+ assert.equal(stackShare(212,'combined').upper,100)
+ assert.ok(stackShare(213,'combined').upper<49)
+ assert.equal(stackShare(220,'combined').upper,.06378)
+ console.log('Bridge and upper angles, 162 settings, joins, half-turn and combined stack count pass.')
+}

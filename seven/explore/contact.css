@@ -52,3 +52,7 @@
 #flapdata .paper{margin-top:9px}
 #caution{color:var(--mute);font-size:.82rem;line-height:1.52}
 @media(max-width:360px){#counter .modes button{font-size:.74rem}}
+#beta{font-size:.83rem;font-weight:600;color:var(--sea);margin:7px 0 14px}
+#counter .modes{display:grid;grid-template-columns:1fr 1fr}
+#flapdata .modes button,#counter .modes button{font-size:.78rem}
+@media(max-width:360px){#counter .modes button{font-size:.7rem}}

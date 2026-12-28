@@ -121,11 +121,19 @@ export function hingeWindow(side,i,rising){
 // A+, B+, A−, B−. Negative-index occurrences have their own vertices.
 export const tips=[5,11,16,17]
 export const flapColors=[[50,222,190],[255,145,88],[105,186,250],[239,136,197]]
-export function independent(params){
+// Keep the same normalized slider position on each closed interval.
+// For the upper interval the cotangent reaches zero at the half-turn.
+export function flapAngle(value,range){
+ const t=value-.875
+ if(range==='bridge')return 2*Math.atan((30+t)/16)
+ if(range==='upper')return Math.PI-2*Math.atan((1-t)*16/31)
+ return 2*Math.atan(value)
+}
+export function independent(params,range='original'){
  const p=template()
  const h=Math.sqrt(.75)
  for(const [j,v] of [1,9,2,10].entries()){
-  const a=2*Math.atan(params[j]),side=j%2?1:-1
+  const a=flapAngle(params[j],range),side=j%2?1:-1
   p[tips[j]]=add(p[v],[side*h*Math.cos(a),j<2?-.5:.5,h*Math.sin(a)])
   p[[7,12,8,13][j]]=third(p[v],p[j<2?3:4],p[tips[j]],j<2?side:-side)
  }
