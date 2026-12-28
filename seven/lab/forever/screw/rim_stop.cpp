@@ -73,54 +73,79 @@ bool unit(V &v) {
   return true;
 }
 
-// Unit r with b.r=1/2 and v.r=-1/2, where z=b.v lies in [-.488,.5].
-// Include both branches and the repeated root at z=.5.
-bool ray(V b, V v, I z, int sign, V &r) {
-  assert(z.l >= -488 * Q / 1000 && z.r <= Q / 2);
-  I t = (half - z) * inv(one + z);
-  assert(t.r >= 0);
+// Speeds bounded by eps/Q. Modes -5 and -6 allow small projections.
+// Each of the three chosen values gives exact eps^2 and 2.1 eps on the grid.
+L eps;
+L sq() { return eps * eps / Q; }
+L opposite() { return 21 * eps / 10; }
+I band(L t) { return {-t, t}; }
+
+// Unit r with b.r=1/2 and v.r=-1/2+e, |e|<=cap/Q.
+// Keep both signs, including a possible repeated root.
+bool ray(V b, V v, I z, int sign, V &r, L cap) {
+  assert(z.l >= -488 * Q / 1000 && z.r <= Q / 2 + cap);
+  I e = band(cap), scale = inv(one + z);
+  I t = half - z;
+  V center = (b - v) * half;
+  if (cap) {
+    t = t + e - e * e * scale;
+    center = center + (v - b * z) * (e * scale);
+  }
+  t = t * scale;
+  if (t.r < 0)
+    return false;
   I f = {down(max(0LL, t.l)), down(t.r) + 1};
-  r = ((b - v) * half + cross(b, v) * (sign < 0 ? -f : f)) * inv(one - z);
+  r = (center + cross(b, v) * (sign < 0 ? -f : f)) * inv(one - z);
   return unit(r);
 }
 
 // One end of E W E W E, with shared child ray R at the middle E.
 // The second call sees the same middle star in reverse.
-// Only the first call assumes an inactive preceding W (at K).
-bool end_possible(V A, V B, V C, V K, V pa, V pc, V R, I z, bool first) {
+// The first call always bounds the preceding W (at K).
+// Mode -6 bounds both flanking W tips. The second call also
+// allows the opposite-child error at the middle E.
+bool end_possible(V A, V B, V C, V K, V pa, V pc, V R, I z, bool reverse,
+                  bool bounded) {
   V v = K - A, b = B - A, l = C - B;
-  if (first)
-    z.l = max(z.l, -Q / 4);
-  z.r = min(z.r, Q / 2);
+  if (bounded)
+    z.l = max(z.l, -Q / 4 - 2 * eps - 6 * sq());
+  L cap = bounded ? 11 * sq() : opposite();
+  z.r = min(z.r, Q / 2 + cap);
   if (z.l > z.r)
     return false;
+  if (reverse && eps)
+    for (auto &a : R)
+      a = a + band(opposite());
   V y = l + R;
-  if (!unit(y) || dot(y, b).r < Q / 4)
+  if (!unit(y) || dot(y, b).r < Q / 4 - 2 * eps - 4 * sq())
     return false;
   for (int sign : {-1, 1}) {
     V u;
-    if (!ray(b, v, z, sign, u))
+    if (!ray(b, v, z, sign, u, cap))
       continue;
     V x = u - b;
-    if (!unit(x) || !holds(dot(x, y), -half) || dot(x, l).l > -Q / 4)
+    if (!unit(x) || !holds(dot(x, y), -half + band(7 * sq())) ||
+        dot(x, l).l > -Q / 4 + 2 * eps + 4 * sq())
       continue;
     V ub = cross(x, y);
     if (!unit(ub))
       continue;
-    if (dot(ub, cross(l, pc - B)).r < 0 ||
-        dot(ub, cross(pc - B, pa - B)).r < 0 ||
-        dot(ub, cross(pa - B, A - B)).r < 0)
+    if (dot(ub, cross(l, pc - B)).r < -2 * eps ||
+        dot(ub, cross(pc - B, pa - B)).r < -2 * eps ||
+        dot(ub, cross(pa - B, A - B)).r < -2 * eps)
       continue;
-    if (first) {
+    if (bounded) {
       V ua = cross(u, v);
       if (!unit(ua))
         continue;
-      if (dot(ua, cross(b, pa - A)).r < 0 || dot(ua, cross(pa - A, v)).r < 0)
+      if (dot(ua, cross(b, pa - A)).r < -2 * eps ||
+          dot(ua, cross(pa - A, v)).r < -2 * eps)
         continue;
-      // When z<1/2 the sign of ua.b is -sign. The two products
-      // along the same oriented edge cannot be strictly opposite.
+      // The separation below ensures |ua.b| > 2 eps/Q, with
+      // sign -sign. Compare the directions on the common edge.
       I p = dot(ub, b);
-      if (z.r < Q / 2 && ((sign == -1 && p.r < 0) || (sign == 1 && p.l > 0)))
+      if (z.r < Q / 2 - 24 * sq() &&
+          ((sign == -1 && p.r < -2 * eps) || (sign == 1 && p.l > 2 * eps)))
         continue;
     }
     return true;
@@ -128,6 +153,7 @@ bool end_possible(V A, V B, V C, V K, V pa, V pc, V R, I z, bool first) {
   return false;
 }
 
+// Tests -7, -6 and -5 allow nonzero speeds as in five.md.
 // Tests -4 and -3 are the five- and four-tip tests of five.md.
 // -2 and -1 are the original three and four. Nonnegative starts
 // check pairs of directed starts for the original count.
@@ -160,18 +186,19 @@ int test(array<I, 3> input) {
       return 2;
     E[i] = P[i] + e;
   }
-  if (rot == -4) {
+  if (rot <= -4 && rot >= -6) {
     V K = W[0], A = E[0], B = W[2], C = E[2], D = W[1], F = E[1];
     I z = angles[2];
-    z.r = min(z.r, Q / 2);
+    z.r = min(z.r, Q / 2 + opposite());
     if (z.l > z.r)
       return 3;
     for (int sign : {-1, 1}) {
       V r;
-      if (!ray(B - C, D - C, z, sign, r))
+      if (!ray(B - C, D - C, z, sign, r, opposite()))
         continue;
-      if (end_possible(A, B, C, K, P[0], P[2], r, angles[0], true) &&
-          end_possible(F, D, C, K, P[1], P[2], r * val(-Q), angles[1], false))
+      if (end_possible(A, B, C, K, P[0], P[2], r, angles[0], false, true) &&
+          end_possible(F, D, C, K, P[1], P[2], r * val(-Q), angles[1], true,
+                       rot == -6))
         return 0;
     }
     return 4;
@@ -180,6 +207,24 @@ int test(array<I, 3> input) {
     d = W[0] - E[1];
   if (!unit(v) || !unit(b) || !unit(r) || !unit(l) || !unit(d))
     return 3;
+  if (rot == -7) {
+    // W E W between two slow E tips. Allow error t for each of
+    // the three child ray pairs that would be opposite at zero.
+    L t = opposite();
+    if (!holds(dot(v, b), half + band(t)))
+      return 4;
+    V x = b - v;
+    if (!holds(dot(x, r), half + band(2 * t)))
+      return 5;
+    L lower = 0;
+    for (I h : x - r + l) {
+      L dist = max({0LL, h.l, -h.r});
+      if (dist > 3 * t)
+        return 6;
+      lower += dist * dist;
+    }
+    return lower > 9 * t * t ? 7 : 0;
+  }
   if (!holds(dot(v, b), half))
     return 4;
   V x = b - v;
@@ -257,6 +302,8 @@ void sweep(array<I, 3> a, int n) {
   sweep(a, n + 1);
 }
 void run(int start, int step) {
+  eps = start <= -6 ? Q / 40 : start == -5 ? Q / 100 : 0;
+  assert(eps * eps % Q == 0 && (21 * eps) % 10 == 0);
   rot = start;
   delta = step;
   depth = 0;
@@ -279,4 +326,7 @@ int main() {
         run(start, step);
   run(-3, 0);
   run(-4, 0);
+  run(-5, 0);
+  run(-6, 0);
+  run(-7, 0);
 }

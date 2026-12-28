@@ -37,6 +37,8 @@ cycles. There are **at least 16 off-spine sites per nine spine
 sites** in this count, seven E, six W and at least three children.
 The old count allowed just one child. Equivalently the share
 off the spine for the repeated word is at least **16/25 = 64%**.
+In each run a child must move [more than 2.5% as fast as
+one adjacent tip](#3-how-fast-does-a-child-have-to-move).
 We count along both parity paths, or over eighteen spine indices
 to give each path a complete cycle. This does not require the
 motions or the second-ring choices to repeat.
@@ -247,6 +249,110 @@ between inactive E₀ and W₁, with just one child counted. This
 is a test of the counting rules. There is no claim of a 3D
 motion realizing it with only one active child.
 
+## 3. How fast does a child have to move?
+
+In **each of the three runs in the nine-step word**, some
+child moves **more than 1/40 as fast as an adjacent tip in
+the run**. The comparison is with one parent, which could
+itself be moving slowly. Here is the stronger statement.
+For each row assume that each indicated flank moves at most
+δ times as fast as the nearest end tip. Then some child to
+parent speed ratio in the run exceeds δ.
+
+| Active run | Flank condition | δ | Replay mode |
+| --- | --- | ---: | ---: |
+| E W E W E | W on one side | 1/100 | −5 |
+| E W E W E | W on each side | 1/40 | −6 |
+| W E W | E on each side | 1/40 | −7 |
+
+Use the same limiting comparison geometry, with unit directions
+at every tip in the run. These estimates use speed ratios directly.
+For an inactive flank the relevant ratio is zero. No estimate is
+needed on the speed of the spine.
+
+### Rays nearly in the equator
+
+Suppose all the child to parent ratios in the run are at most δ.
+At each tip with unit direction U this bounds the absolute
+products with all indicated rays by δ, by the mean-edge identity.
+For consecutive such rays with signed products s,t, the cosine
+of the step in azimuth about U is
+
+    (1/2 − st)/√((1−s²)(1−t²)).
+
+It differs from 1/2 by at most 1.5δ²/(1−δ²). The angles turn
+in the same direction by one-sidedness. Each step differs
+from π/3 by at most 2δ² in radians by the mean value theorem
+(the sine on the interval exceeds 0.86). Thus after m steps
+for m ≤ 4 the ray product differs from cos(mπ/3) by at most
+(2m+2)δ², allowing δ² each for the radial factor and the
+vertical product. After three steps the sum of the two rays
+has norm at most T = 2.1δ. Indeed its component along U is
+at most 2δ and its planar component at most 7δ² by the
+azimuth error and the two radii in [1−δ²,1].
+
+The oriented cross product of the rays two steps apart, or
+the reverse cross product four steps apart, has strictly
+positive product with U. Its component perpendicular to U
+has norm at most 2δ by expanding the cross product. Hence
+the one-sided face tests against that cross product can
+allow error 2δ. This also means that a product against a
+unit edge with absolute value greater than 2δ has the same
+sign as the corresponding product with U.
+
+### Widening the five-tip test
+
+In (1) write v·u = −1/2+e, still with b·u = 1/2. Allow
+|e| ≤ T, using the opposite-child error at this E. At a
+bounded flank we may instead use |e| ≤ 11δ² by the four
+steps from v to u. The solution becomes
+
+    u = [(b−v)/2 + e(v−zb)/(1+z) + ε (b×v) √J] / (1−z),
+    J = (1/2−z+e−e²/(1+z))/(1+z).
+
+This follows by the same two projections and unit norm.
+In particular J ≥ 0 requires z ≤ 1/2 + upper bound on |e|.
+At the middle E use T for the error in (1), and allow an
+additional componentwise T on the opposite of r for the
+second end. At a W require |x·y+1/2| ≤ 7δ². The first
+and last face tests at W now allow 2δ+4δ² in the bounds
+on x·l and y·b respectively. At a bounded flank the first
+face at A gives z ≥ −1/4−2δ−6δ². All directly evaluated
+normal products use lower bound −2δ.
+
+At either bounded end, if z < 1/2−24δ² then
+
+    |M·b|² = (1+z)(1/2−z+e)−e²
+           ≥ 0.512 · 13δ² − 121δ⁴ > 4δ².
+
+Its sign before squaring is −ε. Thus in this range discard
+when ε N·b > 2δ by the same common-edge argument. The test
+at the second end uses both link orders reversed together.
+All other edge-sign possibilities are kept. Modes −5 and −6
+check these wider boxes.
+
+### Widening the three-tip test
+
+Use the [earlier letters](forced.md#equatorial-rays) for
+K,A,B,C,L of types E,W,E,W,E. As there, v = A−K, b = B−A,
+r = C−B, l = L−C. The shared children X,Y satisfy
+
+    |(X−A) − v| ≤ T,
+    |(Y−B) + (X−B)| ≤ T,
+    |(Y−C) + l| ≤ T.
+
+Each follows from three steps, using the two bounded flanks
+at the outside tips. Hence with x = b−v we have
+|(Y−B)−x| ≤ 2T. Since (X−A)·b = (Y−B)·r = 1/2,
+the following are necessary.
+
+    |v·b−1/2| ≤ T,    |x·r−1/2| ≤ 2T,    |x−r+l| ≤ 3T.
+
+Mode −7 excludes these three inequalities. For the last
+one, sum the squared distances of the three coordinate
+intervals from zero. The three new modes use exact grid
+constants for δ, δ² and T.
+
 ## Replay
 
 Run these commands in this directory with assertions enabled.
@@ -255,8 +361,9 @@ Run these commands in this directory with assertions enabled.
     /tmp/seven-rim
     python3 -BS five.py
 
-The C++ replay includes the seven earlier covers. Its final
-two lines are the new covers. They also pass with undefined
-behavior sanitization. The Python replay uses only the standard
+The C++ replay includes the seven earlier covers, the two
+zero-speed covers above and the three quantitative tests.
+The last three take 272,403, 381,574 and 1,379 splits respectively.
+All also pass with undefined behavior sanitization. The Python replay uses only the standard
 library. It checks the transitions, both cyclic words, the
 actual run starts and the totals.
