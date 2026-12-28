@@ -902,7 +902,7 @@ import {liftedPaths} from '../explore/returns-scene.js'
  console.log('Both lifts leave on opposite sides at all nine path lengths.')
 }
 
-import {rimRun,rearrange,offLineShare} from '../explore/returns-scene.js'
+import {rimRun,nineRun,rearrange,offLineShare} from '../explore/returns-scene.js'
 {
  for(let pick=1;pick<=7;pick++)for(const blocks of [false,true]){
   const {between,lost,target}=rearrange(blocks,pick)
@@ -922,16 +922,22 @@ import {rimRun,rearrange,offLineShare} from '../explore/returns-scene.js'
  assert.equal(Math.floor(offLineShare(.25).share*10000),2843)
  assert.equal(Math.floor(offLineShare(.25).adjacent*10000),4101)
  assert.equal(Math.floor(offLineShare(1).adjacent*10000),2814)
- for(let size=2;size<=6;size++)for(const first of ['W','E'])for(const shift of [0,1]){
-  const {tips,cuts,lo,hi}=rimRun(size,first,shift)
+ for(let size=2;size<=6;size++)for(const first of ['W','E']){
+  const {tips,cuts,lo,hi}=rimRun(size,first)
   assert.equal(tips.length,size)
   assert.equal(tips[0],first)
   for(let j=0;j<size;j++)assert.equal(cuts[j+1]-cuts[j],tips[j]==='W'?2:3)
-  const expected=first==='W'?[0,8,11,11,shift?11:0]:[0,0,11,0,11]
+  const expected=first==='W'?[0,8,11,11,11]:[0,0,11,14,11]
   assert.equal(lo===-1?0:hi-lo+1,expected[size-2])
   assert.equal(lo<0,hi<0)
   assert.ok(hi<=cuts.at(-1))
  }
+ const runs=['E4','E1','W7'].map(nineRun)
+ assert.deepEqual(runs.map(a=>a.join(' ')),[
+  'W2 E4 W4 E6 W6 E8 W8','W8 E1 W1 E3 W3 E5 W5','E7 W7 E0 W0 E2'
+ ])
+ assert.equal(new Set(runs.flatMap(a=>a.slice(1,-1))).size,13)
+ console.log('Nine steps, three forced runs and all ten run settings pass.')
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')
 }
 

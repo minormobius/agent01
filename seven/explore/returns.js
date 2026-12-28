@@ -1,4 +1,4 @@
-import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun} from './returns-scene.js'
+import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun,nineBits,nineRun} from './returns-scene.js'
 
 const el=id=>document.getElementById(id)
 const svg=(parent,name,attrs,text)=>{
@@ -196,17 +196,39 @@ function quiet(){
 el('quiet-pick').oninput=quiet
 quiet()
 
-let firstTip='W',runShift=1
+let firstTip='E',runKey='E4'
+function drawActivity(names){
+ const grid=el('nine-grid')
+ grid.replaceChildren()
+ function cell(text,kind,desc){
+  const box=document.createElement('span')
+  box.textContent=text
+  box.className=kind
+  if(desc)box.setAttribute('aria-label',desc)
+  grid.append(box)
+ }
+ cell('','')
+ for(let i=0;i<9;i++)cell(i,'')
+ const active=names?.slice(1,-1)??[]
+ for(const [row,bits] of Object.entries(nineBits)){
+  cell(row,'axis')
+  Array.from(bits).forEach((bit,i)=>{
+   const key=row+i,hit=active.includes(key)
+   cell(bit,hit?'picked':bit==='1'?'active':'inactive',key+(hit?' selected':bit==='1'?' active':' inactive'))
+  })
+ }
+}
 function showRun(){
  const size=+el('run-size').value
- const {tips,cuts,lo,hi}=rimRun(size,firstTip,runShift)
+ const names=runKey?nineRun(runKey):null
+ drawActivity(names)
+ const {tips,cuts,lo,hi}=rimRun(size,firstTip)
  const s=el('rim-run'),span=cuts.at(-1),gap=386/span
  const x=i=>67+gap*i
  const nodes=[31,...tips.map((_,i)=>(x(cuts[i])+x(cuts[i+1]))/2),489]
  const forced=lo>=0
  selected('first',firstTip)
- selected('shift',String(runShift))
- el('phase-choice').hidden=size!==6||firstTip!=='W'
+ selected('run',runKey)
  el('run-value').textContent=size
  s.replaceChildren()
  function line(x1,y1,x2,y2){
@@ -224,15 +246,28 @@ function showRun(){
  nodes.forEach((cx,i)=>{
   const active=i>0&&i<=size
   svg(s,'circle',{cx,cy:138,r:21,fill:active?'#55e4c1':'#112e40',stroke:active?'#55e4c1':'#b2c8d4','stroke-width':2})
-  label(s,cx,146,active?tips[i-1]:tips[i?size-1:0]==='W'?'E':'W',active?'#102a3b':'#cce0e9',23)
+  const name=names?names[i]:active?tips[i-1]:tips[i?size-1:0]==='W'?'E':'W'
+  label(s,cx,145,name,active?'#102a3b':'#cce0e9',names?20:23)
  })
  label(s,260,27,'SECOND RING', '#cce0e9',18)
- el('run-description').textContent=tips.join(' · ')+'  /  '+(span+1)+' distinct children'
+ el('run-description').textContent=(names?names.slice(1,-1):tips).join(' · ')+'  /  '+(span+1)+' distinct children'
  const title=document.createElement('strong')
+ if(names){
+  title.textContent='More than 2.5% of a parent’s speed. '
+  el('run-result').replaceChildren(title,document.createTextNode('At least one of the '+(hi-lo+1)+' orange candidates must move that fast relative to a green tip it touches.'))
+  return
+ }
  title.textContent=forced?'Motion reaches ring two. ':'Still open. '
  el('run-result').replaceChildren(title,document.createTextNode(forced?'At least one of the '+(hi-lo+1)+' orange candidates must be active. The proof counts one.':'This test leaves room for all the children to be inactive. Whether the motion exists is unknown.'))
 }
-for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{firstTip=b.dataset.first;showRun()}
-for(const b of document.querySelectorAll('[data-shift]'))b.onclick=()=>{runShift=+b.dataset.shift;showRun()}
-el('run-size').oninput=showRun
+for(const b of document.querySelectorAll('[data-run]'))b.onclick=()=>{
+ runKey=b.dataset.run
+ firstTip=runKey[0]
+ el('run-size').value=nineRun(runKey).length-2
+ showRun()
+}
+for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
+ runKey='';firstTip=b.dataset.first;showRun()
+}
+el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
