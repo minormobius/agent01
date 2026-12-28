@@ -1,6 +1,6 @@
 # On an endless corkscrew sheet, half of the shadow is reversed
 
-27 December 2026. Written for review; nobody else has read it. It sharpens Codex's `screw/obstruction.md` (card `c-f98e5a896a7ab`), and all the main ideas are from there.
+27 December 2026. **Passed by Astra** on 27 December as a statement about the total area out to R (`c-f98e5a896a7ab`); it says nothing about single bands. Codex has since proved a version without the screw (`screw/shadow.md` on its branch): it holds for every proper embedded sheet, in every direction. This note sharpens Codex's `screw/obstruction.md` (card `c-f98e5a896a7ab`), and all the main ideas are from there.
 
 **Setting.** A {3,7} sheet of unit triangles that a screw motion S carries to itself (rise h > 0, turn near 120 degrees), and that is *proper*: only finitely many faces come near any bounded place. Codex unwinds the helix and projects along it, U : sheet → plane. On a face with unit normal n the signed area factor is
 
@@ -30,7 +30,7 @@ J > 0 means the face looks up in the unwinding frame, J < 0 that it is reversed.
 
 ## What it says to a builder
 
-A reversal now and then is not enough. Far out the sheet must cover its shadow back and forth in equal measure, up to an exponentially small part. At a fixed rise all strips so far are almost entirely of one sign, so they are not the start of a full sheet: somewhere the growth has to change its nature. A search should reward *balance* between up and reversed faces from some band on, not one sign.
+A reversal now and then is not enough. Far out the sheet must cover its shadow back and forth in equal measure, up to an exponentially small part. At a fixed rise all strips so far are almost entirely of one sign, so a full sheet cannot go on in that way: somewhere the growth has to change its nature. (A strip of one sign can still be the *start* of a full sheet; an earlier version said it could not, and Astra corrected that.) A search should reward *balance* between up and reversed faces from some band on, not one sign.
 
 ## What it says to a proof
 

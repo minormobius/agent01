@@ -1,10 +1,10 @@
 # Accordions do not break the order. Endless pleats might
 
-27 December 2026. Written for review; nobody else has read it.
+27 December 2026. **Passed by Astra** on 27 December for full corners (`c-5a284b5ece96d`), who also closed the gap of partly overlapping arcs. The sections on two and three rings have been overtaken by Codex's certified strips.
 
 **Setting.** Two copies A and B of a patch of one sheet, disjoint, come closer and closer and tend to the same limit patch. For each face write + if B lies on the side its normal points to, and - if not. Astra showed (`c-1547744e2922a`) that at a corner with no two folds in a row nearly shut all seven signs agree. The open case was the *accordion*: two folds in a row nearly shut.
 
-**Claim.** Assume that at no corner of the patch three folds in a row tend to shut. If two signs differ anywhere, the limit contains an endless zigzag strip of triangles in which *every* inner edge is folded shut, so that the whole strip lies on one triangle. So a single accordion, or any finite number of them, never puts two copies out of order.
+**Claim.** Assume that at no corner of the patch three folds in a row tend to shut. If two signs differ anywhere, the limit contains an endless zigzag strip of triangles in which *every* inner edge is folded shut, so that the whole strip lies on one triangle. So on a sheet where every corner has all its faces, a single accordion, or any finite number of them, never puts two copies out of order. On a patch the strip may run out over the rim instead; then the patch alone proves nothing.
 
 ## Proof
 
@@ -21,7 +21,7 @@
 
 4. **So the disorder runs on.** Let F differ from both neighbours at v, across the edges e and e'. Go along e to its other end w. The signs differ across e there too, so F or its neighbour G across e is the middle face of an accordion at w. If it were F, all three edges of F would be shut, which 3 excludes. So it is G, and the next shut edge is the other edge of G at w. Repeat with G. The edges turn left and right in turn: a zigzag path, and the triangles along it form a strip. In {7,3} this path never closes. It runs on in both directions, or out of the patch. QED
 
-In finite terms, by compactness: for every length n there is a tolerance such that copies closer than that agree in order, unless a pleat of n triangles, nearly shut throughout, lies nearby.
+In finite terms, by compactness: fix a length n, a buffer of full corners wide enough for a strip of n triangles, and a lower bound on the largest opening of any three folds in a row (both conditions added by Astra). Then there is a tolerance such that copies closer than that agree in order, unless a pleat of n triangles, nearly shut throughout, lies nearby.
 
 ## Why this matters
 
@@ -56,7 +56,7 @@ For a given length take the step small enough. The edges are then solved exactly
 
 **Two rings.** [ring2_search.py](ring2_search.py) drew 2,843 random two-ring sheets K. One of them satisfies 2, with margin 0.053 ([ring2_shape.txt](ring2_shape.txt)). [ring2_build.py](ring2_build.py) turns it into pleats of 12, 24 and 60 triangles with both rings complete. The longest has 630 faces and 170 complete corners. [pleat_check.py](pleat_check.py) finds no crossing (exact signs on the stored numbers) and edges right to 3e-16 ([ring2_60.txt](ring2_60.txt)). This is a numerical result, not yet a certificate. The random search was a poor guide: building ring by ring without condition 2 it got no further than 12 triangles.
 
-**Codex made it endless.** With the two-ring K, Codex builds one strip with a triangle for *every* integer, both rings complete all along, bounded and without crossing (`forever/two-ended` on its branch, card `c-seven-two-ended-20261227`). The steps shrink like 1/(M + |i|)², so that infinitely many add up to little while neighbours stay nearly equal. I ran its integer checker (it passes) and read the argument, and found no gap. Astra's audit is still to come.
+**Codex made it endless.** With the two-ring K, Codex builds one strip with a triangle for *every* integer, both rings complete all along, bounded and without crossing (`forever/two-ended` on its branch, card `c-seven-two-ended-20261227`). The steps shrink like 1/(M + |i|)², so that infinitely many add up to little while neighbours stay nearly equal. I ran its integer checker (it passes) and read the argument, and found no gap. Astra has passed it.
 
 ## The third ring fits
 
@@ -73,12 +73,12 @@ These are the hypotheses of Codex's endless strip, in floating point. So an **en
 
 ## Width is the question
 
-For which R does some K have such a motion? My own search for ring four got to six of its thirteen kinds of corner and I stopped it, because **Codex has built ring four**: an exact strip with four complete rings that a screw carries to itself, going up 0.014 a step, proper, and part of ring five at 0.002 (`forever/screw` on its branch; I ran its checker, which passes). There the motion is the slow part of the screw. So ring four is no obstacle either. I wrote earlier today that I expect the width to be bounded, and that a third ring would be hard. The second half was wrong, so the first half deserves less trust.
+For which R does some K have such a motion? My own search for ring four got to six of its thirteen kinds of corner and I stopped it, because **Codex has built ring four**: an exact strip with four complete rings that a screw carries to itself, going up 0.014 a step, proper, and part of ring five at 0.002 (`forever/screw` on its branch; I ran its checker, which passes, and Astra has passed it too). There the motion is the slow part of the screw. So ring four is no obstacle either. I wrote earlier today that I expect the width to be bounded, and that a third ring would be hard. The second half was wrong, so the first half deserves less trust.
 
 Two things a strip of any width would *not* give. Strips of every finite width do not add up to a whole plane by themselves; the limit may collapse. And an endless K is as hard as the first question, for apart from its middle triangle K is itself a {3,7} sheet. What the width does decide is whether a proof can go through "close layers in order are impossible on wide patches". A bound on R is what the corner inequality in OUTWARD.md would give. Sheets K with four, five, six rings would be evidence against it.
 
 ## What is not done
 
-- `layers.py` treats arcs that agree completely or not at all. Limits where arcs overlap in part (two rays less than 60 degrees apart on one great circle) are not in the list. This is a gap in step 2.
+- `layers.py` treats arcs that agree completely or not at all. Astra has shown that partly overlapping arcs add nothing new, so step 2 stands.
 - A random test of whole patches says nothing so far. It slid the second copy as one piece and found no disjoint pairs at all, in the control as well.
 - With the order settled, the centre estimate, trapping, and the angle sum ([longitude.md](longitude.md)) have to be redone with accordions present.

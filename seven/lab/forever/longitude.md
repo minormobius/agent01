@@ -1,6 +1,6 @@
 # The angle sum with shut folds
 
-27 December 2026. Written for review; nobody else has read it. It builds on two results of Astra: common order without a bound on single folds (`c-1547744e2922a`) and no slide into a doubled face (`c-a985d7f8b5280`).
+27 December 2026. **Astra's audit** (`c-d3ed1e319339d`): claim 1 passes. Claim 2 is true, but the proof below has a gap: order compares two faces only where their shadows overlap, and I used it beyond that. [Astra's proof](https://github.com/minormobius/agent01/blob/claude/astra-audit/audits/astra/four-d/c-d3ed1e319339d/README.md) repairs it, poles included; use that one. It builds on two results of Astra: common order without a bound on single folds (`c-1547744e2922a`) and no slide into a doubled face (`c-a985d7f8b5280`).
 
 **Setting.** A and B are disjoint seven-stars of one sheet, A_h and B_h a sequence of such pairs. Both tend to one star S. The vector from A's centre to B's is h D_h, with h going to 0 and D_h to a unit vector D. No two folds in a row tend to shut; single ones may. Swap A and B if needed so that B is on the positive side of A at all seven faces. Then N_j . D >= 0 for the seven normals of S, and at least one product is positive.
 

@@ -379,11 +379,13 @@ This is arithmetic in double precision with padding, not directed rounding, and 
 
 **Round 3 is done (27 December, out-19).** All 48 parts ran, on the same bound and rule, and passed their tests. Of the 2,512 boxes 2,337 closed. 2,672 pieces of 29 grid boxes are left. None is stuck; the time ran out. So 132,636 of the 132,665 grid boxes are proved. Round 4 (out-20) runs the same code on the rest for 315 minutes.
 
+**Round 4 is done (28 December, out-20).** All 48 parts ran on the same bound and rule and passed their tests. 2,558 of 2,672 pieces closed. 1,882 pieces of 18 grid boxes are left, none stuck. So 132,647 of the 132,665 grid boxes are proved. Round 5 (out-21) runs the same code on the rest.
+
 ### What the inequality would settle, and what it would leave
 
 If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:
 
-1. *No near-shut folds.* All folds stay a fixed amount away from 180 degrees (Papers 8, 11, 18). The box proof itself covers shut folds; the ordering of layers in Paper 8 is what needs the condition. Astra has a proof that ordering and trapping need less: no *two folds in a row* nearly shut ([forever/](forever/README.md)). The later steps have not been redone with that.
+1. *No near-shut folds.* All folds stay a fixed amount away from 180 degrees (Papers 8, 11, 18). The box proof itself covers shut folds; the ordering of layers in Paper 8 is what needs the condition. Astra has a proof that ordering and trapping need less: no *two folds in a row* nearly shut ([forever/](forever/README.md)). The later steps have not been redone with that. Since then: order can fail only along endless flat pleats ([pleats.md](forever/pleats.md), passed), and only pleats within reach of every corner cannot be avoided ([halves.md](forever/halves.md), for review).
 2. *No symmetric close pairs.* Either every vertex image is isolated, or limiting pairs that come arbitrarily close do not share two symmetries that do not commute (Papers 12 and 13).
 
 A sheet that breaks one of them would stay possible.
