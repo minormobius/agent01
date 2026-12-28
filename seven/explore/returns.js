@@ -161,6 +161,10 @@ function share(){
  el('one-corner').textContent='≥ '+percentMinimum(oneCorner)
  el('isolated').textContent='≥ '+percentMinimum(floor)
  el('share-report').textContent='At least '+percentMinimum(floor)+' of the total weight lies off the zigzag in this limit.'
+ el('weight-scope').textContent=(s===1?
+  'For the full lists this bound needs no extra growth assumption. At exponent 1, the capped sum is finite at every fixed scale.':
+  'Conditional on the capped sum being finite at each fixed scale for the full lists. This is open at exponent '+s.toFixed(2)+'.')+
+  ' Teal shows the minimum as the cap scale goes to zero, then the spatial discount rate goes to zero.'
  document.querySelector('.sharebar i').style.width=100*floor+'%'
 }
 for(const b of document.querySelectorAll('[data-power]'))b.onclick=()=>{el('power').value=b.dataset.power;share()}

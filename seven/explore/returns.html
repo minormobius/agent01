@@ -141,7 +141,14 @@
    </div>
    <div class="sharebar"><i></i></div>
    <div id="share-report" class="strip" aria-live="polite"></div>
-   <div class="fine">Teal shows the guaranteed minimum. This assumes total gap weight grows without bound at each fixed spatial discount rate, then the rate goes to zero. Whether that growth must happen is open.</div>
+   <div class="fine" id="weight-scope" aria-live="polite"></div>
+   <details class="count-proof">
+    <summary>Why are there enough gaps?</summary>
+    <p>Suppose each list of layers leaves only finitely many gaps. Then its closure consists of points and intervals. Inside those intervals, the two faces of a closing fold move in opposite height orders. They can coincide only at isolated positions locally.</p>
+    <p>That lets us add the face inequality from Paper 7 along the intervals. The positive total would exceed what the edges allow, so these intervals have zero length.</p>
+    <p>Either one list already has infinitely many gaps, or every list is finite. In the latter case the sheet grows exponentially while the number of lists in reach grows only cubically. Both cases force arbitrarily many gaps in a unit ball.</p>
+    <a href="https://github.com/minormobius/agent01/blob/a3728ca57fd10987e6db5dd9f321c5c9fe2c5097/seven/lab/forever/screw/intervals.md">Read the gap count proof →</a>
+   </details>
    <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/outer.md">Two steps</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/spokes.md">One corner</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/isolated.md">Isolation proof →</a></div>
   </div>
  </section>
