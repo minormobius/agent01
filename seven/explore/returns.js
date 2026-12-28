@@ -1,5 +1,5 @@
 import {doubleTurn} from './returns-four.js'
-import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from './returns-wheel.js'
+import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from './returns-spans.js'
 import {candidates,comparePlacements} from './returns-pairs.js'
 import {joined,unjoined} from './returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
