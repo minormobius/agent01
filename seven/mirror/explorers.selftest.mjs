@@ -1,3 +1,4 @@
+import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
 import {minimumFans} from '../explore/returns-fans.js'
 // Run on the Seven source or the release branch. Pure Node, no browser or network.
 import assert from 'node:assert/strict'
@@ -958,6 +959,25 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
  }
  assert.deepEqual(minimumFans[3].flatMap(r=>r.sites),[8,9,10])
  assert.deepEqual(minimumFans[9].flatMap(r=>r.sites),[13,14,15,18,19,20,28,29,30,33,34,35,45,46,47,48])
+ assert.deepEqual(outerExample.map(r=>r.ids.length),[10,8,1,1,1,1,1])
+ const count=outerExample.reduce((n,r)=>n+r.ids.length,0)
+ assert.equal((13+count)/(22+count),4/5)
+ for(const [j,row] of outerExample.entries()){
+  assert.equal(row.ring,j+2)
+  assert.equal(row.ids.length,row.x.length)
+  if(j)assert.ok(row.parents.flat().every(p=>outerExample[j-1].ids.includes(p)))
+ }
+ const survivors=testedRuns[9].flatMap(r=>r.sites)
+ assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
+ assert.deepEqual(additions,[16,17,31,32])
+ assert.equal((13+survivors.length)/(22+survivors.length),11/14)
+ for(const {sites:[a,b],quiet:[x,y]} of clashes){
+  assert.equal((b-a)%15,0)
+  assert.ok(rejected.includes(a)&&rejected.includes(b)&&!rejected.includes(x)&&!rejected.includes(y))
+  assert.equal(x-a,b-y)
+  assert.equal(Math.abs(x-a),1)
+  assert.ok(survivors.includes(x))
+ }
  console.log('Two period counts and 1,028 choices of separated centers pass.')
  console.log('Nine steps, three forced runs and all ten run settings pass.')
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')

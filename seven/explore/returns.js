@@ -1,4 +1,4 @@
-import {minimumFans} from './returns-fans.js'
+import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
 import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun,nineBits,nineRun,groups,spread} from './returns-scene.js'
 
 const el=id=>document.getElementById(id)
@@ -274,18 +274,57 @@ for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
 el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
 
-let period=9,focusGroup=0,minimum=true
+let period=9,focusGroup=0,method='outer'
+function optionsForPeriod(){
+ return method==='clash'?clashes:method==='minimum'?testedRuns[period]:groups[period]
+}
 const choices={3:[0],9:[0,7,3,0]}
 const picker=el('spread-pick')
+function showOuter(wheel){
+ const chosen=+el('outer-pick').value
+ const y=j=>51+j*40
+ const edge=(x1,y1,x2,y2)=>svg(wheel,'line',{x1,y1,x2,y2,stroke:'#85adba','stroke-width':2})
+ svg(wheel,'rect',{x:8,y:y(chosen-2)-17,width:384,height:34,rx:8,fill:'#234858'})
+ label(wheel,31,23,'RING','#b9d4e1',14)
+ label(wheel,361,23,'SITES','#b9d4e1',14)
+ svg(wheel,'line',{x1:265,y1:y(6),x2:265,y2:336,stroke:'#ffb87a','stroke-width':3,'stroke-dasharray':'4 5'})
+ label(wheel,139,327,'Open beyond ring 8','#ffcf9f',17)
+ for(const [j,row] of outerExample.entries()){
+  if(j)row.parents.forEach((parents,k)=>{
+   const prev=outerExample[j-1]
+   for(const p of parents)edge(prev.x[prev.ids.indexOf(p)],y(j-1),row.x[k],y(j))
+  })
+  row.ids.forEach((id,k)=>{
+   if(k&&id===row.ids[k-1]+1)edge(row.x[k-1],y(j),row.x[k],y(j))
+  })
+ }
+ for(const [j,row] of outerExample.entries()){
+  const color=row.ring===chosen?'#ffb87a':'#55e4c1'
+  label(wheel,31,y(j)+6,row.ring,color,20)
+  label(wheel,361,y(j)+6,row.ids.length,color,20)
+  row.x.forEach(cx=>svg(wheel,'circle',{cx,cy:y(j),r:8,fill:color,stroke:'#112e40','stroke-width':2}))
+ }
+ label(wheel,124,186,'4 / 5','#fff',39)
+ label(wheel,124,213,'OFF THE SPINE','#b9d4e1',15)
+ const {ids}=outerExample[chosen-2]
+ el('outer-index').textContent=chosen
+ el('spread-note').textContent='One possible count with the outer boundary free. Slide to inspect the sites in each ring.'
+ const title=document.createElement('strong')
+ title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
+ const note=chosen<4?'Only the local counting rules have been checked here.':chosen===8?'This site needs another active neighbor outside the test.':'Only one site in this ring keeps the chain going.'
+ el('spread-result').replaceChildren(title,document.createTextNode(note))
+}
 function renderSpread(){
- const rows=(minimum?minimumFans:groups)[period],row=rows[focusGroup]
+ const rows=optionsForPeriod(),row=rows[focusGroup]
  selected('period',String(period))
  selected('group',String(focusGroup))
- selected('count',minimum?'minimum':'spacing')
- el('spacing-slider').hidden=minimum
+ selected('count',method)
+ el('spacing-slider').hidden=method!=='spacing'
  const {centers,length,gaps,tips,extra,off,total}=spread(period,choices[period])
  const wheel=el('spread-ring')
  wheel.replaceChildren()
+ el('outer-slider').hidden=method!=='outer'
+ if(method==='outer'){showOuter(wheel);return}
  function place(i,r){
   const a=2*Math.PI*i/length
   return [200+Math.sin(a)*r,170-Math.cos(a)*r]
@@ -296,22 +335,47 @@ function renderSpread(){
  }
  svg(wheel,'circle',{cx:200,cy:170,r:131,fill:'none',stroke:'#4a687a','stroke-width':2})
  for(let i=0;i<length;i++)dot(i,131,period===3?6:4,'#112e40','#7995a6')
- if(minimum){
+ if(method==='clash'){
+  for(const i of rejected)dot(i,131,6,'#55e4c1','#55e4c1')
+  const [start,end]=row.sites
+  const [x,y]=place(start,111),[u,v]=place(end,111)
+  svg(wheel,'path',{d:'M'+x+','+y+' A111 111 0 0 '+(end-start<length/2?1:0)+' '+u+','+v,stroke:'#ff9286','stroke-width':4,'stroke-dasharray':'5 6',fill:'none'})
+  for(const i of row.quiet)dot(i,131,7,'#112e40','#ffb87a')
+  for(const i of row.sites){
+   dot(i,131,8,'#ff9286','#ff9286')
+   const [cx,cy]=place(i,154)
+   label(wheel,cx,cy+6,i,'#ffb2a8',19)
+  }
+  label(wheel,200,134,'RULED OUT','#ffb2a8',17)
+  label(wheel,200,180,'16 sites','#fff',36)
+  label(wheel,200,209,'on ring two','#b9d4e1',17)
+  el('spread-note').textContent='Red dots visit the same 3D position. The orange circles mark inactive neighbors.'
+  const title=document.createElement('strong')
+  title.textContent='Sites '+start+' and '+end+' share a motion axis. '
+  el('spread-result').replaceChildren(title,document.createTextNode('Together, the quiet child rays and neighbors '+row.quiet.join(' and ')+' force five consecutive quiet directions. This violates the local edge test.'))
+  return
+ }
+ if(method==='minimum'){
   const count=rows.reduce((n,r)=>n+r.sites.length,0)
   rows.forEach(({sites},j)=>{
    const color=j===focusGroup?'#ffb87a':'#55e4c1'
    const [x,y]=place(sites[0]-.22,113),[u,v]=place(sites.at(-1)+.22,113)
    svg(wheel,'path',{d:'M'+x+','+y+' A113 113 0 0 1 '+u+','+v,stroke:color,'stroke-width':7,'stroke-linecap':'round',fill:'none'})
-   for(const i of sites)dot(i,131,period===3?9:6.5,color,color)
+   for(const i of sites)dot(i,131,period===3?9:6.5,color,period===9&&additions.includes(i)?'#fff':color)
   })
-  label(wheel,200,128,'OFF THE SPINE','#b9d4e1',16)
-  label(wheel,200,183,(tips+count)+' / '+(period+tips+count),'#fff',45)
-  label(wheel,200,214,count+' on ring two','#55e4c1',18)
-  el('spread-note').textContent=length+' positions on ring two. '+(period===3?'All three children of W2 are needed at the minimum.':'Choose a parent to highlight its children in orange.')
+  label(wheel,200,128,period===3?'OFF THE SPINE':'RULED OUT',period===3?'#b9d4e1':'#ffb2a8',16)
+  label(wheel,200,180,period===3?'7 / 10':'20 sites','#fff',period===3?45:36)
+  label(wheel,200,211,period===3?count+' on ring two':'on ring two','#55e4c1',18)
+  el('spread-note').textContent=length+' positions on ring two. '+(period===3?'All three children of W2 are needed at the minimum.':'Orange shows the selected run. White outlines mark the four new sites.')
   const title=document.createElement('strong')
-  title.textContent=row.name+' needs sites '+row.sites.join(', ')+'. '
-  const more=row.name==='E0'?'These wrap to 0–3 in the next repeat. ':''
-  el('spread-result').replaceChildren(title,document.createTextNode(more+'Any other placement requires more active sites within the first six rings. This is a necessary condition for motion.'))
+  if(period===3){
+   title.textContent='W2 needs sites 8, 9 and 10. '
+   el('spread-result').replaceChildren(title,document.createTextNode('Any other placement requires more active sites within the first six rings. Motion remains open.'))
+  }else{
+   title.textContent=row.sites.length+' sites from '+row.sites[0]+' to '+row.sites.at(-1)+'. '
+   const reason=focusGroup===2?'These wrap to positions 0–3 of the next repeat.':'The new sites '+row.sites.filter(i=>additions.includes(i)).join(' and ')+' connect two groups of three.'
+   el('spread-result').replaceChildren(title,document.createTextNode(reason+' The right-angle test rules out this placement.'))
+  }
   return
  }
  for(const i of row.positions)dot(i,151,4,'#ffb87a','#ffb87a')
@@ -334,10 +398,14 @@ function renderSpread(){
 }
 function choosePeriod(n){
  period=n
- const rows=(minimum?minimumFans:groups)[n]
- focusGroup=minimum?0:rows.length-1
+ if(n===3&&method!=='spacing')method='minimum'
+ document.querySelector('[data-count="outer"]').hidden=n===3
+ document.querySelector('[data-count="minimum"]').textContent=n===3?'Minimum':'20 fails'
+ document.querySelector('[data-count="clash"]').hidden=n===3
+ const rows=optionsForPeriod()
+ focusGroup=method==='spacing'?rows.length-1:0
  const picks=el('group-picks')
- picks.hidden=n===3
+ picks.hidden=n===3||method==='outer'
  picks.replaceChildren()
  rows.forEach(({name},j)=>{
   const button=document.createElement('button')
@@ -349,9 +417,13 @@ function choosePeriod(n){
  renderSpread()
 }
 for(const b of document.querySelectorAll('[data-count]'))b.onclick=()=>{
- minimum=b.dataset.count==='minimum'
+ method=b.dataset.count
  choosePeriod(period)
 }
+el('outer-pick').oninput=renderSpread
 picker.oninput=()=>{choices[period][focusGroup]=+picker.value;renderSpread()}
-for(const b of document.querySelectorAll('[data-period]'))b.onclick=()=>choosePeriod(+b.dataset.period)
+for(const b of document.querySelectorAll('[data-period]'))b.onclick=()=>{
+ if(period===3&&b.dataset.period==='9'&&method==='minimum')method='outer'
+ choosePeriod(+b.dataset.period)
+}
 choosePeriod(period)
