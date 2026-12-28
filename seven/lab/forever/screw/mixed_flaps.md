@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Shifted center and a three-copy bound](strict_gap.md) ·
 [30-vertex core](free_flaps.md) · [High-angle obstruction](wide_flaps.md) ·
 [Checker](mixed_flaps.py) · [Weights](mixed_flaps.json) ·
 [Move the four flaps](https://proofs.mino.mobi/seven/explore/contact#mixed)

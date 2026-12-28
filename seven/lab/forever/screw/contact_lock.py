@@ -7,7 +7,7 @@ from check import Q, add, cross, dot, here, rat, scale, sub
 from contact import MIRROR, normal, origin, positions
 
 
-def rows(Y):
+def rows(Y, *, separate_outer_tips=False):
     # Each actual vertex gets its own three coordinates.
     labels = {}
     sides = []
@@ -38,7 +38,9 @@ def rows(Y):
 
         v = {i: key("V", i, (0, 2, 1)[i % 3]) for i in (-4, -2, 0, 2, 4)}
         w = {
-            i: key("W", i, (3, 4, 5)[i % 3])
+            i: vertex(f"{side}W{i}", 16 if side == "A" else 17)
+            if separate_outer_tips and i == -4
+            else key("W", i, (3, 4, 5)[i % 3])
             if i not in (-2, 0)
             else vertex(f"W{i}", (3, 4)[int(i == -2)])
             for i in (-4, -2, 0, 2)
