@@ -3,6 +3,18 @@ import {point,length as L} from './ribbon.js'
 
 // The same door opens onto either orientation of the boulevard.
 export const threshold=3861
+// Check the entire footstep across the carpet. At a low frame rate a
+// sprint can clear the width of the trigger between successive draws.
+export function crossedDoor(s0,x0,s1,x1){
+ let first=0,last=1
+ for(const [start,end,min,max] of [[s0,s1,threshold-3.4,threshold+3.4],[x0,x1,21.9,28]]){
+  const d=end-start
+  if(!d){if(start<min||start>max)return false;continue}
+  const a=(min-start)/d,b=(max-start)/d
+  first=Math.max(first,Math.min(a,b));last=Math.min(last,Math.max(a,b))
+ }
+ return first<=last
+}
 export function entrance(scene,quad,rod,dot){
  const sign=document.createElement('canvas')
  sign.width=1024;sign.height=512

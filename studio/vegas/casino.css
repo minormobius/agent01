@@ -88,3 +88,8 @@ dialog button{margin-top:10px}
 }
 
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+
+#club{position:absolute;right:calc(var(--pad) + 52px);bottom:var(--bottom);color:#ffbed0;border-color:#f48aad7a;background:#310f23ed;gap:7px}
+#club span{color:var(--gold);font-size:18px}
+@media(max-width:860px){#club{right:var(--pad);bottom:calc(var(--bottom) + 52px);font-size:13px;padding:0 13px}}
+@media(max-width:450px) and (min-height:521px){#club{right:calc(var(--pad) + 50px);bottom:var(--bottom)}}

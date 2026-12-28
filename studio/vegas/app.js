@@ -5,7 +5,7 @@ import {capture,bindStick,releasePointers,inputGuard} from './input.js'
 import {streetMap} from './streets.js'
 import {fly} from './fly.js'
 import {driving} from './drive.js'
-import {threshold} from './hotel.js'
+import {threshold,crossedDoor} from './hotel.js'
 import {Vector3,Raycaster} from './three.js'
 import {init} from './renderer.js'
 import {point,length as L,wrap} from './ribbon.js'
@@ -81,6 +81,15 @@ function overlook(id,base){
  selected='';parked=null;mode(true)
 }
 function setupDestinations(){
+ const cabaret=document.createElement('button')
+ cabaret.dataset.place='club'
+ cabaret.innerHTML='<span>✦</span>Knot Room<small>Flamingo cabaret</small>'+icon('right')
+ cabaret.onclick=()=>{
+  $('list').close()
+  location.href='club.html'+(state.s>=L?'?lap=2':'')
+ }
+ $('destinations').append(cabaret)
+
  for(const [id,title,sub] of [['hotels','Hotel run','Wingsuit'],['wrap','Rim run','Wingsuit'],['encore','Encore rooftop','Freefall'],['rim','Outer rim','Jump']]){
   const b=document.createElement('button')
   b.innerHTML=icon(sub==='Wingsuit'?'wingsuit':'chute')+title+'<small>'+sub+'</small>'+icon('right')
@@ -469,7 +478,7 @@ function update(dt){
  if(state.street){
   const rate=pressed('ShiftLeft','ShiftRight')?26:2.25
   const ds=forward*rate+stick[1]*12,dx=right*rate+stick[0]*8
-  const a=state.yaw
+  const a=state.yaw,s0=wrap(state.s),x0=state.x
   if(ds||dx)state.run=0
   if(state.run){
    runUp(state,view,dt)
@@ -480,7 +489,7 @@ function update(dt){
    state.s=wrap(state.s,2*L)
   }
   if(state.glide){play(false);syncGlide();return}
-  if(!state.roof&&!playing&&(ds||dx)&&state.x>=21.9&&state.x<28&&state.eye<4&&Math.abs(wrap(state.s)-threshold)<3.4)enterHotel()
+  if(!state.roof&&!playing&&(ds||dx)&&state.eye<4&&Math.abs(s0-threshold)<20&&crossedDoor(s0,x0,wrap(state.s),state.x))enterHotel()
  }else if(!pointers.size){
   state.az+=dt*(spin+right+(playing?.125:0))
   state.el=clamp(state.el+dt*forward,-1.56,1.56)

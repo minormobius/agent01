@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+ <meta name="theme-color" content="#0d050e">
+ <title>Knot Room · Flamingo · Vegas Möbius Strip</title>
+ <meta name="description" content="A robot cabaret inside the Vegas Möbius Strip. Spin a living cinquefoil, follow a dancer over a contorting torus and walk beneath a Möbius stage.">
+ <link rel="icon" href="assets/mark.svg">
+ <link rel="stylesheet" href="club.css">
+</head>
+<body>
+ <canvas id="stage" tabindex="0" aria-label="The moving Knot Room stage. Drag to look around."></canvas>
+ <header>
+  <a href="casino.html?club" id="exit" class="glass" aria-label="Return to the casino"><svg viewBox="0 0 24 24"><path d="M20 12H4l7-7M4 12l7 7"/></svg><span>Casino</span></a>
+  <h1><img src="assets/knot-room.svg" alt="Knot Room"><small>Flamingo &nbsp;·&nbsp; Las Vegas</small></h1>
+  <div>
+   <button id="info" class="glass" aria-label="About the show"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 10h1v6m-1 0h2M12 7v.1"/></svg></button>
+   <button id="hide" class="glass" title="Hide controls (H)" aria-label="Hide controls"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></svg></button>
+  </div>
+ </header>
+ <div id="stick" hidden aria-label="Walk around the perimeter"><span></span></div>
+ <audio id="band" preload="none" src="assets/cabaret.mp3" loop></audio>
+ <footer>
+  <div id="deck">
+   <nav id="acts" aria-label="Choose the stage"></nav>
+   <nav id="views" aria-label="Camera">
+    <button id="orbit" title="Drag to orbit the whole stage"><svg viewBox="0 0 24 24"><path d="M20 5C13-1-4 14 3 19c6 4 22-8 18-13L20 5"/><circle cx="12" cy="12" r="3"/><circle cx="5.5" cy="10.4" r="1.6" fill="currentColor"/></svg>Orbit</button>
+    <button id="follow" title="Track the performer"><svg viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="10" r="3"/><path d="M7 17a5 5 0 0 1 10 0"/></svg>Follow</button>
+    <button id="walk" title="Walk with WASD or the stick"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M4 13l2-4 6-2-2 8-5 6m5-7 5 2 2 5M12 7l4 5h4"/></svg>Walk</button>
+   </nav>
+  </div>
+  <div id="timebar">
+   <button id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+   <input id="time" type="range" min="0" max="1000" value="0" aria-label="Show position">
+   <output id="clock"></output>
+   <button id="music" aria-label="Cabaret music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4Z"/><path id="waves" d="M16 9q3 3 0 6m3-9q5 6 0 12"/><path id="mute" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+   <button id="rate" title="Change speed">1×</button>
+  </div>
+ </footer>
+ <dialog id="program" class="glass">
+  <button id="close" aria-label="Close">×</button>
+  <small>The Flamingo presents</small>
+  <h2>Miss Calculated</h2>
+  <p>Our mechanical headliner has one hand bolted to a golden pole. Tonight the pole has other plans.</p>
+  <h3>I &nbsp; Cinquefoil</h3>
+  <p>Two turns around the ring, five through its hole. Trace the continuous brass rail through all five crossings of the 5₁ knot.</p>
+  <h3>II &nbsp; Torus</h3>
+  <p>A closed doughnut swells and buckles under a travelling wave. Its one hole stays open throughout.</p>
+  <h3>III &nbsp; Möbius</h3>
+  <p>The catwalk has a half-twist. Halfway through the act she’s back at the same section, on the underside. It takes another lap to come home.</p>
+  <p class="keys">Drag to look around. Pinch or scroll to zoom. Walk with the stick or WASD. Choose an act with 1–3, pause with Space and hide the controls with H. Tap the stage to bring them back. Switch on the speaker for the house band.</p>
+  <a id="strip" href="./?place=flamingo">Return to the Strip →</a>
+ </dialog>
+ <div id="error" hidden>The Knot Room requires WebGL 2. <a href="casino.html">Back to the casino</a></div>
+ <script type="module" src="club.js"></script>
+</body>
+</html>

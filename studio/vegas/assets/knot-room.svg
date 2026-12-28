@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 103" fill="none">
+ <defs>
+  <g id="name" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M32 54C6 42 44 7 61 18C76 26 44 80 36 88C53 52 91 18 101 22Q111 26 94 34M48 64Q85 33 69 71Q58 102 88 66L96 47L83 79C100 55 111 39 114 47C117 54 92 94 123 62M143 48C130 42 111 82 128 79C144 75 151 42 142 47C129 57 143 72 161 52M178 20C166 36 143 99 173 64M149 43Q167 39 191 40"/>
+   <path d="M199 43C176 30 227 4 247 21C262 34 223 59 207 56C232 52 227 67 223 75C216 96 203 92 198 86M227 18L193 82M256 45C244 38 221 79 241 77C256 75 264 37 254 45C243 55 255 65 270 50M286 46C274 35 251 79 270 77C285 75 294 38 284 45C273 56 290 67 304 44L291 75C326 26 327 37 313 73C340 34 349 33 338 59Q322 96 361 50"/>
+   <path d="M100 91Q164 76 192 81M233 92Q290 79 356 81" stroke-width="2.6"/>
+  </g>
+  <filter id="glow" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="4.8"/></filter>
+  <path id="star" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12" fill="#ffce78"/>
+ </defs>
+ <g transform="rotate(-3 195 53)">
+  <use href="#name" stroke="#ff0057" stroke-width="12" filter="url(#glow)"/>
+  <use href="#name" stroke="#ff356c" stroke-width="6"/>
+  <use href="#name" stroke="#ffe1df" stroke-width="3.35"/>
+ </g>
+ <use href="#star" x="19" y="80"/><use href="#star" x="131" y="31"/><use href="#star" x="357" y="19"/>
+ <use href="#star" transform="translate(371 31) scale(.6)"/>
+</svg>

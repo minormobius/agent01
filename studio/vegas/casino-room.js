@@ -273,13 +273,29 @@ export function makeRoom(canvas){
    }
   }
  }
- // Back bar with illuminated bottles and carved gold fascia.
- solids.push([0,-14.37,6.85,1.82])
- box(0,.54,-14.15,12.4,1.08,1.2,oak)
- for(let i=-29;i<=29;i++)box(i*.205,.56,-13.54,.036,.93,.055,gold)
- box(0,1.092,-14.15,12.61,.091,1.47,ebony)
- box(0,1.028,-13.47,12.61,.034,.16,0xffcb6a,true)
- for(let i=-4;i<=4;i++)stool(i*1.27,-12.94,0)
+ // The club entrance splits the back bar. Keep the centre aisle clear
+ // all the way from the lobby, including the two rows of gaming tables.
+ for(const d of [-1,1]){
+  solids.push([d*4.27,-14.94,2.58,2.39])
+  box(d*4.15,.54,-14.15,4.1,1.08,1.2,oak)
+  for(let i=11;i<=29;i++)box(d*i*.205,.56,-13.54,.036,.93,.055,gold)
+  box(d*4.15,1.092,-14.15,4.34,.091,1.47,ebony)
+  box(d*4.15,1.028,-13.47,4.34,.034,.16,0xffcb6a,true)
+  for(let i=2;i<=4;i++)stool(d*i*1.27,-12.94,0)
+  box(d*1.88,1.7,-14.91,.3,3.4,1.26,ebony)
+  for(let k=0;k<13;k++)cyl(d*(.12+.132*k),1.74,-14.73,.115,3.49,.105,k%2?0x981144:0x5c0b2b)
+  for(let k=1;k<=14;k++)ball(d*1.86,.22*k,-14.25,.055,.055,.055,cream,true)
+  box(d*1.73,.03,-12.73,.04,.05,3.54,gold,true)
+ }
+ box(0,.021,-12.72,3.42,.018,3.64,0x920937)
+ box(0,1.73,-14.88,3.6,3.5,.05,ebony)
+ const marquee=panel(poster('Knot Room','R O B O T   C A B A R E T'),0,3.85,-14.24,5.22,1.53)
+ const door=new T.Mesh(new T.BoxGeometry(3.51,3.12,.1),new T.MeshBasicMaterial())
+ door.position.set(0,1.56,-14.51);door.updateMatrixWorld()
+ for(const m of [door,marquee]){
+  m.userData.table={game:'club'}
+  hits.push(m)
+ }
  for(let y of [1.01,1.63,2.25]){
   box(0,y,-17.42,13,.048,.594,gold,true)
   for(let k=-22;k<=22;k++){
@@ -288,7 +304,6 @@ export function makeRoom(canvas){
    disk(k*.279,y+h,-17.22,.029,.24,cream)
   }
  }
- panel(poster('Flamingo','L A S   V E G A S   •   L O U N G E'),0,3.8,-17.39,6.7,1.95)
  panel(poster('The Strip','E X I T   T O   B O U L E V A R D'),0,3.83,17.37,5,1.41,pi)
  for(const a of [-1,1]){
   box(a*.83,1.46,17.55,1.6,2.92,.2,0x192d3b)

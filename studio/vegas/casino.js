@@ -8,6 +8,12 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:2})
 const params=new URLSearchParams(location.search)
 function exit(){location.href='./?place=flamingo'+(params.get('lap')==='2'?'&lap=2':'')}
+function club(){
+ if(moving||table)return
+ moving=true;releasePointers();stop()
+ location.href='club.html'+(params.get('lap')==='2'?'?lap=2':'')
+}
+$('club').onclick=club
 let w=wallet(),local=true
 try{
  const value=JSON.parse(localStorage.getItem(storageKey))
@@ -43,7 +49,7 @@ $('purse').onclick=session
 $('close').onclick=()=>$('guide').close()
 $('help').onclick=()=>{
  if(game){game.help();return}
- info('Flamingo Casino','<p>Walk with WASD, the arrows or the thumbstick. Drag to look around. Tap a felt table or its seat label to sit. You can also press 1 for blackjack or 2 for roulette.</p><p>Walk through the exit behind the lobby or use The Strip to go outside. The circular arrow takes you back to the lobby.</p><p>This is an imagined Flamingo interior. The slot machines and lounge are scenery. Both table games share your $1,000 in play chips. Tap your balance to view or reset the session.</p>')
+ info('Flamingo Casino','<p>Walk with WASD, the arrows or the thumbstick. Drag to look around. Tap a felt table or its seat label to sit. You can also press 1 for blackjack or 2 for roulette.</p><p>Walk through the exit behind the lobby or use The Strip to go outside. The circular arrow takes you back to the lobby.</p><p>This is an imagined Flamingo interior. Walk straight down the middle aisle to the Knot Room behind the tables, or tap Knot Room for the robot cabaret. The slot machines are scenery. Both table games share your $1,000 in play chips. Tap your balance to view or reset the session.</p>')
 }
 $('guide').onclick=e=>{
  // Clicking an action can replace and resize the dialog before this bubbles.
@@ -85,6 +91,7 @@ try{room=makeRoom(canvas)}catch{
  $('stick').hidden=$('center').hidden=true
 }
 const pose=room?.pose||{...start}
+if(params.has('club'))Object.assign(pose,{z:-10.95,yaw:Math.PI})
 const markers=tables.map(t=>{
  const el=document.createElement('button')
  el.className='marker';el.dataset.table=t.id
@@ -155,7 +162,8 @@ canvas.onpointerdown=e=>{
   drag=null
   if(tap&&room){
    const t=room.pick(event.clientX,event.clientY)
-   if(t)sit(t)
+   if(t?.game==='club')club()
+   else if(t)sit(t)
   }
  })
 }
@@ -198,6 +206,7 @@ function loop(now){
  const k=(keys.has('shift')?4.8:2.45)*dt/Math.max(1,Math.hypot(x,z))
  const c=Math.cos(pose.yaw),s=Math.sin(pose.yaw)
  room.move((x*c+z*s)*k,(x*s-z*c)*k)
+ if(pose.z<=-13.82&&Math.abs(pose.x)<1.69){club();return}
  if(pose.z>=16.61&&Math.abs(pose.x)<1.67){stop();moving=true;exit();return}
  render()
 }
