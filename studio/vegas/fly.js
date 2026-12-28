@@ -8,8 +8,9 @@ import {aircraft} from './aircraft.js'
 import {helicopterRun} from './pilot.js'
 import {$,icon} from './controls.js'
 
-export function fly(view,start,keys,exit,advance,tour){
- const sim=helicopterRun(start,view.airfield,view.roofs),c=sim.car
+export function fly(view,start,keys,exit,advance,tour,parked,roof){
+ const sim=parked||helicopterRun(start,view.airfield,view.roofs),c=sim.car
+ if(roof&&!parked)Object.assign(c,{s:roof.s,x:roof.x,a:roof.yaw,h:roof.h+.04})
  c.tour=tour
  const audio=rotorSound()
  if(navigator.userActivation?.isActive)audio.unlock()
@@ -76,6 +77,8 @@ export function fly(view,start,keys,exit,advance,tour){
   ship.pose(c.s,c.x,c.h,c.a,c.pitch,c.roll,c.time,true,c.space)
   nav.update(paused)
   ship.root.visible=!nose
+  const caption=c.grounded?'Exit flight':'Bail out'
+  if($('out').lastChild.nodeValue!==caption)$('out').lastChild.nodeValue=caption
   const id=sim.pad(),z=wrap(c.s)
   const where=c.grounded?(id!=null?'Helipad '+(id||'LAS'):'Landed'):c.tour?'Strip tour':c.x>300&&z<1600?'Harry Reid':z<2950?'South Strip':z<5070?'Center Strip':'North Strip'
   $('sector').textContent=where
@@ -103,5 +106,9 @@ export function fly(view,start,keys,exit,advance,tour){
   return 0
  }
  return {navigate:nav.choose,pick:nav.pick,beacon:nav.beacon,get paused(){return paused},car:c,aircraft:true,update,pose,pause,key,drag(dx,dy){drag=true;changed=true;az-=dx*.006;tilt=Math.min(.85,Math.max(-.21,tilt+dy*.005))},
-  release(){drag=false},destroy(){release();ship.dispose();audio.dispose();hud.remove();document.body.classList.remove('driving');return null}}
+  release(){drag=false},destroy(){
+   release();ship.dispose();audio.dispose();hud.remove();document.body.classList.remove('driving')
+   sim.aircraft=true
+   return sim
+  }}
 }

@@ -31,6 +31,7 @@
 <button hidden id="entry" class="street">Enter Flamingo <span data-icon="right"></span></button>
 <div id="walkbar" class="street glass">
  <div class="line"><button id="place" data-icon="pin"></button><span id="distance"></span></div>
+ <div id="roofNote"></div>
  <input id="route" type="range" min="0" max="15779" aria-label="Travel along both laps of the Strip">
  <div class="line fine"><span id="lap"></span><button id="flip" data-icon="swap">Other lap</button></div>
 </div>
@@ -44,8 +45,22 @@
 </aside>
 <div id="height" class="street"></div>
 <div id="joystick" class="street glass" role="group" aria-label="Drag to move along the boulevard"><span id="knob"></span></div>
+<div id="glideHUD">
+ <div id="glideTop">
+  <button id="glidePause" class="glass" title="Pause or resume (P)">Pause</button>
+  <div class="glass" id="altimeter">
+   <b id="wingStatus"></b><div><strong id="altitude"></strong><span id="airspeed"></span></div>
+  </div>
+  <button class="glass circle" id="glideReset" data-icon="reset" aria-label="Return to the Strip (R)"></button>
+ </div>
+ <button id="glideView" class="glass" title="Switch camera (C)">First person</button>
+ <button id="dive" title="Toggle dive (Space)" data-icon="chute">Dive</button>
+ <div id="glideHint">A / D &nbsp; Turn &nbsp; · &nbsp; W / S &nbsp; Dive / brake &nbsp; · &nbsp; Drag to look</div>
+</div>
 <footer>
  <div class="auto">
+  <button id="leap" data-icon="chute" title="Jump and open parachute (Space)">Jump</button>
+  <button class="glass" id="board" title="Reboard (E)" hidden>Enter car</button>
   <button class="glass" id="play"><span id="playIcon" data-icon="play"></span><span id="playLabel">Auto-spin</span></button>
   <button id="speed" class="street glass" title="Change cruising speed">1×</button>
  </div>
@@ -72,6 +87,11 @@
  <section>
  <h3>One surface, two laps</h3>
  <p>The boulevard twists 180° over 7.89 km, from just south of the Welcome sign to just north of the STRAT. Walk under the tower and the sign comes back into view, upside down relative to where you started. The city repeats on the other side. After 15.78 km even your camera is back upright.</p>
+ <h3>Walk the roofs</h3>
+ <p>Land the car or helicopter on a roof and tap Exit to step out. Tap Enter car or Board heli (E) nearby to get back in. Choose Encore rooftop or Outer rim in Landmarks for a quick start.</p>
+ <p>Walk over the edge or face your destination and tap Jump (Space) for a running start. In a moving aircraft or airborne car, tap Bail out. The parachute opens automatically.</p>
+ <p>Steer with the stick or A and D. Push up (W) to dive or pull down (S) to slow your descent. Tap Dive (Space) for a sustained dive. Drag to look around, C changes the view, P pauses and R returns you to the boulevard. You can land on rooftops or on the street.</p>
+ <p>Over the glowing rim, an updraft carries you around the edge. Gravity and your horizon turn with the surface until you’re flying over the other lap.</p>
  <h3>Touch controls</h3>
  <p>Use the left stick to steer or bank. Push up to climb, down to descend. In open space the stick pitches the nose. Let go to center the stick.</p>
  <p>Tap or drag the right slider to set power. It stays put while you drag the view. Tap Boost at the top for extra thrust or 0 to coast or hover. Below 0, the helicopter backs up and the car brakes, then reverses on the ground.</p>

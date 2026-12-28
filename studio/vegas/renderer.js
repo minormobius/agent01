@@ -1,7 +1,8 @@
 import {district} from './district.js'
 import {pedestrians} from './people.js'
 import * as T from './three.js'
-import {airTraffic} from './aircraft.js'
+import {canopy} from './canopy.js'
+import {airTraffic,aircraft} from './aircraft.js'
 import {roadFleet} from './coachwork.js'
 import {makeCity} from './model.js'
 import {uniforms} from './materials.js'
@@ -108,24 +109,34 @@ export function init(canvas,data){
  }
  resize()
  const traffic=roadFleet(scene),aviation=airTraffic(scene,data.airfield)
+ const jumper=canopy(scene),parkedHeli=aircraft(scene,0xffb11e)
  const crowds=pedestrians(scene,data.streets)
  const furniture=district(scene,data.streets)
  function draw(state,parked){
   const {street,s,x,yaw,pitch,range,az,el,day,time,eye}=state
   uniforms.time.value=time;uniforms.street.value=+street;uniforms.sun.value=day
   const space=state.driver?.car.space
-  uniforms.spaceMix.value=space?T.MathUtils.smoothstep(space.clearance,10,310):0
+  const glide=street&&state.glide
+  uniforms.spaceMix.value=glide?T.MathUtils.smoothstep(glide.clearance,0,200):space?T.MathUtils.smoothstep(space.clearance,10,310):0
   if(street&&(!space||space.clearance<410))paint(state.driver?.car||state)
   const pilot=state.driver?.aircraft
-  traffic(pilot?{...state.driver.car,time}:street&&!state.driver?state:null,parked)
+  parkedHeli.root.visible=!!(street&&parked?.aircraft)
+  if(parkedHeli.root.visible){
+   const c=parked.car
+   parkedHeli.pose(c.s,c.x,c.h,c.a,0,0,c.time,false)
+  }
+  traffic(pilot?{...state.driver.car,time}:street&&!state.driver?state:null,parked?.aircraft?null:parked)
+  jumper.root.visible=!!glide&&!glide.first
   uniforms.motor.value=street?1:0
   uniforms.rush.value=state.driver?state.driver.pose(camera):0
   if(state.driver){
    camera.near=.105
+  }else if(glide){
+   jumper.pose(state,camera,roofs)
   }else if(street){
    const f=roadFrame(s,x),angle=roadAngle(f,yaw)
    const v=new T.Vector3(...f.forward).multiplyScalar(Math.cos(angle)).addScaledVector(new T.Vector3(...f.right),Math.sin(angle))
-   camera.position.set(...point(s,x,2.07+eye))
+   camera.position.set(...point(s,x,2.07+state.h+eye))
    camera.up.set(...f.up)
    camera.lookAt(v.multiplyScalar(Math.cos(pitch)).addScaledVector(camera.up,Math.sin(pitch)).add(camera.position))
    camera.near=.36;camera.fov=camera.aspect<.91?96:76
@@ -143,11 +154,11 @@ export function init(canvas,data){
    camera.projectionMatrix.elements[8]-=camera.aspect<.74?-.088:.028
   }
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
-  if(space){
+  if(space||glide){
    camera.updateMatrixWorld()
    shader.uniforms.skyRotation.value.setFromMatrix4(camera.matrixWorld)
    shader.uniforms.lens.value=2*Math.tan(camera.fov*Math.PI/360)
-   state.driver.beacon(camera)
+   if(space)state.driver.beacon(camera)
   }
   renderer.setRenderTarget(target)
   renderer.setClearColor(0,0)

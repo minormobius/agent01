@@ -33,7 +33,7 @@ jobs:
         run: node --test test/chicxulub.test.mjs
 
       - name: Check Vegas geometry, casino games, driving, streets, collisions and flight
-        run: node --test test/vegas.test.mjs test/casino.test.mjs test/drive.test.mjs test/flight.test.mjs test/streets.test.mjs test/air.test.mjs test/space.test.mjs
+        run: node --test test/vegas.test.mjs test/casino.test.mjs test/drive.test.mjs test/flight.test.mjs test/streets.test.mjs test/air.test.mjs test/space.test.mjs test/glide.test.mjs
 
       - name: Install wrangler
         run: npm install wrangler
@@ -61,6 +61,8 @@ jobs:
                && curl -fsS https://studio.mino.mobi/vegas/ | grep -qi '<title>Vegas' \
                && curl -fsSI https://studio.mino.mobi/vegas/app.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/drive.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/parachute.js | grep -qi 'javascript' \
+               && curl -fsSI https://studio.mino.mobi/vegas/canopy.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/motor.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/flight.js | grep -qi 'javascript' \
                && curl -fsSI https://studio.mino.mobi/vegas/streets.js | grep -qi 'javascript' \

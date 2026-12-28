@@ -71,9 +71,11 @@ for(const mobile of [true,false]){
   await p.waitForSelector('#jumpInfo.aloft')
   await touch('End')
   await p.tap('#out')
+  await p.waitForSelector('#glideHUD')
+  await p.tap('#glideReset')
   await p.waitForSelector('#walkbar')
   assert.equal(await p.locator('#jumpMenu').count(),0)
-  console.log('PASS drive off roof and exit to street')
+  console.log('PASS drive off roof and bail out')
  }else{
   await p.keyboard.down('Shift')
   await p.waitForFunction(()=>Number.parseInt(document.getElementById('health').textContent)<100)

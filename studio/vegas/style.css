@@ -192,3 +192,51 @@ h1 span{white-space:nowrap}
 @media(max-height:620px){#entry{top:58%}}
 
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+
+/* On foot at a ledge, and under canopy */
+#leap,#roofNote,#glideHUD,.ledge :is(#play,#speed,#route,#walkbar .fine){display:none}
+.ledge #leap{display:flex;background:var(--mint);color:#110b24;font-weight:730;padding:0 17px;box-shadow:0 3px 15px #06022199}
+.ledge #roofNote{display:block;font-size:12px;color:var(--mint);margin-top:5px}
+.ledge #distance{color:#ffdc90;font-weight:710}
+#board{color:#ffdc90}
+.gliding :is(header,#walkbar,#camera,#height,#controls,.auto){display:none}
+.gliding #credit{font-size:9px;bottom:4px}
+.gliding #glideHUD{display:block;position:fixed;inset:0;pointer-events:none;--edge:max(16px,2.6vw,env(safe-area-inset-left),env(safe-area-inset-right));--base:max(24px,env(safe-area-inset-bottom))}
+#glideHUD button{pointer-events:auto;touch-action:none;border-radius:27px;font-weight:630}
+#glideTop{position:absolute;top:max(15px,env(safe-area-inset-top));left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:flex-start}
+#glidePause,#glideView{padding:0 18px}
+#altimeter{position:absolute;left:50%;translate:-50%;text-align:center;font-variant-numeric:tabular-nums;border-radius:22px;padding:8px 23px 10px;white-space:nowrap}
+#wingStatus{color:var(--mint);font-size:12px}
+#altimeter div{display:flex;align-items:baseline;gap:12px;justify-content:center}
+#altitude{font-size:20px;line-height:1.15;letter-spacing:-.04em}
+#airspeed{font-size:13px;color:#ffdc90}
+#glideView,#glideHint{position:absolute;left:50%;translate:-50%;bottom:calc(var(--base) + 34px);white-space:nowrap}
+#glideHint{bottom:var(--base);font-size:13px;text-shadow:0 1px 5px #080221,0 0 6px #080221}
+#dive{position:absolute;flex-direction:column;right:var(--edge);height:84px;width:78px;bottom:var(--base);gap:2px;background:#15102bc9;box-shadow:0 4px 20px #1305217a;border:1px solid #ff9bb8aa;color:#ffacc7}
+#dive svg{width:29px;height:29px}
+#dive[aria-pressed=true]{background:var(--pink);color:#1e0824}
+.gliding #joystick{bottom:max(24px,env(safe-area-inset-bottom));left:max(16px,2.6vw,env(safe-area-inset-left));background:#19102fc9;border:1px solid #ded9ef73;display:block}
+.gliding #knob{background:radial-gradient(circle at 50% 35%,#776990,#29213f 82%);border:1px solid var(--mint)}
+.gliding #knob:after{content:'';position:absolute;width:9px;height:9px;top:50%;left:50%;translate:-50% -50%;background:var(--mint);border-radius:50%}
+.gliding #joystick:before,.gliding #joystick:after{opacity:.3;z-index:-1}
+@media(pointer:coarse),(max-width:760px){
+ #glideHint{display:none}
+ #glideView{bottom:var(--base);padding:0 13px;height:39px;font-size:12px}
+ #glidePause{padding:0 12px;font-size:12px}
+ #altimeter{padding:7px 16px;border-radius:17px}
+ #altitude{font-size:18px}
+}
+@media(max-width:380px){
+ .gliding #joystick{width:89px;height:89px}
+ #dive{height:74px;width:65px}
+ #altimeter{padding:7px 9px}
+ #altimeter div{gap:8px}
+ #wingStatus{font-size:11px}
+}
+@media(max-height:620px){
+ #altimeter{padding:5px 16px}
+ #altitude{font-size:17px}
+ .ledge #roofNote{font-size:10px;margin-top:0;line-height:1.2}
+ .walking:has(#board:not([hidden])) .auto,.walking.ledge .auto{bottom:calc(var(--bottom) + 150px);gap:5px}
+ #board,.ledge #leap{font-size:12px;padding:0 11px;height:38px}
+}

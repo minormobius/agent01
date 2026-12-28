@@ -1,3 +1,5 @@
+import {stand,exitVehicle,towardStrip,edgeDistance,leap,runUp,glide,walk,toRim} from './parachute.js'
+import {jumps} from './flight.js'
 import {capture,bindStick,releasePointers,inputGuard} from './input.js'
 import {streetMap} from './streets.js'
 import {fly} from './fly.js'
@@ -11,7 +13,7 @@ import {$,label,icon,spots} from './controls.js'
 const canvas=$('scene')
 const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
 const orbit={range:4690,az:-2.08,el:.47}
-const street={s:3280,x:22.75,yaw:-.14,pitch:.12,eye:1.76}
+const street={h:0,roof:null,glide:null,run:0,s:3280,x:22.75,yaw:-.14,pitch:.12,eye:1.76}
 const state={...orbit,...street,street:false,day:0,time:1}
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const fine=matchMedia('(pointer:fine)').matches
@@ -22,21 +24,65 @@ let parked=null
 const pins=[]
 const anyDialog=()=>document.querySelector('dialog[open]')
 function refresh(){dirty=true}
+function closeToVehicle(){
+ if(!parked||!state.street)return false
+ const c=parked.car
+ return Math.abs(c.h-state.h)<3&&Math.hypot(state.x-c.x,wrap(state.s-c.s+L,2*L)-L)<22
+}
+function onLedge(){
+ return !!(state.street&&!state.driver&&!state.glide&&(state.roof||toRim(state)<26))
+}
 function sliders(){
+ const ledge=onLedge(),roof=state.roof
+ document.body.classList.toggle('ledge',ledge)
+ $('board').hidden=!closeToVehicle()
+ if(!$('board').hidden){
+  const caption=parked.aircraft?'Board heli':'Enter car'
+  if($('board').textContent!==caption)$('board').textContent=caption
+ }
+ if(ledge){
+  const title=state.run?'Cancel':'Jump'
+  if($('leap').lastChild.nodeValue!==title)$('leap').lastChild.nodeValue=title
+  $('roofNote').textContent=state.run?'Running to the ledge · '+Math.ceil(state.run)+' m':roof?'Walk off the edge or jump to glide':'Jump across the rim to change laps'
+ }
+
  const s=wrap(state.s,L),lap=state.s>=L?2:1
  const key=selected&&Math.abs(s-selectedS)<25?selected:
   Object.keys(spots).reduce((a,b)=>Math.abs(s-data.landmarks[a][1])<Math.abs(s-data.landmarks[b][1])?a:b)
- $('entry').hidden=Math.abs(s-threshold)>38||state.eye>12||playing||Math.abs(state.x)>34
- const name=Math.abs(state.x)>25?data.streets.road(s,state.x,2)?.name||spots[key][0]:spots[key][0]
+ $('entry').hidden=ledge||Math.abs(s-threshold)>38||state.eye>12||playing||Math.abs(state.x)>34
+ const name=roof?(jumps.find(j=>j.roof===roof.id)?.name||'Rooftop'):ledge?'Outer rim':Math.abs(state.x)>25?data.streets.road(s,state.x,2)?.name||spots[key][0]:spots[key][0]
  if($('place').textContent!==name){$('place').innerHTML=icon('pin');$('place').append(name)}
- $('distance').textContent=(s/1000).toFixed(2)+' / 7.89 km'
+ $('distance').textContent=roof?Math.round(state.h)+' m up':(s/1000).toFixed(2)+' / 7.89 km'
  $('lap').textContent='Lap '+lap+' of 2 · '+Math.floor(state.s*180/L)+'° twist'
  $('route').value=state.s
  $('route').style.setProperty('--progress',state.s/(2*L)*100+'%')
  $('route').setAttribute('aria-valuetext',name+' · Lap '+lap+' · '+Math.round(s)+' metres')
  $('height').textContent=(state.eye<10?state.eye.toFixed(1):Math.round(state.eye))+' m'
 }
+function overlook(id,base){
+ Object.assign(state,street)
+ const j=jumps.find(j=>j.roof>=0&&j.id===id)||jumps.find(j=>j.id==='encore')
+ if(id==='rim'){
+  Object.assign(state,{s:3400+base,x:-588,yaw:-Math.PI/2,pitch:-.25})
+ }else{
+  Object.assign(state,{s:j.s+base,x:j.x,pitch:-.38})
+  state.yaw=towardStrip(state)
+  stand(state,view.roofs.sample(state.s,state.x))
+  const d=Math.max(0,edgeDistance(state,view.roofs)-2)
+  state.s+=d*Math.cos(state.yaw);state.x+=d*Math.sin(state.yaw)
+  stand(state,view.roofs.sample(state.s,state.x))
+ }
+ selected='';parked=null;mode(true)
+}
 function setupDestinations(){
+ for(const [id,title,sub] of [['encore','Encore rooftop','Jump'],['rim','Outer rim','Glide']]){
+  const b=document.createElement('button')
+  b.innerHTML=icon('chute')+title+'<small>'+sub+'</small>'+icon('right')
+  b.onclick=()=>{$('list').close();overlook(id,state.s>=L?L:0)}
+  b.dataset.place=id
+  $('destinations').append(b)
+ }
+
  for(const key in spots){
   const b=document.createElement('button'),[name]=spots[key],[,s,h]=data.landmarks[key]
   b.innerHTML='<span>'+(s/1000).toFixed(2)+' km</span>'+name+'<small>'+h+' m</small>'+icon('right')
@@ -92,16 +138,15 @@ function play(value){
 function mode(walk){
  releasePointers();keys.clear()
  if(state.driver){
-  const car=state.driver.car
-  const offRoad=car.space||car.air||car.roof||car.ramp||state.driver.aircraft&&(!car.grounded||car.h>1)
-  Object.assign(state,street,{s:car.s,x:car.x,pitch:-.095})
-  if(!offRoad)data.streets.walk(state,-4.9*Math.cos(car.a),-4.9*Math.sin(car.a))
-  state.yaw=Math.atan2(car.x-state.x,car.s-state.s)
+  const {car,aircraft}=state.driver
+  Object.assign(state,street)
+  exitVehicle(state,car,aircraft,view)
   state.s=wrap(state.s,2*L)
-  parked=state.driver.destroy();state.driver=null
-  if(offRoad){parked=null;Object.assign(state,street,{s:wrap(car.s,2*L)})}
+  const sim=state.driver.destroy()
+  parked=state.glide?null:sim;state.driver=null
   keys.clear();pointers.clear();selected=''
  }
+ state.run=0
  state.street=walk
  document.body.classList.toggle('walking',walk)
  $('walk').setAttribute('aria-pressed',walk)
@@ -112,19 +157,61 @@ function mode(walk){
   (fine?'WASD to move <b></b> Drag to look <b></b> Shift to run':'Stick to move <b></b> Swipe to look <b></b> Pinch for height'):
   (fine?'Drag to rotate <b></b> Scroll to zoom':'Drag to rotate <b></b> Pinch to zoom')
  play(false)
+ syncGlide()
+}
+function syncGlide(){
+ document.body.classList.toggle('gliding',!!state.glide)
+ if(state.glide){
+  document.body.classList.remove('ledge','cinema')
+  $('entry').hidden=true
+  instruments()
+ }
+ refresh()
+}
+function instruments(){
+ const g=state.glide
+ const set=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text}
+ const name=g.paused?'Paused':g.side?'Rim crossing':g.opening<1?'Opening':g.dive?'Diving':'Gliding'
+ set('wingStatus',name+' · Lap '+(wrap(state.s,2*L)>=L?2:1))
+ set('altitude',Math.round(g.clearance)+' m')
+ set('airspeed',Math.round(g.speed*2.237)+' mph')
+ set('glideView',g.first?'Chase view':'First person')
+ set('glidePause',g.paused?'Resume':'Pause')
+ $('dive').setAttribute('aria-pressed',String(g.dive))
+}
+function pauseGlide(value){
+ const g=state.glide
+ if(!g)return
+ releasePointers();keys.clear();stick=[0,0];g.paused=value;g.dive=false
+ instruments();refresh()
+}
+function jumpNow(){
+ if(!onLedge())return
+ play(false);state.eye=1.76
+ leap(state,view)
+ canvas.focus();syncGlide()
+}
+function board(){
+ if(!closeToVehicle())return
+ if(parked.aircraft)takeOff()
+ else getIn()
 }
 function takeOff(tour=false){
- if(state.driver)return
+ if(state.driver||state.glide)return
+ const resume=closeToVehicle()&&parked.aircraft
+ const roof=state.street&&state.roof?state:null
  mode(true)
  document.body.classList.remove('cinema')
- state.driver=fly(view,state.s,keys,()=>mode(true),advance,tour)
+ state.driver=fly(view,state.s,keys,()=>mode(true),advance,tour,resume?parked:null,roof)
  parked=null
  canvas.focus();previous=performance.now()
 }
 function getIn(jump,spot){
- if(state.driver)return
- const resume=state.street&&parked&&Math.hypot(state.x-parked.car.x,wrap(state.s-parked.car.s+L,2*L)-L)<22
- if(!spot&&!resume&&state.street&&Math.abs(state.x)>24)spot={s:state.s,x:state.x,a:state.yaw}
+ if(state.driver||state.glide)return
+ const resume=closeToVehicle()&&!parked.aircraft
+ if(!spot&&!resume&&state.street&&(state.roof||Math.abs(state.x)>24)){
+  spot={s:state.s,x:state.x,a:state.yaw,h:state.h,roof:state.roof}
+ }
  mode(true);keys.clear();pointers.clear();stick=[0,0]
  document.body.classList.remove('cinema')
  state.driver=driving(view,state.s,keys,reduce,()=>mode(true),advance,resume?parked:null,jump,spot)
@@ -135,7 +222,7 @@ function visit(key){
  if(state.driver)mode(true)
  const [,back,x,yaw,pitch,eye=1.76]=spots[key]
  selected=key;selectedS=data.landmarks[key][1]-back
- Object.assign(state,{s:selectedS+(state.s>=L?L:0),x,yaw,pitch,eye})
+ Object.assign(state,street,{s:selectedS+(state.s>=L?L:0),x,yaw,pitch,eye})
  mode(true)
 }
 function zoom(f){
@@ -147,8 +234,9 @@ function zoom(f){
  refresh()
 }
 function reset(){
+ releasePointers();keys.clear();stick=[0,0]
  Object.assign(state,state.street?street:orbit)
- selected='';play(false)
+ selected='';play(false);syncGlide()
 }
 let entering=false
 function enterHotel(){
@@ -158,6 +246,12 @@ function enterHotel(){
 }
 window.addEventListener('pageshow',()=>{entering=false;keys.clear();stick=[0,0]})
 function controls(){
+ $('leap').onclick=jumpNow
+ $('board').onclick=board
+ $('glideView').onclick=()=>{state.glide.first=!state.glide.first;instruments();refresh()}
+ $('glidePause').onclick=()=>pauseGlide(!state.glide.paused)
+ $('glideReset').onclick=reset
+ $('dive').onclick=()=>{state.glide.dive=!state.glide.dive;instruments()}
  $('fly').onclick=()=>takeOff()
  $('drive').onclick=()=>getIn()
  $('casino').onclick=()=>visit('flamingo')
@@ -184,11 +278,11 @@ function controls(){
   label('light',state.day?'Switch to night':'Switch to dusk')
   refresh()
  }
- $('route').oninput=e=>{play(false);state.s=+e.target.value;state.x=clamp(state.x,-21,21);selected=''}
+ $('route').oninput=e=>{play(false);stand(state);state.s=+e.target.value;state.x=clamp(state.x,-21,21);selected=''}
  $('flip').onclick=()=>{state.s=wrap(state.s+L,2*L);refresh()}
  canvas.onwheel=e=>{
   e.preventDefault()
-  if(state.driver||e.ctrlKey||e.metaKey)return
+  if(state.driver||state.glide||e.ctrlKey||e.metaKey)return
   zoom(Math.exp(-.0016*clamp(e.deltaY*(e.deltaMode===1?16:1),-230,230)))
  }
  canvas.onpointerdown=e=>{
@@ -219,7 +313,11 @@ function controls(){
   if(state.driver){
    state.driver.drag(e.clientX-last.clientX,e.clientY-last.clientY);return
   }
-  if(pointers.size===2){
+  if(state.glide){
+   const g=state.glide
+   g.look-=(e.clientX-last.clientX)*.007
+   g.tilt=clamp(g.tilt+(e.clientY-last.clientY)*.006,-1.38,.93)
+  }else if(pointers.size===2){
    const d=pinch();zoom(d/dist);dist=d;spin=0
   }else{
    const x=(e.clientX-last.clientX)*Math.min(.006,4/innerWidth),y=(e.clientY-last.clientY)*.0048
@@ -266,12 +364,24 @@ function controls(){
    if(!e.repeat){advance(performance.now());keys.add(e.code);state.driver.key(e.code)}
    return
   }
+  if(state.glide){
+   if(e.code==='Tab'||e.code==='Enter')return
+   e.preventDefault()
+   if(e.repeat)return
+   if(e.code==='KeyR'){reset();return}
+   if(e.code==='KeyP'||e.code==='Escape'){pauseGlide(!state.glide.paused);return}
+   if(e.code==='KeyC')$('glideView').click()
+   else if(e.code==='Space')$('dive').click()
+   else{advance(performance.now());keys.add(e.code)}
+   return
+  }
   if(e.target===$('route')&&e.key.startsWith('Arrow'))return
+  if(e.code==='KeyE'&&!e.repeat&&state.street){board();return}
   if(e.code==='KeyF'&&!e.repeat){takeOff();return}
   if(e.code==='KeyH'||e.key==='Escape'&&document.body.classList.contains('cinema'))$('clean').click()
   else if(e.key==='Escape'&&state.street)mode(false)
   if(e.code==='Space'&&(!e.target.matches('button:focus-visible')||e.target===$('play'))){
-   e.preventDefault();if(!e.repeat)play(!playing)
+   e.preventDefault();if(!e.repeat){if(onLedge())jumpNow();else play(!playing)}
   }
   if(e.code==='KeyR')reset()
   if(['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','KeyW','KeyA','KeyD','KeyS','ShiftLeft','ShiftRight'].includes(e.code)){
@@ -281,7 +391,8 @@ function controls(){
  window.onkeyup=e=>{if(keys.has(e.code)){advance(performance.now());keys.delete(e.code)}}
  inputGuard(dialog=>{
   keys.clear();pointers.clear();stick=[0,0];spin=0
-  if(!dialog)state.driver?.pause()
+  state.run=0
+  if(!dialog){state.driver?.pause();pauseGlide(true)}
  })
  window.onresize=()=>{view.resize(quality);refresh()}
 }
@@ -290,16 +401,32 @@ function update(dt){
  const pressed=(a,b)=>+(keys.has(a)||keys.has(b))
  const right=pressed('KeyD','ArrowRight')-pressed('KeyA','ArrowLeft')
  const forward=pressed('KeyW','ArrowUp')-pressed('KeyS','ArrowDown')
+ if(state.glide){
+  const g=state.glide
+  if(g.paused)return
+  if(!pointers.size){g.look*=Math.exp(-dt*3);g.tilt*=Math.exp(-dt*3)}
+  glide(state,view,dt,right+stick[0],forward+stick[1]+(g.dive?1:0))
+  state.s=wrap(state.s,2*L)
+  if(state.glide)instruments()
+  else{releasePointers();keys.clear();stick=[0,0];syncGlide()}
+  refresh();return
+ }
  if(playing||forward||right||stick[0]||stick[1]||Math.abs(spin)>.005)refresh()
  if(state.street){
   const rate=pressed('ShiftLeft','ShiftRight')?26:2.25
   const ds=forward*rate+stick[1]*12,dx=right*rate+stick[0]*8
   const a=state.yaw
-  if(ds||dx||playing){
-   data.streets.walk(state,dt*(ds*Math.cos(a)-dx*Math.sin(a)+(playing?45*speed:0)),dt*(ds*Math.sin(a)+dx*Math.cos(a)))
+  if(ds||dx)state.run=0
+  if(state.run){
+   runUp(state,view,dt)
+   state.s=wrap(state.s,2*L)
+   refresh()
+  }else if(ds||dx||playing){
+   walk(state,view,dt*(ds*Math.cos(a)-dx*Math.sin(a)+(playing?45*speed:0)),dt*(ds*Math.sin(a)+dx*Math.cos(a)))
    state.s=wrap(state.s,2*L)
   }
-  if(!playing&&(ds||dx)&&state.x>=21.9&&state.x<28&&state.eye<4&&Math.abs(wrap(state.s)-threshold)<3.4)enterHotel()
+  if(state.glide){play(false);syncGlide();return}
+  if(!state.roof&&!playing&&(ds||dx)&&state.x>=21.9&&state.x<28&&state.eye<4&&Math.abs(wrap(state.s)-threshold)<3.4)enterHotel()
  }else if(!pointers.size){
   state.az+=dt*(spin+right+(playing?.125:0))
   state.el=clamp(state.el+dt*forward,-1.56,1.56)
@@ -324,11 +451,11 @@ function animate(){
  if(dirty)lastMotion=now
  const fast=slowFrames>=2&&now-lastMotion<480
  // For a slower GPU, restore full resolution when the camera settles.
- const scale=state.driver?(fast?.74:.97):fast?.64:1
+ const scale=state.driver||state.glide?(fast?.74:.97):fast?.64:1
  if(quality!==scale){quality=scale;view.resize(quality);refresh()}
  if(!dirty&&(state.driver?.paused||reduce||now-view.last<(slowFrames>=2?250:state.street?50:100)))return
- if(state.street&&!state.driver)sliders()
- if(parked&&(!state.street||Math.hypot(state.x-parked.car.x,wrap(state.s-parked.car.s+L,2*L)-L)>22))parked=null
+ if(parked&&Math.hypot(state.x-parked.car.x,wrap(state.s-parked.car.s+L,2*L)-L)>420)parked=null
+ if(state.street&&!state.driver&&!state.glide)sliders()
  view.draw(state,parked);view.last=now
  labels();dirty=false
 }
@@ -352,7 +479,8 @@ try{
  mode(params.has('walk'))
  if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
  if(params.get('lap')==='2')state.s+=L
- if(params.has('cruise')){mode(true);play(true)}
+ if(params.has('roof')||params.has('rim'))overlook(params.has('rim')?'rim':params.get('roof'),state.s>=L?L:0)
+ if(params.has('cruise')&&!onLedge()){mode(true);play(true)}
  if(params.has('fly'))takeOff(params.has('tour'))
  else if(params.has('street')){
   const spot=data.streets.start(params.get('street'))

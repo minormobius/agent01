@@ -50,9 +50,9 @@ export function jumpMenu(hud,sim,select,clear){
    message=Math.round(c.h)+' m ↑  ·  '+(c.air.g/9.81||.45).toFixed(2)+' g'
    if(c.vh<0)message=message.replace('↑','↓')
   }else if(c.roof){
-   title=stats.success?jump.name+' · Landed':'Rooftop landing'
-   message=Math.round(c.h)+' m  ·  '+stats.time.toFixed(1)+' s in air'
-   if(c.wait&&sim.time-stats.at>1.7)message='Release keys to drive'
+   title=stats?.success?jump.name+' · Landed':(stats?'Rooftop landing':'On the roof')
+   message=Math.round(c.h)+' m  ·  '+(stats?stats.time.toFixed(1)+' s in air':'Exit to walk or jump')
+   if(c.wait&&stats&&sim.time-stats.at>1.7)message='Release keys to drive'
   }else if(c.ramp){
    title=jump.name
    message=thrust

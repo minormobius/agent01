@@ -11,6 +11,7 @@ const icons={
  orbit:'<circle cx="12" cy="12" r="7.6"/><path d="M4 11C-4 18 5 19 14 15s12-12 3-9"/>',
  fly:'<path d="M2 4h14M9 4v4M3 8h8l4 4 6-2V7m-6 5-3 4H5a4 4 0 0 1-4-4zM5 16v4m6-4v4M2 20h13m-8-12v4H1"/>',
  drive:'<path d="m4 10 2.2-5h11.6L20 10m-16 0h16l1.5 2v5h-19v-5zM5 17v2m14-2v2M6 13h2m8 0h2"/>',
+ chute:'<path d="M2 12a10 10 0 0 1 20 0Q19 9 16 12Q12 9 8 12Q5 9 2 12ZM8 12C8 6 10 2 12 2s4 4 4 10M2 12l9 8m11-8-9 8m-5-8 3 8m5-8-3 8"/><circle cx="12" cy="21" r="1.3"/>',
  walk:'<circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-1.5 3 4.5 4 1m-7-5.5-2 7 4 2 2.5 5M10 15l-1.5 4L5 22"/>',
  pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/>',
  up:'<path d="m5 15 7-7 7 7"/>',plus:'<path d="M5 12h14m-7-7v14"/>',minus:'<path d="M5 12h14"/>',

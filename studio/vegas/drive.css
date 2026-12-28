@@ -326,3 +326,15 @@ kbd{font:680 12px Inter,sans-serif;min-width:21px;text-align:center;background:#
  #throttle{height:clamp(202px,55vh,246px)}
  #radar{bottom:calc(var(--ground) + var(--stick-size) + 15px)}
 }
+
+/* Leave a full thumb's width between the walking stick and boarding actions. */
+@media(min-width:681px) and (min-height:621px) and (max-width:1360px){
+ .walking:has(#board:not([hidden])) .auto,.walking.ledge .auto{bottom:calc(var(--bottom) + 217px)}
+}
+@media(min-width:861px) and (max-width:1360px) and (min-height:621px) and (pointer:fine){
+ .walking:has(#board:not([hidden])) .auto,.walking.ledge .auto{bottom:calc(var(--bottom) + 104px)}
+}
+@media(max-height:620px) and (max-width:570px){
+ .walking:not(.gliding):has(#board:not([hidden])) #joystick,.walking.ledge #joystick{bottom:calc(var(--bottom) + 69px)}
+ .walking:has(#board:not([hidden])) .auto,.walking.ledge .auto{bottom:calc(var(--bottom) + 167px)}
+}

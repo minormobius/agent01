@@ -138,7 +138,10 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  const {scene,roofs,streets}=view
  const sim=parked||createRun(start,702,roofs,streets),{car}=sim
  if(jump)sim.lineUp(jump)
- else if(spot)sim.explore(spot,0)
+ else if(spot){
+  sim.explore(spot,0)
+  if(spot.roof){car.roofSpeed=0;sim.moving=true}
+ }
  const pads=launchpads(scene,roofs),jets=contrails(scene)
  const hud=cockpit(),render=fleet(scene),audio=soundKit(),fx=sparks(scene),tyres=tyreFX(scene)
  document.body.classList.add('driving')
@@ -258,6 +261,8 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   $('damage').classList.toggle('hurt',health<65)
   const s=wrap(car.s,L*2)
   $('track').style.setProperty('--position',s/(L*2)*100+'%')
+  const caption=car.air||car.ramp||car.space?'Bail out':'Exit car'
+  if($('out').lastChild.nodeValue!==caption)$('out').lastChild.nodeValue=caption
   menu.update(paused);guide.draw(paused);nav.update(paused)
   $('feedback').hidden=timer<=0||paused
   hud.style.setProperty('--flash',flash)
@@ -288,7 +293,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
    const mix=ramp?ease(car.ramp.d/18):air||car.roof?1:touchdown
    const blend=(ground,sky)=>ground+(sky-ground)*mix
    const t=air?ease(air.time/1.22):0
-   const landed=car.roof?ease((sim.time-sim.lastJump.at)/.84):0
+   const landed=car.roof?sim.lastJump?ease((sim.time-sim.lastJump.at)/.84):1:0
    const approach=clamp((air?-car.vh:sim.lastJump?.impact||0)/34,0,1)
    const dive=.285+approach*.53
    const tilt=ramp?car.pitch:air?(1-t)*car.pitch-t*dive:-dive*(1-landed)-.095*landed
@@ -333,7 +338,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   destroy(){
    releaseAll();render(null);fx.dispose();tyres.dispose();audio.dispose();menu.dispose();guide.dispose();pads.dispose();jets.dispose();hud.remove();document.body.classList.remove('driving')
    sim.moving=false
-   Object.assign(car,{boosting:false,brake:false,vs:0,vx:0,spin:0,roll:0,pitch:0,skid:0,steer:0})
+   Object.assign(car,{boosting:false,brake:false,vs:0,vx:0,roofSpeed:0,spin:0,roll:0,pitch:0,skid:0,steer:0})
    return sim
   }}
 }
