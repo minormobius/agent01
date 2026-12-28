@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Full mixed-angle extension](mixed_flaps.md) ·
 [The four-flap theorem](free_flaps.md) · [Checker](wide_flaps.py) ·
 [Bridge weights](wide_bridge.json) · [Upper weights](wide_upper.json) ·
 [Turn the flaps](https://proofs.mino.mobi/seven/explore/contact.html#flaps)
@@ -24,7 +25,7 @@ placement. As before the assertion covers two disjoint embedded
 patches and also distinct occurrences on one embedded surface. It
 does not assert the existence of one approaching embedding. The
 union of three four-dimensional boxes leaves open choices in which
-the four angles straddle the ranges. Equal-angle choices are covered
+the four angles straddle the ranges. The [follow-up](mixed_flaps.md) covers those choices at a smaller tolerance. Equal-angle choices are covered
 continuously from the first endpoint through 180°.
 
 The first row was proved previously. For the second, the same

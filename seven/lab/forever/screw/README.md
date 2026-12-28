@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Four independently mixed angles through 180°](mixed_flaps.md) ·
 [Four free flaps and a 30-vertex exclusion](free_flaps.md) ·
 [Only one copy fits this completed contact](hinges.md) ·
 [Two endless pleats can touch](contact.md) ·

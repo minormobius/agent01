@@ -2,7 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
-[Extension through 180°](wide_flaps.md) · [Original join](contact.md) · [Hinge estimates](hinges.md) · [Two-angle family](hinge_family.md) ·
+[Mix all four angles](mixed_flaps.md) · [Extension through 180°](wide_flaps.md) · [Original join](contact.md) · [Hinge estimates](hinges.md) · [Two-angle family](hinge_family.md) ·
 [Checker](free_flaps.py) · [Weights](free_flaps.json) · [Explore](https://proofs.mino.mobi/seven/explore/contact.html#test)
 
 ## Result
