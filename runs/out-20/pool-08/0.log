@@ -1,0 +1,7 @@
+$ python seven/lab/corner_guard.py 0.25 0.001 4 8 48 315 seven/lab/sheets/corner_box.rule corner12 2
+round 4: 2672 pieces were left, 2672 boxes in the list (0f1fea377793ed2d), 56 here; bound e6fbd2f4229dd2c1 cuts 70bcccfb6b41be1c rule b038cac2cce5e51a
+GEOMETRY OK
+COSTS OK
+SOUND 664 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 339 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.141 0.443 0.704 1.254
+SOUND 20 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 30 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.011 0.031 0.045 0.062
+WORK in 56 finished 53 left 50 open 0 visits 1999546 deepest 111, 18900s
