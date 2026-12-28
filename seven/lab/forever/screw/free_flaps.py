@@ -192,9 +192,9 @@ def product(coeff, rows):
     ]
 
 
-def preliminary(M, t, w):
+def preliminary(M, t, w, ng=26):
     n = len(t)
-    R = inverse(M, [q / D for q in w[:26]] + [250.0] * 17, n)
+    R = inverse(M, [q / D for q in w[:ng]] + [250.0] * (len(w) - ng), n)
     delta = [a - b for a, b in zip(t, midtimes(M, w, "v", n), strict=True)]
     w = [q + r for q, r in zip(w, product(delta, R), strict=True)]
     x = product(midtimes(M, w, "x", n), R)
@@ -225,7 +225,7 @@ def defect(M, R):
     return cols
 
 
-def pass_box(m, R, w, ng, e):
+def pass_box(m, R, w, ng, e, *, wide=False):
     # Integer verification starts here. The nonnegative column bounds
     # on the defect control both the multiplier correction and the
     # norm of a displacement in terms of the tested rows.
@@ -241,7 +241,7 @@ def pass_box(m, R, w, ng, e):
         p = [a + b for a, b in zip(p, term, strict=True)]
         term = [up(sum(x * y for x, y in zip(row, term, strict=True))) for row in Zt]
     tail = 2 * sum(term)
-    if max(sum(abs(x) for x in row) for row in R) > 32 * D:
+    if max(sum(abs(x) for x in row) for row in R) > (256 if wide else 32) * D:
         return False
     total = 0
     for i, (q, col) in enumerate(zip(w, zip(*R, strict=True), strict=True)):
@@ -249,7 +249,8 @@ def pass_box(m, R, w, ng, e):
         loss = q.width() + up(
             sum(abs(x) * y for x, y in zip(col, p, strict=True)) + peak * tail
         )
-        if i < ng and (q.v <= loss or 2 * (q.v - loss) < peak):
+        too_small = 5 * (q.v - loss) < 2 * peak if wide else 2 * (q.v - loss) < peak
+        if i < ng and (q.v <= loss or too_small):
             return False
         total += abs(q.v) + loss
     return total <= 3000 * D
@@ -269,7 +270,7 @@ def seed(data, a, b):
             for v, q in enumerate((scale - y, y))
         )
         // scale**2
-        for k in range(43)
+        for k in range(len(W[0][0]))
     ]
 
 
@@ -283,13 +284,13 @@ def check(data, u, v, r):
     return pass_box(m, R, w, 26, residual(m, t, w))
 
 
-def clear(P):
+def clear(P, *, wide=False):
     # A variation of one moving parent travels through at most two
-    # successive solves. Each has inverse columns of norm below two.
+    # successive solves with inverse column bounds two or four.
     for tip, a, b, c in [(7, 1, 3, 5), (12, 9, 3, 11), (14, 3, 7, 12)]:
         x, y, z = (sub(P[tip], P[j]) for j in (a, b, c))
         det = dot(cross(x, y), z)
-        if 2 * (abs(det.v) - det.width()) <= D:
+        if (4 if wide else 2) * (abs(det.v) - det.width()) <= D:
             return False
     for f, g in combinations([T[0], T[10]] + core_faces + sector_faces, 2):
         if len(set(f) & set(g)) == 2:
@@ -297,7 +298,7 @@ def clear(P):
             assert (f.index(a) - f.index(b)) % 3 == (g.index(b) - g.index(a)) % 3
             i, j = set(f) ^ set(g)
             dist2 = sum(max(0, abs(t.v) - t.width()) ** 2 for t in sub(P[i], P[j]))
-            if dist2 * 16 <= 9 * D**2:
+            if dist2 * 16 <= (1 if wide else 9) * D**2:
                 return False
     return True
 
