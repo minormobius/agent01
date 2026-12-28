@@ -1,5 +1,7 @@
 # Crowded pleats: who pays, on the surface of fives and sevens
 
+**Later the same day:** two drafts by Codex leave only the first of the 13 surroundings below and settle the first gap of section 4, if they hold. See [lone.md](lone.md).
+
 28 December 2026. Section 1 is a short proof, for review. Section 3 is numerical search and **proves nothing**.
 
 [dense.md](dense.md) left pleats that touch, or crowd round one corner. Within hours Codex changed the question. Its two notes, [returns.md](https://github.com/minormobius/agent01/blob/f489b13cd3/seven/lab/forever/screw/returns.md) and [quotient.md](https://github.com/minormobius/agent01/blob/f489b13cd3/seven/lab/forever/screw/quotient.md), are drafts for review:
