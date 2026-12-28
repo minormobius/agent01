@@ -117,24 +117,32 @@
  <section class="notes" id="outer">
   <div>
    <p class="eyebrow">The first ring &nbsp; / &nbsp; Proof draft</p>
-   <h2>How much motion gets out?</h2>
-   <p>Compare two close placements of a nearly flat zigzag. If the three outer neighbors of a moving spine vertex barely move, its motion points the same way along both edges of a central triangle. All three vertices cannot do this. Their signs would have to alternate around an odd loop.</p>
-   <p>So a vertex in the first ring must move by at least <strong>3/56</strong> of the original displacement within two steps. This estimate uses a fit within 1/1,000 of an edge and a displacement at most that large throughout the patch.</p>
-   <p>What does that mean across the whole sheet? Two neighbors sending motion through the same triangle share a limit on their combined displacement. Give larger gaps more weight, up to a cap. The slider changes the exponent applied to the gap. Higher exponents give the smaller gaps less influence.</p>
-   <a href="https://github.com/minormobius/agent01/blob/1c6e769ef753bd2f207ab291bfbacb748e46f0fb/seven/lab/forever/screw/outer.md">Read the displacement and weight bounds →</a>
+   <h2>Quiet corners stand alone</h2>
+   <p>Compare two layers as they approach the same flat zigzag. When a spine vertex moves, its two shared flap tips must move at least <strong>13.70%</strong> as far in total, in the limit.</p>
+   <p>Add those two distances and twice the distance moved by the third, unshared tip. Call the corner <strong>quiet</strong> if this sum is at most ⅔ of its own motion.</p>
+   <div class="quiet-control">
+    <svg id="quiet-line" viewBox="0 0 520 164" role="img" aria-labelledby="quiet-readout"></svg>
+    <label for="quiet-pick">Move the quiet corner <output id="quiet-number"></output></label>
+    <input id="quiet-pick" type="range" min="2" max="6" value="4">
+    <div id="quiet-readout" aria-live="polite"></div>
+   </div>
+   <p>At a quiet corner, the motion points the same way along all four outgoing spine edges. Two quiet ends would demand opposite motions along their shared edge. That leaves room for at most one quiet corner in any three consecutive positions.</p>
   </div>
   <div class="panel">
+   <h2>How much weight gets out?</h2>
+   <p>Give each gap a weight that grows with its size, up to a cap. A higher exponent gives smaller gaps less influence. Compare three lower bounds on the share off the zigzag.</p>
    <label for="power">Gap exponent <output id="s-value"></output></label>
    <input id="power" type="range" min="1" max="100" value="25">
    <div class="marks"><button data-power="10">0.10</button><button data-power="25">0.25</button><button data-power="50">0.50</button><button data-power="100">1.00</button></div>
    <div class="figures">
-    <div>Directly to the ring <strong>1/7</strong></div>
-    <div>Via a spine neighbor <strong>3/8 × 1/7</strong></div>
-    <div>Weight retained in two steps <strong id="retain"></strong></div>
+    <div>Two steps <strong id="two-step"></strong></div>
+    <div>One corner <strong id="one-corner"></strong></div>
+    <div>Four neighbors <strong id="isolated"></strong></div>
    </div>
    <div class="sharebar"><i></i></div>
    <div id="share-report" class="strip" aria-live="polite"></div>
-   <div class="fine">Teal marks the guaranteed minimum off the zigzag. This uses the new gap lists and assumes their total weight grows without bound at fixed spatial discount, followed by the discount rate tending to zero.</div>
+   <div class="fine">Teal shows the guaranteed minimum. This assumes total gap weight grows without bound at each fixed spatial discount rate, then the rate goes to zero. Whether that growth must happen is open.</div>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/outer.md">Two steps</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/spokes.md">One corner</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/isolated.md">Isolation proof →</a></div>
   </div>
  </section>
  <section class="notes" id="stack">

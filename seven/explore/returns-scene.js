@@ -57,7 +57,8 @@ export function rearrange(blocks,pick){
 }
 
 export function offLineShare(s){
- const retained=(3/56)**s
- const cost=2*7**s+(1+Math.max(1,2**(1-s)))/retained
- return {retained,share:1/(1+cost)}
+ const cost=2*7**s+(1+2**(1-s))*(56/3)**s
+ const d=(2*Math.SQRT2-Math.sqrt(3))/8,q=2/3
+ const R=2*(q-d)**s,B=(d**s+R*q**s)/(1+R)
+ return {twoStep:1/(1+cost),oneCorner:d**s/(2+d**s),share:B/(2+B)}
 }
