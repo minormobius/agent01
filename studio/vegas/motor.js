@@ -212,6 +212,27 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
   for(let s=start+(x===11.25?154:14+rand()*91);s<start+470;s+=105+rand()*114)spawn(s,x)
   for(let s=start-56-rand()*76;s>start-175;s-=110+rand()*75)spawn(s,x)
  }
+ // Stream overlapping windows around the field so even a breakaway
+ // leader must contend with traffic beyond the player's draw distance.
+ function raceTraffic(){
+  const zones=[]
+  for(const r of sim.contest.pack.filter(r=>r.finish===null).sort((a,b)=>a.car.s-b.car.s)){
+   const s=r.car.s,last=zones.at(-1)
+   if(last&&s-180<last.end)last.end=s+540
+   else zones.push({start:s-180,end:s+540})
+  }
+  sim.cars=sim.cars.filter(c=>c===car||c.driver||
+   !(c.clearAt<sim.time)&&zones.some(z=>c.s>z.start&&c.s<z.end))
+  for(const {start,end} of zones)for(const lane of lanes){
+   if(lane===rampLane)continue
+   let first=Infinity,last=-Infinity
+   for(const c of sim.cars)if(c.lane===lane&&c.s>start&&c.s<end){
+    first=Math.min(first,c.s);last=Math.max(last,c.s)
+   }
+   if(last<end-200)spawn(end-100+rand()*84,lane)
+   if(first>start+110)spawn(start+7+rand()*30,lane)
+  }
+ }
  function stream(){
   sim.cars=sim.cars.filter(c=>c===car||c.s>car.s-180&&c.s<car.s+540)
   for(const lane of lanes){
@@ -228,6 +249,7 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
   if(!e||e.delta<1.6)return
   const user=a===car||b===car
   if(user)sim.hits++
+  if(sim.contest)for(const v of [a,b])if(v?.lane&&!v.clearAt)v.clearAt=sim.time+7
   if(user||Math.abs(car.s-e.p.s)<75)sim.events.push({...e,user,wall:!b,time:sim.time})
  }
  function step(input){
@@ -243,16 +265,27 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
   if(car.space&&car.space.mode!=='free'&&!input.brake)car.boosting=true
   if(car.ramp)climb(sim,input,STEP)
   else if(elevated)skyStep(sim,input,STEP,roofs)
-  else if(!car.skid)steerCar(car,input,streets)
+  else if(sim.contest&&sim.contest.you.held>sim.contest.time){car.boosting=false;car.vs=car.vx=car.spin=0}
+  else if(!car.skid){
+   // A light return to straight ahead makes small lane corrections
+   // practical at race speed. Deliberate turns retain a free heading.
+   if(sim.contest&&!input.steer&&Math.abs(car.x)<22&&car.vs>27){
+    const angle=Math.atan2(Math.sin(car.a),Math.cos(car.a))
+    if(Math.abs(angle)<.19)input={...input,steer:clamp(-angle*car.vs*.22,-1,1)}
+   }
+   steerCar(car,input,streets)
+  }
   cars.sort((a,b)=>a.s-b.s)
   for(let i=0;i<cars.length;i++){
    const c=cars[i]
    if(c===car&&elevated)continue
-   if(c!==car&&!c.skid){
+   if(c.finished)continue
+   if(c.driver)sim.contest.drive(c,cars)
+   else if(c!==car&&!c.skid){
     let leader
     for(let k=i+c.dir;cars[k]&&Math.abs(cars[k].s-c.s)<70;k+=c.dir){
      const v=cars[k]
-     if(!v.air&&!v.roof&&v.h<1.6&&Math.abs(v.x-c.x)<2.05){leader=v;break}
+     if(!v.finished&&!v.air&&!v.roof&&v.h<1.6&&Math.abs(v.x-c.x)<2.05){leader=v;break}
     }
     traffic(c,leader)
    }
@@ -264,7 +297,7 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
    }
    if(!c.air&&!c.ramp){
     if(roofs)record(rampWall(c),c)
-    record(streets&&c===car?streetWall(c,streets):wall(c),c)
+    record(streets&&(c===car||c.driver)?streetWall(c,streets):wall(c),c)
    }
   }
   for(let i=0;i<cars.length;i++){
@@ -272,12 +305,17 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
    for(let k=i+1;k<cars.length;k++){
     const b=cars[k]
     if(b.s-a.s>10)break
-    if(a.air||b.air||a.roof||b.roof||Math.abs(a.h-b.h)>1.6)continue
+    if(a.finished||b.finished||a.air||b.air||a.roof||b.roof||Math.abs(a.h-b.h)>1.6)continue
     const hit=contact(a,b)
     if(hit)record(resolve(a,b,hit),a,b)
    }
   }
   if(!car.air)car.travel=(car.travel||0)+STEP*longitudinal(car)
+  if(sim.contest){
+   sim.contest.step()
+   // Traffic generation must not depend on display refresh rate.
+   if(sim.moving&&sim.contest.ticks%12===0)raceTraffic()
+  }
   sim.peak=Math.max(sim.peak,mph(Math.hypot(car.vs,car.vx,car.vh)))
  }
  sim.tick=(dt,input)=>{
@@ -286,7 +324,7 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
   lag+=Math.min(.35,dt)
   while(lag>=STEP&&sim.moving){step(input);lag-=STEP}
   if(!sim.moving)lag=0
-  stream()
+  if(!sim.contest)stream()
  }
  sim.depart=(mode='free',target)=>{
   const kick=!car.air&&!car.ramp
@@ -296,6 +334,7 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
   sim.lastJump=sim.route=null
  }
  sim.repair=()=>{
+  if(sim.contest)return sim.contest.recover()
   // Keep wrecks in the world and find space in the empty outer lane.
   let s=car.s
   while(sim.cars.some(c=>c!==car&&Math.abs(c.s-s)<10&&c.x>15.2))s+=10

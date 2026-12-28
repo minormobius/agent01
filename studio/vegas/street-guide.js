@@ -14,7 +14,7 @@ const places=[
  ['linq','Alley off Flamingo','East side'],
  ['alley','Alley off Reno','South Strip']
 ]
-export function streetGuide(hud,sim,select,clear){
+export function streetGuide(hud,sim,select,clear,atlas){
  const {streets,car}=sim
  const button=document.createElement('button')
  button.id='radar';button.title='Explore side streets (M)'
@@ -27,6 +27,7 @@ export function streetGuide(hud,sim,select,clear){
  dialog.setAttribute('aria-labelledby','streetsTitle')
  dialog.innerHTML='<div class="title"><h2 id="streetsTitle">Side streets</h2><button aria-label="Close">'+icon('close')+'</button></div>'+
   '<p>Turn off the Strip anywhere, or pick a starting point. Slow down for tight turns and release the wheel to hold your heading.</p>'+
+  '<button id="viewAtlas">Strip map · Both faces '+icon('right')+'</button>'+
   '<div class="key"><i></i>Strip<i></i>Roads<i></i>Alleys<i></i>Ramps</div>'+
   '<div class="choices">'+places.map(([id,name,area])=>'<button data-street="'+id+'"><b>'+name+'</b><span>'+area+'</span>'+icon('right')+'</button>').join('')+'</div>'+
   '<p>Use Repair or R to get back to the boulevard.</p>'
@@ -36,6 +37,7 @@ export function streetGuide(hud,sim,select,clear){
   dialog.showModal()
  }
  button.onclick=open
+ $('viewAtlas').onclick=()=>{dialog.close();atlas(sim)}
  dialog.querySelector('.title button').onclick=()=>dialog.close()
  dialog.onclick=e=>{
   const id=e.target.closest('[data-street]')?.dataset.street

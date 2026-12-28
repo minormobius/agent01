@@ -382,7 +382,7 @@ export function fleet(scene){
   const visible=new Set()
   if(sim)for(const c of sim.cars){
    const dist=Math.abs(c.s-sim.car.s)
-   if(dist>400||hood&&c===sim.car)continue
+   if(c.finished||dist>400||hood&&c===sim.car)continue
    visible.add(c)
    const low=dist>65
    let o=drawn.get(c)

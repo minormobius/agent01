@@ -1,3 +1,4 @@
+import {stripMap} from './strip-map.js'
 import {closest,indoor,initial,roofId} from './interiors.js'
 import {stand,exitVehicle,towardStrip,edgeDistance,leap,runUp,pull,retry,toggleSuit,glide,walk,toRim} from './parachute.js'
 import {windSound} from './roar.js'
@@ -88,12 +89,17 @@ function overlook(id,base){
  }
  selected='';parked=null;mode(true)
 }
+function overview(){
+ view.atlas({car:{s:state.s,x:state.x||0,a:state.yaw||0}})
+}
 function setupDestinations(){
- for(const [place,title,sub] of [['races','Midnight Drag','Head-to-head race'],['heists','Heists','Scavenger hunt'],['inside','Grand Canal','The Venetian'],['buildings','All interiors',data.sites.length+' addresses']]){
+ for(const [place,title,sub] of [['road','Street race','6 cars · Traffic'],['atlas','Strip map','Roads and ramps'],['races','Midnight Drag','Head-to-head race'],['heists','Heists','Scavenger hunt'],['inside','Grand Canal','The Venetian'],['buildings','All interiors',data.sites.length+' addresses']]){
   const b=document.createElement('button')
   b.dataset.place=place
   b.innerHTML='<span>✧</span>'+title+'<small>'+sub+'</small>'+icon('right')
   b.onclick=()=>{
+   if(place==='road'){$('list').close();return getIn(null,null,'street')}
+   if(place==='atlas'){$('list').close();return overview()}
    if(place==='races'){$('list').close();return $('races').click()}
    if(place==='heists')return $('heists').click()
    location.href=indoor('venetian',state.s>=L?2:1,2)+(place==='buildings'?'&browse':'')
@@ -567,6 +573,7 @@ try{
   landmarks:{...city.landmarks,heliport:[x,s,4]}}
  data.streets=streetMap(data)
  view=init(canvas,data)
+ view.atlas=stripMap(data.streets,data.landmarks)
  controls()
  setupDestinations()
  const params=new URLSearchParams(location.search)
@@ -597,7 +604,8 @@ try{
   if(params.has('wingsuit'))state.suitReady=true
  }
  if(params.has('cruise')&&!onLedge()){mode(true);play(true)}
- if(params.has('race'))getIn(null,null,params.get('race')||'lap')
+ if(params.has('map'))overview()
+ else if(params.has('race'))getIn(null,null,params.get('race')||'lap')
  else if(params.has('fly'))takeOff(params.has('tour'))
  else if(params.has('street')){
   const spot=data.streets.start(params.get('street'))

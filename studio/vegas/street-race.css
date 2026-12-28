@@ -1,0 +1,148 @@
+/* Shared map, including free drive and drag charge strips */
+#stripAtlas{width:min(94vw,1060px);max-width:none;height:min(92dvh,915px);max-height:none;background:#120e24fa;padding:15px;gap:12px;overflow:hidden}
+#stripAtlas::backdrop{background:#050313aa}
+#stripAtlas h2{font-weight:820;font-size:22px;font-style:italic}
+#atlasStatus{font-size:13px;color:var(--mint);margin-left:auto;margin-right:16px}
+.mapPane{position:relative;flex:1;min-height:0}
+.mapPane canvas{position:absolute;inset:0;width:100%;height:100%;background:#151026;border-radius:16px;border:1px solid #a7c6ff38;cursor:grab;touch-action:none}
+.mapPane canvas:active{cursor:grabbing}
+#mapZoom{position:absolute;top:12px;right:12px;display:grid;border:1px solid #fff3;border-radius:20px;background:#1b1531eb;box-shadow:0 6px 20px #05041666}
+#mapZoom button{width:40px;height:43px;font-size:21px;font-weight:700}
+#mapZoom button+button{border-top:1px solid #fff2}
+#mapScale{position:absolute;bottom:12px;left:15px;font-weight:600;font-size:11px;text-align:center;white-space:nowrap;border-bottom:2px solid;padding-bottom:2px;text-shadow:0 2px 5px black}
+#mapModes,#mapKey{display:flex;justify-content:center;align-items:center;gap:6px}
+#mapModes button,#viewAtlas{background:#2c2343;border:1px solid #e5dbff21;border-radius:13px;flex:1;max-width:190px;font-size:14px;font-weight:690;height:42px}
+#mapModes button[aria-pressed=true]{color:#0c0b22;background:var(--mint)}
+#mapKey{gap:15px;font-size:12px;color:#c9c2e6;flex-wrap:wrap}
+#mapKey b{color:#ffcf70}
+#mapKey i,#mapKey span,#mapKey em{font-style:normal;display:flex;align-items:center;gap:5px}
+#mapKey em{color:var(--mint)}
+#mapKey :is(span,i):before{content:'';width:12px;background:#b0aac7;height:4px}
+#mapKey span+span:before{background:#766393}
+#mapKey i:before{background:var(--pink)}
+#viewAtlas{max-width:none;flex:none;margin-bottom:12px;color:var(--mint)}
+#invitation{padding-bottom:10px}
+.switchMeet{display:flex;gap:5px;justify-content:space-around;margin-top:6px}
+.switchMeet button,#toDrag{height:35px;color:var(--mint);gap:4px;font-size:14px}
+.switchMeet svg,#toDrag svg{height:16px;width:16px}
+.switchMeet #dragMap{color:#e8deff}
+@media(max-width:580px){
+ #stripAtlas{padding:11px;gap:9px;height:92dvh}
+ #stripAtlas h2{font-size:18px}
+ #atlasStatus{font-size:11px;margin-right:9px}
+ #mapModes button{font-size:12px}
+ #mapKey{gap:4px 11px;font-size:11px}
+}
+@media(max-height:510px){
+ #stripAtlas{gap:6px;padding:6px 12px;height:96dvh}
+ #stripAtlas h2{font-size:18px}
+ #stripAtlas .title button,#mapModes button{height:32px;font-size:12px}
+ #mapKey{font-size:10px}
+ .switchMeet button{font-size:12px;height:29px}
+}
+/* Six-car field */
+#cockpit.streetMeet :is(#out,#ramps,#routeStrip,#flightNav,#radar,#jumpInfo,#pit,#feedback,#freeze,#spaceMap,#beacon,#courseStats){display:none!important}
+#cockpit.atMeet>:not(#meet){display:none!important}
+#meet{--gold:#ffcc65;--aqua:#60f5ff;position:absolute;inset:0;text-align:center;pointer-events:none}
+#cockpit.streetMeet .headTools{margin-left:auto}
+#cockpit.streetMeet #raceTop{z-index:2}
+.meetTop{position:absolute;left:var(--edge);top:var(--roof);display:flex;gap:8px}
+.atMeet .meetTop{right:var(--edge);justify-content:space-between}
+#backDrive,#meetMap{border-radius:30px;padding:0 16px}
+#backDrive svg{transform:rotate(180deg)}
+#meetMap{color:var(--mint);margin-left:auto}
+#meetMap svg{width:17px}
+.atMeet #meet{background:linear-gradient(transparent 24%,#08021955 63%,#070315bf)}
+#roadInvite{padding-bottom:9px}
+#roadInvite h2{margin-bottom:11px}
+#roadChoices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#roadChoices button{font-size:14px;height:40px;border-radius:12px;gap:5px;background:#2d2443;border:1px solid #cfc1f92b}
+#roadChoices button[aria-pressed=true]{color:#140e28;background:var(--aqua);border-color:#c4ffff}
+#roadChoices button:hover{border-color:var(--aqua)}
+#roadDetail{margin:12px auto 0;color:var(--aqua);font-size:13px;font-weight:660}
+#roadTip{margin:9px 0 15px;line-height:1.42;min-height:2.84em;text-wrap:balance}
+#meet .raceMain{background:var(--pink);height:48px;width:100%;color:#19081e;font-size:16px;font-weight:810;border-radius:14px;box-shadow:0 2px 23px #ff388c44}
+#meet .raceMain:hover{background:#ff8fb5}
+#toDrag{margin-top:5px;color:#f1dcff}
+#checkpointInfo{position:absolute;top:var(--roof);left:50%;translate:-50%;width:clamp(295px,33vw,440px);border:1px solid #d0bafa3b;border-radius:18px;background:#0e0d22db;padding:9px 15px;box-shadow:0 6px 21px #0a032045}
+#checkpointInfo>div{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+#checkpointInfo strong,#roadClock{font-size:18px;letter-spacing:-.035em;font-weight:810}
+#checkpointInfo strong{color:var(--aqua);font-style:italic}
+#gateNow{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:760}
+#roadPips{margin:5px 0 7px}
+#checkpointInfo #roadPips{gap:3px}
+#roadPips i{flex:1;height:3px;border-radius:4px;background:#716c88}
+#roadPips i.past{background:var(--aqua)}
+#roadPips i.next{background:var(--gold);box-shadow:0 0 7px #ffcc6599}
+#driveTo{color:var(--gold)}
+#driveTo.braking{color:#ff8299}
+#driveTo i svg{stroke-width:3;width:18px;height:18px}
+#driveTo b{margin-right:auto}
+#gateMeters{font-weight:690}
+#roadSignal,#roadNote{position:absolute;top:25%;left:50%;translate:-50%;font-weight:920;text-shadow:0 2px 10px #06031d,0 1px 25px #0e0825;white-space:nowrap;line-height:1}
+#roadSignal{font-size:clamp(40px,9vh,80px);text-transform:uppercase;font-style:italic}
+#roadSignal.go{color:#66ffb0}
+#roadNote{top:auto;bottom:26%;font-size:15px;font-weight:720;padding:8px 15px;border-radius:20px;background:#0e0923df}
+#roadNote:empty{display:none}
+#raceRadar{position:absolute;left:var(--edge);bottom:calc(var(--ground) + var(--stick-size) + 21px);width:clamp(126px,15vw,182px);height:auto;aspect-ratio:1;border:2px solid #dcd4ff70;box-shadow:0 6px 18px #110029a8;border-radius:50%}
+#raceRadar canvas{position:absolute;width:100%;height:100%;border-radius:50%;background:#14102a}
+#raceRadar b{position:absolute;bottom:-8px;font-size:11px;padding:5px 12px;border-radius:20px;background:#16122d;border:1px solid #ded7ff80}
+#roadFinish{padding-bottom:8px}
+#roadFinish h2{margin:3px 0 11px}
+#roadBoard{display:grid;gap:2px}
+#roadBoard div{display:flex;align-items:center;gap:10px;border-radius:7px;padding:5px 11px;text-align:left;font-size:13px;background:#e4deff0b}
+#roadBoard .mine{background:#ffca5721}
+#roadBoard b{color:var(--racer)}
+#roadBoard i{font-weight:820;width:1em}
+#roadBoard span{margin-left:auto}
+#roadScore{font-size:13px;color:var(--aqua);margin:10px auto}
+.halted #roadFinish{bottom:auto;top:50%;translate:-50% -50%}
+@media(min-width:820px) and (min-aspect-ratio:5/4){
+ .halted #roadFinish{translate:0 -50%}
+}
+@media(max-width:760px){
+ #checkpointInfo{top:calc(var(--roof) + var(--diam) + 8px);width:min(310px,94vw);padding:7px 12px}
+ #checkpointInfo>div{font-size:12px}
+ #checkpointInfo strong,#roadClock{font-size:16px}
+ #roadPips{margin:4px 0}
+ #roadSignal{top:26%}
+ #roadNote{bottom:calc(var(--ground) + var(--stick-size) + 57px);font-size:12px;max-width:49vw;white-space:normal;line-height:1.3;padding:6px 8px}
+ #raceRadar{width:clamp(96px,27vw,132px)}
+ #roadDetail{font-size:12px}
+ #roadTip{font-size:13px;min-height:0}
+}
+@media(max-width:365px){
+ #roadTip{font-size:12px}
+ #roadChoices button{font-size:12px}
+ #roadDetail{font-size:11px}
+ #roadScore{font-size:11px}
+ #meet .raceMain{font-size:14px}
+ .switchMeet button{font-size:12px}
+}
+@media(max-height:710px){
+ #roadInvite,#roadFinish{padding:10px 13px 5px}
+ #roadInvite h2,#roadFinish h2{font-size:26px;margin-bottom:6px}
+ #roadChoices button{height:31px;font-size:12px}
+ #roadBoard div{padding:2px 9px;font-size:12px}
+ #roadDetail,#roadScore{margin:6px auto;font-size:11px}
+ #roadTip{margin:7px 0;font-size:12px;min-height:0}
+ #meet .raceMain{height:38px;font-size:14px}
+ #toDrag,.ticketFoot button{height:27px;font-size:12px}
+ #roadSignal{font-size:40px}
+}
+@media(max-height:510px) and (min-width:535px){
+ .atMeet .meetTop{right:auto;flex-direction:column}
+ .halted #roadFinish{translate:0 -50%}
+ #checkpointInfo{top:var(--roof);width:39vw;padding:4px 9px}
+ #checkpointInfo strong,#roadClock{font-size:14px}
+ #checkpointInfo>div,#gateNow{font-size:10px}
+ #roadSignal{top:24%;font-size:36px}
+ #raceRadar{width:clamp(63px,22vh,88px)}
+ #roadNote{bottom:25%;font-size:11px}
+ #roadTip{font-size:11px}
+ #roadDetail{font-size:10px}
+ #roadChoices button{font-size:11px}
+ #meet .raceMain{font-size:12px}
+ #meetMap{padding:0 10px}
+ #cockpit.streetMeet .headTools{gap:4px}
+}

@@ -26,7 +26,7 @@ function segment(x,s,u,v,props){
 }
 const along=(e,x,s)=>Math.max(0,Math.min(1,((x-e.x)*e.dx+(s-e.s)*e.ds)*e.scale))
 export function streetMap(data){
- const lanes=grid(),walls=grid(),buildings=grid(),paths=[]
+ const lanes=grid(),walls=grid(),buildings=grid(),paths=[],blocks=[]
  const {floors,water}=data.clearance
  data.roads.forEach(([d,w],id)=>{
   if(d===4||d===6)return // pedestrian paths, including bridges over traffic
@@ -48,6 +48,7 @@ export function streetMap(data){
  }
  function block(rings){
   if(!rings.length)return
+  blocks.push(rings)
   const xs=[],ss=[]
   for(const w of rings){
    perimeter(w)
@@ -121,5 +122,5 @@ export function streetMap(data){
    if(h){p.s-=h.n.s*h.depth;p.x-=h.n.x*h.depth}
   }
  }
- return {paths,road,start,obstacle,solid,walk,water,buildings,lanes}
+ return {paths,blocks,road,start,obstacle,solid,walk,water,buildings,lanes}
 }

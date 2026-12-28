@@ -121,8 +121,7 @@ export function navigation(hud,view,sim,pilot,resume){
     mode==='cross'||mode==='land'?'Steer to take over':'Tap the city to orbit a point'
   }
  }
- function pose(camera,front,look,tilt){
-  const z=c.space
+ function pose(camera,front,look,tilt,z=c.space){
   const narrow=camera.aspect<.85
   const q=z.q.clone().multiply(new T.Quaternion().setFromAxisAngle(new V(0,0,1),z.bank*.48))
   const up=vertical(q),dir=nose(q).applyAxisAngle(up,-look)

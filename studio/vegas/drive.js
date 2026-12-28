@@ -1,3 +1,5 @@
+import {raceMeet} from './race-meet.js'
+import {isStreet} from './street-race.js'
 import {duel} from './drag.js'
 import {navigation} from './navigation.js'
 import {releasePointers} from './input.js'
@@ -137,7 +139,7 @@ function tyreFX(scene){
 }
 export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  const {scene,roofs,streets}=view
- const sim=parked||createRun(start,702,roofs,streets),{car}=sim
+ let sim=parked||createRun(start,702,roofs,streets),{car}=sim
  if(jump)sim.lineUp(jump)
  else if(spot){
   sim.explore(spot,0)
@@ -155,9 +157,10 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   timer=slow=flash=shake=look=swing=0;lastHit=-1;bumper=false
   setPause(false);dashboard()
  }
+ let meet=null
  const clear=()=>{releaseAll();audio.mute()}
  const menu=jumpMenu(hud,sim,id=>{sim.lineUp(id);reposition()},clear)
- const guide=streetGuide(hud,sim,p=>{sim.explore(p);reposition()},clear)
+ const guide=streetGuide(hud,sim,p=>{sim.explore(p);reposition()},clear,view.atlas)
  function releaseAll(){
   releasePointers();keys.clear();controls.reset();dragging=false
  }
@@ -178,6 +181,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   $('scene').focus()
  }
  function repair(){
+  if(meet)return meet.repair()
   sim.repair();fx.clear();tyres.clear();timer=slow=flash=shake=look=swing=0;lastHit=-1
   setPause(false);note('Repaired · Outside lane clear');dashboard()
  }
@@ -188,22 +192,45 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  const nav=navigation(hud,view,sim,false,()=>setPause(false))
  let race=null
  const offer=$('races').cloneNode(true)
- offer.id='raceOffer';offer.title='Drag race (T)'
+ offer.id='raceOffer';offer.title='Drag or street race (T)'
  $('flightNav').append(offer)
  offer.onclick=()=>challenge()
  function challenge(id){
-  if(race||car.space||car.air||car.ramp)return
+  if(race||meet||car.space||car.air||car.ramp)return
+  if(isStreet(id)){
+   clear();reposition();audio.mute()
+   const prior=sim
+   sim=createRun(car.s,732,roofs,streets);car=sim.car
+   hud.classList.add('streetMeet')
+   meet=raceMeet({scene,hud,sim,base:prior.car.s,id,advance,releaseAll,reduce,audio,atlas:view.atlas,close(finished,next){
+    meet.dispose();meet=null
+    hud.classList.remove('streetMeet')
+    // Free drive's menus and navigation retain the original run and
+    // vehicle. Carry the finishing pose (including flight) back to them.
+    if(finished){
+     prior.explore(car,0)
+     prior.route=sim.route;prior.boost=sim.boost;prior.lock=sim.lock
+     prior.moving=true
+    }
+    sim=prior;car=sim.car
+    reposition()
+    if(next)challenge(next)
+   }})
+   return
+  }
   clear();fx.clear();tyres.clear();jets.update(sim);pads.show(false)
   hud.classList.add('racing')
-  race=duel({hud,scene,render,audio,advance,releaseAll,reduce,id,start:car.s,close(finish){
+  race=duel({hud,scene,render,audio,advance,releaseAll,reduce,id,atlas:view.atlas,start:car.s,close(finish,next){
    race.dispose();race=null
    hud.classList.remove('racing');pads.show(true)
    if(finish!=null)sim.explore({s:wrap(finish,L*2),x:11.25,a:0},0)
    reposition()
+   if(next)challenge(next)
   }})
  }
  function key(code){
   if(race)return race.key(code)
+  if(meet)return code==='KeyC'&&meet.racing?camera():meet.key(code)
   if(code==='KeyT')return challenge()
   if(nav.key(code))return
   if(code==='KeyM'){guide.open();return}
@@ -221,26 +248,28 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  $('resume').onclick=()=>setPause(false)
  $('engine').onclick=()=>{$('engine').innerHTML=symbol(audio.toggle()?'sound':'silent')}
  const controls=vehicleControls(hud,advance,()=>{
-  if(paused)return false
+  if(paused||meet&&!meet.racing)return false
   audio.unlock()
   return true
  })
  function update(dt){
   if(race)return race.update(dt)
   const input=controls.read(keys,!!(car.air||car.space))
-  if(!changed&&(paused||!sim.moving&&timer<=0&&!input.gas&&!input.brake&&!input.boost))return false
+  if(!meet&&!changed&&(paused||!sim.moving&&timer<=0&&!input.gas&&!input.brake&&!input.boost))return false
   changed=false
-  if(paused)dt=0
+  if(paused||meet?.paused)dt=0
   const elapsed=dt*(slow>0?.26:1)
   slow=Math.max(0,slow-dt)
   timer-=dt;swing=Math.max(0,swing-dt);flash=Math.max(0,flash-3*dt);shake*=Math.exp(-dt*5)
   if(!dragging&&!paused&&sim.moving){
    az*=Math.exp(-dt*5);rise*=Math.exp(-dt*5)
   }
-  sim.tick(elapsed,input)
+  if(meet)meet.tick(dt,input)
+  else sim.tick(elapsed,input)
   for(const e of sim.events){
    if(e.type){
-    if(e.type==='recover'){note('Missed the landing · Back on the Strip',2.8);releaseAll()}
+    if(e.type==='recover'&&meet)releaseAll()
+    if(e.type==='recover'&&!meet){note('Missed the landing · Back on the Strip',2.8);releaseAll()}
     if(e.type==='land')controls.reset()
     if(e.type==='land'||e.type==='road'){
      if(!reduce)shake=.083
@@ -253,7 +282,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
     audio.crash(e.delta)
     if(e.delta>6&&e.time-lastHit>.5){
      lastHit=e.time
-     if(!reduce){slow=1.06;flash=.69;if(e.delta>15&&!bumper)swing=1.7;shake=Math.min(.19,e.delta*.007)}
+     if(!reduce){slow=meet?0:1.06;flash=.69;if(e.delta>15&&!bumper)swing=1.7;shake=Math.min(.19,e.delta*.007)}
      note((e.wall?'Barrier':'Impact')+' · '+mph(e.v)+' mph closing speed',2.1)
     }
    }
@@ -265,10 +294,10 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   look+=((!car.air&&!car.roof&&!car.ramp&&longitudinal(car)<-.8?Math.PI:0)-look)*(1-Math.exp(-dt*5))
   const ratios=[0,15,26,39,53,69,87,106,127]
   const rpm=clamp(v/ratios[g==='R'?1:g],0,1)
-  audio.update(sim.moving&&!paused,input.gas||input.boost,rpm,v,car.boosting)
+  audio.update(meet?meet.racing:sim.moving&&!paused,input.gas||input.boost,meet?.intro ? .36 : rpm,v,car.boosting)
   dashboard(v,g)
   pads.update(sim);jets.update(sim)
-  render(sim,bumper&&!paused)
+  render(sim,bumper&&!paused&&(!meet||!meet.intro&&meet.racing))
   return true
  }
  function dashboard(v=Math.hypot(car.vs,car.vx,car.vh),g=gear(car.air?v:longitudinal(car))){
@@ -284,7 +313,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   const caption=car.air||car.ramp||car.space?'Bail out':'Exit car'
   if($('out').lastChild.nodeValue!==caption)$('out').lastChild.nodeValue=caption
   offer.hidden=!!(car.space||car.ramp||car.air)
-  menu.update(paused);guide.draw(paused);nav.update(paused)
+  if(!meet){menu.update(paused);guide.draw(paused);nav.update(paused)}
   $('feedback').hidden=timer<=0||paused
   hud.style.setProperty('--flash',flash)
   hud.classList.toggle('boosting',!!car.boosting&&!paused)
@@ -295,7 +324,9 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  dashboard()
  function pose(camera){
   if(race)return race.pose(camera)
-  if(car.space)return nav.pose(camera,bumper&&!paused,az,rise)
+  if(meet?.intro)return meet.pose(camera)
+  if(meet&&camera.view?.enabled)camera.clearViewOffset()
+  if(car.space)return nav.pose(camera,bumper&&!paused,az,rise,car.space)
   const {s,x}=car,b=car.ramp||car.air||car.roof?frame(s):roadFrame(s,x)
   const sweep=paused?0:Math.sin(swing*Math.PI/1.7)**2
   const back=car.a+look+sweep*(x>0?.73:-.73)
@@ -333,7 +364,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
    }
    return rush*rush*(car.boosting?1:.64)*(1-mix)
   }
-  if(bumper&&!paused){
+  if(bumper&&!paused&&(!meet||meet.racing)){
    camera.position.copy(pos).addScaledVector(ahead,2.32).addScaledVector(up,1.04)
    camera.lookAt(camera.position.clone().add(ahead).addScaledVector(up,.033-rise))
    camera.fov=(narrow?94:76)+rush*13
@@ -354,13 +385,13 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   }
   return paused?0:rush*rush*(car.boosting?1:.64)
  }
- return {navigate:id=>!race&&nav.choose(id),pick:(...args)=>!race&&nav.pick(...args),beacon:nav.beacon,challenge,
-  get paused(){return race?race.paused:paused},get car(){return race?race.car:car},
-  update,key,pose,pause:()=>race?race.pause():setPause(true),
-  drag(x,y){if(race)return;changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},
+ return {navigate:id=>!meet&&!race&&nav.choose(id),pick:(...args)=>!meet&&!race&&nav.pick(...args),beacon:nav.beacon,challenge,
+  get paused(){return meet?meet.paused:race?race.paused:paused},get car(){return race?race.car:car},
+  update,key,pose,pause:()=>meet?meet.pause():race?race.pause():setPause(true),
+  drag(x,y){if(race||meet&&!meet.racing)return;changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},
   release(){dragging=false},
   destroy(){
-   race?.dispose();releaseAll();render(null);fx.dispose();tyres.dispose();audio.dispose();menu.dispose();guide.dispose();pads.dispose();jets.dispose();hud.remove();document.body.classList.remove('driving')
+   meet?.dispose();race?.dispose();releaseAll();render(null);fx.dispose();tyres.dispose();audio.dispose();menu.dispose();guide.dispose();pads.dispose();jets.dispose();hud.remove();document.body.classList.remove('driving')
    sim.moving=false
    Object.assign(car,{boosting:false,brake:false,vs:0,vx:0,roofSpeed:0,spin:0,roll:0,pitch:0,skid:0,steer:0})
    return sim

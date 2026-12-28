@@ -15,7 +15,7 @@ const set=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t}
 function distance(m){
  return m<1000?Math.round(m)+' m':(m*.001).toFixed(2)+' km'
 }
-export function duel({hud,scene,render,audio,advance,releaseAll,reduce,id,start,close}){
+export function duel({hud,scene,render,audio,advance,releaseAll,reduce,id,atlas,start,close}){
  let sim,road,camera,paused=false,hood=false,clock=0
  const root=document.createElement('section')
  root.id='duel';root.setAttribute('aria-label','Midnight Drag')
@@ -32,6 +32,7 @@ export function duel({hud,scene,render,audio,advance,releaseAll,reduce,id,start,
   <div id="raceDetail"></div>
   <p>Launch on green. Shift when the bar hits mint.<br><span id="padTip"></span></p>
   <button class="raceMain" id="acceptRace">Accept race ${icon('right')}</button>
+  <div class="switchMeet"><button id="toStreet">Street race ${icon('right')}</button><button id="dragMap">${icon('pin')} Strip map</button></div>
  </div>
  <div id="raceLive">
   <div id="dragTiming">
@@ -131,6 +132,8 @@ export function duel({hud,scene,render,audio,advance,releaseAll,reduce,id,start,
  for(const b of choices)b.onclick=()=>select(b.dataset.length)
  $('leaveRace').onclick=$('quitRace').onclick=leave
  $('holdRace').onclick=pause
+ $('toStreet').onclick=()=>close(null,'street')
+ $('dragMap').onclick=()=>atlas(sim)
  $('acceptRace').onclick=accept
  $('again').onclick=()=>{
   if(!paused){select(sim.event.id);accept()}
@@ -149,6 +152,7 @@ export function duel({hud,scene,render,audio,advance,releaseAll,reduce,id,start,
  button($('dragLeft'),()=>sim.change(0))
  button($('dragRight'),()=>sim.change(1))
  function key(code){
+  if(code==='KeyM'){audio.mute();releaseAll();atlas(sim);return}
   if(code==='Escape'){
    if(paused||sim.phase==='invite'||sim.phase==='result')leave()
    else pause()
