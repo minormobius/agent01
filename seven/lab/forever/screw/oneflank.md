@@ -3,6 +3,7 @@
 28 December 2026 · Computer-assisted proof draft for independent review
 
 [Follow-up · 50/59 without outer repetition](twelve.md) ·
+[The two middle spans cannot both return exactly](paired.md) ·
 [Previous two-sided test](flanks.md) · [Exact algebra](flank_motion.py) ·
 [Count](oneflank.py) · [Interactive patterns](https://proofs.mino.mobi/seven/explore/returns#spread)
 
