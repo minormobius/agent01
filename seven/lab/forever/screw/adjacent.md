@@ -231,7 +231,7 @@ Enlarge the quiet set to the union
 
     r ≤ 1.158     or     (r ≤ 1.370 and β ≤ 0.001).
 
-The new part is closed up to the overlap with the old part.
+Both conditions are closed under taking limits.
 To prove isolation for the union, a third run of the §2 checker
 uses 2.2 in place of 0.73, C = 2.4, target T = 1.190 and the
 two normal coefficients −2.8 in place of −1.8. It proves
@@ -266,7 +266,7 @@ supply at least
 Indeed between these breakpoints the lower bound is concave in
 β, and beyond the last one it increases. Also D ≥ P(q) by the
 concentration argument of §3. At s = 1/4 the minimum is P(1.370),
-greater than 1.780. At s = 1 the minimum equals q.
+between 1.7799 and 1.7800. At s = 1 the minimum equals q.
 
 Reserve instead
 

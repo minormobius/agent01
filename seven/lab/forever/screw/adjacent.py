@@ -48,6 +48,10 @@ def share(degree, target):
         payment(F(137, 100)), *(payment(q - 2 * b) + 2 * power(b) for b in corners)
     )
     assert nonquiet >= payment(q)
+    if degree == 4:
+        assert nonquiet == payment(F(137, 100))
+        assert F(17799, 10000) < nonquiet < F(178, 100)
+        assert F(7799, 10000) ** 4 < F(37, 100) < F(78, 100) ** 4
 
     def bound(t):
         y = max(m - h_hi * t, (n - h_hi * t) / c)
