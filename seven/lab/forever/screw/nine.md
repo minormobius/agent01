@@ -264,3 +264,17 @@ one member, so branch over all available choices. Every
 passing subset in a search with an asserted placement already
 exhausts its budget. The final loop checks the clipped counts
 and the only possible equality costs.
+
+### Optional whole-block cross-check
+
+With python-sat installed, run `python3 -B nine_sat.py`.
+This [separate implementation](nine_sat.py) builds the collars
+afresh and uses a single budget over positions 7–51 through
+ring eight. It applies the two geometric rules to all matching
+repeats within the indicated ranges, without the regional costs
+or the case split in §4. The starting requirements are the same
+five windows in §3. The 23,229 variables and 68,522 local clauses
+accept the listed support. Forbidding that set of twenty while
+imposing a total budget of twenty gives an unsatisfiable formula.
+This checks the discrete implications, leaving actual 3D motion
+unresolved.
