@@ -182,5 +182,5 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions")
     for test in argv[1:] or ["witnesses"]:
         {"witnesses": witnesses, "floor": floor, "retain": retain, "six": lambda: confined(6),
-         "seven": lambda: confined(7), "eight": lambda: confined(8, 45),
+         "seven": lambda: confined(7), "eight": lambda: confined(8),
          "scan": lambda: confined(8, scan=True)}[test]()

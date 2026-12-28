@@ -2,6 +2,7 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+[Two pins now exclude H53 and its reversal](twopins.md) ·
 [Follow-up · 50/59 without outer repetition](twelve.md) ·
 [The two middle spans cannot both return exactly](paired.md) ·
 [Previous two-sided test](flanks.md) · [Exact algebra](flank_motion.py) ·
@@ -35,8 +36,8 @@ Rearrangement matters. Confine activity through ring seven instead
 and allow a complete rearrangement. The tests then have exactly
 **two minimum patterns at 53**, related by reversal. Both stop on
 ring three. This gives necessary conditions on binary activity.
-Existence of motions for those patterns and the global embedding
-question remain open.
+The subsequent two-pin test excludes both patterns. The global
+embedding question remains open.
 
 ## 1. The center direction
 
@@ -231,15 +232,13 @@ the interval replay. Then in this directory run
 
 With activity allowed through ring eight the 587,816 clauses
 already reject a budget of 41, raising the earlier bound to **42**.
-The full 604,542 clauses reject 42 through 45. This gives **at least 46**
-through ring eight. The replays in order are
+The full 604,542 clauses reject budgets through 52 and have
+exactly the same reversal pair at 53 as through ring seven.
+Both fail the [subsequent two-pin test](twopins.md). The replays
+in order are
 
     python3 -B oneflank.py floor
     python3 -B oneflank.py eight
-
-To continue through 53 or the first earlier hit, run
-`python3 -B oneflank.py scan`. The eight-ring count above
-claims only the completed exclusions through 45.
 
 The algebra uses SymPy. The counts use python-sat with assertions
 enabled. The solver is trusted for the unsatisfiable bounds. The

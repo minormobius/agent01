@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Later exclusion of H53 at the first rim](twopins.md) ·
 [H53 and its reversal](oneflank.md#5-counting-repeats) ·
 [Viewer](https://proofs.mino.mobi/seven/explore/returns#spread) ·
 [Open count through twelve rings](twelve.md)
@@ -12,7 +13,7 @@ have the same limiting position**. The same holds for 106,109,112
 in the second run. The two runs correspond under the known
 shape period. Thus at least one of the same two middle spans
 must stay open in both. The result applies in reverse order
-to H53R. It leaves the case of distinct endpoints open.
+to H53R. The argument also applies to the final run of eleven in K71.
 
 ## 1. Motion at the ends of a closed span
 
