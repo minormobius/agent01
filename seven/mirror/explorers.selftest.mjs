@@ -1,4 +1,5 @@
-import {repeats,conflicts} from '../explore/returns-wheel.js'
+import {doubleTurn} from '../explore/returns-four.js'
+import {repeats,conflicts,tails,blocked,triples} from '../explore/returns-wheel.js'
 import {candidates,comparePlacements} from '../explore/returns-pairs.js'
 import {joined,unjoined} from '../explore/returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
@@ -1046,6 +1047,87 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
   for(const [d,i] of conflicts[key])assert.ok(rows[d-2].ids.includes(i))
  }
  console.log('36 repeat diagrams, 18 reversal pairs and 13 five-corner conflicts pass.')
+ assert.equal(Object.keys(tails).length,90)
+ assert.equal(Object.keys(blocked).length,142)
+ const tailSet=new Set()
+ for(const rows of Object.values(tails)){
+  assert.equal(rows.length,7)
+  assert.equal(rows.reduce((n,r)=>n+r.ids.length,0),36)
+  tailSet.add(rows.map(r=>r.ids.join(',')).join('/'))
+  for(const [j,row] of rows.entries()){
+   assert.equal(row.ring,j+2)
+   assert.equal(row.ids.length,row.x.length)
+   assert.ok(row.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-row.x[k-1]>=13)))
+   if(j)assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+  }
+ }
+ assert.equal(tailSet.size,90)
+ // Rebuild each link from parent counts independently of the layout.
+ const levels=[null,Array.from({length:36},(_,i)=>({parents:Array(1+i%2)}))]
+ for(let d=1;d<=8;d++){
+  const children=[]
+  for(const [i,p] of levels[d].entries()){
+   const n=4-p.parents.length
+   p.kids=Array.from({length:n+1},(_,j)=>children.length+j)
+   for(let j=0;j<n;j++)children.push({parents:j?[i]:[i-1,i]})
+  }
+  levels.push(children)
+ }
+ const linkOf=([d,i])=>{
+  const p=levels[d][i]
+  return [...p.parents.map(k=>[d-1,k]),[d,i+1],...p.kids.map(k=>[d+1,k]).reverse(),[d,i-1]]
+ }
+ for(const [key,[center,...corners]] of Object.entries(blocked)){
+  if(triples[key])continue
+  const diagram=tails[key]||repeats[key]
+  const active=([d,i])=>d===1?(i%2?'110110110':'110111101')[2*Math.floor(i/2)%9]==='1':!!diagram[d-2]?.ids.includes(i)
+  assert.ok(active(center)&&corners.length===4&&corners.every(active),key)
+  const ring=linkOf(center).map(String)
+  const ix=corners.map(v=>ring.indexOf(String(v)))
+  assert.ok(ix.every(i=>i>=0)&&[1,-1].some(dir=>ix.every((i,j)=>i===(ix[0]+dir*j+7)%7)),key)
+  for(const v of corners){
+   const quiet=linkOf(v).filter(q=>String(q)!==String(center)&&!ring.includes(String(q)))
+   assert.ok(quiet.length===4&&!quiet.some(active),key)
+  }
+ }
+ for(let k=-26;k<=26;k++){
+  const {turns,rays}=doubleTurn(k/100)
+  for(const [j,v] of rays.entries()){
+   assert.ok(Math.abs(Math.hypot(...v)-1)<1e-10)
+   assert.ok(Math.abs(Math.hypot(...v.map((x,i)=>x-rays[(j+1)%7][i]))-1)<1e-10)
+  }
+  assert.ok(turns.every(t=>t>0&&t<180))
+  assert.ok(Math.abs(turns.reduce((x,y)=>x+y)-720)<1e-9)
+ }
+ assert.equal(Object.keys(triples).length,16)
+ for(const [key,rows] of Object.entries(triples)){
+  assert.equal(rows.reduce((s,r)=>s+r.ids.length,0),37)
+  const outside=new Set()
+  for(const start of [0,4]){
+   const [o,...group]=blocked[key].slice(start,start+4)
+   const ring=linkOf(o)
+   const a=ring.findIndex(q=>String(q)===String(group[2]))
+   const five=Array.from({length:5},(_,j)=>ring[(a+j+6)%7])
+   assert.deepEqual(five.slice(1,4),group.slice().reverse())
+   for(const [j,v] of five.entries()){
+    assert.ok(rows[v[0]-2].ids.includes(v[1]))
+    const b=linkOf(v),k=b.findIndex(q=>String(q)===String(o))
+    const extra=[...b,...b].slice(k+2,k+6)
+    if(j===0||j===4){
+     const near=linkOf(five[j===0?1:3]).map(String)
+     if(near.includes(String(extra[0])))extra.pop()
+     else extra.shift()
+    }
+    for(const q of extra){
+     outside.add(String(q))
+     assert.equal(rows[q[0]-2].ids.includes(q[1]),false)
+    }
+   }
+  }
+  assert.equal(outside.size,28)
+ }
+ console.log('16 double failures at 37 sites pass.')
+ console.log('126 four-corner obstructions and 53 projected double turns pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])

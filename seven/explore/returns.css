@@ -84,9 +84,9 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #spread [data-count]{padding:4px 2px;white-space:nowrap}
 
 #candidate-picks:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px;margin:10px 0}
-#candidate-picks button,:is(#candidate-case,#repeat-case){font:inherit;font-weight:600;font-size:.9rem;color:var(--sea);background:#f2f8f7;border:1px solid var(--line);border-radius:7px;min-width:0;min-height:44px;cursor:pointer}
+#candidate-picks button,:is(#candidate-case,#repeat-case,#tail-case,#triple-case){font:inherit;font-weight:600;font-size:.9rem;color:var(--sea);background:#f2f8f7;border:1px solid var(--line);border-radius:7px;min-width:0;min-height:44px;cursor:pointer}
 #candidate-picks button{font-size:1.2rem}
-:is(#candidate-case,#repeat-case){width:100%;-webkit-appearance:auto;appearance:auto;padding:0 4px;text-align:center}
+:is(#candidate-case,#repeat-case,#tail-case,#triple-case){width:100%;-webkit-appearance:auto;appearance:auto;padding:0 4px;text-align:center}
 #spread [data-shape]{padding:4px 2px;white-space:nowrap;min-height:44px}
 
 #pairs{scroll-margin-top:12px}
@@ -108,3 +108,9 @@ footer{justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.87rem;co
 #spread #pattern-picks button span{display:block}
 #spread #pattern-picks button strong{display:block;font-size:.96rem}
 #spread .wheel-link{display:block;color:var(--sea);text-align:center;font-weight:600}
+
+#turn-plot{display:block;width:100%;background:#112e40;border-radius:12px}
+#winding input{width:100%;min-height:44px;accent-color:var(--sea);margin:0}
+#winding output{float:right;font-variant-numeric:tabular-nums;color:var(--sea)}
+#winding .weight-links{margin-top:12px}
+#pattern-picks:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
