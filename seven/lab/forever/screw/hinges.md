@@ -2,6 +2,10 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+**Extension.** [Four independent flaps](free_flaps.md) removes the
+ten auxiliary vertices from the exclusion and gives a third family
+in which the four outer flaps can turn separately.
+
 [The construction and exact template](contact.md) · [Earlier scale bound](contact_lock.md) ·
 [Integer checker](hinges.py) · [Certificate](hinges.json) · [Two-angle extension](hinge_family.md) ·
 [Explore the join](https://proofs.mino.mobi/seven/explore/contact.html)

@@ -2,6 +2,10 @@
 
 28 December 2026 · Computer-assisted proof draft for independent review
 
+**Extension.** [Four independent flaps](free_flaps.md) removes the
+ten auxiliary vertices from the exclusion and gives a third family
+in which the four outer flaps can turn separately.
+
 [Fixed contact and proof of the hinge estimates](hinges.md) ·
 [Original parameterization](contact.md) · [Interval checker](hinge_family.py)
 
