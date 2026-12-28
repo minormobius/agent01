@@ -1,6 +1,7 @@
 """Export floating display samples from the interval reconstruction."""
 
 import json
+from credit_caps import certify
 
 from thin_tips import (
     Q,
@@ -54,6 +55,7 @@ def export(s, name):
         "speeds": list(map(number, speed)),
         "lower": [number(row[0]) for row in bal],
         "joint": list(map(number, combined)),
+        "flowMin": list(map(number, certify(name, p, v))),
     }
 
 

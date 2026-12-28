@@ -19,7 +19,7 @@
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; The first ring</p><h1>One weak neighbor</h1></div>
-  <p class="deck">Can we count on every tip around the central triangle to contribute a balance of at least one? All three shared tips can fall short together. On “Two slow”, see how one tip can cover a deficit.</p>
+  <p class="deck">Can we count on every tip around the central triangle to contribute a balance of at least one? All three shared tips can fall short together. On “Two slow”, move the cap to see when a central corner needs help.</p>
  </div>
  <div class="lab">
   <section class="glass" aria-label="Interactive two-ring template">
@@ -48,15 +48,19 @@
    <div id="tip-grid" role="group" aria-label="First-ring tips"></div>
    <label for="cap">Cap scale <output id="scale"></output></label>
    <input type="range" id="cap" min="0" max="100" value="0">
-   <div class="marks"><button data-cap="0">Uncapped</button><button data-cap="100">All capped</button></div>
+   <div class="marks"><button data-cap="0">Uncapped</button><button id="threshold" data-cap="61" hidden>Near 1/42</button><button data-cap="100">All capped</button></div>
    <div class="strip" id="tip-caption" aria-live="polite"></div>
    <section id="ledger" hidden>
     <h3>Who covers corner 0?</h3>
     <div class="payments"><span>Own <b id="owed"></b></span><span>W3 <b id="w3"></b></span><span>W5 <b id="w5"></b></span><span>E6 <b id="e6"></b></span></div>
-    <p class="guide">Total at this cap <strong id="covered"></strong>. W3 and E6 move less than a quadrillionth as fast as corner 0. At the uncapped end, W5 covers the debt on its own.</p>
+    <p class="guide">Original total <strong id="covered"></strong>. W3 and E6 move less than a quadrillionth as fast as corner 0.</p>
+    <div class="flow">
+     <div class="payments"><span>Edge credit <b id="credit"></b></span><span>Before tips <b id="revised"></b></span><span>With tips <b id="pooled"></b></span></div>
+     <p class="guide" id="zone" aria-live="polite"></p>
+    </div>
    </section>
-   <div class="combined"><span>Lowest combined bound</span><strong id="joint"></strong></div>
-   <p class="guide">This lower bound includes each central corner’s own score and its shares from three tips. It holds across all cap settings on this sample.</p>
+   <div class="combined"><span>Minimum across all caps</span><strong id="joint"></strong></div>
+   <p class="guide">Lowest revised total across all three central corners of this template, including tip payments. Rounded down.</p>
   </section>
  </div>
  <section class="notes" id="argument">
@@ -72,8 +76,12 @@
    <p class="eyebrow">What survives</p>
    <h2>Three neighbors together</h2>
    <p>A negative balance at a central corner can still be covered by the three surrounding tips. Each shared tip gives up to half its balance to each central neighbor. The unshared tip can give its full balance. The smaller endpoint weight limits each payment.</p>
-   <p>All fifteen central corners across these five samples clear zero after pooling. Whether <em>every</em> allowed motion does so remains open.</p>
+   <p>The revised score also counts a credit from unequal weights along edges. The same amount is debited at the other end of each transfer. When E6 has at most 1/42 of the weight of corner 0, the revised corner clears zero before using any of the original tip balances.</p>
+   <p>Try “Two slow” with all weights capped. The credit disappears, and the tips cover the deficit. All fifteen sample corners clear zero after pooling at every cap. Whether <em>every</em> allowed motion does so remains open.</p>
+   <p>To check every cap, it suffices to try each of the 24 vertex speeds. Between two consecutive speeds, the score is a straight line when plotted against the reciprocal fourth root of the cap.</p>
    <p>Each picture shows a two-ring template for an <a href="pleat.html">infinite strip</a>. In the last two examples the motion used to score the tips differs from the one used to build the strip. The displays use rounded values. The proof draft uses integer intervals and awaits independent review.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/6d4692c3c513ea3cae4f885c7fc855103e296671/seven/lab/forever/screw/credit.md">How the edge credit works →</a><br>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/6d4692c3c513ea3cae4f885c7fc855103e296671/seven/lab/forever/screw/credit_caps.md">Check all caps on five templates →</a><br>
    <a class="paper" href="https://github.com/minormobius/agent01/blob/ed5d6a057b660d217acf691b1ac055d003f0f74d/seven/lab/forever/screw/two_still.md">Why two tips can slow together →</a><br>
    <a class="paper" href="returns.html#outer">Follow the motion off the spine →</a>
   </div>
