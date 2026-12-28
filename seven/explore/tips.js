@@ -33,11 +33,14 @@ function reset(){
 }
 function score(){
  const position=+el('cap').value
- const {rows,cap,payments,total}=balances(name,position)
- el('ledger').hidden=name!=='S'
+ const {rows,cap,payments,total,credit,relativeE,revised,pooled}=balances(name,position)
+ el('threshold').hidden=el('ledger').hidden=name!=='S'
  if(name==='S'){
-  const values=[rows[0],...payments,total]
-  for(const [k,id] of ['owed','w3','w5','e6','covered'].entries()){
+  const within=relativeE<=1/42
+  el('zone').textContent='E6 carries '+(100*relativeE).toFixed(3)+'% of corner 0’s weight. '+(within?'The 1/42 guarantee applies.':revised<0?'The corner needs help from the tips.':'Above 1/42. This corner still clears zero on its own.')
+  el('revised').classList.toggle('negative',revised<0)
+  const values=[rows[0],...payments,total,credit,revised,pooled]
+  for(const [k,id] of ['owed','w3','w5','e6','covered','credit','revised','pooled'].entries()){
    el(id).textContent=(values[k]>0?'+':'')+values[k].toFixed(4)
   }
  }
@@ -52,7 +55,7 @@ function score(){
  })
  const text=weak===0?'All six tips reach one.':weak===1?'One tip falls below one.':weak+' tips fall below one.'
  el('tip-caption').textContent=tipName(tip)+' scores '+rows[tip].toFixed(4)+'. '+text
- el('joint').textContent='≥ '+(Math.floor(1000*Math.min(...sheets[name].joint))/1000).toFixed(3)
+ el('joint').textContent='≥ '+(Math.floor(10000*Math.min(...sheets[name].flowMin))/10000).toFixed(4)
 }
 function update(){
  el('scope').textContent='Template '+name+'  ·  '+tipName(tip)
