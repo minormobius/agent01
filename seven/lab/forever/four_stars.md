@@ -1,5 +1,7 @@
 # The lone pleat, looking at four stars only
 
+> **Replaced the same day by [three_rows.md](three_rows.md):** payments fixed edge by edge, so that no neighbour's balance has to be known. The numbers here need `SHARE=half`; without it `pay/four_stars.py` counts full weights and payments on edges, which raised the worst case to about +0.34 in one search.
+
 28 December 2026. Search evidence, not a proof. It follows [lone.md](lone.md) and uses two drafts by Codex: the revised score (`screw/credit.md`) and the choice of weights (`screw/scales.md`). Astra has audited both, with conditions stated there.
 
 ## The claim

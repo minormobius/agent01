@@ -387,6 +387,12 @@ This is arithmetic in double precision with padding, not directed rounding, and 
 
 The number of pieces grew, so I looked at why. For a box narrower than 0.001 the bound refines its cells until it decides or until a face has 1,500 cells. About two thirds of the last tiny boxes hit that limit while the bound was still rising. With 5,000 cells and four more rounds, 31 of 32 tiny boxes in a sample were proved at once. The limit only says when to stop trying, so it does not touch soundness. `corner_fine.cpp` includes the bound as it stands, keeps the cuts of `corner_guard.cpp`, and sets the limit to 6,000 cells. On two samples of 24 pieces, 95 seconds each, it left 57 and 109 pieces against 67 and 125 with the old limit. So it helps, but this is not a leap. The bound was also tested at the new limit: on 200 boxes from 1e-6 to 9e-4 wide round 40 real corners inside the pieces that are left, it never exceeded the true value. Round 7 (out-23) uses it.
 
+**Round 7 is done (28 December, out-23).** All 48 parts ran on the same bound, cuts and rule and passed their tests. 4,148 pieces of the same 8 grid boxes are left, none stuck, with volume 2.0e-14 (8.0e-13 before).
+
+**The last pieces go to a sharper prover.** What slows them is a slack of about 0.05 from the tables: a speed bin was 1% wide, and near speed 1 the rule is steep. `corner_row.cpp`, written for the lone pleat ([forever/three_rows.md](forever/three_rows.md)), has bins four times finer there. With the ordinary rule its slack on tiny boxes is about a quarter of the old one, and no bound was above the value on 336 boxes round real corners. Of 40 pieces drawn at random, 38 closed within four minutes on four cores. So all of them should take about 20 core hours. The run rows-1 does this ("N").
+
+*A mistake worth keeping.* My first rule file for this put the constant sqrt 5 - 7 inside the weights, spread over the seven rays. Then slow neighbours shrink it and every corner looks better than it is. With that file all 4,148 pieces "closed" in ten minutes. The soundness test against real corners failed at once (134 of 220 bounds above the value), so that run counts for nothing. The constant now stands outside, and the driver repeats the test on every machine before it starts.
+
 ### What the inequality would settle, and what it would leave
 
 If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:

@@ -7,7 +7,8 @@ H=.75**.5; RHO=(3-5**.5)/2; dot=lambda a,b:(a*b).sum(-1); nrm=lambda a:np.sqrt(n
 def fold(p,a,n,u):   # signed fold at ray a between the faces (p,a) and (a,n): pi less the turn from n to p about a. Equals the two inclinations of the rule for every legal motion, and has no hole where the motion runs along the ray.
     # A shut fold is +pi or -pi: the motion u then lies in the plane of the two faces, and its side decides
     th=np.pi-np.arctan2(dot(np.cross(n,p),a),dot(n,p)-dot(n,a)*dot(p,a))%(2*np.pi); return np.where(np.abs(th)>np.pi-1e-4,np.abs(th)*np.where(dot(p-a*dot(p,a)[...,None],u)<0,-1,1),th)
-A=np.array([1.,0,0]); B=np.array([.5,-H,0]); PEN=0.   # 0: every condition is a wall. Otherwise a breach costs PEN times its size (used by soft.py to slide along the edge; final values are always taken with 0)
+A=np.array([1.,0,0]); B=np.array([.5,-H,0]); STRIP=True   # the condition that comes from comparing the strip with its own three-step shift. False: left out. 2: asked of the two faces next to the pleat only (there it says that the folds at a and b are at most 90 degrees)
+PEN=0.   # 0: every condition is a wall. Otherwise a breach costs PEN times its size (used by soft.py to slide along the edge; final values are always taken with 0)
 neg=lambda a:np.maximum(0,-a)
 def star(X):   # columns: flap1, flap2, azimuth, height angle of U, spin, log heights of a and b, log lifts of w and t. Returns ok, rays a w e t b, their velocities, U, E's side is column 9
     n=len(X); o=np.ones(n); z=0*o; c1,s1,c2,s2=np.cos(X[:,0]),np.sin(X[:,0]),np.cos(X[:,1]),np.sin(X[:,1]); a=np.tile(A,(n,1)); b=np.tile(B,(n,1)); w=np.stack([.5*o,H*c1,H*s1],1); t=np.stack([.25-.75*c2,-H*(1+c2)/2,H*s2],1); c=dot(w,t); ok=c<1-1e-9; m=(w+t)*(.5/(1+c))[:,None]; h2=1-dot(m,m); ok&=h2>=0
@@ -18,8 +19,9 @@ def star(X):   # columns: flap1, flap2, azimuth, height angle of U, spin, log he
     R=np.stack([a,w,e,t,b],1); V=np.stack([Va,Vw,Ve,Vt,Vb],1); return ok,R,V,U
 def score(X,s,lo=0.,hi=1.,full=False):
     ok,R,V,U=star(X); N=np.cross(R[:,:4],R[:,1:])/H; N0=np.array([0,0,1.])   # normal of the flat part b x a / h
-    tol=1e-9*(1+nrm(V)); hs=dot(N,U[:,None]); pen=0. if not PEN else PEN*(neg(hs).sum(1)+neg(U[:,2])+(neg(dot(N,V[:,:4]))/(1+nrm(V[:,:4]))).sum(1)+(neg(dot(N,V[:,1:]))/(1+nrm(V[:,1:]))).sum(1)+neg(N[:,:,2]).sum(1)); ok=ok if PEN else ok&(hs>=-1e-9).all(1)&(U[:,2]>=-1e-9)&(dot(N,V[:,:4])>=-tol[:,:4]).all(1)&(dot(N,V[:,1:])>=-tol[:,1:]).all(1)&(N[:,:,2]>=-1e-9).all(1)   # the last one: the comparison of the strip with its own three-step shift
-    t=dot(R,U[:,None]); th=np.stack([fold(R[:,j-1],R[:,j],R[:,j+1],U) for j in (1,2,3)],1); g=np.maximum(nrm(V[:,1:4]),1e-200); k,_=K(t[:,1:4],th,g); z=np.minimum(1,g)**s; zwe=np.minimum(1,(g[:,1:2]/g[:,[0,2]]))**s
+    tol=1e-9*(1+nrm(V)); hs=dot(N,U[:,None]); pen=0. if not PEN else PEN*(neg(hs).sum(1)+neg(U[:,2])+(neg(dot(N,V[:,:4]))/(1+nrm(V[:,:4]))).sum(1)+(neg(dot(N,V[:,1:]))/(1+nrm(V[:,1:]))).sum(1)+neg(N[:,:,2]).sum(1)); ok=ok if PEN else ok&(hs>=-1e-9).all(1)&(U[:,2]>=-1e-9)&(dot(N,V[:,:4])>=-tol[:,:4]).all(1)&(dot(N,V[:,1:])>=-tol[:,1:]).all(1)&((N[:,[0,3] if STRIP==2 else slice(None),2]>=-1e-9).all(1)|(not STRIP))   # the last one: the comparison of the strip with its own three-step shift
+    t=dot(R,U[:,None]); C5=np.column_stack([hs,U[:,2]]); ok&=(np.arctan2(np.maximum(C5*H,0),.5-t*np.roll(t,-1,1)).sum(1)<7) if not PEN else True   # once round, not twice: the five faces and the one between b and a turn about the motion
+    th=np.stack([fold(R[:,j-1],R[:,j],R[:,j+1],U) for j in (1,2,3)],1); g=np.maximum(nrm(V[:,1:4]),1e-200); k,_=K(t[:,1:4],th,g); z=np.minimum(1,g)**s; zwe=np.minimum(1,(g[:,1:2]/g[:,[0,2]]))**s
     y=z[:,0]*k[:,0]+z[:,2]*k[:,2]+z[:,1]*(k[:,1]-2*RHO)+RHO*(z[:,0]*(1-zwe[:,0])+z[:,2]*(1-zwe[:,1])); ok&=(z[:,1]>=lo)&(z[:,1]<=hi)&np.isfinite(y); y=np.where(ok,y+pen,1e3); return (y,z,g,k,t[:,1:4],th) if full else y
 def new(r,n): return np.column_stack([r.uniform(0,np.pi,(n,2)),r.uniform(-np.pi,np.pi,n),np.arcsin(r.random(n)),r.normal(size=n)*r.choice([.1,1,3],n),r.uniform(-12,3,(n,2)),r.uniform(-20,3,(n,2)),r.choice([-1.,1],n)])
 if __name__=='__main__':
