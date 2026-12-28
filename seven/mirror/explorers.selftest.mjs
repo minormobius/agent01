@@ -1182,7 +1182,16 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
   }else assert.equal(runs.filter(n=>n===11).length,2)
  }
  assert.equal(distinct.size,20)
- console.log('All 18 six-ring minima and both shallow minima pass.')
+ for(const [i,counts] of [[1,[18,22,24,11]],[2,[18,22,24,11]],[3,[17,22,25,11]],[4,[17,22,25,11]]]){
+  const rows=expansions['L0'+i]
+  assert.deepEqual(rows.map(r=>r.ids.length),counts)
+  assert.ok(rows[3].connected.slice(1).every(Boolean))
+  for(const [j,row] of rows.entries()){
+   assert.ok(row.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-row.x[k-1]>=10)))
+   if(j)assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+  }
+ }
+ console.log('All 18 six-ring sets, both K71 failures and four five-ring sets pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])
