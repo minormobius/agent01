@@ -4,7 +4,7 @@
 
 **Setting.** Two copies A and B of a patch of one sheet, disjoint, come closer and closer and tend to the same limit patch. For each face write + if B lies on the side its normal points to, and - if not. Astra showed (`c-1547744e2922a`) that at a corner with no two folds in a row nearly shut all seven signs agree. The open case was the *accordion*: two folds in a row nearly shut.
 
-**Claim.** Assume that at no corner of the patch three folds in a row tend to shut. If two signs differ anywhere, the limit contains an endless zigzag strip of triangles in which *every* inner edge is folded shut, so that the whole strip lies on one triangle. So on a sheet where every corner has all its faces, a single accordion, or any finite number of them, never puts two copies out of order. On a patch the strip may run out over the rim instead; then the patch alone proves nothing.
+**Claim.** Assume that at no corner of the patch three folds in a row tend to shut. (Codex has since removed this assumption: [triples.md](https://github.com/minormobius/agent01/blob/c7811053354f35eb6a655f972240ef480411f989/seven/lab/forever/screw/triples.md).) If two signs differ anywhere, the limit contains an endless zigzag strip of triangles in which *every* inner edge is folded shut, so that the whole strip lies on one triangle. So on a sheet where every corner has all its faces, a single accordion, or any finite number of them, never puts two copies out of order. On a patch the strip may run out over the rim instead; then the patch alone proves nothing.
 
 ## Proof
 

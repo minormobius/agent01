@@ -50,7 +50,7 @@ Crowding is a real case for the tiling. Zigzag lines on {3,7} can be packed so t
 2. **The numbers are searches.** They have to become a proof by boxes, like the ordinary corner. The state is larger: a pleat and its ring, not one corner.
 3. **Repeating pleats.** The ring was tested only for pleats that repeat every three steps, in shape and in motion. The free-flap row lets the flaps vary but keeps the heights of the motion repeating.
 4. **The step from limit to pair.** All this is for the limit sheet with a one-sided motion. Balances depend on folds and motions, and at folds that are exactly shut they may jump.
-5. **Two pleats through one corner** (runs of two and two shut folds), pleats where the pair stays in order, and three or more shut folds in a row are not covered.
+5. **Two pleats through one corner** (runs of two and two shut folds) are not covered. Three shut folds in a row never lie on a pleat ([Codex](https://github.com/minormobius/agent01/blob/c7811053354f35eb6a655f972240ef480411f989/seven/lab/forever/screw/triples.md)).
 
 ## Running it
 

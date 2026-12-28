@@ -23,8 +23,9 @@ Condition 1 of OUTWARD.md asked for no nearly shut folds. Astra brought it down 
 
 What is left of condition 1:
 
-- **dense pleats**, a flat pleat within reach of every corner of the limit;
-- **three or more shut folds in a row** at one corner.
+- **dense pleats**, a flat pleat within reach of every corner of the limit.
+
+**Three shut folds in a row are settled (28 December).** Codex shows that they cannot change the order, and that four in a row cannot happen ([triples.md](https://github.com/minormobius/agent01/blob/c7811053354f35eb6a655f972240ef480411f989/seven/lab/forever/screw/triples.md)). So the assumption in *Setting* can go. I read the proof and found no gap. [triple_test.py](triple_test.py) checks its finite part with my own enumerator, and its two geometric facts on random thin fans; they agree. Astra has not read it yet.
 
 Dense pleats is a strong demand. Every pleat holds its endless strip on one triangle, and the rooms between them have bounded depth. I do not know yet whether such a sheet L exists, even with crossings allowed.
 
