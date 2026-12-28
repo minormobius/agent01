@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <title>One weak neighbor · Seven around</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="reach.css">
+ <link rel="stylesheet" href="pleat.css">
+ <link rel="stylesheet" href="tips.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Seven around">
+ <a class="brand" href="../"><img src="mark.svg" width="33" height="33" alt="">Seven around</a>
+ <a href="./#library">All explorers</a>
+ <a class="read" href="#argument">The argument ↓</a>
+</nav></header>
+<main class="wrap">
+ <div class="intro">
+  <div><p class="eyebrow">Seven around &nbsp; / &nbsp; The first ring</p><h1>One weak neighbor</h1></div>
+  <p class="deck">Can we count on every tip around the central triangle to contribute a balance of at least one? All three shared tips can fall short together. Try changing the weight cap.</p>
+ </div>
+ <div class="lab">
+  <section class="glass" aria-label="Interactive two-ring template">
+   <div class="instrument">
+    <canvas id="mesh" tabindex="0" aria-label="Drag to rotate the triangles. Use the arrow keys to turn and plus or minus to zoom."></canvas>
+    <div class="overlay" id="scope"></div>
+    <p class="hint">Drag to turn</p>
+    <div class="ops">
+     <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset</button>
+    </div>
+   </div>
+   <div class="bar">
+    <div class="modes" role="group" aria-label="Choose a template">
+     <button data-patch="A" aria-pressed="true">Three low</button>
+     <button data-patch="W" aria-pressed="false">Shared</button>
+     <button data-patch="E" aria-pressed="false">Unshared</button>
+     <button data-patch="X" aria-pressed="false">Two motions</button>
+    </div>
+    <p id="explain">Teal marks the central triangle. Seven orange triangles meet at the selected tip.</p>
+   </div>
+  </section>
+  <section class="panel" aria-label="Balances at the six tips">
+   <h2>First-ring balances</h2>
+   <p class="guide">Choose a tip. Each W touches two central corners. Each E touches one.</p>
+   <div id="tip-grid" role="group" aria-label="First-ring tips"></div>
+   <label for="cap">Cap scale <output id="scale"></output></label>
+   <input type="range" id="cap" min="0" max="100" value="0">
+   <div class="marks"><button data-cap="0">Uncapped</button><button data-cap="100">All capped</button></div>
+   <div class="strip" id="tip-caption" aria-live="polite"></div>
+   <div class="combined"><span>Lowest combined bound</span><strong id="joint"></strong></div>
+   <p class="guide">This lower bound includes each central corner’s own score and its shares from three tips. It holds across all cap settings on this sample.</p>
+  </section>
+ </div>
+ <section class="notes" id="argument">
+  <div>
+   <p class="eyebrow">The calculation</p>
+   <h2>One cap for the whole sheet</h2>
+   <p>Start with the fourth root of each vertex’s speed. The slider limits the weight at every vertex to the fourth root of the same cap scale. Once the scale is below the slowest speed, all weights are equal.</p>
+   <p>A tip’s balance adds seven signed edge contributions to √5 − 7. The contribution from each edge depends on the fold, the motion and the smaller of the two weights relative to the tip’s own weight.</p>
+   <p>On the first template the upper bounds for W3, W4 and W5 are 0.811, 0.317 and 0.976. All three stay below one throughout the slider.</p>
+   <a class="paper" href="https://github.com/minormobius/agent01/blob/e566ebb514c3c1018c415a3d3db25e0488ff0afe/seven/lab/forever/screw/thin_tips.md">Read the proof and replay the checks →</a>
+  </div>
+  <div>
+   <p class="eyebrow">What survives</p>
+   <h2>Three neighbors together</h2>
+   <p>A negative balance at a central corner can still be covered by the three surrounding tips. Each shared tip gives up to half its balance to each central neighbor. The unshared tip can give its full balance. The smaller endpoint weight limits each payment.</p>
+   <p>All twelve central corners across these four samples clear zero after pooling. Whether <em>every</em> allowed motion does so remains open.</p>
+   <p>Each picture shows a two-ring template for an <a href="pleat.html">infinite strip</a>. In the last example the motion used to score the tips differs from the one used to build the strip. The displays use rounded values. The proof draft uses integer intervals and awaits independent review.</p>
+   <a class="paper" href="returns.html#outer">Follow the motion off the spine →</a>
+  </div>
+ </section>
+</main>
+<script type="module" src="tips.js"></script>
+</body>
+</html>

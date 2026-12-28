@@ -921,3 +921,24 @@ import {rearrange,offLineShare} from '../explore/returns-scene.js'
  assert.equal(Math.floor(offLineShare(.25).share*10000),2843)
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')
 }
+
+import {sheets as tipSheets,faces as tipFaces} from '../explore/tip-data.js'
+import {balances as tipBalances,patch as tipPatch} from '../explore/tip-scene.js'
+{
+ assert.equal(tipFaces.length,31)
+ for(const [name,sheet] of Object.entries(tipSheets)){
+  assert.equal(sheet.points.length,24)
+  assert.ok(sheet.joint.length===3&&Math.min(...sheet.joint)>3.4)
+  for(const f of tipFaces)for(let j=0;j<3;j++)assert.ok(Math.abs(norm(difference(sheet.points[f[j]],sheet.points[f[(j+1)%3]]))-1)<1e-11)
+  for(let j=3;j<9;j++)assert.equal(tipPatch(name,j).colors.filter(c=>c[0]===255).length,7)
+  for(let j=0;j<=100;j++){
+   const {rows}=tipBalances(name,j)
+   assert.ok(rows.every((r,k)=>Number.isFinite(r)&&r>sheet.lower[k]-1e-9))
+   if(name==='A')assert.ok(Math.max(...rows.slice(3,6))<.976)
+   if(name==='W')assert.ok(rows[3]<.213)
+   if(name==='E'&&!j)assert.ok(rows[7]<.900)
+   if(name==='X')assert.ok(rows[6]<.316)
+  }
+ }
+ console.log('Four two-ring templates, 24 complete tip stars and 404 common cap settings pass.')
+}
