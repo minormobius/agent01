@@ -8,7 +8,7 @@
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="reach.css">
  <link rel="stylesheet" href="pleat.css">
- <link rel="stylesheet" href="returns.css?v=50">
+ <link rel="stylesheet" href="returns.css?v=51">
 </head>
 <body>
 <header><nav class="wrap" aria-label="Seven around">
@@ -169,12 +169,13 @@
    <p>In the nine-step pattern, each block needs at least <strong>37 more active sites</strong> beyond the thirteen first-ring tips. The count through ring twelve allows different patterns in every block. The earlier bound was 49/58 through eleven rings.</p>
    <div class="figures">
     <div>One block, rings 2–12 <strong>At least 37</strong></div>
-    <div>Repeating through ring 8 <strong>At least 46</strong></div>
-    <div>Repeating through ring 7 <strong>At least 53</strong></div>
+    <div>Repeating through ring 8 <strong>At least 54</strong></div>
+    <div>Repeating through ring 6 <strong>At least 66</strong></div>
+    <div>Repeating through ring 5 <strong>At least 71</strong></div>
    </div>
-   <p>An active site inside ring nine costs at least five active sites across rings nine to twelve. Otherwise a short run would end in a forbidden triple or four blocked corners. The last two rows count repeated sets confined through the indicated ring. Only the active sites have to repeat. Their speeds and directions may vary.</p>
+   <p>An active site inside ring nine costs at least five active sites across rings nine to twelve. Otherwise a short run would end in a forbidden triple or four blocked corners. The last three rows count repeated sets confined through the indicated ring. Only the active sites have to repeat. Their speeds and directions may vary.</p>
    <p>Try <strong>36 fails</strong> in the viewer. O01–O07 are the last seven open placements. Each fails at the white center on ring seven, even allowing help from the next block.</p>
-   <p>In the separate repeat search, four consecutive corners eliminate all 36 previous placements at 34 sites. None pass at 35. All 90 at 36 fail around a center on ring seven. The sixteen at 37 survive that test, then fail twice on ring two. With the new rule, even 45 sites fail through ring eight.</p>
+   <p>In the separate repeat search, four consecutive corners eliminate all 36 previous placements at 34 sites. None pass at 35. All 90 at 36 fail around a center on ring seven. The sixteen at 37 survive that test, then fail twice on ring two. The one-sided rule left two patterns at 53 through ring eight. Both fail the new acute-angle test.</p>
    <p class="fine">These are lower bounds for the zero growth exponent. They leave the existence of an infinite sheet open. The exponent slider above covers a different weighting rule.</p>
    <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/b038d224a3ede06278794c62d2e8230758eb125b/seven/lab/forever/screw/twelve.md">Read the 50/59 proof →</a><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md">Read the two-thirds proof →</a><a href="#nine">Inspect the nine steps ↓</a></div>
   </div>
@@ -188,7 +189,7 @@
     <button data-count="outer">Patterns</button><button data-count="minimum">20 fails</button><button data-count="clash">16 fails</button><button data-count="spacing">Spacing</button>
    </div>
    <div class="modes" id="pattern-picks" role="group" aria-label="Outer activity pattern">
-    <button data-shape="grown"><strong>53+</strong><span>test</span></button>
+    <button data-shape="grown"><strong>66/71</strong><span>test</span></button>
     <button data-shape="triple"><strong>37</strong><span>fails</span></button>
     <button data-shape="tail"><strong>36</strong><span>fails</span></button>
     <button data-shape="front"><strong>34</strong><span>fails</span></button>
@@ -200,7 +201,7 @@
    </div>
    <div id="candidate-picks">
     <button id="previous-case" aria-label="Previous placement">←</button>
-    <select id="grown-case" aria-label="Choose a repeat"><option value="H53">53 · Two runs</option><option value="H53R">53 · Reversed</option><option value="G57">57 · Ruled out</option><option value="G59">59 · Ruled out</option></select>
+    <select id="grown-case" aria-label="Choose a repeat"><option value="K71">71 · Three runs</option><option value="K71R">71 · Reversed</option><option value="H53">53 · Ruled out</option><option value="H53R">53 · Reversed</option><option value="G57">57 · Ruled out</option><option value="G59">59 · Ruled out</option></select>
     <select hidden id="triple-case" aria-label="Choose a 37-site repeat"></select>
     <select hidden id="tail-case" aria-label="Choose a 36-site placement"></select>
     <select hidden id="repeat-case" aria-label="Choose a 34-site repeat"></select>
@@ -208,7 +209,7 @@
     <button id="next-case" aria-label="Next placement">→</button>
    </div>
    <div id="source-picks" class="modes" role="group" aria-label="Highlight a run or starting placement">
-    <button data-source="0">All sites</button><button data-source="1">Left run</button><button data-source="2">Right run</button>
+    <button data-source="0">All sites</button><button data-source="1">Left run</button><button data-source="2">Middle</button><button data-source="3">Right</button>
    </div>
    <svg id="spread-ring" viewBox="0 0 400 340" role="img" aria-labelledby="spread-note"></svg>
    <div id="gap-picks" class="modes" role="group" aria-label="Highlight a gap between shared children">
@@ -226,7 +227,7 @@
    <a class="fine wheel-link" href="#corners">Why three or four corners fail ↓</a>
    <details class="count-proof">
     <summary>What do the colors mean?</summary>
-    <p>Each dot is an active site. In H53, white marks children shared by two parents. The numbers count steps between them. Use the gap buttons below the diagram to compare the two runs. In G57 and G59, select a starting placement to show its 37 sites in white. Orange marks the selected ring. Lines show edges, with extra space between groups. In failed patterns coral marks the excluded corners and white marks their center. S01–S08 show two separate blocked triples. O01–O07 have open sides. T01–T45 are repeats reaching ring eight. W01–W18 are the previous 34-site attempts. R reverses the reading direction. For W18 the drawing puts the wraparound group together.</p>
+    <p>Each dot is an active site. In K71, J01–J09 and H53, white marks children shared by two parents. In H53 the two coral pairs force acute angles. The numbers count steps between them. Use the gap buttons below the diagram to compare the two runs. In G57 and G59, select a starting placement to show its 37 sites in white. Orange marks the selected ring. Lines show edges, with extra space between groups. In failed patterns coral marks the excluded corners and white marks their center. S01–S08 show two separate blocked triples. O01–O07 have open sides. T01–T45 are repeats reaching ring eight. W01–W18 are the previous 34-site attempts. R reverses the reading direction. For W18 the drawing puts the wraparound group together.</p>
     <p>In <strong>20 fails</strong>, orange marks a run and white outlines show the four sites added to the old placement. This candidate forces an impossible fold.</p>
     <p><strong>Why 16 fails.</strong> Each red pair lands on the same star of triangles in the limiting sheet. The neighboring open circles in orange mark opposite sides that would both have to stay quiet. The motion at the two visits can have different speeds.</p>
     <p><strong>Spacing test.</strong> This earlier argument counts groups using only the distance between them. In nine steps it gives a weaker bound because it counts E8 and E1 together.</p>
@@ -237,6 +238,12 @@
  </section>
  <section class="notes" id="corners">
   <div>
+   <p class="eyebrow">Two corners &nbsp; / &nbsp; Proof draft</p>
+   <h2>One angle, two incompatible answers</h2>
+   <p>Choose the 53-site pattern. The coral pair at 16 and 17 has no active children. This forces the angle from 16 to 18 at their parent to be acute. Thirty positions along ring two the same angle appears between 46 and 48. Sites 46, 47 and 48 are quiet, so two turns of 60° make that angle 120°. Both readings of H53 fail.</p>
+   <p>K71 survives this test. Its 36 active sites on ring two feed three runs of eight. Only one run carries activity into ring four, where it ends with eleven sites. The pattern uses just four rings. Whether those triangles can move together is open.</p>
+   <p>Allow a sixth ring and the minimum falls to 66. Use the menu to browse J01–J09 and their reversals. Two runs of eleven stop on ring three. A smaller group on that ring grows all the way to ring six.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/twopins.md">Read the acute-angle proof →</a><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/twopins.py">Replay the count →</a></div>
    <p class="eyebrow">Three corners &nbsp; / &nbsp; Proof draft</p>
    <h2>One quiet side is enough</h2>
    <p>In S01, look at the white centers 18 and 33. Each has three active children in a row. The neighbors outside each triple are quiet, including three on each flank. The motion equations leave one family of folds. Its rays land on a circle, and two arcs cross unless the first three directions repeat exactly.</p>
@@ -244,9 +251,9 @@
    <p>Keeping all 37 sites is expensive. In every one of the sixteen cases, even eleven additions leave a conflict. Any repeat below 49 must give up at least one of the old sites.</p>
    <p>The new proof uses the direction of motion at the center. The exact return forces all seven neighbors to move. On either side of the triple, three quiet neighbors would force a last turn that cannot close. One quiet side rules the pattern out.</p>
    <p>In G57 and G59 the blocked triples reach the first rim. Look at centers 20 and 35 on ring two. The earlier scan skipped this boundary. Keeping every dot in either pattern now costs at least 81 sites in a repeat confined through ring eight.</p>
-   <p>Rearrange the dots and confine the repeat through ring seven. Just two patterns pass at the minimum of 53. One reverses the other. Both end at ring three, with two runs of eleven. The shared children are spaced 2, 3, 3, 2 steps apart. Select the middle gaps in the diagram to find their common endpoint.</p>
-   <p>In the left run of H53, look at sites 67, 70 and 73. They can’t all fold onto one point. That would force the two edges from site 70 to its parents to meet at an angle other than 60°. In each run, one of the middle gaps must span more than 1/4000 of an edge length in space. A full motion is still unknown.</p>
-   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/12887c90be74684c87ff8f6a28a0f843d53268ea/seven/lab/forever/screw/paired.md">Why one gap must stay open →</a><a href="https://github.com/minormobius/agent01/blob/12887c90be74684c87ff8f6a28a0f843d53268ea/seven/lab/forever/screw/oneflank.md">Read the one-sided proof →</a><a href="https://github.com/minormobius/agent01/blob/12887c90be74684c87ff8f6a28a0f843d53268ea/seven/lab/forever/screw/oneflank.py">Replay the search →</a></div>
+   <p>The previous search through ring eight left just two patterns at 53. One reverses the other. Both end at ring three, with two runs of eleven. The shared children are spaced 2, 3, 3, 2 steps apart. Select the middle gaps in the diagram to find their common endpoint.</p>
+   <p>In the left run of H53, look at sites 67, 70 and 73. They can’t all fold onto one point. That would force the two edges from site 70 to its parents to meet at an angle other than 60°. In each run, one of the middle gaps must span more than 1/4000 of an edge length in space. This local constraint also applies to the run of eleven in K71.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/paired.md">Why one gap must stay open →</a><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/oneflank.md">Read the one-sided proof →</a><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/oneflank.py">Replay the search →</a></div>
    <p class="eyebrow">Four corners &nbsp; / &nbsp; Proof draft</p>
    <h2>One trip around the star turns twice</h2>
    <p>Pick four consecutive active corners around a center. Each corner has four neighbors outside the star. If they all stay quiet, their rays turn by 60° three times. The first ray points exactly opposite the last.</p>
@@ -353,6 +360,6 @@
  </section>
  <footer><a href="contact.html#three">← The earlier three-copy bound</a><a href="./#library">All explorers ↑</a></footer>
 </main>
-<script type="module" src="returns.js?v=50"></script>
+<script type="module" src="returns.js?v=51"></script>
 </body>
 </html>

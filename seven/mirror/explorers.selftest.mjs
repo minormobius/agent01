@@ -1158,6 +1158,31 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
   for(let j=0;j<11;j++)assert.equal((outer.ids[j+11]-outer.ids[j]+117)%117,39)
  }
  console.log('Both exclusions and both 53-site diagrams with 2,3,3,2 gaps pass.')
+ const nextCases=Object.entries(expansions).filter(([key])=>/^[JK]/.test(key))
+ assert.equal(nextCases.length,20)
+ const distinct=new Set()
+ for(const [name,rows] of nextCases){
+  const shallow=name.startsWith('K')
+  assert.equal(rows.length,shallow?3:5)
+  assert.equal(rows.reduce((n,r)=>n+r.ids.length,0),shallow?71:66)
+  distinct.add(rows.map(r=>r.ids.join(',')).join('/'))
+  for(const [j,row] of rows.entries()){
+   assert.ok(row.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-row.x[k-1]>=8.8)),name)
+   if(j)assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+  }
+  const runs=[]
+  for(const linked of rows[1].connected){
+   if(!linked)runs.push(0)
+   runs[runs.length-1]++
+  }
+  if(shallow){
+   assert.deepEqual(runs,[8,8,8])
+   const chosen=new Set(rows[2].parents.flat().map(i=>Math.floor(rows[1].ids.indexOf(i)/8)))
+   assert.deepEqual([...chosen],[name==='K71'?2:0])
+  }else assert.equal(runs.filter(n=>n===11).length,2)
+ }
+ assert.equal(distinct.size,20)
+ console.log('All 18 six-ring minima and both shallow minima pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])
