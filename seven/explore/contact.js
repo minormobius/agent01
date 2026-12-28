@@ -1,6 +1,6 @@
 import {raster} from './pleat-scene.js'
 import {target} from './gaps-scene.js'
-import {mapPatch,arc,folded,palette,smaller,others,independent,tips,flapColors,proofSites,hingeWindow} from './contact-scene.js'
+import {mapPatch,arc,folded,palette,smaller,others,independent,flapAngle,tips,flapColors,proofSites,hingeWindow} from './contact-scene.js'
 
 import {stackShare} from './contact-count.js'
 
@@ -8,7 +8,7 @@ const el=id=>document.getElementById(id)
 const canvas=el('mesh'),ctx=canvas.getContext('2d')
 let side='L',rising=true,windowData
 const sliders=tips.map((_,j)=>el('wing'+j))
-let activeTip=0
+let activeTip=0,band='original'
 let view=location.hash==='#test'?'test':location.hash==='#flaps'?'flaps':'map',mode='single',patch,shape,yaw,pitch,zoom,start,frame=0
 function dot([x,y],r,color){
  ctx.beginPath()
@@ -122,7 +122,7 @@ function reset(){pitch=view==='flaps'?.39:.08;yaw=Math.PI+(mode==='pair'?.33:vie
 function update(){
  const pair=mode==='pair',map=flatView(),t=+el('amount').value/1000
  const free=view==='flaps'
- shape=free?independent(sliders.map(s=>+s.value/1000)):folded(pair,t)
+ shape=free?independent(sliders.map(s=>+s.value/1000),band):folded(pair,t)
  patch=mapPatch(pair)
  el('scope').textContent=map?'Tiling · One patch shown':pair?'Two templates':'Folded template'
  el('hint').textContent=map?'13 faces per line':'Drag to rotate'
@@ -144,10 +144,13 @@ function update(){
  el('normaldata').hidden=test||free
  if(free){
   el('paneltitle').textContent='Turn the four flaps'
+  const degrees=value=>(180/Math.PI*flapAngle(value,band)).toFixed(2)+'°'
+  el('beta').textContent=degrees(.875)+' to '+degrees(1.875)+' · '+(band==='upper'?'14 gaps tested':'22 gaps tested')
+  for(const b of document.querySelectorAll('[data-band]'))b.setAttribute('aria-pressed',String(b.dataset.band===band))
   el('scope').textContent='30 vertices · Folded limit'
   el('explain').textContent='Drag to rotate. The four dots mark the flap tips, even when hidden. The white ring follows your last adjustment.'
   sliders.forEach((s,j)=>{
-   const angle=(360/Math.PI*Math.atan(+s.value/1000)).toFixed(2)+'°'
+   const angle=(180/Math.PI*flapAngle(+s.value/1000,band)).toFixed(2)+'°'
    el('degrees'+j).value=angle
    s.setAttribute('aria-valuetext',angle)
    s.style.setProperty('--flap','rgb('+flapColors[j].join(',')+')')
@@ -174,7 +177,7 @@ function update(){
  for(const key of ['view','case'])for(const b of document.querySelectorAll('[data-'+key+']'))b.setAttribute('aria-pressed',String(b.dataset[key]===(key==='view'?view:mode)))
  draw()
 }
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;if(view==='test'||view==='flaps')mode='single';if(view==='flaps')chooseFit('free');update();reset()}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;if(view==='test'||view==='flaps')mode='single';if(view==='flaps')chooseFit(band==='original'?'free':'combined');update();reset()}
 for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>{
  mode=b.dataset.case
  if(mode==='pair')view='fold'
@@ -193,6 +196,11 @@ function preset(values){
  activeTip=null
  update()
  reset()
+}
+for(const b of document.querySelectorAll('[data-band]'))b.onclick=()=>{
+ band=b.dataset.band
+ chooseFit(band==='original'?'free':'combined')
+ update()
 }
 el('equal').onclick=()=>preset([1050,1050,1050,1050])
 el('vary').onclick=()=>preset([875,1875,1875,875])
@@ -221,7 +229,8 @@ function count(){
 const options={
  fixed:[60,80,70,'Exact face match · Vertex error ≤ 1/2,000'],
  family:[115,130,125,'Angles vary by layer · Vertex error ≤ 1/40,000'],
- free:[200,220,210,'Four flaps · Vertex error ≤ 1/4,000,000']
+ free:[200,220,210,'Original range · Vertex error ≤ 1/4,000,000'],
+ combined:[210,225,220,'Three ranges · Vertex error ≤ 1/4,000,000']
 }
 function chooseFit(key){
  fit=key
