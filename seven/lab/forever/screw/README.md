@@ -12,7 +12,7 @@ question remains open.
 
 [Picking the exponent from actual gaps · pure powers or binary weights](scales.md) ·
 [All caps from a finite list · five two-ring templates](credit_caps.md) ·
-[A signed margin below 1/42 of the central weight](credit.md) ·
+[Two still tips · signed margins through exponent one](credit.md) ·
 [Edges between tips · 41.01% and 28.14% off the line](adjacent.md) ·
 [Two tips can stop beside a debtor](two_still.md) ·
 [Counterexamples to a first-ring balance of one](thin_tips.md) ·

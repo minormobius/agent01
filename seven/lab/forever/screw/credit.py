@@ -6,9 +6,11 @@ from check import I, Q, one, rat
 from thin_tips import h, half, pi, power, sech, tanh2
 
 rho = (rat(3) - rat(5).root()) * half
-eps = rat(1, 42**4)
+tiny = rat(1, 42**4)
+small = rat(1, 200)
 large = rat(68, 1000)
 goal = rat(455, 10000)
+strong = rat(182, 1000)
 
 
 def fractional_power(x):
@@ -42,7 +44,8 @@ def factors(q0, q1):
     return (u, r, tanh2(u), tanh2(v), tanh2(power(v, 3)), tanh2(r), sec(u), sec(q))
 
 
-def passes(a, r, side, tip):
+def passes(a, r, side, tip, wide):
+    eps = small if wide else tiny
     u, z, t1, t2, t6, th, s1, s2 = factors(r.lo, r.hi)
     # r = min(g,1/g)^(1/4), u is r^4
     m = u if side == 1 else one
@@ -72,26 +75,31 @@ def passes(a, r, side, tip):
         x0 = I(x.lo, x.lo)
         y = (x0 * half - eps) * (h * (one - x0 * x0).root()).inv()
         if y.lo < 0:
-            top = pi * half + rat(1, 1000000)
+            top = pi * half + (rat(12, 1000) if wide else rat(1, 1000000))
         else:
             top = pi * half - y - power(y, 3) * rat(1, 6)
     K = p + I(-pi.hi, top.hi) * q
     if tip == "E":
-        return (K + rat(34, 100)).lo > 0
+        return (K + rat(56 if wide else 34, 100)).lo > 0
     credit = K + rho
     if credit.lo <= 0:
         return False
     if side == 1 and u.hi < large.lo:
         return True
+    if wide:
+        return (m * credit - rat(12, 1000)).lo > 0
+    if m.hi >= strong.lo and (m * credit - rat(24, 1000)).lo <= 0:
+        return False
     return ((r if side == 1 else one) * credit - goal).lo > 0
 
 
-def run(tip, side):
-    stack = [(I(0, Q), I(0, (Q + 41) // 42 if tip == "E" else Q), 0)]
+def run(tip, side, wide):
+    width = small.root().root().hi if wide else (Q + 41) // 42
+    stack = [(I(0, Q), I(0, width if tip == "E" else Q), 0)]
     leaves = depth = 0
     while stack:
         a, r, d = stack.pop()
-        if passes(a, r, side, tip):
+        if passes(a, r, side, tip, wide):
             leaves += 1
             depth = max(depth, d)
             continue
@@ -102,15 +110,28 @@ def run(tip, side):
         else:
             mid = (r.hi + r.lo) // 2
             stack.extend((a, b, d + 1) for b in (I(r.lo, mid), I(mid, r.hi)))
-    print(tip, "g<=1" if side == 1 else "g>=1", leaves, "leaves, depth", depth)
+    print(
+        "wide" if wide else "tiny",
+        tip,
+        "g<=1" if side == 1 else "g>=1",
+        leaves,
+        "leaves, depth",
+        depth,
+    )
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
-    assert (eps * rat(2) * h.inv()).hi * 10**6 < Q
+    assert (tiny * rat(2) * h.inv()).hi * 10**6 < Q
     assert (rat(2) * rat(2).root() - rat(3).root() - rat(8) * rat(137, 1000)).lo > 0
-    run("E", 1)
-    run("W", 1)
-    run("W", -1)
+    assert (small * rat(2) * h.inv()).hi * 1000 < 12 * Q
+    for wide in (True, False):
+        run("E", 1, wide)
+        run("W", 1, wide)
+        run("W", -1, wide)
+    assert (
+        rat(12, 1000) - (rat(56, 100) + rat(4) * rho) * small - rat(15, 10000)
+    ).lo > 0
+    assert (rat(2) * rat(2).root() - rat(3).root() - rat(6) * strong).lo > 0
     assert (goal - (rat(34, 100) + rat(4) * rho) * rat(1, 42) - rat(1, 1000)).lo > 0

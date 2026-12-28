@@ -222,13 +222,14 @@ such payments under a fixed cap.
 
 ## 5. Consequences for the lone line
 
-For 0 < D ≤ 1/4, [the signed estimate](credit.md) applies at
-a spine root whenever Gₑ ≤ 42^(−1/D). This includes every
+For **every positive D**, [the signed estimate](credit.md#every-exponent-through-one)
+applies at a spine root whenever Gₑ ≤ 200^(−1/D). For D ≤ 1/4
+the larger cutoff 42^(−1/D) works too. This includes every
 zero-speed E even if the original speed ratios decay arbitrarily
-slowly. For D = 0 it applies whenever E is inactive. Indeed E
-then has ratio zero, and any W with positive ratio is active.
-These are the only weight facts needed in the kernel proof.
-An **active** E of zero relative speed is still an open case.
+slowly. For D = 0 the same estimate applies whenever E is
+inactive. Indeed E then has ratio zero, and any W with positive
+ratio is active. An **active** E of zero relative speed is still
+an open case.
 
 For the mass bound at D = 0, call a sampled spine vertex sparse
 if it has exactly one active W and no active E. There is always

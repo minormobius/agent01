@@ -14,16 +14,26 @@ Consider a limiting comparison on a lone flat zigzag. At a spine
 vertex V let W₁,W₂ be its shared neighbors and E the unshared
 neighbor in the first ring. For speed u use a common weight
 
-    b = min(1,(u/T)^s),     0 < s ≤ 1/4,     T > 0,
+    b = min(1,(u/T)^s),     0 < s ≤ 1,       T > 0,
     zᵢⱼ = min(1,bⱼ/bᵢ).
 
 Use limits of these ratios along comparisons. In particular speed
 ratios tending to zero do not by themselves force z to vanish.
 All scores are per unit weight at the specified vertex.
 
-**If zᵥₑ ≤ 1/42, the revised signed balance at V exceeds 0.001
-before taking any of the original neighboring balances.** Both
-W vertices can move. The motion can change from turn to turn.
+The following lower bounds hold **before using any of the
+original neighboring balances**. Here g is relative speed,
+and the score is the revised signed balance at V.
+
+| Power | Condition | Score exceeds |
+| --- | --- | ---: |
+| 0 < s ≤ 1/4 | zᵥₑ ≤ 1/42 | 0.001 |
+| 0 < s ≤ 1 | zᵥₑ ≤ 1/200 | 0.0015 |
+| 0 < s ≤ 1 | zᵥₑ = 0 | 0.012 |
+| 0 < s ≤ 1 | zᵥₑ = 0 and g of one W is zero | 0.024 |
+
+Both W vertices can move in the first three rows. The
+motion can change from turn to turn.
 The statement includes the case of two vanishing relative
 weights from [the previous example](two_still.md) and applies
 throughout a nonzero range of weights.
@@ -267,8 +277,62 @@ y ≥ 0 use asin(y) ≥ y+y³/6. Otherwise the global lower
 bound −ε/h on the argument allows upper angle π/2+10⁻⁶
 by asin(v) ≤ 2v for 0 ≤ v ≤ 1/2. No floating angle is used.
 The finite covers for E, W below one and W above one have
-22, 5,396 and 17 leaves. The comparisons with the target
+22, 7,841 and 17 leaves including the extra test below. The comparisons with the target
 margins are strict, including endpoints.
+
+### Every exponent through one
+
+Keep the same signed kernel and change the exponent only in
+the weights. If 0 < s ≤ 1 and zᵥₑ ≤ 1/200 then gₑ ≤ 1/200.
+Repeat the geometric estimates above with ε = 1/200. In the
+interval check take r ≤ ε^(1/4) for E. For the negative
+argument branch at W use 2ε/h < 0.012 as the addition to π/2.
+With m = min(1,g) the second cover proves
+
+    E      K > −0.56,
+    W      K + ρ > 0,
+    W      m (K + ρ) > 0.012     if g ≥ 0.068.
+
+The three leaf counts are 44, 1,805 and 14. As zᵥ𝑤 ≥ m,
+equation (1) gives
+
+    Sᵥ > 0.012 − (0.56+4ρ) zᵥₑ > 0.0015.
+
+In particular Sᵥ > 0.012 if zᵥₑ = 0. These conclusions are
+local. They do not assert that the same kernel gives positive
+ordinary rows for these exponents.
+
+### Two still tips
+
+This addresses [Claude's two-still question](https://github.com/minormobius/agent01/blob/bb226adc7e0b776c599080de95d8c08d4c1eb208/seven/lab/forever/lone.md#two-tips-that-stand-still)
+with the revised score. Suppose zᵥₑ = 0 and one W has zero
+limiting relative speed. Denote its ray by w, the other W ray
+by t. Since gₑ = 0, the edge equations give
+
+    w·U = e·U = 0,     U = ±(w×e)/h,
+    |t·U| = |(w×t)·e|/h.
+
+By the [projected area bound](spokes.md#2-the-projected-area-cannot-collapse)
+the numerator is at least (2√2−√3)/8. The edge from the
+moving W to E gives |t·U| ≤ h min(1,g) as before, now with
+zero error. Consequently
+
+    min(1,g) ≥ (2√2−√3)/6 > 0.182.
+
+The first interval cover additionally checks m(K+ρ) > 0.024
+on every W box reaching m ≥ 0.182. Thus Sᵥ > 0.024 by (1).
+Neither the balance at the moving W nor the closure of its
+other incident triangles is used. The estimate holds for the
+[pure-power law](scales.md) at **any positive gap exponent**.
+In the binary law it holds for an inactive E with either W
+having zero relative speed, since positive speed forces activity.
+
+This does not prove the proposed 0.436 bound for the original
+conservative score. In [the limiting example](two_still.md)
+the remaining speed lies between 0.873 and 0.875 while the
+corner has a deficit. A general lower bound of 0.88 there
+would therefore be too large. A still E retaining positive
+weight is a different case.
 
 ## 4. What cancels in a limiting average
 
@@ -327,7 +391,7 @@ in §2 is the proof at arbitrary depth.
 
 A sufficient next local test on the one-line event, assuming
 ordinary nonnegative B rows, is to check the remaining
-zᵥₑ > 1/42 cases with the spine score Sᵥ plus
+cases above the applicable weight cutoff with Sᵥ plus
 Σⱼ zᵥⱼ Bⱼ/hⱼ, where the sum is over first-ring tips,
 hⱼ = 2 for W and 1 for E. These shares are affordable since
 the new transfers preserve every original off-line row.
