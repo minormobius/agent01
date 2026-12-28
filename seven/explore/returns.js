@@ -1,3 +1,4 @@
+import {minimumFans} from './returns-fans.js'
 import {section,fan,returnBound,liftedPaths,rearrange,offLineShare,rimRun,nineBits,nineRun,groups,spread} from './returns-scene.js'
 
 const el=id=>document.getElementById(id)
@@ -273,11 +274,15 @@ for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
 el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
 
-let period=9,focusGroup=3
+let period=9,focusGroup=0,minimum=true
 const choices={3:[0],9:[0,7,3,0]}
 const picker=el('spread-pick')
 function renderSpread(){
- const rows=groups[period],row=rows[focusGroup]
+ const rows=(minimum?minimumFans:groups)[period],row=rows[focusGroup]
+ selected('period',String(period))
+ selected('group',String(focusGroup))
+ selected('count',minimum?'minimum':'spacing')
+ el('spacing-slider').hidden=minimum
  const {centers,length,gaps,tips,extra,off,total}=spread(period,choices[period])
  const wheel=el('spread-ring')
  wheel.replaceChildren()
@@ -291,6 +296,24 @@ function renderSpread(){
  }
  svg(wheel,'circle',{cx:200,cy:170,r:131,fill:'none',stroke:'#4a687a','stroke-width':2})
  for(let i=0;i<length;i++)dot(i,131,period===3?6:4,'#112e40','#7995a6')
+ if(minimum){
+  const count=rows.reduce((n,r)=>n+r.sites.length,0)
+  rows.forEach(({sites},j)=>{
+   const color=j===focusGroup?'#ffb87a':'#55e4c1'
+   const [x,y]=place(sites[0]-.22,113),[u,v]=place(sites.at(-1)+.22,113)
+   svg(wheel,'path',{d:'M'+x+','+y+' A113 113 0 0 1 '+u+','+v,stroke:color,'stroke-width':7,'stroke-linecap':'round',fill:'none'})
+   for(const i of sites)dot(i,131,period===3?9:6.5,color,color)
+  })
+  label(wheel,200,128,'OFF THE SPINE','#b9d4e1',16)
+  label(wheel,200,183,(tips+count)+' / '+(period+tips+count),'#fff',45)
+  label(wheel,200,214,count+' on ring two','#55e4c1',18)
+  el('spread-note').textContent=length+' positions on ring two. '+(period===3?'All three children of W2 are needed at the minimum.':'Choose a parent to highlight its children in orange.')
+  const title=document.createElement('strong')
+  title.textContent=row.name+' needs sites '+row.sites.join(', ')+'. '
+  const more=row.name==='E0'?'These wrap to 0–3 in the next repeat. ':''
+  el('spread-result').replaceChildren(title,document.createTextNode(more+'Any other placement requires more active sites within the first six rings. This is a necessary condition for motion.'))
+  return
+ }
  for(const i of row.positions)dot(i,151,4,'#ffb87a','#ffb87a')
  centers.forEach((i,j)=>{
   const color=j===focusGroup?'#ffb87a':'#55e4c1'
@@ -301,23 +324,22 @@ function renderSpread(){
  label(wheel,200,128,'OFF THE SPINE','#b9d4e1',16)
  label(wheel,200,183,off+' / '+total,'#fff',45)
  label(wheel,200,214,centers.length+(period===3?' group':' groups')+' of 3','#55e4c1',18)
- selected('period',String(period))
- selected('group',String(focusGroup))
  picker.max=row.positions.length-1
  picker.value=choices[period][focusGroup]
  el('spread-index').textContent=row.name+' · '+centers[focusGroup]
  el('spread-note').textContent=length+' positions on ring two. Slide between the orange choices. '+(period===3?'The arc follows one possible child of E1.':'Each arc reaches two steps in both directions.')
  const title=document.createElement('strong')
- title.textContent='The closest groups can get is '+Math.min(...gaps)+' steps apart. '
+ title.textContent='The spacing test alone gives a minimum gap of '+Math.min(...gaps)+' steps. '
  el('spread-result').replaceChildren(title,document.createTextNode(tips+' active tips plus at least '+extra+' sites farther out give '+off+' off the spine for every '+period+' on it.'))
 }
 function choosePeriod(n){
  period=n
- focusGroup=groups[n].length-1
+ const rows=(minimum?minimumFans:groups)[n]
+ focusGroup=minimum?0:rows.length-1
  const picks=el('group-picks')
  picks.hidden=n===3
  picks.replaceChildren()
- groups[n].forEach(({name},j)=>{
+ rows.forEach(({name},j)=>{
   const button=document.createElement('button')
   button.textContent=name
   button.dataset.group=j
@@ -325,6 +347,10 @@ function choosePeriod(n){
   picks.append(button)
  })
  renderSpread()
+}
+for(const b of document.querySelectorAll('[data-count]'))b.onclick=()=>{
+ minimum=b.dataset.count==='minimum'
+ choosePeriod(period)
 }
 picker.oninput=()=>{choices[period][focusGroup]=+picker.value;renderSpread()}
 for(const b of document.querySelectorAll('[data-period]'))b.onclick=()=>choosePeriod(+b.dataset.period)

@@ -1,3 +1,4 @@
+import {minimumFans} from '../explore/returns-fans.js'
 // Run on the Seven source or the release branch. Pure Node, no browser or network.
 import assert from 'node:assert/strict'
 import {readFileSync, existsSync} from 'node:fs'
@@ -955,6 +956,8 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
   check([])
   assert.equal(count,period===3?4:1024)
  }
+ assert.deepEqual(minimumFans[3].flatMap(r=>r.sites),[8,9,10])
+ assert.deepEqual(minimumFans[9].flatMap(r=>r.sites),[13,14,15,18,19,20,28,29,30,33,34,35,45,46,47,48])
  console.log('Two period counts and 1,028 choices of separated centers pass.')
  console.log('Nine steps, three forced runs and all ten run settings pass.')
  console.log('All 14 adjacency tests and 100 first-ring weight bounds pass.')

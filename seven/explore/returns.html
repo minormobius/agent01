@@ -8,7 +8,7 @@
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="reach.css">
  <link rel="stylesheet" href="pleat.css">
- <link rel="stylesheet" href="returns.css">
+ <link rel="stylesheet" href="returns.css?v=6">
 </head>
 <body>
 <header><nav class="wrap" aria-label="Seven around">
@@ -156,13 +156,13 @@
  </section>
  <section class="notes" id="binary">
   <div>
-   <p class="eyebrow">Four rings &nbsp; / &nbsp; Proof draft</p>
+   <p class="eyebrow">Six rings &nbsp; / &nbsp; Proof draft</p>
    <h2>How far must motion spread?</h2>
    <p>At least <strong>two thirds of the weight</strong> must lie off the spine in the binary case. Each active vertex counts once. Inactive vertices move negligibly compared with every active vertex.</p>
    <div class="figures">
     <div>All binary patterns <strong>2/3 · 66.67%</strong></div>
     <div>Three-step pattern <strong>7/10 · 70%</strong></div>
-    <div>Nine-step pattern <strong>25/34 · 73.53%</strong></div>
+    <div>Nine-step pattern <strong>29/38 · 76.32%</strong></div>
    </div>
    <p>The key is a local limit. At an active corner away from the spine, five neighbors in a row can’t all stay inactive. Their directions would turn in a plane, 60° at a time. One of the other two neighbors would have to pull the wrong way along a shared edge.</p>
    <p>That gives every active site on ring two a partner beside it or farther out. Even a pair can’t stop alone. A third site must be active within two edges, somewhere on rings two through four.</p>
@@ -171,19 +171,24 @@
   </div>
   <div class="panel" id="spread">
    <p class="eyebrow">Ring two &nbsp; / &nbsp; Count each site once</p>
-   <h2>Can the groups overlap?</h2>
+   <h2>Where can the minimum sit?</h2>
    <div class="modes" role="group" aria-label="Spine pattern">
     <button data-period="3">Three steps</button><button data-period="9">Nine steps</button>
+   </div>
+   <div class="modes" role="group" aria-label="Counting method">
+    <button data-count="minimum">Minimum sites</button><button data-count="spacing">Spacing test</button>
    </div>
    <svg id="spread-ring" viewBox="0 0 400 340" role="img" aria-labelledby="spread-note"></svg>
    <div class="fine" id="spread-note"></div>
    <div class="modes" id="group-picks" role="group" aria-label="Group to move"></div>
-   <label for="spread-pick">Candidate child <output id="spread-index"></output></label>
-   <input type="range" id="spread-pick" min="0" max="3" value="0">
+   <div id="spacing-slider" hidden><label for="spread-pick">Candidate child <output id="spread-index"></output></label>
+   <input type="range" id="spread-pick" min="0" max="3" value="0"></div>
    <div class="strip" id="spread-result" aria-live="polite"></div>
    <details class="count-proof">
-    <summary>What do the arcs mean?</summary>
-    <p>Imagine wrapping one repeat of the second rim around a circle. Each solid dot selects a possible active child. Its arc covers every position within two steps. A site on ring three or four maps back to ring two by following the first parent each time. An edge then spans at most one step.</p>
+    <summary>How do the two tests work?</summary>
+    <p><strong>Minimum sites.</strong> A private child has only one parent. If the child is active and its parent is inactive, it needs an active child of its own. Check this and the five-neighbor rule through ring six. At the minimum, every colored dot must be active. Each arc groups the children of a single tip. Whether those sites can move together in space is open.</p>
+    <p><strong>Spacing test.</strong> This earlier argument counts groups using only the distance between them. In nine steps it gives a weaker bound because it counts E8 and E1 together.</p>
+    <p>Imagine wrapping one repeat of the second rim around a circle. In the spacing test each solid dot selects a possible active child. Its arc covers every position within two steps. A site on ring three or four maps back to ring two by following the first parent each time. An edge then spans at most one step.</p>
     <p>Separate arcs guarantee separate groups of three. Even across the join, neighboring repeats can choose their children independently. The gap calculation allows every choice. The diagram tests the count alone, without assuming the chosen motion exists.</p>
    </details>
   </div>
@@ -191,11 +196,11 @@
  <section class="notes" id="runs">
   <div>
    <p class="eyebrow">Nine steps &nbsp; / &nbsp; The first two rings</p>
-   <h2>Why five children become four groups</h2>
+   <h2>The only placement at the bound</h2>
    <p>Follow the two five-tip runs. Each end is an E next to an inactive W, so each end needs a child of its own. That gives four active children on ring two. The short W–E–W run adds a fifth.</p>
-   <p>Two of those children, at E8 and E1, might be close enough to share a partner. Count only one group for those two. The remaining groups are all at least five steps apart, even at the closest possible choices.</p>
-   <p>Four groups of three give <strong>12 active sites</strong> beyond the first rim. Add seven E tips and six W tips to get at least <strong>25 off the spine for every nine on it</strong>.</p>
-   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md#7-counting-separated-groups">Check the spacing →</a><a href="https://github.com/minormobius/agent01/blob/05b920865cc35a5ad7a463c41d2f7b1e9689cf2c/seven/lab/forever/screw/five.md">Earlier speed bound →</a></div>
+   <p>The closest pair, at E8 and E1, could share a partner in the spacing test. The local rules force at least six sites in that region. Each other long-run end needs three, and the short run needs four.</p>
+   <p>That makes <strong>16 active sites</strong> beyond the first rim. At the minimum all sixteen lie on ring two. They fill the four three-child fans at W4, W6, W1 and W3, plus all four children of E0. With the thirteen active tips, that’s <strong>29 off the spine per nine on it</strong>.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/caed6793434e53a5115eae4e48721fc722ed692a/seven/lab/forever/screw/placement.md">Check the minimum →</a><a href="https://github.com/minormobius/agent01/blob/05b920865cc35a5ad7a463c41d2f7b1e9689cf2c/seven/lab/forever/screw/five.md">Earlier speed bound →</a></div>
   </div>
   <div class="panel" id="nine">
    <p class="eyebrow">Nine steps &nbsp; / &nbsp; Three runs</p>
@@ -249,6 +254,6 @@
  </section>
  <footer><a href="contact.html#three">← The earlier three-copy bound</a><a href="./#library">All explorers ↑</a></footer>
 </main>
-<script type="module" src="returns.js"></script>
+<script type="module" src="returns.js?v=6"></script>
 </body>
 </html>
