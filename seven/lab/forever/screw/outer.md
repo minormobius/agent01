@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[A direct bound at one corner and a stronger mass estimate](spokes.md) ·
 [Order and interval cuts](cuts.md) · [At most one line](one_line.md) ·
 [Flap angle](returns.md) · [Rational checks](outer.py)
 
