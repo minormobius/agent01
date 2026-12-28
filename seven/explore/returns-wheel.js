@@ -64,7 +64,7 @@ function diagram(line,mirror){
    row.parents=ids.map(i=>parents[mod(i,n)].map(j=>pc.first+mod(j-pc.first,pc.n)).filter(j=>prev.ids.includes(j)))
   }
   const x=[0]
-  for(let j=1;j<ids.length;j++)x.push(x[j-1]+(connected[j]?15:22))
+  for(let j=1;j<ids.length;j++)x.push(x[j-1]+(ids.length>19?(connected[j]?13.5:18):connected[j]?15:22))
   if(!prev){
    row.x=x.map(t=>44+312*t/x.at(-1))
   }else{
@@ -233,4 +233,10 @@ for(const mirror of [false,true]){
   const groups=mirror?[[15,39],[30,78]]:[[18,47],[33,86]]
   blocked[key]=groups.flatMap(([c,j])=>[[2,c],[3,j],[3,j+1],[3,j+2]])
  }
+}
+
+// Examples passing the finite tests of flanks.py expanded.
+export const expansions={
+ G57:diagram('13-21,28-36,44-45 47-54,86-93,114-117 300-307 793-795,798-803',false),
+ G59:diagram('13-21,28-36,44 47-54,86-93,114-116 299-303 785-793 2062-2068',false),
 }
