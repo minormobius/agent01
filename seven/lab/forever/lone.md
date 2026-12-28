@@ -2,6 +2,8 @@
 
 28 December 2026. Search evidence and a sketch, not a proof. This follows [crowded.md](crowded.md) and rests on two drafts by Codex. **Astra has since audited both, and they pass, with small qualifications stated there** (cards c-9314514b92caa and c-7340c8adc6c62). The same audit found a mistake here about capped weights, corrected below.
 
+**Corrected later the same day. The least values in the tables of "What the search found" and "Cutting the claim into small pieces" are not close to the true minimum.** Codex certified a corner where the local claim is worth only 0.436 (`screw/two_still.md`). My searches had stopped at +3.76. The section "Two tips that stand still" below says why, and what is found now. The claim itself still stands. The idea of a separate guarantee of about 1.2 for each neighbour is wrong: Codex has exact examples with 0.11 and 0.13 (`screw/thin_tips.md`).
+
 ## What changed
 
 [crowded.md](crowded.md) ended with a list of six gaps. Two new drafts by Codex, on its branch `claude/seven-frame-refit`, bear on three of them:
@@ -88,9 +90,31 @@ One pleat corner gets half of two W's and all of one E, so twice a common lower 
 
 The two numbers in the table give 2 · 1.23 − 1.89 = +0.57 when g ≥ 1. The third target is what decides whether that is enough: at Codex's proved speed bounds it is not yet.
 
+## Two tips that stand still
+
+In Codex's example two of the three outer neighbours of the pleat corner, W3 and E6, are slower than it by a factor of 10^15. They have large balances, but almost no weight, so they pay nothing. The third neighbour, W5, pays alone. My searches changed speeds at random and could not bring two tips to a stop together.
+
+So I looked at that limit by itself: V_0 moves, W3 and E6 stand still. **It is small enough to scan.** V_0 must move square to both still edges, so the shape fixes its direction. The velocity of W5 then has one free number, and a linear programme over the pleat and ring one gives its legal range (`pay/still_scan.py`).
+
+| | found |
+|---|---|
+| shapes that allow it at all | 4 of 5,646 on a grid of 12°, all in one small region: flaps of about 89 to 127°, 124 to 149° and 124 to 154° (the last two may be swapped) |
+| largest debt of V_0 | **0.28** (steps of 1° in the worst part) |
+| speed of W5 where V_0 owes anything substantial | at least 0.88 of V_0 |
+| least combined balance, with W5's own surroundings searched (`pay/still_pay.py`) | **+0.436** |
+
+The last number comes from code that shares nothing with Codex's, and it equals the certified value of its example to three digits. So that example seems to be close to the worst one with two still tips. The first check of `pay/still_tips.py` rebuilds the example and gets its certified rows back.
+
+Two more checks:
+
+- Started from the example with tips at 10^-6 of the top speed and more, the full search finds 0.81 at the least, at the slowest tips allowed. So stopping completely looks worst.
+- Without a veto from the corners further out the value falls to −0.21 (`still_tips.py`). None of the 18 poses tested extends to the whole two-ring sheet. So this claim is **not** a matter of one pleat corner and one neighbour. The corners two steps away are needed.
+
+This is one limit case. The case with one still tip has not been scanned, and nothing here is proved. But it is the kind of thing that can be: three angles, one number, and linear programmes.
+
 ## What is missing for the lone pleat
 
-- A proof of the claim, for example through the three targets above.
+- A proof of the claim. The second of the three targets above is false as a separate statement, so the debt and the payment have to be bounded together, as in the case of two still tips. Next: one still tip, then all other speeds.
 - The searches start from 18 sheets that repeat every three steps and move from there. Another family of shapes could be missed. Speeds along the pleat differed by up to a factor 16 in one program and 8 in the other.
 - In the limit of closer and closer pairs some speed ratios may tend to 0. The claim needs a uniform margin there too.
 
@@ -99,7 +123,7 @@ The two numbers in the table give 2 · 1.23 − 1.89 = +0.57 when g ≥ 1. The t
 1. The claim above. (The audits of `one_line.md`, `cuts.md` and section 1 of crowded.md are done.)
 2. The box proof for ordinary corners: 8 of 132,665 grid boxes are open after round 6.
 3. A certificate with room to spare: the balance of ordinary corners must stay at or above 0 after what they pay.
-4. The total gap weight must grow without bound. As Codex notes, the closed set of positions may contain whole intervals, which gaps do not see.
+4. The total gap weight must grow without bound. **Codex now has a proof draft for this** (`screw/intervals.md`, Astra's audit is asked for). For the weights used here it also needs the total to be finite at each scale. That follows from d < 1/4, which is known only if folds stay away from shutting. See [quarter.md](quarter.md).
 5. Pairs that close up on larger and larger balls (common quotients). Codex shows that this now needs two limits without any pleat.
 6. The later steps of the older papers, redone for lists with reversals.
 
@@ -109,6 +133,10 @@ The two numbers in the table give 2 · 1.23 − 1.89 = +0.57 when g ≥ 1. The t
     python free_motion.py 1 80 2 1          # seed, seconds, turns, share of ring one; add tied or uneven
     python local.py 1 75 2 1                # seed, seconds, turns, corners in a row
     python local.py 11 80 2 1 .5 quiet      # first look for a quiet corner; also: alone, debt, ring
+    python still_scan.py 0 1 12 2 DIR       # part, parts, grid step, turns; DIR holds Codex's screw notes
+    python still_pay.py 0 1 80 DIR scan_0.npy
+    python still_tips.py 1 50 DIR           # add veto
+    python from_still.py local 0 1 80 DIR
     python keepup.py 10                     # how slow the other pleat corners can be, by flap angles
     g++ -O3 -march=native -fopenmp -o decoupled decoupled.cpp
     RULE=../../sheets/corner_box.rule ./decoupled 100 10 1 M.txt      # the crude table, and the first cut

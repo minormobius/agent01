@@ -2,7 +2,7 @@
 
 27 December 2026. A proposal and a sketch.
 
-**Newest (28 December): [lone.md](lone.md).** Two results by Codex, audited by Astra, show that only a pleat with no other pleat near it is left. In searches each of its corners is paid for by its own three outer neighbours.
+**Newest (28 December): [lone.md](lone.md).** Two results by Codex, audited by Astra, show that only a pleat with no other pleat near it is left. In searches each of its corners is paid for by its own three outer neighbours. The worst case known, by Codex, leaves only 0.436. **[quarter.md](quarter.md)**: the bound d < 1/4 seems to survive shut folds, and what would prove it.
 
 **Where the pleats stand (28 December).** Order between close layers fails only along endless flat pleats ([pleats.md](pleats.md), [halves.md](halves.md)). [dense.md](dense.md) lets a pleat borrow from its neighbours in the growth average. By numerical search that works for pleats with room. [crowded.md](crowded.md) goes on to pleats that touch: only Codex's surfaces of fives and sevens count in the average, and in the 13 surroundings of a pleat no search found one that stays in debt. None of this is proved. Codex removed the other case, three shut folds in a row ([triples.md](https://github.com/minormobius/agent01/blob/c7811053354f35eb6a655f972240ef480411f989/seven/lab/forever/screw/triples.md)).
 
