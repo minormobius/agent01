@@ -119,7 +119,7 @@
    <p class="eyebrow">The first ring &nbsp; / &nbsp; Proof draft</p>
    <h2>Quiet corners stand alone</h2>
    <p>Compare two layers as they approach the same flat zigzag. When a spine vertex moves, its two shared flap tips must move at least <strong>13.70%</strong> as far in total, in the limit.</p>
-   <p>Add those two distances and twice the distance moved by the third, unshared tip. Call the corner <strong>quiet</strong> if this sum is at most ⅔ of its own motion.</p>
+   <p>Divide each tip’s motion by the corner’s motion and cap each ratio at one. Add the two shared ratios and twice the unshared one. The corner is <strong>quiet</strong> if the sum is at most 1.158. When the unshared tip moves at most 0.1% as far as the corner, the threshold rises to 1.370.</p>
    <div class="quiet-control">
     <svg id="quiet-line" viewBox="0 0 520 164" role="img" aria-labelledby="quiet-readout"></svg>
     <label for="quiet-pick">Move the quiet corner <output id="quiet-number"></output></label>
@@ -130,7 +130,7 @@
   </div>
   <div class="panel">
    <h2>How much weight gets out?</h2>
-   <p>Give each gap a weight that grows with its size, up to a cap. A higher exponent gives smaller gaps less influence. Compare three lower bounds on the share off the zigzag.</p>
+   <p>Give each gap a weight that grows with its size, up to a cap. A higher exponent gives smaller gaps less influence. Compare four lower bounds on the share off the zigzag.</p>
    <label for="power">Gap exponent <output id="s-value"></output></label>
    <input id="power" type="range" min="1" max="100" value="25">
    <div class="marks"><button data-power="10">0.10</button><button data-power="25">0.25</button><button data-power="50">0.50</button><button data-power="100">1.00</button></div>
@@ -138,6 +138,7 @@
     <div>Two steps <strong id="two-step"></strong></div>
     <div>One corner <strong id="one-corner"></strong></div>
     <div>Four neighbors <strong id="isolated"></strong></div>
+    <div>Edges between tips <strong id="tip-edges"></strong></div>
    </div>
    <div class="sharebar"><i></i></div>
    <div id="share-report" class="strip" aria-live="polite"></div>
@@ -149,7 +150,8 @@
     <p>Either one list already has infinitely many gaps, or every list is finite. In the latter case the sheet grows exponentially while the number of lists in reach grows only cubically. Both cases force arbitrarily many gaps in a unit ball.</p>
     <a href="https://github.com/minormobius/agent01/blob/a3728ca57fd10987e6db5dd9f321c5c9fe2c5097/seven/lab/forever/screw/intervals.md">Read the gap count proof →</a>
    </details>
-   <div class="weight-links"><a href="tips.html">Test the six tips →</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/outer.md">Two steps</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/spokes.md">One corner</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/isolated.md">Isolation proof →</a></div>
+   <p>The newest bound uses the two unit edges joining the tips. If the corner isn’t quiet, one tip alone can’t account for the whole sum. Keeping the contributions separate raises the weight we can guarantee.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/ec2eb211e394b28279423f6135d4e130c9d527f3/seven/lab/forever/screw/adjacent.md">Edges between tips →</a><a href="tips.html">Test the six tips →</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/outer.md">Two steps</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/spokes.md">One corner</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/isolated.md">Isolation proof →</a></div>
   </div>
  </section>
  <section class="notes" id="stack">

@@ -154,12 +154,13 @@ function percentMinimum(p){
 }
 function share(){
  const power=+el('power').value,s=power/100
- const {twoStep,oneCorner,share:floor}=offLineShare(s)
+ const {twoStep,oneCorner,share:earlier,adjacent:floor}=offLineShare(s)
  el('s-value').textContent=s.toFixed(2)
  for(const b of document.querySelectorAll('[data-power]'))b.setAttribute('aria-current',String(+b.dataset.power===power))
  el('two-step').textContent='≥ '+percentMinimum(twoStep)
  el('one-corner').textContent='≥ '+percentMinimum(oneCorner)
- el('isolated').textContent='≥ '+percentMinimum(floor)
+ el('isolated').textContent='≥ '+percentMinimum(earlier)
+ el('tip-edges').textContent='≥ '+percentMinimum(floor)
  el('share-report').textContent='At least '+percentMinimum(floor)+' of the total weight lies off the zigzag in this limit.'
  el('weight-scope').textContent=(s===1?
   'For the full lists this bound needs no extra growth assumption. At exponent 1, the capped sum is finite at every fixed scale.':

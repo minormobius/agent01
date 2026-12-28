@@ -10,3 +10,11 @@
 .combined strong{font-size:1.2rem;font-weight:600;color:var(--sea)}
 .panel .marks button{font-size:.83rem}
 @media(max-width:735px){.guide{font-size:.83rem}.instrument{min-height:clamp(255px,73vw,370px)}.bar .modes button{line-height:1.15;padding:4px 2px}.bar{padding:8px}.panel .marks button{min-height:40px}.hint{bottom:9px}#tip-grid{margin-top:10px}}
+#ledger{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+#ledger h3{font:normal 1.23rem Georgia,serif}
+.payments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:10px}
+.payments span{color:var(--mute);font-size:.78rem}
+.payments b{display:block;margin-top:3px;font-size:.82rem;color:var(--sea)}
+#owed{color:#974312}
+@media(max-width:575px){.bar .modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.bar .modes button{grid-column:span 2}.bar .modes button:nth-child(n+4){grid-column:span 3}}
+@media(max-width:365px){.payments{grid-template-columns:1fr 1fr;gap:8px}}

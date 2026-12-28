@@ -2,7 +2,7 @@
 const route=(n,anchor='figure')=>'../papers/p'+n+'/paper.html#'+anchor
 export const groups={
  'Motion':[
- ['tips.html','One weak neighbor','Four two-ring counterexamples · Rotate the templates and test all six tips under a common weight cap'],
+ ['tips.html','One weak neighbor','Five two-ring templates · Test all six tips under one cap and see how one neighbor can cover a deficit'],
  ['returns.html','The three-step return','Two paths rule out a second flat zigzag in a many-copy limit · Seven sectors become five'],
  ['contact.html','Two touching pleats','Four independent flaps · Turn each one and compare three limits on stacking'],
  ['layers.html','How many layers?','Sharp limits of six and four · Calculate how often a stack must break'],
