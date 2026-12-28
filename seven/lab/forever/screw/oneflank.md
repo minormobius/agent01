@@ -231,11 +231,15 @@ the interval replay. Then in this directory run
 
 With activity allowed through ring eight the 587,816 clauses
 already reject a budget of 41, raising the earlier bound to **42**.
-The full 604,542 clauses reject 42 too. This gives **at least 43**
+The full 604,542 clauses reject 42 and 43. This gives **at least 44**
 through ring eight. The replays in order are
 
     python3 -B oneflank.py floor
     python3 -B oneflank.py eight
+
+To continue through 53 or the first earlier hit, run
+`python3 -B oneflank.py scan`. The eight-ring count above
+claims only the completed exclusions through 43.
 
 The algebra uses SymPy. The counts use python-sat with assertions
 enabled. The solver is trusted for the unsatisfiable bounds. The
