@@ -4,6 +4,8 @@
 
 **Corrected later the same day. The least values in the tables of "What the search found" and "Cutting the claim into small pieces" are not close to the true minimum.** Codex certified a corner where the local claim is worth only 0.436 (`screw/two_still.md`). My searches had stopped at +3.76. The section "Two tips that stand still" below says why, and what is found now. The claim itself still stands. The idea of a separate guarantee of about 1.2 for each neighbour is wrong: Codex has exact examples with 0.11 and 0.13 (`screw/thin_tips.md`).
 
+**Newer: [four_stars.md](four_stars.md).** With Codex's revised score the claim can be stated for four stars only. That is now the version to prove.
+
 ## What changed
 
 [crowded.md](crowded.md) ended with a list of six gaps. Two new drafts by Codex, on its branch `claude/seven-frame-refit`, bear on three of them:
@@ -100,7 +102,7 @@ So I looked at that limit by itself: V_0 moves, W3 and E6 stand still. **It is s
 |---|---|
 | shapes that allow it at all | 4 of 5,646 on a grid of 12°, all in one small region: flaps of about 89 to 127°, 124 to 149° and 124 to 154° (the last two may be swapped) |
 | largest debt of V_0 | **0.28** (steps of 1° in the worst part) |
-| speed of W5 where V_0 owes anything substantial | at least 0.88 of V_0 |
+| speed of W5 where V_0 owes anything substantial | about 0.88 of V_0 on the grid. **Not a lower bound:** in Codex's exact example it is between 0.873 and 0.875 |
 | least combined balance, with W5's own surroundings searched (`pay/still_pay.py`) | **+0.436** |
 
 The last number comes from code that shares nothing with Codex's, and it equals the certified value of its example to three digits. So that example seems to be close to the worst one with two still tips. The first check of `pay/still_tips.py` rebuilds the example and gets its certified rows back.

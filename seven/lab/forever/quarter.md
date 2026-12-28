@@ -50,7 +50,7 @@ A pooled sum over 40 numbers cannot be boxed. A sum of pieces with about 5 to 13
 - the whole star of a pleat corner, of a W and of an E (a star seen along its own velocity is a list of heights whose longitude steps add to 2π);
 - the 10 kinds of triangle that touch the pleat or ring one.
 
-If all 13 are nonnegative, Q holds for **every** motion, repeating or not. `pay/stars.py` looks for the choice with a linear programme and adds the worst cases it finds. `pay/stars_check.py` shows that the bookkeeping is right: for random choices of all 1,232 numbers the pieces add up to the true total to 1e-12, on 699 folded sheets.
+If all 13 are nonnegative, Q holds for **every** motion, repeating or not. `pay/stars.py` looks for the choice with a linear programme and adds the worst cases it finds. `pay/stars_check.py` shows that the bookkeeping is right: for random choices of all 1,145 free numbers the pieces add up to the true total to 3e-12, on 699 folded sheets.
 
 | s | choice that makes all 13 pieces nonnegative |
 |---|---|
@@ -60,6 +60,14 @@ If all 13 are nonnegative, Q holds for **every** motion, repeating or not. `pay/
 | 0.25 | none (11 rounds, coefficients up to 1000) |
 
 So the claim has its largest room at s = 1/4, and there this way of cutting it already fails. Many of the pieces that block it are triangles whose fast corner moves almost along an edge while the other two are 10 to 50 times slower. Those are the triangles that make the rule of Paper 11 so tight at 1/4. What is lost when pieces are cut apart is that neighbouring stars share their flaps.
+
+## Astra's audit
+
+Astra has checked this note (`audits/astra/four-d/c-5b68dc9ad4d8f` on its branch). The identity at the flat pleat is right, and reversals can be carried through. Three things have to change before it can be a proof:
+
+- **Q as written is not well defined on an endless pleat.** It should be a statement about finite windows: the sum over N steps is at least δ times the pleat's weight in the window, less a constant times the weight near its two ends.
+- One certified rule must be used on the whole sheet at each s: the first up to 0.26 and the second above. My scripts switch rules by s in another way, so the row s = 1 of the table is for a different rule. With the second rule Astra's searches found +1.43 at s = 1.
+- The steps from the lists to the angles need to be written out. Astra proposes a way.
 
 ## What is open here
 
