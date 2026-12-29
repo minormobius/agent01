@@ -188,7 +188,13 @@ zero fold the neighbouring heights sum to the middle height.
 [Modes 7 and 8](star_chain.md#77-two-prices-inside-a-transition)
 keep the speed and price on the same side of a fold cut.
 
-## Eliminating polar counterexamples
+## Where a counterexample would have to lie
+
+If [all seven absolute heights are at most 1/2](star_middle.md),
+then B > .0010079, including equality at the half-height cut.
+The focused replay regenerates the entire central cube.
+Consequently the largest absolute height of a counterexample
+would be strictly between 1/2 and 1.
 
 [Every star with a polar ray](star_apex.md) has B > .0010079.
 Two polar rays force B > .02. [Two absolute heights at least .999999](star_apex.md#two-rays-near-the-poles)
@@ -196,9 +202,7 @@ force B > .01. These proofs retain the assigned
 jumps at the poles. [Mode 9](star_chain.md#78-a-closed-bound-on-the-nonpolar-part-of-a-box)
 separates a pole from its strictly nonpolar neighbours in height
 space, allowing a one-sided bound at the half-height cut.
-This reduction leaves the open set where all seven heights are
-strictly between −1 and 1. It does not require a uniform distance
-from either pole.
+Neither reduction assumes a uniform distance from a pole.
 
 ## From the initial grid
 

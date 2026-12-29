@@ -21,6 +21,8 @@ interval tests. Together the proofs cover all of round five's output.
 1,882 reported round-four boxes and all 2,672 round-three boxes.
 The [direct cover](star_start.md) also handles a subset of the
 original grid independently of the numerical exclusions.
+It includes the entire [central cube](star_middle.md) where
+all absolute heights are at most 1/2.
 [All stars with a polar ray](star_apex.md) pass at the same threshold,
 with a stronger bound of .02 when two or more rays are polar.
 

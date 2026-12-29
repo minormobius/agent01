@@ -140,9 +140,9 @@ All use switch 500.
 | Layer | Products | Visits | Maximum depth |
 |---|---:|---:|---:|
 | 1 | 1,125 | 27,412 | 58 |
-| 2 | 19 | 22,075 | 43 |
+| 2 | 34 | 34,700 | 43 |
 
-**1,144 of 1,176** products pass, with **32** remaining.
+**1,159 of 1,176** products pass, with **17** remaining.
 <!-- end collar -->
 
 Every one of the 51 exceptions to the first layer has an interval
