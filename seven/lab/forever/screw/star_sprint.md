@@ -213,11 +213,14 @@ keep the speed and price on the same side of a fold cut.
 ## Where a counterexample would have to lie
 
 The [three-quarter proof](star_middle.md) covers all 8,260
-representatives in the cube |tᵢ|≤3/4. Together with the
+representatives in the cube |tᵢ|≤3/4. The [restricted table](star_roof.md)
+extends this to |tᵢ|≤27/32 by checking 531 more products inside
+the larger cube. The table settles 296 of these. The remaining
+235 take 39,152 chain visits. Together with the
 [near-pole proof](star_apex.md#moving-off-a-pole) this implies
 that any ordinary counterexample to B > .0010079 satisfies
 
-    3/4 < maxᵢ |tᵢ| < .9999.
+    .84375 < maxᵢ |tᵢ| < .9999.
 
 The 15 last cases in the smaller cube take 85,167 visits.
 The independent shorter half-height proof uses 650 products.

@@ -20,7 +20,7 @@ the ordinary bound would satisfy
 In particular, after rotation and sign reversal the ray at 0 can be
 taken at a strict angle between arccos(.9999) and arccos(3/4) from U, and all other
 absolute heights are at most t₀. The possible positions inside
-that range still require proof.
+that range are narrowed further by the [27/32 bound](star_roof.md).
 
 ## A restriction up to three quarters
 

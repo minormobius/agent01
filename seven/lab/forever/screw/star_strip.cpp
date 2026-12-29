@@ -233,6 +233,19 @@ void init() {
     for (int j = 0; j < D; j++)
       t[j] = {j * (2 * Q / D) - Q, (j + 1) * (2 * Q / D) - Q};
   }
+#ifdef SEVEN_ROOF
+  // Only the last quarter in each hemisphere is shortened.
+  constexpr L roof = 27 * Q / 32;
+  static_assert(3 * Q / 4 < roof && roof < Q && (roof - 3 * Q / 4) % N == 0);
+  for (int j = 0; j < N; j++) {
+    L w = (roof - 3 * Q / 4) / N;
+    t[D - N + j] = {3 * Q / 4 + j * w, 3 * Q / 4 + (j + 1) * w};
+    t[N - 1 - j] = -t[D - N + j];
+  }
+  for (int j = 0; j < D; j++)
+    assert(t[j].lo < t[j].hi && t[j].lo == (j ? t[j - 1].hi : -roof));
+  assert(t[D - 1].hi == roof);
+#endif
   if constexpr (charged)
     for (int j = 0; j < D; j++) {
       I x = t[j];
