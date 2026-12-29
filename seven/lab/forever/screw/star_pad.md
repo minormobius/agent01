@@ -1,0 +1,461 @@
+# What must be true of the historical seven-star exclusions?
+
+29 December 2026 · Conditional forward-error argument for audit
+
+[Exact rule](star.md#1-exact-rule-and-domain) · [Independent integer checker](star_chain.md) ·
+[Constants](star_pad.py) · [Source under review](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/corner_box.cpp) ·
+[Guard](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/corner_guard.cpp)
+
+## Question and proposed margin
+
+Can one justify the 469,915,389 visits reported through round five
+without storing those trees? There is a smaller target than proving
+the number printed for any one box is a lower bound. We need to
+preserve a hypothetical star with **B ≤ .0004** through every
+operation in the work queue, which tested at .001. In particular a
+number returned after deleting cells is only a test at that threshold.
+
+This note proposes a sufficient arithmetic model and a proof under
+that model. The executable assumptions and the estimates below need
+independent review. No trace of the worker binaries or environment
+is in the checked reports. The rational script checks the approximation
+polynomial and error constants, not arbitrary compiled C++.
+Do **not** count the old discards among the independently replayed
+integer boxes.
+
+### Model to audit
+
+* Use the pinned source with S=.25, the 13 exact decimal coefficients
+  of corner_box.rule rounded to binary64, MARG=.001 and at most
+  16 ordinary rounds plus four in fine mode. Use the work entry
+  points, including their local thresholds and symmetry settings.
+  Each worker starts afresh. The checks of the example list and the
+  separate search in corner_true.cpp have no role in this implication.
+* Standard operation order as in the expressions, binary32 and binary64
+  nearest rounding, correctly rounded square roots, exact min, max,
+  comparisons and clamping on finite operands. A fused multiply-add
+  may omit the product rounding. Use unit errors u=2⁻⁵³ and
+  v=2⁻²⁴ < 6·10⁻⁸. In the subnormal range allow an additional
+  absolute 10⁻³⁰⁰ in binary64 or 10⁻³⁷ in binary32. No reciprocal
+  approximation, unsafe reassociation, algebraic undoing of the
+  factorizations, or changed quadrant at atan2(+0,negative).
+* For exp, log, tanh, cosh, cos, atan, atan2 and pow allow absolute
+  error 10⁻¹⁴ max(1,|result|), requiring relative 10⁻¹⁴ on positive
+  exp and fourth roots, with pow(0,.25)=0. Ordinary round trips for
+  the 17-digit height records, complete inputs, successful resource
+  allocation, no corruption and the reported successful job status.
+
+These are assumptions to investigate on the old machines. The cited
+build flags include native code generation and relaxed options.
+The following bounds use the slack in the **decision**, not any
+assumed distribution of rounding errors.
+
+## 1. The covering invariant
+
+Follow one putative bad star, in the orientation of the
+[initial grid](star.md#5-how-far-back-does-the-check-go). At every
+height bisection keep a child containing it. At an exact endpoint
+either child containing the point will do for the outer recursion.
+In a face chain, fix a side at **each coordinate** common to the two
+copies of that coordinate. Use the side pointing inside the original
+box at endpoints. Keep the child containing the point and an
+infinitesimal interval on this side. This is just a tie convention.
+No nearby legal star is assumed. Rounded midpoints lie between their
+endpoints. If one half collapses, the other half still works.
+
+This convention is necessary because the transition code skips
+intervals that only touch. The two chosen copies overlap in positive
+width. The narrower copy used for the price contains the true height
+even when the copies are not nested. Each outer trim preserves positive
+width on at least one route. The endpoints of the exact feasible
+projection range are the extrema of x/2 ± h√((1−x)(1+x)) at the two
+ends and, where included, ±1/2. Their evaluation error is below
+10⁻¹³ on [−1,1] by the factored product and the square-root bound
+below. The 10⁻⁹ extension puts a feasible point strictly inside the
+new trim constraints. An infeasible sibling may be collapsed without
+affecting this reasoning. This also resolves a zero-width sibling in
+the work list. The orientation and reflection comparisons only use
+stored endpoints. A timed stop or maximum depth must save the
+surviving child. The guard changes only the choice of axis.
+
+## 2. Geometry of the worker
+
+Use a,b,J,T,φ as in [§1 of the integer proof](star_chain.md#1-height-geometry).
+For the legality quadratic the edge extrema are projections onto
+the four edges, obtained by halving a coordinate and clamping.
+An interior maximum occurs only at the origin. If both intervals
+contain zero, even a boundary test passes: choose the boundary of
+least absolute value and take half that value in the other coordinate.
+The resulting quadratic is nonnegative. Otherwise a true maximum
+lies on the boundary. Evaluating 3/4−a²−b²+ab at an edge test incurs
+less than 1.1·10⁻¹⁵ absolute error by summing the errors of three
+products of size at most one and three additions of sizes at most
+.75, 1.25 and 2.25. The rejection at −10⁻¹² is safe. The upper
+bound used in epR adds 2·10⁻¹⁵ and its first interval lies away
+from zero, so the missing interior test cannot matter there.
+
+In Jen write H=h√((1−a)(1+a)), U=b−a/2. The relative error in H
+is at most 5u: one rounding for h, three inside the square root
+contributing at most 1.51u, one for the root and one for the product.
+The error in U is at most u|U| apart from underflow. Evaluating
+(H−U)(H+U) introduces three additional roundings. Perturbing the
+two squares and allowing the last addition of the error pad costs
+at most 16u(H+|U|)². This is below the computed
+2·10⁻¹⁵(H+|U|)² allowance. Clipping at zero is monotone. The final
+roots need only enclose J up to their relative rounding errors.
+In ph, after swapping and sign normalization, w=(1−a)/2−a(b−1/2).
+Its error including adding the pad is at most
+6u((1−a)/2+|a(b−1/2)|), below the 10⁻¹⁵ allowance with the same
+scale. At a true pole the full range is used. When the relevant
+height is at most 1−10⁻¹⁰ in absolute value, H is above 10⁻⁵.
+Thus the tiny-J shortcut in To on such an interval can be used only
+next to a vertical face or in the clipped extension, where |U| is
+bounded away from zero. In phR both nonpolar heights obey that
+cutoff or the full range is used. In the legal region the norm of
+(w,J) is the product of the horizontal lengths, above 10⁻¹⁰.
+On the clipped extension w² is at least this product squared.
+So neither the cutoff nor a subnormal argument causes a missing
+quadrant. Relative perturbations of the two arguments by ε move
+their angle by at most 3ε for ε≤10⁻⁶, by normalizing the vector.
+At a zero component use the axis value or the full polar range.
+
+The extrema for φ use exact doublings. For T one must consider the
+rounded stationary point t=1/(2b). The representative used is within
+2u of the exact test in [−1,1], including when an endpoint replaces a
+point rounded outside. For |t|≥.75 and away from the polar cutoff,
+J²(t,b)=(1−t²)(1−b²)>10⁻¹⁰ and stays above 9·10⁻¹¹ on that tiny
+segment. For |t|<.75 and |b|<1, J²(t,b)≥.43(1−b²).
+Writing J²(x,b)=.75(1−b²)−(x−b/2)² and
+t−b/2=(1−b²)/(2b) shows it stays above .4(1−b²).
+Here 1−b²≥u. If |b|=1 the stationary abscissa is exact.
+Integrate |xb−1/2|/((1−x²)J) over the segment. The angular loss
+is below 10⁻¹². All other endpoint and atan2 errors are below
+10⁻¹² as well. The worker extends by 10⁻⁹.
+
+The polar residual formula is proved in the integer note. In epR
+the denominator tested above .2 uses bounded products and sums
+of magnitude below 5. Even an absolute 10⁻¹³ perturbation in
+numerator and denominator moves the arctangent by less than 10⁻¹¹.
+The 10⁻⁹ extensions cover it. A longitude sum has only seven
+summands. Each residual involves at most seven chosen terms plus
+small sums. Each has outward slack from its contributing angle
+intervals or its own 10⁻⁹ pad. For repeated tight intersections
+one also needs slack after bisection: a split endpoint can equal
+the true fold. But every new residual includes the separately
+padded q.C. Its slack covers the additions even if all the other
+fold endpoints have zero slack. Choose a closed child containing
+the true fold. This step uses no assumption of general position.
+
+## 3. Speed cells and spin ends
+
+Use the stored coarse positive speed endpoints as exact cut locations.
+The negative and positive infinite ends are formal. Consecutive
+coarse calls evaluate the same expression. The middle cut is 1.
+There are eight fine intervals per cell. Their log cuts use the
+same coarse endpoints, with 10⁻¹² extensions in the log and
+another relative 10⁻¹² in speed. Ordinary log arguments have
+absolute log at most 10. Each interior log cut deviates by less
+than 4·10⁻¹³ before extension. At the extreme cells use the specified
+extra cuts, including a zero lower speed and an infinite upper
+speed. These cells overlap at the boundaries. Each genuine speed
+can be assigned to a fine interval within its coarse interval,
+staying on the correct side of speed 1. The squared lookup arrays
+e0,e1 extend the ends by a relative 10⁻⁷. Their finite ends remain
+ordered: the least ordinary log step is 2/(26·8), far exceeding
+the extensions. The final fine cell starts near exp(27), below
+5.4·10¹¹. Treat the last e1=10⁶⁰ as a sentinel in the lower-end
+search, as justified below.
+
+The outer spin cells are half-lines. After at most 20 rounds every
+finite cut has magnitude at most 8·3²⁰ < 3·10¹⁰. Indeed the only
+outward growth is tripling a finite end, all other new cuts stay
+between the old ends. Thus ±10¹² never has to serve as a genuine
+finite separator. The signed offsets m have magnitude below 1
+and are padded by 10⁻⁷. For the quadratic
+
+    N(x,y,c) = x²+y²+2cxy = (1+c)(x+y)²/2+(1−c)(x−y)²/2,
+
+the finite calculation of the minimum works even for half-lines:
+clip **both** arguments to [−10¹¹,10¹¹]. The clipping function is
+odd and 1-Lipschitz, so neither square increases. The clipped point
+is in the stored rectangle. For the upper-speed test, if any side
+is infinite, take that argument at the stored end of size at least
+10¹²−1 and the other at a finite end of size below 3.1·10¹⁰.
+Then N>9·10²³. This suffices for inclusion of the final fine cell,
+even when the true N is unbounded. The true speed for a spin beyond
+the stored box is at least 10¹²−1, hence in that final cell. The
+finite near-shut upper test is disabled on such a rectangle.
+
+For finite rectangles take both endpoints of the cosine interval.
+At each the maximum of N is at a corner. A minimum is at zero
+or at the clamped stationary point on an edge, also covering a
+singular cosine. The cosine interval includes its extrema at zero
+and ±π when applicable. With L=1+max|x|²+max|y|², a cosine error
+of 10⁻¹⁴ contributes at most 10⁻¹⁴ L. Each clamped edge coordinate
+moves by at most 2·10⁻¹⁴√L, and each partial derivative has
+magnitude ≤4√L there. Including evaluation of the polynomial
+costs less than 10⁻¹² L. The pad is 10⁻⁹ L. The squared sine
+bounds are padded by 10⁻⁹ before conversion to float.
+
+For clarity, write p²=g²−t². The speed test uses p² sin²θ=N,
+including the identity 0=0 at a compatible singular fold. In float
+the lower numerator receives the factor 1−10⁻⁶ and the upper
+1+10⁻⁶. These cover a conversion, an opposing conversion of a
+sine bound, and a product or quotient, each of relative error ≤v.
+The upper sine bound is at least 0.99·10⁻⁹. A negative lower
+sine bound disables division and cannot eliminate a feasible cell.
+A positive lower numerator so tiny that conversion might round it
+up by more than the factor still has the much larger additive
+10⁻⁹ L slack. The two squared projection comparisons and the
+near-shut bound follow from [the projection identities](star_chain.md#2-one-velocity-coordinate-per-face).
+For the latter the added 10⁻⁶ in the angle covers the endpoint
+errors and cos is above .54. The absolute 10⁻¹² extensions in the
+height squares cover subtraction errors at small speeds. At large
+speeds the relative extensions dominate. Consequently the lower
+speed search key never exceeds 10³⁵, even for the stored infinite
+ends. No tail witness is lost at e1. The coarse squared transverse
+bounds have the further relative 10⁻⁶ padding on each side. On
+the last coarse bin q1 is of order 10³⁶: even its product with
+the least upper sine bound exceeds every stored lower numerator.
+
+## 4. Angles at a speed cell
+
+For a nonsingular transverse velocity the two angles obey α+β=π−θ.
+The code bounds each by acos of a projection divided by p. At
+p=0 the padded projection intervals contain both signs and permit
+the full angle ranges. In mkTS the coarse square differences
+use the absolute extension 10⁻¹⁵. If the two squared quantities
+are ≤2, errors in that difference are below this extension.
+Otherwise the difference is at least half the larger square,
+since |t|≤1. The relative 10⁻⁶ extensions on p then give at
+least 8·10⁻⁷ of room after square root, storage and the float
+division. A projection endpoint entering the numerator already
+has 10⁻⁷ absolute room before its float conversion. The extra
+10⁻²⁰ in the denominator cannot matter when dividing by a number
+above 10⁻¹². At a smaller lower denominator the outward numerator
+for a feasible positive upper ratio or negative lower ratio
+dominates it by many orders of magnitude. An upper denominator
+is aided by the addition. Thus the ratio clamping and the bad-cell
+test do not lose a feasible angle.
+
+On the unbounded speed bin, the artificial upper denominator 10¹⁸
+can miss an angle only on the side approaching π/2. The numerator
+endpoint on that side is bounded by 3.1·10¹⁰, even on a spin
+half-line. If the true ratio is smaller in magnitude, the angular
+loss is below 4·10⁻⁸. The other side of a half-line saturates
+at ±1 using the lower denominator.
+
+For the function ac put z=√(1−|x|). The exact error on the positive
+side is zP(1−z²)−2 asin(z/√2) for the stated cubic P. Its second
+derivative has magnitude at most 6 sup|P′|+4 sup|P″|+2 < 6.
+[star_pad.py](star_pad.py) encloses it on a 1/1024 mesh by 32
+rational terms of the arcsine series, bounds the positive tail,
+and adds the chord error. The result is below 69·10⁻⁶.
+Single-precision evaluation at the clamped argument adds less
+than 5·10⁻⁶. In particular 1−|x| is exact for |x|≥1/2 and has
+relative error ≤v otherwise. The cubic has sum of absolute
+coefficients below 2, uses six rounded operations, and the root,
+product, reflection and constants add fewer than ten such unit
+errors at scale 4. This fits the 120·10⁻⁶ extension. The float
+π constants need not by themselves be directed: the remaining
+room at each angle exceeds 40·10⁻⁶. The separate θ bounds use
+10⁻⁶ extensions before conversion. For the sum of two inclinations
+this gives 2·10⁻⁶ before errors below 2·1.58v+3.15v.
+Thus a feasible θ is inside the intersection used for its bin.
+
+## 5. Prices, including the first and last speed bins
+
+For this section call the worker's angle-independent intercept P₀
+and the coefficient of θ Q₀. Thus P₀=1±P and Q₀=−sign(t)R in
+[the exact rule](star.md#1-exact-rule-and-domain). The relevant
+argument of the fractional power is z=|t|/√g≤√|t|. For a positive
+speed in a coarse or fine interval the height ratio is
+a=|t|/min(1,g). Its sign is determined by the height. At a rest
+point both projections and the height vanish. Use the first speed
+cell and the a=0 bin. Multiplication by the zero lower gain when
+positive, and retaining any negative cost, give a bound ≤0.
+The same reasoning works at t=0 with g>0 using q=0 for the true
+fold coefficient. All original quarter-grid boxes are one-sided
+in each coordinate and remain so under subdivision. For a box
+having zero as an endpoint, the extra choice of sign in the fine
+tables only weakens a bound.
+
+### Coarse and fine interval evaluation
+
+Choose the fine segment as in §3. First consider a true point
+belonging to the chosen segment.
+
+* In pq, the absolute height endpoints are widened by 10⁻¹²,
+  with clamping at 0 and 1. The test against the coarse upper
+  speed cannot reject the true point. The ratios use the opposite
+  speed endpoints, and the height fractions are clipped at one.
+  The bound on z also uses z≤√|t|, which removes any dependence
+  on the fake reciprocal of zero at the first coarse endpoint:
+  the padded upper height is at least 10⁻¹². The last coarse
+  reciprocal lower endpoint is zero. Loss in any of these
+  arguments, compared with containing the true value, is below
+  10⁻¹³ by direct relative rounding of the divisions and roots.
+* In least, the nominal slow side is classified by the fine
+  upper cut ≤1+10⁻⁹. The only close cut is at speed 1. The first
+  fast segment ends above 1.009. The small extensions do not
+  change the classification. For the narrow branch, also intersect
+  with the available speed bounds. Roundoff in dividing a height
+  by an endpoint cannot shift a true a in [0,1] by 10⁻¹³.
+  Even one ulp at the largest bin index is much less than the
+  10⁻⁵ index extension. The true bin, or the final bin for a=1,
+  is included. Both the 128 and the 1024 partition therefore work.
+  When a table covers more than the exact speed range, only its
+  coverage of the chosen subsegment is needed.
+* For the fine table take z=a√g on the slow side and z=a/√g on
+  the fast side, including z=0 in the unbounded last segment.
+  The extra 10⁻¹² on z covers the arithmetic. For the hyperbolic
+  functions the coarse and fine log endpoints differ from their
+  associated stored speed logs by at most 5·10⁻¹², away from
+  the explicitly infinite ends. This follows from §3, the
+  10⁻¹² relative speed extension and the elementary function model.
+  The derivatives in log speed have magnitude at most 3. The
+  10⁻⁹ extensions enclose the values. The sech maximum at 1
+  is included whenever needed, up to the same slack. The infinite
+  limits use ±1 and 0 directly.
+
+For an explicit size check, at arguments in [0,1] the sums of the
+absolute intercept and angle contributions are bounded respectively by
+
+    1+.9182+.0482+.0313+.4732+.0643+.4292 < 3.1,
+    1.0686+.1436+.1648+.052+(1.4783+1.1094+.4933)/π < 2.5.
+
+The same two bounds include the extensions above. On arguments out
+to 1.000001 the absolute derivatives of either expression in each
+input are below 10. The fractional power has uniformly bounded
+exponent sensitivity since sup |z^p log z| ≤ 1/(ep) on [0,1].
+To see the scale of the interval-evaluation error, the unpadded
+arguments can miss the true values by at most 10⁻¹³ each. Use
+20 such errors with multiplier 10, add 200 double roundings at
+magnitude 10, and allow 10⁻¹¹ for decimal coefficient, power,
+π and higher-order effects. The total is below 10⁻¹⁰. The argument
+is one-sided: at each min or max compare to the term of the
+interval expression containing the exact operand, so no conditioning
+assumption about cancellation is needed. A final 10⁻⁶ extension
+in each stored intercept or slope endpoint dominates both this and
+the float conversion (≤3.1v). Gains are nonnegative and rounded
+down by the factor 1−10⁻⁶. The first gain is exactly zero. For a
+known lower bound L on K, the weighted payment is bounded below by
+L when L≤0 and by the lower gain times L when L≥0.
+
+### Direct comparison in narrow cells
+
+Here 10⁻⁹<g₀≤g₁<10⁹. The expressions in direct are L of the
+appropriate powers of g and S of g and its fourth root. The largest
+sixth power is 10⁵⁴, below the cap. For x>0, both rational
+functions and their logarithmic derivatives have magnitude ≤1.
+Thus evaluating the powers by products and roots, then these
+rational functions, is covered by the 10⁻¹² extensions. The height
+ratio uses explicit relative extensions. In particular t.a>t.b
+cannot occur for the true speed. The z endpoints have 10⁻¹²
+absolute extensions. A loose upper endpoint may exceed one by a
+large amount. For one-sided accuracy compare it first to the
+true z≤1. Monotonicity of powers allows clipping this endpoint to
+1 for the error estimate alone: for z'>1, the assumed relative
+or absolute power error still leaves a lower bound of 1−10⁻¹⁴
+on that upper power. The same comparison applies to products
+and sums rounded to nearest, which are monotone in the directed
+operand once signs are fixed. In particular there is no need for
+an absolute 10⁻⁹ error on an irrelevant endpoint of size 10¹⁸.
+The lower-price computation at bounded comparison values has
+error below 10⁻⁹ by the preceding estimates. The final subtraction,
+gain factor and float conversion with an additional 10⁻⁶ pay
+for this branch. The code takes its maximum with the fine bound.
+Even a very negative loose direct estimate cannot become a large
+negative path term.
+
+### Chords
+
+For any fixed speed bin and height interval take the least of the
+affine prices in θ. That function is concave. It suffices to
+interpolate lower bounds at f₀ and f₁, the outer fold endpoints
+extended by 10⁻⁵ and stored as floats. They contain the tested fold
+and differ by at least 19·10⁻⁶. The bin set used for a chord is the
+same at both ends. It may include extra heights or speeds.
+Before the last arithmetic the affine functions used by least have
+slopes of magnitude at most 2.5 and intercepts of magnitude at most
+3.1. Choosing different slope endpoints according to sign is itself
+a minimum of two functions. The resulting minimum is 2.5-Lipschitz.
+
+On |θ|≤3.15 the float multiply and add contribute at most
+(8+11.1)v to an endpoint, including the subsequent minimum.
+The apparent division by a short chord does not amplify this error
+at an interior point: first consider the exact line joining the
+rounded endpoint values. Its slope is below 2.8 in magnitude even
+after allowing both endpoint errors divided by 19·10⁻⁶.
+The three operations computing this slope cost at most 4v times
+2.8 in absolute value. Multiply by the full span ≤6.3. For intercept
+and evaluation add v(2·9+3·21), and allow 5·10⁻⁶ for the explicit
+subtraction and its representation. Together this is below
+18·10⁻⁶. The same argument covers C0,C1 and F0,F1.
+The fallback direct interval expression in the wide branch uses
+fewer operations. In the independent test the fold endpoints are
+doubles and the same allowance suffices. Including the gain, a
+transition before its longitude term costs at most 20·10⁻⁶ of
+possible overstatement.
+
+## 6. Closing the cycle with a one-sided error budget
+
+Fix the witness and one round. Only its seven particular transitions
+have to pass the eligibility tests. The multiplier μ is arbitrary for
+validity because Σφ=2π. Its magnitude stays below 8 in at most 20
+iterations: an outward step has size .25, the bracket values start
+at ±3, the inner updates use a previous multiplier, and the bracket
+expansion is toward the corresponding exterior end. An average is
+taken only when both exterior endpoints have moved inward.
+The stored longitude interval, padded by 10⁻⁶ before conversion,
+encloses the true value. Use its lower endpoint for nonnegative μ,
+the upper for negative μ. Two float roundings at magnitude 26 and
+one at 38 suffice for the multiplier, product and addition. Allow
+**40 millionths per transition** including §5. Every retained finite
+arc costs less than 38 in absolute value. The sentinel for impossible
+arcs is well outside every finite path sum.
+
+At a fixed cell the sum of the best three-step incoming and four-step
+outgoing open walks is at most the sum along the witness, with six
+rounded additions. An induction only needs monotonicity of finite
+addition: the computed minimum is no larger than following the
+witness extension of a cheaper computed prefix. Use this argument
+again through the chosen start layer on the closed pass. For the
+backward test, use the same start and the witness suffix. Hence
+taking the maximum of the open and closed tests still preserves the
+witness. There is no compounding of open-pass error onto closed-pass
+error. The open numbers are used for selection, never as input arc
+weights to the closed recurrence.
+
+In either pass the total possible overstatement is below
+
+    7·40·10⁻⁶ + 6·270v + 15·10⁻⁶ < .0004.
+
+The final term covers the float threshold conversion, the double
+base and the multiplier correction. In particular, if B≤.0004 the
+witness stays strictly below the worker's cutoff even without the
+extra .0001 in lim. The independent test satisfies the same budget.
+A surviving witness contributes one start, one finite closed walk
+and a retained cell at **every** layer, so no empty-list or sentinel
+return can eliminate it. The maximum of successive round bounds
+cannot pass the test either. On a fold split at least one child
+still contains it. If one side is abandoned the function returns
+the old bound. This completes the conditional induction without
+any bound on the number of visited height boxes.
+
+## 7. What this would buy
+
+Under the model and the work-queue hypothesis, the matching
+[grid and handoffs](star.md#5-how-far-back-does-the-check-go)
+carry every B≤.0004 witness to round five's reported remainder.
+The [integer replay there](star_r05.md) rules the witness out.
+The resulting conditional lower bound B>.0004 is already enough
+for the ordinary-star requirement of [the tail argument](tail.md).
+It is weaker than the .0010079 proved on individual replayed regions.
+It does not settle the other branches of the seven-triangle problem.
+
+Two ways to remove reliance on the old arithmetic are to verify
+the worker assumptions and the bounds here independently, or to
+finish an exact covering tree starting at the initial grid. The
+second route is implemented on general boxes in [star_chain](star_chain.md).
+Only the expressly listed inputs have been replayed there.

@@ -348,3 +348,4 @@ individual exclusion witnesses. A rigorous full proof must justify
 those bounds and the covering splits, or replace the search from the
 initial grid. Neither the matching logs nor the test against samples
 settles this step.
+A [conditional error analysis](star_pad.md) now breaks the worker audit into individual estimates.

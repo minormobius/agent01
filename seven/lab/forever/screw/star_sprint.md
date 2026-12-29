@@ -51,3 +51,14 @@ Standard input starts with the number of jobs. Each job is a row with
 its integer index, the threshold 4764940 in millionths of ΣF and 14
 integer height bounds in trillionths. The exit status is 1 if any job
 is open. An individual success is independent of all other jobs.
+
+## Auditing the old numerical workers
+
+[The forward-error draft](star_pad.md) attempts a conditional
+B > .0004 bound for the historical exclusions. The draft spells out
+the arithmetic and execution assumptions. In particular, the logs
+alone do not verify the assumptions on the worker builds. The
+[arithmetic checks](star_pad.py) certify the approximation polynomial
+and selected constants. They do not prove by themselves that every
+filter meets that budget. Please keep this separate from the integer
+replays above.
