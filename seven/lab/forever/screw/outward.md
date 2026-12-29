@@ -2,6 +2,7 @@
 
 28 December 2026 · Proof draft for independent review
 
+[Follow-up · the remaining two rings](strip_mode.md) ·
 [Two pinned fans](eleven.md) · [The binary law](scales.md#3-zero-d) ·
 [Combinatorial replay](eleven.py) · [Mobile viewer](https://proofs.mino.mobi/seven/explore/returns#spread)
 

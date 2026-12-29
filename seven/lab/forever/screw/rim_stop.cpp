@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 using namespace std;
 using L = long long;
 constexpr L Q = 100000000;
@@ -165,6 +166,65 @@ template <size_t N> bool faces(V m, const V (&link)[N]) {
   return true;
 }
 
+// A whole first rim with quiet children (strip_mode.md). The first
+// two rims of the limiting *shape* repeat. No velocity repeats here.
+int uniform_rim(const V W[3], const V E[3], const I angles[3]) {
+  V u[3][2];
+  bool ok[3][2];
+  for (int i = 0; i < 3; i++) {
+    I z = angles[i];
+    z.r = min(z.r, Q / 2);
+    if (z.l > z.r)
+      return 3;
+    for (int j = 0; j < 2; j++)
+      ok[i][j] = ray(W[i] - E[i], W[(i + 2) % 3] - E[i], z, 2 * j - 1,
+                     u[i][j], 0);
+  }
+  for (int mask = 0; mask < 8; mask++) {
+    // At E[i] the extreme quiet rays are u[i] toward W[i] and
+    // -u[i] toward W[i-1]. At W[i] the extremes are x,y.
+    bool viable = true;
+    V N[3];
+    for (int i = 0; i < 3; i++) {
+      int k = (i + 1) % 3, a = (mask >> i) & 1, b = (mask >> k) & 1;
+      if (!ok[i][a] || !ok[k][b]) {
+        viable = false;
+        break;
+      }
+      V x = E[i] - W[i] + u[i][a], y = E[k] - W[i] - u[k][b];
+      if (!unit(x) || !unit(y) || !holds(dot(x, y), -half)) {
+        viable = false;
+        break;
+      }
+      V n = cross(x, y);
+      V link[] = {y, E[k] - W[i], P[k] - W[i], P[i] - W[i], E[i] - W[i], x};
+      if (!unit(n) || !faces(n, link)) {
+        viable = false;
+        break;
+      }
+      N[i] = n;
+    }
+    if (!viable)
+      continue;
+    // Products at adjacent W sites give weak signs at E. Inside the
+    // open z range the two indicated signs violate U.(u cross r) >= 0.
+    for (int i = 0; i < 3; i++) {
+      int k = (i + 2) % 3, a = (mask >> i) & 1;
+      if (angles[i].r >= Q / 2 || angles[i].l <= -Q / 4)
+        continue;
+      I r = dot(N[i], W[i] - E[i]), l = dot(N[k], W[k] - E[i]);
+      if ((a && r.l > 0 && l.r < 0) || (!a && r.r < 0 && l.l > 0)) {
+        viable = false;
+        break;
+      }
+    }
+    if (viable)
+      return 0;
+  }
+  return 4;
+}
+
+// Mode -12 tests the uniform rim in strip_mode.md.
 // Modes -9 and -8 test the last two cases in ends.md.
 // The letter d is J-L. The four tips are A=W[2], B=E[2], C=W[1], L=E[1].
 int last_child(int mode, V B, V C, V last, V a, V l, V d, I z) {
@@ -258,6 +318,8 @@ int test(array<I, 3> input) {
       return 2;
     E[i] = P[i] + e;
   }
+  if (rot == -12)
+    return uniform_rim(W, E, angles);
   if (rot == -11) {
     // turn.md. Three consecutive four-ray arcs at P, Q, R.
     V K = E[0], O = W[2], N = E[2], F = W[1], G = E[1];
@@ -450,7 +512,13 @@ void run(int start, int step) {
   printf("(%d,%d) %lld splits, maximum depth %d\n", rot, delta, counts[0],
          depth);
 }
-int main() {
+int main(int argc, char **argv) {
+  if (argc == 2 && strcmp(argv[1], "--uniform") == 0) {
+    run(-12, 0);
+    return 0;
+  }
+  if (argc != 1)
+    return 2;
   run(-2, 0);
   run(-1, 0);
   for (int step : {-1, 1})
