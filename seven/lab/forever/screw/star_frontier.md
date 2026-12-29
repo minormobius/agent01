@@ -10,11 +10,11 @@ It regenerates each open closed product down to integer endpoints.
 It does not rely on discard decisions by any historical worker.
 
 <!-- numbers -->
-At the 25,624-word checkpoint, **132,647 of 132,665** starting
-boxes pass in full. The other 18 reduce to 3 double and
-2 triple words. Above 15/16 these have 12 marked products.
-Of these, 4 pass in 66,488 visits and 3 are contained in earlier
-products up to symmetry. That leaves **5 explicit products**.
+At the 25,625-word checkpoint, **132,654 of 132,665** starting
+boxes pass in full. The other 11 reduce to three double words and
+one triple word. Above 15/16 these have 9 marked products.
+Of these, 2 pass in 28,804 visits and 3 are contained in earlier
+products up to symmetry. That leaves **4 explicit products**.
 The counts use the signed runs and checked assignments. The
 combined replay below has not been run end to end.
 
@@ -24,7 +24,6 @@ combined replay below has not been run end to end.
 | 15563 | `7575435` | 4 | 32108941 |
 | 15566 | `7575445` | 2 | 32108962 |
 | 15615 | `7575755` | 3 | 32109305 |
-| 20794 | `7657575` | 7 | 32145558 |
 
 For each exported product take **t₀ in [15/16,1]**. Read each
 other digit d as [(d−4)/4,(d−3)/4]. In particular the other
@@ -32,17 +31,29 @@ steep coordinates still run all the way to 1. No comparison
 between their heights and t₀ is required.
 <!-- end numbers -->
 
+## Eliminating the last digit 6
+
+At the [five-product checkpoint](https://github.com/minormobius/agent01/blob/d68b81af4f0a8171a0b82bfbcd34e2ad96aaad5f/seven/lab/forever/screw/star_frontier.md)
+the last word with digit 6 was 7657575. The remaining position
+zero product passed in **298,335 visits** at depth 56. This is
+code 4 of [the band proof](star_span.py), with a million-visit
+limit, 64 cells, 16 passes, switch 500 and mode 14. The discovery
+run added a diagnostic print of the current box every 20,000
+visits and at depth 128 or more. The replay omits that print.
+The [independent audit](https://github.com/minormobius/agent01/blob/622b5910a324bb8225f2b3b744820e0016545c77/audits/astra/four-d/c-379d01c795acf/followup/README.md)
+checked the earlier five products and their assigned lower bands.
+
 ## Every shared neighbour is below half height
 
 Call a ray a shared neighbour if both adjacent heights reach
 3/4. There is at least one by the [spacing theorem](star_patterns.md#no-adjacent-steep-rays).
 In any ordinary counterexample **each shared height lies strictly
-between 1/4 and 1/2**. At most one nonsteep height reaches 1/2.
+between 1/4 and 1/2**. In fact **every nonsteep height
+is strictly below 1/2**.
 
 Indeed [the lower band is now complete](star_range.md#closing-the-band-through-1516).
 Choose digit 7 at every height equal to 3/4. All outstanding
-upper products have digit 5 at shared neighbours and at most
-one digit 6. This holds for the omitted
+upper products have digit 5 at shared neighbours and no digit 6. This holds for the omitted
 branches covered by symmetry too, since it is a property of
 the entire word. The inequalities are strict since one could
 choose digit 6 at 1/2 and digit 4 at 1/4. The inventory checks
@@ -57,7 +68,7 @@ take digit 5 instead. The other five digits are at least 5.
 At 1/4 one could take digit 4, so all five heights exceed 1/4.
 The three nonsteep members of this group of five have digit 5,
 so all three lie strictly below 1/2 by choosing digit 6 there.
-In particular a nonsteep height reaching 1/2 forces a triple.
+
 In a triple **all seven heights exceed 1/4** by the same test.
 This works throughout the band, independently of the
 [marked test above .99](star_surf.md). In particular no height

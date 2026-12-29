@@ -24,7 +24,7 @@ maximum absolute height M positively.
   heights are strictly positive.
 * Every shared neighbour has [height below 1/2](star_frontier.md).
   In every case [Σ tᵢ > 2.0455 and Σ tᵢ² > 1.8](star_frontier.md#a-bound-on-the-sum-of-the-heights).
-  No [height equals 1/4 or 3/4](star_frontier.md#no-height-equals-three-quarters).
+  No [height equals 1/4, 1/2 or 3/4](star_frontier.md#no-height-equals-three-quarters).
   Either five consecutive heights or all seven exceed 1/4.
 
 At the 25,608 checkpoint there are 21 unassigned words, comprising
@@ -135,12 +135,12 @@ The two methods can overlap. Deduct their intersection just once.
 | 111/128 cut with outer branches | 114 | 318 |
 | Shared band above 27/32 | 24 | 37 |
 | One steep ray, shared bands | 16 | 32 |
-| Multiple steep rays, all height bands | 20 | 85 |
+| Multiple steep rays, all height bands | 21 | 92 |
 | Proved by both methods | 1,299 | 10,280 |
-| Union | 25,624 | 132,647 |
+| Union | 25,625 | 132,654 |
 
-The union covers **25,624 of 25,629** representatives and
-**132,647 of 132,665** starting boxes.
+The union covers **25,625 of 25,629** representatives and
+**132,654 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -322,13 +322,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 16 | 14 | 31,723,033 | 15,861,451 | 147 | 0 |
+| 1 | 11 | 10 | 18,757,480 | 9,378,740 | 11 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **31,723,033** visits
-including at most **15,861,451** numerical discards.
+The conditional route still requires at most **18,757,480** visits
+including at most **9,378,740** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

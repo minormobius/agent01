@@ -71,7 +71,7 @@ def divide(words, plan):
         shared = [x for j, x in enumerate(d) if d[j - 1] == d[(j + 1) % 7] == 7]
         assert len(shared) == d.count(7) - 1
         assert level == 32 and set(shared) == {5}
-        assert d.count(6) <= 1
+        assert 6 not in d
         if d.count(7) == 2:
             assert shared == [5]
             j = next(k for k in range(7) if d[k] == d[(k + 2) % 7] == 7)
