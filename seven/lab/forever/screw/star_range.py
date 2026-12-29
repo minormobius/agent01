@@ -19,9 +19,10 @@ COST = {
         (80000, 64, 16),
         (15000, 64, 16),
         (85000, 64, 16),
+        (85000, 64, 16),
     ),
     30: ((1500, 48, 14), (20000, 64, 16), (90000, 64, 16)),
-    999: ((2400, 48, 14), (40000, 64, 16), (180000, 64, 16)),
+    999: ((2400, 48, 14), (40000, 64, 16), (180000, 64, 16), (95000, 64, 16)),
 }
 
 
@@ -77,7 +78,7 @@ def sides(remaining, near, key):
 
 
 def pairs(multiple):
-    """Test exactly one of two steep heights above 7/8, in the first band."""
+    """Separate one and two heights above 7/8, over three double patterns."""
     selected = {i: multiple[i] for i in (22029, 22041, 22043)}
     paid = {}
     for i, d in selected.items():
@@ -89,7 +90,11 @@ def pairs(multiple):
     v = list(map(int, paid[154289][1].split()))
     v[:2], v[4:6] = v[4:6], v[:2]
     flip = {1: (4764940, " ".join(map(str, v)))}
-    return paid, flip
+    # Both steep coordinates in [7/8,29/32]. Merge all remote signs.
+    w = Q // 4
+    band = [7 * Q // 8, 29 * Q // 32]
+    twin = band + [2 * w, 3 * w] + band + [0, w, -w, w, -w, w, 0, w]
+    return paid, flip, {1: (4764940, " ".join(map(str, twin)))}
 
 
 def inventory(remaining):
@@ -104,12 +109,15 @@ def inventory(remaining):
         assert level in COST and key not in passed[level]
         if level == 999:
             assert key in near
-            branches = [(key, collar(key))]
+            assert len(codes) == 1
+            branches = [
+                (key, sides(remaining, near, key) if codes[0] == 4 else collar(key))
+            ]
         else:
             branches = [(7 * key + j, box) for j, box in steps(multiple[key], level)]
         assert branches
         for (label, box), code in zip(branches, codes, strict=True):
-            assert 1 <= code <= 3
+            assert 1 <= code <= (4 if level == 999 else 3)
             group = batches[level, code]
             assert label not in group
             group[label] = (4764940, box)
@@ -122,26 +130,11 @@ def inventory(remaining):
         assert d.count(7) == 2 and (
             d[:4] == (7, 6, 7, 4) and d[4] in (3, 4) and d[5] in (3, 4) and d[6] == 4
         )
-    for key in set(near) - passed[999]:
-        if str(key).count("7") == 1:
-            assert key == 4357
-        else:
-            for i, j in near[key]:
-                assert remaining[i][j - 2] == remaining[i][(j + 2) % 7] == 7
-                assert key in (7557, 7567)
-                d = remaining[i]
-                assert d.count(7) == 3 and d[j - 1] == d[(j + 1) % 7] == 5
-        sides(remaining, near, key)
-    for i in multiple:
-        marks = {j for k in set(near) - passed[999] for h, j in near[k] if h == i}
-        assert len(marks) <= 1
-    # Every steep ray has a steep ray two steps away. At M>7/8
-    # their intermediate fold has cosine < (sqrt(105)-13)/24 < -4/35.
-    assert 105 * 35**2 < (13 * 35 - 4 * 24) ** 2
-    # x>=.999 and z>=.75 give u.v >= (2997-sqrt(7*1999))/4000 > 23/32.
-    assert (2997 - 23 * 125) ** 2 > 7 * 1999
-    # sin(.013) >= .013 - .013^3/6 > 1/sqrt(5997).
-    assert 5997 * (6 * 13 * 1000**2 - 13**3) ** 2 > (6 * 1000**3) ** 2
+    # Cover every free word including both orders at a tie.
+    assert passed[999] == set(near)
+    # With the multiple-steep threshold 29/32 the shared cosine
+    # is below (sqrt(1281)-55)/96 < -1/5.
+    assert 1281 * 5**2 < (55 * 5 - 96) ** 2
     cumulative = set(multiple)
     for level in (29, 30):
         cumulative &= passed[level]
@@ -152,8 +145,14 @@ def inventory(remaining):
             Counter(multiple[i].count(7) for i in cumulative),
             flush=True,
         )
-        print("Unassigned", sorted(set(multiple) - cumulative))
-    for i in set(multiple) - cumulative:
+        print("Unassigned in the plan", sorted(set(multiple) - cumulative))
+    assert low <= {22029, 22041, 22043}
+    print(
+        "Including the pair tests, all 26 through 29/32,",
+        len(passed[30]),
+        "through 15/16.",
+    )
+    for i in set(multiple) - passed[30]:
         d = multiple[i]
         if d.count(7) == 2:
             assert d[:4] in ((7, 5, 7, 4), (7, 6, 7, 4)) and d[6] == 4
@@ -162,8 +161,8 @@ def inventory(remaining):
     print(
         "Near .999", len(passed[999]), "of 20. Unassigned", sorted(pending), flush=True
     )
-    # The two subtests are independent of the plan.
-    batches[29, 4], batches[29, 5] = pairs(multiple)
+    # The three subtests are independent of the plan.
+    batches[29, 4], batches[29, 5], batches[29, 6] = pairs(multiple)
     return batches
 
 

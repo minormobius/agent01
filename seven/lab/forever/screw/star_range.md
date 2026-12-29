@@ -6,8 +6,14 @@
 Consider a possible ordinary star with B ≤ .0010079. Orient a
 maximum absolute height positively, write M for it and call a
 height steep if it reaches 3/4. We use the [bound](star_roof.md)
-7/8 < M < .9999. The following results use the signed tests on
+7/8 < M and the [independent pole proof](star_apex.md#moving-off-a-pole)
+M < .9999. The following stronger bounds use the signed tests on
 the original grid, independently of the floating-point discards.
+
+* **M < .999** for every such star.
+* If at least two rays are steep, **M > 29/32** and a shared
+  fold has cosine below −1/5. See the proof of the [lower
+  endpoint](#closing-every-multiple-steep-case-through-2932) below.
 
 ## A forced obtuse fold
 
@@ -17,7 +23,7 @@ Write x=M and z≥3/4 for their heights, u and v for their unit
 directions, and b for the intervening ray. Then the signed fold θ
 at b satisfies
 
-    θ > π/2,        cos θ < (√105−13)/24 < −4/35.
+    θ > π/2,        cos θ < (√1281−55)/96 < −1/5.
 
 Indeed u·b=v·b=1/2. The two unit directions transverse to b
 are (u−b/2)/h and (v−b/2)/h with h=√3/2. Their angle is π−θ,
@@ -29,12 +35,12 @@ the second have opposite signs, with magnitudes their cosines.
 This works at zero face area too. Thus u·v=(1−3 cos θ)/4.
 Projecting instead along the central velocity gives
 
-    u·v ≥ xz − √((1−x²)(1−z²)) > (21−√105)/32.
+    u·v ≥ xz − √((1−x²)(1−z²)) > (87−√1281)/128.
 
-The last strict inequality follows by monotonicity in both
-positive heights. This proves the bound including the shut fold
+For the strict inequality use x > 29/32 and z ≥ 3/4. The lower
+bound increases in both positive heights. This proves the bound including the shut fold
 θ=π. In the notation of the [velocity chain](star_chain.md#2-one-velocity-coordinate-per-face),
-**both projections at b are at least 4p/35**, where p is its
+**both projections at b are at least p/5**, where p is its
 transverse speed. Indeed their angles to the velocity are each
 at most π−θ. If the other steep height also exceeds 7/8, then
 u·v > 17/32 and cos θ < −3/8.
@@ -80,7 +86,21 @@ and 5 at level 29 use 15,000 visits on the three and 85,000
 on the reversed order. Both use 64 cells, 16 passes and mode 14
 with switch 500. The shared fold thus has cosine below −3/8.
 
-### Two steep rays up to 15/16
+## Closing every multiple-steep case through 29/32
+
+**If at least two rays reach 3/4, M > 29/32.** The previous
+steps leave just one common product. Take both steep coordinates
+in [7/8,29/32]. Keep the three other bounds in the display
+above, including their endpoints. Enlarge the two remote
+coordinates to the full square [−1/4,1/4]², so all three
+sign patterns and their reflections are covered.
+
+The fifth additional test passes in **72,590 visits**, depth
+37. It uses the same settings as method 5. Together with
+the plan this covers all 26 multiple-steep words. There is no
+assumption on the one-steep case in this argument.
+
+## Two steep rays up to 15/16
 
 For **M ≤ 15/16**, two steep rays at 0 and 2 still require
 0 < t₃,t₆ < 1/4. Indeed both outside neighbours have digit 4
@@ -102,73 +122,34 @@ words](star_patterns.md#twenty-products-near-a-pole) for positions
 [.999,.9999] and cap all other coordinates at .9999 using the
 [independent pole proof](star_apex.md).
 
-**The mark has another steep ray two steps away with a
-shared neighbour strictly below 1/2.** Indeed, take digit 6
-at either incident half-height. In each unassigned word the
-verifier considers both orders of the free digits and all marked
-positions. In the order with free digits lexicographically least
-the last free digit is 7 and the incident pair at positions 1
-and 6 is either (5,5) or (6,5). This proves the assertion,
-including ties between a word and its reflection.
+**All 20 products pass**, covering all 31 marked positions
+in the fixed list. Hence M < .999. The first 19 successes use
+only the two enlarged incident intervals. For the last one,
+with free digits **4357**, keep the two incident quarters in
+the enumeration. In the chosen order the only possibilities
+are
 
-For this pair the scalar product bound strengthens to
+    marked word    grid index    marked position before rotation
+    7543575          15563                    2
+    7643575          19052                    0
 
-    u·v ≥ (2997−√(7·1999))/4000 > 23/32.
+Thus t₆ is in [.46,.5] for both, and t₁ remains in [.46,.54].
+The upper endpoint .5 is retained. The verifier checks both
+orders directly against the enumerated words. This smaller
+enclosure needs 36,866 visits at depth 54. With the other tests
+the band [.999,.9999] takes **276,915 visits**.
 
-Thus cos θ < −5/8 and the two projections at the shared
-neighbour are each at least **5p/8**.
-
-With two steep rays, only **4357** remains to be considered.
-The second steep ray fixes the orientation, here at position 5.
-In particular
-
-    0 < t₂ < 1/4,      −1/4 < t₃ < 0,      1/4 < t₄ < 1/2.
-
-For instance choosing digit 3 at t₂=0 or digit 6 at t₄=1/2
-gives a word absent from the remaining list, and similarly
-at the other endpoints. Thus the two-steep case here needs
-**exactly one negative height**, three positions from the
-marked ray and two from the other steep ray. A nonnegative star
-reaching .999 would need three steep rays.
-
-### At most one ray reaches .999
-
-The pole proof caps every coordinate independently. Thus a
-ray can be marked without assuming it is the tallest one.
-**The second largest absolute height is strictly below .999.**
-Indeed negative heights have magnitude below 1/2 in this
-orientation. On reaching .999 the only remaining free words
-are drawn from 4357, 7557 and 7567. With three steep
-rays both positions 2 and 5 are steep. The mark is therefore
-at the unique meeting point of the two short gaps. With two
-steep rays, marking the other would require the negative height
-at 2 instead of 3. Equivalently, choose the quarter word just
-once, before marking. The verifier counts at most one unproved
-mark per word.
-
-### A small upper bound for the fold at the maximum
-
-With three steep rays and M ≥ .999, both neighbours of the
-marked maximum are **strictly below 1/2**. All remaining
-three-steep marks have both incident digits 5. As before choose
-6 at equality. The free words 7557 and 7567 also force **all
-seven heights above 1/4** by choosing digit 4 at equality.
-
-At either incident edge
-
-    sin T(M,y) = (2y−M)/√(3(1−M²))
-               < √((1−M)/(3(1+M))) ≤ 1/√5997.
-
-Since sin(.013) ≥ .013 − .013³/6 > 1/√5997, this gives
-**θ₀ < .026 radians**. This is a one-sided bound. It permits
-negative folds of large magnitude.
+The upper endpoint uses the 50-word classification alone before
+these 20 tests. The lower endpoint uses the [7/8 result](star_roof.md#closing-the-band-up-to-78)
+and the same classification. Neither argument invokes the
+other new bound or any of the unfinished direct grid proofs.
 
 ## Signed tests
 
 <!-- figures -->
 Using the plan alone, the proof covers **23 of 26** words
-through 29/32 and **17 of 26** through 15/16. At .999
-it covers **17 of 20** marked products. The fixed list may
+through 29/32 and **18 of 26** through 15/16. At .999
+it covers **20 of 20** marked products. The fixed list may
 include words since excluded in full. These partial bounds
 must not be added to the count of full starting products.
 
@@ -176,13 +157,14 @@ must not be added to the count of full starting products.
 |---:|---:|---:|---:|---:|
 | 29 | 1 | 41 | 3,273 | 22 |
 | 29 | 2 | 17 | 60,436 | 24 |
-| 30 | 1 | 37 | 5,138 | 22 |
-| 30 | 2 | 2 | 7,564 | 29 |
+| 30 | 1 | 38 | 6,187 | 22 |
+| 30 | 2 | 4 | 14,908 | 29 |
 | 999 | 1 | 3 | 2,892 | 25 |
-| 999 | 2 | 14 | 198,001 | 55 |
+| 999 | 2 | 16 | 237,157 | 55 |
+| 999 | 4 | 1 | 36,866 | 54 |
 
-The plan takes 114 tests and 277,304 visits. Including the 4
-additional tests gives 118 tests and 296,555 visits.
+The plan takes 120 tests and 361,719 visits. Including the 5
+additional tests gives 125 tests and 453,560 visits.
 <!-- end figures -->
 
 The [plan](star_range.plan) gives the level, the index in
@@ -197,13 +179,20 @@ use the following visit limits.
 | 30 | 1,500 | 20,000 | 90,000 |
 | 999 | 2,400 | 40,000 | 180,000 |
 
+At level 999 only, code 4 uses 95,000 visits after intersecting
+the incident intervals with the common quarter constraints
+checked by `sides`. Both possible orders are included, even for
+a palindromic free word. The cut uses only the prior enumeration
+of the 50 words, independently of the tests at level 999.
+
 Use mode 14 and switch 500. Code 1 uses 48 cells and 14
 passes, the others 64 cells and 16 passes. The first command
 checks the assignments only. The second runs the signed tests.
-The last two commands check the underlying spacing and cube
-results as in the [enumeration](star_patterns.md#reproduction).
+The last three commands replay the [enumeration](star_patterns.md#reproduction),
+the central cube and the outer pole bound.
 
     python3 -BS star_range.py --inventory
     python3 -BS star_range.py
     python3 -BS star_patterns.py --replay
     python3 -BS star_lift.py --all
+    python3 -BS star_apex.py --collar

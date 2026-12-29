@@ -6,7 +6,8 @@
 Orient the largest absolute height positively. Call a ray steep
 here if its height reaches 3/4, including equality. For an ordinary
 star with B ≤ .0010079, the [height bound](star_roof.md) puts the
-maximum in (7/8,.9999). [Every height exceeds −1/2](star_signs.md)
+maximum in (7/8,.9999). The later [twenty marked tests](star_range.md#at-the-high-end)
+improve the upper bound to .999. [Every height exceeds −1/2](star_signs.md)
 and both neighbours of every steep ray are strictly positive.
 
 **The number of steep rays determines their cyclic spacing.**
@@ -101,7 +102,8 @@ Rotate the mark to zero. Enlarge the neighbours to their determinant
 ranges and read positions 2 through 5 up to reversal. This leaves
 20 possible four-digit words. In every one the last digit is
 7. No payment bound on this new range
-is assumed in this reduction.
+is assumed in this reduction. The [next tests](star_range.md) use
+these 20 words on a shorter interval at the pole.
 
 ## One steep ray forces a negative fold
 

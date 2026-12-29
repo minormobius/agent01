@@ -11,8 +11,11 @@ the listed subset. The stages overlap, so their counts must not be
 added.
 
 One consequence of the direct cover is the [central cube bound](star_roof.md).
-Together with the independent [pole proof](star_apex.md), this
-forces .875 < maxᵢ |tᵢ| < .9999 for any counterexample at B ≤ .0010079.
+Together with the independent [pole proof](star_apex.md)
+and the [twenty marked tests](star_range.md#at-the-high-end), this
+forces **.875 < maxᵢ |tᵢ| < .999** for any counterexample at B ≤ .0010079.
+If two or more heights reach 3/4 in magnitude, the maximum must
+exceed 29/32.
 
 [All 12,375 representatives](star_signs.md#both-signs-at-one-half)
 reaching both signs at half height pass. Orienting the largest

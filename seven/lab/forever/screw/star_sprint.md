@@ -6,9 +6,10 @@
 A [direct proof on the original grid](star_start.md) is
 approaching full coverage. Independently of the numerical
 discards, any counterexample has a largest absolute height
-between 7/8 and .9999. Its [second largest absolute height](star_range.md#at-most-one-ray-reaches-999)
-is strictly below .999. The remaining classes still prevent
-a global ordinary inequality.
+strictly between 7/8 and .999. With more than one height of
+magnitude at least 3/4 the [lower endpoint](star_range.md) rises
+to 29/32. The remaining classes still prevent a global ordinary
+inequality.
 
 **All 1,733 round-one outputs pass at B > .0010079.** The
 [focused replay](star_start.md#outputs-of-rounds-one-and-two)
@@ -228,10 +229,11 @@ the larger cube. The table settles 296 of these. The remaining
 One shared band needs the second speed scale near a right angle.
 The [last band](star_roof.md#closing-the-band-up-to-78) up to
 7/8 takes 95,012 visits. Together with the
-[near-pole proof](star_apex.md#moving-off-a-pole) this implies
+[near-pole proof](star_apex.md#moving-off-a-pole) and the
+[twenty additional tests](star_range.md#at-the-high-end) this implies
 that any ordinary counterexample to B > .0010079 satisfies
 
-    .875 < maxᵢ |tᵢ| < .9999
+    .875 < maxᵢ |tᵢ| < .999
 
 This crosses √3/2 and forces the rays reaching 111/128 in
 absolute height to be pairwise nonadjacent.
