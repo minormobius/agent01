@@ -272,6 +272,74 @@ probability? The [recentered spine law](recenter.md) has a
 different source of growth. The argument above is about selection
 on the original labels.
 
+## 5. Restricting the loss at exponent zero
+
+Suppose the law is binary. At the marked root let k be the number
+of neighbours whose speed ratio is infinite. Each is active.
+Let p₀ be the probability of k = 0 and a height vector in the
+outstanding set. For k > 0 let pₖ be the probability of that
+number of infinite ratios. Then
+
+    6√5 R₀ + (68+ε)p₀ + Σ_{k=1}^6 (68−11k+ε)pₖ ≥ ε.             (5)
+
+To prove this change the two exceptional values of K to **2 at
+infinity and 0 at zero**. They still add to two across each active
+edge. At a vertex with finite neighbouring ratios each stationary
+payment is still covered. Any vertex with k jumps has
+
+    H ≥ √5−7 + 2k − 9(7−k) > −68 + 11k.
+
+At k = 7 this exceeds the desired margin. Average as before,
+discarding the surplus at k = 7. This proves (5).
+
+There is a further geometric restriction on which vertices can
+contribute to the sum in (5). Order the active neighbours by
+their [relative speed classes](records.md#3-selecting-the-active-classes).
+For k > 0 retain only the fastest class among those seven. It
+is nonempty and faster than the root. In **each cyclic run**
+of this class either every radial fold is flat, or **both signs
+of nonzero fold occur**. At both ends of a proper run the absolute
+fold is at most π/2. In particular the following cases are forced.
+
+* For a singleton at i, the neighbouring directions satisfy
+  bᵢ₋₁ + bᵢ₊₁ = bᵢ. Thus tᵢ₋₁ + tᵢ₊₁ = tᵢ.
+* For a two-site run i,j of respective speeds hᵢ,hⱼ in common
+  units, hᵢ sin θᵢ + hⱼ sin θⱼ = 0. If either fold is flat,
+  both are flat.
+
+Indeed normalize all velocities on this star by the speed of one
+member of the fastest class, taking the limit on this finite set.
+Only its members move, with finite positive speeds hᵢ. The
+center is stationary. Each moving velocity is perpendicular to its
+radial edge and the signed normals still have nonnegative products.
+Use the two transverse projections Xᵢ,Yᵢ from
+[the chain](star_chain.md#2-one-velocity-coordinate-per-face),
+taking both zero off the fastest class. The rim equations are now
+
+    Xᵢ + Yᵢ₊₁ = 0.
+
+They follow by subtracting the squared lengths before normalization.
+At a moving vertex let α,β in [0,π] be the angles of the velocity
+to the two transverse directions. As in §4 the local comparison
+at that vertex has the common fold, so α+β = π−θᵢ. Hence
+
+    Xᵢ + Yᵢ = 2hᵢ sin(θᵢ/2) cos((α−β)/2),
+    |Xᵢ + Yᵢ| ≥ hᵢ (1−cos θᵢ).
+
+The inequality uses |α−β| ≤ π−|θᵢ|. Thus the sum has precisely
+the sign of θᵢ. It telescopes to zero on each run by the rim
+equations, with zero projections at the two outer ends. This
+proves the sign assertion, also for a run covering the cycle.
+At a zero outer projection one angle is π/2, giving the bound
+on the fold and the other projection hᵢ sin θᵢ. At a singleton
+both projections vanish, so θᵢ = 0. The transverse directions
+are then opposite, and both neighbouring unit directions have
+radial component 1/2. This gives the vector identity.
+
+These restrictions use the velocity at the **fast** scale only.
+They do not supply the finite rim equations at the original root
+scale when some neighbouring velocities diverge.
+
 ## Finite check
 
 Run `python3 -BS rank.py`. The script constructs a closed genus-two
@@ -279,7 +347,9 @@ triangulation from 84 oriented edges. It verifies the seven-cycles
 at the vertices, all 4,096 vertex subsets, 5,040 low-degree
 deletions and 1,579 applications of the boundary recurrence. It
 also checks 256 integer flag weight arrays, including the factors
-of seven in (2). The whole surface attains equality in (1) with
+of seven in (2). On the 127 nonempty fastest sets it checks run
+cancellation on 5,407 assignments of internal projections from
+{−1,0,1}. The whole surface attains equality in (1) with
 n = 12 and D₀ = 2. This is an abstract test surface, with no claim
 that it occurs as a gap quotient. The covering and limit arguments
 are analytic.

@@ -138,6 +138,27 @@ def verify():
     # Prices in ten-thousandths. Bound pi by 22/7.
     assert sum([9182, 482, 313, 4732, 643, 4292]) < 20000
     assert 22 * (10686 + 1436 + 1648 + 520) + 7 * (14783 + 11094 + 4933) < 7 * 80000
+    # The binary charge at k=7 exceeds the target by itself.
+    for k in range(8):
+        assert 2 - 7 + 2 * k - 9 * (7 - k) == -68 + 11 * k
+    assert -68 + 11 * 7 > 1
+    # Exhaust the possible fastest sets. Test run cancellation by
+    # assigning an arbitrary signed projection to each internal edge.
+    count = 0
+    for mask in range(1, 128):
+        moving = {i for i in range(7) if mask >> i & 1}
+        links = [i for i in moving if (i + 1) % 7 in moving]
+        ring = [{(i - 1) % 7, (i + 1) % 7} for i in range(7)]
+        runs = list(components(moving, ring))
+        for values in product((-1, 0, 1), repeat=len(links)):
+            x = dict.fromkeys(range(7), 0)
+            x.update(zip(links, values, strict=True))
+            for block in runs:
+                sums = [x[i] - x[(i - 1) % 7] for i in block]
+                assert sum(sums) == 0
+                assert not any(sums) or min(sums) < 0 < max(sums)
+            count += 1
+    print("Fastest sets 127, projection assignments", count)
     margin = 10079
     assert (6 * 75 * 10) ** 2 * 5 < margin**2
     print("256 weighted flag tests passed.")
