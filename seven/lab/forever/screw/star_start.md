@@ -24,10 +24,11 @@ The [neighbour test](star_signs.md#signs-of-the-two-neighbours)
 also passes all 8,842 products with a far quarter next to an
 opposite sign. It applies even at a zero neighbour.
 
-[The fifty remaining patterns](star_patterns.md) determine the
+[The classification](star_patterns.md) of the last fifty patterns determines the
 spacing of all heights reaching 3/4. A single such height is
 strictly below (1+√45)/8. When there are three or four, all seven
-heights are positive.
+heights are positive. The [next eight exclusions](star_patterns.md#one-steep-ray-forces-a-negative-fold)
+leave 42 patterns and force a negative fold at any sole steep ray.
 
 ## Quotient of the initial grid
 
@@ -123,13 +124,13 @@ The two methods can overlap. Deduct their intersection just once.
 | Three tables then chain with fold cuts if needed, 3,600 nodes | 10 | 66 |
 | Three tables then chain with pole cases if needed, 3,600 nodes | 146 | 664 |
 | Opposite sign cut and weighted table then chain, 500 nodes | 25 | 44 |
-| 111/128 cut with outer branches | 106 | 302 |
+| 111/128 cut with outer branches | 114 | 318 |
 | Shared band above 27/32 | 24 | 37 |
 | Proved by both methods | 1,289 | 10,250 |
-| Union | 25,579 | 132,507 |
+| Union | 25,587 | 132,523 |
 
-The union covers **25,579 of 25,629** representatives and
-**132,507 of 132,665** starting boxes.
+The union covers **25,587 of 25,629** representatives and
+**132,523 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -311,13 +312,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 96 | 42 | 118,210,065 | 59,104,575 | 1,011 | 0 |
+| 1 | 88 | 41 | 113,356,112 | 56,677,716 | 768 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **118,210,065** visits
-including at most **59,104,575** numerical discards.
+The conditional route still requires at most **113,356,112** visits
+including at most **56,677,716** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

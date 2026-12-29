@@ -52,6 +52,18 @@ def test(remaining):
     print("Counts by number of heights reaching 3/4", sorted(counts.items()))
 
 
+def narrower(jobs, remaining):
+    # Remove just the eight proved words 762abc4, keeping a fixed
+    # superset for checking the earlier 50-pattern classification.
+    paid = {i: jobs[i] for i, d in remaining.items() if d[:3] == (7, 6, 2)}
+    assert len(paid) == 8
+    first, rest = star_middle.select(paid)
+    single = [d for i, d in remaining.items() if i not in paid and d.count(7) == 1]
+    assert len(single) == 16 and all(d[:2] == (7, 5) and d[6] == 4 for d in single)
+    print("Remaining patterns with one steep ray", len(single))
+    return paid, first, rest
+
+
 def polar(remaining):
     """Candidates with a marked height reaching (1+sqrt(45))/8, modulo reversal."""
     table = {}
@@ -82,7 +94,7 @@ def main():
         raise RuntimeError("Enable assertions")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "--replay", action="store_true", help="repeat the four additional full proofs"
+        "--replay", action="store_true", help="repeat the additional full proofs"
     )
     args = p.parse_args()
     verify()
@@ -90,11 +102,13 @@ def main():
     remaining, extra, first, rest = fixed(jobs)
     assert sum(weights[i] for i in remaining) == 158
     test(remaining)
+    more = narrower(jobs, remaining)
     table = polar(remaining)
     print("Free words", *sorted(table))
     if args.replay:
         star_middle.replay(extra, first, rest)
-        print("All four additional full products verified.")
+        star_middle.replay(*more)
+        print("All twelve additional full products verified.")
     else:
         print("Assignments and enumeration only. No payment tests replayed.")
 

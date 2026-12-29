@@ -411,10 +411,14 @@ product and checks the exact number of outside assignments.
 | 2 | 10 | 25,000 | 64 | 16 |
 | 3 | 13 | 80,000 | 64 | 16 |
 | 4 | 14 | 250,000 | 64 | 16 |
+| 5 | 14 | 250,000 | 64 | 16 |
 
 All use switch 500. Method 4 takes one [common enclosing
 product](star_patterns.md#closing-two-more-words) after checking
-coordinatewise containment for every assigned branch. These assignments count
+coordinatewise containment for every assigned branch. Method 5
+cuts each assigned outside branch at 7/8 and checks the two
+[common products](star_patterns.md#one-steep-ray-forces-a-negative-fold).
+These assignments count
 as full products on the [starting grid](star_start.md).
 
 ## 14. One band for 24 words

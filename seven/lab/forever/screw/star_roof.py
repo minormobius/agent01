@@ -172,6 +172,7 @@ OUTER = {
     2: (25000, 64, 16, 500, 10),
     3: (80000, 64, 16, 500, 13),
     4: (250000, 64, 16, 500, 14),
+    5: (250000, 64, 16, 500, 14),
 }
 
 
@@ -215,6 +216,22 @@ def two_neighbours(box):
     return " ".join(map(str, bounds))
 
 
+def outer_pair(box):
+    """Two common products containing the outside branch of 762abc4."""
+    w = Q // 4
+    cut = 7 * Q // 8
+    t = list(map(int, box.split()))
+    assert len(t) == 14 and t[:2] == [ARCH, Q]
+    other = [-2 * w, -w] + [-w, w] * 3 + [0, w]
+    for key, bottom, top, start in ((1, ARCH, cut, w), (2, cut, Q, 2 * w)):
+        bounds = [bottom, top, start, 3 * w] + other
+        for a, b, u, v in zip(
+            t[2::2], t[3::2], bounds[2::2], bounds[3::2], strict=True
+        ):
+            assert u <= a <= b <= v
+        yield key, " ".join(map(str, bounds))
+
+
 def assignment(jobs, assigned):
     methods = {}
     groups = {k: {} for k in OUTER}
@@ -223,7 +240,10 @@ def assignment(jobs, assigned):
         if code == 68:
             methods[i], codes = plan[i]
             for (j, box), k in zip(branches(jobs[i]), codes, strict=True):
-                if k == 4:
+                if k == 5:
+                    for key, part in outer_pair(box):
+                        groups[k][key] = 4764940, part
+                elif k == 4:
                     # The same enclosure suffices for every such branch.
                     groups[k][1] = 4764940, two_neighbours(box)
                 else:

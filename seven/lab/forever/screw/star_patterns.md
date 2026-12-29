@@ -19,8 +19,11 @@ Take gaps in edges around the cycle, up to rotation and reversal.
 | 3 | 2, 2, 3 | 8 | 7 |
 | 4 | 1, 2, 2, 2 | 2 | 7 |
 
-The numbers count symmetry representatives. There are 158
-corresponding starting boxes. These are necessary conditions,
+The numbers count symmetry representatives at the
+[25,579 checkpoint](https://github.com/minormobius/agent01/tree/f529692529919adea32a3a7af905624306e9138b/seven/lab/forever/screw).
+[Eight more](#one-steep-ray-forces-a-negative-fold) now pass,
+leaving 16 in the first row and 42 overall. The corresponding
+number of starting boxes fell from 158 to 142. These are necessary conditions,
 with no assertion that any of the fifty patterns is feasible.
 
 ## Closing two more words
@@ -100,10 +103,41 @@ ranges and read positions 2 through 5 up to reversal. This leaves
 7. No payment bound on this new range
 is assumed in this reduction.
 
+## One steep ray forces a negative fold
+
+The **eight words 762abc4** now pass on their full products.
+Inside H=111/128 use the existing eight inside method 2 proofs.
+For H ≤ t₀ ≤ 7/8 use the second shared product of the
+[7/8 proof](star_roof.md#closing-the-band-up-to-78), with
+t₁ ∈ [1/4,3/4]. Above 7/8 use
+
+    7/8 ≤ t₀ ≤ 1,     1/2 ≤ t₁ ≤ 3/4,    −1/2 ≤ t₂ ≤ −1/4,
+    |t₃|, |t₄|, |t₅| ≤ 1/4,    0 ≤ t₆ ≤ 1/4.
+
+The last test passes in **76,561 visits**, maximum depth 42.
+Outside method 5 combines the two shared tests in mode 14
+with 250,000 visits each, 64 cells, 16 passes and switch 500.
+The first test had already passed in 16,938 visits with the
+smaller limit of 95,000.
+
+Consequently a sole steep ray has two neighbours strictly below
+1/2. Indeed t₁=1/2 could take digit 6 and t₆<1/4 is already
+known. All six other absolute heights are strictly below 1/2.
+At the steep ray write x=t₀ and
+
+    T(x,y) = arcsin((y−x/2) / √(3(1−x²)/4)).
+
+On the legal interval T increases with y. At y=1/2 and 1/4 it
+decreases with x, by [the sign of xy−1/2](star_charge.md#1-a-differential-identity).
+These comparisons stay legal since x < (1+√45)/8 and x>7/8.
+At x=7/8 the denominator is √45/16. Thus
+
+    θ₀ = T(x,t₁) + T(x,t₆) < arcsin(1/√45) − arcsin(3/√45) < 0.
+
 ## Reproduction
 
 The first command checks the list and the combinatorics. The
-second replays the four extra whole proofs. The full proofs on
+second replays all twelve extra whole proofs. The full proofs on
 the complement of the 54 are part of the last command.
 
     python3 -BS star_patterns.py
