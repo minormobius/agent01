@@ -11,7 +11,9 @@ closed boundaries. The whole replay from this directory is
 
 Round five and later are unnecessary for that result. The first four
 rounds still contain 435,754,220 reported visits with numerical
-discard decisions. The conditional audit below addresses those.
+discard decisions. The [queue check](star_pad.md#checking-the-actual-queues)
+separates these into 217,816,427 splits, 2,375 parked nodes and
+217,935,418 discards. The conditional audit below addresses those.
 
 ## Round four
 
@@ -69,7 +71,7 @@ is open. An individual success is independent of all other jobs.
 ## Auditing the old numerical workers
 
 [The forward-error draft](star_pad.md) attempts a conditional
-B > .0004 bound for the historical exclusions. The draft spells out
+B > .0006 bound for the historical exclusions. The draft spells out
 the arithmetic and execution assumptions. In particular, the logs
 alone do not verify the assumptions on the worker builds. The
 [arithmetic checks](star_pad.py) certify the approximation polynomial

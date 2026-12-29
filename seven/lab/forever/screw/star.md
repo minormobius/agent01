@@ -341,8 +341,9 @@ interval test on the [later eight parts](https://github.com/minormobius/agent01/
 The combined run gives 10,952 inputs, 45,082 leaves and 7,559,289 speed
 nodes, with identical counts under the undefined-behavior sanitizer.
 
-The outstanding issue is inside the workers. The first five rounds
-reported **469,915,389 visits**. Their
+The outstanding issue is inside the workers. The first four rounds
+reported **435,754,220 visits**, including **217,935,418 discards**
+by [the queue check](star_pad.md#checking-the-actual-queues). Their
 [bound](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/corner_box.cpp)
 uses padded floating-point geometry, speed tables and a constrained
 minimum over a cycle. The logs record the survivors but omit the

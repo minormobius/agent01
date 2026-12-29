@@ -8,18 +8,19 @@
 
 ## Question and proposed margin
 
-Can one justify the 469,915,389 visits reported through round five
+Can one justify the 435,754,220 visits reported through round four
 without storing those trees? There is a smaller target than proving
 the number printed for any one box is a lower bound. We need to
-preserve a hypothetical star with **B ≤ .0004** through every
+preserve a hypothetical star with **B ≤ .0006** through every
 operation in the work queue, which tested at .001. In particular a
 number returned after deleting cells is only a test at that threshold.
 
 This note proposes a sufficient arithmetic model and a proof under
 that model. The executable assumptions and the estimates below need
-independent review. The reports identify the runner image and source, but omit the compiled
-binaries and full inherited environment. The rational script checks the approximation
-polynomial and error constants, not arbitrary compiled C++.
+independent review. The reports identify the runner image and source,
+but omit the compiled binaries and full inherited environment. The
+rational script checks the approximation polynomial and error constants.
+It cannot validate arbitrary compiled C++.
 Do **not** count the old discards among the independently replayed
 integer boxes.
 
@@ -82,9 +83,13 @@ The compiler options in both Python drivers are
 
 The workflow, Node runner and Python drivers have no ROUNDS
 assignment. The work logs contain no reported ROUNDS override.
-The drivers inherit the process environment, so this evidence
-supports the default 16 without proving it. No worker disassembly
-was recovered. The shared image narrows the target of a compiler
+This matters for rounds one and two. Their work entry point
+checks getenv("ROUNDS"). In rounds three and four the guard includes
+corner_box.cpp with its main function renamed. The guard's own main
+never calls the renamed function and never reads that variable.
+Thus the work step has the source default of 16 plus four in fine mode.
+The separate sanity checks invoke the other executable. No worker
+disassembly was recovered. The shared image narrows the target of a compiler
 audit considerably. The remaining model checks still matter.
 
 ## 1. The covering invariant
@@ -114,6 +119,83 @@ affecting this reasoning. This also resolves a zero-width sibling in
 the work list. The orientation and reflection comparisons only use
 stored endpoints. A timed stop or maximum depth must save the
 surviving child. The guard changes only the choice of axis.
+
+### Checking the actual queues
+
+Run `python3 -BS star_history.py PATH` with the
+[archive](star.md#5-how-far-back-does-the-check-go). Each worker
+reads I roots, visits V nodes, splits S times, parks O nodes at the
+depth cap, discards D nodes, and saves L nodes including O. The
+two accounting identities are
+
+    V = S + O + D,    L = I + S − D.
+
+They determine S and D without the trees. The checker verifies
+integrality and nonnegativity separately in every part.
+
+| Round | Splits | Discards | Parked |
+|---|---:|---:|---:|
+| 1 | 64,273,791 | 64,404,723 | 51 |
+| 2 | 88,420,614 | 88,408,043 | 2,324 |
+| 3 | 25,981,632 | 25,981,472 | 0 |
+| 4 | 39,140,390 | 39,141,180 | 0 |
+| Total | 217,816,427 | 217,935,418 | 2,375 |
+
+Every input box has strictly positive side lengths. Every output
+matches exactly one assigned root by label, depth and containment
+with the collapsed-axis convention below. Root order and the count
+of finished roots agree with the saved stacks. Pending depths increase
+strictly except for a possible equal final pair. Parked nodes follow
+and have depth exactly 160 in the first two rounds. The guard cap
+is 200. For each root of depth h, the checker verifies the sum of
+2^(h−d) over its saved nodes of depth d is at most one. This follows
+from binary splitting and is independent of the trimmed volumes.
+
+There are **five** collapsed outputs. All occur in round two.
+The following part numbers, record offsets within each file, and
+axes are zero-based. The checker uses the binary64 endpoints as
+exact rationals. It maximizes J² on the indicated rectangle by the
+four edge tests and the origin when present.
+
+| Part | Record | Collapsed axis | Neighbour | Outside input |
+|---:|---:|---:|---:|:---:|
+| 10 | 84 | 4 | 5 | yes |
+| 12 | 154 | 3 | 2 | yes |
+| 13 | 433 | 6 | 0 | no |
+| 21 | 1 | 4 | 5 | yes |
+| 31 | 1 | 3 | 2 | yes |
+
+In trim, if the new lower endpoint exceeds the upper one, the
+worker stores that lower endpoint twice. This can move a collapsed
+coordinate above the old upper endpoint. All five reported rectangles
+have max J² < −2·10⁻¹⁴, hence contain no legal pair. In the four
+outside records, replacing the collapsed coordinate by the **whole
+assigned input interval** still gives max J² < −7·10⁻¹³ against
+the reported neighbour. This independently checks the geometry
+of the saved records. It does not reconstruct earlier trims.
+
+A normal return pops each visited node once and appends both
+children on a split. Stops for time, the open count and the end
+of a slice leave pending work in the saved vectors. The two work
+drivers perform their final save after the loop. In particular
+the stop after more than 50 parked leaves can set a root aside with
+its pending stack intact. Reading the records back still relies on the
+execution assumptions above. Neither these structural checks nor
+the count of discards supplies their missing numerical bounds.
+
+The checker also verifies that every assigned height interval is
+one-sided and that each nonzero input endpoint has magnitude at
+least 2⁻¹⁰⁰. A midpoint on either side of zero can reduce the
+smallest nonzero magnitude by at most a factor of two. A nonzero
+new trim endpoint is the result of adding or subtracting the
+binary64 pad near 10⁻⁹ against a rounded upper or lower bound.
+If the result nearly cancels, the original difference is at least
+the spacing just below the pad, greater than 2⁻⁹⁰. This argument
+uses the operation order above. With at most 200 outer bisections
+and 20 more in face cells, even the small nonzero height endpoints
+exceed 2⁻³²¹ in magnitude. Thus computing .5/n in the stationary
+test at a nonzero n cannot overflow. This also bounds the range of
+the doubled and halved coordinates in the geometry tests.
 
 ## 2. Geometry of the worker
 
@@ -469,7 +551,7 @@ In either pass the total possible overstatement is below
     7·40·10⁻⁶ + 6·270v + 15·10⁻⁶ < .0004.
 
 The final term covers the float threshold conversion, the double
-base and the multiplier correction. In particular, if B≤.0004 the
+base and the multiplier correction. In particular, if B≤.0006 the
 witness stays strictly below the worker's cutoff even without the
 extra .0001 in lim. The independent test satisfies the same budget.
 A surviving witness contributes one start, one finite closed walk
@@ -488,9 +570,9 @@ The same implication also applies to the original five-round route.
 
 Under the model and the work-queue hypothesis, the matching
 [grid and handoffs](star.md#5-how-far-back-does-the-check-go)
-carry every B≤.0004 witness to round five's reported remainder.
-The [integer replay there](star_r05.md) rules the witness out.
-The resulting conditional lower bound B>.0004 is already enough
+carry every B≤.0006 witness to round four's reported remainder.
+The [integer replay there](star_sprint.md) rules the witness out.
+The resulting conditional lower bound B>.0006 is already enough
 for the ordinary-star requirement of [the tail argument](tail.md).
 It is weaker than the .0010079 proved on individual replayed regions.
 It does not settle the other branches of the seven-triangle problem.

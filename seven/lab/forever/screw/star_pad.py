@@ -59,7 +59,7 @@ def budget():
     assert v + 8 * t + 5 * e < 38
     budget = 7 * 40 * e + 6 * 270 * u + 15 * e
     assert budget < 400 * e
-    assert F(".0004") + budget < F(".001")
+    assert F(".0006") + budget < F(".001")
     print("Conditional transition and path allowance below 400 millionths.")
 
 
