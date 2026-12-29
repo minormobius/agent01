@@ -20,7 +20,12 @@ def main():
         "--half", action="store_true", help="require the stronger half-height result"
     )
     p.add_argument("--replay", action="store_true", help="rerun the payment tests")
+    p.add_argument(
+        "--adjacent", action="store_true", help="check the neighbour theorem"
+    )
     args = p.parse_args()
+    if args.adjacent and args.half:
+        p.error("select one sign test")
     if not __debug__:
         raise RuntimeError("Enable assertions")
     verify()
@@ -29,6 +34,22 @@ def main():
     _, a = star_orbits.partition(jobs)
     layers, b = star_strip.partition(jobs)
     missing = a & b
+    adjacent = {
+        i: jobs[i]
+        for i, d in digits.items()
+        if any(
+            x in (0, 7) and any((x < 4) != (d[(j + h) % 7] < 4) for h in (-1, 1))
+            for j, x in enumerate(d)
+        )
+    }
+    print(
+        "Large height with opposite neighbour",
+        len(adjacent),
+        sum(weights[i] for i in adjacent),
+        len(missing.intersection(adjacent)),
+        "unassigned",
+    )
+    assert missing.isdisjoint(adjacent)
     targets = {}
     for q in (3, 2, 1):
         subset = {i: jobs[i] for i, d in digits.items() if opposite(d, q)}
@@ -44,6 +65,8 @@ def main():
             print("Unassigned indices", remaining)
         if q == (2 if args.half else 3):
             targets = subset
+    if args.adjacent:
+        targets = adjacent
     assert targets and missing.isdisjoint(targets)
     cut = {
         i: k
@@ -52,7 +75,11 @@ def main():
         for i in ids
         if i in targets
     }
-    methods, outer = star_roof.assignment(jobs, cut)
+    shelf = {i for i, k in cut.items() if k == 69}
+    star_roof.band(jobs, shelf)
+    methods, outer = star_roof.assignment(
+        jobs, {i: k for i, k in cut.items() if k != 69}
+    )
     print(
         "Inside the cut",
         Counter(methods.values()),

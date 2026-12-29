@@ -239,6 +239,11 @@ same weighted table up to 111/128 and 16 separate outside
 branches. These take 4,872 visits. After taking the highest
 absolute height positive, every height must exceed −3/4.
 
+[Each height of magnitude at least 3/4](star_signs.md#signs-of-the-two-neighbours)
+must have two strictly same-sign neighbours. One band proved
+the final 24 products. At opposite heights of magnitude at
+least 1/2 the only remaining word is 7651575.
+
 ## From the initial grid
 
 [The direct proof](star_start.md) uses 25,629 symmetry representatives

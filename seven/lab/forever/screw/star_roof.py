@@ -218,9 +218,41 @@ def assignment(jobs, assigned):
     return methods, groups
 
 
+BAND = (15000, 56, 15, 500, 10)
+
+
+def band(jobs, selected):
+    # Use the inside proofs only. Calling inventory/replay on the
+    # full-grid complement here would introduce a circular dependency.
+    inner = {}
+    for line in (HERE / "star_roof.plan").read_text().splitlines():
+        method, *ids = map(int, line.split())
+        assert method == 0 or method in BUDGETS
+        for i in ids:
+            if i in selected:
+                assert i not in inner
+                inner[i] = method
+    assert inner.keys() == set(selected)
+    for i in selected:
+        d = star_strip.word(jobs[i])
+        assert d[0] == 7 and d[1] in (4, 5, 6) and d[6] == 3
+        assert all(v in (3, 4) for v in d[2:6]) and forced(d)
+    w = Q // 4
+    bounds = [MAXIMUM, ARCH, 0, 3 * w] + [-w, w] * 4 + [-w, 0]
+    return inner, {1: (4764940, " ".join(map(str, bounds)))}
+
+
 def shortened(jobs, assigned):
-    methods, groups = assignment(jobs, assigned)
-    replay(jobs, methods, ARCH)
+    selected = {i for i, k in assigned.items() if k == 69}
+    if selected:
+        inside, shared = band(jobs, selected)
+        replay(jobs, inside)
+        with TemporaryDirectory() as folder:
+            star_chain.run(star_chain.compile_checker(folder), shared, BAND)
+    rest = {i: k for i, k in assigned.items() if k != 69}
+    methods, groups = assignment(jobs, rest)
+    if methods:
+        replay(jobs, methods, ARCH)
     if any(groups.values()):
         with TemporaryDirectory() as folder:
             exe = star_chain.compile_checker(folder)

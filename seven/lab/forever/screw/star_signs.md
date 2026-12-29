@@ -76,6 +76,33 @@ All 16 outside products pass in **4,872 visits**, maximum depth
 18. Since 2.2360679² < 5, adding √5−7 to the strict lower
 bound 4.764940 on the sum proves the claim.
 
+## Signs of the two neighbours
+
+**If |tᵢ|≥3/4 in an ordinary counterexample, both neighbouring
+heights have the same strict sign as tᵢ.** Choose the outer quarter
+for that ray. If a neighbour has the opposite weak sign, choose
+a quarter on that side for the neighbour, including when it is
+zero. The resulting property of a word survives all the grid
+symmetries. It selects 36,998 starting boxes in 8,842 orbits.
+All pass.
+
+At the [25,268 checkpoint](https://github.com/minormobius/agent01/tree/800728bd7b6f6d20b6c2cc28c15028d94f1a95cf/seven/lab/forever/screw)
+there were 24 missing products. Each had just one far quarter,
+at position 0, with t₆≤0. Hence t₀²≤3/4 by the face determinant.
+Below 27/32 use only the individually assigned inside proofs of
+[the smaller cube](star_roof.md). The 24 assignments comprise
+one code 1 and 23 code 2. Above 27/32 one product suffices.
+
+    27/32 ≤ t₀ ≤ 111/128,    0 ≤ t₁ ≤ 3/4,
+    |t₂|, |t₃|, |t₄|, |t₅| ≤ 1/4,    −1/4 ≤ t₆ ≤ 0.
+
+The [common test](star_strip.md#14-one-band-for-24-words) passes
+in 6,011 visits. This proves the neighbour claim on the closed
+intervals, including an offending neighbour at height zero.
+
+    python3 -BS star_signs.py --adjacent
+    python3 -BS star_signs.py --adjacent --replay
+
 ## Replay and stronger tests
 
     python3 -BS star_signs.py
@@ -91,7 +118,26 @@ the new method on its full grid assignments, use
 At the half-height threshold choose the quarters in the same way.
 The representatives must have some digit ≤1 and some digit ≥6.
 This gives 12,375 representatives for 67,751 starting boxes.
-Only indices 19816 and 23931 are still needed at the checkpoint
-with 25,255 full proofs. The two words are 7651575 and 7757515.
+Index 23931 now passes using the inside table followed by three
+outside products at positions 0, 1 and 3. They take 4,348,
+11,059 and 4,361 visits respectively in outside method 2.
+
+**Only index 19816 remains** at the 25,304 checkpoint. This
+narrows any remaining counterexample reaching both signs at
+half height to the word 7651575, up to the grid symmetries.
+In the corresponding coordinates it must satisfy
+
+    3/4 < t₀,t₅ < 1,        1/2 < t₁ < 3/4,
+    1/4 < t₂,t₄,t₆ < 1/2,   −3/4 < t₃ ≤ −1/2.
+
+Indeed either far ray at 1 is excluded by the pole proof and
+t₃=−3/4 by the two-sign result. If one of the other six
+coordinates lies on an interior grid cut, choose the other
+incident quarter for that coordinate alone. The new word still
+has a digit 7 and a digit 1. It cannot have the same canonical
+word. Its multiset of digits has changed, and sign reversal
+would introduce a digit 0. Thus all six strict intervals above
+are necessary. No claim of feasibility is made.
+
 The flag `--half` requires complete coverage of this stronger
 class. It fails while even one required payment proof is missing.

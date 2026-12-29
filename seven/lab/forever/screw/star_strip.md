@@ -413,3 +413,22 @@ product and checks the exact number of outside assignments.
 
 For all three the switch is 500. These assignments also count
 as full products on the [starting grid](star_start.md).
+
+## 14. One band for 24 words
+
+Code 69 handles the [remaining products with an opposite
+neighbour](star_signs.md#signs-of-the-two-neighbours). Each
+has a single far quarter, a nonpositive neighbour and the
+coordinate inclusions checked by `band` in [star_roof.py](star_roof.py).
+
+* For t₀≤27/32 use the assigned proof **inside** the [smaller
+  cube](star_roof.md). These 24 proofs are on the restricted list
+  itself. Calling a proof on the complement of that list here
+  would risk a circular argument.
+* The opposite sign bounds t₀ by √3/2. Enlarge the remaining
+  range to [27/32,111/128]. Prove one common product containing
+  all 24 pieces. Mode 10 with 15,000 visits, 56 cells, 15 passes
+  and switch 500 needs 6,011 visits, maximum depth 26.
+
+The command `python3 -BS star_strip.py --shortened` replays both
+steps as well as §13. The shared band is proved once.
