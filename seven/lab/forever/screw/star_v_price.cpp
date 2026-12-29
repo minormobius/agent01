@@ -107,13 +107,54 @@ L minPrice(int kind, I t, I f, L lower = 0, L upper = 0) {
   assert(best < 100 * Q);
   return best;
 }
-void poleBox(L rad, L capW, L goal) {
+void poleBox(L rad, L capW, L goal, int strip = -1) {
   Five t, f;
   for (int i = 0; i < 5; i++) {
     L v = i == 2 ? Q : (i == 0 || i == 4 ? -Q / 2 : Q / 2);
     t[i] = {v - rad, min(Q, v + rad)};
   }
-  assert(!reason(t, &f));
+  I endSum = zero;
+  if (strip < 0) {
+    assert(!reason(t, &f));
+  } else {
+    // Both central longitudes exceed pi/2 and one exceeds 3pi/4.
+    // Thus 1-t2^2 <= 3 rad^2. This also holds at the pole.
+    Five ph;
+    assert(!reason(t, &f, &ph));
+    I jump = pi + pi - ph[4] - ph[0] - ph[3];
+    assert(jump.lo > pi.hi + pi2.hi);
+    I delta = point(rad);
+    assert((one - sq(half + delta)).lo > 2 * Q / 3);
+    t[2].lo = max(t[2].lo, root(one - point(3 * Q) * sq(delta)).lo);
+    for (int i : {1, 3})
+      t[i].lo = Q / 2;
+    assert(!reason(t, &f, &ph));
+    for (int it = 0; it < 3; it++)
+      assert(linkPass(t, ph, f));
+    // Partition the sum of the other two outer longitudes.
+    const L part = Q / 100;
+    I sum = ph[0] + ph[3];
+    assert(sum.lo >= 0 && sum.hi <= 15 * part);
+    I bend = meet(sum, {strip * part, (strip + 1) * part});
+    assert(width(bend) >= 0);
+    I j, jj;
+    assert(eps(t[2], t[1], root(exactDisc(t[2], t[1])), j));
+    assert(eps(t[2], t[3], root(exactDisc(t[2], t[3])), jj));
+    f[2] = meet(f[2], pi - ph[4] - bend - j - jj);
+    assert(width(f[2]) >= 0);
+    // theta0 + theta4 = pi + To04 + To40 - bend + e01 + e43.
+    I a = pi2 + inclination(t[0], t[4]), b = pi2 + inclination(t[4], t[0]);
+    assert(eps(-t[0], -t[1], root(exactDisc(t[0], t[1])), j));
+    assert(eps(-t[4], -t[3], root(exactDisc(t[4], t[3])), jj));
+    // The sign follows from the two numerators even when rounding
+    // an arctangent at zero gives an interval straddling zero.
+    assert(t[1].lo >= Q / 2 && t[3].lo >= Q / 2);
+    I halfSum = (a + b - bend) * half;
+    assert(halfSum.lo > 0 && halfSum.hi < pi2.lo);
+    endSum = point(2 * Q) * cs(halfSum);
+    // Use common enclosures for the two W price calls.
+    t[1] = hull(t[1], t[3]);
+  }
   I m[5], c[5];
   for (int i = 0; i < 5; i++) {
     m[i] = (t[i] + t[(i + 1) % 5]) * diag;
@@ -128,13 +169,22 @@ void poleBox(L rad, L capW, L goal) {
   // Sum the two end constraints, then eliminate the adjacent W
   // projections using the other four face sums.
   I r = m[4];
+  if (strip >= 0) {
+    assert(m[1].lo > 0 && m[2].lo > 0);
+    r = r + endSum * point(max(m[1].hi, m[2].hi));
+  }
   L k = Q;
   for (int j : {0, 4}) {
     int b = j == 0 ? 1 : 3;
     I factor = c[j] * c[b];
     k = min(k, factor.lo);
     I s = sine(f[b], c[b]);
-    r = r + c[j] * m[j == 0 ? 0 : 3] + factor * m[j == 0 ? 1 : 2] +
+    // sin theta >= theta on the negative half.
+    if (strip >= 0)
+      s = point(min(0LL, f[b].lo));
+    else
+      r = r + factor * m[j == 0 ? 1 : 2];
+    r = r + c[j] * m[j == 0 ? 0 : 3] +
         c[j] * point(max(0LL, -s.lo)) * point(capW);
   }
   // At E, X and Y are nonnegative and X+Y >= p(1-cos theta).
@@ -147,6 +197,8 @@ void poleBox(L rad, L capW, L goal) {
   L low = 2 * minPrice(1, t[1], hull(f[1], f[3]), gW) +
           minPrice(2, t[2], f[2], 0, gE);
   assert(w + high + e > goal && low > goal);
+  if (strip >= 0)
+    fprintf(stderr, "Strip %d. ", strip);
   fprintf(stderr,
           "Pole radius %lld, cap %lld, large-speed sum >= %lld, bounded-speed "
           "sum >= %lld (trillionths).\n",
@@ -304,6 +356,8 @@ int main(int argc, char **argv) {
   poleBox(0, 4 * Q, Q / 10);
   poleBox(20000000, 3 * Q, 399 * Q / 10000);
   poleBox(50000000, 5 * Q / 2, 15 * Q / 10000);
+  for (int j = 0; j < 15; j++)
+    poleBox(Q / 500, 4 * Q, 86 * Q / 10000, j);
   if (argc == 2 && string(argv[1]) == "--pole")
     return 0;
   assert(argc == 1);

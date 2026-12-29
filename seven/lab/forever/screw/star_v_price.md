@@ -213,3 +213,48 @@ These are additional continuous results within the 101 open
 quarter boxes. They do not add any whole box to the first two
 layers. The inequality for R is also available with variable
 W speed bounds for use in a finer chain search.
+
+## 6. A larger cube by bounding the central jump
+
+The same `--pole` replay also proves a uniform score **above .0086**
+for the entire cube of radius **.002**, with the same clipping
+and angle hypotheses. The key is a quadratic bound on the
+departure of the middle ray from the pole.
+
+Write φᵢ for the longitude between i and i+1. The direct enclosures
+give φ₁+φ₂ = 2π−φ₀−φ₃−φ₄ > 3π/2. Since neither exceeds π, both
+exceed π/2, and at least one exceeds 3π/4. Off the pole this
+forces t₁,t₃ ≥ 1/2. For the W height b belonging to the larger
+longitude, the cosine formula gives
+
+    (1−b²)(1−t₂²) ≤ 2(bt₂−1/2)² ≤ 2ε².
+
+Here 1−b² > 2/3. Consequently 1−t₂² ≤ 3ε². At t₂=1 face legality
+already forces both neighbours to height 1/2. Apply these trims
+and three passes of the face identities.
+
+Put S=φ₀+φ₃. The checker bounds 0≤S≤.15 and uses all 15 closed
+strips of width .01. With T and e as in [the polar identity](star_chain.md#1-height-geometry)
+write Tᵢⱼ=T(tᵢ,tⱼ), with the signs of the arguments of e shown
+explicitly. On each strip use the **same** S to bound
+
+    θ₂ = π−φ₄−S−e(t₂,t₁)−e(t₂,t₃),
+    θ₀+θ₄ = π+T₀₄+T₄₀−S+e(−t₀,−t₁)+e(−t₄,−t₃).
+
+The last two e terms are nonnegative since their second arguments
+are at most −1/2 and the checked denominators are positive. Thus
+for H=(π+T₀₄+T₄₀−S)/2 in (0,π/2), concavity on the end-fold
+interval and monotonicity give
+
+    c₀+c₄ ≤ 2 cos((θ₀+θ₄)/2) ≤ 2 cos H.
+
+In the upper bound for R in §5 replace c₀c₁m₁+c₄c₃m₂ by
+2 cos H · max(m₁,m₂). Both m terms are positive. Bound each
+negative sine part by max(0,−θᵢ), which avoids using the positive
+side of a fold interval crossing zero. Keep the lower bound on
+the denominator from §5. Use G=4.
+
+The minima over the 15 strips are .028181473438 in the large
+speed case and .008670714605 in the bounded speed case, both on
+the first strip. This enlarges the neighbourhood inside the same
+101 boxes. It does not change the whole-box count.
