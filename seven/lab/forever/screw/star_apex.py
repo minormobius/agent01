@@ -90,6 +90,43 @@ def pair_test(exe):
     assert seen == set(range(30))
 
 
+def widen(row, delta, error):
+    """Allow either prescribed pole to move, retaining all compatible neighbours."""
+    assert 0 < delta <= Q // 10000 and delta <= 2 * error <= Q // 20
+    assert (2 * error - delta) ** 2 >= 6 * delta * Q
+    raw = list(map(int, row.split()))
+    result = []
+    for a, b in zip(raw[::2], raw[1::2], strict=True):
+        if a == b:
+            assert abs(a) in (Q, Q // 2)
+            w = delta if abs(a) == Q else error
+            result.append((max(-Q, a - w), min(Q, a + w)))
+        else:
+            # Reflect the opposite-sign case to make the free height <= 0.
+            result.append((a - error if a == -Q // 2 else a, b))
+    return line(result)
+
+
+def near_pairs(exe):
+    base = list(pairs())
+    wide = [widen(row, Q // 10000, Q // 80) for row in base]
+    narrow = [widen(row, Q // 1000000, Q // 800) for row in base]
+    assert len(set(wide)) == len(set(narrow)) == 30
+    for s, t in zip(narrow, wide, strict=True):
+        x, y = list(map(int, s.split())), list(map(int, t.split()))
+        assert all(y[j] <= x[j] <= x[j + 1] <= y[j + 1] for j in range(0, 14, 2))
+    middle = {15, 16, 20}
+    full = set(range(30)) - middle
+    for group, rows, cfg in [
+        (full, wide, (6000, 64, 16, 500, 9)),
+        (middle, narrow, (3600, 64, 16, 500, 8)),
+    ]:
+        print(f"Checking pair products {sorted(group)} at B > .01.", flush=True)
+        star_chain.run(
+            exe, {i: (threshold(10000), rows[i]) for i in sorted(group)}, cfg
+        )
+
+
 CONFIGS = {
     "apex": [(350, 40, 14, 500, 9), (3600, 56, 15, 500, 9), (45000, 64, 16, 500, 9)],
     "collar": [(350, 40, 14, 500, 8), (3600, 56, 15, 500, 9), (45000, 80, 18, 500, 9)],
@@ -117,6 +154,13 @@ def partition(kind):
             for ids in groups.values()
             for i in ids
         )
+    else:
+        # Every exception to the first layer reaches +1 in the four free
+        # coordinates. None reaches -1, even though two coordinates may.
+        for ids in groups.values():
+            for i in ids:
+                values = list(map(int, rows[i].split()[4:12]))
+                assert Q in values and -Q not in values
     groups[1] = sorted(left)
     return rows, groups
 
@@ -140,10 +184,21 @@ def run_one(exe, kind):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
         "--single",
         action="store_true",
         help="check the assigned single-pole products in place of the pair estimates",
+    )
+    group.add_argument(
+        "--collar",
+        action="store_true",
+        help="check the assigned products with at least one absolute height >= .9999",
+    )
+    group.add_argument(
+        "--pair-collar",
+        action="store_true",
+        help="check the stronger bounds near two polar rays",
     )
     args = parser.parse_args()
     if not __debug__:
@@ -153,6 +208,10 @@ def main():
         exe = star_chain.compile_checker(folder)
         if args.single:
             run_one(exe, "apex")
+        elif args.collar:
+            run_one(exe, "collar")
+        elif args.pair_collar:
+            near_pairs(exe)
         else:
             pair_test(exe)
 

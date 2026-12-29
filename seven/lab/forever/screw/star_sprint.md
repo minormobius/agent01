@@ -191,7 +191,8 @@ keep the speed and price on the same side of a fold cut.
 ## Eliminating polar counterexamples
 
 [Every star with a polar ray](star_apex.md) has B > .0010079.
-Two polar rays force B > .02. These proofs retain the assigned
+Two polar rays force B > .02. [Two absolute heights at least .999999](star_apex.md#two-rays-near-the-poles)
+force B > .01. These proofs retain the assigned
 jumps at the poles. [Mode 9](star_chain.md#78-a-closed-bound-on-the-nonpolar-part-of-a-box)
 separates a pole from its strictly nonpolar neighbours in height
 space, allowing a one-sided bound at the half-height cut.

@@ -8,7 +8,8 @@ antiparallel to the central unit velocity, the score satisfies
 **B > .0010079**. If at least two rays are polar, **B > .02**.
 This includes coinciding directions. If the cyclic distance between two
 poles is three, **B > .4**. For a pair of the same sign at distance three,
-**B > .8**. These are lower bounds, with no assertion of sharpness.
+**B > .8**. [Two rays with absolute heights at least .999999](#two-rays-near-the-poles)
+force **B > .01**. These are lower bounds, with no assertion of sharpness.
 
 These proofs use neither archived worker decisions nor the
 quarter-height grid of the full seven-variable problem. They allow
@@ -112,3 +113,90 @@ strictly below the pole. Layers 2 and 3 check those whole products
 directly, independently of the pair argument. Sign reversal and
 rotation now cover every star with at least one pole. In particular
 any counterexample to the ordinary bound has seven nonpolar rays.
+
+## Moving off a pole
+
+Suppose t₀=x≥1−δ, with δ=1/10,000. Each neighbour y satisfies
+
+    |y−1/2| ≤ (1−x)/2 + √(3(1−x²)/4)
+            ≤ δ/2 + √(3δ/2) ≤ e = 1/80,
+
+where the first inequality is the [adjacent height bound](star_chain.md#1-height-geometry)
+and the last uses (2e−δ)²≥6δ. Thus t₂,t₅≥−1/2−e. Enlarge
+the products of the preceding section by replacing t₀ and its
+neighbours by these intervals. At positions 2 and 5 extend the
+lowest interval to start at −1/2−e. Reversal still leaves 1,176
+products. Repeat the test at B > .0010079 using
+
+    python3 -BS star_apex.py --collar
+
+The [plan](star_collar.plan) uses the same numbering and default
+as the exact-pole test. Code 0 identifies any omitted products.
+The first layer uses mode 8 with 350 / 40 / 14, the second mode 9
+with 3,600 / 56 / 15 and the third mode 9 with 45,000 / 80 / 18.
+All use switch 500.
+
+<!-- collar -->
+| Layer | Products | Visits | Maximum depth |
+|---|---:|---:|---:|
+| 1 | 1,125 | 27,412 | 58 |
+| 2 | 19 | 22,075 | 43 |
+
+**1,144 of 1,176** products pass, with **32** remaining.
+<!-- end collar -->
+
+Every one of the 51 exceptions to the first layer has an interval
+reaching +1 among t₂,…,t₅ and none reaching −1. This is checked
+directly from the plan. So the first layer proves the bound when
+all other heights are ≤3/4, or when any height is ≤−3/4.
+At equality choose an interval toward zero in the first case
+and toward −1 in the second. In the second case such a height
+can occur only at 3 or 4. Negating all heights gives the opposite
+sign version.
+
+## Two rays near the poles
+
+**If two absolute heights are at least .999999, then B > .01.**
+The same estimate holds at .9999 if the two rays have cyclic
+distance three. At distance two it holds at .9999 whenever the
+two free heights x,y in the distance-two pattern above satisfy
+max(|x|,|y|)≥1/4. In particular the estimate holds whenever
+three absolute heights are at least .9999.
+
+To see this, set δ=1/10,000 and e=1/80 as above. A ray of
+absolute height at least 1−δ can only have neighbours in
+[1/2−e,1/2+e] times its sign. Thus two such rays cannot be
+adjacent. If they are two positions apart the shared neighbour
+forces equal signs. With three such rays there must be a pair at
+distance three, by the same spacing count as for the exact poles.
+
+In each of the 29 products and the triple control replace the
+prescribed ±1 by ±[1−δ,1] and each prescribed ±1/2 by
+±[1/2−e,1/2+e]. Extend any free interval starting at −1/2
+downward by e. The adjacent height difference is still at most
+one. For opposite signs the free height is between −1/2−e
+and 1/2+e, so the reflected representatives through zero
+still suffice. For distance two the reflection exchanges the
+prescribed rays and swaps the two free coordinates.
+
+Run
+
+    python3 -BS star_apex.py --pair-collar
+
+On 27 products, including the control, the enlarged boxes pass
+at ΣF > 4.773933. The three products covering the distance-two
+central square remained open in that test. There use
+δ=1/1,000,000 and e=1/800 instead. The same neighbour estimate
+holds, since (2e−δ)²≥6δ. The verifier checks coordinatewise
+containment in the wider boxes, so the other 27 need no second
+check at the smaller radius.
+
+| Products | δ | Mode | Budget, cells, passes | Visits | Max depth |
+|---|---:|---:|---:|---:|---:|
+| Outside the central square, plus control | .0001 | 9 | 6,000 / 64 / 16 | 9,372 | 39 |
+| Three central products | .000001 | 8 | 3,600 / 64 / 16 | 1,862 | 45 |
+
+Both tests use switch 500. The products include endpoints.
+In particular this proof gives no exception at an exact pole.
+These sections overlap the original grid in height space and
+do not add any boxes to its published count.
