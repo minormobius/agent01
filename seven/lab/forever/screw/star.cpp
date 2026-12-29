@@ -3,6 +3,7 @@
 
 #include <climits>
 #include <cstdlib>
+#include <cstring>
 using namespace std;
 constexpr L M = Q / 1000000;
 constexpr I pi{3141592653589, 3141592653590};
@@ -54,9 +55,9 @@ constexpr int N = 2048;
 constexpr I T[] = {{863000 * M, 884000 * M},
                    {683000 * M, 697000 * M},
                    {250000 * M, 265000 * M}};
-constexpr I A[] = {{850000 * M, 1100000 * M},
-                   {245000 * M, 450000 * M},
-                   {1420000 * M, 1740000 * M}};
+constexpr I A[] = {{700000 * M, 1100000 * M},
+                   {240000 * M, 500000 * M},
+                   {1400000 * M, 1740000 * M}};
 struct GridRow {
   L v[2][2];
   void join(const GridRow &y) {
@@ -85,7 +86,7 @@ L lin(const GridRow &row, int i, I t, L h) {
   return out - L((W(3) * (T[i].hi - T[i].lo) * (T[i].hi - T[i].lo)) / (4 * Q)) -
          1;
 }
-long long scans = 0;
+thread_local long long scans = 0;
 // Ray 0 uses a binary tree of minima. Rays 1 and 2 use prefix minima
 // to handle an arbitrary lower bound on speed. The two axes of GridRow
 // store endpoint values for height magnitude and signed fold, respectively.
@@ -120,7 +121,8 @@ void init() {
 }
 // Extra direct bounds on slow and small rays.
 long long directVisits = 0;
-void simple(I t, I h, I r, I a, L goal, bool slow, bool charge = false,
+enum Charge { None, Height, Speed };
+void simple(I t, I h, I r, I a, L goal, bool slow, Charge charge = None,
             int depth = 0) {
   // if slow, |t|=a*r. Otherwise |t|=a.
   if (slow) {
@@ -130,7 +132,9 @@ void simple(I t, I h, I r, I a, L goal, bool slow, bool charge = false,
   }
   ++directVisits;
   I s = score(a, r, h, slow);
-  if (charge) {
+  if (charge == Speed)
+    s.lo -= (number(15500) * point(slow ? min(r.hi, Q / 50) : Q / 50)).hi;
+  if (charge == Height) {
     L outside = min(t.hi, slow ? (a * r).hi : a.hi);
     s.lo -= 2 * outside;
   }
@@ -148,24 +152,28 @@ void simple(I t, I h, I r, I a, L goal, bool slow, bool charge = false,
   for (I v : {I{w.lo, m}, I{m, w.hi}})
     simple(t, h, cut ? r : v, cut ? v : a, goal, slow, charge, depth + 1);
 }
+constexpr L slowL[] = {1960, 1230, 1150};
+constexpr L slowR[] = {2510, 1490, 1270};
 void extra() {
-  // Slow costs on first three, and all speeds on rays 3,4,5.
   for (int j = 0; j < 3; j++) {
-    simple(T[j], A[j], {T[j].lo, Q}, {T[j].lo, Q},
-           (j == 0   ? 2170
-            : j == 1 ? 1230
-                     : 1160) *
-               (Q / 1000),
-           true);
+    simple(T[j], point(A[j].lo), {T[j].lo, Q}, {T[j].lo, Q},
+           slowL[j] * (Q / 1000), true);
+    simple(T[j], point(A[j].hi), {T[j].lo, Q}, {T[j].lo, Q},
+           slowR[j] * (Q / 1000), true);
   }
+  simple({0, Q / 32}, {-120000 * M, 120000 * M}, {0, Q}, {0, Q}, -45 * M, true,
+         Speed);
+  simple({0, Q / 32}, {-120000 * M, 120000 * M}, {0, Q}, {0, Q / 32}, -45 * M,
+         false, Speed);
   // Rays 4 and 5 share the same bound.
   for (int i : {3, 4, 6}) {
-    L th = (i == 3 ? 400 : i == 6 ? 1610 : 110) * Q / 1000;
+    L th = (i == 3 ? 400 : i == 6 ? 1610 : 120) * Q / 1000;
     I t = {0, i == 6 ? 36 * Q / 1000 : Q / 32};
     I h = {-th, i == 6 ? 0 : th};
-    simple(t, h, {0, Q}, t, i == 6 ? 570000 * M : -45 * M, false, i < 6);
+    simple(t, h, {0, Q}, t, i == 6 ? 570000 * M : -45 * M, false,
+           i < 6 ? Height : None);
     if (i < 6)
-      simple(t, h, {0, Q}, {0, Q}, i == 3 ? -2100 * M : -45 * M, true, true);
+      simple(t, h, {0, Q}, {0, Q}, i == 3 ? -2100 * M : -45 * M, true, Height);
     else {
       for (auto v : {array<L, 3>{80, 300, 35}, array<L, 3>{300, 498, 333},
                      array<L, 3>{498, 1000, 535}}) {
@@ -217,11 +225,13 @@ I sin1(L h, bool cosine) {
   return {p.lo - 2, p.hi + 2};
 }
 L prices6[8][37], other6[37], mid6[37];
+bool region = false;
+constexpr L limit = 953000 * M;
 struct Test {
   I t[3];
   L h[3];
   L ca, camin, sa, cb, m0, m1;
-  L slow[3] = {2170 * Q / 1000, 1230 * Q / 1000, 1160 * Q / 1000};
+  L slow[3];
   L extra3;
   L fast(int i, L g) {
     int k = g <= Q ? N - 1 : min<L>(N - 1, W(N) * Q / g);
@@ -254,6 +264,9 @@ struct Test {
            prove(y, cost, index * 2 + 1, mid, r);
   }
   bool check(const Shape &q, int heightBin) {
+    if (region &&
+        (q[1].lo - q[2].hi > limit || 5 * q[1].lo + q[6].lo > 5 * 699000 * M))
+      return true;
     t[0] = q[0];
     t[1] = q[1];
     t[2] = -q[2];
@@ -283,13 +296,16 @@ struct Test {
         if (f.lo < A[j].lo || f.hi > A[j].hi)
           return false;
         h[j] = f.lo;
+        // F is concave in D. The chord has positive slope.
+        slow[j] = mix(slowL[j] * (Q / 1000), slowR[j] * (Q / 1000),
+                      f.lo - A[j].lo, A[j].hi - A[j].lo);
       } else if (j == 6) {
         assert(f.lo >= 0);
         int band = clamp<L>((1610 * Q / 1000 - f.hi) / (Q / 100), 0, 7);
         low6 = prices6[band][heightBin];
         if (f.hi > 1610 * Q / 1000)
           return false;
-      } else if (max(-f.lo, f.hi) > (j == 3 ? 400 : 110) * Q / 1000)
+      } else if (max(-f.lo, f.hi) > (j == 3 ? 400 : 120) * Q / 1000)
         return false;
     }
     ca = sin1(h[0], true).hi;
@@ -306,15 +322,22 @@ struct Test {
       extra3 += 2 * max({0LL, q[i].lo, -q[i].hi});
     if (crude + extra3 + 535 * Q / 1000 <= goal)
       return false;
-    // Upper bounds for X6 in thousandths, lower bounds for F6 in
-    // ten-thousandths.
-    for (auto v :
-         {array<L, 2>{498, 3330}, array<L, 2>{300, 350},
-          array<L, 2>{80, mid6[heightBin]}, array<L, 2>{40, other6[heightBin]},
-          array<L, 2>{(heightBin + 1) / 2, low6 + 50},
-          array<L, 2>{(heightBin * 21 + 99) / 100, low6}}) {
-      L y = ybase - v[0] * Q / 1000;
-      L score = v[1] * (Q / 10000);
+    // Upper bounds on X6 may be absolute or relative to t6. In the
+    // latter case |Y6| has the same bound and forces motion at 5.
+    struct Case {
+      L absolute, relative, price;
+    };
+    const L charge5 = 2 * max({0LL, q[5].lo, -q[5].hi});
+    for (Case v : {Case{498, 0, 3330}, Case{300, 0, 350},
+                   Case{80, 0, mid6[heightBin]}, Case{40, 0, other6[heightBin]},
+                   Case{0, 5000, low6 + 50}, Case{0, 2100, low6}}) {
+      L y = ybase - v.absolute * Q / 1000;
+      L score = v.price * (Q / 10000);
+      if (v.relative) {
+        y = ybase - (q[6].hi * v.relative + 9999) / 10000;
+        L bySpeed = (number(15500) * (half - H * number(v.relative)) * q[6]).lo;
+        score += max(0LL, bySpeed - charge5);
+      }
       if (crude + extra3 + score > goal)
         continue;
       if (y < 0)
@@ -332,8 +355,8 @@ struct Test {
   }
 };
 
-long long nodes = 0, terminal = 0;
-int deep = 0;
+thread_local long long nodes = 0, terminal = 0;
+thread_local int deep = 0;
 // Point evaluations only propose prices. Each must then hold on a
 // whole closed box, including any limiting slow speeds.
 void prices() {
@@ -380,23 +403,65 @@ bool tree(Shape q, int d) {
     if (w > biggest)
       biggest = w, i = j;
   }
-  if (d >= 50 || i < 0 || q[i].hi - q[i].lo <= 1)
+  if (d >= 63 || i < 0 || q[i].hi - q[i].lo <= 1)
     return false;
   Shape p = q;
   p[i].hi = q[i].lo = (q[i].lo + q[i].hi) / 2;
   return tree(p, d + 1) && tree(q, d + 1);
 }
-int main() {
+// Divide the region into 256 closed boxes. Each word chooses the
+// lower or upper half at eight successive cuts. The tables are read-only.
+bool regionTree(Shape rootBox) {
+  long long leaves = 0, work = 0;
+  int depth = 0, passed = 0;
+  const int axes[] = {0, 0, 2, 1, 0, 6, 2, 1};
+#ifdef _OPENMP
+#pragma omp parallel for schedule(dynamic) reduction(+ : leaves, work, passed) \
+    reduction(max : depth)
+#endif
+  for (int word = 0; word < 256; word++) {
+    Shape q = rootBox;
+    for (int i = 0; i < 8; ++i) {
+      I &x = q[axes[i]];
+      L m = (x.lo + x.hi) / 2;
+      if (word & (1 << i))
+        x.lo = m;
+      else
+        x.hi = m;
+    }
+    nodes = terminal = scans = deep = 0;
+    if (tree(q, 8)) {
+      assert(nodes == 2 * terminal - 1);
+      passed++;
+      leaves += terminal;
+      work += scans;
+      depth = max(depth, deep);
+    } else
+      fprintf(stderr, "Unresolved in region part %d.\n", word);
+  }
+  if (passed != 256)
+    return false;
+  terminal = leaves;
+  scans = work;
+  deep = depth;
+  return true;
+}
+int main(int argc, char **argv) {
+  assert(argc == 1 || (argc == 2 && strcmp(argv[1], "--region") == 0));
+  region = argc == 2;
   // Root intervals must satisfy all domain restrictions used for the tables.
   extra();
   prices();
   init();
   printf("Direct bound visits %lld.\n", directVisits);
   assert(goal - 2190 * M + root(point(5 * Q)).lo - 7 * Q > 1007900000LL);
+  assert(36 <= 2 * 20); // t6/2 <= .020
   assert(4 * (100 - 81) <= 81);
   assert(10000 * (2500 - 2401) <= 21 * 21 * 2401);
   int count;
   assert(scanf("%d", &count) == 1 && count > 0);
+  if (region)
+    assert(count == 1);
   for (int n = 0; n < count; n++) {
     Shape q;
     for (auto &v : q) {
@@ -410,7 +475,13 @@ int main() {
     for (int j : {3, 4, 5})
       assert(q[j].lo >= -Q / 32 && q[j].hi <= Q / 32);
     assert(q[6].lo >= 0 && q[6].hi <= 36 * Q / 1000);
-    if (!tree(q, 0)) {
+    // The archive checks cover each input in full. Only the explicit
+    // --region replay clips the box to the two stated inequalities.
+    if (!region) {
+      assert(q[1].hi - q[2].lo <= limit);
+      assert(5 * q[1].hi + q[6].hi <= 5 * 699000 * M);
+    }
+    if (!(region ? regionTree(q) : tree(q, 0))) {
       fprintf(stderr, "Unresolved at box %d.\n", n + 1);
       return 1;
     }
@@ -418,7 +489,8 @@ int main() {
   char c;
   assert(scanf(" %c", &c) == EOF && !ferror(stdin));
 
-  assert(nodes == 2 * terminal - count);
+  if (!region)
+    assert(nodes == 2 * terminal - count);
   printf("%d inputs passed, %lld leaves, depth %d, %lld speed nodes.\n", count,
          terminal, deep, scans);
 }

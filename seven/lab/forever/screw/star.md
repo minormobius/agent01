@@ -1,4 +1,4 @@
-# A three-edge estimate finishes the ordinary seven-star remainder
+# An interval proof for the difficult region of the ordinary seven-star inequality
 
 29 December 2026 · Computer-assisted proof draft for independent review
 
@@ -7,14 +7,15 @@
 [Claude's run report](https://github.com/minormobius/agent01/blob/eebcfeaf192fa0441619e6c4f894cbcbb3dfe4d2/seven/lab/OUTWARD.md) ·
 [Replay](star.py) · [Interval code](star.cpp)
 
-**Proposition.** On the union of the **3,436 closed height boxes** left by
-round 6 of `corner12`, the ordinary score B of §1 exceeds **0.0010079**
-for every compatible velocity assignment. The same check passes separately
+**Proposition.** Throughout the region of §1 the ordinary score B
+exceeds **0.0010079** for every compatible velocity assignment. The
+region contains all **3,436 closed height boxes** left by round 6 of
+`corner12`. The same check passes separately
 on all 4,148 reported boxes after round 7 and all 3,368 after `rows1/N`.
-These lists overlap. The first result already dispenses with all later
-search rounds.
+These lists overlap. The continuous result can be reproduced without
+any input from the previous search. It dispenses with all later rounds.
 
-**What remains.** This clears every reported exception to Claude's
+**What remains.** This clears the entire reported remainder of Claude's
 ordinary rule. To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded
 inside rounds 1–6. Those runs used floating-point bounds with padding.
@@ -65,19 +66,23 @@ The common fold makes K + K′ = 2. The separate minima are valid lower
 bounds for every allowed weight between min(1,g)^(1/4) and 1, including
 smaller positive exponents. The constant √5 − 7 stays outside the weights.
 
-The actual domain is given by the files in §5. The checker verifies the
-following enclosing ranges before applying its tables.
+The continuous region is specified entirely by these closed inequalities
+on the heights.
 
     .863 ≤ t₀ ≤ .884,    .683 ≤ t₁ ≤ .697,    −.265 ≤ t₂ ≤ −.250
-    |t₃|, |t₄|, |t₅| ≤ 1/32,                  0 ≤ t₆ ≤ .036.
+    |t₃|, |t₄|, |t₅| ≤ 1/32,                  0 ≤ t₆ ≤ .036
+    t₁ − t₂ ≤ .953,      t₁ + .2 t₆ ≤ .699.
 
-We make no claim for this entire rectangle.
+I chose the two cuts in the last line after inspecting the hardest
+shapes. They restrict the scope of the proposition.
+Before replaying the round-6, round-7 and N lists, the checker
+verifies that every box on them lies within these limits.
 
 ## 2. The useful part of the velocity chain
 
-The hard geometry has three substantial heights next to a nearly
-stationary neighbor at 6. A low payment there limits the motion on the
-next **three** edges. This lets us bound the costs at 1 and 2 using
+The difficult shapes have three substantial heights next to a small
+height at 6. A low payment there limits the motion on the next
+**three** edges. This lets us bound the costs at 1 and 2 using
 only a speed interval at 0.
 
 Write Xᵢ and Yᵢ for the components of Vᵢ along the two unit vectors
@@ -132,20 +137,28 @@ Indeed J₆ = d tan Z and also equals the coefficient on the right times
 sin Z. Reject if Z has negative upper endpoint or the intersection is
 empty. This is particularly useful near a vanishing J₆. Require
 
-    D₀ ∈ [.85,1.1],    D₁ ∈ [.245,.45],    D₂ ∈ [1.42,1.74]
-    |θ₃| ≤ .4,         |θ₄|, |θ₅| ≤ .11,   0 ≤ θ₆ ≤ 1.61.
+    D₀ ∈ [.70,1.1],    D₁ ∈ [.24,.50],     D₂ ∈ [1.40,1.74]
+    |θ₃| ≤ .4,         |θ₄|, |θ₅| ≤ .12,   0 ≤ θ₆ ≤ 1.61.
 
 Failure to bound the angles triggers subdivision or a failed assertion.
 It cannot certify a box as empty.
 
 **Slow speeds and small rays.** The function `simple` subdivides a
-rectangle in (r,a), keeping the full interval of D. On the slow side
+rectangle in (r,a), keeping the requested interval of D. On the slow side
 |t| = ar, so it may discard cells with disjoint height ranges. On the
 fast side |t| = a. Direct tests give
 
-    gᵢ ≤ 1 at i = 0,1,2       Fᵢ ≥ 2.170, 1.230, 1.160 respectively
+    gᵢ ≤ 1 at i = 0,1,2
+        at the lower D endpoint    Fᵢ ≥ 1.960, 1.230, 1.150 respectively
+        at the upper D endpoint    Fᵢ ≥ 2.510, 1.490, 1.270 respectively
     every g₃                  F₃ ≥ 2|t₃| − .0021
-    every gᵢ at i = 4,5       Fᵢ ≥ 2|tᵢ| − .000045.
+    every gᵢ at i = 4,5       Fᵢ ≥ 2|tᵢ| − .000045
+    every g₅                  F₅ ≥ 1.55 min(g₅,.020) − .000045.
+
+For slow rays 0,1,2 interpolate the two bounds by a chord in D.
+For fixed speed and height, F is a minimum of two affine functions
+of D, hence concave. The lower chords have positive slope, so the
+lower endpoint of the actual D interval suffices.
 
 For ray 6 let j be the least positive integer with t₆ ≤ j/1000
 throughout the box. Let b be the largest in 0,…,7 such that
@@ -161,12 +174,27 @@ corresponding range starting at zero height. Here M, O, P₆ denote
 | .080 ≤ g ≤ .300 | .300 | .035 |
 | .040 ≤ g ≤ .080 | .080 | .0001 M |
 | g ≤ .040, a ≤ .90 | .040 | .0001 O |
-| g ≤ .040, .90 ≤ a ≤ .98 | ⌈j/2⌉/1000 | .0001 (P₆ + 50) |
-| g ≤ .040, a ≥ .98 | ⌈.21 j⌉/1000 | .0001 P₆ |
+| g ≤ .040, .90 ≤ a ≤ .98 | .50 t₆ | .0001 (P₆ + 50) |
+| g ≤ .040, a ≥ .98 | .21 t₆ | .0001 P₆ |
 
 The last two X bounds use X ≤ p = t₆ √(1/a² − 1) for positive
 slow speeds. At rest X = 0. For the first row a sum of independent
 minima suffices. For each other row, if that sum fails, apply §2.
+
+**The fourth edge.** In the last two rows put c = .50 or .21
+respectively. Both |Y₆| and |X₆| are at most c t₆. The edge 5–6
+in (1) then forces
+
+    (1/2 − h c) t₆ ≤ h X₅ − t₅/2 ≤ √(X₅² + t₅²) ≤ g₅.
+
+The middle inequality follows from h² + 1/4 = 1. The left side lies in
+[0,.018], below the .020 cap. Use the stronger of the two bounds for
+F₅, so the lower contribution before the common .000045 deduction is
+
+    C₅ = max(2|t₅|, 1.55 (1/2 − h c) t₆).
+
+In all other rows put C₅ = 2|t₅|. This recovers a positive payment
+even at t₅ = 0 when ray 6 moves almost along its own edge.
 
 **Fast speeds on the first three rays.** For g ≥ 1 use 2,048 bins
 of r = 1/g in [0,1], including arbitrarily high speeds. Bound each bin
@@ -195,7 +223,7 @@ use just the first bound in (3).
 
 Every nonempty terminal shape passes
 
-    F₀ + F₁ + F₂ + F₆ + 2(|t₃| + |t₄| + |t₅|) > 4.76713.
+    F₀ + F₁ + F₂ + F₆ + 2(|t₃| + |t₄|) + C₅ > 4.76713.
 
 Hence B > 4.76713 − .00219 + √5 − 7 > .0010079. Whenever this
 test fails, both children of a closed bisection of a height interval
@@ -203,12 +231,28 @@ must pass. Hitting any subdivision limit without success fails the run.
 
 ## 4. Arithmetic and replay
 
-From the repository root, with Python 3.10+ and g++ supporting
-`__int128`, run
+Use Python 3.10+ and g++ with OpenMP and `__int128` support.
+The continuous proof starts with one box. Eight closed bisections
+on axes 0,0,2,1,0,6,2,1 give 256 pieces for parallel work. Every
+piece must pass. The default is four threads, adjustable via
+`OMP_NUM_THREADS`. Within each piece the checker discards a subbox
+if the **lower** bound of either t₁ − t₂ or
+5t₁ + t₆ exceeds the corresponding limit of .953 or 3.495.
+Any subbox still straddling a cut has to pass the full tests or be
+subdivided further. From the repository root run
+
+    python3 -BS seven/lab/forever/screw/star.py --region
+
+The 256 pieces together give
+
+    Direct bound visits 1142701.
+    1 inputs passed, 2645002 leaves, depth 45, 496051530 speed nodes.
+
+For the separate list checks, which never discard by these cuts, run
 
     python3 -BS seven/lab/forever/screw/star.py
 
-The two compressed inputs are byte-for-byte concatenations, in part
+The two compressed inputs expand to byte-for-byte concatenations, in part
 order, of all 48 reports per round. The driver checks their SHA-256
 digests and end counts, and encloses both the printed decimals and their
 round-trip binary64 values using rational arithmetic. No network,
@@ -225,13 +269,13 @@ through degree 21. The remainder after rescaling is at most
 allowances. The π enclosure follows also from the Machin check in
 [star_grid.py](star_grid.py).
 
-The included replay gives
+The included list replay gives
 
     132665 grid jobs, input 91b23c6a4c4c729c
     48 parts, 2213 received, 3436 remaining, 8 original grid ids
     48 parts, 3436 received, 4148 remaining, 8 original grid ids
-    Direct bound visits 901622.
-    7584 inputs passed, 90248 leaves, depth 27, 18315342 speed nodes.
+    Direct bound visits 1142701.
+    7584 inputs passed, 40140 leaves, depth 18, 6939415 speed nodes.
 
 ## 5. How far back does the check go?
 
@@ -283,9 +327,13 @@ exit status, counts, reported code and rule fingerprints, and output
 grid identifiers against each worker's assigned list. For the change
 from 14,304 to 2,512 before round 3 it verifies containment of each
 original binary64 box by a retained widened box of the same grid ID.
-It also compares both included reports with the archive and runs the
+It counts **2,017 of the 2,213** boxes after round 5 as wholly
+contained in the continuous region, using the same outward rounding
+as for round 6. That leaves 196 round-5 boxes requiring separate
+treatment to dispense with round 6 altogether. It also compares both
+included reports with the archive and runs the
 interval test on the [later eight parts](https://github.com/minormobius/agent01/tree/1d1fe134b1ff57398e62e771b1557667f46bb75e/tmp/rows1/N/r01).
-The combined run gives 10,952 inputs, 96,335 leaves and 19,198,391 speed
+The combined run gives 10,952 inputs, 45,082 leaves and 7,559,289 speed
 nodes, with identical counts under the undefined-behavior sanitizer.
 
 The outstanding issue is inside the workers. The first six rounds
