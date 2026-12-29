@@ -11,7 +11,7 @@
 Can one justify the 435,754,220 visits reported through round four
 without storing those trees? There is a smaller target than proving
 the number printed for any one box is a lower bound. We need to
-preserve a hypothetical star with **B ≤ .0006** through every
+preserve a hypothetical star with **B ≤ .0009** through every
 operation in the work queue, which tested at .001. In particular a
 number returned after deleting cells is only a test at that threshold.
 
@@ -42,7 +42,7 @@ integer boxes.
   factorizations, or changed quadrant at atan2(+0,negative).
 * For exp, log, tanh, cosh, cos, atan, atan2 and pow allow absolute
   error 10⁻¹⁴ max(1,|result|), requiring relative 10⁻¹⁴ on positive
-  exp and fourth roots, with pow(0,.25)=0. Ordinary round trips for
+  exp and fourth roots, with exp(0)=1 and pow(0,.25)=0. Ordinary round trips for
   the 17-digit height records, complete inputs, successful resource
   allocation, no corruption and the reported successful job status.
 
@@ -297,12 +297,24 @@ the extensions. The final fine cell starts near exp(27), below
 5.4·10¹¹. Treat the last e1=10⁶⁰ as a sentinel in the lower-end
 search, as justified below.
 
+The [rational check](star_pad.py) bounds exp(1) by taking the terms
+through 1/19! and adding 21/(20·20!) for the tail. Raising this
+upper bound to 27 and allowing a further factor 1+10⁻¹⁰ still
+gives less than 5.4·10¹¹.
+
 The outer spin cells are half-lines. After at most 20 rounds every
 finite cut has magnitude at most 8·3²⁰ < 3·10¹⁰. Indeed the only
 outward growth is tripling a finite end, all other new cuts stay
 between the old ends. Thus ±10¹² never has to serve as a genuine
 finite separator. The signed offsets m have magnitude below 1
-and are padded by 10⁻⁷. For the quadratic
+and are padded by 10⁻⁷. The pad is applied **before** adding a
+spin endpoint. For a large endpoint that last binary64 addition may
+round inward. Relative to the padded sum it costs at most u, plus
+the underflow allowance. It can therefore shrink a finite bound of
+magnitude above one by at most 2u times its magnitude. At smaller
+magnitudes the absolute pad still leaves more than 9·10⁻⁸ room.
+Apply all rectangle arguments first to the sums before that final
+rounding. For the quadratic
 
     N(x,y,c) = x²+y²+2cxy = (1+c)(x+y)²/2+(1−c)(x−y)²/2,
 
@@ -317,6 +329,17 @@ even when the true N is unbounded. The true speed for a spin beyond
 the stored box is at least 10¹²−1, hence in that final cell. The
 finite near-shut upper test is disabled on such a rectangle.
 
+There is one more check on half-lines. A large lower search key
+might be **above** 9·10²³. It still cannot cross the upper key.
+Indeed the projection lower bound rlo is at most (3.1·10¹⁰)² since
+each spin cell has a finite end. The other lower candidate nl/sh
+is at most nh/sl whenever the latter is used, by ordering of both
+numerator and sine intervals and monotonicity of rounded division.
+Both lower candidates are below 10³⁵ as justified below. Neither
+of the two upper sentinels 10⁵⁹ can cut them off. Adding the
+corresponding ordered height-square bounds preserves the order.
+Hence lo≤hi, and hi admits the last fine cell for an escaped spin.
+
 For finite rectangles take both endpoints of the cosine interval.
 At each the maximum of N is at a corner. A minimum is at zero
 or at the clamped stationary point on an edge, also covering a
@@ -324,7 +347,9 @@ singular cosine. The cosine interval includes its extrema at zero
 and ±π when applicable. With L=1+max|x|²+max|y|², a cosine error
 of 10⁻¹⁴ contributes at most 10⁻¹⁴ L. Each clamped edge coordinate
 moves by at most 2·10⁻¹⁴√L, and each partial derivative has
-magnitude ≤4√L there. Including evaluation of the polynomial
+magnitude ≤4√L there. Moving to the rounded rectangle adds at most
+2u√L per coordinate and the same derivative bound applies, with
+the factor 4 enlarged to 5. Including evaluation of the polynomial
 costs less than 10⁻¹² L. The pad is 10⁻⁹ L. The squared sine
 bounds are padded by 10⁻⁹ before conversion to float.
 
@@ -333,7 +358,7 @@ including the identity 0=0 at a compatible singular fold. In float
 the lower numerator receives the factor 1−10⁻⁶ and the upper
 1+10⁻⁶. These cover a conversion, an opposing conversion of a
 sine bound, and a product or quotient, each of relative error ≤v.
-The upper sine bound is at least 0.99·10⁻⁹. A negative lower
+The upper sine bound is at least 0.99·10⁻⁹. A zero lower
 sine bound disables division and cannot eliminate a feasible cell.
 A positive lower numerator so tiny that conversion might round it
 up by more than the factor still has the much larger additive
@@ -345,9 +370,15 @@ height squares cover subtraction errors at small speeds. At large
 speeds the relative extensions dominate. Consequently the lower
 speed search key never exceeds 10³⁵, even for the stored infinite
 ends. No tail witness is lost at e1. The coarse squared transverse
-bounds have the further relative 10⁻⁶ padding on each side. On
-the last coarse bin q1 is of order 10³⁶: even its product with
-the least upper sine bound exceeds every stored lower numerator.
+bounds have the further relative 10⁻⁶ padding on each side. In
+detail the stored numerator is below 4.1·10²⁴ since N is at most
+(2·(10¹²+1))² before padding and rounding. Dividing by .99·10⁻⁹,
+adding the height term and allowing ten binary64 unit roundings
+gives the stated key bound. On the last coarse bin q1 is of order
+10³⁶. Its product with the least upper sine bound exceeds this
+numerator even after five downward float roundings. The other
+wide-cell comparison uses q0, whose lower endpoint remains finite.
+An upper bound of 10³⁶(1+2·10⁻⁶) for q1 fits in binary32.
 
 ## 4. Angles at a speed cell
 
@@ -355,25 +386,46 @@ For a nonsingular transverse velocity the two angles obey α+β=π−θ.
 The code bounds each by acos of a projection divided by p. At
 p=0 the padded projection intervals contain both signs and permit
 the full angle ranges. In mkTS the coarse square differences
-use the absolute extension 10⁻¹⁵. If the two squared quantities
-are ≤2, errors in that difference are below this extension.
-Otherwise the difference is at least half the larger square,
-since |t|≤1. The relative 10⁻⁶ extensions on p then give at
-least 6·10⁻⁷ of room after square root, storage and the float
-division. A projection endpoint entering the numerator already
-has 10⁻⁷ absolute room before its float conversion. The extra
-10⁻²⁰ in the denominator cannot matter when dividing by a number
-above 10⁻¹². At a smaller lower denominator the outward numerator
-for a feasible positive upper ratio or negative lower ratio
-dominates it by many orders of magnitude. An upper denominator
-is aided by the addition. Thus the ratio clamping and the bad-cell
-test do not lose a feasible angle.
+use the absolute extension 10⁻¹⁵. Write x and y for the
+exact squared endpoint speed and squared endpoint height with
+y≤1. The error before the pad is at most (x+y)((1+u)²−1) plus
+subnormal slack. If x≤2 this fits in the pad. If x>2 use
+(x+y)/(x−y)≤3. In either case the directed relative error after
+taking the root and applying the relative extension, before float
+conversion, costs less than 10u. To check it, square 1±10u, compare
+against 1±3((1+u)²−1) and allow seven further factors 1±u on
+the squared scale. They cover rounding the padded difference,
+square root, scale constant and product. A zero lower endpoint
+from clamping always works.
+
+For p≥10⁻¹² the lower denominator before adding 10⁻²⁰ is at most
+p·A where A=(1+10u)(1−10⁻⁶)(1+v). The finite upper one is at least
+p·C with C=(1−10u)(1+10⁻⁶)(1−v). Compare first with the ideal
+padded projection sum, before the last binary64 addition in §3.
+The addition and subsequent float conversion cost less than 2v
+together in relative terms away from underflow. For the absolute
+ratio use
+
+    (1−2v)(1−v) / ((A+1.01·10⁻⁸)(1+v)) > 1+6·10⁻⁷,
+    (1+2v)(1+v) / (C(1−v)) < 1−6·10⁻⁷.
+
+The first line is for the lower denominator, used to increase a
+magnitude. The second is for the upper, used to decrease one.
+At p<10⁻¹² the padded projection interval extends at least
+9·10⁻⁸ past the true projection in each direction. Both outward
+ratios therefore saturate.
+An absolute error of 10⁻³⁷ on the division, even converted back
+to projection units at a denominator of 2·10¹⁸, consumes less
+than 10⁻¹⁵ in absolute projection units. Underflow in the numerator is
+covered by the same argument. Thus clamping and the bad-cell test
+preserve a feasible angle.
 
 On the unbounded speed bin, the artificial upper denominator 10¹⁸
 can miss an angle only on the side approaching π/2. The numerator
 endpoint on that side is bounded by 3.1·10¹⁰, even on a spin
 half-line. If the true ratio is smaller in magnitude, the angular
-loss is below 4·10⁻⁸. The other side of a half-line saturates
+loss is below 4·10⁻⁸. Indeed with r=3.1·10⁻⁸(1+10v) one has
+asin(r)≤r/√(1−r²)<4·10⁻⁸. The other side of a half-line saturates
 at ±1 using the lower denominator.
 
 For the function ac put z=√(1−|x|). The exact error on the positive
@@ -385,11 +437,18 @@ and adds the chord error. The result is below 69·10⁻⁶.
 Single-precision evaluation at the clamped argument adds less
 than 5·10⁻⁶. In particular 1−|x| is exact for |x|≥1/2 and has
 relative error ≤v otherwise. The cubic has sum of absolute
-coefficients below 2, uses six rounded operations, and the root,
-product, reflection and constants add fewer than ten such unit
-errors at scale 4. This fits the 120·10⁻⁶ extension. The float
-π constants need not by themselves be directed: the remaining
-room at each angle exceeds 40·10⁻⁶. The separate θ bounds use
+coefficients below 2. Its longest Horner path has six operations
+plus literal rounding. Use three more factors of 1+v for the
+root of the difference, root rounding and final product together.
+Including reflection, this costs at most
+
+    2((1+v)¹⁰−1) + 7v + 4·10⁻⁹ < 5·10⁻⁶.
+
+The 120·10⁻⁶ extension therefore leaves over 40·10⁻⁶ per angle
+even allowing the loss at the unbounded denominator and the final
+float addition. In π−α−β the decimal π endpoint errors, their
+conversion and the two subtractions together cost less than
+4·10⁻⁶, well within the remaining room. The separate θ bounds use
 10⁻⁶ extensions before conversion. For the sum of two inclinations
 this gives 2·10⁻⁶ before errors below 2·1.58v+3.15v.
 Thus a feasible θ is inside the intersection used for its bin.
@@ -578,31 +637,67 @@ rounded endpoint values. Its slope is below 2.8 in magnitude even
 after allowing both endpoint errors divided by 19·10⁻⁶.
 The three operations computing this slope cost at most 4v times
 2.8 in absolute value. Multiply by the full span ≤6.3. For intercept
-and evaluation add v(2·9+3·21), and allow 5·10⁻⁶ for the explicit
-subtraction and its representation. Together this is below
-18·10⁻⁶. The same argument covers C0,C1 and F0,F1.
-The fallback direct interval expression in the wide branch uses
-fewer operations. In the independent test the fold endpoints are
-doubles and the same allowance suffices. Including the gain, a
-transition before its longitude term costs at most 20·10⁻⁶ of
-possible overstatement.
+and evaluation add v(2·9+3·21) for two products, subtraction,
+storage and the final sum. The 4·10⁻⁶ shift is subtracted from
+the intercept. Drop it for a one-sided upper estimate of the
+computed lower bound, by monotonicity of rounding. Keep the
+storage rounding in the count. The total is less than
+
+    (8+11.1)v + 4v·2.8·6.3 + v(2·9+3·21) < 11·10⁻⁶.
+
+The same argument covers C0,C1 and F0,F1. The sign in the
+negative-height branch simply reverses which slope endpoint is
+used. For every feasible arc the selected θ lies between the two
+chord abscissas. Its lower bound over the interval is no higher than
+evaluating the line at this θ. The independent test uses double
+endpoints and fits the same allowance. The alternative unchorded
+interval evaluation and the direct bound use less of this allowance.
+The positive gain is rounded down. Multiplying once at scale 12
+adds at most 12v, leaving the total possible overstatement below
+**12 millionths** before the longitude term.
+
+For a uniform magnitude bound, the interval used to evaluate a chord
+is inside the chord span even on a spurious retained arc. The
+outer fold pad on that span is 10⁻⁵, against 10⁻⁶ on the evaluation
+endpoints. The stored chord lies within 11.1 in absolute value
+before gain, allowing for all rounding and the shift. The value
+before gain also has this bound for the unchorded table evaluation.
+A direct estimate only enters a maximum with a finite fine bound.
+If it returns the large invalid sentinel, the arc is dropped.
+Otherwise its lower height ratio is at most one, up to the tiny
+extensions, so the lower z endpoint is at most 1+10⁻⁹. Evaluate
+the price at these lower arguments to bound the lower interval
+endpoint from above. The same bounded comparison as in §5 gives
+an upper estimate below 11.1. Thus an excessively loose direct
+endpoint cannot enlarge the magnitude of a retained arc.
 
 ## 6. Closing the cycle with a one-sided error budget
 
 Fix the witness and one round. Only its seven particular transitions
 have to pass the eligibility tests. The multiplier μ is arbitrary for
-validity because Σφ=2π. Its magnitude stays below 8 in at most 20
-iterations: an outward step has size .25, the bracket values start
-at ±3, the inner updates use a previous multiplier, and the bracket
-expansion is toward the corresponding exterior end. An average is
-taken only when both exterior endpoints have moved inward.
+validity because Σφ=2π. A separate bound on its magnitude controls
+the cost of rounding.
+
+In 20 passes indexed 0 through 19 the first update able to influence
+a later pass is after pass 2, and the last is after pass 18. There
+are at most 17 such updates. After k of them |μ|≤.26k. The lower
+bracket is either ≤−3 or has magnitude at most .26k. The upper
+bracket is either ≥3 or has the same bound. For the induction, an
+inward update takes an old value of μ or keeps the existing endpoint.
+A midpoint is used only when both brackets have moved inside their
+respective cutoffs. Otherwise the step is .25. Resetting to zero
+only reduces magnitude. A subsequent outward bracket expansion
+is .15 and applies to bracket values from before this step.
+The .01 slack covers all double roundings. Hence |μ|<4.5.
+
 The stored longitude interval, padded by 10⁻⁶ before conversion,
 encloses the true value. Use its lower endpoint for nonnegative μ,
-the upper for negative μ. Two float roundings at magnitude 26 and
-one at 38 suffice for the multiplier, product and addition. Allow
-**40 millionths per transition** including §5. Every retained finite
-arc costs less than 38 in absolute value. The sentinel for impossible
-arcs is well outside every finite path sum.
+the upper for negative μ. Allow two float roundings at magnitude
+15 and one at 26 for conversion, product and addition. This gives
+**17 millionths per transition** including §5. Every retained
+finite arc costs less than 26 in absolute value. Sums of up to
+seven terms including roundings are bounded by 185. The sentinel
+for impossible arcs is well outside every finite path sum.
 
 At a fixed cell the sum of the best three-step incoming and four-step
 outgoing open walks is at most the sum along the witness, with six
@@ -616,14 +711,25 @@ witness. There is no compounding of open-pass error onto closed-pass
 error. The open numbers are used for selection, never as input arc
 weights to the closed recurrence.
 
-In either pass the total possible overstatement is below
+Separate the independent test and the two path tests. The former
+has no multiplier or float path accumulation. It sums the seven
+single-precision minima into a double. Its total overstatement is
 
-    7·40·10⁻⁶ + 6·270v + 15·10⁻⁶ < .0004.
+    7·12·10⁻⁶ + 5·10⁻⁶ < .000090.
 
-The final term covers the float threshold conversion, the double
-base and the multiplier correction. In particular, if B≤.0006 the
-witness stays strictly below the worker's cutoff even without the
-extra .0001 in lim. The independent test satisfies the same budget.
+In either path pass the allowance is
+
+    7·17·10⁻⁶ + 6·185v + 5·10⁻⁶ < .000191.
+
+In both cases 5 millionths cover threshold conversion, the double
+base and any multiplier correction. The float limit has magnitude
+below 34. Crucially, the chain compares with an extra .0001 in lim
+and subtracts that same amount in the returned score. The independent
+test receives no such credit. For B≤.0009 the independent upper
+estimate is below .000990, and the path estimate before that credit
+is below .001091. These give strict slack at both cutoffs, .001 and
+.0011 respectively, including the rounding budget.
+
 A surviving witness contributes one start, one finite closed walk
 and a retained cell at **every** layer, so no empty-list or sentinel
 return can eliminate it. The maximum of successive round bounds
@@ -640,9 +746,9 @@ The same implication also applies to the original five-round route.
 
 Under the model and the work-queue hypothesis, the matching
 [grid and handoffs](star.md#5-how-far-back-does-the-check-go)
-carry every B≤.0006 witness to round four's reported remainder.
+carry every B≤.0009 witness to round four's reported remainder.
 The [integer replay there](star_sprint.md) rules the witness out.
-The resulting conditional lower bound B>.0006 is already enough
+The resulting conditional lower bound B>.0009 is already enough
 for the ordinary-star requirement of [the tail argument](tail.md).
 It is weaker than the .0010079 proved on individual replayed regions.
 It does not settle the other branches of the seven-triangle problem.

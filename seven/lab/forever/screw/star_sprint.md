@@ -71,7 +71,7 @@ is open. An individual success is independent of all other jobs.
 ## Auditing the old numerical workers
 
 [The forward-error draft](star_pad.md) attempts a conditional
-B > .0006 bound for the historical exclusions. The draft spells out
+B > .0009 bound for the historical exclusions. The draft spells out
 the arithmetic and execution assumptions. In particular, the logs
 alone do not verify the assumptions on the worker builds. The
 [arithmetic checks](star_pad.py) certify the approximation polynomial
@@ -86,7 +86,7 @@ not save table images. Their arithmetic remains conditional.
 
 ## Working back to round three
 
-The new [round-three replay](star_r03.py) covers **2,517 of 2,672**
+The new [round-three replay](star_r03.py) covers **2,560 of 2,672**
 reported outputs at B > .0010079. It uses only the continuous region
 and the general chain. The [plan](star_r03.plan) lists a layer number
 followed by zero-based indices in the entire 48-part round-three
@@ -108,11 +108,12 @@ to compare the input with the pinned seven-data export used above.
 | Continuous region | 715 | | | 1,957 |
 | Layer 1, 120 nodes, 40 cells, 14 passes, switch 500 | 1,475 | 16,055 | 24 | 482 |
 | Layer 2, 1,800 nodes, 56 cells, 15 passes, switch 500 | 274 | 126,880 | 44 | 208 |
-| Layer 3, 30,000 nodes, original geometry | 44 | 375,624 | 39 | 164 |
-| Layer 6, 30,000 nodes, longitude cuts | 7 | 67,064 | 29 | 157 |
-| Layer 7, 30,000 nodes, fold propagation | 2 | 11,081 | 28 | 155 |
+| Layer 3, 30,000 nodes, original geometry | 65 | 560,725 | 39 | 143 |
+| Layer 6, 30,000 nodes, longitude cuts | 9 | 88,992 | 35 | 134 |
+| Layer 7, 30,000 nodes, fold propagation | 13 | 105,815 | 35 | 121 |
+| Layer 8, 85,000 nodes, fold propagation | 9 | 97,179 | 38 | 112 |
 
-Layers 3, 6 and 7 above use 56 cells, 15 passes and switch 500.
+All layers from 3 onward in this table use 56 cells, 15 passes and switch 500.
 The plan includes only successful rows of an ongoing sweep.
 Each layer may grow. The numbers are budget identifiers and
 do not require completing the intervening layers.
