@@ -177,6 +177,8 @@ using a separate interval certificate for the interpolation error.
 [Mode 6](star_chain.md#76-pairing-the-neighbouring-heights-in-mode-6)
 propagates the same fold to the two neighbours together. On a
 zero fold the neighbouring heights sum to the middle height.
+[Modes 7 and 8](star_chain.md#77-two-prices-inside-a-transition)
+keep the speed and price on the same side of a fold cut.
 
 ## From the initial grid
 

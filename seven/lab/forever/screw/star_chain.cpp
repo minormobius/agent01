@@ -20,6 +20,8 @@ int largeProjection = 10;
 // 4 instead uses the general weighted face formula on every box.
 // 5 uses the same weighted faces with a certified half-size speed mesh.
 // 6 also bounds the sum and difference of the two neighbouring heights.
+// 7 separates the two signs of a fold inside each walk transition.
+// 8 also bisects wide folds of a single sign for that transition.
 int refinement = 0;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
@@ -570,7 +572,7 @@ bool linkPass(array<I, Rays> &t, array<I, Rays> &p, array<I, Rays> &f) {
     f[i] = meet(f[i], d[0] + d[1]);
     if (width(f[i]) < 0)
       return false;
-    if (refinement == 6 && !paired(t[i], t[l], t[r], radius, f[i], d))
+    if (refinement >= 6 && !paired(t[i], t[l], t[r], radius, f[i], d))
       return false;
     for (int k = 0; k < 2; k++) {
       int u = k ? r : l, w = k ? i : l;
@@ -777,14 +779,25 @@ struct Stage {
       cells.push_back({w[i - 1], w[i]});
   }
   I project(I v, bool next) const { return next == forward ? v : plus(m, -v); }
-  void fill(const Stage &prev, const Ray &r) {
+  void fill(const Stage &prev, const Ray &r, const Ray *other) {
     rows = prev.cells.size();
     cols = cells.size();
     edge.resize(rows * cols);
     for (int a = 0; a < rows; a++) {
       I y = prev.project(prev.cells[a], false);
-      for (int b = 0; b < cols; b++)
-        edge[a * cols + b] = r.cost(project(cells[b], true), y);
+      for (int b = 0; b < cols; b++) {
+        I x = project(cells[b], true);
+        int price;
+        if (other) {
+          // At a zero fold X+Y=0. A cell touching the boundary
+          // must be tested on both sides.
+          int low = r.d.hi <= 0 && x.lo + y.lo > 0 ? inf : r.cost(x, y);
+          int high = other->d.lo >= 0 && x.hi + y.hi < 0 ? inf : other->cost(x, y);
+          price = min(low, high);
+        } else
+          price = r.cost(x, y);
+        edge[a * cols + b] = price;
+      }
     }
   }
   void go(const Line &x, Line &y) {
@@ -831,19 +844,33 @@ inline int sum(int a, int b) { return a >= inf || b >= inf ? inf : a + b; }
 struct Chain {
   Stage e[7];
   Ray ray[7];
+  unique_ptr<Ray> upper[7];
   Line x[8], z[8];
   int run(const Shape &t, const Shape &f, int rounds, int maxSize,
           const array<int, 7> &toll) {
     int total = 0;
+    const Ray *other[7] = {};
     for (int i = 0; i < 7; i++) {
-      ray[i].setup(t[i], f[i], toll[i]);
-      total += ray[i].values->tr[1];
+      bool crosses = f[i].lo < 0 && f[i].hi > 0;
+      bool wide = refinement >= 8 && width(f[i]) > Q / 4;
+      if ((refinement >= 7 && crosses) || wide) {
+        L cut = crosses ? 0 : (f[i].lo + f[i].hi) / 2;
+        if (!upper[i])
+          upper[i] = make_unique<Ray>();
+        ray[i].setup(t[i], {f[i].lo, cut}, toll[i]);
+        upper[i]->setup(t[i], {cut, f[i].hi}, toll[i]);
+        other[i] = upper[i].get();
+        total += min(ray[i].values->tr[1], other[i]->values->tr[1]);
+      } else {
+        ray[i].setup(t[i], f[i], toll[i]);
+        total += ray[i].values->tr[1];
+      }
       e[i].init(t[i], t[(i + 1) % 7]);
     }
     int best = total;
     for (int rd = 0; rd < rounds && best <= limitSum; rd++) {
       for (int i = 0; i < 7; i++)
-        e[i].fill(e[(i + 6) % 7], ray[i]);
+        e[i].fill(e[(i + 6) % 7], ray[i], other[i]);
       int start = 0;
       for (int i = 0; i < 7; i++) {
         if (e[i].cols < e[start].cols)
@@ -1031,7 +1058,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 6);
+  assert(refinement >= 0 && refinement <= 8);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);

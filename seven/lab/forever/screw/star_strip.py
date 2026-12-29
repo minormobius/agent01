@@ -11,7 +11,7 @@ from star import HERE
 from star_bounds import verify
 from star_edges import controls
 
-# Codes 8, 16 and 24 stop at the finite-state proof. The remaining
+# Codes 8, 16, 24 and 32 stop at the finite-state proof. The remaining
 # codes start the general chain on its surviving height hull.
 REMAINDER = {
     17: (35, 32, 10, 500, 2),
@@ -21,6 +21,8 @@ REMAINDER = {
     21: (3600, 56, 15, 500, 4),
     22: (3600, 56, 15, 500, 5),
     23: (45000, 64, 16, 500, 5),
+    40: (350, 40, 14, 500, 8),
+    41: (3600, 56, 15, 500, 8),
 }
 
 
@@ -31,6 +33,8 @@ TRIPLE = {
     35: (3600, 56, 15, 500, 4),
     36: (3600, 56, 15, 500, 5),
     37: (45000, 64, 16, 500, 5),
+    56: REMAINDER[40],
+    57: REMAINDER[41],
 }
 CUTS = (
     (0, 2, 6, 11, 18, 27, 38, 50, 64),

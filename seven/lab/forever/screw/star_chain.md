@@ -430,7 +430,7 @@ by rational bounds. The arctangent for α uses the half-angle
 formula with tan(α/2)=√(1/2) followed by subtraction of π/4.
 The resulting argument has magnitude below .18. At degree 55 the
 alternating remainder is below 10⁻¹⁶ even after doubling.
-Each of the seven modes returned OPEN on all 56 rotations and
+Each of the nine modes returned OPEN on all 56 rotations and
 sign choices with the test budget. These checks can detect a
 false exclusion. Coverage of other stars still requires the proof.
 
@@ -489,3 +489,62 @@ For an example at fixed budget, run the following from this directory.
 Mode 6 proves this product in 257 visits at maximum depth 40.
 Replacing the final 6 with 5 exhausts the budget. This comparison
 alone adds no starting boxes to the [coverage plan](star_start.md).
+
+### 7.7 Two prices inside a transition
+
+With an uncertain fold spanning zero, the speed bound for a positive
+fold and the low payment at a negative fold can combine into a very
+loose lower bound. The [sector table](star_sector.md) already separates
+these signs. The general chain can retain the distinction too, at
+every node of the outer search.
+
+In mode 7, if a signed fold interval [l,u] has l<0<u, keep two closed
+parts [l,0] and [0,u]. Mode 8 also bisects a one-sided interval
+if u−l>1/4, using the middle integer rounded toward zero on the
+trillionth grid. There are at most two parts in either mode.
+
+Compute separate [projection and speed bounds](#2-one-velocity-coordinate-per-face)
+and separate [corrected price tables](star_charge.md#4-from-faces-to-payments)
+for the two parts. Both take the same coefficient. For a fixed pair
+of projection cells take the smaller of the two transition costs.
+This retains the speed and price of an actual motion in at least one
+part. The price bound before the first projection pass likewise uses
+the smaller root minimum. Use the original global correction **once**
+for the whole walk. Relaxing the choice of part independently in
+different transitions only decreases the minimum. No change to the
+pruning invariant of §4 or to the outer recursion is needed.
+
+For a nonpositive fold skip the transition if the lower endpoint of
+X+Y is strictly positive. Use the reverse test for a nonnegative
+fold. Indeed
+
+    X+Y = 2p sin(θ/2) cos((α−β)/2)
+
+by §2, with the cosine nonnegative. At θ=0 or p=0 the sum is zero,
+so neither strict test can skip this case. The finite sentinels at
+±10¹⁶ in millionths are safe for these sign tests. A lower endpoint
+representing −∞ dominates any finite positive lower endpoint in the
+sum. Finite projection cuts have magnitude at most 10¹⁴ in these
+units, and conversion to the other end adds less than 2·10⁶.
+The upper endpoints satisfy the reflected bound.
+
+Run the [local controls](star_folds.cpp) from this directory.
+
+    g++ -O2 -std=c++17 -fsanitize=signed-integer-overflow -fno-sanitize-recover=all star_folds.cpp -o folds
+    ./folds
+
+At each speed in {1/4,1/2,1,2,16,1024} take t=j min(g,1)/8
+for j=−8,…,8. Choose α and β independently in multiples of π/16
+from 0 to π. Set θ=π−α−β, p=√(g²−t²), X=p cos α and Y=p cos β.
+For the full fold range, each half and [−1/2,1], test every included
+sample. Compare the transition cost on the two enclosing projection
+cells with the lower endpoint of the direct corrected price on that
+sample. All **145,452** comparisons pass across modes 7 and 8,
+including 13,872 at θ=0 and 816 at |θ|=π.
+
+For one fixed-budget comparison with the executable of §7.6, run
+
+    printf '%s\n' 1 '23069 4764940 750000000000 875000000000 750000000000 953125000000 0 250000000000 500000000000 640625000000 996093750000 1000000000000 500000000000 570312500000 -203125000000 0' | OMP_NUM_THREADS=1 ./chain 350 40 14 500 8
+
+The result is 243 visits with maximum depth 13. Modes 6 and 7
+both return OPEN after exhausting 350 visits on this product.
