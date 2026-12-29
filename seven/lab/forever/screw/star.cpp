@@ -52,9 +52,16 @@ I score(I a, I r, I h, bool slow) {
 // For fast neighbors use rho=1/g. Each of N bins contains 32 closed
 // subintervals.
 constexpr int N = 2048;
+// The separate round-five driver widens two height intervals and
+// rechecks all dependent bounds, including the slow chord below.
+#ifdef SEVEN_ROUND_FIVE
+constexpr bool wider = true;
+#else
+constexpr bool wider = false;
+#endif
 constexpr I T[] = {{863000 * M, 884000 * M},
-                   {683000 * M, 697000 * M},
-                   {250000 * M, 265000 * M}};
+                   {(wider ? 681000 : 683000) * M, 697000 * M},
+                   {250000 * M, (wider ? 266000 : 265000) * M}};
 constexpr I A[] = {{700000 * M, 1100000 * M},
                    {240000 * M, 500000 * M},
                    {1400000 * M, 1740000 * M}};
@@ -153,7 +160,7 @@ void simple(I t, I h, I r, I a, L goal, bool slow, Charge charge = None,
     simple(t, h, cut ? r : v, cut ? v : a, goal, slow, charge, depth + 1);
 }
 constexpr L slowL[] = {1960, 1230, 1150};
-constexpr L slowR[] = {2510, 1490, 1270};
+constexpr L slowR[] = {2510, wider ? 1480 : 1490, 1270};
 void extra() {
   for (int j = 0; j < 3; j++) {
     simple(T[j], point(A[j].lo), {T[j].lo, Q}, {T[j].lo, Q},
@@ -446,6 +453,7 @@ bool regionTree(Shape rootBox) {
   deep = depth;
   return true;
 }
+#ifndef SEVEN_ROUND_FIVE
 int main(int argc, char **argv) {
   assert(argc == 1 || (argc == 2 && strcmp(argv[1], "--region") == 0));
   region = argc == 2;
@@ -494,3 +502,4 @@ int main(int argc, char **argv) {
   printf("%d inputs passed, %lld leaves, depth %d, %lld speed nodes.\n", count,
          terminal, deep, scans);
 }
+#endif

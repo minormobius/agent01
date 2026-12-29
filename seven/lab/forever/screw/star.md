@@ -15,10 +15,12 @@ on all 4,148 reported boxes after round 7 and all 3,368 after `rows1/N`.
 These lists overlap. The continuous result can be reproduced without
 any input from the previous search. It dispenses with all later rounds.
 
-**What remains.** This clears the entire reported remainder of Claude's
-ordinary rule. To infer the uniform inequality on the **whole** ordinary
+**Follow-up.** [The remaining 196 boxes](star_r05.md) now pass separate
+interval tests. Together the proofs cover all of round five's output.
+
+**What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded
-inside rounds 1–6. Those runs used floating-point bounds with padding.
+inside rounds 1–5. Those runs used floating-point bounds with padding.
 Section 5 checks their inputs and handoffs. It does not certify those
 discard decisions. The proposition alone cannot yet be used to eliminate
 the lone pleat by [the tail argument](tail.md). The special E and W
@@ -329,15 +331,15 @@ from 14,304 to 2,512 before round 3 it verifies containment of each
 original binary64 box by a retained widened box of the same grid ID.
 It counts **2,017 of the 2,213** boxes after round 5 as wholly
 contained in the continuous region, using the same outward rounding
-as for round 6. That leaves 196 round-5 boxes requiring separate
-treatment to dispense with round 6 altogether. It also compares both
+as for round 6. The [new proof](star_r05.md) covers all 196 outside
+the region. The history checker also compares both
 included reports with the archive and runs the
 interval test on the [later eight parts](https://github.com/minormobius/agent01/tree/1d1fe134b1ff57398e62e771b1557667f46bb75e/tmp/rows1/N/r01).
 The combined run gives 10,952 inputs, 45,082 leaves and 7,559,289 speed
 nodes, with identical counts under the undefined-behavior sanitizer.
 
-The outstanding issue is inside the workers. The first six rounds
-reported **484,829,560 visits**. Their
+The outstanding issue is inside the workers. The first five rounds
+reported **469,915,389 visits**. Their
 [bound](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/corner_box.cpp)
 uses padded floating-point geometry, speed tables and a constrained
 minimum over a cycle. The logs record the survivors but omit the
