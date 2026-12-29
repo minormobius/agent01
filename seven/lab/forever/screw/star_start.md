@@ -81,8 +81,8 @@ The two methods can overlap. Deduct their intersection just once.
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
 | 16 slices then chain, 350 nodes | 272 | 1,187 |
 | 16 slices then weighted chain, 350 nodes | 513 | 1,831 |
-| 16 slices then 512-cell chain, 3,600 nodes | 170 | 933 |
-| 16 slices then 512-cell chain, 45,000 nodes | 37 | 242 |
+| 16 slices then 512-cell chain, 3,600 nodes | 171 | 937 |
+| 16 slices then 512-cell chain, 45,000 nodes | 39 | 253 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
@@ -93,10 +93,10 @@ The two methods can overlap. Deduct their intersection just once.
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
 | Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
 | Three tables then 512-cell chain if needed, 3,600 nodes | 309 | 1,560 |
-| Three tables then 512-cell chain if needed, 45,000 nodes | 31 | 158 |
+| Three tables then 512-cell chain if needed, 45,000 nodes | 32 | 162 |
 | 16 slices then chain with fold cuts, 350 nodes | 5 | 33 |
 | 16 slices then chain with fold cuts, 3,600 nodes | 21 | 155 |
-| 16 slices then chain with pole cases, 3,600 nodes | 363 | 1,804 |
+| 16 slices then chain with pole cases, 3,600 nodes | 381 | 1,845 |
 | 16 slices then chain with sector speeds, 185,000 nodes | 1 | 9 |
 | Two tables then chain with fold cuts if needed, 3,600 nodes | 10 | 70 |
 | Two tables then chain with pole cases if needed, 3,600 nodes | 74 | 311 |
@@ -104,10 +104,10 @@ The two methods can overlap. Deduct their intersection just once.
 | Three tables then chain with fold cuts if needed, 3,600 nodes | 10 | 66 |
 | Three tables then chain with pole cases if needed, 3,600 nodes | 146 | 664 |
 | Proved by both methods | 1,286 | 10,241 |
-| Union | 25,124 | 131,268 |
+| Union | 25,146 | 131,328 |
 
-The union covers **25,124 of 25,629** representatives and
-**131,268 of 132,665** starting boxes.
+The union covers **25,146 of 25,629** representatives and
+**131,328 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -125,6 +125,30 @@ To compare every byte as well, add `--archive PATH` using the
 [archive layout](star.md#5-how-far-back-does-the-check-go).
 
     python3 -BS star_early.py
+
+**All 1,733 reported outputs of round one pass.** This is the
+earliest nontrivial output list. No numerical exclusion after
+the first round is required. To check just this claim, run
+
+    python3 -BS star_early.py --round-one
+
+| Layer | Groups needed | Round-one rows | Chain visits | Maximum depth |
+|---|---:|---:|---:|---:|
+| Continuous region | | 35 | | |
+| 1 | 700 | 1,102 | 5,730 | 17 |
+| 2 | 253 | 470 | 103,142 | 42 |
+| 3 | 3 | 4 | 9,694 | 27 |
+| 4 | 1 | 1 | 15,677 | 39 |
+| 6 | 34 | 54 | 288,287 | 64 |
+| 7 | 36 | 67 | 917,730 | 53 |
+| Total | 1,027 | 1,733 | 1,340,260 | 64 |
+
+The first-round replay reads both files. Four of the 1,027
+groups use a round-two hull containing a first-round row after
+symmetry. The chain tests the entire hull, independently of
+the origin of its endpoints. Of the four hulls, one is in
+layer 1, two in layer 3 and one in layer 4. The two sets of
+group counts can overlap and should be kept separate.
 
 **All 14,304 reported outputs of round two pass.** For a focused
 replay, check just the groups that contain a round-two output,
@@ -201,10 +225,10 @@ at index 2 and includes the pole itself.
 | 4 | 7 | 0 | 7 | 182,848 | 45 |
 | 5 | 7 | 0 | 7 | 119,158 | 28 |
 | 6 | 34 | 34 | 0 | 288,287 | 64 |
-| 7 | 22 | 22 | 0 | 832,670 | 53 |
+| 7 | 36 | 36 | 0 | 917,730 | 53 |
 | Containment after symmetry | | 54 | 60 | 0 | |
 
-The proof covers **1,719 of 1,733** round-one outputs and
+The proof covers **1,733 of 1,733** round-one outputs and
 **14,304 of 14,304** round-two outputs.
 <!-- end early -->
 
@@ -227,8 +251,8 @@ By default this checks the archive and reads the plans. Add
 `--replay` to recompute their proofs too. Neither command checks
 the machine arithmetic of the old runs. The history check still
 compares the later archives for consistency. No numerical discard
-after round two enters the implication. The integer replay
-requires only the grid drivers and the early proof.
+after round one enters the implication. The integer replay
+requires only the grid drivers and the first-round proof.
 
 **Choose one box even on grid boundaries.** Orient the true star
 with t₀ nonnegative and maximal in magnitude, and t₁≥t₆. Assign
@@ -243,9 +267,8 @@ route. The direct count above still credits whole closed boxes.
 
 **Follow the owners.** The queue check identifies the unique
 input of every reported output in a part. A reachable input
-passes on only outputs still outside the integer proof. Each
-remaining first-round output has a matching second-round input.
-The checker requires complete second-round coverage and an empty
+passes on only outputs still outside the integer proof. The
+checker requires complete first-round coverage and an empty
 set of active inputs thereafter. A reached output is a candidate
 for the witness, without asserting that it is feasible.
 
@@ -266,13 +289,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 912 | 48 | 128,545,482 | 64,272,544 | 1,306 | 9 |
-| 2 | 9 | 9 | 37,591,457 | 18,795,688 | 90 | 0 |
+| 1 | 865 | 48 | 128,545,435 | 64,272,497 | 1,306 | 0 |
+| 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **166,136,939** visits
-including at most **83,068,232** numerical discards.
+The conditional route still requires at most **128,545,435** visits
+including at most **64,272,497** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

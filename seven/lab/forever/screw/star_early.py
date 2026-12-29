@@ -119,6 +119,9 @@ def main():
     )
     choose = p.add_mutually_exclusive_group()
     choose.add_argument(
+        "--round-one", action="store_true", help="verify the complete first output list"
+    )
+    choose.add_argument(
         "--round-two", action="store_true", help="verify the complete second output list"
     )
     choose.add_argument("--layer", type=int, help="replay a single layer alone")
@@ -142,17 +145,18 @@ def main():
         return
     if args.layer is not None and args.layer not in layers:
         p.error("Unknown layer")
-    if args.round_two:
-        assert all(i >= 20000 for i in remaining)
+    focus = None
+    if args.round_one or args.round_two:
+        _, count, _, offset, _ = DATA[1 if args.round_one else 2]
+        focus = set(range(offset, offset + count))
+        assert not focus.intersection(remaining)
     covered = set()
     with TemporaryDirectory() as tmp:
         exe = compile_checker(tmp)
         for code, groups in sorted(layers.items()):
-            if args.round_two:
+            if focus is not None:
                 groups = {
-                    i: item
-                    for i, item in groups.items()
-                    if any(j < 20000 for j in item[0])
+                    i: item for i, item in groups.items() if focus.intersection(item[0])
                 }
             if groups and (args.layer is None or args.layer == code):
                 print("Layer", code, flush=True)
@@ -170,8 +174,8 @@ def main():
             check=True,
         )
         covered.update(region)
-        if args.round_two:
-            assert set(range(DATA[2][1])) <= covered
+        if focus is not None:
+            assert focus <= covered
         else:
             assert covered == set(boxes) - remaining
     report(covered)

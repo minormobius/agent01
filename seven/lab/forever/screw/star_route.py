@@ -81,7 +81,7 @@ class Route:
             3: set(),
             4: set(),
         }
-        assert not self.open[2], "Round two must have a full integer proof"
+        assert not self.open[1], "Round one must have a full integer proof"
         self.total_v = self.total_d = 0
 
     def begin(self, n, jobs):
@@ -89,7 +89,7 @@ class Route:
         assert len(set(jobs)) == len(jobs)
         if n == 1:
             self.active = grid_subset(jobs)
-        if n > 2:
+        if n > 1:
             assert not self.active
         assert self.active <= set(jobs)
         self.parts = self.visits = self.drops = 0
@@ -149,6 +149,8 @@ def main():
             "star_early.py",
         ]:
             cmd = [sys.executable, "-BS", str(HERE / script)]
+            if script == "star_early.py":
+                cmd.append("--round-one")
             subprocess.run(cmd, check=True)
     else:
         print("Using the plans only. No integer replay requested.")

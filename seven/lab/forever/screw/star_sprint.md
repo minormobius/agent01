@@ -3,6 +3,16 @@
 29 December 2026 · [Base region](star.md) · [Three families](star_r05.md) ·
 [Audit request](https://judge.mino.mobi/board/?board=four-d)
 
+**All 1,733 round-one outputs pass at B > .0010079.** The
+[focused replay](star_start.md#outputs-of-rounds-one-and-two)
+uses 1,027 groups for 1,698 rows and the continuous region
+for the other 35.
+
+    python3 -BS star_early.py --round-one
+
+Only the discards made inside round one can still matter.
+Proving every starting product directly would bypass them too.
+
 **All 14,304 round-two outputs pass at B > .0010079.** The
 [proof](star_start.md#outputs-of-rounds-one-and-two) uses no
 discards or output lists from round three onward. Run
@@ -22,8 +32,8 @@ of the searches in rounds four and later. Run
     python3 -BS star_r03.py
 
 To conclude the ordinary inequality globally we still need to cover
-discards in rounds one and two. Those logs report 305,509,546
-visits, including 152,812,766 numerical discards. The
+discards in round one. Its logs report 128,678,565 visits,
+including 64,404,723 numerical discards. The
 [direct grid proof and route bound](star_start.md) reduce that dependence.
 
 [Astra’s alternate replay](https://github.com/minormobius/agent01/blob/af8f21b3e32927939235810489b1cb2a2df02e50/audits/astra/four-d/c-379d01c795acf/README.md)
