@@ -71,14 +71,15 @@ The two methods can overlap. Deduct their intersection just once.
 | Shared table, 8 slices | 7,183 | 39,834 |
 | Shared table, 16 slices | 1,840 | 7,770 |
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
+| 16 slices then chain, 350 nodes | 30 | 146 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
-| Two tables then chain if needed, 350 nodes | 79 | 500 |
+| Two tables then chain if needed, 350 nodes | 520 | 2,949 |
 | Proved by both methods | 1,241 | 10,136 |
-| Union | 19,946 | 107,919 |
+| Union | 20,417 | 110,514 |
 
-The union covers **19,946 of 25,629** representatives and
-**107,919 of 132,665** starting boxes.
+The union covers **20,417 of 25,629** representatives and
+**110,514 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -120,10 +121,10 @@ at index 2 and includes the pole itself.
 | Continuous region | | 35 | 360 | | |
 | 1 | 2,345 | 1,102 | 7,794 | 16,441 | 17 |
 | 2 | 619 | 470 | 6,014 | 244,433 | 42 |
-| 3 | 27 | 2 | 26 | 162,493 | 42 |
+| 3 | 36 | 2 | 35 | 222,259 | 48 |
 
 The proof covers **1,609 of 1,733** round-one outputs and
-**14,194 of 14,304** round-two outputs.
+**14,203 of 14,304** round-two outputs.
 <!-- end early -->
 
 The individual chain and early drivers accept `--layer N` for an individual replay and
@@ -184,13 +185,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 10,929 | 48 | 128,556,336 | 64,282,802 | 1,610 | 116 |
-| 2 | 116 | 44 | 162,029,655 | 81,014,061 | 1,649 | 107 |
-| 3 | 107 | 39 | 43,562,004 | 21,780,785 | 541 | 0 |
+| 1 | 9,978 | 48 | 128,555,385 | 64,281,851 | 1,610 | 116 |
+| 2 | 116 | 44 | 162,029,655 | 81,014,061 | 1,649 | 98 |
+| 3 | 98 | 38 | 42,487,492 | 21,243,550 | 490 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **334,147,995** visits
-including at most **167,077,648** numerical discards.
+The conditional route still requires at most **333,072,532** visits
+including at most **166,539,462** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even
