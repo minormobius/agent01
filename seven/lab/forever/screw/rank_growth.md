@@ -171,6 +171,11 @@ Thus **uniformly subexponential growth of these local ranks
 would force d = D = 0**. Neither that growth hypothesis nor
 the exclusion of the binary alternative follows here.
 
+[An ordered model with curved triangles](order_model.md) realizes
+both exponential bounds in one fixed quotient. For unit edges
+[the three-layer test](order_loops.md) forces failures of
+regularity at the [full counting exponent](order_count.md).
+
 ## Checks
 
 Run `python3 -BS rank_growth.py` for the rate comparisons,
