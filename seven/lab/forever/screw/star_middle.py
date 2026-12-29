@@ -13,6 +13,24 @@ from star_bounds import verify
 from star_grid import PI, S, arc, atan
 
 
+def direct():
+    # All 28 relabellings, even for boxes that fail longitude immediately.
+    words = set()
+    for q in product(range(-2, 2), repeat=7):
+        w = max(
+            tuple(a[(i + step * j) % 7] for j in range(7))
+            for a in (q, tuple(-v - 1 for v in q))
+            for i in range(7)
+            for step in (-1, 1)
+        )
+        words.add(w)
+    assert len(words) == 650
+    return {
+        i: (4764940, " ".join(str(k * 250000000000) for j in w for k in (j, j + 1)))
+        for i, w in enumerate(sorted(words))
+    }
+
+
 def inventory():
     # No reduction by the earlier numerical workers or their input queue.
     p = (16 * atan(Fraction(1, 5)) - 4 * atan(Fraction(1, 239))) * S
@@ -85,15 +103,27 @@ def replay(jobs, first, rest):
     }
     if joint:
         star_strip.join_proofs(joint, jobs, masks[16], masks[24], masks.get(32))
-    print("All 450 central products passed at B > .0010079.")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--inventory", action="store_true", help="check coverage only")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--inventory", action="store_true", help="check the table inventory only"
+    )
+    group.add_argument(
+        "--tables", action="store_true", help="use the alternate grid proofs"
+    )
     args = p.parse_args()
     if not __debug__:
         raise RuntimeError("Enable assertions")
+    if not args.inventory and not args.tables:
+        verify()
+        jobs = direct()
+        with TemporaryDirectory() as tmp:
+            exe = star_chain.compile_checker(tmp)
+            star_chain.run(exe, jobs, (12000, 56, 15, 500, 5))
+        return
     jobs = inventory()
     first, rest = select(jobs)
     if args.inventory:
@@ -101,6 +131,7 @@ def main():
         return
     verify()
     replay(jobs, first, rest)
+    print("All 450 central products passed at B > .0010079.")
 
 
 if __name__ == "__main__":

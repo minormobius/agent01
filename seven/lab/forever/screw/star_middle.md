@@ -22,7 +22,29 @@ taken at a strict angle between 0 and π/3 from U, and all other
 absolute heights are at most t₀. The possible positions inside
 that range still require proof.
 
-## Covering the cube
+## Direct proof in 650 boxes
+
+Partition each coordinate into four closed quarter intervals.
+Take every word of length seven over −2,−1,0,1, where the digit
+j specifies [j/4,(j+1)/4]. Test all shifts and reversals, both
+before and after replacing every digit j by −1−j. These 28
+[operations](star_start.md#quotient-of-the-initial-grid) preserve
+the hypotheses and the score. Taking the largest word from each
+orbit gives 650 different words.
+
+Check the full 650 products with [the integer chain](star_chain.md)
+using mode 5, 12,000 visits per product, 56 cells, 15 passes
+and switch 500. Every product passes at ΣF > 4.764940.
+Since 2.2360679² < 5, this gives the claimed bound on B.
+
+    python3 -BS star_middle.py
+
+This direct calculation took 61,382 visits. The maximum for
+one product was 4,364 and the maximum depth was 25. The
+calculation needs no worker output, job plans or shared tables.
+The chain handles all geometry tests directly.
+
+## Alternate proof from the initial grid
 
 Use the four closed intervals [j/4,(j+1)/4] for −2≤j≤1 in each
 coordinate. Enumerate all 4⁷=16,384 products. For each of the seven
@@ -40,7 +62,7 @@ applies also at zero and at a shut hinge. The verifier enumerates
 all 28 operations and compares the answer with the general orbit
 routine on every word. There are 450 distinct representatives.
 
-## Testing the 450 representatives
+### Testing the 450 representatives
 
 The input of every payment test is regenerated from the cube.
 The two grid plans select the method by zero-based index after sorting
@@ -70,11 +92,103 @@ Each successful payment test proves ΣF > 4.764940. Since
 The proof uses no archived numerical discards. These products
 already count toward the full grid proof.
 
-## Replay
+## A restriction up to three quarters
 
-From this directory run
+**Suppose B ≤ .0010079 and every |tᵢ| ≤ 3/4.** At least four
+**consecutive** heights have absolute value at most 1/4.
+**Exactly one** has absolute value above 1/2. At least one
+neighbour of that ray has height strictly opposite in sign.
 
-    python3 -BS star_middle.py
+The calculation gives a more precise necessary pattern. After
+the symmetries above,
+
+    1/2 < t₀ ≤ 3/4,    −1/2 ≤ t₆ < 0,
+    |t₃|, |t₄| ≤ 1/4.
+
+Write L=[−1/4,1/4]. There are only three alternatives.
+
+* All five heights t₁ through t₅ are in L.
+* t₁>1/4, t₆<−1/4 and t₂ through t₅ are in L.
+* t₅,t₆<−1/4 and t₁ through t₄ are in L, with t₁≥0.
+
+In all three alternatives the absolute heights away from 0 are
+at most 1/2.
+
+**Initial classification.** Begin with the following larger list
+and eliminate cases by payment proofs.
+
+| Exceptional height | Range | Orbits left at the first check |
+|---|---|---:|
+| None | | 58 |
+| t₁ | (1/4,1/2] | 24 |
+| t₂ | (1/4,1/2] | 11 |
+| t₅ | [−1/2,−1/4) or (1/4,1/2] | 15 |
+| t₁ | (1/2,3/4], with t₆≥−1/4 | 6 |
+
+**Proof.** [Enumerate](star_band.py) the 6⁷=279,936 closed
+products in this larger cube. The lower longitude sums exclude
+15,056 and the upper sums exclude 39,452. The remaining 225,428
+give 8,260 representatives. At the [first checkpoint](https://github.com/minormobius/agent01/blob/6bfc031ef7b392b259b215d7e118644c0bb740b6/seven/lab/forever/screw/star_strip.plan)
+the grid proofs already handled 8,146 of them. The table above
+classifies all 114 then omitted representatives, corresponding to
+3,080 products before the symmetries. No row asserts that a
+compatible star exists.
+
+For the strict inequalities, when a height lies on a nonzero
+quarter boundary, select the interval toward zero. Thus only
+heights of magnitude strictly above 1/2 use the outermost pair
+of intervals. There is at least one by the central result.
+No omitted word uses both the positive and the negative outermost
+interval. Negate if necessary to make the high rays positive.
+Now assign every zero to [0,1/4] and canonicalize again.
+The largest digit remains positive and cannot come from a sign
+flip. In each omitted word the last digit is −2 or −1, so
+t₆ is strictly negative. Inspecting the other digits gives
+the listed alternatives.
+
+**Eliminating the last row.** The six remaining words with two
+high rays had t₀,t₁ in [1/2,3/4], t₂,t₆ in [−1/4,0] and
+t₃,t₄,t₅ in [−1/4,1/4]. Test the six whole products separately,
+without merging across zero. [Layer 5](star_orbits.py) uses
+mode 9 with a budget of 8,500 visits, 56 cells, 15 passes and
+switch 500. All six pass.
+
+| Representative | 6004 | 6017 | 6083 | 6086 | 6098 | 6101 |
+|---|---:|---:|---:|---:|---:|---:|
+| Visits | 95 | 220 | 213 | 436 | 229 | 221 |
+| Maximum depth | 10 | 11 | 11 | 12 | 11 | 11 |
+
+**From five rows to three.** The six proofs above eliminate the
+last row. Another 28 cases passed on the residual products from
+the tables. This eliminates all 11 exceptions at height 2 and
+reduces the counts at 1 and 5 to 16 and 6. The remaining 80
+representatives cover 2,184 products before symmetry. Further
+checks may shrink the three rows.
+
+In the remaining second row the interval at 6 is [−1/2,−1/4].
+In the remaining fourth row both 5 and 6 have that interval,
+and 1 has [0,1/4]. Because the intervals at nonzero cuts were
+chosen toward zero, −1/4 itself belongs to the inner interval.
+These are precisely the three alternatives claimed above,
+and each gives four consecutive members of L. The verifier
+checks both the classification and the consecutive run.
+
+The verifier checks every unassigned word and rebuilds the
+coordinates of every assigned word. To enumerate only, and
+then to include the payment proofs, use
+
+    python3 -BS star_band.py
+    python3 -BS star_band.py --replay
+
+These are counts in the entire six-interval cube before any
+symmetry convention on the input queue. They overlap the
+[full grid](star_start.md).
+
+## Replaying the alternate proof
+
+To use the same table proofs as the initial grid run
+
+    python3 -BS star_middle.py --tables
 
 To check only the longitude enumeration, symmetries and proof
 assignments, run
