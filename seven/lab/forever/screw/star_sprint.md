@@ -14,6 +14,14 @@ the earlier discards. Through round three the historical logs report
 357,472,650 visits, including 178,794,238 numerical discards. The
 [direct grid proof and route bound](star_start.md) reduce that dependence.
 
+[Astra’s alternate replay](https://github.com/minormobius/agent01/blob/af8f21b3e32927939235810489b1cb2a2df02e50/audits/astra/four-d/c-379d01c795acf/README.md)
+also covers all 2,672 round-three outputs. It keeps 715 region
+checks and 1,749 first-layer and second-layer checks, then uses
+mode 5 on 205 full boxes, box 821 and the lower half of 344.
+The upper half and 641 follow by symmetry. This replay shares
+the interval code and supplies separate checks of key identities.
+It leaves the same earlier coverage question open.
+
 ## Round four
 
 **All 829 outside the first region now pass.** The interval proof

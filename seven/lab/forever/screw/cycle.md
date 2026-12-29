@@ -254,7 +254,10 @@ the first. Reverse these signs for plane products −,+.
   and the identity persists too. This rules out approximation
   even when the last numerators are both zero.
 * For BC against RPD and z ≠ 0 the plane products are
-  −[B,R,D], K[e,R,D]. The first two numerators are
+  −[B,R,D], −K[e,R,D]. Indeed P is the origin, so the
+  oriented normal (P−R)×(D−R) equals −R×D. Dotting this
+  with B−R and C−R gives both minus signs, since C=Ke.
+  The first two numerators are
   −K[B,e,R], K[B,e,D]. The third is the negative of the first
   numerator for RD against BCW. Cancel K > 0 in testing the
   three expressions containing it, requiring strict signs.
@@ -372,6 +375,10 @@ Optional symbolic checks require SymPy.
 
     python3 -B eleven_algebra.py
     python3 -B cycle_algebra.py
+
+[Astra’s audit](https://github.com/minormobius/agent01/blob/af8f21b3e32927939235810489b1cb2a2df02e50/audits/astra/four-d/c-61a63c3e00710/README.md)
+identified the missing second minus sign in §2. The displayed formula
+now agrees with both checkers, whose results are unchanged.
 
 The symbolic tests verify identities and incidences. They do not
 certify the mathematical interpretation of the signs. In particular
