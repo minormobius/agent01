@@ -1,6 +1,6 @@
 # The lone pleat as three separate inequalities
 
-28 December 2026, corrected on the 29th. **Status: the first payments failed; the box proof has restarted with second payments (run rows-3).** It replaces the plan of [four_stars.md](four_stars.md). It builds on Codex's flow (`screw/credit.md`) and choice of weights (`screw/scales.md`), both audited by Astra with conditions stated there.
+28 December 2026, corrected on the 29th. **Status: two sets of payments failed; the box proof has restarted with a third (run rows-4).** It replaces the plan of [four_stars.md](four_stars.md). It builds on Codex's flow (`screw/credit.md`) and choice of weights (`screw/scales.md`), both audited by Astra with conditions stated there.
 
 ## Correction, 29 December: the first payments are wrong
 
@@ -75,13 +75,14 @@ Two checksums of the grid list appeared in W and E. The lists hold the same boxe
 - `../corner_row.cpp`: the box prover. `-DRAYS=5` for V.
 - `../corner_row.py`: its driver for the runner.
 - `pay/duel.py`: the box prover as adversary (`corner_row worst`).
-- `pay/rows.json`: the second payments (177 columns an edge, most of them zero). `../sheets/row_V.rule`, `row_W.rule`, `row_E.rule`: the same for the prover.
+- `pay/scan.py`, `pay/shapes.py`: scan for weak shapes and refit, round after round.
+- `pay/rows.json`: the third payments (177 columns an edge, most of them zero). `../sheets/row_V.rule`, `row_W.rule`, `row_E.rule`: the same for the prover.
 
 ## What it would not give
 
 Pleats that lie close to other pleats, the averaging steps on large windows (Astra's condition in [quarter.md](quarter.md)), and exponents above 1/4 are separate. This note is about one flat pleat alone.
 
-**Second payments (29 December, later).** `pay/rows.json` now holds them. They were fitted against two adversaries in turn.
+**Second payments (29 December, later). They fail as well, see below.** They were fitted against two adversaries in turn.
 
 - *The search* (`pay/harden.py`), which now also draws a shut ray between two almost upright rays.
 - *The box prover* (`pay/duel.py`). Wherever its bound on a hard box is low, the corner at its least chain becomes a condition for the next fit. This found what the search could not: two rays of height zero that are almost at rest. Their heights shrink together with their speeds, so the ratio of the two stays free, and both rays collect their best payment at once. The search said +0.29 there, the truth was -0.03.
@@ -96,4 +97,33 @@ What was checked before freezing:
 | soundness on 1,800 real corners (3,600 boxes) | no bound above the value, no corner lost |
 | prover's rule against the formula | never above it, within 1e-8 |
 
-Nothing about the lone pleat is proved by this. Run rows-3 starts the box proof of V, W and E again from the whole grid. The first payments are in the history of this file's folder.
+Nothing about the lone pleat is proved by this.
+
+**Round 1 with the second payments (rows-3), now void.** All 48 parts passed the geometry and soundness tests, and no piece reached the depth limit.
+
+| row | grid boxes proved | core hours |
+|---|---|---|
+| V | 3,042 of 3,044 | 10 |
+| W | 184,989 of 442,968 | 116 |
+| E | 401,989 of 451,552 | 126 |
+
+The deepest pieces showed where these payments fail: at heights like (-1/2, 1/2, -1/2, -1, -1/2, -1, -1/2), with two folds shut and one flat, row E has a bound of -0.43 that no refining moves, and row W -0.18 at (1, 1/2, -0.2, -1/2, 1/2, 1, 1/2). In both a flat ray moves faster and faster beside an upright one. The payments, not the geometry, are at fault: the ordinary rule is positive at both.
+
+**Third payments (29 December, evening).** `pay/rows.json` now holds them. The runners are no longer the ones who find the weak spots. `pay/scan.py` asks the box prover about tiny boxes round hundreds of thousands of legal corners and about all 15,624 legal corners with heights on the quarter grid. Many of the shapes are degenerate on purpose: rays upright, faces upright (so that folds shut), folds flat. What stays low goes to `pay/duel.py`, the search attacks as well, and the payments are fitted again, round after round. On the way the loop broke two more sets, the last one at a fold shut at height -√3/2 between two flat rays on the equator.
+
+| check on the third payments | result |
+|---|---|
+| margin over all corners collected | +0.044, by search only |
+| 12 fresh attacks by the search | least +0.041 |
+| 1,015,624 fresh shapes, each in a box 2·10⁻⁶ wide, rows W and E | the prover closes every one at first sight |
+| the 430 hardest shapes met so far, same boxes | all closed at first sight |
+| 300 of the deepest pieces rows-3 left | 231 closed in two minutes, the rest unfinished, none stuck |
+| soundness on 1,800 real corners (3,600 boxes) | no bound above the value, no corner lost |
+
+A million closed boxes of that size cover almost nothing of the space. They say that no hole of the kinds drawn on purpose was met again, not that there is none.
+
+A slip in the first version of `duel.py`'s tool could hand over a corner other than the worst one. It never touched a bound, only which conditions the fit saw. It is mended.
+
+The grid lists of W and E again came with two checksums each. Both are reproduced here: the same boxes in the same order, one end differs in its last binary digit.
+
+Nothing about the lone pleat is proved yet. Run rows-4 starts V, W and E again from the whole grid. It will take several rounds of some 250 core hours each.
