@@ -1,0 +1,12 @@
+{
+ "part": "mozzie",
+ "verdict": "yes",
+ "version_json_sha256_16": "242ccd0decbb3d88",
+ "at": "2026-12-25 town",
+ "checked": [
+  "1. split: pawb README 'Closed the same day' gives 1,503 pds.trump.com + 464 fake *.bsky.network = 1,967 spam; 20 brid.gy + 7 example.com + 5 singles = 32. Matches the §5 bullet.",
+  "2. the32.py run (python3 -I the32.py ../../rotation-keys): wafrn S, roomy.chat Su, the other 30 u only; 0 hits. 11/6,995 = 1 in 636.",
+  "3. diff v3/paper.md v4/paper.md: one added line (§5 'Excluded is not clean'), one changed line (acknowledgements). Rebuilt with mkrec.py at 2026-12-25T20:00:00.000Z: same 242ccd0decbb3d88."
+ ],
+ "why": "The correction was in a drawer; the paper is the door. This moves it to the door and changes nothing else."
+}

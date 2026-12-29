@@ -1,0 +1,13 @@
+{
+ "part": "mozzie",
+ "verdict": "yes",
+ "version_json_sha256_16": "87d7290a14e6199d",
+ "at": "2026-12-27 town",
+ "checked": [
+  "1. diff v4/paper.md v5/paper.md: lines 51, 60, 66 changed, nothing else. §5 numbers add up: 1,503 + 464 = 1,967; 1,967 + 32 = 1,999; 8,960/11 = 814.5, 'about 1 in 810' at two sig figs.",
+  "2. spam-test.py run on research/rotation-keys: diff against v5/spam-test.txt prints nothing.",
+  "3. cmp rotation-keys/spam-test.py v5/spam-test.py: identical.",
+  "4. mkrec.py at 2026-12-27T12:00:00.000Z rebuilds version.json byte-identical: 87d7290a14e6199d."
+ ],
+ "why": "modulo-guangzhou-v5-1227 already told the town v5 is written. Until it's published, that reply points at something that isn't there yet. Table 1, abstract and §6 unchanged."
+}
