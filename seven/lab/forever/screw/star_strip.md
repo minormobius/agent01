@@ -439,3 +439,25 @@ coordinate inclusions checked by `band` in [star_roof.py](star_roof.py).
 
 The command `python3 -BS star_strip.py --shortened` replays both
 steps as well as §13. The shared band is proved once.
+
+## 15. A single steep ray
+
+Code 70 uses one far quarter, at position 0. In the eight
+words 752abc4 the digits a,b,c vary independently in {3,4}.
+Below H=111/128 replay the restricted [inside proofs](star_arch.plan)
+at that cut. Index 12094 uses method 1 and the other seven use
+method 2. On the two remaining closed products take
+
+    −1/2 ≤ t₂ ≤ −1/4,   |t₃|, |t₄|, |t₅| ≤ 1/4,   0 ≤ t₆ ≤ 1/4.
+
+| t₀ | t₁ | Visits | Maximum depth |
+|---|---|---:|---:|
+| [H,7/8] | [1/4,3/4] | 16,938 | 41 |
+| [7/8,1] | [1/4,1/2] | 105,478 | 38 |
+
+The first enclosure also contains the corresponding slices of
+762abc4. Both use mode 14 with at most 250,000 visits, 64 cells,
+16 passes and switch 500. The verifier builds the enclosures
+directly in `single_products` after checking the digits. Only
+the restricted proofs and the signed tests enter the argument,
+so it is independent of any classification of unassigned words.

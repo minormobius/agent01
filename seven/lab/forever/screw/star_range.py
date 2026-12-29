@@ -154,9 +154,12 @@ def inventory(remaining):
     )
     for i in set(multiple) - passed[30]:
         d = multiple[i]
+        assert d.count(7) in (2, 4)
         if d.count(7) == 2:
-            assert d[:4] in ((7, 5, 7, 4), (7, 6, 7, 4)) and d[6] == 4
-            assert d[1] == 6 or min(d) >= 4
+            assert d[:4] == (7, 6, 7, 4) and d[6] == 4
+            assert d[4] in (3, 4) and d[5] in (3, 4)
+    # With three steep rays M > 15/16, hence cos(theta) < -29/100.
+    assert 217 * 100**2 < (29 * 100 - 48 * 29) ** 2
     pending = set(near) - passed[999]
     print(
         "Near .999", len(passed[999]), "of 20. Unassigned", sorted(pending), flush=True

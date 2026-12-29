@@ -16,16 +16,18 @@ def opposite(digits, quarters):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument(
+    select = p.add_mutually_exclusive_group()
+    select.add_argument(
+        "--quarter", action="store_true", help="require the quarter-height result"
+    )
+    select.add_argument(
         "--half", action="store_true", help="require the stronger half-height result"
     )
     p.add_argument("--replay", action="store_true", help="rerun the payment tests")
-    p.add_argument(
+    select.add_argument(
         "--adjacent", action="store_true", help="check the neighbour theorem"
     )
     args = p.parse_args()
-    if args.adjacent and args.half:
-        p.error("select one sign test")
     if not __debug__:
         raise RuntimeError("Enable assertions")
     verify()
@@ -56,6 +58,7 @@ def main():
         assert len(subset) == {3: 1918, 2: 12375, 1: 20212}[q]
         for d in digits.values():
             assert opposite(d, q) == opposite([7 - x for x in d], q)
+        assert sum(weights[i] for i in subset) == {3: 9448, 2: 67751, 1: 107848}[q]
         remaining = sorted(missing.intersection(subset))
         print(
             f"Both signs at {q}/4. {len(subset)} representatives, "
@@ -63,7 +66,7 @@ def main():
         )
         if 0 < len(remaining) <= 20:
             print("Unassigned indices", remaining)
-        if q == (2 if args.half else 3):
+        if q == (1 if args.quarter else 2 if args.half else 3):
             targets = subset
     if args.adjacent:
         targets = adjacent
@@ -77,8 +80,9 @@ def main():
     }
     shelf = {i for i, k in cut.items() if k == 69}
     star_roof.band(jobs, shelf)
+    star_roof.single_products(jobs, {i for i, k in cut.items() if k == 70})
     methods, outer = star_roof.assignment(
-        jobs, {i: k for i, k in cut.items() if k != 69}
+        jobs, {i: k for i, k in cut.items() if k < 69}
     )
     print(
         "Inside the cut",

@@ -7,7 +7,7 @@ Orient the largest absolute height positively. Call a ray steep
 here if its height reaches 3/4, including equality. For an ordinary
 star with B ≤ .0010079, the [height bound](star_roof.md) puts the
 maximum in (7/8,.9999). The later [twenty marked tests](star_range.md#at-the-high-end)
-improve the upper bound to .999. [Every height exceeds −1/2](star_signs.md)
+improve the upper bound to .999. [Every height exceeds −1/4](star_signs.md)
 and both neighbours of every steep ray are strictly positive.
 
 **The number of steep rays determines their cyclic spacing.**
@@ -24,8 +24,11 @@ The numbers count symmetry representatives at the
 [25,579 checkpoint](https://github.com/minormobius/agent01/tree/f529692529919adea32a3a7af905624306e9138b/seven/lab/forever/screw).
 [Eight more](#one-steep-ray-forces-a-negative-fold) now pass,
 leaving 16 in the first row and 42 overall. The corresponding
-number of starting boxes fell from 158 to 142. These are necessary conditions,
-with no assertion that any of the fifty patterns is feasible.
+number of starting boxes fell from 158 to 142. The [quarter-height
+test](star_signs.md#both-signs-at-one-quarter) then excludes the
+eight words 752abc4 as well. For current counts including other
+exclusions see the [full grid](star_start.md). The fixed list is
+a necessary condition. No feasibility is asserted.
 
 ## Closing two more words
 

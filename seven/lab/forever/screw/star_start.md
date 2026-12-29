@@ -17,9 +17,9 @@ forces **.875 < maxᵢ |tᵢ| < .999** for any counterexample at B ≤ .0010079.
 If two or more heights reach 3/4 in magnitude, the maximum must
 exceed 29/32.
 
-[All 12,375 representatives](star_signs.md#both-signs-at-one-half)
-reaching both signs at half height pass. Orienting the largest
-absolute height positively puts all heights strictly above −1/2.
+[All 20,212 representatives](star_signs.md#both-signs-at-one-quarter)
+reaching both signs at quarter height pass. Orienting the largest
+absolute height positively puts all heights strictly above −1/4.
 The [second largest absolute height](star_roof.md#the-second-largest-absolute-height)
 must exceed 1/4.
 
@@ -35,7 +35,10 @@ leave 42 patterns and force a negative fold at any sole steep ray.
 The complementary [obtuse fold bound](star_range.md) applies to
 every pattern with more than one steep ray. The full proof on
 7675754 (index 22196) in layer 6 takes 28,640 visits at depth
-39 and leaves 41 patterns.
+39 and leaves 41 patterns. Closing 752abc4 removes eight more.
+The remaining 33 comprise eight singles, sixteen doubles, seven
+triples and two quadruples. The [height test](star_range.md#three-steep-rays-force-m-above-1516)
+also forces the maximum above 15/16 in every triple.
 
 ## Quotient of the initial grid
 
@@ -114,7 +117,7 @@ The two methods can overlap. Deduct their intersection just once.
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
 | Two tables then weighted chain if needed, 350 nodes | 521 | 2,399 |
 | Two tables then 512-cell chain if needed, 3,600 nodes | 100 | 623 |
-| Two tables then 512-cell chain if needed, 45,000 nodes | 6 | 35 |
+| Two tables then 512-cell chain if needed, 45,000 nodes | 9 | 44 |
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
 | Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
@@ -133,11 +136,12 @@ The two methods can overlap. Deduct their intersection just once.
 | Opposite sign cut and weighted table then chain, 500 nodes | 25 | 44 |
 | 111/128 cut with outer branches | 114 | 318 |
 | Shared band above 27/32 | 24 | 37 |
-| Proved by both methods | 1,290 | 10,253 |
-| Union | 25,588 | 132,530 |
+| One steep ray, shared bands | 8 | 16 |
+| Proved by both methods | 1,293 | 10,262 |
+| Union | 25,596 | 132,546 |
 
-The union covers **25,588 of 25,629** representatives and
-**132,530 of 132,665** starting boxes.
+The union covers **25,596 of 25,629** representatives and
+**132,546 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -319,13 +323,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 84 | 41 | 113,355,945 | 56,677,653 | 723 | 0 |
+| 1 | 76 | 39 | 104,973,103 | 52,486,228 | 723 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **113,355,945** visits
-including at most **56,677,653** numerical discards.
+The conditional route still requires at most **104,973,103** visits
+including at most **52,486,228** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

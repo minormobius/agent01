@@ -1,21 +1,21 @@
-# The two signs cannot both reach one half
+# The two signs cannot both reach one quarter
 
 29 December 2026 · [Ordinary payment](star.md#1-exact-rule-and-domain) ·
 [Grid](star_start.md) · [Verifier](star_signs.py) ·
 [Height cuts](star_roof.py)
 
-**Claim.** An ordinary seven-star with max tᵢ ≥ 1/2 and min tᵢ ≤ −1/2
+**Claim.** An ordinary seven-star with max tᵢ ≥ 1/4 and min tᵢ ≤ −1/4
 satisfies B > .0010079. The two large heights may have any cyclic
 separation. This computer-assisted result is independent of the
 historical floating-point exclusions.
 
 Consequently, in any counterexample we may choose the sign for which
 the largest absolute height is positive. Using the [lower cut](star_roof.md)
-and the [upper cut](star_apex.md#moving-off-a-pole) gives
+and the [upper cut](star_range.md#at-the-high-end) gives
 
-    .875 < t₀ < .9999,     −.5 < tᵢ ≤ t₀   at every position.
+    .875 < t₀ < .999,     −.25 < tᵢ ≤ t₀   at every position.
 
-In particular every ray of absolute height at least 1/2 is on the
+In particular every ray of absolute height at least 1/4 is on the
 same side of the plane perpendicular to U.
 
 ## First test at three quarters
@@ -143,9 +143,30 @@ bound. The choices are recorded as `19816 0 3 1` in the
 Of the 12,375 representatives, 6,073 have whole-box proofs.
 Of the rest, 6,292 use shared tables and ten use the cut at H.
 The latter ten comprise the eight above and indices 23931 and
-19816. This proves the stated claim including equality at either
-half-height threshold. The first command checks the assignment.
+19816. This proves the half-height claim including equality at
+either threshold. The first command checks the assignment.
 The second reruns the payment tests for this whole sign class.
 
     python3 -BS star_signs.py --half
     python3 -BS star_signs.py --half --replay
+
+## Both signs at one quarter
+
+Choose digit 2 at −1/4 and digit 5 at 1/4. For both signs to
+reach the threshold, the least digit must be at most 2 and the
+greatest at least 5. This property survives the two dihedral
+operations and digit complementation. The initial grid retains
+107,848 such boxes in **20,212** symmetry classes. All pass.
+
+The last eight are 752abc4 with a,b,c in {3,4}. Their inner
+proofs are taken from the restricted cube at H=111/128. Two
+closed [shared products](star_strip.md#15-a-single-steep-ray)
+suffice for everything above H. The second of the two includes
+t₀=1 and costs 105,478 visits. No other sign restriction is
+imposed inside either product.
+
+The commands regenerate the initial grid and check completeness
+for this sign test, then replay the payment tests if requested.
+
+    python3 -BS star_signs.py --quarter
+    python3 -BS star_signs.py --quarter --replay

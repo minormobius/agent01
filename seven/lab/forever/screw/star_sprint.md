@@ -8,8 +8,10 @@ approaching full coverage. Independently of the numerical
 discards, any counterexample has a largest absolute height
 strictly between 7/8 and .999. With more than one height of
 magnitude at least 3/4 the [lower endpoint](star_range.md) rises
-to 29/32. The remaining classes still prevent a global ordinary
-inequality.
+to 29/32, or 15/16 with exactly three such heights. With the sign
+chosen to make the maximum positive, [every height exceeds
+−1/4](star_signs.md#both-signs-at-one-quarter). The remaining
+classes still prevent a global ordinary inequality.
 
 **All 1,733 round-one outputs pass at B > .0010079.** The
 [focused replay](star_start.md#outputs-of-rounds-one-and-two)

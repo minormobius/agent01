@@ -100,16 +100,21 @@ The fifth additional test passes in **72,590 visits**, depth
 the plan this covers all 26 multiple-steep words. There is no
 assumption on the one-steep case in this argument.
 
-## Two steep rays up to 15/16
+## Three steep rays force M above 15/16
 
-For **M ≤ 15/16**, two steep rays at 0 and 2 still require
-0 < t₃,t₆ < 1/4. Indeed both outside neighbours have digit 4
-in all the remaining double patterns. Each could take digit 5
-at 1/4. Moreover if the common neighbour has height at most
-1/2 then **all seven heights are strictly positive**. Choose
-digit 5 there and digit 3 at any zero. Every double pattern
-still on the list with digit 5 at the common neighbour has
-minimum digit at least 4.
+All eight words with three steep rays pass on [29/32,15/16]
+as well. Thus **M > 15/16** in that case. Using this instead of
+29/32 in the projection argument gives
+
+    u·v > (45−√217)/64,     cos θ < (√217−29)/48 < −.29.
+
+For M ≤ 15/16 the only possibilities among multiple-steep
+words are the two four-steep words and a subset of the same
+three double words as in the first band. In particular a
+double at 0 and 2 again needs **1/2 < t₁ < 3/4** and both
+outside neighbours strictly below 1/4. To see strictness
+choose digit 5 at either boundary 1/2 or 1/4. These digit
+choices do not change which heights reach 3/4.
 
 ## At the high end
 
@@ -148,7 +153,7 @@ other new bound or any of the unfinished direct grid proofs.
 
 <!-- figures -->
 Using the plan alone, the proof covers **23 of 26** words
-through 29/32 and **18 of 26** through 15/16. At .999
+through 29/32 and **21 of 26** through 15/16. At .999
 it covers **20 of 20** marked products. The fixed list may
 include words since excluded in full. These partial bounds
 must not be added to the count of full starting products.
@@ -157,14 +162,14 @@ must not be added to the count of full starting products.
 |---:|---:|---:|---:|---:|
 | 29 | 1 | 41 | 3,273 | 22 |
 | 29 | 2 | 17 | 60,436 | 24 |
-| 30 | 1 | 38 | 6,187 | 22 |
-| 30 | 2 | 4 | 14,908 | 29 |
+| 30 | 1 | 40 | 7,529 | 22 |
+| 30 | 2 | 10 | 58,585 | 29 |
 | 999 | 1 | 3 | 2,892 | 25 |
 | 999 | 2 | 16 | 237,157 | 55 |
 | 999 | 4 | 1 | 36,866 | 54 |
 
-The plan takes 120 tests and 361,719 visits. Including the 5
-additional tests gives 125 tests and 453,560 visits.
+The plan takes 128 tests and 406,738 visits. Including the 5
+additional tests gives 133 tests and 498,579 visits.
 <!-- end figures -->
 
 The [plan](star_range.plan) gives the level, the index in

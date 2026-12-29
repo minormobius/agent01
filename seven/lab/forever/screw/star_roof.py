@@ -284,14 +284,47 @@ def band(jobs, selected):
     return inner, {1: (4764940, " ".join(map(str, bounds)))}
 
 
+def single_products(jobs, selected):
+    """The words 752abc4 and 753abc4, a,b,c in {3,4}."""
+    low, high, batch = {}, {}, {}
+    w = Q // 4
+    u = 7 * Q // 8
+    tail = [-w, w] * 3 + [0, w]
+    for i in selected:
+        d = star_strip.word(jobs[i])
+        assert d[:2] == (7, 5) and d[2] in (2, 3) and d[6] == 4
+        assert all(x in (3, 4) for x in d[3:6])
+        if d[2] == 2:
+            high[i] = 1 if i == 12094 else 2
+            batch[1] = [ARCH, u, w, 3 * w, -2 * w, -w] + tail
+        else:
+            low[i] = 1
+            batch[2] = [MAXIMUM, ARCH, w, 2 * w, -w, 0] + tail
+            batch[3] = [ARCH, u, w, 2 * w, -w, 0] + tail
+        batch[2 + d[2]] = [u, Q, w, 2 * w, (d[2] - 4) * w, (d[2] - 3) * w] + tail
+    return low, high, {k: (4764940, " ".join(map(str, v))) for k, v in batch.items()}
+
+
 def shortened(jobs, assigned):
+    added = {i for i, k in assigned.items() if k == 70}
+    if added:
+        low, high, batch = single_products(jobs, added)
+        if low:
+            replay(jobs, low, MAXIMUM)
+        if high:
+            replay(jobs, high, ARCH)
+        with TemporaryDirectory() as folder:
+            star_chain.run(
+                star_chain.compile_checker(folder), batch, (250000, 64, 16, 500, 14)
+            )
+
     selected = {i for i, k in assigned.items() if k == 69}
     if selected:
         inside, shared = band(jobs, selected)
         replay(jobs, inside)
         with TemporaryDirectory() as folder:
             star_chain.run(star_chain.compile_checker(folder), shared, BAND)
-    rest = {i: k for i, k in assigned.items() if k != 69}
+    rest = {i: k for i, k in assigned.items() if k < 69}
     methods, groups = assignment(jobs, rest)
     if methods:
         replay(jobs, methods, ARCH)
@@ -301,7 +334,7 @@ def shortened(jobs, assigned):
             for code, batch in groups.items():
                 if batch:
                     star_chain.run(exe, batch, OUTER[code])
-    print("Verified", len(assigned), "full products at the 111/128 cut.")
+    print("Verified", len(assigned), "full products by height cuts.")
 
 
 def second():
