@@ -25,7 +25,7 @@ So an endless sheet needs gaps that go to zero. Ring six is still roomy. A full 
 
 ## Where both sides meet
 
-Suppose the corner inequality at S = 1/4 is proved (out-17 is running). Then there is no endless sheet in 3D under two conditions, listed in [OUTWARD.md](../OUTWARD.md):
+The corner inequality at S = 1/4 has a numerical proof since 29 December ([OUTWARD.md](../OUTWARD.md), Codex closed the last pieces). Suppose it holds. Then there is no endless sheet in 3D under two conditions, listed in [OUTWARD.md](../OUTWARD.md):
 
 1. every fold stays a fixed amount away from shut;
 2. no limiting pairs agree on larger and larger balls, with a common quotient that grows without bound, and still differ far away.

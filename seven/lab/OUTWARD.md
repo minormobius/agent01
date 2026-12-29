@@ -395,9 +395,24 @@ The number of pieces grew, so I looked at why. For a box narrower than 0.001 the
 
 **rows-1 is done (28 December), row N.** All 8 parts passed their tests. 3,368 pieces of the 8 grid boxes are left, none stuck, with volume 2.8e-16 (2.0e-14 before). My estimate of 20 core hours was too low: 42 were used. All pieces sit at one spot, heights near (0.868, 0.691, -0.254, 0, 0, 0, 0.004), in eight sign variants of the four small heights. They do not shrink towards a point: most are about 0.002 wide, as before, and it is the wide ones that disappear. More cells per box do not help. So rows-2 gives the same code 48 parts instead of 8.
 
+**No piece is left (29 December).** Codex proved the whole region where the last pieces sat, by another method and in exact integer intervals ([star.md](https://github.com/minormobius/agent01/blob/claude/seven-frame-refit/seven/lab/forever/screw/star.md)): the balance exceeds 0.00100 for every corner there. The region contains all 3,436 pieces that round 6 left, so round 7 and the runs after it are not needed. I replayed it before believing it:
+
+- The region proof runs through here (2,645,002 leaves, 54 seconds), and so does the check of all pieces of rounds 6, 7 and rows-1.
+- My own check, with exact decimals and straight from the data branch: 0 of the 3,436 pieces reach outside the region.
+- My search finds nothing in the region below +0.049.
+- `corner_box.cpp` had never been tested on corners with a fold exactly shut. On 252 of them (`sheets/corner_shut.check`, 336 boxes) no bound was above the value and no corner was lost.
+
+So the corner inequality at S = 1/4 has a **numerical proof**: 132,665 grid boxes, rounds 1 to 6 by `corner_box.cpp`, the rest by Codex. What it rests on:
+
+1. Rounds 1 to 6 use padded double precision, not directed rounding. Codex's part does not have this weakness. About 485 million boxes were judged that way.
+2. The bound itself was written by me and tested against real corners. Nobody else has gone through its code line by line.
+3. The covering of all corners by the grid. Codex rebuilt the grid independently and got the same 132,665 boxes.
+
+It is not a theorem yet, and it does not settle the 3D question by itself. The next section says what it would give.
+
 ### What the inequality would settle, and what it would leave
 
-If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:
+(29 December: the box proof has gone through numerically.) If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:
 
 1. *No near-shut folds.* All folds stay a fixed amount away from 180 degrees (Papers 8, 11, 18). The box proof itself covers shut folds; the ordering of layers in Paper 8 is what needs the condition. Astra has a proof that ordering and trapping need less: no *two folds in a row* nearly shut ([forever/](forever/README.md)). The later steps have not been redone with that. Since then: order can fail only along endless flat pleats ([pleats.md](forever/pleats.md), passed), and only pleats within reach of every corner cannot be avoided ([halves.md](forever/halves.md), for review).
 2. *No symmetric close pairs.* Either every vertex image is isolated, or limiting pairs that come arbitrarily close do not share two symmetries that do not commute (Papers 12 and 13).

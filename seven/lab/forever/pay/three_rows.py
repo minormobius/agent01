@@ -116,7 +116,8 @@ def attack(kind,P,c,Ds,r,secs):   # P: walkers with a column for D. Differential
     J=5 if kind=='V' else 7
     while time.time()-t0<secs:
         q=np.where(r.random(n)<.04)[0]; Q=P[q]; Q[:,:-1]=turn(P[q,:-1],J,r.integers(0,J,len(q))); w=f(Q); q_=np.abs(w-y[q])<1e-5*(1+np.abs(y[q])); P[q[q_]]=Q[q_]; y[q[q_]]=w[q_]
-        Z=np.repeat(P,m,0); N=len(Z); D=r.normal(size=(N,d))*sc*np.exp(r.uniform(-14,.2,(N,1)))*(r.random((N,d))<r.choice([.1,.3,1],(N,1))); i,j=r.integers(n,size=(2,N)); u=(r.random(N)<.35)&(P[i,14]==P[j,14]); D[u]=(P[i,:-1]-P[j,:-1])[u]*r.choice([.05,.3,.8],(u.sum(),1)); D[:,13:]=0; Z[:,:-1]+=D; q=r.random(N)<.02; Z[q,13]*=-1; q=r.random(N)<.05; Z[q,-1]=r.choice(Ds,q.sum()); w=f(Z).reshape(n,m); i=w.argmin(1); wj=w[a,i]; b=wj<y; P[b]=Z.reshape(n,m,-1)[a,i][b]; y[b]=wj[b]
+        Z=np.repeat(P,m,0); N=len(Z); D=r.normal(size=(N,d))*sc*np.exp(r.uniform(-14,.2,(N,1))); D[:,3]*=1+np.abs(Z[:,3])   # the slide can be in the thousands
+        D=D*(r.random((N,d))<r.choice([.1,.3,1],(N,1))); i,j=r.integers(n,size=(2,N)); u=(r.random(N)<.35)&(P[i,14]==P[j,14]); D[u]=(P[i,:-1]-P[j,:-1])[u]*r.choice([.05,.3,.8],(u.sum(),1)); D[:,13:]=0; Z[:,:-1]+=D; q=r.random(N)<.02; Z[q,13]*=-1; q=r.random(N)<.05; Z[q,-1]=r.choice(Ds,q.sum()); w=f(Z).reshape(n,m); i=w.argmin(1); wj=w[a,i]; b=wj<y; P[b]=Z.reshape(n,m,-1)[a,i][b]; y[b]=wj[b]
     return P,y
 def val(kind,Z,c):
     o=np.full(len(Z),1e3)

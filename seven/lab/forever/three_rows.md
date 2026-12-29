@@ -79,3 +79,5 @@ Two checksums of the grid list appeared in W and E. The lists hold the same boxe
 ## What it would not give
 
 Pleats that lie close to other pleats, the averaging steps on large windows (Astra's condition in [quarter.md](quarter.md)), and exponents above 1/4 are separate. This note is about one flat pleat alone.
+
+**Where the refit stands (29 December, later).** `pay/rows_candidate.json` is the newest fit. It is a candidate only: found by search, not proved, and still in training. The best margin any payments of this kind can have, over all corners collected so far, is about +0.096. The prover again found what the search had missed. The hard family is a shut ray between two rays that lie on each other and are almost upright. On an earlier fit row E went to -0.18 there in one of the seven roles. `pay/harden.py` now draws that family in every round. The payments are not frozen, and no runner time goes to V, W and E, until the prover closes this family.
