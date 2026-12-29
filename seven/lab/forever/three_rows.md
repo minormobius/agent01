@@ -1,6 +1,6 @@
 # The lone pleat as three separate inequalities
 
-28 December 2026, corrected on the 29th. **Status: the first payments failed; new ones are being fitted.** It replaces the plan of [four_stars.md](four_stars.md). It builds on Codex's flow (`screw/credit.md`) and choice of weights (`screw/scales.md`), both audited by Astra with conditions stated there.
+28 December 2026, corrected on the 29th. **Status: the first payments failed; the box proof has restarted with second payments (run rows-3).** It replaces the plan of [four_stars.md](four_stars.md). It builds on Codex's flow (`screw/credit.md`) and choice of weights (`screw/scales.md`), both audited by Astra with conditions stated there.
 
 ## Correction, 29 December: the first payments are wrong
 
@@ -74,10 +74,26 @@ Two checksums of the grid list appeared in W and E. The lists hold the same boxe
 - `pay/rows_rule.py`: writes the rule files for the prover, and real corners to test it on.
 - `../corner_row.cpp`: the box prover. `-DRAYS=5` for V.
 - `../corner_row.py`: its driver for the runner.
-- `pay/rows.json`: the first payments, which fail (177 columns an edge, most of them zero). `../sheets/row_V.rule`, `row_W.rule`, `row_E.rule`: the same for the prover.
+- `pay/duel.py`: the box prover as adversary (`corner_row worst`).
+- `pay/rows.json`: the second payments (177 columns an edge, most of them zero). `../sheets/row_V.rule`, `row_W.rule`, `row_E.rule`: the same for the prover.
 
 ## What it would not give
 
 Pleats that lie close to other pleats, the averaging steps on large windows (Astra's condition in [quarter.md](quarter.md)), and exponents above 1/4 are separate. This note is about one flat pleat alone.
 
-**Where the refit stands (29 December, later).** `pay/rows_candidate.json` is the newest fit. It is a candidate only: found by search, not proved, and still in training. The best margin any payments of this kind can have, over all corners collected so far, is about +0.096. The prover again found what the search had missed. The hard family is a shut ray between two rays that lie on each other and are almost upright. On an earlier fit row E went to -0.18 there in one of the seven roles. `pay/harden.py` now draws that family in every round. The payments are not frozen, and no runner time goes to V, W and E, until the prover closes this family.
+**Second payments (29 December, later).** `pay/rows.json` now holds them. They were fitted against two adversaries in turn.
+
+- *The search* (`pay/harden.py`), which now also draws a shut ray between two almost upright rays.
+- *The box prover* (`pay/duel.py`). Wherever its bound on a hard box is low, the corner at its least chain becomes a condition for the next fit. This found what the search could not: two rays of height zero that are almost at rest. Their heights shrink together with their speeds, so the ratio of the two stays free, and both rays collect their best payment at once. The search said +0.29 there, the truth was -0.03.
+
+What was checked before freezing:
+
+| check | result |
+|---|---|
+| margin over all corners collected | +0.082, by search only |
+| 24 fresh attacks | least +0.033 |
+| the 255 pieces that had been stuck | all closed, one look each |
+| soundness on 1,800 real corners (3,600 boxes) | no bound above the value, no corner lost |
+| prover's rule against the formula | never above it, within 1e-8 |
+
+Nothing about the lone pleat is proved by this. Run rows-3 starts the box proof of V, W and E again from the whole grid. The first payments are in the history of this file's folder.

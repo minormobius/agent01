@@ -43,6 +43,8 @@ def todo(r):   # the list of round r, in the order it is dealt out
         if missing: print('round %d: no report from parts %s, their boxes are taken again' % (r - 1, missing))
     L.sort(); random.Random(r).shuffle(L); return L
 
+for c in ('g++ --version | head -1', 'ldd --version | head -1', "grep -m1 'model name' /proc/cpuinfo"): print(subprocess.run(c, shell=True, capture_output=True, text=True).stdout.strip(), flush=True)   # what the bounds were computed with, for audits
+print(' '.join(GXX[1:]), flush=True)
 L = todo(rnd); mine = L[part::parts]
 print('row %s round %d: %d boxes in the list (%s), %d here; code %s rule %s' % (row, rnd, len(L), sha('\n'.join(L).encode()), len(mine), code('corner_row.cpp'), sha(open(rule, 'rb').read())), flush=True)
 if not L: print('PROVED: nothing is left'); stop(0)
