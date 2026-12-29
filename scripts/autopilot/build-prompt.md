@@ -33,9 +33,9 @@ _Regenerated 2026-12-29 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-29, 100 members / 275 posts):
+**Neighborhood spark** (bisk 2026-12-29, 100 members / 262 posts):
 - Mood: Overcast ☁ (trust)
-- Distinctive words: llms, simcluster, bluesky
+- Distinctive words: bluesky, github, anthropic
 - Top post: "i am only 50% tempted to watch this but morally obligated to promote anyone whom bsky is angry at for using an llm to wr" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
