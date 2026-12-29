@@ -52,10 +52,10 @@ tests inside these boxes.
 | Layer | Representatives | Original boxes | Successful visits | Max depth |
 |---|---:|---:|---:|---:|
 | 1 | 5,632 | 32,250 | 3,684 | 0 |
-| 2 | 1,019 | 7,945 | 8,127 | 14 |
+| 2 | 2,230 | 13,671 | 17,561 | 14 |
 
-The direct proof covers **6,651 of 25,629** representatives and
-**40,195 of 132,665** starting boxes.
+The direct proof covers **7,862 of 25,629** representatives and
+**45,921 of 132,665** starting boxes.
 <!-- end roots -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -96,10 +96,10 @@ at index 2 and includes the pole itself.
 |---|---:|---:|---:|---:|---:|
 | Continuous region | | 35 | 360 | | |
 | 1 | 2,345 | 1,102 | 7,794 | 16,441 | 17 |
-| 2 | 121 | 223 | 5,763 | 45,070 | 42 |
+| 2 | 353 | 223 | 5,995 | 134,037 | 42 |
 
 The proof covers **1,360 of 1,733** round-one outputs and
-**13,917 of 14,304** round-two outputs.
+**14,149 of 14,304** round-two outputs.
 <!-- end early -->
 
 Both drivers accept `--layer N` for an individual replay and
@@ -157,13 +157,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 37,097 | 48 | 128,582,504 | 64,308,970 | 1,610 | 352 |
-| 2 | 352 | 48 | 176,808,158 | 88,402,864 | 2,782 | 372 |
-| 3 | 372 | 48 | 51,958,086 | 25,978,453 | 1,552 | 71 |
-| 4 | 71 | 40 | 64,130,732 | 32,065,315 | 173 | 0 |
+| 1 | 34,646 | 48 | 128,580,053 | 64,306,519 | 1,610 | 352 |
+| 2 | 352 | 48 | 176,808,158 | 88,402,864 | 2,782 | 151 |
+| 3 | 151 | 46 | 49,889,208 | 24,944,353 | 653 | 23 |
+| 4 | 23 | 18 | 29,531,762 | 14,765,876 | 33 | 0 |
 
-The conditional route still requires at most **421,479,480** visits
-including at most **210,755,602** numerical discards.
+The conditional route still requires at most **384,809,181** visits
+including at most **192,419,612** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

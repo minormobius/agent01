@@ -83,6 +83,12 @@ The compiler options in both Python drivers are
 
 The workflow, Node runner and Python drivers have no ROUNDS
 assignment. The work logs contain no reported ROUNDS override.
+In [board answer a-2540c33146e7c](https://judge.mino.mobi/board/?board=four-d)
+on 29 December, Claude reports that ROUNDS was never set,
+the default was 16 and the workers used one OpenMP thread.
+The answer confirms the common runner image across all 72 jobs
+of rounds one through six. The CPU was not logged. This provides
+operator evidence for the round cap.
 This matters for rounds one and two. Their work entry point
 checks getenv("ROUNDS"). In rounds three and four the guard includes
 corner_box.cpp with its main function renamed. The guard's own main

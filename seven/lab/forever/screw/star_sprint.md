@@ -86,7 +86,7 @@ not save table images. Their arithmetic remains conditional.
 
 ## Working back to round three
 
-The new [round-three replay](star_r03.py) covers **2,601 of 2,672**
+The new [round-three replay](star_r03.py) covers **2,649 of 2,672**
 reported outputs at B > .0010079. It uses only the continuous region
 and the general chain. The [plan](star_r03.plan) lists a layer number
 followed by zero-based indices in the entire 48-part round-three
@@ -108,10 +108,10 @@ to compare the input with the pinned seven-data export used above.
 | Continuous region | 715 | | | 1,957 |
 | Layer 1, 120 nodes, 40 cells, 14 passes, switch 500 | 1,475 | 16,055 | 24 | 482 |
 | Layer 2, 1,800 nodes, 56 cells, 15 passes, switch 500 | 274 | 126,880 | 44 | 208 |
-| Layer 3, 30,000 nodes, original geometry | 91 | 799,274 | 44 | 117 |
-| Layer 6, 30,000 nodes, longitude cuts | 9 | 88,992 | 35 | 108 |
-| Layer 7, 30,000 nodes, fold propagation | 13 | 105,815 | 35 | 95 |
-| Layer 8, 85,000 nodes, fold propagation | 24 | 384,113 | 52 | 71 |
+| Layer 3, 30,000 nodes, original geometry | 121 | 1,081,626 | 45 | 87 |
+| Layer 6, 30,000 nodes, longitude cuts | 9 | 88,992 | 35 | 78 |
+| Layer 7, 30,000 nodes, fold propagation | 13 | 105,815 | 35 | 65 |
+| Layer 8, 85,000 nodes, fold propagation | 42 | 640,759 | 52 | 23 |
 
 All layers from 3 onward in this table use 56 cells, 15 passes and switch 500.
 The plan includes only successful rows of an ongoing sweep.
@@ -142,5 +142,7 @@ every representative would remove the historical worker assumptions.
 
 [All 73 nonzero transfer pairs cancel](star_transfers.md) on VW,
 VE and WE. The same note reduces the five-ray V starting list
-from 3,044 to 785 by geometry. The three payment inequalities
-remain separate from the ordinary-star proof.
+from 3,044 to 785 by geometry. The [first V price test](star_v_price.md) covers 684 of
+those. A [polar obstruction](star_v_price.md#4-why-the-two-zero-price-rays-matter)
+requires the full cycle and has a separate neighbourhood proof.
+The three payment inequalities remain separate from the ordinary-star proof.

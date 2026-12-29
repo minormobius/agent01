@@ -12,7 +12,7 @@ I sine(I a, I c) {
     return -y;
   return hull(y, -y);
 }
-int reason(const Five &t) {
+int reason(const Five &t, Five *folds = nullptr, Five *phi = nullptr) {
   if (t[1].hi < t[3].lo)
     return 1;
   Five p, j, f;
@@ -53,6 +53,10 @@ int reason(const Five &t) {
     if (z.hi < 0)
       return 6;
   }
+  if (folds)
+    *folds = f;
+  if (phi)
+    *phi = p;
   return 0;
 }
 bool presolve(Five &t) {
@@ -111,6 +115,7 @@ bool empty(Five t, int depth) {
   return empty(low, depth - 1) && empty(t, depth - 1);
 }
 } // namespace vcheck
+#ifndef SEVEN_V_LIBRARY
 int main() {
   for (int n = 0; n < 32768; n++) {
     vcheck::Five t;
@@ -127,3 +132,4 @@ int main() {
     printf("%d %d\n", why, vcheck::nodes);
   }
 }
+#endif

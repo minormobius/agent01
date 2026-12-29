@@ -478,18 +478,20 @@ namespace exact {
 // Reverse the two inclination formulas along an edge. The single
 // angle T at a controls both b and the common face area J. When a
 // is polar those two constraints reduce to b=a/2 and J=0.
-bool linkPass(Shape &t, Shape &p, Shape &f) {
-  Shape j;
-  for (int i = 0; i < 7; i++) {
-    I a = t[i], b = t[(i + 1) % 7];
+template <size_t Rays>
+bool linkPass(array<I, Rays> &t, array<I, Rays> &p, array<I, Rays> &f) {
+  constexpr int m = int(Rays);
+  array<I, Rays> j;
+  for (int i = 0; i < m; i++) {
+    I a = t[i], b = t[(i + 1) % m];
     I q = cs(p[i]);
     I z = meet(exactDisc(a, b), (one - sq(a)) * (one - sq(b)) * (one - sq(q)));
     if (z.hi < 0 || width(z) < 0)
       return false;
     j[i] = root(z);
   }
-  for (int i = 0; i < 7; i++) {
-    int l = (i + 6) % 7, r = (i + 1) % 7;
+  for (int i = 0; i < m; i++) {
+    int l = (i + m - 1) % m, r = (i + 1) % m;
     I a = t[i];
     bool neg = a.hi < 0;
     I radius = H * root(pos(one - sq(a)));
@@ -535,8 +537,8 @@ bool linkPass(Shape &t, Shape &p, Shape &f) {
     }
   }
   I rest = pi + pi;
-  for (int i = 0; i < 7; i++) {
-    I a = t[i], b = t[(i + 1) % 7];
+  for (int i = 0; i < m; i++) {
+    I a = t[i], b = t[(i + 1) % m];
     p[i] = meet(p[i], phiBox(j[i], half - a * b));
     if (width(p[i]) < 0)
       return false;

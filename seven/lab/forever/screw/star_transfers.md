@@ -6,7 +6,7 @@ at [3b2dd80d](https://github.com/minormobius/agent01/tree/3b2dd80d22cbcbb9996fed
 **Result.** The transfers cancel as identities on the three edge
 types. The V grid has a complete cover under the stated five-ray
 angle constraints. Integer geometry alone reduces its 3,044 boxes
-to **785**. This leaves the payment inequalities on those boxes and
+to **785**. The [payment test](star_v_price.md) passes 684 of these, leaving 101 and
 the W and E rows to prove. The reduction of a physical pleat to
 these angle constraints is a separate hypothesis.
 
