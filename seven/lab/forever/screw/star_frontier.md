@@ -14,8 +14,8 @@ finite neighbour velocities as in [the rule](star.md#1-exact-rule-and-domain),
 This includes stationary neighbours, polar rays and the allowed
 closed hinges. For the second inequality use 2.2360679² < 5.
 The minimum defining F makes the conclusion uniform in the
-individual edge weights from min(1,g)^(1/4) through 1. Infinite
-speed ratios are a [separate question](rank.md#5-restricting-the-loss-at-exponent-zero).
+individual edge weights from min(1,g)^(1/4) through 1. For infinite
+speed ratios see the [separate limit argument](rank_limits.md).
 
 ## Proof and scope
 
@@ -86,7 +86,8 @@ The search build added diagnostic output. The focused replay checks
 the products against the plan and repeats the visit and depth counts
 without that instrumentation. The [independent audit at the earlier checkpoint](https://github.com/minormobius/agent01/blob/622b5910a324bb8225f2b3b744820e0016545c77/audits/astra/four-d/c-379d01c795acf/followup/README.md)
 checked assignments and the four earlier upper passes. It predates
-these five successes.
+these five successes. All five now also pass on a second run
+without diagnostics, with identical node and depth counts.
 
 ## Reproduction
 

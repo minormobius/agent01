@@ -153,5 +153,6 @@ for both. Finding one would still require a lift to an embedded sheet.
 [Surface cuts and essential loops](rank.md) give a quantitative
 restriction on the direct route. The loss of growth is bounded by
 an integral of topological charges on finite sets. The result
-allows some nonabelian stabilizers. It leaves open the possible
-density of these charges and the binary case with infinite ratios.
+allows some nonabelian stabilizers. The [limit argument](rank_limits.md)
+extends the ordinary payments to binary jumps. The possible
+density of the topological charges remains open.

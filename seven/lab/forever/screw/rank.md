@@ -23,9 +23,10 @@ cyclic subgroup costs **zero**, regardless of the ambient group.
 For a line-free law selected from genuine gaps at positive exponent,
 the [full ordinary bound](star_frontier.md) requires more than
 **75 units of this defect per million vertices**, averaged by
-the weights of the selection. At exponent zero [the jump tests](rank_prices.md)
-bound the loss using only certain words with one to three
-infinite ratios. The surface cut inequality itself needs no
+the weights of the selection. The [extension through infinite ratios](rank_limits.md)
+gives the same requirement at exponent zero, subject to review
+of the endpoint argument. The earlier [jump tests](rank_prices.md)
+give a weaker alternative. The surface cut inequality itself needs no
 numerical seven-star assumption.
 
 ## 1. A cut on a surface

@@ -12,8 +12,10 @@ replay and independent audit remain.
 
 This gives the contradiction needed in [the single-spine argument](tail.md),
 subject to its preceding results. The [surface cut estimate](rank.md)
-isolates a different issue for the line-free law, with an additional
-loss possible at exponent zero. The 3D problem remains open.
+isolates a different issue for the line-free law.
+[An extension through infinite speed ratios](rank_limits.md)
+would give the same topological obstruction at every exponent.
+The 3D problem remains open.
 
 ## Historical output lists
 
