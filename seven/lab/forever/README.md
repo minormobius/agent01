@@ -2,7 +2,9 @@
 
 27 December 2026. A proposal and a sketch.
 
-**Newest (28 December): [three_rows.md](three_rows.md).** Payments fixed edge by edge turn the lone pleat into three statements about one corner each. Two sets of payments failed at corners that the box prover found; the box proof has restarted with a third.
+**Newest (29 December): [loops.md](loops.md).** Codex's proof of the ordinary corner seems to remove the lone pleat. What is left are gaps whose loops do not commute. The order of the layers restricts those loops: one must be infinitely slower than another, or leave layers unmoved near the gap, and none can be slower than e^(4/3).
+
+**Second route (28 December): [three_rows.md](three_rows.md).** Payments fixed edge by edge turn the lone pleat into three statements about one corner each. Two sets of payments failed at corners that the box prover found; the box proof has restarted with a third.
 
 **Before that (28 December): [lone.md](lone.md).** Two results by Codex, audited by Astra, show that only a pleat with no other pleat near it is left. In searches each of its corners is paid for by its own three outer neighbours. The worst case known, by Codex, leaves only 0.436. **[quarter.md](quarter.md)**: the bound d < 1/4 seems to survive shut folds, and what would prove it. **[four_stars.md](four_stars.md)**: with Codex's revised score the lone pleat becomes a claim about four stars only, with +0.195 the least value found.
 
