@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The long swim · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/migration/" />
+    <meta name="description" content="Follow a giant filter feeder across the vent forests of an imagined Europa. Is there enough krill to pay for the journey?" />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/migration/" />
+    <meta property="og:title" content="The long swim · Europa Atlas" />
+    <meta property="og:description" content="Follow a giant filter feeder across the vent forests of an imagined Europa. Is there enough krill to pay for the journey?" />
+    <meta property="og:image" content="https://eu.mino.mobi/share/migration.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="An imagined filter feeder swimming through golden krill above the mapped vent district." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The long swim · Europa Atlas" />
+    <meta name="twitter:description" content="Follow a giant filter feeder across the vent forests of an imagined Europa. Is there enough krill to pay for the journey?" />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/migration.jpg" />
+    <meta name="twitter:image:alt" content="An imagined filter feeder swimming through golden krill above the mapped vent district." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="../../insulation/style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">Europa Atlas</a><a href="../">← The feeding grounds</a></nav>
+      <header>
+        <div>
+          <div class="tag">Inventing Europa &nbsp; / &nbsp; Migration</div>
+          <h1>The long swim</h1>
+          <p>
+            Where does a giant go when the krill run thin? Follow one through twelve years of meals on a
+            volcanic Europa.
+          </p>
+        </div>
+        <canvas
+          id="animal"
+          width="1100"
+          height="370"
+          role="img"
+          aria-label="An imagined blue filter feeder with swept fins and an open mouth approaching a school of krill"
+        ></canvas>
+      </header>
+      <noscript>JavaScript runs the model. <a href="trials.csv">Read the results</a>.</noscript>
+      <div id="lab" class="panel">
+        <div class="tabs" role="group" aria-label="Migration scenarios">
+          <button data-case="circuit">1 kW circuit</button><button data-case="chase">Best meal</button
+          ><button data-case="open">4 m layer</button><button data-case="crossing">100 W rover</button
+          ><button data-case="shoal">Six adults</button><button data-case="wide">Wide mouth</button>
+        </div>
+        <div class="stage">
+          <div class="left">
+            <div class="map">
+              <canvas
+                id="chart"
+                width="1080"
+                height="744"
+                role="img"
+                aria-label="Migration route across the fault terraces"
+              ></canvas>
+              <div id="status" role="status">Tracing the route…</div>
+            </div>
+            <div class="key">
+              <span class="gold">● Dense krill</span><span class="ice">● Mid</span
+              ><span class="blue">● Thin</span><span>○ Spent</span
+              ><span class="pink" id="other" hidden>● Others</span>
+            </div>
+            <div class="time">
+              <div class="row"><output id="date" for="time"></output><b id="fuel"></b></div>
+              <canvas
+                id="energy"
+                width="1200"
+                height="111"
+                role="img"
+                aria-label="Energy reserves across twelve years, measured in days of resting demand"
+              ></canvas>
+              <div class="cursor">
+                <button id="play">Play</button
+                ><input
+                  type="range"
+                  id="time"
+                  min="1"
+                  max="100"
+                  value="1"
+                  aria-label="Migration stop"
+                /><button id="last">End</button>
+              </div>
+              <p id="meal"></p>
+            </div>
+          </div>
+          <aside>
+            <small>12-year result</small>
+            <h2 id="result">Calculating…</h2>
+            <p id="outcome"></p>
+            <div class="numbers">
+              <div><strong id="swim">—</strong>Between forests</div>
+              <div><strong id="fields">—</strong>Forests visited</div>
+              <div><strong id="catch">—</strong>Krill eaten</div>
+              <div><strong id="min">—</strong>Lowest reserve</div>
+            </div>
+            <div class="measure"><span>Food earned</span><b id="earn"></b></div>
+            <div class="measure"><span>Energy spent</span><b id="spend"></b></div>
+            <p id="cost"></p>
+            <p id="caption"></p>
+          </aside>
+        </div>
+        <div id="controls" class="controls"></div>
+        <details id="more">
+          <summary>Krill renewal, oxygen and distance</summary>
+          <div class="controls" id="extra"></div>
+        </details>
+      </div>
+      <p class="note">
+        Choose a dot to start there. Colours show local krill density. Rings empty as the quarterly
+        allowance runs out. The trail shows recent swims. The faults, forests and animal are simulated.
+      </p>
+      <section class="split">
+        <div>
+          <h2>A route worth remembering</h2>
+          <p>
+            At a constant 3.75 m layer thickness, the 1 kW feeder on the
+            <a href="?case=circuit">96-forest circuit</a> travels about
+            <b>415 km between forests each year</b> and eats 11.2 tonnes of krill. On a fixed loop it leaves
+            recently hunted grounds alone until the next quarter.
+          </p>
+          <p>
+            Let the same animal <a href="?case=chase">chase the best immediate meal</a> and it runs out of
+            reserves in year 12 when starting at terrace 193. It often doubles back. The fixed circuit
+            spreads the harvest and leaves more time for feeding.
+          </p>
+          <p>
+            The circuit still passes all twelve starts with
+            <a href="?case=circuit&amp;local=1">independent renewal times</a>. Raise the pace from 96 to
+            <a href="?case=circuit&amp;stops=102">102 stops a quarter</a> and it passes none. That
+            sensitivity matters because the model replenishes krill in quarterly steps.
+          </p>
+        </div>
+        <div>
+          <h2>A narrow feeding layer</h2>
+          <p>
+            These twelve starting points have the same regional rules. A pass means the animal survived
+            twelve years and finished with at least its starting energy.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Krill layer</th>
+                <th>Fixed loop</th>
+                <th>Best meal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="?case=circuit&amp;water=3">3 m</a></td>
+                <td>12 / 12</td>
+                <td>12 / 12</td>
+              </tr>
+              <tr>
+                <td><a href="?case=circuit&amp;water=3.5">3.5 m</a></td>
+                <td>12 / 12</td>
+                <td>12 / 12</td>
+              </tr>
+              <tr>
+                <td><a href="?case=circuit">3.75 m</a></td>
+                <td>12 / 12</td>
+                <td>5 / 12</td>
+              </tr>
+              <tr>
+                <td><a href="?case=open&amp;rule=loop">4 m</a></td>
+                <td>0 / 12</td>
+                <td>0 / 12</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            At four metres, even 128 forests fail the best-meal test. Adding food far away does little when
+            the animal cannot filter it fast enough.
+          </p>
+        </div>
+      </section>
+      <section>
+        <h2>How many can travel together?</h2>
+        <p>
+          Let each forest cycle through layers of 3, 10, 32 and 10 metres. Offset the cycles across the
+          district so a lean season in one place can coincide with a feast elsewhere. The
+          <a href="?case=crossing">100 W rover</a> finishes on budget from all 24 starts with nine forests.
+          With <a href="?case=seven">seven forests</a>, it fails from every start.
+        </p>
+        <p>
+          <a href="?case=shoal">Six 100 W feeders</a> share 48 forests successfully from all 24 starts. Add
+          a <a href="?case=shoal&amp;pack=7">seventh</a> and at least one falls short in every run.
+          <a href="?case=pulse">Synchronize the lean seasons</a> and even one rover struggles. The model has
+          no births, mating or inherited routes.
+        </p>
+      </section>
+      <details>
+        <summary>What pays for a swim?</summary>
+        <p>
+          The <a href="../../../../">fault district</a> supplies 400 illustrated terrace centres. We regrow
+          <a href="../">the paired forest</a> for each of its 64 terrain seeds. Every active ground gets its
+          own six shoals. Each quarter they move, eat, respire and reproduce. All visitors spend the same
+          local stock and share a 12.5% quarterly take limit. Oxygen remaining after the krill feed can
+          further restrict the catch.
+        </p>
+        <p>
+          At each stop we subtract travel time, charge drag in transit and while filtering, and pay the
+          animal’s continuous demand. A finite reserve covers lean stops. A fixed circuit visits each forest
+          once in nearest-neighbour order before returning home. The alternative knows current prey
+          everywhere in range and chooses the best immediate energy gain. Neither sees future conditions.
+        </p>
+        <p>
+          The giant borrows a
+          <a href="https://pubmed.ncbi.nlm.nih.gov/20817493/">whale shark study’s</a> filtering estimate of
+          about 614 m³/hour and 7.5 feeding hours a day. At 50% capture, gathering the typical 30.7 kg daily
+          ration in uninterrupted feeding time would take at least 13.3 g of krill per cubic metre. We use a
+          <a href="https://doi.org/10.1016/j.jembe.2012.04.021">Greenland shark’s</a> 0.34 m/s cruise speed
+          between meals. Its 1 kW routine demand, 40-day reserve and layer depths are scenario choices. The
+          wide mouth passes 1,620 m³/hour. It is a deliberately generous comparison.
+        </p>
+        <p>
+          Access to 75% of producer surplus and all net oxygen is optimistic. With 60% oxygen access or 50%
+          food access the giant using the best-meal rule fails the three-metre test at all twelve starts.
+          Oxygen is a mass allowance at the feeding ground. Local concentrations, breathing en route,
+          buoyancy and pressure tolerance remain open. The year is 365 days. The quarterly aggregation cycle
+          is a thought experiment, independent of Europa’s orbital seasons.
+        </p>
+      </details>
+      <footer>
+        <p>
+          <a href="trials.csv" download>3,144 trials ↓ CSV</a> &nbsp; · &nbsp;
+          <a href="migration.zip" download>Model, sources and methods ↓ ZIP</a>
+        </p>
+        <a href="../">Grow the forest →</a> &nbsp; · &nbsp;
+        <a href="../../../../">Explore the original district →</a>
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

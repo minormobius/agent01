@@ -7,7 +7,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 root = Path(__file__).resolve().parents[3]
 study = Path('papers/vent/sea')
 mouth = Path('public/vent/sea/neighborhoods/mouth')
-name = 'forest' if '--forest' in sys.argv else 'giants' if '--giants' in sys.argv else 'couriers' if '--couriers' in sys.argv else 'insulation'
+name = next((opt for opt in ('migration', 'forest', 'giants', 'couriers')
+             if '--' + opt in sys.argv), 'insulation')
+out = mouth / ('forest/migration' if name == 'migration' else name)
 files = {Path('README.md'): study / (name.upper() + '.md')}
 
 
@@ -24,11 +26,15 @@ def include(path):
 
 include(study / (name + '.mjs'))
 include(study / (name + '.test.mjs'))
-if name == 'forest':
+if name == 'migration':
+    include(out / 'trials.csv')
+    include(study / 'migration-sources.mjs')
+    include(study / 'FOREST.md')
+if name in ('migration', 'forest'):
     include(mouth / 'forest/trials.csv')
     include(mouth / 'radial.csv')
     include(study / 'forest-sources.mjs')
-if name in ('forest','giants'):
+if name in ('migration', 'forest', 'giants'):
     include(mouth / 'giants/trials.csv')
     include(study / 'giants-sources.mjs')
     include(study / 'giants-mixing.py')
@@ -43,7 +49,7 @@ if name == 'couriers':
     include(study.parent / 'chemistry/speciation.py')
 elif name == 'insulation':
     include(mouth / 'insulation/wall-runs.csv')
-with ZipFile(root / mouth / name / (name + '.zip'), 'w') as archive:
+with ZipFile(root / out / (name + '.zip'), 'w') as archive:
     for target, source in sorted(files.items()):
         entry = ZipInfo(target.as_posix())
         entry.create_system = 3

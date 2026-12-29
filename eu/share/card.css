@@ -212,3 +212,8 @@ main > * {
 .forest main::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041621 2%,#041621e8 24%,transparent 63%)}
 .forest h1 {font: 106px/.94 Georgia,serif;letter-spacing:-.05em}
 .forest footer::before {background:#ffb570}
+.migration main {background:#061923}
+.migration main canvas {right:0;width:1200px;top:0}
+.migration main::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#041621f5 3%,#041621bc 28%,transparent 60%)}
+.migration h1 {font: 124px/.92 Georgia,serif;letter-spacing:-.045em}
+.migration footer::before {background:#82e3c9}

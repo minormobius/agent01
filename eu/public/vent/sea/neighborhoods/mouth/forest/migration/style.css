@@ -1,0 +1,291 @@
+main {
+  width: 1110px;
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  margin: 26px 0 22px;
+}
+h1 {
+  font-size: clamp(48px, 6vw, 74px);
+  margin-bottom: 8px;
+}
+header p {
+  font-size: 17px;
+  max-width: 475px;
+}
+canvas {
+  display: block;
+  width: 100%;
+}
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px;
+  flex-wrap: wrap;
+}
+.tabs button {
+  flex: 1 1 auto;
+}
+.stage {
+  display: grid;
+  grid-template-columns: 1.88fr 1fr;
+  border-block: 1px solid var(--line);
+}
+.left,
+.stage aside {
+  min-width: 0;
+}
+.left {
+  background: #041823;
+}
+.map {
+  position: relative;
+}
+#chart {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#status {
+  position: absolute;
+  inset: 0;
+  background: #051823ae;
+  display: grid;
+  place-items: center;
+  font: 14px monospace;
+}
+#status[hidden] {
+  display: none;
+}
+.key,
+.time {
+  padding: 0 17px 8px;
+}
+.key {
+  font: 12px monospace;
+  color: var(--dim);
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 13px;
+}
+.blue {
+  color: #83c9ef;
+}
+.pink {
+  color: #f4a8e7;
+}
+.time .row {
+  font: 13px monospace;
+  color: var(--dim);
+  padding: 8px 0 4px;
+}
+#fuel {
+  color: var(--ice);
+  text-align: right;
+}
+#energy {
+  height: 46px;
+  cursor: pointer;
+}
+#play,
+#last {
+  background: #123441;
+  color: var(--ice);
+  min-width: 70px;
+  margin-top: 5px;
+}
+.cursor input {
+  width: 30%;
+  height: 36px;
+  margin: 0;
+}
+#meal,
+.note,
+aside p {
+  font-size: 13px;
+}
+#meal {
+  margin: 4px 0 9px;
+  min-height: 2.8em;
+}
+aside {
+  border-left: 1px solid var(--line);
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(150deg, #0b2935, #091e2a);
+}
+aside h2 {
+  margin: 10px 0;
+  font-size: clamp(28px, 3vw, 38px);
+}
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 8px;
+  border-block: 1px solid var(--line);
+  padding: 19px 0;
+  margin: 11px 0 18px;
+}
+.numbers div {
+  font-size: 12px;
+  color: var(--dim);
+}
+.numbers strong {
+  font-size: clamp(22px, 2.28vw, 29px);
+  line-height: 1.32;
+  color: var(--ink);
+}
+.numbers div:nth-child(3) strong {
+  color: var(--warm);
+}
+.numbers div:nth-child(4) strong {
+  color: var(--ice);
+}
+.measure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin: 3px 0;
+  color: var(--dim);
+}
+.measure b {
+  font: 17px monospace;
+}
+#caption {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+}
+.controls {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+#more {
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+#more summary {
+  padding: 12px 21px;
+  font-size: 14px;
+}
+#extra {
+  border-bottom: none;
+  padding-top: 5px;
+}
+.note {
+  margin-top: 12px;
+}
+section p {
+  margin: 0.6em 0 1em;
+}
+td a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 860px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+  .numbers {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  aside {
+    padding: 18px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  aside h2 {
+    font-size: 30px;
+    margin: 5px 0;
+  }
+  header {
+    margin: 16px 0;
+  }
+  header p {
+    font-size: 14px;
+  }
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    grid-template-columns: 1fr;
+    position: relative;
+    margin: 16px 0 12px;
+  }
+  #animal {
+    width: 42%;
+    position: absolute;
+    right: -4px;
+    top: 15px;
+  }
+  header .tag {
+    font-size: 10px;
+  }
+  header h1 {
+    font-size: clamp(29px, 8.1vw, 48px);
+    margin-bottom: 5px;
+  }
+  header p {
+    margin-top: 10px;
+  }
+  .tabs {
+    gap: 3px;
+    padding: 6px;
+  }
+  .tabs button {
+    font-size: 12px;
+    padding: 9px 3px;
+    flex: 1 1 30%;
+  }
+  .key {
+    font-size: 10px;
+    gap: 6px 9px;
+    padding: 9px 10px 4px;
+  }
+  .time {
+    padding: 0 11px 6px;
+  }
+  .time .row {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #meal {
+    font-size: 12px;
+  }
+  #play,
+  #last {
+    min-width: 55px;
+  }
+  aside {
+    padding: 15px;
+  }
+  .numbers {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px 0;
+    gap: 10px;
+  }
+  .numbers strong {
+    font-size: 25px;
+  }
+  .controls {
+    padding: 14px 11px;
+    gap: 10px;
+  }
+  select {
+    padding: 9px 4px;
+    font-size: 13px;
+  }
+  #more summary {
+    padding: 12px;
+  }
+  table {
+    font-size: 12px;
+  }
+}

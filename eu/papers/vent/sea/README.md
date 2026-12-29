@@ -111,3 +111,7 @@ The open-water filter calculation does not resolve wake mixing, flow diverted ar
 ## Can a forest feed a filter feeder?
 
 [The feeding grounds](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/) runs the 96 springs for ten millennia. Compare solitary, competing and fused stems, then follow two separate krill histories under a fixed harvest and a finite seasonal appetite. [Methods and reproduction](FOREST.md) explain the energy and encounter tests.
+
+## Can a giant move between forests?
+
+[The long swim](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/migration/) follows filter feeders through the previous fault district. The [migration methods](MIGRATION.md) describe the 64 replanted source histories, time and energy budgets, shared krill stocks and 3,144 deterministic route comparisons.

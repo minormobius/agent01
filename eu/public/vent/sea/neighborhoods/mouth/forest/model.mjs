@@ -41,7 +41,7 @@ export const designs = {
   original: defaults,
 };
 export const supply = sum(sites, (a) => a.W);
-function establish(group) {
+function establish(group, sites) {
   const left = sites.slice(),
     wood = [];
   // Anchor the manifold on the first remaining spring and join closest neighbours at this node.
@@ -59,7 +59,8 @@ function establish(group) {
   return wood;
 }
 // A local contest for a fixed share, proportional to previous available head, discounted by distance.
-function plumbing(wood, o) {
+function plumbing(wood, o, sites) {
+  const supply = sum(sites, (a) => a.W);
   const links = [];
   for (const a of wood)
     for (const s of a.members) {
@@ -97,7 +98,7 @@ function plumbing(wood, o) {
       throw Error('Water budget');
   };
 }
-export function forest(options = {}, end = 10000, dt = 50) {
+export function forest(options = {}, end = 10000, dt = 50, outlets = sites) {
   const o = { ...giant, ...defaults, ...options },
     wall = createWall(0);
   if (
@@ -115,8 +116,8 @@ export function forest(options = {}, end = 10000, dt = 50) {
     )
   )
     throw RangeError('Field parameters');
-  const wood = establish(o.group),
-    route = plumbing(wood, o),
+  const wood = establish(o.group, outlets),
+    route = plumbing(wood, o, outlets),
     timeline = [];
   for (const a of wood) {
     const feed = sum(a.members, (s) => s.q);

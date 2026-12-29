@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  migration: {
+    path: 'vent/sea/neighborhoods/mouth/forest/migration',
+    heading: 'The long<br>swim',
+    caption: 'Europa · The migrating giants',
+    title: 'The long swim · Europa Atlas',
+    description: 'Follow a giant filter feeder across the vent forests of an imagined Europa. Is there enough krill to pay for the journey?',
+    alt: 'An imagined filter feeder swimming through golden krill above the mapped vent district.',
+  },
   forest: {
     path: 'vent/sea/neighborhoods/mouth/forest',
     heading: 'The feeding<br>grounds',
