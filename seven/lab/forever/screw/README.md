@@ -11,6 +11,7 @@ stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
 [The complete ordinary seven-star bound and audit instructions](star_frontier.md) ·
+[Why the full packing exponent equals the gap exponent, below 1/4](diffuse.md) ·
 [Extending the edge rule to infinite speed ratios](rank_limits.md) ·
 [Why a bounded number of generators cannot suffice](rank_escape.md) ·
 [The loss of expansion inside spatial cubes](rank_windows.md) ·

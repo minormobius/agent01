@@ -42,6 +42,10 @@ counting argument. Here we work just with genuine gaps, including
 order reversals and possible symmetries of their two traces.
 We do not obtain D ≤ 1/4 from this argument.
 
+**Follow-up.** The [closed-set argument](diffuse.md) and
+[ordinary certificate](star_frontier.md) give d = D < 1/4
+subject to the preceding results, even with order reversals.
+
 ## 1. Counts
 
 By [intervals §5](intervals.md#5-from-counts-to-mass), N(t) is unbounded

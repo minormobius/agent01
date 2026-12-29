@@ -19,6 +19,8 @@ would give the same topological obstruction at every exponent.
 bound on stabilizer rank as a source of unbounded gap counts.
 [The spatial refinement](rank_windows.md) forces some of that
 topology to occur within fixed-size cubes.
+[The scalar closure argument](diffuse.md) would give the
+strict upper bound 1/4 for the full packing exponent too.
 The 3D problem remains open.
 
 ## Historical output lists
