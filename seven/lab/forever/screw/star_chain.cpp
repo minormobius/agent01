@@ -10,11 +10,12 @@
 #include <string>
 #include <vector>
 namespace exact {
-constexpr int Z = 1000000, inf = 100000000;
+constexpr int Z = 1000000, inf = 200000000;
 thread_local int limitSum = 4764940;
 int largeProjection = 10;
 // 0 preserves the original search. 1 permits longitude cuts.
 // 2 also propagates the split folds back through the adjacent faces.
+// 3 also uses the weighted polar relation and corrected prices.
 int refinement = 0;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
@@ -62,11 +63,20 @@ void prepare() {
     assert(speeds[i] >= speeds[i - 1]);
 }
 struct Curve {
-  int dl, dr;
+  int dl, dr, toll;
   int operator()(int k, int l, int r, bool slow) const {
     assert(0 <= l && l <= r && r <= B * step);
     const Knot *row = samples[k];
-    auto at = [&](int j) { return row[j].get(dl, dr, slow, k); };
+    auto at = [&](int j) {
+      if (!toll)
+        return row[j].get(dl, dr, slow, k);
+      // At fixed speed, height and weight the corrected cost is affine
+      // in D. Take the least of the two whole endpoint expressions.
+      auto endpoint = [&](int d) {
+        return row[j].get(d, d, slow, k) - int(truncUp(L(toll) * d, 16));
+      };
+      return min(endpoint(dl), endpoint(dr));
+    };
     auto interp = [&](int a) {
       int j = a >> shift, b = a & (step - 1), f = at(j);
       return b ? int((L(f) * (step - b) + L(at(j + 1)) * b) / step) - 1 : f;
@@ -80,9 +90,10 @@ struct Curve {
 struct Prices {
   int tr[4 * K];
   int first;
-  void build(I x, I d) {
+  void build(I x, I d, int toll = 0) {
+    assert(-14 <= toll && toll <= 14);
     assert(x.lo >= 0 && x.hi <= Q && far0(d) <= 4 * Q);
-    Curve c{int(truncDown(d.lo)), int(truncUp(d.hi))};
+    Curve c{int(truncDown(d.lo)), int(truncUp(d.hi)), toll};
     first = 0;
     int last = inf, pl = -1, pr = -1;
     for (int k = 0; k < K; k++) {
@@ -596,20 +607,22 @@ struct Cache {
   static constexpr int maxn = 128;
   struct Entry {
     I a, h;
+    int toll;
     Prices value;
   };
   Entry tab[maxn] = {};
-  Prices *get(I a, I h) {
+  Prices *get(I a, I h, int toll) {
     constexpr L stepD = 100 * M;
     h = {truncDown(h.lo, stepD) * stepD, truncUp(h.hi, stepD) * stepD};
     size_t k = (size_t(a.lo) * 817723111ULL + size_t(a.hi) * 12424169ULL +
                 size_t(h.lo / stepD) * 31 + size_t(h.hi / stepD) * 743ULL);
     auto &slot = tab[(k ^ (k >> 23) ^ (k >> 10)) % maxn];
-    if (slot.value.tr[1] == 0 || slot.a.lo != a.lo || slot.a.hi != a.hi ||
-        slot.h.lo != h.lo || slot.h.hi != h.hi) {
+    if (slot.toll != toll || slot.value.tr[1] == 0 || slot.a.lo != a.lo ||
+        slot.a.hi != a.hi || slot.h.lo != h.lo || slot.h.hi != h.hi) {
       slot.a = a;
       slot.h = h;
-      slot.value.build(a, h);
+      slot.toll = toll;
+      slot.value.build(a, h, toll);
     }
     return &slot.value;
   }
@@ -620,13 +633,15 @@ struct Ray {
   Prices *values = nullptr;
   I a0 = {-2 * Q, -2 * Q}, d0 = {-2 * Q, -2 * Q};
   static bool eq(I a, I b) { return a.lo == b.lo && a.hi == b.hi; }
-  void setup(I a, I f) {
-    if (eq(a0, a) && eq(f, d0))
+  int toll0 = 0;
+  void setup(I a, I f, int toll) {
+    if (eq(a0, a) && eq(f, d0) && toll0 == toll)
       return;
+    toll0 = toll;
     a0 = a;
     d0 = f;
     angles(a, f);
-    values = cache.get(mag(a), keyD(a, f));
+    values = cache.get(mag(a), keyD(a, f), toll);
   }
   void angles(I a, I f) {
     I u = cs(f);
@@ -775,10 +790,11 @@ struct Chain {
   Stage e[7];
   Ray ray[7];
   Line x[8], z[8];
-  int run(const Shape &t, const Shape &f, int rounds, int maxSize) {
+  int run(const Shape &t, const Shape &f, int rounds, int maxSize,
+          const array<int, 7> &toll) {
     int total = 0;
     for (int i = 0; i < 7; i++) {
-      ray[i].setup(t[i], f[i]);
+      ray[i].setup(t[i], f[i], toll[i]);
       total += ray[i].values->tr[1];
       e[i].init(t[i], t[(i + 1) % 7]);
     }
@@ -831,7 +847,9 @@ struct Chain {
 using namespace exact;
 int maxnodes = 100, rounds = 12, maxSize = 32;
 
+#include "star_cap.h"
 struct Branch {
+  bool useCap = false;
   Chain test;
   int visits = 0, levels = 0;
   struct Frame {
@@ -863,8 +881,15 @@ struct Branch {
         if (old - v.metric() < 1 + old / 300)
           break;
       }
-    int ans = test.run(v.q, v.f, rounds, maxSize);
-    if (ans > limitSum)
+    array<int, 7> toll{};
+    int credit = 0;
+    if (useCap && !balanced::adjust(v.q, v.f, v.rel, toll, credit))
+      return true;
+    limitSum -= credit;
+    int ans = test.run(v.q, v.f, rounds, maxSize, toll);
+    bool closed = ans > limitSum;
+    limitSum += credit;
+    if (closed)
       return true;
 
     int k = -1;
@@ -938,6 +963,15 @@ struct Branch {
   }
   bool prove(Shape q) {
     visits = levels = 0;
+    useCap = refinement == 3 && balanced::orient(q);
+    if (useCap) {
+      for (int i = 0; i < 7; i++)
+        if (!balanced::high(i)) {
+          q[i] = meet(q[i], {-Q / 4, 19 * Q / 20});
+          if (width(q[i]) < 0)
+            return true;
+        }
+    }
     Frame f;
     f.q = q;
     return !f.setup() || recurse(f, 0);
@@ -952,7 +986,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 2);
+  assert(refinement >= 0 && refinement <= 3);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);

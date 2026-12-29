@@ -34,6 +34,7 @@ BUDGETS = {
     1: (60, 40, 14, 500, 2),
     2: (1800, 56, 15, 500, 2),
     3: (20000, 56, 15, 500, 2),
+    4: (40000, 56, 15, 500, 3),
 }
 
 
@@ -69,8 +70,27 @@ def hull(group):
 def partition(boxes, region):
     remaining = set(boxes) - region
     layers = {}
+    owners = {}
     for line in (HERE / "star_early.plan").read_text().splitlines():
         code, *ids = map(int, line.split())
+        if code == 0:
+            # This row is covered by a previously listed hull, after
+            # relabelling. Attach it to the same replay, with no change
+            # to that hull or the coordinates sent to the verifier.
+            target, source, sign, start, step = ids
+            assert target in remaining and source in owners
+            assert sign in (-1, 1) and step in (-1, 1) and 0 <= start < 7
+            members, big = owners[source]
+            v = boxes[target]
+            for j in range(7):
+                k = 2 * ((start + step * j) % 7)
+                a, b = v[k : k + 2]
+                if sign == -1:
+                    a, b = -b, -a
+                assert big[2 * j] <= a <= b <= big[2 * j + 1]
+            members.append(target)
+            remaining.remove(target)
+            continue
         assert code in BUDGETS and ids and ids == sorted(set(ids))
         assert set(ids) <= remaining
         remaining.difference_update(ids)
@@ -78,6 +98,7 @@ def partition(boxes, region):
         for j in ids:
             q = boxes[j]
             assert all(v[i] <= q[i] <= q[i + 1] <= v[i + 1] for i in range(0, 14, 2))
+        owners[ids[0]] = ids, v
         layers.setdefault(code, {})[ids[0]] = (ids, " ".join(map(str, v)))
     return layers, remaining
 

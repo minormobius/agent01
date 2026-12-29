@@ -71,15 +71,15 @@ The two methods can overlap. Deduct their intersection just once.
 | Shared table, 8 slices | 7,183 | 39,834 |
 | Shared table, 16 slices | 1,840 | 7,770 |
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
-| 16 slices then chain, 350 nodes | 30 | 146 |
+| 16 slices then chain, 350 nodes | 224 | 1,014 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
-| Two tables then chain if needed, 350 nodes | 520 | 2,949 |
+| Two tables then chain if needed, 350 nodes | 981 | 5,021 |
 | Proved by both methods | 1,241 | 10,136 |
-| Union | 20,417 | 110,514 |
+| Union | 21,072 | 113,454 |
 
-The union covers **20,417 of 25,629** representatives and
-**110,514 of 132,665** starting boxes.
+The union covers **21,072 of 25,629** representatives and
+**113,454 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -106,9 +106,16 @@ zero-based in round two, or zero-based plus 20,000 in round one.
 Reconstruct the smallest coordinate box containing all the recorded
 integer enclosures in a group. Check each containment, then certify
 that whole box. No correctness assumption about the grouping
-heuristic or any decimal proximity cutoff is necessary. Each
-index can occur only once, either in a group or in the separately
-checked continuous region.
+heuristic or any decimal proximity cutoff is necessary. Each input is credited once.
+
+Layer 4 uses the [weighted polar relation](star_tilt.md). A line
+`0 target source sign start step` adds one input to a previously
+listed source group. The source is the first index of that group's
+original plan line. For each j, multiply the target interval at
+(start + step·j) mod 7 by sign, then check containment in source
+interval j. Both sign and step are ±1. These are the symmetries
+above. The source hull stays fixed and an added row cannot serve
+as a source. The table counts these extra rows separately.
 
 For example, the group headed by round-two index 0 covers **4,003**
 reported outputs in 107 chain visits. The union has a very thin
@@ -121,10 +128,12 @@ at index 2 and includes the pole itself.
 | Continuous region | | 35 | 360 | | |
 | 1 | 2,345 | 1,102 | 7,794 | 16,441 | 17 |
 | 2 | 619 | 470 | 6,014 | 244,433 | 42 |
-| 3 | 36 | 2 | 35 | 222,259 | 48 |
+| 3 | 47 | 2 | 46 | 286,202 | 48 |
+| 4 | 4 | 0 | 4 | 88,533 | 39 |
+| Containment after symmetry | | 7 | 7 | 0 | |
 
-The proof covers **1,609 of 1,733** round-one outputs and
-**14,203 of 14,304** round-two outputs.
+The proof covers **1,616 of 1,733** round-one outputs and
+**14,225 of 14,304** round-two outputs.
 <!-- end early -->
 
 The individual chain and early drivers accept `--layer N` for an individual replay and
@@ -185,13 +194,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 9,978 | 48 | 128,555,385 | 64,281,851 | 1,610 | 116 |
-| 2 | 116 | 44 | 162,029,655 | 81,014,061 | 1,649 | 98 |
-| 3 | 98 | 38 | 42,487,492 | 21,243,550 | 490 | 0 |
+| 1 | 8,812 | 48 | 128,554,219 | 64,280,685 | 1,610 | 109 |
+| 2 | 109 | 41 | 151,749,794 | 75,874,149 | 1,605 | 76 |
+| 3 | 76 | 34 | 38,424,061 | 19,211,874 | 389 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **333,072,532** visits
-including at most **166,539,462** numerical discards.
+The conditional route still requires at most **318,728,074** visits
+including at most **159,366,708** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

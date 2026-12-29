@@ -73,7 +73,7 @@ the listed heights, see [§6](star_chain.md#6-four-invalid-upper-examples-in-the
 
 For a larger search, the C++ executable takes a node budget per box,
 a maximum cell count, a number of passes and an optional projection
-switch (10 to 500) followed by an optional refinement mode (0 to 2).
+switch (10 to 500) followed by an optional refinement mode (0 to 3).
 Standard input starts with the number of jobs. Each job is a row with
 its integer index, the threshold 4764940 in millionths of ΣF and 14
 integer height bounds in trillionths. The exit status is 1 if any job
@@ -138,7 +138,7 @@ box follows by symmetry.
 propagate the angular constraints back to the heights on each
 face. In particular a small longitude can now be split directly.
 The worked example there is round-three index 829, unrelated to
-the count of 829 round-four boxes. All three search modes also
+the count of 829 round-four boxes. All four search modes also
 preserved 56 examples with known motions in `star_edges.py`.
 
 The chain now caches the interval arctangent at the precise pair
@@ -162,6 +162,9 @@ The [polar estimate](star_balance.md#2-a-uniform-estimate-on-a-single-face)
 for a weighted combination of folds is independent of this replay.
 It now extends to x≥3/4 and [narrows the angular sum](star_balance.md#5-comparison-on-the-earlier-lists)
 on all 13,043 eligible rows passing the geometry check.
+Mode 3 [uses the bound in the prices](star_tilt.md), proving
+round-two index 860 in 11,306 visits and covering two further
+boxes by symmetry.
 
 ## From the initial grid
 

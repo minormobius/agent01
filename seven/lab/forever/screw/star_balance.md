@@ -222,6 +222,8 @@ The last two columns count strict reductions of the interval width.
 On every one of these 13,043 rows the intersection was nonempty.
 This is a tightening of the angular constraint. It credits zero new
 payment exclusions. Rows in different lists may overlap.
+[Mode 3 of the chain](star_tilt.md) uses the information to prove
+payment exclusions in a separate replay.
 
 ## 6. Sharp constants down to height 1/2
 
