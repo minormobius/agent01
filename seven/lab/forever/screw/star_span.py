@@ -23,22 +23,6 @@ SETTINGS = {
 CUT = 15 * Q // 16
 
 
-def cover(inside, outside):
-    """Can a cyclic shift or a reversal embed inside in outside?"""
-    a = list(map(int, inside.split()))
-    b = list(map(int, outside.split()))
-    assert len(a) == len(b) == 14
-    for direction in (1, -1):
-        for j in range(7):
-            if all(
-                b[2 * k] <= a[2 * i] <= a[2 * i + 1] <= b[2 * k + 1]
-                for i in range(7)
-                for k in [(j + direction * i) % 7]
-            ):
-                return True
-    return False
-
-
 def cap(d):
     """First coordinate reaching 15/16, with ties covered."""
     assert len(d) == 7 and min(d) >= 3 and d.count(7) >= 2
@@ -76,8 +60,8 @@ def requests(jobs, selected, plan=None):
     batches = defaultdict(dict)
 
     def add(cfg, key, txt):
-        assert key not in batches[cfg]
-        batches[cfg][key] = (4764940, txt)
+        prev = batches[cfg].setdefault(key, (4764940, txt))
+        assert prev == (4764940, txt)
 
     special = False
     for i in sorted(selected):
@@ -93,19 +77,16 @@ def requests(jobs, selected, plan=None):
                 # Discharge all three together later.
                 special = True
                 continue
-            for (j, box), k in zip(
-                star_range.steps(d, level), index[level, i], strict=True
-            ):
-                assert 1 <= k <= 3
+            for key, k, box in star_range.allot(d, level, i, index[level, i]):
                 add(
                     (*star_range.COST[level][k - 1], 500, 14),
-                    level * 1000000 + 7 * i + j,
+                    level * 1000000 + key,
                     box,
                 )
         done = []
         for (j, box), k in zip(cap(d), plan[i], strict=True):
             if k == 0:
-                assert any(cover(box, w) for w in done)
+                assert any(star_range.cover(box, w) for w in done)
                 continue
             add(SETTINGS[k], 32000000 + 7 * i + j, box)
             done.append(box)

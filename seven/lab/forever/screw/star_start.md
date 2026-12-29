@@ -17,15 +17,18 @@ maximum absolute height M positively.
 
 * **29/32 < M < .999.** Every height is [above −1/4](star_signs.md#both-signs-at-one-quarter).
 * Each maximum has another ray **strictly above 3/4** two
-  steps away. The intervening fold has cosine below −1/5.
-  At least five heights are strictly positive.
+  steps away. Their [squared tip separation](star_short.md) is
+  below 7/8. The shared fold has cosine below −5/12.
+* Only [two or three steep rays](star_patterns.md#no-adjacent-steep-rays)
+  are possible. They are pairwise nonadjacent and at least five
+  heights are strictly positive.
 * With three heights reaching 3/4 the maximum must exceed
   15/16. In every case [Σ tᵢ² > 401/256](star_range.md#a-quadratic-height-bound).
 
-At the 25,606 checkpoint there are 23 unassigned words, comprising
-fourteen doubles, seven triples and two quadruples. Of the fifty
+At the 25,608 checkpoint there are 21 unassigned words, comprising
+fourteen doubles and seven triples. Of the fifty
 words in the [classification](star_patterns.md), all 24 singles
-and [two symmetric doubles](star_strip.md#16-multiple-steep-rays-by-height-bands)
+and [two symmetric doubles and both quadruples](star_strip.md#16-multiple-steep-rays-by-height-bands)
 now pass. So does 7675754 (index 22196) by the layer 6 whole
 proof in 28,640 visits at depth 39.
 
@@ -106,7 +109,7 @@ The two methods can overlap. Deduct their intersection just once.
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
 | Two tables then weighted chain if needed, 350 nodes | 521 | 2,399 |
 | Two tables then 512-cell chain if needed, 3,600 nodes | 100 | 623 |
-| Two tables then 512-cell chain if needed, 45,000 nodes | 10 | 47 |
+| Two tables then 512-cell chain if needed, 45,000 nodes | 11 | 50 |
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
 | Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
@@ -126,12 +129,12 @@ The two methods can overlap. Deduct their intersection just once.
 | 111/128 cut with outer branches | 114 | 318 |
 | Shared band above 27/32 | 24 | 37 |
 | One steep ray, shared bands | 16 | 32 |
-| Multiple steep rays, all height bands | 2 | 4 |
-| Proved by both methods | 1,294 | 10,265 |
-| Union | 25,606 | 132,566 |
+| Multiple steep rays, all height bands | 4 | 10 |
+| Proved by both methods | 1,295 | 10,268 |
+| Union | 25,608 | 132,572 |
 
-The union covers **25,606 of 25,629** representatives and
-**132,566 of 132,665** starting boxes.
+The union covers **25,608 of 25,629** representatives and
+**132,572 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -313,13 +316,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 66 | 36 | 92,557,003 | 46,278,312 | 445 | 0 |
+| 1 | 61 | 36 | 92,556,998 | 46,278,307 | 445 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **92,557,003** visits
-including at most **46,278,312** numerical discards.
+The conditional route still requires at most **92,556,998** visits
+including at most **46,278,307** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

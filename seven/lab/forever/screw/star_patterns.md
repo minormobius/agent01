@@ -166,12 +166,28 @@ cover both in full. The check in `multiple` rotates every
 remaining double word to the stated order. Reversal exchanges
 the two outside neighbours and preserves the condition.
 
+## No adjacent steep rays
+
+[The reflection tests](star_strip.md#16-multiple-steep-rays-by-height-bands)
+now exclude **both** 7747474 and 7747574 on their whole products.
+The other remaining words have two or three steep positions, with
+no gap of one. Choose digit 7 at every equality to 3/4 to exclude
+even weak adjacency. Together with the earlier test using digit 6
+at equality, this proves
+
+    2 ≤ #{i : tᵢ > 3/4} ≤ #{i : tᵢ ≥ 3/4} ≤ 3.
+
+For a maximum and a steep partner two positions away, their tips
+are [closer than one edge length](star_short.md). This is a further
+constraint on the ordinary star.
+
 ## Reproduction
 
 The first command checks the lists, proof assignments and
 combinatorics. The second replays the four extra proofs that
-reduce 54 to 50, then the 24 singles and two doubles. The last
-command includes the full proofs on the complement of the 54.
+reduce 54 to 50, then the 24 singles, two doubles, one triple
+(index 22196) and the two quadruples. The last command includes
+the full proofs on the complement of the 54.
 
     python3 -BS star_patterns.py
     python3 -BS star_patterns.py --replay

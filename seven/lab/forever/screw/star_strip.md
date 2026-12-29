@@ -512,6 +512,22 @@ cap on the earlier position just narrows the other interval.
 | 15/16 to 1 | 2 | 21,163 | 31 |
 
 The last two visit counts individually are 7,260 and 13,903.
+
+The four-steep words **7747474** and **7747574** are fixed by
+the reflection j ↦ 1−j mod 7. It exchanges positions 0 and 1,
+and positions 3 and 5. In each of the upper two bands the branch
+at 1 maps inside the one at 0 and that at 5 maps inside the one
+at 3. In the latter comparison 0 and 1 are already capped and
+are simply exchanged. At 3 and 5 the earlier cap only tightens
+an interval. All four branches are tested in each lower band.
+
+| Index | [29/32,15/16] at 0 and 3 | [15/16,1] at 0 and 3 |
+|---|---|---|
+| 23102 | 13,288 and 14,357 | 1,775 and 121 |
+| 23116 | 4,942 and 19,519 | 663 and 17,158 |
+
+The entries count signed visits. The 38 tests above H for these
+two words and the two doubles take 174,589 visits altogether.
 The first command checks assignments and containment. The second
 also repeats the restricted tables and all signed chain proofs.
 

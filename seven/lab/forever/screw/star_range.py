@@ -21,7 +21,13 @@ COST = {
         (85000, 64, 16),
         (85000, 64, 16),
     ),
-    30: ((1500, 48, 14), (20000, 64, 16), (90000, 64, 16)),
+    30: (
+        (1500, 48, 14),
+        (20000, 64, 16),
+        (90000, 64, 16),
+        (180000, 64, 16),
+        (420000, 64, 16),
+    ),
     999: ((2400, 48, 14), (40000, 64, 16), (180000, 64, 16), (95000, 64, 16)),
 }
 
@@ -40,6 +46,42 @@ def steps(digits, level):
         cells[j][0] = lower
         yield j, " ".join(str(y) for pair in cells for y in pair)
         cells[j] = [3 * Q // 4, lower]
+
+
+def cover(inside, outside):
+    """Can a cyclic shift or a reversal embed inside in outside?"""
+    a = list(map(int, inside.split()))
+    b = list(map(int, outside.split()))
+    assert len(a) == len(b) == 14
+    for direction in (1, -1):
+        for j in range(7):
+            if all(
+                b[2 * k] <= a[2 * i] <= a[2 * i + 1] <= b[2 * k + 1]
+                for i in range(7)
+                for k in [(j + direction * i) % 7]
+            ):
+                return True
+    return False
+
+
+def allot(d, level, index, codes):
+    """Every branch is tested or contained in an earlier tested product."""
+    paid = []
+    for (j, box), code in zip(steps(d, level), codes, strict=True):
+        if not code:
+            assert level == 30 and any(cover(box, b) for b in paid)
+            continue
+        key = 7 * index + j
+        if level == 30 and code == 5:
+            a, b, w = 29 * Q // 32, 15 * Q // 16, Q // 4
+            large = [a, b, 2 * w, 3 * w, 3 * w, b, 0, w, -w, w, -w, w, 0, w]
+            common = " ".join(map(str, large))
+            assert cover(box, common)
+            key, box = 1, common
+        else:
+            assert 1 <= code <= (4 if level == 30 else 3)
+        paid.append(box)
+        yield key, code, box
 
 
 def collar(key):
@@ -110,17 +152,15 @@ def inventory(remaining):
         if level == 999:
             assert key in near
             assert len(codes) == 1
-            branches = [
-                (key, sides(remaining, near, key) if codes[0] == 4 else collar(key))
-            ]
+            assert 1 <= codes[0] <= 4
+            box = sides(remaining, near, key) if codes[0] == 4 else collar(key)
+            branches = [(key, codes[0], box)]
         else:
-            branches = [(7 * key + j, box) for j, box in steps(multiple[key], level)]
+            branches = list(allot(multiple[key], level, key, codes))
         assert branches
-        for (label, box), code in zip(branches, codes, strict=True):
-            assert 1 <= code <= (4 if level == 999 else 3)
-            group = batches[level, code]
-            assert label not in group
-            group[label] = (4764940, box)
+        for label, code, box in branches:
+            prev = batches[level, code].setdefault(label, (4764940, box))
+            assert prev == (4764940, box)
         passed[level].add(key)
     # These assertions are the hypotheses for the two short lists
     # in star_range.md. Both are preserved when the cover grows.

@@ -8,7 +8,9 @@ covers every word with a single steep ray. Any counterexample
 has **29/32 < M < .999** for its largest absolute height.
 Orient it positively. Every height then exceeds −1/4, and each
 maximum has [another height strictly above 3/4 two steps away](star_patterns.md#no-isolated-steep-ray).
-The [intervening fold](star_range.md) has cosine below −1/5.
+Only [two or three nonadjacent steep rays](star_patterns.md#no-adjacent-steep-rays)
+remain possible. The [intervening fold](star_short.md) has cosine
+below −5/12 and the squared tip distance is below 7/8.
 The remaining classes still prevent a global ordinary inequality.
 
 **All 1,733 round-one outputs pass at B > .0010079.** The

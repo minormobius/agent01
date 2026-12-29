@@ -65,13 +65,14 @@ def narrower(jobs, remaining):
 
 
 def multiple(jobs, remaining):
-    """Eliminate all other single-steep words and the two symmetric doubles."""
+    """Eliminate the remaining singles, two doubles, a triple and both quadruples."""
     paid = {
         i: jobs[i]
         for i, d in remaining.items()
-        if d[:2] == (7, 5) and d.count(7) == 1 or i in (15457, 15471)
+        if (d[:2] == (7, 5) and d.count(7) == 1)
+        or i in (15457, 15471, 22196, 23102, 23116)
     }
-    assert len(paid) == 18
+    assert len(paid) == 21
     first, rest = star_middle.select(paid)
     counts = Counter()
     for i, d in remaining.items():
@@ -79,15 +80,19 @@ def multiple(jobs, remaining):
             continue
         n = d.count(7)
         counts[n] += 1
-        assert min(d) >= 3 and n >= 2
+        assert min(d) >= 3 and n in (2, 3)
+        assert all(d[(j + 1) % 7] != 7 for j, x in enumerate(d) if x == 7)
         if n == 2:
             a, b = (j for j, x in enumerate(d) if x == 7)
             j = a if b - a == 2 else b
             v = d[j:] + d[:j]
             assert v[0] == v[2] == 7 and v[1] in (5, 6)
             assert v[1] == 6 or max(v[3], v[6]) >= 5
-    assert counts == {2: 14, 3: 8, 4: 2}
-    print("After all singles and the two doubles", sorted(counts.items()))
+    assert counts == {2: 14, 3: 7}
+    print(
+        "After all singles, two doubles, one triple and both quadruples",
+        sorted(counts.items()),
+    )
     return paid, first, rest
 
 
@@ -137,7 +142,7 @@ def main():
         star_middle.replay(extra, first, rest)
         star_middle.replay(*more)
         star_middle.replay(*last)
-        print("All thirty additional full products verified.")
+        print("All 33 additional full products verified.")
     else:
         print("Assignments and enumeration only. No payment tests replayed.")
 

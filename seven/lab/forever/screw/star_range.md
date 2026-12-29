@@ -46,6 +46,11 @@ transverse speed. Indeed their angles to the velocity are each
 at most π−θ. If the other steep height also exceeds 7/8, then
 u·v > 17/32 and cos θ < −3/8.
 
+The [short chord proof](star_short.md) improves this conclusion
+to cos θ < −1/3 for a steep partner two steps from a maximum.
+The [four-product proof](star_short.md#squared-chord-below-78)
+further gives cos θ < −5/12.
+
 ## Just above 7/8
 
 Use the fixed 26 multiple-steep words in the spacing table.
@@ -109,9 +114,10 @@ as well. Thus **M > 15/16** in that case. Using this instead of
 
     u·v > (45−√217)/64,     cos θ < (√217−29)/48 < −.29.
 
+Both quadruples pass as well, using [reflection](star_strip.md#16-multiple-steep-rays-by-height-bands).
 For M ≤ 15/16 the only possibilities among multiple-steep
-words are the two four-steep words and a subset of the same
-three double words as in the first band. In particular a
+words are a subset of the same three double words as in the
+first band. In particular a
 double at 0 and 2 again needs **1/2 < t₁ < 3/4** and both
 outside neighbours strictly below 1/4. To see strictness
 choose digit 5 at either boundary 1/2 or 1/4. These digit
@@ -167,7 +173,7 @@ other new bound or any of the unfinished direct grid proofs.
 
 <!-- figures -->
 Using the plan alone, the proof covers **23 of 26** words
-through 29/32 and **21 of 26** through 15/16. At .999
+through 29/32 and **23 of 26** through 15/16. At .999
 it covers **20 of 20** marked products. The fixed list may
 include words since excluded in full. These partial bounds
 must not be added to the count of full starting products.
@@ -178,12 +184,13 @@ must not be added to the count of full starting products.
 | 29 | 2 | 17 | 60,436 | 24 |
 | 30 | 1 | 40 | 7,529 | 22 |
 | 30 | 2 | 10 | 58,585 | 29 |
+| 30 | 4 | 4 | 52,106 | 26 |
 | 999 | 1 | 3 | 2,892 | 25 |
 | 999 | 2 | 16 | 237,157 | 55 |
 | 999 | 4 | 1 | 36,866 | 54 |
 
-The plan takes 128 tests and 406,738 visits. Including the 5
-additional tests gives 133 tests and 498,579 visits.
+The plan takes 132 tests and 458,844 visits. Including the 5
+additional tests gives 137 tests and 550,685 visits.
 <!-- end figures -->
 
 The [plan](star_range.plan) gives the level, the index in
@@ -197,6 +204,10 @@ use the following visit limits.
 | 29 | 1,000 | 15,000 | 80,000 |
 | 30 | 1,500 | 20,000 | 90,000 |
 | 999 | 2,400 | 40,000 | 180,000 |
+
+At level 30, code 4 uses 180,000 visits. Code 0 reuses an
+earlier successful product of the same word after testing all
+seven coordinate inclusions, allowing rotations and reversals.
 
 At level 999 only, code 4 uses 95,000 visits after intersecting
 the incident intervals with the common quarter constraints
