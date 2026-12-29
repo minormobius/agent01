@@ -135,7 +135,7 @@ with the same outward bounds on S and D+S. Keep the least
 cost over the pieces. Use the first six multipliers from the
 uniform table. The state elimination proof is unchanged.
 
-For methods 25–30, intersect this table with the uniform 16-slice
+For methods 25–31, intersect this table with the uniform 16-slice
 table. Each hypothetical witness survives in **both** sets of
 height slices, regardless of how its projections are labelled.
 Intersect their closed unions separately on each ray. If even one
@@ -145,7 +145,7 @@ the chain on the product. This includes isolated common endpoints
 and allows a zero-width interval. The checker compares the actual
 height endpoints printed by the sector calculation against the
 grid used to interpret the masks. The respective chain budgets
-are the same as for methods 17–22 of [the first table](star_strip.md#6-pass-only-the-surviving-heights-to-the-general-checker).
+are the same as for methods 17–23 of [the first table](star_strip.md#6-pass-only-the-surviving-heights-to-the-general-checker).
 
 Run the standalone and combined parts separately with
 

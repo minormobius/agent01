@@ -188,6 +188,8 @@ passes a smaller box to the chain even when the table alone leaves
 live states. A [monotone speed formula](star_sector.md) allows a
 second, nonuniform table. Intersecting the surviving intervals
 before bounding speeds again can reduce a ray to one height.
+A [forced unit difference](star_strip.md#8-exact-heights-at-a-forced-unit-difference)
+fixes both incident heights, including at a closed slice boundary.
 
 The working-backwards proof also groups thin outputs of rounds
 one and two for independent integer checks. The page records the

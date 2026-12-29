@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import product
 from random import Random
 
-from star_strip import CUTS, joint
+from star_strip import CUTS, chain_box, joint
 
 
 def points(mask, cuts, rank):
@@ -51,7 +51,32 @@ def check():
         )
 
 
+def check_forced():
+    """Exercise exact and almost forced differences across every edge."""
+    q = 10**12
+
+    def line(bounds):
+        return " ".join(str(v) for pair in bounds for v in pair)
+
+    count = 0
+    for i, direction, slack in product(range(7), (-1, 1), (0, 1, 10**5)):
+        j = (i + direction) % 7
+        bounds = [(-q, q)] * 7
+        bounds[i] = (q // 2 - slack, 3 * q // 4)
+        bounds[j] = (-3 * q // 4, -q // 2)
+        original = line(bounds)
+        if slack == 0:
+            bounds[i] = (q // 2,) * 2
+            bounds[j] = (-q // 2,) * 2
+        for code in (22, 23, 30, 31, 36, 37):
+            expected = line(bounds) if code in (23, 31, 37) else original
+            assert chain_box(code, original) == expected
+            count += 1
+    print(f"Checked {count} forced-height and near-equality cases.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
     check()
+    check_forced()

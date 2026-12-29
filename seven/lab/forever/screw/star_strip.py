@@ -20,6 +20,7 @@ REMAINDER = {
     20: (350, 40, 14, 500, 4),
     21: (3600, 56, 15, 500, 4),
     22: (3600, 56, 15, 500, 5),
+    23: (45000, 64, 16, 500, 5),
 }
 
 
@@ -29,6 +30,7 @@ TRIPLE = {
     34: (350, 40, 14, 500, 4),
     35: (3600, 56, 15, 500, 4),
     36: (3600, 56, 15, 500, 5),
+    37: (45000, 64, 16, 500, 5),
 }
 CUTS = (
     (0, 2, 6, 11, 18, 27, 38, 50, 64),
@@ -140,6 +142,29 @@ def joint(digits, uniform, sector, charged=None):
     return " ".join(map(str, hull))
 
 
+def chain_box(code, box):
+    """Pin the heights of an edge on which the unit difference is forced."""
+    if code not in (23, 31, 37):
+        return box
+    q = 10**12
+    x = list(map(int, box.split()))
+    assert len(x) == 14 and all(
+        -q <= a <= b <= q for a, b in zip(x[::2], x[1::2], strict=True)
+    )
+    for j in range(7):
+        k = (j + 1) % 7
+        for a, b in ((2 * j, 2 * k), (2 * k, 2 * j)):
+            # The central velocity must equal the directed unit edge.
+            if (
+                x[a] - x[b + 1] == q
+                and x[a] <= q // 2 <= x[a + 1]
+                and x[b] <= -q // 2 <= x[b + 1]
+            ):
+                x[a] = x[a + 1] = q // 2
+                x[b] = x[b + 1] = -q // 2
+    return " ".join(map(str, x))
+
+
 def run(method, assignment, jobs):
     sector = method in (24, 32)
     n = 8 if sector else method
@@ -205,7 +230,10 @@ def run(method, assignment, jobs):
             pending[key] = masks
         else:
             assert n == 16 and count > 0
-            extra[assignment[key]][key] = (4764940, residual(digits, masks))
+            extra[assignment[key]][key] = (
+                4764940,
+                chain_box(assignment[key], residual(digits, masks)),
+            )
     print(
         f"{label}. Kept all 224 controls. Tested {len(assignment)} representatives in {passes} passes.",
         flush=True,
@@ -241,7 +269,7 @@ def join_proofs(assigned, jobs, uniform, sector, charged=None):
         if box is None:
             empty += 1
         else:
-            more[code][i] = (4764940, box)
+            more[code][i] = (4764940, chain_box(code, box))
     print(f"{empty} excluded by disjoint closed masks.", flush=True)
     if any(more.values()):
         with TemporaryDirectory() as tmp:
