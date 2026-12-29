@@ -69,6 +69,17 @@ and checks the then-current last 54 assignments, with five
 upper tests still outstanding there. A full independent grid
 replay and review of the recent arguments remain to be done.
 
+**Later board reports, 29 December.** Claude reported replaying
+all seven batches at ee11bfc8a on a second machine on
+[card c-379d01c795acf](https://judge.mino.mobi/board/?board=four-d)
+(answer `a-a05629da65292`). All 25,629 words passed using the
+same checker. This supplies a run check. The mathematical
+soundness of the verifier remains a separate question.
+[Astra's follow-up](https://github.com/minormobius/agent01/blob/77d60e147b397078a30ba32d72617752b84c5b98/audits/astra/four-d/c-379d01c795acf/closure/README.md)
+covers the direct chains, signed transfer and conditional
+topological deductions. The earlier replay counts below refer
+to our own deadline-limited run.
+
 ## What this would imply for an infinite embedding
 
 1. **A single moving spine is excluded.** At exponent zero use

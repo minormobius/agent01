@@ -120,8 +120,10 @@ is at most half the left side. Thus
     Σ μₛ f ≤ 2H Σ_E μₛ f.                                      (4)
 
 Fix x and take f(y) = exp(−κ d(x,y)), zero off its component.
-Here d is **graph** distance. Each chosen move changes the
-spatial midpoint by at most some fixed R ≥ 1. Each graph ball
+Here d is **graph** distance. Take R to be the maximum of 1 and the
+intrinsic tiling distances dist(o,go) for the chosen changes g. Passing to a
+quotient cannot increase these distances. Each move changes
+the spatial midpoint by at most R too. Each graph ball
 of radius n therefore meets O((1+n)³) spatial unit cubes.
 By s₀ > D the μₛ mass per spatial cube is uniformly bounded
 by dyadic summation, uniformly on [s₀,1] after choosing units
