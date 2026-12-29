@@ -11,8 +11,13 @@ maximum has [another height strictly above 3/4 two steps away](star_patterns.md#
 Only [two or three nonadjacent steep rays](star_patterns.md#no-adjacent-steep-rays)
 remain possible. The [intervening fold](star_short.md) has cosine
 below −1/2 and the squared tip distance is below 3/4.
-[Each shared neighbour](star_frontier.md) lies strictly below 1/2.
-The remaining classes still prevent a global ordinary inequality.
+[Each shared neighbour](star_frontier.md) lies strictly between
+1/4 and 1/2. Either five consecutive heights or all seven exceed
+1/4. The [remaining products](star_frontier.md) still prevent a
+global ordinary inequality. A [surface cut estimate](rank.md)
+bounds the growth loss from nonabelian symmetries of genuine
+gaps and identifies a separate issue with infinite speed ratios
+in the binary law.
 
 **All 1,733 round-one outputs pass at B > .0010079.** The
 [focused replay](star_start.md#outputs-of-rounds-one-and-two)

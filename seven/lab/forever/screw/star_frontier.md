@@ -10,13 +10,26 @@ It regenerates each open closed product down to integer endpoints.
 It does not rely on discard decisions by any historical worker.
 
 <!-- numbers -->
-At the 25,622-word checkpoint, **132,637 of 132,665** starting
-boxes pass in full. The other 28 reduce to 5 double and
-2 triple words. Above 15/16 these have 16 marked products.
-Of these, 6 pass in 69,202 visits and 3 are contained in earlier
-products up to symmetry. That leaves **7 explicit products**.
+At the 25,624-word checkpoint, **132,647 of 132,665** starting
+boxes pass in full. The other 18 reduce to 3 double and
+2 triple words. Above 15/16 these have 12 marked products.
+Of these, 4 pass in 66,488 visits and 3 are contained in earlier
+products up to symmetry. That leaves **5 explicit products**.
 The counts use the signed runs and checked assignments. The
 combined replay below has not been run end to end.
+
+| Grid index | Digits | Starting boxes | Export label |
+|---:|---|---:|---:|
+| 15544 | `7575335` | 2 | 32108808 |
+| 15563 | `7575435` | 4 | 32108941 |
+| 15566 | `7575445` | 2 | 32108962 |
+| 15615 | `7575755` | 3 | 32109305 |
+| 20794 | `7657575` | 7 | 32145558 |
+
+For each exported product take **t₀ in [15/16,1]**. Read each
+other digit d as [(d−4)/4,(d−3)/4]. In particular the other
+steep coordinates still run all the way to 1. No comparison
+between their heights and t₀ is required.
 <!-- end numbers -->
 
 ## Every shared neighbour is below half height
@@ -42,6 +55,9 @@ from both steep rays, are **strictly below 1/4**. The inventory
 checks that they have digits at most 4. At equality one could
 take digit 5 instead. The other five digits are at least 5.
 At 1/4 one could take digit 4, so all five heights exceed 1/4.
+The three nonsteep members of this group of five have digit 5,
+so all three lie strictly below 1/2 by choosing digit 6 there.
+In particular a nonsteep height reaching 1/2 forces a triple.
 In a triple **all seven heights exceed 1/4** by the same test.
 This works throughout the band, independently of the
 [marked test above .99](star_surf.md). In particular no height

@@ -76,7 +76,7 @@ def divide(words, plan):
             assert shared == [5]
             j = next(k for k in range(7) if d[k] == d[(k + 2) % 7] == 7)
             v = d[j:] + d[:j]
-            assert min(v[3], v[6]) >= 5
+            assert v[3] == v[6] == 5
             assert max(v[4:6]) <= 4
         else:
             assert min(d) >= 5
