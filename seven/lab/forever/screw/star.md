@@ -30,8 +30,9 @@ with a stronger bound of .02 when two or more rays are polar.
 The [.0010079 bound extends to every absolute height at least .9999](star_apex.md#moving-off-a-pole).
 
 The [two-sign proof](star_signs.md) covers every ordinary star
-whose heights reach both +1/4 and −1/4. Also, any counterexample
-must have [two absolute heights above 1/4](star_roof.md#the-second-largest-absolute-height).
+whose heights reach both +1/4 and −1/4. In fact any counterexample
+requires [two absolute heights strictly above 3/4](star_patterns.md#no-isolated-steep-ray)
+and [29/32 < maxᵢ |tᵢ| < .999](star_range.md).
 
 **What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded

@@ -306,6 +306,12 @@ def single_products(jobs, selected):
 
 
 def shortened(jobs, assigned):
+    assert set(assigned.values()) <= set(star_strip.SHORTENED)
+    multiple = {i for i, k in assigned.items() if k == 71}
+    if multiple:
+        import star_span
+
+        star_span.replay(jobs, multiple)
     added = {i for i, k in assigned.items() if k == 70}
     if added:
         low, high, batch = single_products(jobs, added)

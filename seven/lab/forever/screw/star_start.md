@@ -10,35 +10,24 @@ the numerical workers**. A result on a later list only certifies
 the listed subset. The stages overlap, so their counts must not be
 added.
 
-One consequence of the direct cover is the [central cube bound](star_roof.md).
-Together with the independent [pole proof](star_apex.md)
-and the [twenty marked tests](star_range.md#at-the-high-end), this
-forces **.875 < maxᵢ |tᵢ| < .999** for any counterexample at B ≤ .0010079.
-If two or more heights reach 3/4 in magnitude, the maximum must
-exceed 29/32.
+The [direct grid proof](star_patterns.md#no-isolated-steep-ray)
+and the [height tests](star_range.md) force the following
+conditions for any counterexample with B ≤ .0010079. Orient a
+maximum absolute height M positively.
 
-[All 20,212 representatives](star_signs.md#both-signs-at-one-quarter)
-reaching both signs at quarter height pass. Orienting the largest
-absolute height positively puts all heights strictly above −1/4.
-The [second largest absolute height](star_roof.md#the-second-largest-absolute-height)
-must exceed 1/4.
+* **29/32 < M < .999.** Every height is [above −1/4](star_signs.md#both-signs-at-one-quarter).
+* Each maximum has another ray **strictly above 3/4** two
+  steps away. The intervening fold has cosine below −1/5.
+  At least five heights are strictly positive.
+* With three heights reaching 3/4 the maximum must exceed
+  15/16. In every case [Σ tᵢ² > 401/256](star_range.md#a-quadratic-height-bound).
 
-The [neighbour test](star_signs.md#signs-of-the-two-neighbours)
-also passes all 8,842 products with a far quarter next to an
-opposite sign. It applies even at a zero neighbour.
-
-[The classification](star_patterns.md) of the last fifty patterns determines the
-spacing of all heights reaching 3/4. A single such height is
-strictly below (1+√45)/8. When there are three or four, all seven
-heights are positive. The [next eight exclusions](star_patterns.md#one-steep-ray-forces-a-negative-fold)
-leave 42 patterns and force a negative fold at any sole steep ray.
-The complementary [obtuse fold bound](star_range.md) applies to
-every pattern with more than one steep ray. The full proof on
-7675754 (index 22196) in layer 6 takes 28,640 visits at depth
-39 and leaves 41 patterns. Closing 752abc4 removes eight more.
-The remaining 33 comprise eight singles, sixteen doubles, seven
-triples and two quadruples. The [height test](star_range.md#three-steep-rays-force-m-above-1516)
-also forces the maximum above 15/16 in every triple.
+At the 25,606 checkpoint there are 23 unassigned words, comprising
+fourteen doubles, seven triples and two quadruples. Of the fifty
+words in the [classification](star_patterns.md), all 24 singles
+and [two symmetric doubles](star_strip.md#16-multiple-steep-rays-by-height-bands)
+now pass. So does 7675754 (index 22196) by the layer 6 whole
+proof in 28,640 visits at depth 39.
 
 ## Quotient of the initial grid
 
@@ -117,7 +106,7 @@ The two methods can overlap. Deduct their intersection just once.
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
 | Two tables then weighted chain if needed, 350 nodes | 521 | 2,399 |
 | Two tables then 512-cell chain if needed, 3,600 nodes | 100 | 623 |
-| Two tables then 512-cell chain if needed, 45,000 nodes | 9 | 44 |
+| Two tables then 512-cell chain if needed, 45,000 nodes | 10 | 47 |
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
 | Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
@@ -136,12 +125,13 @@ The two methods can overlap. Deduct their intersection just once.
 | Opposite sign cut and weighted table then chain, 500 nodes | 25 | 44 |
 | 111/128 cut with outer branches | 114 | 318 |
 | Shared band above 27/32 | 24 | 37 |
-| One steep ray, shared bands | 8 | 16 |
-| Proved by both methods | 1,293 | 10,262 |
-| Union | 25,596 | 132,546 |
+| One steep ray, shared bands | 16 | 32 |
+| Multiple steep rays, all height bands | 2 | 4 |
+| Proved by both methods | 1,294 | 10,265 |
+| Union | 25,606 | 132,566 |
 
-The union covers **25,596 of 25,629** representatives and
-**132,546 of 132,665** starting boxes.
+The union covers **25,606 of 25,629** representatives and
+**132,566 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -323,13 +313,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 76 | 39 | 104,973,103 | 52,486,228 | 723 | 0 |
+| 1 | 66 | 36 | 92,557,003 | 46,278,312 | 445 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **104,973,103** visits
-including at most **52,486,228** numerical discards.
+The conditional route still requires at most **92,557,003** visits
+including at most **46,278,312** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

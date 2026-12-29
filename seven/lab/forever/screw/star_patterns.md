@@ -3,12 +3,13 @@
 29 December 2026 · [Rule](star.md#1-exact-rule-and-domain) ·
 [Full grid](star_start.md) · [Enumeration](star_patterns.py)
 
-Orient the largest absolute height positively. Call a ray steep
-here if its height reaches 3/4, including equality. For an ordinary
-star with B ≤ .0010079, the [height bound](star_roof.md) puts the
-maximum in (7/8,.9999). The later [twenty marked tests](star_range.md#at-the-high-end)
-improve the upper bound to .999. [Every height exceeds −1/4](star_signs.md)
-and both neighbours of every steep ray are strictly positive.
+For an ordinary star with B ≤ .0010079 orient a maximum absolute
+height M positively. Call a ray steep here if its height reaches
+3/4, including equality. The [new exclusions](#no-isolated-steep-ray)
+and [height tests](star_range.md) give **29/32 < M < .999**.
+[Every height exceeds −1/4](star_signs.md) and both neighbours
+of every steep ray are strictly positive. The table below is a
+fixed intermediate list used to prove these statements.
 
 **The number of steep rays determines their cyclic spacing.**
 Take gaps in edges around the cycle, up to rotation and reversal.
@@ -26,8 +27,8 @@ The numbers count symmetry representatives at the
 leaving 16 in the first row and 42 overall. The corresponding
 number of starting boxes fell from 158 to 142. The [quarter-height
 test](star_signs.md#both-signs-at-one-quarter) then excludes the
-eight words 752abc4 as well. For current counts including other
-exclusions see the [full grid](star_start.md). The fixed list is
+eight words 752abc4 as well. The other eight single-steep words
+and two symmetric doubles pass below. For current counts see the [full grid](star_start.md). The fixed list is
 a necessary condition. No feasibility is asserted.
 
 ## Closing two more words
@@ -139,16 +140,43 @@ At x=7/8 the denominator is √45/16. Thus
 
     θ₀ = T(x,t₁) + T(x,t₆) < arcsin(1/√45) − arcsin(3/√45) < 0.
 
+## No isolated steep ray
+
+**For every ray attaining the maximum M there is a ray strictly
+above 3/4 two steps away.** The [last eight words 753abc4](star_strip.md#15-a-single-steep-ray)
+pass in full. With the sixteen earlier proofs this exhausts
+the one-steep row. To get strictness choose digit **6** for
+every height equal to 3/4. The maximum is already above 7/8,
+so at least one digit 7 remains. The enumeration is valid for
+this choice too. There must be at least two digits 7, and by
+the gap table every such digit has another at cyclic distance
+two. Both heights are strictly above 3/4. In particular at
+least five heights are positive and the [obtuse fold](star_range.md#an-obtuse-fold-at-every-maximum)
+is now mandatory.
+
+## A second restriction on doubles
+
+Take exactly two steep rays, at 0 and 2. If t₁ ≤ 1/2 then
+**max(t₃,t₆) > 1/4**. Otherwise choose the lower incident
+quarter at 1/2 for t₁ and at 1/4 for t₃ and t₆. Both outside
+heights are positive. By the double row this requires the word
+7574ab4 with a,b in {3,4}. Only 7574334 and 7574444 occur,
+and [the band proofs](star_strip.md#16-multiple-steep-rays-by-height-bands)
+cover both in full. The check in `multiple` rotates every
+remaining double word to the stated order. Reversal exchanges
+the two outside neighbours and preserves the condition.
+
 ## Reproduction
 
-The first command checks the list and the combinatorics. The
-second replays all twelve extra whole proofs. The full proofs on
-the complement of the 54 are part of the last command.
+The first command checks the lists, proof assignments and
+combinatorics. The second replays the four extra proofs that
+reduce 54 to 50, then the 24 singles and two doubles. The last
+command includes the full proofs on the complement of the 54.
 
     python3 -BS star_patterns.py
     python3 -BS star_patterns.py --replay
     python3 -BS star_lift.py --all
 
 [The next height tests](star_range.md) give a forced obtuse
-fold in every multiple-steep pattern and further restrictions
+fold at every maximum and further restrictions
 at both ends of the remaining range of maximum heights.

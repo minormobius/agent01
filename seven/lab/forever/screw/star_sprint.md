@@ -3,15 +3,13 @@
 29 December 2026 · [Base region](star.md) · [Three families](star_r05.md) ·
 [Audit request](https://judge.mino.mobi/board/?board=four-d)
 
-A [direct proof on the original grid](star_start.md) is
-approaching full coverage. Independently of the numerical
-discards, any counterexample has a largest absolute height
-strictly between 7/8 and .999. With more than one height of
-magnitude at least 3/4 the [lower endpoint](star_range.md) rises
-to 29/32, or 15/16 with exactly three such heights. With the sign
-chosen to make the maximum positive, [every height exceeds
-−1/4](star_signs.md#both-signs-at-one-quarter). The remaining
-classes still prevent a global ordinary inequality.
+The [direct proof on the original grid](star_start.md) now
+covers every word with a single steep ray. Any counterexample
+has **29/32 < M < .999** for its largest absolute height.
+Orient it positively. Every height then exceeds −1/4, and each
+maximum has [another height strictly above 3/4 two steps away](star_patterns.md#no-isolated-steep-ray).
+The [intervening fold](star_range.md) has cosine below −1/5.
+The remaining classes still prevent a global ordinary inequality.
 
 **All 1,733 round-one outputs pass at B > .0010079.** The
 [focused replay](star_start.md#outputs-of-rounds-one-and-two)

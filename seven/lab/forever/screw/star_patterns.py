@@ -64,6 +64,33 @@ def narrower(jobs, remaining):
     return paid, first, rest
 
 
+def multiple(jobs, remaining):
+    """Eliminate all other single-steep words and the two symmetric doubles."""
+    paid = {
+        i: jobs[i]
+        for i, d in remaining.items()
+        if d[:2] == (7, 5) and d.count(7) == 1 or i in (15457, 15471)
+    }
+    assert len(paid) == 18
+    first, rest = star_middle.select(paid)
+    counts = Counter()
+    for i, d in remaining.items():
+        if i in paid or d[:3] == (7, 6, 2):
+            continue
+        n = d.count(7)
+        counts[n] += 1
+        assert min(d) >= 3 and n >= 2
+        if n == 2:
+            a, b = (j for j, x in enumerate(d) if x == 7)
+            j = a if b - a == 2 else b
+            v = d[j:] + d[:j]
+            assert v[0] == v[2] == 7 and v[1] in (5, 6)
+            assert v[1] == 6 or max(v[3], v[6]) >= 5
+    assert counts == {2: 14, 3: 8, 4: 2}
+    print("After all singles and the two doubles", sorted(counts.items()))
+    return paid, first, rest
+
+
 def polar(remaining):
     """Candidates with a marked height reaching (1+sqrt(45))/8, modulo reversal."""
     table = {}
@@ -103,12 +130,14 @@ def main():
     assert sum(weights[i] for i in remaining) == 158
     test(remaining)
     more = narrower(jobs, remaining)
+    last = multiple(jobs, remaining)
     table = polar(remaining)
     print("Free words", *sorted(table))
     if args.replay:
         star_middle.replay(extra, first, rest)
         star_middle.replay(*more)
-        print("All twelve additional full products verified.")
+        star_middle.replay(*last)
+        print("All thirty additional full products verified.")
     else:
         print("Assignments and enumeration only. No payment tests replayed.")
 

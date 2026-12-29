@@ -461,3 +461,59 @@ The first enclosure also contains the corresponding slices of
 directly in `single_products` after checking the digits. Only
 the restricted proofs and the signed tests enter the argument,
 so it is independent of any classification of unassigned words.
+
+For the eight **753abc4** use t₁ ∈ [1/4,1/2] and t₂ ∈ [−1/4,0].
+Keep t₃ through t₆ as above. The inside proofs here are the eight
+method 1 assignments from the [27/32 plan](star_roof.plan) at
+that smaller cut. Above it the three tests with the same mode
+and budgets as above give the following numbers.
+
+| t₀ | Visits | Maximum depth |
+|---|---:|---:|
+| [27/32,H] | 6,675 | 41 |
+| [H,7/8] | 61,028 | 56 |
+| [7/8,1] | 167,846 | 57 |
+
+## 16. Multiple steep rays by height bands
+
+Code 71 reuses signed proofs for each band separately, without
+calling any proof that assumes coverage of the other grid words.
+For each index in [the plan](star_span.plan) do the following.
+
+1. Use the restricted [inside method](star_arch.plan) up to
+   H=111/128. The [verifier](star_span.py) reads only the relevant
+   indices and checks the method numbers. All far quarters are
+   positive in these products.
+2. From H to 7/8 use the individual branches and budgets of
+   [the lift](star_lift.py), including every eligible far position.
+3. From 7/8 to 29/32 and then to 15/16 use the individual
+   [range tests](star_range.md). These take the first position
+   reaching the lower cut, cap every earlier position there,
+   and clip all heights at the upper cut.
+4. Above 15/16 apply the same construction with upper cut 1.
+   In the plan, the index is followed by one code per digit 7,
+   in increasing position order. Codes 1, 2, 3 use mode 14 and
+   switch 500 with budgets (1800,48,14), (24000,64,16) and
+   (135000,64,16) for visits, cells and passes. Code 0 means
+   the product is contained after rotation or reversal in an
+   earlier tested product of the same word in this band. The
+   verifier compares all fourteen endpoints using integers.
+
+All cuts are closed on both sides. For 7574334 and 7574444 reflection
+about position 1 exchanges the two far quarters and leaves the word
+unchanged. It sends the branch at 2 into the branch at 0, since the
+cap on the earlier position just narrows the other interval.
+
+| Indices 15457 and 15471 | Tests | Visits | Maximum depth |
+|---|---:|---:|---:|
+| H to 7/8 | 4 | 1,507 | 20 |
+| 7/8 to 29/32 | 4 | 6,358 | 24 |
+| 29/32 to 15/16 | 4 | 23,949 | 29 |
+| 15/16 to 1 | 2 | 21,163 | 31 |
+
+The last two visit counts individually are 7,260 and 13,903.
+The first command checks assignments and containment. The second
+also repeats the restricted tables and all signed chain proofs.
+
+    python3 -BS star_span.py --inventory
+    python3 -BS star_span.py

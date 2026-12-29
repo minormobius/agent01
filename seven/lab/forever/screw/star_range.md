@@ -11,15 +11,16 @@ M < .9999. The following stronger bounds use the signed tests on
 the original grid, independently of the floating-point discards.
 
 * **M < .999** for every such star.
-* If at least two rays are steep, **M > 29/32** and a shared
-  fold has cosine below −1/5. See the proof of the [lower
-  endpoint](#closing-every-multiple-steep-case-through-2932) below.
+* **M > 29/32** and a shared fold has cosine below −1/5. The
+  [lower endpoint](#closing-every-multiple-steep-case-through-2932)
+  applies to all stars under consideration because the
+  [one-steep case](star_patterns.md#no-isolated-steep-ray)
+  has been excluded independently.
 
-## A forced obtuse fold
+## An obtuse fold at every maximum
 
-If there are at least two steep rays, **each ray attaining M has
-a steep ray two steps away** by the [spacing table](star_patterns.md).
-Write x=M and z≥3/4 for their heights, u and v for their unit
+**Each ray attaining M has a ray strictly above 3/4 two steps away.**
+Write x=M and z>3/4 for their heights, u and v for their unit
 directions, and b for the intervening ray. Then the signed fold θ
 at b satisfies
 
@@ -115,6 +116,19 @@ double at 0 and 2 again needs **1/2 < t₁ < 3/4** and both
 outside neighbours strictly below 1/4. To see strictness
 choose digit 5 at either boundary 1/2 or 1/4. These digit
 choices do not change which heights reach 3/4.
+
+## A quadratic height bound
+
+Together these exclusions imply **Σ tᵢ² > 401/256**. With
+three or more steep rays the sum is at least 27/16. In the
+double case t₁ > 1/4 by the [spacing table](star_patterns.md).
+If t₁ exceeds 1/2 then the two steep heights and t₁ alone give
+more than (29/32)² + (3/4)² + (1/2)² = 1673/1024.
+Otherwise M > 15/16 by the preceding band and
+[one outside neighbour](star_patterns.md#a-second-restriction-on-doubles)
+exceeds 1/4. Thus the four terms give more than
+
+    (15/16)² + (3/4)² + 2(1/4)² = 401/256.
 
 ## At the high end
 
