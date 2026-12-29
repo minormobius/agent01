@@ -1,0 +1,111 @@
+# Fifty height patterns for an ordinary counterexample
+
+29 December 2026 · [Rule](star.md#1-exact-rule-and-domain) ·
+[Full grid](star_start.md) · [Enumeration](star_patterns.py)
+
+Orient the largest absolute height positively. Call a ray steep
+here if its height reaches 3/4, including equality. For an ordinary
+star with B ≤ .0010079, the [height bound](star_roof.md) puts the
+maximum in (7/8,.9999). [Every height exceeds −1/2](star_signs.md)
+and both neighbours of every steep ray are strictly positive.
+
+**The number of steep rays determines their cyclic spacing.**
+Take gaps in edges around the cycle, up to rotation and reversal.
+
+| Steep rays | Gaps | Number of quarter words | Strictly positive heights, at least |
+|---:|---|---:|---:|
+| 1 | 7 | 24 | 3 |
+| 2 | 2, 5 | 16 | 5 |
+| 3 | 2, 2, 3 | 8 | 7 |
+| 4 | 1, 2, 2, 2 | 2 | 7 |
+
+The numbers count symmetry representatives. There are 158
+corresponding starting boxes. These are necessary conditions,
+with no assertion that any of the fifty patterns is feasible.
+
+## Closing two more words
+
+Start with the 54 words of the [111/128 proof](star_arch.plan).
+The proofs outside this list apply to whole products. In the
+[7/8 checkpoint](https://github.com/minormobius/agent01/tree/d330408dd00903ef7dae39fab40747be714910f9/seven/lab/forever/screw)
+full proofs also cover indices 15612 and 22890. The first uses
+mode 10 in 3,753 visits. The second uses inside method 2 and
+three outside method 1 tests.
+
+Two further words are 7533335 and 7534435, indices 12716 and
+12844. Use [the cut](star_strip.md#13-shortening-the-outer-quarters)
+at H=111/128. For both the inside table leaves a height product
+which fails initial geometry in mode 10. Above H the following
+single product contains both outside pieces.
+
+    H ≤ t₀ ≤ 1,       1/4 ≤ t₁,t₆ ≤ 1/2,
+    −1/4 ≤ t₂,t₅ ≤ 0,    |t₃|, |t₄| ≤ 1/4.
+
+Mode 14 proves it in **67,241 visits**, maximum depth 36, including
+the pole. The budget is 250,000 visits, 64 cells, 16 passes and
+switch 500. Both branches have outside method 4. Their inside
+proofs and this test cover each product in full.
+
+## Reading the remaining words
+
+Choose digit 7 at height 3/4. Digit d represents the closed
+interval [(d−4)/4,(d−3)/4]. The choices at all other quarter
+cuts are free. The [enumeration](star_grid.py) accepts either
+incident quarter at equality. Negation cannot win in the
+canonical word since no height is at or below −3/4. The verifier
+forms the differences of consecutive positions with digit 7,
+including the wraparound gap. It checks the table and counts
+the union of the steep positions and their neighbours.
+
+* **One steep ray.** After reversal if necessary the only
+  forms are 752abc4, 762abc4 and 753abc4 for a,b,c in {3,4}.
+  In this orientation 1/4 < t₁ < 3/4, t₂ < 0,
+  |t₃|, |t₄|, |t₅| < 1/4 and .01823 < t₆ < 1/4.
+  Indeed choosing the other interval at t₆=1/4 could give
+  both neighbours digit at least 5, which never occurs.
+  Similarly t₁=1/4 could give both digit 4. The larger
+  neighbour then fixes the orientation. Choose digit 4
+  at a putative zero t₂ and the outer choice at any other
+  disputed quarter endpoint to obtain a missing word.
+* **Two steep rays.** Put them at 0 and 2. Their common
+  neighbour has 1/4 < t₁ < 3/4. The two positions outside
+  the union of the steep rays and their neighbours satisfy
+  |t₄|, |t₅| < 1/4. The short gap is unique. Even reversal
+  preserves its middle and the pair of distant positions.
+  Again choosing the other interval proves strictness.
+* **Three or four.** Every position is steep or touches a steep
+  ray. With four the only words are 7747474 and 7747574.
+
+Two further restrictions hold for every steep ray. At least one
+of its neighbours is **strictly below 1/2**. Otherwise, taking
+digit 6 at 1/2, there would be a 7 between two digits at least
+6. The enumeration excludes this. If there are at least two
+steep rays, each steep ray has another exactly two steps away,
+by the gap table.
+
+## Twenty products near a pole
+
+Mark a positive ray at height x ≥ P=(1+√45)/8. The determinant
+bound for each neighbouring height y yields
+
+    1/4 ≤ (x−√(3−3x²))/2 ≤ y ≤ (x+√(3−3x²))/2 ≤ (√45−1)/8 < 3/4.
+
+At x=P one has √(3−3P²)=P−1/2. This also proves x < P
+in the one-steep-ray case. Choose digit 5 or 6 for each neighbour,
+taking digit 5 at 1/4. The algorithm considers all marked positions
+with the required digits. There are 31 pairs of word and position.
+Rotate the mark to zero. Enlarge the neighbours to their determinant
+ranges and read positions 2 through 5 up to reversal. This leaves
+20 possible four-digit words. In every one the last digit is
+7. No payment bound on this new range
+is assumed in this reduction.
+
+## Reproduction
+
+The first command checks the list and the combinatorics. The
+second replays the four extra whole proofs. The full proofs on
+the complement of the 54 are part of the last command.
+
+    python3 -BS star_patterns.py
+    python3 -BS star_patterns.py --replay
+    python3 -BS star_lift.py --all

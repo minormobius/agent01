@@ -171,6 +171,7 @@ OUTER = {
     1: (1600, 48, 14, 500, 10),
     2: (25000, 64, 16, 500, 10),
     3: (80000, 64, 16, 500, 13),
+    4: (250000, 64, 16, 500, 14),
 }
 
 
@@ -202,6 +203,18 @@ def split_plan():
     return plan
 
 
+def two_neighbours(box):
+    """Enlarge an outside product with both neighbours in [1/4,1/2]."""
+    w = Q // 4
+    bounds = [ARCH, Q, w, 2 * w, -w, 0] + [-w, w] * 2 + [-w, 0, w, 2 * w]
+    actual = list(map(int, box.split()))
+    for a, b, u, v in zip(
+        actual[::2], actual[1::2], bounds[::2], bounds[1::2], strict=True
+    ):
+        assert u <= a <= b <= v
+    return " ".join(map(str, bounds))
+
+
 def assignment(jobs, assigned):
     methods = {}
     groups = {k: {} for k in OUTER}
@@ -210,7 +223,11 @@ def assignment(jobs, assigned):
         if code == 68:
             methods[i], codes = plan[i]
             for (j, box), k in zip(branches(jobs[i]), codes, strict=True):
-                groups[k][7 * i + j] = 4764940, box
+                if k == 4:
+                    # The same enclosure suffices for every such branch.
+                    groups[k][1] = 4764940, two_neighbours(box)
+                else:
+                    groups[k][7 * i + j] = 4764940, box
         else:
             assert forced(star_strip.word(jobs[i]))
             methods[i] = code - 64

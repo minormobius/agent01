@@ -255,6 +255,10 @@ so every height exceeds −1/2 after the same sign choice.
 A [separate test](star_roof.md#the-second-largest-absolute-height)
 in 14,825 visits forces at least two absolute heights above 1/4.
 
+[The gap classification](star_patterns.md) at the 25,579 checkpoint
+leaves 24, 16, 8 and 2 patterns with one, two, three and four
+steep rays respectively. Each steep ray has a neighbour below 1/2.
+
 ## From the initial grid
 
 [The direct proof](star_start.md) uses 25,629 symmetry representatives

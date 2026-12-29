@@ -24,6 +24,11 @@ The [neighbour test](star_signs.md#signs-of-the-two-neighbours)
 also passes all 8,842 products with a far quarter next to an
 opposite sign. It applies even at a zero neighbour.
 
+[The fifty remaining patterns](star_patterns.md) determine the
+spacing of all heights reaching 3/4. A single such height is
+strictly below (1+√45)/8. When there are three or four, all seven
+heights are positive.
+
 ## Quotient of the initial grid
 
 Start with the [rational grid](star.md#5-how-far-back-does-the-check-go)
@@ -101,7 +106,7 @@ The two methods can overlap. Deduct their intersection just once.
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
 | Two tables then weighted chain if needed, 350 nodes | 521 | 2,399 |
 | Two tables then 512-cell chain if needed, 3,600 nodes | 100 | 623 |
-| Two tables then 512-cell chain if needed, 45,000 nodes | 3 | 26 |
+| Two tables then 512-cell chain if needed, 45,000 nodes | 5 | 32 |
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
 | Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
@@ -118,13 +123,13 @@ The two methods can overlap. Deduct their intersection just once.
 | Three tables then chain with fold cuts if needed, 3,600 nodes | 10 | 66 |
 | Three tables then chain with pole cases if needed, 3,600 nodes | 146 | 664 |
 | Opposite sign cut and weighted table then chain, 500 nodes | 25 | 44 |
-| 111/128 cut with outer branches | 104 | 300 |
+| 111/128 cut with outer branches | 106 | 302 |
 | Shared band above 27/32 | 24 | 37 |
-| Proved by both methods | 1,287 | 10,244 |
-| Union | 25,577 | 132,505 |
+| Proved by both methods | 1,289 | 10,250 |
+| Union | 25,579 | 132,507 |
 
-The union covers **25,577 of 25,629** representatives and
-**132,505 of 132,665** starting boxes.
+The union covers **25,579 of 25,629** representatives and
+**132,507 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -306,13 +311,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 98 | 43 | 118,817,477 | 59,408,282 | 1,011 | 0 |
+| 1 | 96 | 42 | 118,210,065 | 59,104,575 | 1,011 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **118,817,477** visits
-including at most **59,408,282** numerical discards.
+The conditional route still requires at most **118,210,065** visits
+including at most **59,104,575** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

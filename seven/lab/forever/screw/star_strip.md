@@ -410,8 +410,11 @@ product and checks the exact number of outside assignments.
 | 1 | 10 | 1,600 | 48 | 14 |
 | 2 | 10 | 25,000 | 64 | 16 |
 | 3 | 13 | 80,000 | 64 | 16 |
+| 4 | 14 | 250,000 | 64 | 16 |
 
-For all three the switch is 500. These assignments also count
+All use switch 500. Method 4 takes one [common enclosing
+product](star_patterns.md#closing-two-more-words) after checking
+coordinatewise containment for every assigned branch. These assignments count
 as full products on the [starting grid](star_start.md).
 
 ## 14. One band for 24 words
