@@ -15,10 +15,10 @@ no restriction on how often the signs change.
 Together with the [polar result](star_apex.md), any counterexample to
 the ordinary bound would satisfy
 
-    1/2 < maxᵢ |tᵢ| < .99999999.
+    1/2 < maxᵢ |tᵢ| < .999999.
 
 In particular, after rotation and sign reversal the ray at 0 can be
-taken at a strict angle between arccos(.99999999) and π/3 from U, and all other
+taken at a strict angle between arccos(.999999) and π/3 from U, and all other
 absolute heights are at most t₀. The possible positions inside
 that range still require proof.
 

@@ -185,6 +185,21 @@ def thin_rows(wide):
     return narrow
 
 
+def intermediate_rows(wide):
+    # A larger height in any coordinate has already been excluded by thin_rows.
+    cap = Q - Q // 100000000
+    rows = []
+    for small in single(Q // 1000000, Q // 800):
+        x = list(map(int, small.split()))
+        cut = [(max(-cap, a), min(cap, b)) for a, b in zip(x[::2], x[1::2], strict=True)]
+        rows.append(line(cut))
+    assert len(rows) == len(set(rows)) == len(wide) == 1176
+    for big, small in zip(wide, rows, strict=True):
+        x, y = list(map(int, big.split())), list(map(int, small.split()))
+        assert all(x[j] <= y[j] <= y[j + 1] <= x[j + 1] for j in range(0, 14, 2))
+    return rows
+
+
 def run_one(exe, kind):
     rows, groups = partition(kind)
     pending = groups.pop(0, [])
@@ -210,6 +225,15 @@ def run_one(exe, kind):
         print(
             "All 1,176 products verified at absolute height >= .99999999.", flush=True
         )
+
+        mid = intermediate_rows(rows)
+        if pending:
+            star_chain.run(
+                exe,
+                {i: (4764940, mid[i]) for i in pending},
+                (36000, 64, 16, 500, 8),
+            )
+        print("All 1,176 products verified at absolute height >= .999999.", flush=True)
 
 
 def main():

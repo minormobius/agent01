@@ -12,7 +12,7 @@ added.
 
 One consequence of the direct cover is the [central cube bound](star_middle.md).
 Together with the independent [pole proof](star_apex.md), this
-forces 1/2 < maxᵢ |tᵢ| < .99999999 for any counterexample at B ≤ .0010079.
+forces 1/2 < maxᵢ |tᵢ| < .999999 for any counterexample at B ≤ .0010079.
 
 ## Quotient of the initial grid
 

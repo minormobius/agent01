@@ -116,7 +116,7 @@ any counterexample to the ordinary bound has seven nonpolar rays.
 
 ## Moving off a pole
 
-**If any |tᵢ| ≥ .99999999, then B > .0010079.**
+**If any |tᵢ| ≥ .999999, then B > .0010079.**
 
 Suppose t₀=x≥1−δ, with δ=1/10,000. Each neighbour y satisfies
 
@@ -191,6 +191,16 @@ reuses every proof above and runs mode 9 with 22,000 visits,
 **all** code-0 products. This completes the cover at δ=10⁻⁸.
 At that radius there are no omissions. Sign reversal and rotation
 put any ray with |tᵢ|≥1−δ in the required position.
+
+Now take δ=10⁻⁶ and e=1/800, again with (2e−δ)²≥6δ.
+Intersect **all seven** height intervals with [−.99999999,.99999999].
+If a star falls outside this cube, the preceding result already
+applies at one of its rays. Inside the cube the verifier again
+checks containment in the corresponding wide products and uses
+their proofs where available. On the 8 remaining intersections,
+mode 8 with 36,000 visits, 64 cells, 16 passes and switch 500
+succeeds in 24,817 visits altogether at maximum depth 51.
+This proves the full result at .999999, including equality.
 
 ## Two rays near the poles
 
