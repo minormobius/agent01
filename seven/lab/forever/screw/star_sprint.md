@@ -233,6 +233,12 @@ separates a pole from its strictly nonpolar neighbours in height
 space, allowing a one-sided bound at the half-height cut.
 Neither reduction assumes a uniform distance from a pole.
 
+[Opposite heights](star_signs.md) cannot both reach magnitude
+3/4. Of 1,918 required representatives the last eight use the
+same weighted table up to 111/128 and 16 separate outside
+branches. These take 4,872 visits. After taking the highest
+absolute height positive, every height must exceed −3/4.
+
 ## From the initial grid
 
 [The direct proof](star_start.md) uses 25,629 symmetry representatives

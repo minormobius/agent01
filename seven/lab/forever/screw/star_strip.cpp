@@ -235,7 +235,7 @@ void init() {
   }
 #ifdef SEVEN_ROOF
   // Only the last quarter in each hemisphere is shortened.
-  constexpr L roof = 27 * Q / 32;
+  constexpr L roof = SEVEN_ROOF == 111 ? 111 * Q / 128 : 27 * Q / 32;
   static_assert(3 * Q / 4 < roof && roof < Q && (roof - 3 * Q / 4) % N == 0);
   for (int j = 0; j < N; j++) {
     L w = (roof - 3 * Q / 4) / N;

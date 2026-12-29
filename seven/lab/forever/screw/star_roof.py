@@ -16,10 +16,11 @@ from star_bounds import verify
 
 Q = 10**12
 MAXIMUM = 27 * Q // 32
+ARCH = 111 * Q // 128
 BUDGETS = {
     1: (500, 40, 14, 500, 10),
     2: (9000, 56, 15, 500, 10),
-    3: (65000, 64, 16, 500, 10),
+    3: (150000, 64, 16, 500, 10),
 }
 
 
@@ -30,34 +31,34 @@ def controls():
         yield -1 - i, 14000000, *a[:j], d, *a[j:]
 
 
-def cell(d, i):
+def cell(d, i, maximum=MAXIMUM):
     assert 0 <= d < 8 and 0 <= i < 8
     if d in (0, 7):
-        w = (MAXIMUM - 3 * Q // 4) // 8
+        w = (maximum - 3 * Q // 4) // 8
         a = 3 * Q // 4 + (7 - i) * w
         return (-a - w, -a) if d == 0 else (a, a + w)
     return star_strip.cell(d, i, True)
 
 
-def grid():
+def grid(maximum=MAXIMUM):
     bounds = []
     for d in range(8):
         for j in range(8):
-            l, r = cell(d, j if d < 4 else 7 - j)
-            assert l == (bounds[-1] if bounds else -MAXIMUM)
+            l, r = cell(d, j if d < 4 else 7 - j, maximum)
+            assert l == (bounds[-1] if bounds else -maximum)
             if j == 0 and d:
                 assert l == (d - 4) * (Q // 4)
             assert l < r
             bounds.extend((l, r))
-    assert bounds[-1] == MAXIMUM
+    assert bounds[-1] == maximum
     return bounds
 
 
-def hull(digits, masks):
+def hull(digits, masks, maximum=MAXIMUM):
     out = []
     for d, m in zip(digits, masks, strict=True):
         assert 0 < m < 256
-        live = [cell(d, i) for i in range(8) if m >> i & 1]
+        live = [cell(d, i, maximum) for i in range(8) if m >> i & 1]
         out.extend((min(a for a, _ in live), max(b for _, b in live)))
     assert len(out) == 14
     return out
@@ -89,7 +90,8 @@ def payload(jobs, methods):
     return rows
 
 
-def run_table(rows):
+def run_table(rows, maximum=MAXIMUM):
+    assert maximum in (MAXIMUM, ARCH)
     text = str(len(rows)) + "\n" + "".join(" ".join(map(str, r)) + "\n" for r in rows)
     with TemporaryDirectory() as folder:
         exe = str(Path(folder) / "table")
@@ -106,7 +108,7 @@ def run_table(rows):
                 "-fno-sanitize-recover=all",
                 "-DSEVEN_SECTOR",
                 "-DSEVEN_CHARGE",
-                "-DSEVEN_ROOF",
+                "-DSEVEN_ROOF=111" if maximum == ARCH else "-DSEVEN_ROOF",
                 str(HERE / "star_strip.cpp"),
                 "-o",
                 exe,
@@ -116,8 +118,8 @@ def run_table(rows):
         return subprocess.check_output([exe], input=text, text=True).splitlines()
 
 
-def check(rows, lines, methods):
-    assert list(map(int, lines[0].split())) == grid()
+def check(rows, lines, methods, maximum=MAXIMUM):
+    assert list(map(int, lines[0].split())) == grid(maximum)
     groups = {code: {} for code in BUDGETS}
     for row, result in zip(rows, lines[1:], strict=True):
         i, target, *digits = row
@@ -132,14 +134,100 @@ def check(rows, lines, methods):
                     3 * min(a * a, b * b) <= value <= 3 * max(a * a, b * b)
                     for k in range(8)
                     if m >> k & 1
-                    for a, b in [cell(d, k)]
+                    for a, b in [cell(d, k, maximum)]
                 )
         elif methods[i] == 0:
             assert count == 0
         else:
             assert count > 0
-            groups[methods[i]][i] = target, " ".join(map(str, hull(digits, masks)))
+            groups[methods[i]][i] = (
+                target,
+                " ".join(map(str, hull(digits, masks, maximum))),
+            )
     return groups
+
+
+def forced(digits):
+    # Each far quarter must have at least one opposite weak sign next to it.
+    high = [j for j, d in enumerate(digits) if d in (0, 7)]
+    assert len(digits) == 7 and 4 * ARCH**2 > 3 * Q**2
+    return bool(high) and all(
+        any((digits[(j + h) % 7] < 4) != (digits[j] < 4) for h in (-1, 1)) for j in high
+    )
+
+
+def replay(jobs, methods, maximum=MAXIMUM):
+    rows = payload(jobs, methods)
+    groups = check(rows, run_table(rows, maximum), methods, maximum)
+    print("Checked all 896 controls and regenerated the residual products.", flush=True)
+    with TemporaryDirectory() as folder:
+        exe = star_chain.compile_checker(folder)
+        for code, batch in groups.items():
+            if batch:
+                star_chain.run(exe, batch, BUDGETS[code])
+
+
+OUTER = {
+    1: (1600, 48, 14, 500, 10),
+    2: (25000, 64, 16, 500, 10),
+    3: (80000, 64, 16, 500, 13),
+}
+
+
+def branches(box):
+    """Select the first absolute height reaching ARCH, retaining all ties."""
+    t = list(map(int, box.split()))
+    for j, d in enumerate(star_strip.word(box)):
+        if d not in (0, 7):
+            continue
+        a, b = t[2 * j : 2 * j + 2]
+        if d == 7:
+            assert a < ARCH < b
+            outer, inner = [ARCH, b], [a, ARCH]
+        else:
+            assert a < -ARCH < b
+            outer, inner = [a, -ARCH], [-ARCH, b]
+        t[2 * j : 2 * j + 2] = outer
+        yield j, " ".join(map(str, t))
+        t[2 * j : 2 * j + 2] = inner
+
+
+def split_plan():
+    plan = {}
+    for line in (HERE / "star_outer.plan").read_text().splitlines():
+        i, inside, *outside = map(int, line.split())
+        assert i not in plan and (inside == 0 or inside in BUDGETS)
+        assert outside and all(code in OUTER for code in outside)
+        plan[i] = inside, outside
+    return plan
+
+
+def assignment(jobs, assigned):
+    methods = {}
+    groups = {k: {} for k in OUTER}
+    plan = split_plan()
+    for i, code in assigned.items():
+        if code == 68:
+            methods[i], codes = plan[i]
+            for (j, box), k in zip(branches(jobs[i]), codes, strict=True):
+                groups[k][7 * i + j] = 4764940, box
+        else:
+            assert forced(star_strip.word(jobs[i]))
+            methods[i] = code - 64
+            assert methods[i] == 0 or methods[i] in BUDGETS
+    return methods, groups
+
+
+def shortened(jobs, assigned):
+    methods, groups = assignment(jobs, assigned)
+    replay(jobs, methods, ARCH)
+    if any(groups.values()):
+        with TemporaryDirectory() as folder:
+            exe = star_chain.compile_checker(folder)
+            for code, batch in groups.items():
+                if batch:
+                    star_chain.run(exe, batch, OUTER[code])
+    print("Verified", len(assigned), "full products at the 111/128 cut.")
 
 
 def main():
@@ -158,14 +246,7 @@ def main():
     if args.inventory:
         print("All products assigned. No payment proofs replayed.")
         return
-    rows = payload(jobs, methods)
-    groups = check(rows, run_table(rows), methods)
-    print("Checked all 896 controls and regenerated the residual products.", flush=True)
-    with TemporaryDirectory() as folder:
-        exe = star_chain.compile_checker(folder)
-        for code, batch in groups.items():
-            if batch:
-                star_chain.run(exe, batch, BUDGETS[code])
+    replay(jobs, methods)
     print("Verified all additional products at B > .0010079.", flush=True)
     if args.all:
         star_middle.replay(original, first, rest)

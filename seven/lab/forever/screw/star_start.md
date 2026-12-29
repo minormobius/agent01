@@ -14,6 +14,10 @@ One consequence of the direct cover is the [central cube bound](star_roof.md).
 Together with the independent [pole proof](star_apex.md), this
 forces .84375 < maxᵢ |tᵢ| < .9999 for any counterexample at B ≤ .0010079.
 
+[All 1,918 representatives](star_signs.md) containing both
+extreme quarters now pass. Orienting the largest absolute height
+positively therefore puts all heights strictly above −3/4.
+
 ## Quotient of the initial grid
 
 Start with the [rational grid](star.md#5-how-far-back-does-the-check-go)
@@ -81,8 +85,8 @@ The two methods can overlap. Deduct their intersection just once.
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
 | 16 slices then chain, 350 nodes | 272 | 1,187 |
 | 16 slices then weighted chain, 350 nodes | 513 | 1,831 |
-| 16 slices then 512-cell chain, 3,600 nodes | 187 | 1,001 |
-| 16 slices then 512-cell chain, 45,000 nodes | 49 | 309 |
+| 16 slices then 512-cell chain, 3,600 nodes | 189 | 1,007 |
+| 16 slices then 512-cell chain, 45,000 nodes | 53 | 328 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
@@ -92,22 +96,25 @@ The two methods can overlap. Deduct their intersection just once.
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
 | Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
-| Three tables then 512-cell chain if needed, 3,600 nodes | 313 | 1,569 |
+| Three tables then 512-cell chain if needed, 3,600 nodes | 318 | 1,579 |
 | Three tables then 512-cell chain if needed, 45,000 nodes | 32 | 162 |
 | 16 slices then chain with fold cuts, 350 nodes | 5 | 33 |
 | 16 slices then chain with fold cuts, 3,600 nodes | 21 | 155 |
-| 16 slices then chain with pole cases, 3,600 nodes | 396 | 1,907 |
+| 16 slices then chain with pole cases, 3,600 nodes | 409 | 1,933 |
 | 16 slices then chain with sector speeds, 185,000 nodes | 3 | 23 |
+| 16 slices then chain at charge 3/2, 50,000 nodes | 2 | 12 |
 | Two tables then chain with fold cuts if needed, 3,600 nodes | 10 | 70 |
 | Two tables then chain with pole cases if needed, 3,600 nodes | 75 | 313 |
 | Three tables then chain with fold cuts if needed, 350 nodes | 3 | 21 |
 | Three tables then chain with fold cuts if needed, 3,600 nodes | 10 | 66 |
 | Three tables then chain with pole cases if needed, 3,600 nodes | 146 | 664 |
+| Opposite sign cut and weighted table then chain, 500 nodes | 25 | 44 |
+| 111/128 cut with outer branches | 10 | 37 |
 | Proved by both methods | 1,286 | 10,241 |
-| Union | 25,194 | 131,535 |
+| Union | 25,255 | 131,689 |
 
-The union covers **25,194 of 25,629** representatives and
-**131,535 of 132,665** starting boxes.
+The union covers **25,255 of 25,629** representatives and
+**131,689 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -289,13 +296,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 753 | 48 | 128,545,323 | 64,272,385 | 1,306 | 0 |
+| 1 | 644 | 48 | 128,545,214 | 64,272,276 | 1,306 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **128,545,323** visits
-including at most **64,272,385** numerical discards.
+The conditional route still requires at most **128,545,214** visits
+including at most **64,272,276** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

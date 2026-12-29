@@ -377,3 +377,39 @@ forced-height cuts. Codes 44–46, 52–54 and 60–62 change the
 multiplier used on the corrected prices and their restoring term.
 The expanded mask test checks 882 forced-height and near-equality
 cases.
+
+## 13. Shortening the outer quarters
+
+Use H=111/128 and the [restricted table](star_signs.md#a-cut-in-the-outer-quarter).
+For a height x in either far quarter and a neighbour y with
+opposite weak sign, the face determinant gives
+
+    x² ≤ x² + y² − xy ≤ 3/4 < H².
+
+So if **every** far quarter has at least one such neighbour,
+the shortened cube already contains every feasible point of the
+entire product. The check uses closed quarters and requires a
+neighbour whose whole interval has the specified sign. It includes
+zero.
+
+Codes 64–67 require this geometry at every far position. Code 64
+uses the table alone. Codes 65, 66 and 67 use mode 10 on the
+surviving product with budgets 500/40/14, 9,000/56/15 and
+150,000/64/16 respectively. These are visits, projection cells
+and passes, with switch 500.
+
+Code 68 instead proves the [outside products](star_signs.md)
+as well. In the [second plan](star_outer.plan) read the index,
+then the inside method from 0 through 3 corresponding to the
+four budgets above, then one outside budget for each far
+position in increasing order. The verifier regenerates every
+product and checks the exact number of outside assignments.
+
+| Outside method | Mode | Visits | Cells | Passes |
+|---:|---:|---:|---:|---:|
+| 1 | 10 | 1,600 | 48 | 14 |
+| 2 | 10 | 25,000 | 64 | 16 |
+| 3 | 13 | 80,000 | 64 | 16 |
+
+For all three the switch is 500. These assignments also count
+as full products on the [starting grid](star_start.md).

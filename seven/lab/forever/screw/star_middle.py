@@ -85,6 +85,12 @@ def replay(jobs, first, rest):
             batch = {i: (4764940, jobs[i]) for i, k in first.items() if k == code}
             star_chain.run(exe, batch, star_orbits.BUDGETS[code])
 
+    cut = {i: k for i, k in rest.items() if k in star_strip.SHORTENED}
+    if cut:
+        import star_roof
+
+        star_roof.shortened(jobs, cut)
+        rest = {i: k for i, k in rest.items() if i not in cut}
     joint = {i: k for i, k in rest.items() if k in star_strip.JOINT}
     triple = {i: k for i, k in rest.items() if k in star_strip.TRIPLE}
     joint.update(triple)

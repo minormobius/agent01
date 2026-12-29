@@ -46,6 +46,7 @@ TRIPLE = {
     61: REMAINDER[45],
     62: REMAINDER[46],
 }
+SHORTENED = (64, 65, 66, 67, 68)
 CUTS = (
     (0, 2, 6, 11, 18, 27, 38, 50, 64),
     (0, 12, 24, 35, 45, 53, 59, 62, 64),
@@ -59,7 +60,10 @@ def partition(representatives):
     layers = {}
     for line in (HERE / "star_strip.plan").read_text().splitlines():
         n, *ids = map(int, line.split())
-        assert n in (8, 16, 24, 32, *REMAINDER, *JOINT, *TRIPLE) and n not in layers
+        assert (
+            n in (8, 16, 24, 32, *REMAINDER, *JOINT, *TRIPLE, *SHORTENED)
+            and n not in layers
+        )
         assert ids and ids == sorted(set(ids)) and set(ids) <= left
         layers[n] = ids
         left.difference_update(ids)
@@ -328,6 +332,13 @@ def main():
         const=33,
         help="replay the combined proofs using all three tables",
     )
+    group.add_argument(
+        "--shortened",
+        dest="slices",
+        action="store_const",
+        const=64,
+        help="replay products with the 111/128 cut",
+    )
     args = p.parse_args()
     if not __debug__:
         raise RuntimeError("Enable assertions")
@@ -369,6 +380,14 @@ def main():
             masks[n] = run(n, assigned, jobs)
     if combined:
         join_proofs(combined, jobs, masks[16], masks[24], masks.get(32))
+    if args.slices in (None, 64):
+        import star_roof
+
+        cut = {i: k for k, v in layers.items() if k in SHORTENED for i in v}
+        if cut:
+            star_roof.shortened(jobs, cut)
+        elif args.slices == 64:
+            p.error("No assignments for this group")
     if not args.slices:
         covered = set(jobs) - left
         print(

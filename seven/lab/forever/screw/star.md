@@ -29,6 +29,9 @@ all absolute heights are at most 27/32.
 with a stronger bound of .02 when two or more rays are polar.
 The [.0010079 bound extends to every absolute height at least .9999](star_apex.md#moving-off-a-pole).
 
+The [two-sign proof](star_signs.md) covers every ordinary star
+whose heights reach both +3/4 and −3/4.
+
 **What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded
 inside round 1. Those runs used floating-point bounds with padding.
