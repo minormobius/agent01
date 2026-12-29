@@ -10,6 +10,9 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[The complete ordinary seven-star bound and audit instructions](star_frontier.md) ·
+[Extending the edge rule to infinite speed ratios](rank_limits.md) ·
+[Why a bounded number of generators cannot suffice](rank_escape.md) ·
 [All 2,213 ordinary seven-star boxes after round five](star_r05.md) ·
 [A continuous region covering the ordinary seven-star remainder](star.md) ·
 [A line-free law below 1/4 is necessary](recenter.md) ·

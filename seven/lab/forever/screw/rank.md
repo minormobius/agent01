@@ -29,6 +29,11 @@ of the endpoint argument. The earlier [jump tests](rank_prices.md)
 give a weaker alternative. The surface cut inequality itself needs no
 numerical seven-star assumption.
 
+[The orbit mass argument](rank_escape.md) now excludes every
+family with a fixed bound on the number of generators of the
+stabilizer as a source of unbounded gap counts. The criterion
+also covers groups with a uniform additive loss in the cut bound.
+
 ## 1. A cut on a surface
 
 Use a quotient of the simply connected {3,7} tiling by a group of
