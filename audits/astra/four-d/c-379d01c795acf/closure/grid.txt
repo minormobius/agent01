@@ -1,0 +1,89 @@
+[caps]
+Signed tests 86 (1000000, 64, 16, 500, 14)
+86 of 86 proved, 2130846 visits, max depth 82.
+32109305 proved 239154 60
+32145558 proved 298335 56
+32108962 proved 159574 77
+32108808 proved 118355 78
+32108941 proved 147065 82
+92 of 92 proved, 10505 visits, max depth 22.
+37 of 37 proved, 7494 visits, max depth 22.
+7 of 7 proved, 5651 visits, max depth 22.
+Checked all 896 controls and regenerated the residual products.
+10 of 10 proved, 1323 visits, max depth 22.
+5 of 5 proved, 7606 visits, max depth 24.
+Complete layer 71 replay passed.
+
+[residual]
+Starting residual 3049
+16 slices per quarter. Kept all 224 controls. Tested 3049 representatives in 54792 passes.
+Checking residual hulls at budget 35.
+1415 of 1415 proved, 13287 visits, max depth 13.
+Checking residual hulls at budget 350.
+272 of 272 proved, 39165 visits, max depth 68.
+Checking residual hulls at budget 350.
+511 of 511 proved, 84555 visits, max depth 84.
+Checking residual hulls at budget 3600.
+333 of 333 proved, 344723 visits, max depth 125.
+Checking residual hulls at budget 45000.
+88 of 88 proved, 1220364 visits, max depth 114.
+Checking residual hulls at budget 350.
+5 of 5 proved, 1333 visits, max depth 71.
+Checking residual hulls at budget 3600.
+21 of 21 proved, 23937 visits, max depth 91.
+Checking residual hulls at budget 3600.
+396 of 396 proved, 365217 visits, max depth 42.
+Checking residual hulls at budget 185000.
+4 of 4 proved, 221953 visits, max depth 53.
+Checking residual hulls at budget 50000.
+4 of 4 proved, 121872 visits, max depth 38.
+Proved 3049 representatives. Saved 0 sets of masks.
+Passed residual 3049 13029
+
+[joined]
+Starting joined 3928
+16 slices per quarter. Kept all 224 controls. Tested 3928 representatives in 70704 passes.
+Proved 0 representatives. Saved 3928 sets of masks.
+Sector table. Kept all 224 controls. Tested 3928 representatives in 47136 passes.
+Proved 0 representatives. Saved 3928 sets of masks.
+Weighted sector table. Kept all 224 controls. Tested 1810 representatives in 21720 passes.
+Proved 0 representatives. Saved 1810 sets of masks.
+5 excluded by disjoint closed masks.
+345 of 345 proved, 4348 visits, max depth 30.
+1071 of 1071 proved, 137341 visits, max depth 70.
+520 of 520 proved, 74278 visits, max depth 77.
+100 of 100 proved, 70334 visits, max depth 128.
+3 of 3 proved, 16710 visits, max depth 91.
+10 of 10 proved, 14099 visits, max depth 111.
+67 of 67 proved, 33582 visits, max depth 38.
+1296 of 1296 proved, 135165 visits, max depth 75.
+324 of 324 proved, 317526 visits, max depth 103.
+37 of 37 proved, 357148 visits, max depth 32.
+3 of 3 proved, 961 visits, max depth 86.
+10 of 10 proved, 10459 visits, max depth 80.
+137 of 137 proved, 80780 visits, max depth 29.
+Proved all 3928 joint assignments.
+Passed joined 3928 17943
+
+[short]
+Starting short 179
+Checked all 896 controls and regenerated the residual products.
+8 of 8 proved, 74 visits, max depth 6.
+Checked all 896 controls and regenerated the residual products.
+1 of 1 proved, 456 visits, max depth 20.
+7 of 7 proved, 4947 visits, max depth 21.
+5 of 5 proved, 357965 visits, max depth 57.
+Checked all 896 controls and regenerated the residual products.
+1 of 1 proved, 314 visits, max depth 17.
+23 of 23 proved, 17975 visits, max depth 17.
+1 of 1 proved, 6011 visits, max depth 26.
+Checked all 896 controls and regenerated the residual products.
+27 of 27 proved, 9708 visits, max depth 21.
+9 of 9 proved, 10556 visits, max depth 33.
+128 of 128 proved, 57600 visits, max depth 25.
+48 of 48 proved, 286485 visits, max depth 47.
+1 of 1 proved, 62391 visits, max depth 54.
+1 of 1 proved, 67241 visits, max depth 36.
+2 of 2 proved, 93499 visits, max depth 42.
+Verified 179 full products by height cuts.
+Passed short 179 431

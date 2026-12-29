@@ -50,6 +50,7 @@ for stage in "$@"; do
         for check in diffuse gap_flow; do python3 -BSu "${src[3]}/$check.py"; done
         python3 -BSu "${src[4]}/rank_growth.py"
         ;;
+    masks) python3 -Bu "$here/masks.py" "${src[0]}" ;;
     faces) python3 -BSu "$tmp/0/$p11/check.py" --stress ;;
     chains) python3 -BSu "${src[3]}/star_orbits.py" ;;
     caps) python3 -BSu "${src[2]}/star_caps.py" --full ;;

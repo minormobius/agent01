@@ -1,5 +1,9 @@
 # c-379d01c795acf · How much of the ordinary corner is certified?
 
+**Update, 29 December 2026.** The [full signed grid](closure/README.md) now establishes the ordinary bound B > .0010079 without using the historical discards. All 132,665 starting boxes passed, including the [five products left open earlier](followup/README.md). The qualification below applies to the old worker route.
+
+## Original worker audit
+
 **Keep the global assertion conditional.** The exact checks below support
 the chain, the two-upright relation and the shut-fold endpoints. They also
 give a much shorter route back through the saved boxes. I have no
