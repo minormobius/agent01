@@ -143,9 +143,9 @@ All use switch 500.
 |---|---:|---:|---:|
 | 1 | 1,125 | 27,412 | 58 |
 | 2 | 39 | 40,578 | 43 |
-| 3 | 2 | 18,034 | 56 |
+| 3 | 4 | 33,351 | 56 |
 
-**1,166 of 1,176** products pass, with **10** remaining.
+**1,168 of 1,176** products pass, with **8** remaining.
 <!-- end collar -->
 
 Every one of the 51 exceptions to the first layer has an interval
@@ -156,6 +156,31 @@ At equality choose an interval toward zero in the first case
 and toward −1 in the second. In the second case such a height
 can occur only at 3 or 4. Negating all heights gives the opposite
 sign version.
+
+**The eight remaining products.** Suppose that B ≤ .0010079
+and t₀ ≥ .9999. At least six heights must then be strictly
+positive. More precisely, after reversal if necessary,
+
+    t₁, t₆ ∈ [.4875,.5125],    t₂ > 0,    t₃ > −.25,
+    .25 < t₄ ≤ .75,             t₅ > .75.
+
+There is a second high ray two steps away. There are only three
+possibilities for the two other free coordinates.
+
+* If t₃ ≤ .25, then t₂ ≤ .25.
+* If .25 < t₃ ≤ .75, then t₂ > .75 and t₃ ≤ .5.
+* Otherwise t₃ > .75.
+
+To check the strict endpoints, assign a height at any interior
+cut to the interval on its left, including zero in [−.25,0].
+Then choose the representative under reversal. The verifier
+checks the four lower endpoints in each remaining product.
+The first is nonnegative, the second is at least −.25, the
+third is .25 or .5 and the last is .75. When the second is
+−.25 or 0, the first is 0. When the second lies strictly
+between 0 and .75 it is .25 and the first is .75. Thus the
+three alternatives follow. Negating all heights gives the
+corresponding result near −1.
 
 For a uniform result take δ=10⁻⁸ and e=1/8,000. The same
 integer inequality (2e−δ)²≥6δ holds. Each of these 1,176

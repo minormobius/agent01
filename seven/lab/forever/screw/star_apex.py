@@ -161,6 +161,16 @@ def partition(kind):
             for i in ids:
                 values = list(map(int, rows[i].split()[4:12]))
                 assert Q in values and -Q not in values
+        # In the remaining wider products the four free lower endpoints
+        # have a short list of possibilities, up to reversal.
+        for i in groups.get(0, []):
+            a, b, c, d = (int(x) for x in rows[i].split()[4:12:2])
+            assert a >= 0 and b >= -Q // 4
+            assert c in (Q // 4, Q // 2) and d == 3 * Q // 4
+            if b <= 0:
+                assert a == 0
+            elif b != 3 * Q // 4:
+                assert a == 3 * Q // 4 and b == Q // 4
     groups[1] = sorted(left)
     return rows, groups
 
