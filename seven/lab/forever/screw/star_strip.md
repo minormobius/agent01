@@ -202,7 +202,8 @@ the product within budget.
 The first number on a plan line selects the method. For all methods
 with a further chain use N=16 and switch 500. Codes 17–19 use
 mode 2. Codes 20–21 use [the general weighted face formula](star_charge.md)
-of mode 4. Adding eight to a chain code selects the same budget
+of mode 4. Code 22 uses [the smaller speed mesh](star_curve.md)
+of mode 5. Adding eight to a chain code selects the same budget
 after [intersecting the two masks](star_sector.md).
 
 | Code | Slices | Further chain visits allowed per box | Cells | Passes per node |
@@ -214,6 +215,7 @@ after [intersecting the two masks](star_sector.md).
 | 19 | 16 | 3,600 | 56 | 15 |
 | 20 | 16 | 350 | 40 | 14 |
 | 21 | 16 | 3,600 | 56 | 15 |
+| 22 | 16 | 3,600 | 56 | 15 |
 
 The driver reconstructs all masks before replaying these proofs.
 Use `--slices 16` to replay the finer group, including these
@@ -278,6 +280,7 @@ whole product to pass the weighted chain with switch 500.
 | 33 | 35 | 32 | 10 | 4 |
 | 34 | 350 | 40 | 14 | 4 |
 | 35 | 3,600 | 56 | 15 | 4 |
+| 36 | 3,600 | 56 | 15 | 5 |
 
 Replay the two groups and check the closed interval logic with
 

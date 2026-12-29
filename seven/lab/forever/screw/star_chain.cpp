@@ -3,6 +3,7 @@
 // exhaustive coverage of the input height box, including polar faces.
 #define SEVEN_ROUND_FIVE
 #include "star.cpp"
+#include "star_curve.h"
 #include <array>
 #include <climits>
 #include <cstdio>
@@ -17,6 +18,7 @@ int largeProjection = 10;
 // 2 also propagates the split folds back through the adjacent faces.
 // 3 also uses the weighted polar relation and corrected prices.
 // 4 instead uses the general weighted face formula on every box.
+// 5 uses the same weighted faces with a certified half-size speed mesh.
 int refinement = 0;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
@@ -95,13 +97,17 @@ struct Prices {
     assert(-14 <= toll && toll <= 16);
     assert(x.lo >= 0 && x.hi <= Q && far0(d) <= 4 * Q);
     Curve c{int(truncDown(d.lo)), int(truncUp(d.hi)), toll};
+    // Use pairs of consecutive speed bins in mode 5. Both positions
+    // in the original tree will point to the same lower price.
+    int stride = refinement == 5 ? 2 : 1;
+    int reserve = stride == 2 ? 160 : 220;
     first = 0;
     int last = inf, pl = -1, pr = -1;
-    for (int k = 0; k < K; k++) {
-      L g0 = speeds[k], g1 = speeds[k + 1] + 1;
+    for (int k = 0; k < K; k += stride) {
+      L g0 = speeds[k], g1 = speeds[k + stride] + 1;
       if (g1 < x.lo) {
         tr[2 * K + k] = inf;
-        first = k + 1;
+        first = k + stride;
         continue;
       }
       constexpr int D = B * step;
@@ -113,32 +119,38 @@ struct Prices {
       };
       // At fixed |t|, a slow speed segment can start on a=1.
       // Include both ends of that diagonal whenever it crosses the box.
-      if (x.lo >= Q / 12 && k >= 500) {
+      if (x.lo >= Q / 12 && k >= (stride == 2 ? 512 : 500)) {
         int a = pl == -1 ? pin(k) : last;
-        last = pin(k + 1);
+        last = pin(k + stride);
         pl = -2;
         int v = min(a, last);
         if (x.hi >= g0 && x.hi <= g1)
-          v = min(v, c(k + 1, D, D, true));
-        tr[2 * K + k] = v - 130 - 120000000 / (k * k);
+          v = min(v, c(k + stride, D, D, true));
+        tr[2 * K + k] = stride == 2 ? v - 121 - 96000000 / (k * k)
+                                    : v - 130 - 120000000 / (k * k);
       } else {
         int l = int(W(x.lo) * D / g1),
             r = g0 <= x.hi ? D : int((W(x.hi) * D + g0 - 1) / g0);
         int a = pl == l && pr == r ? last : c(k, l, r, true);
-        last = c(k + 1, l, r, true);
+        last = c(k + stride, l, r, true);
         pl = l;
         pr = r;
-        tr[2 * K + k] = min(a, last) - 220;
+        tr[2 * K + k] = min(a, last) - reserve;
       }
     }
     int l = int(W(x.lo) * B * step / Q),
         r = int((W(x.hi) * B * step + Q - 1) / Q);
     last = c(0, l, r, false);
-    for (int k = 0; k < K; k++) {
-      int a = c(k + 1, l, r, false);
-      tr[4 * K - 1 - k] = min(last, a) - 220;
+    for (int k = 0; k < K; k += stride) {
+      int a = c(k + stride, l, r, false);
+      tr[4 * K - 1 - k] = min(last, a) - reserve;
       last = a;
     }
+    if (stride == 2)
+      for (int k = 0; k < K; k += 2) {
+        tr[2 * K + k + 1] = tr[2 * K + k];
+        tr[4 * K - 2 - k] = tr[4 * K - 1 - k];
+      }
     for (int j = 2 * K - 1; j; j--)
       tr[j] = min(tr[2 * j], tr[2 * j + 1]);
   }
@@ -872,7 +884,7 @@ struct Branch {
   bool recurse(Frame v, int dep, int layers = 0) {
     visits++;
     levels = max(levels, dep);
-    if (visits > maxnodes || dep > (refinement == 4 ? 128 : 70))
+    if (visits > maxnodes || dep > (refinement >= 4 ? 128 : 70))
       return false;
 
     if (refinement >= 2)
@@ -887,8 +899,7 @@ struct Branch {
     int credit = 0;
     if (useCap && !balanced::adjust(v.q, v.f, v.rel, toll, credit))
       return true;
-    if (refinement == 4 &&
-        !chord::adjust(v.q, v.f, v.rel, toll, credit, 16))
+    if (refinement >= 4 && !chord::adjust(v.q, v.f, v.rel, toll, credit, 16))
       return true;
     limitSum -= credit;
     int ans = test.run(v.q, v.f, rounds, maxSize, toll);
@@ -991,7 +1002,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 4);
+  assert(refinement >= 0 && refinement <= 5);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);
@@ -1014,6 +1025,8 @@ int main(int argc, char **argv) {
   }
   char q;
   assert(scanf(" %c", &q) == EOF && !ferror(stdin));
+  if (refinement == 5)
+    curvature::verify();
   prepare();
   int done = 0;
 #ifdef _OPENMP

@@ -207,6 +207,8 @@ of magnitude up to 1, adding at most 3.142 plus a rounding unit
 in magnitude at each knot.
 Including interpolation reserves each term has magnitude below
 17 and a walk has at most seven terms.
+See [the curvature certificate](star_curve.md) for mode 5, which
+uses 512 speed intervals on each branch.
 
 ## 4. Excluding an entire closed walk
 
@@ -428,6 +430,6 @@ by rational bounds. The arctangent for α uses the half-angle
 formula with tan(α/2)=√(1/2) followed by subtraction of π/4.
 The resulting argument has magnitude below .18. At degree 55 the
 alternating remainder is below 10⁻¹⁶ even after doubling.
-Each of the five modes returned OPEN on all 56 rotations and
+Each of the six modes returned OPEN on all 56 rotations and
 sign choices with the test budget. These checks can detect a
 false exclusion. Coverage of other stars still requires the proof.

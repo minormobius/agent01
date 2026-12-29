@@ -155,7 +155,7 @@ All **736,708** comparisons overlap, including 456 polar tests and
 456 other flat tests. At the poles it also checks both ends of
 the jump range to within 10⁻⁹ in the unscaled expression. These
 are regression tests. The analytic argument above covers the
-continuum. All five chain modes retain the 56 motion controls.
+continuum. The first five chain modes retain the 56 motion controls.
 
 For the second comparison, take all 25,629 representatives from
 [the original grid](star_start.md#quotient-of-the-initial-grid).

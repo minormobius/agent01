@@ -72,19 +72,21 @@ The two methods can overlap. Deduct their intersection just once.
 | Shared table, 16 slices | 1,840 | 7,770 |
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
 | 16 slices then chain, 350 nodes | 272 | 1,187 |
-| 16 slices then weighted chain, 350 nodes | 137 | 751 |
+| 16 slices then weighted chain, 350 nodes | 154 | 834 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
-| Two tables then weighted chain if needed, 350 nodes | 324 | 1,768 |
+| Two tables then weighted chain if needed, 350 nodes | 343 | 1,839 |
+| Two tables then 512-cell chain if needed, 3,600 nodes | 9 | 79 |
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
-| Three tables then weighted chain if needed, 350 nodes | 626 | 2,872 |
+| Three tables then weighted chain if needed, 350 nodes | 786 | 3,521 |
+| Three tables then 512-cell chain if needed, 3,600 nodes | 11 | 73 |
 | Proved by both methods | 1,241 | 10,136 |
-| Union | 22,574 | 120,565 |
+| Union | 22,790 | 121,520 |
 
-The union covers **22,574 of 25,629** representatives and
-**120,565 of 132,665** starting boxes.
+The union covers **22,790 of 25,629** representatives and
+**121,520 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -140,12 +142,12 @@ at index 2 and includes the pole itself.
 | 2 | 619 | 470 | 6,014 | 244,433 | 42 |
 | 3 | 63 | 2 | 62 | 393,680 | 48 |
 | 4 | 7 | 0 | 7 | 182,848 | 45 |
-| 5 | 5 | 0 | 5 | 81,063 | 28 |
-| 6 | 10 | 10 | 0 | 33,079 | 30 |
-| Containment after symmetry | | 10 | 11 | 0 | |
+| 5 | 6 | 0 | 6 | 103,238 | 28 |
+| 6 | 15 | 15 | 0 | 68,835 | 30 |
+| Containment after symmetry | | 11 | 14 | 0 | |
 
-The proof covers **1,629 of 1,733** round-one outputs and
-**14,253 of 14,304** round-two outputs.
+The proof covers **1,635 of 1,733** round-one outputs and
+**14,257 of 14,304** round-two outputs.
 <!-- end early -->
 
 The individual chain and early drivers accept `--layer N` for an individual replay and
@@ -206,13 +208,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 5,848 | 48 | 128,551,255 | 64,277,721 | 1,610 | 96 |
-| 2 | 96 | 40 | 149,429,511 | 74,714,127 | 1,353 | 51 |
-| 3 | 51 | 31 | 34,634,810 | 17,317,341 | 179 | 0 |
+| 1 | 5,483 | 48 | 128,550,890 | 64,277,356 | 1,610 | 90 |
+| 2 | 90 | 40 | 149,429,197 | 74,714,020 | 1,247 | 47 |
+| 3 | 47 | 29 | 31,523,314 | 15,761,615 | 131 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **312,615,576** visits
-including at most **156,309,189** numerical discards.
+The conditional route still requires at most **309,503,401** visits
+including at most **154,752,991** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even
