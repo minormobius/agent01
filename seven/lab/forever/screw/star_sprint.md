@@ -81,7 +81,7 @@ replays above.
 
 ## Working back to round three
 
-The new [round-three replay](star_r03.py) covers **2,190 of 2,672**
+The new [round-three replay](star_r03.py) covers **2,464 of 2,672**
 reported outputs at B > .0010079. It uses only the continuous region
 and the general chain. The [plan](star_r03.plan) lists a layer number
 followed by zero-based indices in the entire 48-part round-three
@@ -102,6 +102,7 @@ to compare the input with the pinned seven-data export used above.
 |---|---:|---:|---:|---:|
 | Continuous region | 715 | | | 1,957 |
 | Layer 1, 120 nodes, 40 cells, 14 passes, switch 500 | 1,475 | 16,055 | 24 | 482 |
+| Layer 2, 1,800 nodes, 56 cells, 15 passes, switch 500 | 274 | 126,880 | 44 | 208 |
 
 The chain now caches the interval arctangent at the precise pair
 of integer arguments (u, u+1), with one cache per thread. Its
