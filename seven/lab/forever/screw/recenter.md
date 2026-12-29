@@ -149,3 +149,9 @@ growth flow here. In the direct route the
 [nonabelian stabilizer issue](cuts.md#6-a-restriction-on-the-stabilizer-exception)
 has not been disposed of. Excluding line-free laws as such would suffice
 for both. Finding one would still require a lift to an embedded sheet.
+
+[Surface cuts and essential loops](rank.md) give a quantitative
+restriction on the direct route. The loss of growth is bounded by
+an integral of topological charges on finite sets. The result
+allows some nonabelian stabilizers. It leaves open the possible
+density of these charges and the binary case with infinite ratios.
