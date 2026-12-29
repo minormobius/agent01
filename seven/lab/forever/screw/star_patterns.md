@@ -143,3 +143,7 @@ the complement of the 54 are part of the last command.
     python3 -BS star_patterns.py
     python3 -BS star_patterns.py --replay
     python3 -BS star_lift.py --all
+
+[The next height tests](star_range.md) give a forced obtuse
+fold in every multiple-steep pattern and further restrictions
+at both ends of the remaining range of maximum heights.
