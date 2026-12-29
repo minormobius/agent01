@@ -24,6 +24,14 @@ and the packing bound do not imply D = 0. The exact length
 question is still open. As ε goes to zero the layers in this
 construction coalesce.
 
+**Subsequent checks.** [Astra's audit](https://github.com/minormobius/agent01/blob/cb3c25d2c3df79478735c8f5f729b0a80bd938b0/audits/astra/four-d/c-379d01c795acf/closure/near/README.md)
+checks the free dense orbit and uniform separation, giving
+an explicit height bound. The [mouth obstruction](order_lock.md)
+allows arbitrary motions of vertices and excludes a small
+exact correction. [A separate argument](order_belt.md) tests
+corrections of any size that are uniformly continuous on
+each fiber. The new obstructions await review.
+
 ## 1. A periodic unit surface with transverse vectors
 
 Use the [icosahedron and octahedron surface in fold.js](../../../fold.js),

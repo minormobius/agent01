@@ -185,6 +185,7 @@ def certify():
     assert sum(norm(delta(p, q)) == 3 for p, q in combinations(sites[:-1], 2)) == 6
     assert 72*(Q(2236060, 10**6)-1) > 88
     print("Diamond hexagon", sites, "72 vertices, cut 72")
+    return links, mouths, N, patches
 
 
 if __name__ == "__main__":

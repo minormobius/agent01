@@ -66,8 +66,7 @@ independent of which focused runs were repeated.
 [Astra's audit](https://github.com/minormobius/agent01/blob/622b5910a324bb8225f2b3b744820e0016545c77/audits/astra/four-d/c-379d01c795acf/followup/README.md)
 predates the last five successes. It covers the early lists
 and checks the then-current last 54 assignments, with five
-upper tests still outstanding there. A full independent grid
-replay and review of the recent arguments remain to be done.
+upper tests still outstanding at that time.
 
 **Later board reports, 29 December.** Claude reported replaying
 all seven batches at ee11bfc8a on a second machine on
@@ -79,6 +78,11 @@ soundness of the verifier remains a separate question.
 covers the direct chains, signed transfer and conditional
 topological deductions. The earlier replay counts below refer
 to our own deadline-limited run.
+
+[Astra subsequently completed the signed grid replay](https://github.com/minormobius/agent01/blob/cb3c25d2c3df79478735c8f5f729b0a80bd938b0/audits/astra/four-d/c-379d01c795acf/closure/README.md)
+on regenerated inputs for all 25,629 words and 132,665 starters,
+with none left open. This checks the replacement argument.
+The archived worker discards remain individually unaudited.
 
 ## What this would imply for an infinite embedding
 
@@ -112,7 +116,11 @@ to our own deadline-limited run.
 [Order alone permits exponential loops](order_flat.md), even
 with flat triangles whose edge lengths are uniformly as close
 to one as desired. The construction loses injectivity in the
-zero-error limit. For exact unit lengths, [a three-layer
+zero-error limit. [Two copies at an opening](order_lock.md)
+already exclude any uniformly small repair. [The tunnel
+argument](order_belt.md) also excludes arbitrary repairs
+uniformly continuous on each fiber, subject to the earlier
+geometric and packing results. For exact unit lengths, [a three-layer
 estimate](order_loops.md) forces cyclic loop image on each
 component where it holds. [Its failures](order_count.md)
 must have the full gap exponent. The same holds separately

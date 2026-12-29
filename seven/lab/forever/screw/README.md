@@ -10,6 +10,8 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Why two nearby copies cannot have equal edge lengths](order_lock.md) ·
+[Why arbitrarily large continuous corrections fail at a tunnel](order_belt.md) ·
 [Flat triangles arbitrarily close to unit lengths permit exponential loops](order_flat.md) ·
 [What layer order rules out on unit edges](order_loops.md) ·
 [Zero and infinite slopes on a single analytic branch](order_power.md) ·
