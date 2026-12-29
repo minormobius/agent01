@@ -10,11 +10,11 @@ It regenerates each open closed product down to integer endpoints.
 It does not rely on discard decisions by any historical worker.
 
 <!-- numbers -->
-At the 25,620-word checkpoint, **132,627 of 132,665** starting
-boxes pass in full. The other 38 reduce to 6 double and
-3 triple words. Above 15/16 these have 21 marked products.
-Of these, 8 pass in 107,531 visits and 3 are contained in earlier
-products up to symmetry. That leaves **10 explicit products**.
+At the 25,622-word checkpoint, **132,637 of 132,665** starting
+boxes pass in full. The other 28 reduce to 5 double and
+2 triple words. Above 15/16 these have 16 marked products.
+Of these, 6 pass in 69,202 visits and 3 are contained in earlier
+products up to symmetry. That leaves **7 explicit products**.
 The counts use the signed runs and checked assignments. The
 combined replay below has not been run end to end.
 <!-- end numbers -->
@@ -23,14 +23,13 @@ combined replay below has not been run end to end.
 
 Call a ray a shared neighbour if both adjacent heights reach
 3/4. There is at least one by the [spacing theorem](star_patterns.md#no-adjacent-steep-rays).
-In any ordinary counterexample **every shared height is strictly
-below 1/2**. With exactly two steep rays the shared height also
-exceeds 1/4.
+In any ordinary counterexample **each shared height lies strictly
+between 1/4 and 1/2**. At most one nonsteep height reaches 1/2.
 
 Indeed [the lower band is now complete](star_range.md#closing-the-band-through-1516).
 Choose digit 7 at every height equal to 3/4. All outstanding
-upper products have only digits 4 or 5 at shared neighbours.
-Doubles always have digit 5 there. This holds for the omitted
+upper products have digit 5 at shared neighbours and at most
+one digit 6. This holds for the omitted
 branches covered by symmetry too, since it is a property of
 the entire word. The inequalities are strict since one could
 choose digit 6 at 1/2 and digit 4 at 1/4. The inventory checks
@@ -41,9 +40,13 @@ these conditions on every outstanding word.
 In a double, the two remote heights, at distance at least two
 from both steep rays, are **strictly below 1/4**. The inventory
 checks that they have digits at most 4. At equality one could
-take digit 5 instead. Thus at most five heights exceed 1/4.
-In a triple **at least six heights exceed 1/4**, using digit 4
-at equality. If M ≥ .99 [all seven do](star_surf.md).
+take digit 5 instead. The other five digits are at least 5.
+At 1/4 one could take digit 4, so all five heights exceed 1/4.
+In a triple **all seven heights exceed 1/4** by the same test.
+This works throughout the band, independently of the
+[marked test above .99](star_surf.md). In particular no height
+equals 1/4. Either five consecutive heights or all seven are
+above this cut.
 
 Now suppose a height equals 3/4. Give it digit 7 and give every
 other such height digit 7 as well. Changing only the chosen digit
@@ -60,30 +63,28 @@ products omitted by symmetry. All negative heights are above
 With the same orientation the stronger [fold test](star_short.md#fold-beyond-120-degrees)
 implies
 
-    Σ tᵢ > 4091/2000 = 2.0455,        Σ tᵢ² > 87/50 = 1.74.
+    Σ tᵢ > 4091/2000 = 2.0455,        Σ tᵢ² > 9/5 = 1.8.
 
 Thus the sum of the seven unit directions has norm above 2.0455.
-For three steep heights all heights are positive. Just the three
-give sums greater than 15/16 + 2(3/4) and (15/16)² + 2(3/4)²,
-respectively.
+For three steep heights the stronger individual conclusions give
+
+    Σ tᵢ > 15/16 + 2(3/4) + 4(1/4) = 3.4375,
+    Σ tᵢ² > (15/16)² + 2(3/4)² + 4(1/4)² = 2.25390625.
 
 For a double, let x=M and z be the steep heights at 0 and 2,
-and y the shared height. In this order at least one of the outside
-neighbours t₃,t₆ exceeds 1/4. Moreover **either both exceed 1/4
-or both remote heights t₄,t₅ are positive**. This follows from
-the checked digits by taking digit 4 at 1/4 and digit 3 at zero.
-As t₄,t₅ exceed −1/4 and the outside neighbours are positive,
-the four heights sum to a positive number in either case.
+and y the shared height. Both outside neighbours t₃,t₆ exceed
+1/4. Since t₄,t₅ exceed −1/4, the four heights sum to a
+positive number.
 
 For x ≤ .986 the signed tests force z > .858. Thus
 
     x + z + y > 15/16 + .858 + 1/4 = 2.0455,
-    Σ tᵢ² > (15/16)² + .858² + 2(1/4)² = 1.74007025.
+    Σ tᵢ² > (15/16)² + .858² + 3(1/4)² = 1.80257025.
 
 For x > .986 both neighbours of x exceed .34 by the determinant
-bound (x−√(3−3x²))/2. Now x+z+y > .986+.75+.34 and the four
-squares at the two steep rays and both neighbours of x exceed
-.986²+.75²+2(.34)² = 1.765896.
+bound (x−√(3−3x²))/2. Now x+z+y > .986+.75+.34 and the five
+squares at the steep rays and their neighbours exceed
+.986²+.75²+2(.34)²+.25² = 1.828396.
 
 ## Building the remaining list
 

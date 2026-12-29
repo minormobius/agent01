@@ -70,16 +70,16 @@ def divide(words, plan):
         d = words[key // 7]
         shared = [x for j, x in enumerate(d) if d[j - 1] == d[(j + 1) % 7] == 7]
         assert len(shared) == d.count(7) - 1
-        assert level == 32 and max(shared) <= 5
+        assert level == 32 and set(shared) == {5}
+        assert d.count(6) <= 1
         if d.count(7) == 2:
             assert shared == [5]
             j = next(k for k in range(7) if d[k] == d[(k + 2) % 7] == 7)
             v = d[j:] + d[:j]
-            assert min(v[3], v[6]) >= 4 and max(v[3], v[6]) >= 5
-            assert min(v[3], v[6]) >= 5 or min(v[4:6]) >= 4
+            assert min(v[3], v[6]) >= 5
             assert max(v[4:6]) <= 4
         else:
-            assert sum(x >= 5 for x in d) >= 6
+            assert min(d) >= 5
     return pending, dict(paid), copied
 
 
