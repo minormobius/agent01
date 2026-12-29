@@ -81,8 +81,8 @@ The two methods can overlap. Deduct their intersection just once.
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
 | 16 slices then chain, 350 nodes | 272 | 1,187 |
 | 16 slices then weighted chain, 350 nodes | 513 | 1,831 |
-| 16 slices then 512-cell chain, 3,600 nodes | 179 | 969 |
-| 16 slices then 512-cell chain, 45,000 nodes | 43 | 277 |
+| 16 slices then 512-cell chain, 3,600 nodes | 187 | 1,001 |
+| 16 slices then 512-cell chain, 45,000 nodes | 49 | 309 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
@@ -92,22 +92,22 @@ The two methods can overlap. Deduct their intersection just once.
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
 | Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
-| Three tables then 512-cell chain if needed, 3,600 nodes | 309 | 1,560 |
+| Three tables then 512-cell chain if needed, 3,600 nodes | 313 | 1,569 |
 | Three tables then 512-cell chain if needed, 45,000 nodes | 32 | 162 |
 | 16 slices then chain with fold cuts, 350 nodes | 5 | 33 |
 | 16 slices then chain with fold cuts, 3,600 nodes | 21 | 155 |
-| 16 slices then chain with pole cases, 3,600 nodes | 382 | 1,850 |
-| 16 slices then chain with sector speeds, 185,000 nodes | 2 | 17 |
+| 16 slices then chain with pole cases, 3,600 nodes | 396 | 1,907 |
+| 16 slices then chain with sector speeds, 185,000 nodes | 3 | 23 |
 | Two tables then chain with fold cuts if needed, 3,600 nodes | 10 | 70 |
-| Two tables then chain with pole cases if needed, 3,600 nodes | 74 | 311 |
+| Two tables then chain with pole cases if needed, 3,600 nodes | 75 | 313 |
 | Three tables then chain with fold cuts if needed, 350 nodes | 3 | 21 |
 | Three tables then chain with fold cuts if needed, 3,600 nodes | 10 | 66 |
 | Three tables then chain with pole cases if needed, 3,600 nodes | 146 | 664 |
 | Proved by both methods | 1,286 | 10,241 |
-| Union | 25,160 | 131,397 |
+| Union | 25,194 | 131,535 |
 
-The union covers **25,160 of 25,629** representatives and
-**131,397 of 132,665** starting boxes.
+The union covers **25,194 of 25,629** representatives and
+**131,535 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -289,13 +289,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 828 | 48 | 128,545,398 | 64,272,460 | 1,306 | 0 |
+| 1 | 753 | 48 | 128,545,323 | 64,272,385 | 1,306 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **128,545,398** visits
-including at most **64,272,460** numerical discards.
+The conditional route still requires at most **128,545,323** visits
+including at most **64,272,385** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

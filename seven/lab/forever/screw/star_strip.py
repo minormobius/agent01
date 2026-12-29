@@ -25,6 +25,9 @@ REMAINDER = {
     41: (3600, 56, 15, 500, 8),
     42: (3600, 56, 15, 500, 9),
     43: (185000, 64, 16, 500, 10),
+    44: (50000, 64, 16, 500, 11),
+    45: (50000, 64, 16, 500, 12),
+    46: (50000, 64, 16, 500, 13),
 }
 
 
@@ -39,6 +42,9 @@ TRIPLE = {
     57: REMAINDER[41],
     58: REMAINDER[42],
     59: REMAINDER[43],
+    60: REMAINDER[44],
+    61: REMAINDER[45],
+    62: REMAINDER[46],
 }
 CUTS = (
     (0, 2, 6, 11, 18, 27, 38, 50, 64),
@@ -152,7 +158,7 @@ def joint(digits, uniform, sector, charged=None):
 
 def chain_box(code, box):
     """Pin the heights of an edge on which the unit difference is forced."""
-    if code not in (23, 31, 37, 43, 51, 59):
+    if code not in (23, 31, 37, 43, 44, 45, 46, 51, 52, 53, 54, 59, 60, 61, 62):
         return box
     q = 10**12
     x = list(map(int, box.split()))

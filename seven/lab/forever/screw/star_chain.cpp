@@ -24,7 +24,11 @@ int largeProjection = 10;
 // 8 also bisects wide folds of a single sign for that transition.
 // 9 branches on exact poles and contracts the complementary angles.
 // 10 uses the signed sector support for unbounded projection cells.
+// 11, 12 and 13 scale the same signed charge by 3/2, 7/4 and 5/4.
 int refinement = 0;
+int quarters() {
+  return refinement == 11 ? 6 : refinement == 12 ? 7 : refinement == 13 ? 5 : 4;
+}
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
 constexpr L truncDown(L x, L y = Z) { return x / y - (x % y < 0); }
@@ -81,7 +85,7 @@ struct Curve {
       // At fixed speed, height and weight the corrected cost is affine
       // in D. Take the least of the two whole endpoint expressions.
       auto endpoint = [&](int d) {
-        return row[j].get(d, d, slow, k) - int(truncUp(L(toll) * d, 16));
+        return row[j].get(d, d, slow, k) - int(truncUp(L(toll) * d * quarters(), 64));
       };
       return min(endpoint(dl), endpoint(dr));
     };
@@ -996,6 +1000,9 @@ struct Branch {
       return true;
     if (refinement >= 4 && !chord::adjust(v.q, v.f, v.rel, toll, credit, 16))
       return true;
+    // The correction is outside the speed weight. Both the fold term
+    // and its compensating lower bound use the same nonnegative factor.
+    credit = int(truncDown(L(credit) * quarters(), 4));
     limitSum -= credit;
     int ans = test.run(v.q, v.f, rounds, maxSize, toll);
     bool closed = ans > limitSum;
@@ -1123,7 +1130,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 10);
+  assert(refinement >= 0 && refinement <= 13);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);

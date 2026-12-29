@@ -68,8 +68,18 @@ def check_forced():
         if slack == 0:
             bounds[i] = (q // 2,) * 2
             bounds[j] = (-q // 2,) * 2
-        for code in (22, 23, 30, 31, 36, 37, 42, 43, 50, 51, 58, 59):
-            expected = line(bounds) if code in (23, 31, 37, 43, 51, 59) else original
+        for code in (
+            22,
+            23,
+            30,
+            31,
+            36,
+            37,
+            *range(42, 47),
+            *range(50, 55),
+            *range(58, 63),
+        ):
+            expected = original if code in (22, 30, 36, 42, 50, 58) else line(bounds)
             assert chain_box(code, original) == expected
             count += 1
     print(f"Checked {count} forced-height and near-equality cases.")

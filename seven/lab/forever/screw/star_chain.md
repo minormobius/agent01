@@ -206,7 +206,9 @@ The [general correction](star_charge.md) allows coefficients
 of magnitude up to 1, adding at most 3.142 plus a rounding unit
 in magnitude at each knot.
 Including interpolation reserves each term has magnitude below
-17 and a walk has at most seven terms.
+17 and a walk has at most seven terms. For modes 11 to 13
+the [scaled correction](star_factor.md#2-integer-implementation)
+raises this bound to 19 per term.
 See [the curvature certificate](star_curve.md) for mode 5, which
 uses 512 speed intervals on each branch.
 
@@ -616,3 +618,10 @@ rounded out to include whole price cells. A saturated upper speed
 continues to include arbitrarily fast motion. The sector proof
 allows both half-lines of the projection grid. The remaining
 charge, walk and branching operations are unchanged.
+
+### 7.10 Changing the multiplier
+
+[Modes 11, 12 and 13](star_factor.md) keep the geometry and
+speed bounds of mode 10. They multiply the payment correction
+and its restoring term by 3/2, 7/4 and 5/4 respectively, with
+outward integer rounding on both terms.

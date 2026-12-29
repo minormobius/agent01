@@ -368,3 +368,12 @@ Representative 22322 previously reached depth 129 after
 9,561 visits in mode 5. Code 43 proves it in 6,627 visits
 at depth 34. The [mask tests](star_masks.py) check 504 exact
 and near-boundary cases across modes 5, 9 and 10.
+
+## 12. Scaled fold charges
+
+[The additional methods](star_factor.md#3-replay-assignments)
+use the same three kinds of products as §11, with the same
+forced-height cuts. Codes 44–46, 52–54 and 60–62 change the
+multiplier used on the corrected prices and their restoring term.
+The expanded mask test checks 882 forced-height and near-equality
+cases.
