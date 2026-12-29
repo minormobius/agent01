@@ -21,6 +21,9 @@ bound on stabilizer rank as a source of unbounded gap counts.
 topology to occur within fixed-size cubes.
 [The scalar closure argument](diffuse.md) would give the
 strict upper bound 1/4 for the full packing exponent too.
+[The weighted cut argument](gap_flow.md) gives a path from
+every gap to a sparse exception, with an exponential lower
+bound on displacement along the path.
 The 3D problem remains open.
 
 ## Historical output lists

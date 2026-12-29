@@ -107,6 +107,16 @@ The command below with `--full` replays this layer. The run
 also saved the signed checker output for counting, without
 changing the checker.
 
+### Fresh replay of the individual chains
+
+The [individual chain plan](star_start.md#quotient-of-the-initial-grid)
+also passed a separate replay on 29 December. All five layer
+counts and depths matched the original table exactly. The run
+covered 9,973 words representing 60,475 starting boxes in
+342,727 visits to depth at most 70. Reproduce with
+`OMP_NUM_THREADS=4 python3 -BS star_orbits.py`. This replay and
+the one above concern parts of the full proof.
+
 ## Reproduction
 
 Use Python 3.11 or later with assertions enabled, and g++ with
