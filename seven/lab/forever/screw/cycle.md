@@ -6,6 +6,9 @@
 [Symbolic checks](cycle_algebra.py) · [Two long fans](eleven.md) ·
 [Outward propagation](outward.md)
 
+**Follow-up.** [The moving-tail argument](tail.md) reduces positive D
+with one line to an ordinary seven-star inequality at quarter power.
+
 ## Result and scope
 
 **No positive multiplier works** for the two-ring motion of
