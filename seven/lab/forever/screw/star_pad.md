@@ -17,8 +17,8 @@ number returned after deleting cells is only a test at that threshold.
 
 This note proposes a sufficient arithmetic model and a proof under
 that model. The executable assumptions and the estimates below need
-independent review. No trace of the worker binaries or environment
-is in the checked reports. The rational script checks the approximation
+independent review. The reports identify the runner image and source, but omit the compiled
+binaries and full inherited environment. The rational script checks the approximation
 polynomial and error constants, not arbitrary compiled C++.
 Do **not** count the old discards among the independently replayed
 integer boxes.
@@ -49,6 +49,43 @@ These are assumptions to investigate on the old machines. The cited
 build flags include native code generation and relaxed options.
 The following bounds use the slack in the **decision**, not any
 assumed distribution of rounding errors.
+
+### Evidence from the actual machines
+
+I checked the work-job logs of all five runs below using the GitHub
+Actions API. All **60** work jobs report success and the same image,
+`ubuntu-26.04` version `20261214.36.1`. The
+[job IDs and image metadata](star_workers.tsv) have one row per pool.
+Each pool hosts four parts. The
+[image inventory](https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md)
+lists the g++ selector package as `4:15.2.0-5ubuntu1` and GNU C++
+13.4.0, 14.3.0 and 15.2.0. A package inventory does not identify
+the exact instruction stream or give math library error bounds.
+
+| Reports | Actions run | Source recorded by the collector |
+|---|---|---|
+| out-17 | [52049698050](https://github.com/minormobius/agent01/actions/runs/52049698050) | [2f011b35](https://github.com/minormobius/agent01/tree/2f011b35d5773518a836233d52ccfa8b77f6bf2b) |
+| out-18 | [52085488987](https://github.com/minormobius/agent01/actions/runs/52085488987) | [85994cad](https://github.com/minormobius/agent01/tree/85994cad2111ec30dd2431ddf36092edd27401e5) |
+| out-19 | [52128113785](https://github.com/minormobius/agent01/actions/runs/52128113785) | [6e61b6b2](https://github.com/minormobius/agent01/tree/6e61b6b28df4748be62648c8a54ceb6738b4db04) |
+| out-20 | [52155350523](https://github.com/minormobius/agent01/actions/runs/52155350523) | [95f66dc2](https://github.com/minormobius/agent01/tree/95f66dc27395fe9e88a77e66529b14c8998f92b2) |
+| out-21 | [52197998760](https://github.com/minormobius/agent01/actions/runs/52197998760) | [bc1eb171](https://github.com/minormobius/agent01/tree/bc1eb171b64583644f31c93b4daf56a9a4a9d78d) |
+
+The Git blob IDs at these five revisions agree for the workflow
+(`9c6e352c`), Node runner (`7b9d2566`), corner_box.cpp
+(`beac2a90`) and rule (`7cf44e58`). Both early runs use the same
+corner_pool.py (`e4b09a4b`). All three later ones use the same
+corner_guard.cpp (`705afa8f`) and corner_guard.py (`d8455342`).
+The compiler options in both Python drivers are
+
+    g++ -O3 -march=native -fno-math-errno -fno-trapping-math
+        -ffinite-math-only -fno-signed-zeros -fopenmp -w
+
+The workflow, Node runner and Python drivers have no ROUNDS
+assignment. The work logs contain no reported ROUNDS override.
+The drivers inherit the process environment, so this evidence
+supports the default 16 without proving it. No worker disassembly
+was recovered. The shared image narrows the target of a compiler
+audit considerably. The remaining model checks still matter.
 
 ## 1. The covering invariant
 
