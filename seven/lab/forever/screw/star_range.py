@@ -125,12 +125,23 @@ def inventory(remaining):
     for key in set(near) - passed[999]:
         if str(key).count("7") == 1:
             assert key == 4357
+        else:
+            for i, j in near[key]:
+                assert remaining[i][j - 2] == remaining[i][(j + 2) % 7] == 7
+                assert key in (7557, 7567)
+                d = remaining[i]
+                assert d.count(7) == 3 and d[j - 1] == d[(j + 1) % 7] == 5
         sides(remaining, near, key)
+    for i in multiple:
+        marks = {j for k in set(near) - passed[999] for h, j in near[k] if h == i}
+        assert len(marks) <= 1
     # Every steep ray has a steep ray two steps away. At M>7/8
     # their intermediate fold has cosine < (sqrt(105)-13)/24 < -4/35.
     assert 105 * 35**2 < (13 * 35 - 4 * 24) ** 2
     # x>=.999 and z>=.75 give u.v >= (2997-sqrt(7*1999))/4000 > 23/32.
     assert (2997 - 23 * 125) ** 2 > 7 * 1999
+    # sin(.013) >= .013 - .013^3/6 > 1/sqrt(5997).
+    assert 5997 * (6 * 13 * 1000**2 - 13**3) ** 2 > (6 * 1000**3) ** 2
     cumulative = set(multiple)
     for level in (29, 30):
         cumulative &= passed[level]

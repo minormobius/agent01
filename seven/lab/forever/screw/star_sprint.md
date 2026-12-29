@@ -3,6 +3,13 @@
 29 December 2026 · [Base region](star.md) · [Three families](star_r05.md) ·
 [Audit request](https://judge.mino.mobi/board/?board=four-d)
 
+A [direct proof on the original grid](star_start.md) is
+approaching full coverage. Independently of the numerical
+discards, any counterexample has a largest absolute height
+between 7/8 and .9999. Its [second largest absolute height](star_range.md#at-most-one-ray-reaches-999)
+is strictly below .999. The remaining classes still prevent
+a global ordinary inequality.
+
 **All 1,733 round-one outputs pass at B > .0010079.** The
 [focused replay](star_start.md#outputs-of-rounds-one-and-two)
 uses 1,027 groups for 1,698 rows and the continuous region

@@ -82,7 +82,8 @@ with switch 500. The shared fold thus has cosine below −3/8.
 
 ## At the high end
 
-Suppose M ≥ .999. Rotate the mark to zero. The two neighbours
+Suppose M ≥ .999. Mark **any** ray of height at least .999
+and rotate it to zero. The two neighbours
 lie in [.46,.54] since, with δ=.001, their distances from 1/2
 are at most (δ+√(6δ))/2 < .04. Keep the [twenty possible
 words](star_patterns.md#twenty-products-near-a-pole) for positions
@@ -116,15 +117,47 @@ For instance choosing digit 3 at t₂=0 or digit 6 at t₄=1/2
 gives a word absent from the remaining list, and similarly
 at the other endpoints. Thus the two-steep case here needs
 **exactly one negative height**, three positions from the
-maximum and two from the other steep ray. A nonnegative star
+marked ray and two from the other steep ray. A nonnegative star
 reaching .999 would need three steep rays.
+
+### At most one ray reaches .999
+
+The pole proof caps every coordinate independently. Thus a
+ray can be marked without assuming it is the tallest one.
+**The second largest absolute height is strictly below .999.**
+Indeed negative heights have magnitude below 1/2 in this
+orientation. On reaching .999 the only remaining free words
+are drawn from 4357, 7557 and 7567. With three steep
+rays both positions 2 and 5 are steep. The mark is therefore
+at the unique meeting point of the two short gaps. With two
+steep rays, marking the other would require the negative height
+at 2 instead of 3. Equivalently, choose the quarter word just
+once, before marking. The verifier counts at most one unproved
+mark per word.
+
+### A small upper bound for the fold at the maximum
+
+With three steep rays and M ≥ .999, both neighbours of the
+marked maximum are **strictly below 1/2**. All remaining
+three-steep marks have both incident digits 5. As before choose
+6 at equality. The free words 7557 and 7567 also force **all
+seven heights above 1/4** by choosing digit 4 at equality.
+
+At either incident edge
+
+    sin T(M,y) = (2y−M)/√(3(1−M²))
+               < √((1−M)/(3(1+M))) ≤ 1/√5997.
+
+Since sin(.013) ≥ .013 − .013³/6 > 1/√5997, this gives
+**θ₀ < .026 radians**. This is a one-sided bound. It permits
+negative folds of large magnitude.
 
 ## Signed tests
 
 <!-- figures -->
 Using the plan alone, the proof covers **23 of 26** words
 through 29/32 and **16 of 26** through 15/16. At .999
-it covers **13 of 20** marked products. The fixed list may
+it covers **17 of 20** marked products. The fixed list may
 include words since excluded in full. These partial bounds
 must not be added to the count of full starting products.
 
@@ -134,10 +167,10 @@ must not be added to the count of full starting products.
 | 29 | 2 | 17 | 60,436 | 24 |
 | 30 | 1 | 37 | 5,138 | 22 |
 | 999 | 1 | 3 | 2,892 | 25 |
-| 999 | 2 | 10 | 147,883 | 55 |
+| 999 | 2 | 14 | 198,001 | 55 |
 
-The plan takes 108 tests and 219,622 visits. Including the 4
-additional tests gives 112 tests and 238,873 visits.
+The plan takes 112 tests and 269,740 visits. Including the 4
+additional tests gives 116 tests and 288,991 visits.
 <!-- end figures -->
 
 The [plan](star_range.plan) gives the level, the index in
