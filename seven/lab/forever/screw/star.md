@@ -24,7 +24,7 @@ also covers all 14,304 round-two boxes.
 The [direct cover](star_start.md) also handles a subset of the
 original grid independently of the numerical exclusions.
 It includes the entire [central cube](star_middle.md) where
-all absolute heights are at most 1/2.
+all absolute heights are at most 3/4.
 [All stars with a polar ray](star_apex.md) pass at the same threshold,
 with a stronger bound of .02 when two or more rays are polar.
 The [.0010079 bound extends to every absolute height at least .9999](star_apex.md#moving-off-a-pole).

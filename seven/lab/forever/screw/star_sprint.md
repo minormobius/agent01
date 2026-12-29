@@ -202,14 +202,15 @@ keep the speed and price on the same side of a fold cut.
 
 ## Where a counterexample would have to lie
 
-If [all seven absolute heights are at most 1/2](star_middle.md),
-then B > .0010079, including equality at the half-height cut.
-The focused replay regenerates the entire central cube.
-Consequently the largest absolute height of a counterexample
-would be strictly between 1/2 and [.9999](star_apex.md#moving-off-a-pole).
-If it does not exceed 3/4, [at least five consecutive absolute heights](star_middle.md#a-restriction-up-to-three-quarters)
-must be at most 1/4. Exactly one must exceed 1/2 and at
-least one of its neighbours has the opposite sign in height.
+The [three-quarter proof](star_middle.md) covers all 8,260
+representatives in the cube |tᵢ|≤3/4. Together with the
+[near-pole proof](star_apex.md#moving-off-a-pole) this implies
+that any ordinary counterexample to B > .0010079 satisfies
+
+    3/4 < maxᵢ |tᵢ| < .9999.
+
+The 15 last cases in the smaller cube take 85,167 visits.
+The independent shorter half-height proof uses 650 products.
 
 [Every star with a polar ray](star_apex.md) has B > .0010079.
 Two polar rays force B > .02. [Two absolute heights at least .999999](star_apex.md#two-rays-near-the-poles)

@@ -1,13 +1,13 @@
-# A counterexample needs an absolute height above one half
+# A counterexample needs an absolute height above three quarters
 
 29 December 2026 · [Rule](star.md#1-exact-rule-and-domain) ·
-[Focused replay](star_middle.py) · [Grid](star_start.md) ·
+[Three-quarter replay](star_band.py) · [Grid](star_start.md) ·
 [Polar bounds](star_apex.md)
 
 **Proposition.** Write tᵢ=U·bᵢ for the heights of the seven unit rays
 in the direction of the central unit velocity. Every ordinary star with
 
-    −1/2 ≤ tᵢ ≤ 1/2    for i=0,…,6
+    −3/4 ≤ tᵢ ≤ 3/4    for i=0,…,6
 
 has B > .0010079. The conclusion includes every boundary and makes
 no restriction on how often the signs change.
@@ -15,14 +15,71 @@ no restriction on how often the signs change.
 Together with the [polar result](star_apex.md), any counterexample to
 the ordinary bound would satisfy
 
-    1/2 < maxᵢ |tᵢ| < .9999.
+    3/4 < maxᵢ |tᵢ| < .9999.
 
 In particular, after rotation and sign reversal the ray at 0 can be
-taken at a strict angle between arccos(.9999) and π/3 from U, and all other
+taken at a strict angle between arccos(.9999) and arccos(3/4) from U, and all other
 absolute heights are at most t₀. The possible positions inside
 that range still require proof.
 
-## Direct proof in 650 boxes
+## A restriction up to three quarters
+
+[Enumerate](star_band.py) the 6⁷=279,936 products of closed
+quarter intervals covering the cube. As in the [initial grid](star.md#5-how-far-back-does-the-check-go),
+use outward rational bounds for the seven longitudes. The sum of
+the lower bounds already exceeds 2π on 15,056 products. The sum
+of the upper bounds falls below 2π on another 39,452. The other
+225,428 reduce to **8,260 representatives** by shifts, reversal
+and simultaneous height negation. We use no restriction on the
+ordering of the original heights. Every representative is covered.
+
+| Method at first completion | Representatives |
+|---|---:|
+| Whole-box chain, layers 1, 2, 3 and 5 | 2,051 + 1,048 + 1,220 + 66 |
+| Uniform table alone | 2,690 + 450 |
+| Uniform table then chain | 315 |
+| Two tables with chain where needed | 252 |
+| Three tables with chain where needed | 168 |
+| Total | 8,260 |
+
+The plan supplies only the method per index. The verifier generates
+the coordinates itself and checks that every word is assigned.
+All methods handle endpoints, including singular folds. Each
+successful payment proof gives ΣF > 4.764940. Adding √5−7 gives
+B > .0010079 since 2.2360679² < 5. This proof uses no archived
+worker estimates or queue assumptions.
+
+**Last cases.** At the [preceding checkpoint](https://github.com/minormobius/agent01/blob/25bd09f32dfe7784b85891d28eb85760416304e5/seven/lab/forever/screw/star_orbits.plan)
+the 15 omissions were precisely the quarter words
+
+    (2, −1, a, b, c, d, −2),    a,b,c,d ∈ {−1,0},
+
+except for all four digits equal to −1, which was already covered.
+Here j denotes [j/4,(j+1)/4]. In particular the first ray had
+two neighbours of nonpositive height. [Mode 9](star_chain.md#78-a-closed-bound-on-the-nonpolar-part-of-a-box)
+on these whole products takes 85,167 visits, maximum depth 30.
+Layer 5 uses a limit of 50,000 visits per product, 56 cells,
+15 passes and switch 500. These are the actual visits by index.
+
+| Index | 714 | 719 | 720 | 738 | 740 |
+|---|---:|---:|---:|---:|---:|
+| Visits | 4,904 | 4,206 | 5,429 | 4,228 | 8,958 |
+| Index | 744 | 746 | 831 | 833 | 839 |
+| Visits | 3,964 | 5,119 | 3,939 | 8,082 | 6,805 |
+| Index | 841 | 864 | 866 | 872 | 874 |
+| Visits | 8,762 | 4,038 | 8,145 | 3,839 | 4,749 |
+
+For the geometry and inventory alone, then for the complete
+calculation including the payment proofs, run
+
+    python3 -BS star_band.py
+    python3 -BS star_band.py --replay
+
+These products are part of the [full grid](star_start.md).
+The following two shorter calculations check the inner cube
+|tᵢ|≤1/2 separately.
+
+## Shorter proof for the half-height cube
 
 Partition each coordinate into four closed quarter intervals.
 Take every word of length seven over −2,−1,0,1, where the digit
@@ -91,93 +148,6 @@ Each successful payment test proves ΣF > 4.764940. Since
 2.2360679² < 5, adding √5−7 proves the claimed bound.
 The proof uses no archived numerical discards. These products
 already count toward the full grid proof.
-
-## A restriction up to three quarters
-
-**Suppose B ≤ .0010079 and every |tᵢ| ≤ 3/4.** At least five
-**consecutive** heights have absolute value at most 1/4.
-**Exactly one** has absolute value above 1/2. At least one
-neighbour of that ray has height strictly opposite in sign.
-
-The calculation gives a more precise necessary pattern. After
-the symmetries above,
-
-    1/2 < t₀ ≤ 3/4,    −1/2 < t₆ < 0,
-    |t₁|, |t₂|, |t₃|, |t₄|, |t₅| ≤ 1/4.
-
-The lower bound on t₆ is strict since adjacent unit rays have
-distance one and t₀ > 1/2. Thus all possible counterexamples in
-this cube reduce to a single product, up to symmetry.
-
-**Initial classification.** Begin with the following larger list
-and eliminate cases by payment proofs.
-
-| Exceptional height | Range | Orbits left at the first check |
-|---|---|---:|
-| None | | 58 |
-| t₁ | (1/4,1/2] | 24 |
-| t₂ | (1/4,1/2] | 11 |
-| t₅ | [−1/2,−1/4) or (1/4,1/2] | 15 |
-| t₁ | (1/2,3/4], with t₆≥−1/4 | 6 |
-
-**Proof.** [Enumerate](star_band.py) the 6⁷=279,936 closed
-products in this larger cube. The lower longitude sums exclude
-15,056 and the upper sums exclude 39,452. The remaining 225,428
-give 8,260 representatives. At the [first checkpoint](https://github.com/minormobius/agent01/blob/6bfc031ef7b392b259b215d7e118644c0bb740b6/seven/lab/forever/screw/star_strip.plan)
-the grid proofs already handled 8,146 of them. The table above
-classifies all 114 then omitted representatives, corresponding to
-3,080 products before the symmetries. No row asserts that a
-compatible star exists.
-
-For the strict inequalities, when a height lies on a nonzero
-quarter boundary, select the interval toward zero. Thus only
-heights of magnitude strictly above 1/2 use the outermost pair
-of intervals. There is at least one by the central result.
-No omitted word uses both the positive and the negative outermost
-interval. Negate if necessary to make the high rays positive.
-Now assign every zero to [0,1/4] and canonicalize again.
-The largest digit remains positive and cannot come from a sign
-flip. In each omitted word the last digit is −2 or −1, so
-t₆ is strictly negative. Inspecting the other digits gives
-the listed alternatives at each stage.
-
-**Eliminating the last row.** The six remaining words with two
-high rays had t₀,t₁ in [1/2,3/4], t₂,t₆ in [−1/4,0] and
-t₃,t₄,t₅ in [−1/4,1/4]. Test the six whole products separately,
-without merging across zero. [Layer 5](star_orbits.py) uses
-mode 9 with a budget of 50,000 visits, 56 cells, 15 passes and
-switch 500. All six pass.
-
-| Representative | 6004 | 6017 | 6083 | 6086 | 6098 | 6101 |
-|---|---:|---:|---:|---:|---:|---:|
-| Visits | 95 | 220 | 213 | 436 | 229 | 221 |
-| Maximum depth | 10 | 11 | 11 | 12 | 11 | 11 |
-
-**From five rows to three.** The six proofs above eliminate the
-last row. Another 28 cases passed on the residual products from
-the tables. This eliminates all 11 exceptions at height 2 and
-reduces the counts at 1 and 5 to 16 and 6. The [80 then remaining](https://github.com/minormobius/agent01/blob/866425dbcb8d3d76d3cd7e2714fa53536e03dc46/seven/lab/forever/screw/star_middle.md)
-covered 2,184 products before symmetry.
-
-**From three rows to one.** Whole-box checks in layer 5 and
-further table proofs eliminate all 22 remaining exceptions at
-1 and 5 and one word in the first row. Of the 8,260 words at
-most 57 remain, covering 1,554 products before symmetry.
-For 32 the last digit is −2 and for 25 it is −1. Every
-remaining word has all five digits at 1 through 5 in {−1,0}.
-The verifier checks these restrictions on the current plans,
-allowing more words to be proved later.
-
-The verifier checks every unassigned word and rebuilds the
-coordinates of every assigned word. To enumerate only, and
-then to include the payment proofs, use
-
-    python3 -BS star_band.py
-    python3 -BS star_band.py --replay
-
-These are counts in the entire six-interval cube before any
-symmetry convention on the input queue. They overlap the
-[full grid](star_start.md).
 
 ## Replaying the alternate proof
 

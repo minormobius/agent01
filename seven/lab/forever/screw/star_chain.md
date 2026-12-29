@@ -605,3 +605,14 @@ Test both signs. Also take y=1/2 and x=1−2ᵏ·10⁻¹² up to
 2ᵏ·10⁻¹²≤1/4. All 206,452 comparisons overlap, including 1,100
 at y=1/2 up to sign. The [motion controls](star_edges.py) check
 the assigned-pole branch independently.
+
+### 7.9 Sharp speeds on a signed projection box
+
+[Mode 10](star_cone.md) keeps the polar branches, including
+the strictly nonpolar case, and splits every sign change as in
+§7.7. For each piece evaluate the exact local speed extrema in
+place of the quotient bounds of §2. The speed range is still
+rounded out to include whole price cells. A saturated upper speed
+continues to include arbitrarily fast motion. The sector proof
+allows both half-lines of the projection grid. The remaining
+charge, walk and branching operations are unchanged.

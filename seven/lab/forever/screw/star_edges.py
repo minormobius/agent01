@@ -56,7 +56,7 @@ def check(exe):
                 ]
                 lines.append(" ".join([str(len(lines)), str(bound), *box]))
     payload = "\n".join([str(len(lines)), *lines]) + "\n"
-    for mode in range(10):
+    for mode in range(11):
         result = subprocess.run(
             [exe, "8", "56", "15", "500", str(mode)],
             check=False,

@@ -9,8 +9,8 @@
 ## Question and proposed margin
 
 Can one justify the 435,754,220 visits reported through round four
-without storing those trees? The [new round-three replay](star_sprint.md)
-only needs the first 357,472,650 visits, even before pruning.
+without storing those trees? The [round-two replay](star_start.md#outputs-of-rounds-one-and-two)
+only needs the first 305,509,546 historical visits, even before pruning.
 There is a smaller target than proving
 the number printed for any one box is a lower bound. We need to
 preserve a hypothetical star with **B ≤ .0009** through every
@@ -749,14 +749,14 @@ any bound on the number of visited height boxes.
 ## 7. What this would buy
 
 The [new integer replay](star_sprint.md) allows stopping after
-round three. The queue identities give 178,676,037 splits,
-178,794,238 discards and 2,375 parked nodes in these rounds.
+round two. The queue identities give 152,694,405 splits,
+152,812,766 discards and 2,375 parked nodes in these rounds.
 The [combined route](star_start.md#how-much-of-the-numerical-search-remains-necessary)
 deducts work already covered by independent integer checks.
 
 Under the model and the work-queue hypothesis, the matching
 [grid and handoffs](star.md#5-how-far-back-does-the-check-go)
-carry every B≤.0009 witness to round three's reported remainder.
+carry every B≤.0009 witness to round two's reported remainder.
 The [integer replay there](star_sprint.md) rules the witness out.
 The resulting conditional lower bound B>.0009 is already enough
 for the ordinary-star requirement of [the tail argument](tail.md).

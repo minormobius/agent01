@@ -23,6 +23,7 @@ int largeProjection = 10;
 // 7 separates the two signs of a fold inside each walk transition.
 // 8 also bisects wide folds of a single sign for that transition.
 // 9 branches on exact poles and contracts the complementary angles.
+// 10 uses the signed sector support for unbounded projection cells.
 int refinement = 0;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
@@ -696,6 +697,7 @@ struct Cache {
     return &slot.value;
   }
 };
+#include "star_cone.h"
 struct Ray {
   I d, c, s, t, diagP, diagM;
   Cache cache;
@@ -724,7 +726,19 @@ struct Ray {
     t = micro(mag(a));
   }
   // x,y are the transverse components toward the next and previous ray.
-  int cost(I x, I y) const { return cost(x, y, *values); }
+  int cost(I x, I y) const {
+    if (refinement < 10)
+      return cost(x, y, *values);
+    assert(d.lo >= 0 || d.hi <= 0);
+    if (d.hi <= 0)
+      x = -x, y = -y;
+    L lo, hi;
+    if (!cone::interval(x, y, c, lo, hi))
+      return inf;
+    L a = isq(t.lo * t.lo + lo) * Z;
+    L b = hi >= cone::ceiling ? top : (isq(t.hi * t.hi + hi) + 1) * Z;
+    return values->range(a, b);
+  }
   template <class Price> int cost(I x, I y, Price &lookup) const {
     bool pos = d.lo >= 0, neg = d.hi <= 0;
     if (c.hi < 0) {
@@ -1085,7 +1099,7 @@ struct Branch {
     visits = levels = 0;
     regular = 0;
     useCap = refinement == 3 && balanced::orient(q);
-    if (refinement == 9)
+    if (refinement >= 9)
       return poles(q, 0, 0);
     if (useCap) {
       for (int i = 0; i < 7; i++)
@@ -1109,7 +1123,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 9);
+  assert(refinement >= 0 && refinement <= 10);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);

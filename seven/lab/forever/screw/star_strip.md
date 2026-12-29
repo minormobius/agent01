@@ -355,3 +355,16 @@ For representative 22357 the 45,000-visit test stopped at the
 depth limit after 801 visits. The pole decomposition of the same
 product proved it in 446 visits at depth 19. Regenerating both
 tables reproduces the product and proof.
+
+## 11. Sharp speeds after height cuts
+
+Codes 43, 51 and 59 take the products of §10, apply the exact
+height rule in §8, then use the [sector speed bounds](star_cone.md)
+of mode 10 with 185,000 visits, 64 cells and 16 passes.
+These bounds work directly on the half-lines. The switch
+argument 500 is retained for the common command interface.
+
+Representative 22322 previously reached depth 129 after
+9,561 visits in mode 5. Code 43 proves it in 6,627 visits
+at depth 34. The [mask tests](star_masks.py) check 504 exact
+and near-boundary cases across modes 5, 9 and 10.

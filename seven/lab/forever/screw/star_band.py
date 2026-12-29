@@ -1,4 +1,4 @@
-"""Locate every possible ordinary counterexample with absolute heights at most 3/4."""
+"""Certify the ordinary inequality on the closed cube of radius 3/4."""
 
 import argparse
 from collections import Counter
@@ -10,12 +10,6 @@ import star_orbits
 import star_strip
 from star_bounds import verify
 from star_grid import PI, S, arc, atan
-
-
-def classify(word):
-    assert word[0] == 2 and word[6] in (-2, -1)
-    assert all(j in (-1, 0) for j in word[1:6])
-    return word[6]
 
 
 def inventory():
@@ -50,29 +44,13 @@ def inventory():
     _, outside_chain = star_orbits.partition(keys)
     _, outside_tables = star_strip.partition(keys)
     missing = outside_chain & outside_tables
-    paid = {}
-    pending = Counter()
-    total = 0
-    for i, w in enumerate(sorted(words)):
-        if i in missing:
-            pending[classify(w)] += 1
-            total += words[w]
-        else:
-            paid[i] = " ".join(str(k * 250000000000) for j in w for k in (j, j + 1))
-    print(
-        len(paid),
-        "covered orbits.",
-        sum(pending.values()),
-        "omitted orbits in",
-        total,
-        "products.",
-        flush=True,
-    )
-    assert len(paid) + sum(pending.values()) == len(words)
-    assert pending <= Counter({-2: 32, -1: 25})
-    assert sum(pending.values()) <= 57 and total <= 1554
-    print("Omitted", sorted(pending.items()), flush=True)
-    return paid
+    assert missing.isdisjoint(range(len(words)))
+    jobs = {
+        i: " ".join(str(k * 250000000000) for j in w for k in (j, j + 1))
+        for i, w in enumerate(sorted(words))
+    }
+    print("All", len(jobs), "products have proof assignments.", flush=True)
+    return jobs
 
 
 def main():
@@ -90,7 +68,7 @@ def main():
         return
     verify()
     star_middle.replay(paid, first, rest)
-    print(f"Verified {len(paid)} assigned products at B > .0010079.")
+    print(f"Verified all {len(paid)} products on the closed cube at B > .0010079.")
 
 
 if __name__ == "__main__":
