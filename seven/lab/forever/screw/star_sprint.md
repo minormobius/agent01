@@ -79,6 +79,11 @@ and selected constants. They do not prove by themselves that every
 filter meets that budget. Please keep this separate from the integer
 replays above.
 
+The [table certificate](star_pad.md#an-independent-certificate-for-a-workers-price-tables)
+compares the stored prices directly to the exact rule. All 80 coarse
+and 737,280 fine records pass on the local build. The old jobs did
+not save table images. Their arithmetic remains conditional.
+
 ## Working back to round three
 
 The new [round-three replay](star_r03.py) covers **2,464 of 2,672**

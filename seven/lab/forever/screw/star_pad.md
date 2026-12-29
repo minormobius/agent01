@@ -213,6 +213,8 @@ products of size at most one and three additions of sizes at most
 bound used in epR adds 2·10⁻¹⁵ and its first interval lies away
 from zero, so the missing interior test cannot matter there.
 
+The [rational budget check](star_pad.py) now verifies the factored
+geometry constants and the stationary-point estimate below.
 In Jen write H=h√((1−a)(1+a)), U=b−a/2. The relative error in H
 is at most 5u: one rounding for h, three inside the square root
 contributing at most 1.51u, one for the root and one for the product.
@@ -225,7 +227,17 @@ roots need only enclose J up to their relative rounding errors.
 In ph, after swapping and sign normalization, w=(1−a)/2−a(b−1/2).
 Its error including adding the pad is at most
 6u((1−a)/2+|a(b−1/2)|), below the 10⁻¹⁵ allowance with the same
-scale. At a true pole the full range is used. When the relevant
+scale. For clarity, set A=(1+5u)²(1+u)³. The error before adding
+the Jen pad is bounded by A−1 after scaling by (H+|U|)².
+Its computed pad is between 2·10⁻¹⁵(1±5u)²(1±u)⁵, using the
+same sign throughout each endpoint. Add u times A plus the
+upper pad, with both terms inside the multiplier, for the last
+rounding. For ph use A=(1+u)³ and 10⁻¹⁵(1±u)⁵ for the pad.
+The script adds a further 10⁻²⁰⁰ to each error for subnormal
+effects. In the ranges actually used to constrain angles, both
+normalizing scales exceed 10⁻¹¹. Even 1000 absolute errors of
+10⁻³⁰⁰ before scaling, each multiplied by 10⁶, fit this allowance.
+At a true pole the full range is used. When the relevant
 height is at most 1−10⁻¹⁰ in absolute value, H is above 10⁻⁵.
 Thus the tiny-J shortcut in To on such an interval can be used only
 next to a vertical face or in the clipped extension, where |U| is
@@ -398,6 +410,64 @@ fold coefficient. All original quarter-grid boxes are one-sided
 in each coordinate and remain so under subdivision. For a box
 having zero as an endpoint, the extra choice of sign in the fine
 tables only weakens a bound.
+
+### An independent certificate for a worker's price tables
+
+For a given build there is a way to remove the elementary-function
+assumptions from the fine tables themselves. Use a checkout of
+[the original lab](https://github.com/minormobius/agent01/tree/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab)
+and run
+
+    python3 -BS star_price.py --lab /path/to/seven/lab --save prices.bin
+    python3 -BS star_price.py --read prices.bin
+
+[The driver](star_price.py) checks the source and rule digests.
+[The extractor](star_price.cpp) runs the original init and fine
+functions with the work flags. It writes the stored endpoints,
+gains and prices. The second command needs only the captured bytes
+on a machine of the same endianness. For this build the verification
+uses exact binary rationals for every number read from the file.
+
+For each coarse interval, the checker verifies coverage by its
+eight fine intervals, the ordering and orientation of the squared
+search endpoints, the side of speed 1, and the lower gain by taking
+its fourth power. At the last upper end, 10³⁰ and 10⁶⁰ are two
+independent markers. The binary64 square of the former need not equal
+the latter. Section 3 proves the lower search key stays below the
+latter. The price comparison goes all the way out to infinite speed.
+
+Consider one fine interval intersected with its assigned coarse
+interval and one height-ratio bin. Put r=min(g,1/g). The intercept
+is a polynomial in 1,a,a² with coefficients bounded by monotonicity
+of L on the r interval and the appropriate sign. The slope for a
+nonnegative height is
+
+    (.1648 − 1.4783 S(r)/π) a − (1.1094 + .4933 S(r^(1/4))) a²/π
+    + .052 a³ + .1436 r² a⁴ − 1.0686 r^(19/24) a^(19/12).
+
+S increases on [0,1]. Enclose each coefficient separately. For
+each power of a multiply by the endpoint giving the required bound
+and sum. For the reflected sign just negate the resulting interval.
+Powers x^(n/k) are bounded by finding adjacent integers bracketing
+2⁹⁶ x^(n/k) via exact kth-power comparisons. The π check uses the
+same Machin series as the initial grid. The comparisons use the
+common scale 10⁴·2¹⁹², with exact conversion of every stored price.
+
+All 80 coarse cells also pass the rational endpoint test for
+the four L intervals and both S intervals. Finite reciprocal
+square roots have relative error below 10⁻¹⁵ by squaring.
+All finite squared speed cuts have at least 9·10⁻⁸ relative
+extension, except at exact zero where containment suffices.
+
+With GNU C++ 14.2.0 and glibc 2.41 locally, the table image had
+SHA-256 `c04e1c51a9267693dc9f716348eb90869504df563e7be7d5575c6574bd2c9d05`.
+All 80·8·(128+1024) = **737,280** fine records passed.
+The least verified slack in billionths was 941 for the intercept,
+993 for the lower slope and 993 for the upper slope.
+These are data about the captured image. An archive of a different
+binary requires its own image or a proof of the assumptions above.
+The price lookups, dynamic direct evaluations, geometry and paths
+still require their own justifications even for this build.
 
 ### Coarse and fine interval evaluation
 
