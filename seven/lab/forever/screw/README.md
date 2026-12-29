@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[An interval proof for the ordinary seven-star remainder](star.md) ·
 [A line-free law below 1/4 is necessary](recenter.md) ·
 [A moving tail forces a test arbitrarily far off the spine](tail.md) ·
 [Signed folds and longitude for ordinary gap comparisons](ordinary_angles.md) ·
