@@ -13,6 +13,9 @@ No historical numerical exclusion enters this proof.
 Use `--slices 8` to replay the coarser group alone. The plan
 specifies only a method code and grid indices. The lower bounds,
 eliminations and final count of surviving states are recomputed.
+Sections 1–6 describe the two uniform tables. The [sector proof](star_sector.md)
+uses the same recurrence with nonuniform slices, a new speed
+bound and a way to combine the two kinds of table.
 
 ## 1. What gets shared
 
@@ -196,7 +199,7 @@ threshold 4.764940. Nothing is inferred from failure to close
 the product within budget.
 
 The first number on a plan line selects the method. For the last
-three methods N=16. The general chain uses mode 2 and switch 500.
+three methods below N=16. The general chain uses mode 2 and switch 500.
 
 | Code | Slices | Further chain visits allowed per box | Cells | Passes per node |
 |---:|---:|---:|---:|---:|

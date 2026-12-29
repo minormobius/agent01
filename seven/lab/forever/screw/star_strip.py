@@ -1,4 +1,4 @@
-"""Replay integer proofs on a uniform refinement of the quarter-height grid."""
+"""Replay integer proofs on refinements of the quarter-height grid."""
 
 import argparse
 import subprocess
@@ -11,7 +11,7 @@ from star import HERE
 from star_bounds import verify
 from star_edges import controls
 
-# Codes 8 and 16 stop at the finite-state proof. The remaining
+# Codes 8, 16 and 24 stop at the finite-state proof. The remaining
 # codes start the general chain on its surviving height hull.
 REMAINDER = {
     17: (35, 32, 10, 500, 2),
@@ -20,12 +20,21 @@ REMAINDER = {
 }
 
 
+JOINT = {k + 8: v for k, v in REMAINDER.items()}
+CUTS = (
+    (0, 2, 6, 11, 18, 27, 38, 50, 64),
+    (0, 12, 24, 35, 45, 53, 59, 62, 64),
+    (0, 2, 5, 10, 18, 28, 39, 51, 64),
+    (0, 13, 26, 37, 46, 54, 60, 63, 64),
+)
+
+
 def partition(representatives):
     left = set(representatives)
     layers = {}
     for line in (HERE / "star_strip.plan").read_text().splitlines():
         n, *ids = map(int, line.split())
-        assert n in (8, 16, *REMAINDER) and n not in layers
+        assert n in (8, 16, 24, *REMAINDER, *JOINT) and n not in layers
         assert ids and ids == sorted(set(ids)) and set(ids) <= left
         layers[n] = ids
         left.difference_update(ids)
@@ -80,7 +89,43 @@ def residual(digits, masks):
     return " ".join(map(str, hull))
 
 
-def run(n, assignment, jobs):
+def cell(digit, index, sector):
+    # The bit index always runs from the far end towards zero.
+    n = 8 if sector else 16
+    assert 0 <= digit <= 7 and 0 <= index < n
+    rank = 3 - digit if digit < 4 else digit - 4
+    cuts = CUTS[rank] if sector else range(0, 65, 4)
+    scale = 10**12 // 256
+    a, b = [(rank * 64 + cuts[i]) * scale for i in (n - 1 - index, n - index)]
+    return (-b, -a) if digit < 4 else (a, b)
+
+
+def joint(digits, uniform, sector):
+    # Intersect the two closed unions first. At a single common
+    # endpoint the resulting interval can have zero width.
+    hull = []
+    for digit, u, v in zip(digits, uniform, sector, strict=True):
+        assert 0 < u < 2**16 and 0 < v < 2**8
+        left = [cell(digit, i, False) for i in range(16) if u >> i & 1]
+        right = [cell(digit, i, True) for i in range(8) if v >> i & 1]
+        pieces = [
+            (max(a, c), min(b, d))
+            for a, b in left
+            for c, d in right
+            if max(a, c) <= min(b, d)
+        ]
+        if not pieces:
+            return None
+        hull.extend((min(p[0] for p in pieces), max(p[1] for p in pieces)))
+    assert len(hull) == 14
+    return " ".join(map(str, hull))
+
+
+def run(method, assignment, jobs):
+    sector = method == 24
+    n = 8 if sector else method
+    count_cells = 16 if sector else 8
+    label = "Sector table" if sector else f"{n} slices per quarter"
     data = list(examples())
     assert len(data) == 224
     data.extend((j, 4764940, word(jobs[j])) for j in assignment)
@@ -100,6 +145,7 @@ def run(n, assignment, jobs):
                 "-fsanitize=signed-integer-overflow",
                 "-fno-sanitize-recover=all",
                 f"-DSEVEN_SLICES={n}",
+                *(["-DSEVEN_SECTOR"] if sector else []),
                 str(HERE / "star_strip.cpp"),
                 "-o",
                 exe,
@@ -107,23 +153,39 @@ def run(n, assignment, jobs):
             check=True,
         )
         lines = subprocess.check_output([exe], input=payload, text=True).splitlines()
+    if sector:
+        grid = [
+            v
+            for d in range(8)
+            for j in range(8)
+            for v in cell(d, j if d < 4 else 7 - j, True)
+        ]
+        assert list(map(int, lines.pop(0).split())) == grid
+    pending = {}
     passes = 0
     extra = {code: {} for code in REMAINDER}
     for line, (i, _, digits) in zip(lines, data, strict=True):
         key, s, count, *masks = map(int, line.split())
         assert len(masks) == 7
-        assert key == i and 1 <= s <= 18 and 0 <= count <= 7 * n * n * 8
+        assert (
+            key == i
+            and 1 <= s <= (12 if sector else 18)
+            and 0 <= count <= 7 * n * n * count_cells
+        )
         if key < 0:
             assert count > 0, (n, line)
             continue
         passes += s
-        if assignment[key] == n:
+        if assignment[key] == method:
             assert count == 0, (n, line)
+        elif assignment[key] in JOINT:
+            assert method in (16, 24) and count > 0
+            pending[key] = masks
         else:
             assert n == 16 and count > 0
             extra[assignment[key]][key] = (4764940, residual(digits, masks))
     print(
-        f"{n} slices per quarter. Kept all 224 controls. Tested {len(assignment)} representatives in {passes} passes.",
+        f"{label}. Kept all 224 controls. Tested {len(assignment)} representatives in {passes} passes.",
         flush=True,
     )
 
@@ -137,29 +199,86 @@ def run(n, assignment, jobs):
                         flush=True,
                     )
                     star_chain.run(exe, batch, REMAINDER[code])
-    print(f"Proved all {len(assignment)} assigned representatives.", flush=True)
+    print(
+        f"Proved {len(assignment) - len(pending)} representatives. Saved {len(pending)} sets of masks.",
+        flush=True,
+    )
+    return pending
+
+
+def join_proofs(assigned, jobs, uniform, sector):
+    assert uniform.keys() == sector.keys() == assigned.keys()
+    more = {code: {} for code in JOINT}
+    empty = 0
+    for i, code in assigned.items():
+        box = joint(word(jobs[i]), uniform[i], sector[i])
+        if box is None:
+            empty += 1
+        else:
+            more[code][i] = (4764940, box)
+    print(f"{empty} excluded by disjoint closed masks.", flush=True)
+    if any(more.values()):
+        with TemporaryDirectory() as tmp:
+            exe = star_chain.compile_checker(tmp)
+            for code, batch in more.items():
+                if batch:
+                    star_chain.run(exe, batch, JOINT[code])
+    print(f"Proved all {len(assigned)} joint assignments.", flush=True)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--slices", type=int, choices=(8, 16), help="replay one group only")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--slices", type=int, choices=(8, 16), help="replay one uniform group only"
+    )
+    group.add_argument(
+        "--sector",
+        dest="slices",
+        action="store_const",
+        const=24,
+        help="replay the sector table only",
+    )
+    group.add_argument(
+        "--joint",
+        dest="slices",
+        action="store_const",
+        const=25,
+        help="replay just the joint proofs using two tables",
+    )
     args = p.parse_args()
     if not __debug__:
         raise RuntimeError("Enable assertions")
     verify()
     jobs, weights = star_orbits.roots()
     layers, left = partition(jobs)
-    for n in (8, 16):
-        assigned = {
-            j: k
-            for k, v in layers.items()
-            if (16 if k in REMAINDER else k) == n
-            for j in v
-        }
+    combined = (
+        {i: k for k, v in layers.items() if k in JOINT for i in v}
+        if args.slices in (None, 25)
+        else {}
+    )
+    masks = {}
+    if args.slices == 25 and not combined:
+        p.error("No joint assignments")
+    for n in (8, 16, 24):
+        assigned = (
+            {
+                i: k
+                for k, v in layers.items()
+                if (16 if k in REMAINDER else k) == n
+                for i in v
+            }
+            if args.slices in (None, n)
+            else {}
+        )
         if args.slices == n and not assigned:
             p.error("No assignments for this group")
-        if assigned and args.slices in (None, n):
-            run(n, assigned, jobs)
+        if n in (16, 24):
+            assigned.update(combined)
+        if assigned:
+            masks[n] = run(n, assigned, jobs)
+    if combined:
+        join_proofs(combined, jobs, masks[16], masks[24])
     if not args.slices:
         covered = set(jobs) - left
         print(

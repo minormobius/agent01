@@ -70,12 +70,14 @@ The two methods can overlap. Deduct their intersection just once.
 | Individual chain | 9,904 | 60,299 |
 | Shared table, 8 slices | 7,183 | 39,834 |
 | Shared table, 16 slices | 1,840 | 7,770 |
-| 16 slices then chain, 35 nodes | 1,392 | 6,068 |
+| 16 slices then chain, 35 nodes | 1,414 | 6,108 |
+| Sector table | 367 | 1,862 |
+| Two tables then chain if needed, 35 nodes | 158 | 830 |
 | Proved by both methods | 1,241 | 10,136 |
-| Union | 19,078 | 103,835 |
+| Union | 19,625 | 106,567 |
 
-The union covers **19,078 of 25,629** representatives and
-**103,835 of 132,665** starting boxes.
+The union covers **19,625 of 25,629** representatives and
+**106,567 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -117,10 +119,10 @@ at index 2 and includes the pole itself.
 | Continuous region | | 35 | 360 | | |
 | 1 | 2,345 | 1,102 | 7,794 | 16,441 | 17 |
 | 2 | 619 | 470 | 6,014 | 244,433 | 42 |
-| 3 | 18 | 2 | 17 | 101,468 | 42 |
+| 3 | 21 | 2 | 20 | 124,085 | 42 |
 
 The proof covers **1,609 of 1,733** round-one outputs and
-**14,185 of 14,304** round-two outputs.
+**14,188 of 14,304** round-two outputs.
 <!-- end early -->
 
 The individual chain and early drivers accept `--layer N` for an individual replay and
@@ -181,13 +183,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 12,463 | 48 | 128,557,870 | 64,284,336 | 1,610 | 116 |
-| 2 | 116 | 44 | 162,029,655 | 81,014,061 | 1,649 | 116 |
-| 3 | 116 | 41 | 45,186,265 | 22,592,896 | 589 | 0 |
+| 1 | 11,474 | 48 | 128,556,881 | 64,283,347 | 1,610 | 116 |
+| 2 | 116 | 44 | 162,029,655 | 81,014,061 | 1,649 | 113 |
+| 3 | 113 | 40 | 44,387,056 | 22,193,305 | 559 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **335,773,790** visits
-including at most **167,891,293** numerical discards.
+The conditional route still requires at most **334,973,592** visits
+including at most **167,490,713** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

@@ -169,7 +169,9 @@ two grid counts overlap. The initial grid page reports their union.
 
 The [combined test](star_strip.md#6-pass-only-the-surviving-heights-to-the-general-checker)
 passes a smaller box to the chain even when the table alone leaves
-live states.
+live states. A [monotone speed formula](star_sector.md) allows a
+second, nonuniform table. Intersecting the surviving intervals
+before bounding speeds again can reduce a ray to one height.
 
 The working-backwards proof also groups thin outputs of rounds
 one and two for independent integer checks. The page records the

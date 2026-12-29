@@ -1,5 +1,5 @@
 // A shared local proof for the quarter-height grid. See star_strip.md.
-// The two tables use 8 or 16 height slices per quarter.
+// The tables use 8 or 16 height slices per quarter.
 #define SEVEN_CHAIN_LIBRARY
 #include "star_chain.cpp"
 
@@ -14,17 +14,31 @@ using Word = array<int, 7>;
 constexpr L span = 3142 * (Q / 1000), interval = span / bins;
 static_assert(span % bins == 0);
 I t[D];
-constexpr int G = 8;
+#ifdef SEVEN_SECTOR
+constexpr bool sector = true;
+#else
+constexpr bool sector = false;
+#endif
+constexpr int G = sector ? 16 : 8;
+static_assert(!sector || N == 8);
+#include "star_sector.h"
 constexpr int bad = 1 << 29;
 using Table = array<Prices, 2 * bins + 1>;
 vector<Table> prices;
 int heightIndex(int x) { return x < D / 2 ? D / 2 - 1 - x : x - D / 2; }
 // Determine the possible speed bins once, using the same constraints
-// as Ray::cost. The highest finite cell boundary here is only 1.5.
+// as Ray::cost. Every finite cell boundary has magnitude at most 3.2.
 struct Range {
   const Table *pr;
+  I X = {}, Y = {}, C = {}, H = {};
   int l = 0, r = 2 * K;
   int range(L g0, L g1) {
+    if constexpr (sector) {
+      L lo = dual(X.lo, Y.lo, C.lo, false), hi = dual(X.hi, Y.hi, C.hi, true);
+      g0 = max(g0, Z * isq(lo + H.lo * H.lo));
+      if (hi < cap * cap)
+        g1 = min(g1, Z * (isq(hi + H.hi * H.hi) + 1));
+    }
     auto a = (*pr)[0].bins(g0, g1);
     l = a.first;
     r = a.second;
@@ -51,7 +65,7 @@ struct Face {
 Face face[D][D];
 // The multiplier on longitude is mu/4.
 constexpr int mus[] = {0, 4, 8, 16, 2, 6, 12, 24, -2};
-constexpr int nm = size(mus);
+constexpr int nm = sector ? 6 : size(mus);
 constexpr int divisor = 64;
 static vector<int> cost[nm];
 // The endpoint paying for longitude uses the complement of the stored
@@ -59,8 +73,13 @@ static vector<int> cost[nm];
 I proj(int r, int j, int k, bool paid) {
   static constexpr L edges[] = {-infP,  -1500000, -520000, -130000, 0,
                                 130000, 520000,   1500000, infP};
-  static_assert(size(edges) == G + 1);
-  I v{edges[r], edges[r + 1]};
+  static constexpr L sectorEdges[] = {
+      -infP,   -3200000, -1480000, -960000, -690000, -442000,
+      -245000, -105000,  -32000,   0,       57000,   180000,
+      365000,  580000,   840000,   1230000, infP};
+  static_assert(size(edges) == 9 && size(sectorEdges) == 17);
+  const L *cuts = sector ? sectorEdges : edges;
+  I v{cuts[r], cuts[r + 1]};
   if (!paid)
     return v;
   if ((j < D / 2) != (k < D / 2))
@@ -90,57 +109,105 @@ void make(int i, int j, int k, Ray *ray) {
   s = meet(s, u - d);
   if (width(d) < 0 || width(s) < 0)
     return;
-  const I intervals[] = {d, meet(d, {-pi.hi, 0}), meet(d, {0, pi.hi})};
-  for (int h = 0; h < 3; h++)
-    if (width(intervals[h]) >= 0)
-      ray[h].angles(mag(t[j]), -intervals[h]);
-  for (int v = 0; v < G; v++)
-    for (int w = 0; w < G; w++) {
-      I x = proj(w, j, k, right), y = proj(v, j, i, left);
-      I whole = exact::plus(x, y);
-      int h = whole.lo > 0 ? 1 : whole.hi < 0 ? 2 : 0;
-      I c = intervals[h];
-      if (width(c) < 0)
-        continue;
-      Range price{&prices[heightIndex(j)]};
-      if (ray[h].cost(x, y, price) >= inf)
-        continue;
-      int lo = price.low(c.lo), hi = price.low(c.hi);
-      // Subindices increase on the negative half and decrease on the
-      // positive half. Simultaneous negation changes only the quarter.
-      auto slot = [](int a) { return a < D / 2 ? a : (a ^ (N - 1)); };
-      int idx = (((j * D + slot(i)) * G + v) * D + slot(k)) * G + w;
+  auto offer = [&](int v, int w, I x, I y, I c, Ray &r, int sign) {
+    Range price{&prices[heightIndex(j)]};
+    if constexpr (sector) {
+      price.X = sign < 0 ? -x : x;
+      price.Y = sign < 0 ? -y : y;
+      price.C = r.c;
+      price.H = r.t;
+      if (!pinch(price.X, price.Y, price.C))
+        return;
+    }
+    if (r.cost(x, y, price) >= inf)
+      return;
+    int lo = price.low(c.lo), hi = price.low(c.hi);
+    // Subindices increase on the negative half and decrease on the
+    // positive half. Simultaneous negation changes only the quarter.
+    auto slot = [](int a) { return a < D / 2 ? a : (a ^ (N - 1)); };
+    int idx = (((j * D + slot(i)) * G + v) * D + slot(k)) * G + w;
 
-      // S is the assigned longitude sum. Bound the price plus mu*S/4
-      // on the polygon given by the ranges of D, S and D+S.
-      for (bool posi : {false, true}) {
-        L e = posi ? s.lo : s.hi, f = posi ? u.lo : u.hi;
-        L m = clamp(f - e, c.lo, c.hi);
-        int mid = m == c.lo ? lo : m == c.hi ? hi : price.low(m);
-        auto ch = [&](L x) {
-          L y = posi ? max(e, f - x) : min(e, f - x);
-          return int(posi ? truncDown(y) : truncUp(y));
-        };
-        int x0 = ch(c.lo), x1 = ch(c.hi), x2 = ch(m);
-        for (int g = 0; g < nm; g++)
-          if ((mus[g] >= 0) == posi) {
-            L mu = mus[g];
-            L a0 = 4LL * lo + mu * x0, a1 = 4LL * hi + mu * x1,
-              a2 = 4LL * mid + mu * x2;
-            L val = truncDown(min({a0, a1, a2}), divisor);
-            assert(llabs(val) < 10000000);
-            cost[g][idx] = int(val);
-          }
+    // S is the assigned longitude sum. Bound the price plus mu*S/4
+    // on the polygon given by the ranges of D, S and D+S.
+    for (bool posi : {false, true}) {
+      L e = posi ? s.lo : s.hi, f = posi ? u.lo : u.hi;
+      L m = clamp(f - e, c.lo, c.hi);
+      int mid = m == c.lo ? lo : m == c.hi ? hi : price.low(m);
+      auto ch = [&](L x) {
+        L y = posi ? max(e, f - x) : min(e, f - x);
+        return int(posi ? truncDown(y) : truncUp(y));
+      };
+      int x0 = ch(c.lo), x1 = ch(c.hi), x2 = ch(m);
+      for (int g = 0; g < nm; g++)
+        if ((mus[g] >= 0) == posi) {
+          L mu = mus[g];
+          L a0 = 4LL * lo + mu * x0, a1 = 4LL * hi + mu * x1,
+            a2 = 4LL * mid + mu * x2;
+          L val = truncDown(min({a0, a1, a2}), divisor);
+          assert(llabs(val) < 10000000);
+          cost[g][idx] = min(cost[g][idx], int(val));
+        }
+    }
+  };
+  if constexpr (sector) {
+    // Cover the whole fold interval by closed, one-sided pieces.
+    constexpr L stepD = Q / 6;
+    for (int sign : {1, -1}) {
+      I part = meet(d, sign < 0 ? I{0, pi.hi} : I{-pi.hi, 0});
+      for (L cut = part.lo; cut <= part.hi; cut += stepD + 1) {
+        I c{cut == part.lo ? cut : cut - 1, min(cut + stepD, part.hi)};
+        ray->angles(mag(t[j]), -c);
+        for (int v = 0; v < G; v++)
+          for (int w = 0; w < G; w++)
+            offer(v, w, proj(w, j, k, right), proj(v, j, i, left), c, *ray,
+                  sign);
       }
     }
+  } else {
+    const I intervals[] = {d, meet(d, {-pi.hi, 0}), meet(d, {0, pi.hi})};
+    for (int h = 0; h < 3; h++)
+      if (width(intervals[h]) >= 0)
+        ray[h].angles(mag(t[j]), -intervals[h]);
+    for (int v = 0; v < G; v++)
+      for (int w = 0; w < G; w++) {
+        I x = proj(w, j, k, right), y = proj(v, j, i, left);
+        I whole = exact::plus(x, y);
+        int h = whole.lo > 0 ? 1 : whole.hi < 0 ? 2 : 0;
+        I c = intervals[h];
+        if (width(c) < 0)
+          continue;
+        offer(v, w, x, y, c, ray[h], 0);
+      }
+  }
 }
 void init() {
   prepare();
   prices.resize(D / 2);
   refinement = 2;
   largeProjection = 500;
-  for (int j = 0; j < D; j++)
-    t[j] = {j * (2 * Q / D) - Q, (j + 1) * (2 * Q / D) - Q};
+  if constexpr (sector) {
+    const L cuts[][9] = {{0, 2, 6, 11, 18, 27, 38, 50, 64},
+                         {0, 12, 24, 35, 45, 53, 59, 62, 64},
+                         {0, 2, 5, 10, 18, 28, 39, 51, 64},
+                         {0, 13, 26, 37, 46, 54, 60, 63, 64}};
+
+    for (int j = 0; j < D / 2; j++) {
+      L a = j / N * (Q / 4);
+      t[D / 2 + j] = {a + cuts[j / N][j % N] * (Q / 256),
+                      a + cuts[j / N][j % N + 1] * (Q / 256)};
+      t[D / 2 - j - 1] = -t[D / 2 + j];
+    }
+
+    for (int j = 0; j < D; j++) {
+      assert(t[j].lo < t[j].hi && t[j].lo == (j ? t[j - 1].hi : -Q));
+      if (j % N == 0)
+        assert(t[j].lo == (j / N - 4) * (Q / 4));
+    }
+    assert(t[D - 1].hi == Q);
+  } else {
+    for (int j = 0; j < D; j++)
+      t[j] = {j * (2 * Q / D) - Q, (j + 1) * (2 * Q / D) - Q};
+  }
   for (int j = D / 2; j < D; j++)
     for (int k = -bins; k <= bins; k++) {
       auto &pr = prices[j - D / 2][k + bins];
@@ -289,7 +356,16 @@ struct Walker {
 
 int main() {
   using namespace arc;
+  if constexpr (sector)
+    assert(checkSector() == 24372);
   arc::init();
+  // Supply the actual grid for an independent coordinate check before
+  // intersecting masks from different resolutions.
+  if constexpr (sector) {
+    for (auto a : arc::t)
+      printf("%lld %lld ", a.lo, a.hi);
+    puts("");
+  }
   assert(4764940 * M + root(point(5 * Q)).lo - 7 * Q > 1007900000LL);
   int n;
   assert(scanf("%d", &n) == 1 && 0 < n && n <= 100000);
