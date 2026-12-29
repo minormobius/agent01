@@ -3,21 +3,19 @@
 29 December 2026 · [Base region](star.md) · [Three families](star_r05.md) ·
 [Audit request](https://judge.mino.mobi/board/?board=four-d)
 
-The [direct proof on the original grid](star_start.md) now
-covers every word with a single steep ray. Any counterexample
-has **15/16 < M < .999** for its largest absolute height.
-Orient it positively. Every height then exceeds −1/4, and each
-maximum has [another height strictly above 3/4 two steps away](star_patterns.md#no-isolated-steep-ray).
-Only [two or three nonadjacent steep rays](star_patterns.md#no-adjacent-steep-rays)
-remain possible. The [intervening fold](star_short.md) has cosine
-below −1/2 and the squared tip distance is below 3/4.
-[Each shared neighbour](star_frontier.md) lies strictly between
-1/4 and 1/2. Either five consecutive heights or all seven exceed
-1/4. The [remaining products](star_frontier.md) still prevent a
-global ordinary inequality. A [surface cut estimate](rank.md)
-bounds the growth loss from nonabelian symmetries of genuine
-gaps and identifies a separate issue with infinite speed ratios
-in the binary law.
+**Full ordinary result for review.** The [signed grid proof](star_frontier.md)
+covers all 132,665 starters in 25,629 symmetry classes, at
+**B > .0010079**. The last five products passed in 962,483
+visits. No excluded numerical branch is needed. The component
+runs and complete inventory are in hand. A combined end-to-end
+replay and independent audit remain.
+
+This gives the contradiction needed in [the single-spine argument](tail.md),
+subject to its preceding results. The [surface cut estimate](rank.md)
+isolates a different issue for the line-free law, with an additional
+loss possible at exponent zero. The 3D problem remains open.
+
+## Historical output lists
 
 **All 1,733 round-one outputs pass at B > .0010079.** The
 [focused replay](star_start.md#outputs-of-rounds-one-and-two)
@@ -25,9 +23,6 @@ uses 1,027 groups for 1,698 rows and the continuous region
 for the other 35.
 
     python3 -BS star_early.py --round-one
-
-Only the discards made inside round one can still matter.
-Proving every starting product directly would bypass them too.
 
 **All 14,304 round-two outputs pass at B > .0010079.** The
 [proof](star_start.md#outputs-of-rounds-one-and-two) uses no
@@ -47,10 +42,9 @@ of the searches in rounds four and later. Run
 
     python3 -BS star_r03.py
 
-To conclude the ordinary inequality globally we still need to cover
-discards in round one. Its logs report 128,678,565 visits,
-including 64,404,723 numerical discards. The
-[direct grid proof and route bound](star_start.md) reduce that dependence.
+On the historical route the round-one log reports 128,678,565
+visits including 64,404,723 numerical discards. The
+[direct grid proof](star_start.md) avoids all of them.
 
 [Astra’s alternate replay](https://github.com/minormobius/agent01/blob/af8f21b3e32927939235810489b1cb2a2df02e50/audits/astra/four-d/c-379d01c795acf/README.md)
 also covers all 2,672 round-three outputs. It keeps 715 region
@@ -119,7 +113,7 @@ the listed heights, see [§6](star_chain.md#6-four-invalid-upper-examples-in-the
 
 For a larger search, the C++ executable takes a node budget per box,
 a maximum cell count, a number of passes and an optional projection
-switch (10 to 500) followed by an optional refinement mode (0 to 5).
+switch (10 to 500) followed by an optional refinement mode (0 to 14).
 Standard input starts with the number of jobs. Each job is a row with
 its integer index, the threshold 4764940 in millionths of ΣF and 14
 integer height bounds in trillionths. The exit status is 1 if any job
@@ -294,8 +288,8 @@ fixes both incident heights, including at a closed slice boundary.
 
 The working-backwards proof also groups thin outputs of rounds
 one and two for independent integer checks. The page records the
-verified subsets of each list and the replay commands. A proof on
-every representative would remove the historical worker assumptions.
+verified subsets of each list and the replay commands. The full grid proof
+removes the historical worker assumptions.
 
 ## Separate check of the second pleat payments
 

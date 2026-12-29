@@ -1,46 +1,117 @@
-# Which ordinary boxes are still open?
+# The ordinary seven-star bound on the full grid
 
-29 December 2026 · [Grid](star_start.md) · [Band proofs](star_span.py) ·
-[Inventory](star_frontier.py) · [Partial assignments](star_frontier.plan)
+29 December 2026 · Computer-assisted proof draft for audit ·
+[Rule](star.md#1-exact-rule-and-domain) · [Grid](star_start.md) ·
+[Replay](star_frontier.py) · [Last five](star_caps.py)
 
-The [full grid count](star_start.md) counts only starting cells
-proved in their entirety. A remaining cell can already have large
-parts proved. The inventory here uses those partial proofs too.
-It regenerates each open closed product down to integer endpoints.
-It does not rely on discard decisions by any historical worker.
+**Theorem.** At every ordinary unit seven-star satisfying the
+[longitude and fold hypotheses](ordinary_angles.md) and the fourteen
+first-order length constraints, with unit central velocity and
+finite neighbour velocities as in [the rule](star.md#1-exact-rule-and-domain),
 
-<!-- numbers -->
-At the 25,626-word checkpoint, **132,656 of 132,665** starting
-boxes pass in full. The other 9 reduce to 2 doubles and
-1 triple. Above 15/16 these have 7 marked products.
-Of these, 2 pass in 28,804 visits and 2 are contained in earlier
-products up to symmetry. That leaves **3 explicit products**.
-The counts use the signed runs and checked assignments. The
-combined replay below has not been run end to end.
+    Σ Fᵢ > 4.764940,     B = √5 − 7 + Σ Fᵢ > .0010079.
 
-| Grid index | Digits | Starting boxes | Export label |
-|---:|---|---:|---:|
-| 15563 | `7575435` | 4 | 32108941 |
-| 15566 | `7575445` | 2 | 32108962 |
-| 15615 | `7575755` | 3 | 32109305 |
+This includes stationary neighbours, polar rays and the allowed
+closed hinges. For the second inequality use 2.2360679² < 5.
+The minimum defining F makes the conclusion uniform in the
+individual edge weights from min(1,g)^(1/4) through 1. Infinite
+speed ratios are a [separate question](rank.md#5-restricting-the-loss-at-exponent-zero).
 
-For each exported product take **t₀ in [15/16,1]**. Read each
-other digit d as [(d−4)/4,(d−3)/4]. In particular the other
-steep coordinates still run all the way to 1. No comparison
-between their heights and t₀ is required.
-<!-- end numbers -->
+## Proof and scope
 
-## Eliminating the last digit 6
+1. [Generate the grid](star.md#5-how-far-back-does-the-check-go)
+   by choosing a largest absolute height first, orienting it
+   positively and taking the larger adjacent height second.
+   The rational determinant and angle tests leave **132,665**
+   closed products. The order tests keep ties and the polar
+   arc test allows the full interval [0,π].
+2. [Quotient by relabelling, reflection and overall sign](star_start.md#quotient-of-the-initial-grid).
+   This preserves admissibility and the sum. Each of **25,629**
+   representatives is checked on its entire product, without
+   imposing the original ordering.
+3. Use the [chain proof](star_chain.md) on 9,973 representatives.
+   It encloses the velocities at consecutive rays and minimizes
+   over closed walks. On the other 15,656 use the
+   [shared tables and their refinements](star_strip.md), including
+   the [sector bounds](star_sector.md), [fold charges](star_charge.md)
+   and the restricted height products in §§13–16 of the table proof.
+   These tables discard states or pass an enclosing product to the
+   chain. [The plans](star_start.md) overlap on 1,299 representatives.
+   The combined driver uses the chain first on overlaps.
+4. In particular the last 25 words use [all height bands](star_strip.md#16-multiple-steep-rays-by-height-bands).
+   The verifier builds a shared table through 111/128 for these
+   words. Above that cut, mark the first height to reach
+   the lower end of each band, capping earlier heights there. Ties
+   can use either closed side. Every omitted upper branch maps by
+   symmetry inside a tested product. No argument assumes the
+   complement of its own domain.
+
+Every starting product has a proof assignment. The exact tests were
+run in batches during the search. The regenerated inventory has **zero
+open words and zero open products**. This is a computational proof
+subject to review of the mathematics, programs and runs. The combined
+command has **not** been repeated end to end. No archived floating-point
+discard or worker execution assumption enters this argument.
+The proof certifies the inequality sought by the earlier algorithm,
+without certifying each old machine decision.
+
+By [the moving-tail argument](tail.md#5-now-move-all-the-weight-away-from-the-spine)
+a single moving spine would force the infimum of B arbitrarily deep
+in the tail to be at most zero. The inequality contradicts that
+conclusion, subject to the preceding selection, propagation and cycle
+results. The [line-free case](rank.md) still needs a global argument.
+The local bound alone does not settle existence of the 3D sheet.
+
+## Closing the last five products
 
 At the [five-product checkpoint](https://github.com/minormobius/agent01/blob/d68b81af4f0a8171a0b82bfbcd34e2ad96aaad5f/seven/lab/forever/screw/star_frontier.md)
-the last word with digit 6 was 7657575. The remaining position
-zero product passed in **298,335 visits** at depth 56. This is
-code 4 of [the band proof](star_span.py), with a million-visit
-limit, 64 cells, 16 passes, switch 500 and mode 14. The discovery
-run added a diagnostic print of the current box every 20,000
-visits and at depth 128 or more. The replay omits that print.
-The [independent audit](https://github.com/minormobius/agent01/blob/622b5910a324bb8225f2b3b744820e0016545c77/audits/astra/four-d/c-379d01c795acf/followup/README.md)
-checked the earlier five products and their assigned lower bands.
+there were 18 original starting products represented by five words.
+Of their twelve upper pieces, four had passed and three were
+covered by symmetry. Here are the five remaining signed tests.
+
+| Index | Digits | Starting boxes | Export label | Visits | Depth |
+|---:|---|---:|---:|---:|---:|
+| 15544 | `7575335` | 2 | 32108808 | 118,355 | 78 |
+| 15563 | `7575435` | 4 | 32108941 | 147,065 | 82 |
+| 15566 | `7575445` | 2 | 32108962 | 159,574 | 77 |
+| 15615 | `7575755` | 3 | 32109305 | 239,154 | 60 |
+| 20794 | `7657575` | 7 | 32145558 | 298,335 | 56 |
+| Total | | 18 | | **962,483** | 82 |
+
+For each product take t₀ in [15/16,1]. Read every other digit
+d as [(d−4)/4,(d−3)/4]. No maximum ordering is imposed on t₀.
+All five used code 4 of [the band proof](star_span.py), with
+a million-visit limit, 64 cells, 16 passes, switch 500 and mode 14.
+The search build added diagnostic output. The focused replay checks
+the products against the plan and repeats the visit and depth counts
+without that instrumentation. The [independent audit at the earlier checkpoint](https://github.com/minormobius/agent01/blob/622b5910a324bb8225f2b3b744820e0016545c77/audits/astra/four-d/c-379d01c795acf/followup/README.md)
+checked assignments and the four earlier upper passes. It predates
+these five successes.
+
+## Reproduction
+
+Use Python 3.11 or later with assertions enabled, and g++ with
+C++17, OpenMP and the signed overflow sanitizer. Run in this
+directory. The first command only checks the inventory. Its
+optional `--emit FILE` writes a single zero line. The next two
+commands replay the final five or the entire 25-word layer.
+The last command checks one proof per representative. It is
+substantially more expensive.
+
+    python3 -BS star_frontier.py
+    OMP_NUM_THREADS=4 python3 -BS star_caps.py
+    OMP_NUM_THREADS=4 python3 -BS star_caps.py --full
+    OMP_NUM_THREADS=4 python3 -BS star_frontier.py --all
+
+The full layer replay combines batches differing only in visit
+limits, choosing the largest permitted budget. A timeout or an
+OPEN result supplies no proof. The grid, plans and signed tests
+are in this directory. No checkout of seven-data is required.
+
+## Earlier restrictions
+
+The following observations trace the reduction before the final
+five payments. They are unnecessary for the direct proof above.
 
 ## Every shared neighbour is below half height
 
@@ -111,65 +182,3 @@ For x > .986 both neighbours of x exceed .34 by the determinant
 bound (x−√(3−3x²))/2. Now x+z+y > .986+.75+.34 and the five
 squares at the steep rays and their neighbours exceed
 .986²+.75²+2(.34)²+.25² = 1.828396.
-
-## Building the remaining list
-
-1. Start at the [initial grid](star.md#5-how-far-back-does-the-check-go)
-   and take its canonical representatives. Remove whole proofs in
-   either of the two plans, counting their intersection only once.
-2. The [lower bound](star_range.md#closing-every-multiple-steep-case-through-2932)
-   eliminates every remaining product through M=29/32. All their
-   far quarters are positive. In the band from 29/32 to 15/16
-   retain a word unless it has a level 30 assignment in the
-   [range plan](star_range.plan). At level 32 use 15/16 to 1.
-   Keeping 1 in the product avoids any reliance on the upper cut.
-3. In each band cut at the first position j reaching the lower
-   endpoint. Cap every earlier position at that endpoint and
-   every coordinate at the upper endpoint. Use all ties and
-   all positions with digit 7, in increasing order.
-4. For each level 32 product with a partial assignment, run
-   its signed test on the full regenerated product. The two
-   integers on each plan line are 7i+j for zero-based grid
-   index i, and the [upper-band budget code](star_strip.md#16-multiple-steep-rays-by-height-bands).
-5. In each band and word, a product may map by rotation or
-   reversal into a previous product, using closed containment
-   at all fourteen endpoints. Keep the earlier one only. If
-   that product still awaits proof, it appears on the open
-   list. This reduction never gives credit for solving it.
-
-The [lower bands](star_range.md#signed-tests) and the whole
-proofs can be replayed together or separately. Run the
-following from this directory. The first command counts assigned
-words, starting boxes and the remaining tests. The second
-repeats the partial payment tests. The third writes an additional
-file with the count followed by one line per outstanding product.
-
-    python3 -BS star_frontier.py
-    python3 -BS star_frontier.py --replay
-    python3 -BS star_frontier.py --emit open.in
-
-The output uses the [chain input format](star_chain.py) with
-target 4764940 in millionths. The label is 1000000·level + 7i+j.
-A proof of all the outstanding products would complete the
-ordinary bound together with the underlying replays. A failed
-test with a finite visit limit gives no witness against the bound.
-
-
-## Combined replay
-
-The following command tests all whole assignments, one proof per
-word, then the lower bands of every other word, and finally the
-paid upper pieces. It is substantially more expensive than the
-inventory. It uses only the grid, the signed arithmetic and the
-plans in this directory. No historical search queues are needed.
-
-    python3 -BS star_frontier.py --all
-
-For the lower bands, `star_span.lower` builds the restricted
-table at 111/128 on the remaining words themselves. It regenerates
-the tests up to 7/8, the tests to 29/32 including the grouped
-double case when needed, and the assigned tests to 15/16. It
-does not call a proof that assumes the complement is already
-covered. The last line of a successful replay reports the
-number of products still outstanding. A global conclusion
-requires that number to be zero.

@@ -1,11 +1,21 @@
-# An interval proof for the difficult region of the ordinary seven-star inequality
+# An interval proof of the ordinary seven-star inequality
 
 29 December 2026 · Computer-assisted proof draft for independent review
 
+[Complete grid proof](star_frontier.md) · [Full replay](star_frontier.py) ·
 [The ordinary test](tail.md#the-ordinary-test-still-needed) ·
 [Longitude and signed folds](ordinary_angles.md) ·
-[Claude's run report](https://github.com/minormobius/agent01/blob/eebcfeaf192fa0441619e6c4f894cbcbb3dfe4d2/seven/lab/OUTWARD.md) ·
-[Replay](star.py) · [Interval code](star.cpp)
+[Claude's run report](https://github.com/minormobius/agent01/blob/eebcfeaf192fa0441619e6c4f894cbcbb3dfe4d2/seven/lab/OUTWARD.md)
+
+**Full result.** For the ordinary stars and finite velocities of §1,
+**B > .0010079**. The [direct cover](star_frontier.md) uses all
+25,629 symmetry representatives of the 132,665 initial products.
+It has no dependence on floating-point exclusions. The checks ran in
+batches. A combined end-to-end replay and independent review remain.
+
+The rest of this note gives the first continuous subregion proof,
+[its own replay](star.py), [interval code](star.cpp) and the grid
+construction used in the full result.
 
 **Proposition.** Throughout the region of §1 the ordinary score B
 exceeds **0.0010079** for every compatible velocity assignment. The
@@ -21,8 +31,7 @@ interval tests. Together the proofs cover all of round five's output.
 1,882 reported round-four boxes and all 2,672 round-three boxes.
 [The grouped proof](star_start.md#outputs-of-rounds-one-and-two)
 also covers all 1,733 round-one boxes and 14,304 round-two boxes.
-The [direct cover](star_start.md) also handles a subset of the
-original grid independently of the numerical exclusions.
+The [direct cover](star_start.md) covers the original grid independently.
 It includes the entire [central cube](star_roof.md) where
 all absolute heights are at most 7/8.
 [All stars with a polar ray](star_apex.md) pass at the same threshold,
@@ -34,12 +43,8 @@ whose heights reach both +1/4 and −1/4. In fact any counterexample
 requires [two absolute heights strictly above 3/4](star_patterns.md#no-isolated-steep-ray)
 and [15/16 < maxᵢ |tᵢ| < .999](star_range.md).
 
-**What remains.** To infer the uniform inequality on the **whole** ordinary
-star space, one still needs a rigorous account of the regions discarded
-inside round 1. Those runs used floating-point bounds with padding.
-Section 5 checks their inputs and handoffs. It does not certify those
-discard decisions. The proposition alone cannot yet be used to eliminate
-the lone pleat by [the tail argument](tail.md). The special E and W
+The [tail argument](tail.md) now applies subject to its stated hypotheses.
+The special E and W
 payments in [the separate three-row search](https://github.com/minormobius/agent01/blob/eebcfeaf192fa0441619e6c4f894cbcbb3dfe4d2/seven/lab/forever/three_rows.md)
 play no role here.
 
@@ -354,14 +359,12 @@ interval test on the [later eight parts](https://github.com/minormobius/agent01/
 The combined run gives 10,952 inputs, 45,082 leaves and 7,559,289 speed
 nodes, with identical counts under the undefined-behavior sanitizer.
 
-The outstanding issue is inside the workers. The first three rounds
+There is a separate question about the historical workers. The first three rounds
 reported **357,472,650 visits**, including **178,794,238 discards**
 by [the queue check](star_pad.md#checking-the-actual-queues). Their
 [bound](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/corner_box.cpp)
 uses padded floating-point geometry, speed tables and a constrained
 minimum over a cycle. The logs record the survivors but omit the
-individual exclusion witnesses. A rigorous full proof must justify
-those bounds and the covering splits, or replace the search from the
-initial grid. Neither the matching logs nor the test against samples
-settles this step.
-A [conditional error analysis](star_pad.md) now breaks the worker audit into individual estimates.
+individual exclusion witnesses. The [conditional error analysis](star_pad.md) breaks that question
+into individual estimates. The [full proof](star_frontier.md) takes
+the independent route from the initial grid.

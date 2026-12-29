@@ -19,8 +19,8 @@ It uses the same signed folds, one free coordinate per face, speed
 ranges, coupled polar folds and a minimum over closed walks. It replaces
 the padded floating-point filters and omits several accelerations.
 It does **not** validate the numerical decisions of the archived runs.
-A proof of the global inequality still requires coverage of every
-earlier discard, or a fresh cover starting from the initial grid.
+The [full proof](star_frontier.md) combines these methods with
+a fresh cover starting from the initial grid.
 
 The first application proves B > .0010079 on **all 554** boxes
 outside [the earlier domains](star_sprint.md). The new replay visits

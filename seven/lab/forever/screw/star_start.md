@@ -10,33 +10,11 @@ the numerical workers**. A result on a later list only certifies
 the listed subset. The stages overlap, so their counts must not be
 added.
 
-The [direct grid proof](star_patterns.md#no-isolated-steep-ray)
-and the [height tests](star_range.md) force the following
-conditions for any counterexample with B ≤ .0010079. Orient a
-maximum absolute height M positively.
-
-* **15/16 < M < .999.** Every height is [above −1/4](star_signs.md#both-signs-at-one-quarter).
-* Each maximum has another ray **strictly above 3/4** two
-  steps away. Their [squared tip separation](star_short.md) is
-  below 3/4. The shared fold exceeds 120 degrees.
-* Only [two or three steep rays](star_patterns.md#no-adjacent-steep-rays)
-  are possible. They are pairwise nonadjacent and at least five
-  heights are strictly positive.
-* Every shared neighbour has [height below 1/2](star_frontier.md).
-  In every case [Σ tᵢ > 2.0455 and Σ tᵢ² > 1.8](star_frontier.md#a-bound-on-the-sum-of-the-heights).
-  No [height equals 1/4, 1/2 or 3/4](star_frontier.md#no-height-equals-three-quarters).
-  Either five consecutive heights or all seven exceed 1/4.
-
-At the 25,608 checkpoint there are 21 unassigned words, comprising
-fourteen doubles and seven triples. Of the fifty
-words in the [classification](star_patterns.md), all 24 singles
-and [two symmetric doubles and both quadruples](star_strip.md#16-multiple-steep-rays-by-height-bands)
-now pass. So does 7675754 (index 22196) by the layer 6 whole
-proof in 28,640 visits at depth 39.
-
-The [frontier verifier](star_frontier.md) now exports every
-outstanding band product and has a combined replay mode. The
-inventory distinguishes word counts from smaller partial tests.
+**All 132,665 starting products pass.** The two plans cover
+25,629 of 25,629 symmetry representatives. The
+[proof and complete replay instructions](star_frontier.md)
+give the last five payments, the assumptions and the audit status.
+No recorded floating-point exclusion is needed.
 
 ## Quotient of the initial grid
 
@@ -135,17 +113,16 @@ The two methods can overlap. Deduct their intersection just once.
 | 111/128 cut with outer branches | 114 | 318 |
 | Shared band above 27/32 | 24 | 37 |
 | One steep ray, shared bands | 16 | 32 |
-| Multiple steep rays, all height bands | 22 | 94 |
+| Multiple steep rays, all height bands | 25 | 103 |
 | Proved by both methods | 1,299 | 10,280 |
-| Union | 25,626 | 132,656 |
+| Union | 25,629 | 132,665 |
 
-The union covers **25,626 of 25,629** representatives and
-**132,656 of 132,665** starting boxes.
+The union covers **25,629 of 25,629** representatives and
+**132,665 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
-visits. An omitted representative may still succeed with a larger
-budget. This calculation does not assume a uniform distribution
+visits. This calculation does not assume a uniform distribution
 or a proportion of covered volume.
 
 ## Outputs of rounds one and two
@@ -283,9 +260,8 @@ It accounts for the exact proofs at each stage. Run
 By default this checks the archive and reads the plans. Add
 `--replay` to recompute their proofs too. Neither command checks
 the machine arithmetic of the old runs. The history check still
-compares the later archives for consistency. No numerical discard
-after round one enters the implication. The integer replay
-requires only the grid drivers and the first-round proof.
+compares the later archives for consistency. The [complete proof](star_frontier.md) uses no archived round
+or discard. The route checker below is only a cross-check.
 
 **Choose one box even on grid boundaries.** Orient the true star
 with t₀ nonnegative and maximal in magnitude, and t₁≥t₆. Assign
@@ -322,15 +298,10 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 9 | 9 | 15,487,956 | 7,743,977 | 11 | 0 |
+| 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **15,487,956** visits
-including at most **7,743,977** numerical discards.
+No starting job requires a numerical decision.
 <!-- end route -->
-
-The count is an upper bound on the remaining dependence. Even
-a single unresolved discard could matter. The [arithmetic argument](star_pad.md)
-and the assumptions on worker execution still require audit.

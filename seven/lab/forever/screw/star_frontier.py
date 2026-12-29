@@ -1,4 +1,4 @@
-"""Regenerate the outstanding closed products and verify partial upper bands."""
+"""Verify the complete grid assignment and optionally replay every ordinary word."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -110,6 +110,11 @@ def main():
     pending, paid, copied = divide(words, plan)
     whole = {i: box for i, box in jobs.items() if i not in words}
     first, rest = star_middle.select(whole)
+    # This checkpoint claims a full proof. Fail on any coverage regression.
+    assert not words and not pending and not plan
+    assert len(first) == 9973 and len(rest) == 15656
+    assert first.keys() | rest.keys() == jobs.keys()
+    assert sum(weights.values()) == 132665
     methods, lower = star_span.lower(jobs, words, level30() & words.keys())
     print(
         "Assigned lower bands",
@@ -165,7 +170,7 @@ def main():
                 exe = star_chain.compile_checker(folder)
                 for cfg, batch in sorted(lower.items()):
                     star_chain.run(exe, batch, cfg)
-    if not args.replay and not args.all:
+    if not args.all and (not args.replay or not paid):
         print("Inventory only. No payment tests replayed.")
         return
     with TemporaryDirectory() as folder:
@@ -173,11 +178,7 @@ def main():
         for code, batch in sorted(paid.items()):
             star_chain.run(exe, batch, star_span.SETTINGS[code])
     if args.all:
-        print(
-            "Verified the ordinary bound outside",
-            len(pending),
-            "listed products and their symmetry images.",
-        )
+        print("Verified B > .0010079 on all 25,629 words and 132,665 starting boxes.")
 
 
 if __name__ == "__main__":

@@ -28,13 +28,15 @@ to the moving root. Conditional on this event, almost surely:
    arbitrarily close to zero or lower**. This uses the actual motion
    and all seven neighbors together.
 
-In particular a uniform positive proof of just the ordinary rule at
-1/4 in [Claude's search](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/OUTWARD.md)
-would exclude the entire moving-tail alternative. No special payment
-at a spine vertex, shared tip or private tip would be needed. We have
-certified [the entire reported remainder](star_sprint.md) from round 4 onward.
-The [conditional audit](star_pad.md) of earlier exclusions still needs
-independent verification.
+The [complete ordinary proof](star_frontier.md) gives a uniform
+lower bound of .0010079 for the rule at 1/4 in
+[Claude's search](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/OUTWARD.md).
+Its K is bounded by the coefficient sums and adds to two under
+edge reversal. At an ordinary moving vertex of depth ≥ 2 its
+seven neighbours are off the spine. Thus item 3 contradicts the
+bound. Subject to the preceding results and the signed checks,
+the moving-tail alternative is excluded. No special payment at
+a spine vertex, shared tip or private tip enters this implication.
 The [binary one-line case](cycle.md)
 uses the earlier finite test. A separate issue in the line-free case
 is the availability of the growth term there.
@@ -267,7 +269,7 @@ assumed such a flow descends to an arbitrary gap quotient.
 
 ## 6. A repeating field for a construction test
 
-Here is a second consequence, independent of the unproved ordinary
+Here is a second consequence, independent of the ordinary
 test. Write G for the three-index glide of the [common shape](one_line.md).
 The physical signed normals are G-invariant by
 [strip_mode §3](strip_mode.md#3-the-glide-and-the-motion). Let U be
