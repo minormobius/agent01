@@ -115,3 +115,7 @@ The open-water filter calculation does not resolve wake mixing, flow diverted ar
 ## Can a giant move between forests?
 
 [The long swim](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/migration/) follows filter feeders through the previous fault district. The [migration methods](MIGRATION.md) describe the 64 replanted source histories, time and energy budgets, shared krill stocks and 3,144 deterministic route comparisons.
+
+## Can the swarm feed a giant, and recover from a shock?
+
+[A living swarm](https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/swarm/) replaces the prescribed krill layer on the migration circuit with local swimming and transport. A separate paired test compares a food chain, a scavenger guild and a web where krill can eat the scavengers. [Methods and reproduction](SWARM.md) describe the biomass, oxygen and energy accounts.

@@ -7,9 +7,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 root = Path(__file__).resolve().parents[3]
 study = Path('papers/vent/sea')
 mouth = Path('public/vent/sea/neighborhoods/mouth')
-name = next((opt for opt in ('migration', 'forest', 'giants', 'couriers')
+name = next((opt for opt in ('swarm', 'migration', 'forest', 'giants', 'couriers')
              if '--' + opt in sys.argv), 'insulation')
-out = mouth / ('forest/migration' if name == 'migration' else name)
+out = mouth / ('forest/' + name if name in ('swarm', 'migration') else name)
 files = {Path('README.md'): study / (name.upper() + '.md')}
 
 
@@ -26,15 +26,21 @@ def include(path):
 
 include(study / (name + '.mjs'))
 include(study / (name + '.test.mjs'))
+if name == 'swarm':
+    include(out / 'routes.csv')
+    include(out / 'cuts.csv')
+    include(out / 'recovery.csv')
+    include(study / 'MIGRATION.md')
 if name == 'migration':
     include(out / 'trials.csv')
+if name in ('migration', 'swarm'):
     include(study / 'migration-sources.mjs')
     include(study / 'FOREST.md')
-if name in ('migration', 'forest'):
+if name in ('swarm', 'migration', 'forest'):
     include(mouth / 'forest/trials.csv')
     include(mouth / 'radial.csv')
     include(study / 'forest-sources.mjs')
-if name in ('migration', 'forest', 'giants'):
+if name in ('swarm', 'migration', 'forest', 'giants'):
     include(mouth / 'giants/trials.csv')
     include(study / 'giants-sources.mjs')
     include(study / 'giants-mixing.py')

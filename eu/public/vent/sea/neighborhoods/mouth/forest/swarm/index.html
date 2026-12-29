@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>A living swarm · Europa Atlas</title>
+    <!-- Share card -->
+    <link rel="canonical" href="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/swarm/" />
+    <meta name="description" content="Watch krill gather over a vent forest and scatter as a filter feeder arrives. Can a second food source keep the swarm alive?" />
+    <meta property="og:site_name" content="Europa Atlas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eu.mino.mobi/vent/sea/neighborhoods/mouth/forest/swarm/" />
+    <meta property="og:title" content="A living swarm · Europa Atlas" />
+    <meta property="og:description" content="Watch krill gather over a vent forest and scatter as a filter feeder arrives. Can a second food source keep the swarm alive?" />
+    <meta property="og:image" content="https://eu.mino.mobi/share/swarm.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Golden krill gather above blue-green vent towers as an imagined filter feeder swims in." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A living swarm · Europa Atlas" />
+    <meta name="twitter:description" content="Watch krill gather over a vent forest and scatter as a filter feeder arrives. Can a second food source keep the swarm alive?" />
+    <meta name="twitter:image" content="https://eu.mino.mobi/share/swarm.jpg" />
+    <meta name="twitter:image:alt" content="Golden krill gather above blue-green vent towers as an imagined filter feeder swims in." />
+    <!-- /Share card -->
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="../../insulation/style.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a href="/">Europa Atlas</a><a href="../migration/">← The long swim</a></nav>
+      <header>
+        <div>
+          <div class="tag">Inventing Europa &nbsp; / &nbsp; Speculative ecology</div>
+          <h1>A living swarm</h1>
+        </div>
+        <div class="tabs" role="group" aria-label="Experiment">
+          <button id="huntTab" aria-pressed="true">The hunt</button
+          ><button id="webTab" aria-pressed="false">The food web</button>
+        </div>
+      </header>
+      <noscript
+        >JavaScript runs these experiments.
+        <a href="recovery.csv">Download the recovery trials</a>.</noscript
+      >
+      <div id="hunt">
+        <p class="intro">
+          The krill start scattered through 24 metres of water. Give them six hours to find food, then send
+          in the giant.
+        </p>
+        <div class="panel">
+          <div class="buttons" id="runs" role="group" aria-label="Swarm experiments">
+            <button data-run="base">Gather</button><button data-run="blind">No food cue</button
+            ><button data-run="flight">Strong alarm</button><button data-run="mix">Turbulence</button
+            ><button data-run="shock">−50% food</button><button data-run="double">−30% both</button>
+          </div>
+          <div class="stage">
+            <div class="left">
+              <div class="water">
+                <canvas
+                  id="view"
+                  width="1200"
+                  height="720"
+                  role="img"
+                  aria-label="Krill density in a vertical slice of the water column"
+                ></canvas>
+                <div id="status" role="status">Growing the food web…</div>
+              </div>
+              <div class="scrub">
+                <div class="row"><b id="where"></b><output id="hour" for="clock"></output></div>
+                <div class="cursor">
+                  <button id="play">Play</button
+                  ><input
+                    type="range"
+                    min="0"
+                    max="104"
+                    value="60"
+                    id="clock"
+                    aria-label="Hours during encounter"
+                  /><button id="entry">Arrival</button>
+                </div>
+                <p id="moment"></p>
+              </div>
+            </div>
+            <aside aria-live="polite">
+              <small>96 forests &nbsp; / &nbsp; 1 kW feeder</small>
+              <h2 id="outcome">Testing the route…</h2>
+              <p id="story"></p>
+              <div class="figures">
+                <div><strong id="peak">—</strong>Peak krill density</div>
+                <div><strong id="width">—</strong>Effective thickness</div>
+                <div><strong id="taken">—</strong>Krill caught</div>
+                <div><strong id="burn">—</strong>Meal needed</div>
+              </div>
+              <p id="compare"></p>
+              <label for="stop" class="row"><span>Route stop</span><b id="stopLabel"></b></label>
+              <canvas
+                id="reserves"
+                width="600"
+                height="95"
+                aria-label="Reserve from zero to forty days across the route. Gold marks a supply cut."
+              ></canvas>
+              <input type="range" min="1" max="4608" value="1" id="stop" />
+              <p id="supply"></p>
+            </aside>
+          </div>
+          <div class="controls" id="huntControls"></div>
+          <details class="custom">
+            <summary>Starting point, current, temperature and oxygen</summary>
+            <div class="controls" id="conditions"></div>
+          </details>
+        </div>
+        <p class="note">
+          Gold flecks sample the swarm. Bars count wet grams per m³ in each metre of water, with zero height
+          at the crowns. The pale mark tracks the mouth. The animal and forest are enlarged. The reserve
+          trace runs from zero to 40 days. Gold shading marks a shortage.
+        </p>
+        <section class="split">
+          <div>
+            <h2>Follow the food</h2>
+            <p>
+              The 1 kW feeder finished twelve years on budget from all twelve starting points with the
+              reference rules. <a href="?run=blind">Remove the food cue</a> and it failed from every start.
+              Turning off the urge to swim together still gave twelve successes.
+            </p>
+            <p>
+              Even a thick swarm can have a narrow, rich centre. The hunter can follow that peak. The
+              original <a href="../migration/">migration test</a> spread krill evenly through a layer, so
+              its 3.75 m threshold does not transfer directly to this profile.
+            </p>
+          </div>
+          <div>
+            <h2>When the giant arrives</h2>
+            <p>
+              Krill move toward food and nearby krill, avoid crowding and warm water, and retreat from the
+              filter. A <a href="?run=flight">strong escape response</a> breaks the food budget even when
+              the swarm was dense before the first pass.
+            </p>
+            <p>
+              Each visit starts with the local stock remaining after growth and previous hunts. We reset its
+              vertical distribution. The hunter carries its energy reserve between stops.
+              <a href="?tab=web">Disturb the food web →</a>
+            </p>
+          </div>
+        </section>
+        <section class="split cuts">
+          <div>
+            <h2>Can the web save the giant?</h2>
+            <p>
+              Take away 30% of the forest’s food for six months in year three. In the simple chain the giant
+              fails every route. Let krill eat scavengers and it finishes all twelve on budget. A matching
+              cut in oxygen wipes out half that advantage.
+            </p>
+            <p>
+              The effect has limits. At 25% food loss, all four diets pass every start. At 35% and beyond,
+              none pass. We chose this range after exploring the model. These routes overlap and share
+              assumptions.
+            </p>
+          </div>
+          <div>
+            <table>
+              <caption>
+                Starts finishing on budget · 30% cut
+              </caption>
+              <thead>
+                <tr>
+                  <th>Diet</th>
+                  <th>Food</th>
+                  <th>Food + O₂</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Chain</td>
+                  <td><a href="?event=food&amp;drop=0.3&amp;web=chain">0 / 12</a></td>
+                  <td><a href="?event=vent&amp;drop=0.3&amp;web=chain">0 / 12</a></td>
+                </tr>
+                <tr>
+                  <td>Scavengers</td>
+                  <td><a href="?event=food&amp;drop=0.3&amp;web=detritus">0 / 12</a></td>
+                  <td><a href="?event=vent&amp;drop=0.3&amp;web=detritus">0 / 12</a></td>
+                </tr>
+                <tr>
+                  <td>Linked</td>
+                  <td><a href="?event=food&amp;drop=0.3">12 / 12</a></td>
+                  <td><a href="?run=double">6 / 12</a></td>
+                </tr>
+                <tr>
+                  <td>Linked, O₂ cap</td>
+                  <td><a href="?event=food&amp;drop=0.3&amp;priority=0.25">12 / 12</a></td>
+                  <td><a href="?event=vent&amp;drop=0.3&amp;priority=0.25">12 / 12</a></td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              Tap a result to replay from forest 193. The cap limits scavengers to one quarter of local
+              oxygen throughout the run.
+            </p>
+          </div>
+        </section>
+        <details>
+          <summary>How the swarm moves</summary>
+          <p>
+            We use 24 one-metre bands over the two feeding grounds of a terrace. A rising, diffusing plume
+            carries a food signal and a small temperature excess from the crowns. The cross-current sets how
+            long the signal lasts. Krill swim between adjacent bands. Turbulent mixing spreads them. The
+            reference balances rising water with returning flow across the footprint.
+          </p>
+          <p>
+            The bars show biomass density. Effective thickness is the depth of a uniform layer with the same
+            mass and the same density averaged over individual krill. Both displayed profile measurements
+            are taken before feeding. The time slider shows instantaneous values.
+          </p>
+          <p>
+            The giant starts with 20 days of energy and stores up to 40. A successful trip ends with at
+            least the starting reserve. The giant follows the
+            <a href="../migration/?case=circuit">96-forest circuit</a> with the same filtration and travel
+            costs. It filters one band at a time, changing height by at most one metre every few minutes.
+            The 13.3 g/m³ colour break is an approximate continuous-feeding benchmark. Capture is limited by
+            swept water, a quarterly take ceiling, local oxygen and remaining energy storage.
+          </p>
+          <p>
+            Swimming rules and rates are assumptions. The model pools food within each local node over the
+            quarter, then resolves a single visit in vertical detail. It does not resolve lateral escape,
+            feeding currents, individual vision or formation of a school between visits.
+          </p>
+        </details>
+      </div>
+      <div id="web" hidden>
+        <p class="intro">
+          Can krill ride out a shortage by eating the scavengers that live on fallen tissue? Cut the supply
+          and watch three food webs recover.
+        </p>
+        <div class="panel">
+          <div class="buttons" id="shocks" role="group" aria-label="Disturbance">
+            <button data-test="food">Cut food</button><button data-test="vent">Cut food + O₂</button
+            ><button data-test="cap">Limit scavenger O₂</button
+            ><button data-test="light">Lighter harvest</button>
+          </div>
+          <div class="stage">
+            <div class="left">
+              <div class="webPic">
+                <svg
+                  viewBox="0 0 580 305"
+                  role="img"
+                  aria-label="Carbon flows from the vent forest to krill and litter. Scavengers feed on the litter, and krill can feed on scavengers."
+                >
+                  <defs>
+                    <marker
+                      id="arrow"
+                      viewBox="0 0 10 10"
+                      refX="9"
+                      refY="5"
+                      markerWidth="5"
+                      markerHeight="5"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M0 0L10 5L0 10Z" fill="#aad3ca" />
+                    </marker>
+                  </defs>
+                  <g fill="none" stroke-linecap="round" marker-end="url(#arrow)">
+                    <path id="fresh" d="M128 78H373" stroke="#74e0c7" />
+                    <path id="fall" d="M82 118V206" stroke="#89a8ba" />
+                    <path id="return" d="M399 115 Q305 204 125 237" stroke="#89a8ba" />
+                    <path id="recycle" d="M128 248H373" stroke="#d2a8f6" />
+                    <path id="bridge" d="M422 201V123" stroke="#ffc079" />
+                    <path id="take" d="M470 78H554" stroke="#ffb675" />
+                  </g>
+                  <g font-size="17" text-anchor="middle" fill="#d6edec">
+                    <text x="84" y="25">Forest</text>
+                    <text x="422" y="25">Krill</text>
+                    <text x="82" y="300">Litter</text>
+                    <text x="422" y="300">Scavengers</text>
+                    <text x="524" y="54">Catch</text>
+                    <text x="248" y="62" id="freshC" />
+                    <text x="247" y="272" id="scavC" />
+                    <text x="498" y="172" id="viaC" />
+                    <text x="224" y="174" fill="#a3c5cf" transform="rotate(-21 224 174)">Waste</text>
+                  </g>
+                  <circle cx="82" cy="78" r="39" fill="#0b3d45" stroke="#7fe4ce" />
+                  <path
+                    stroke="#8ce5c5"
+                    stroke-width="5"
+                    fill="none"
+                    d="M81 106V80M67 104V88M96 103V87M81 89L60 65M81 79L93 55M81 90L106 68M81 79L75 50"
+                  />
+                  <circle cx="422" cy="78" r="39" fill="#143949" stroke="#ffbc79" />
+                  <image href="../../couriers/krill.svg" x="376" y="50" width="94" height="57" />
+                  <circle cx="82" cy="246" r="38" fill="#152f40" stroke="#89a8ba" />
+                  <g id="litterDots" fill="#9eadad"></g>
+                  <g id="guild">
+                    <circle cx="422" cy="246" r="38" fill="#262d47" stroke="#d3acfa" />
+                    <g id="eaters" fill="#c8b0fa"></g>
+                  </g>
+                </svg>
+              </div>
+              <div class="scrub">
+                <div class="row"><b id="period"></b><output id="ratio" for="quarter"></output></div>
+                <div class="cursor">
+                  <button id="recover">Play</button
+                  ><input
+                    type="range"
+                    id="quarter"
+                    min="0"
+                    max="69"
+                    value="8"
+                    aria-label="Quarter"
+                  /><button id="impact">Shock</button>
+                </div>
+                <p id="flow"></p>
+              </div>
+            </div>
+            <aside>
+              <small>Same terrace &nbsp; / &nbsp; Same shock</small>
+              <h2 id="verdict">Recovery</h2>
+              <p id="meaning"></p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Web</th>
+                    <th>Low</th>
+                    <th>Return</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+              <p>
+                Low counts krill against each web’s undisturbed twin. Return is the first quarter back
+                within 5% for a full year after the shock.
+              </p>
+              <p id="oxygenNote"></p>
+            </aside>
+          </div>
+          <div class="plot">
+            <div class="key"><span>— Chain</span><span>— Scavengers</span><span>— Linked</span></div>
+            <canvas
+              id="history"
+              width="1400"
+              height="280"
+              aria-label="Krill abundance relative to an unshocked twin across the three webs"
+            ></canvas>
+            <div class="row axis"><span>2 years before</span><span>15 years after the cut ends</span></div>
+          </div>
+          <div class="controls" id="webControls"></div>
+        </div>
+        <p class="note">
+          Arrows show the selected web’s organic carbon transfers. The scavenger guild eats settled waste.
+          In the linked web, krill can also eat the scavengers. This comparison holds harvesting pressure
+          fixed so a starving giant cannot accidentally rescue its prey.
+        </p>
+        <section class="split">
+          <div>
+            <h2>Food buys time</h2>
+            <p>
+              Across 64 terrains, we cut new food in half for two quarters. Median recovery took
+              <b>37 quarters</b> in the simple chain and <b>28</b> in the linked web. Scavengers alone did
+              little. The krill needed to eat them.
+            </p>
+            <p>
+              In the <a href="?tab=web&amp;refuge=0">no-refuge test</a> the krill can take the same fraction
+              of scavengers however scarce they become. This can erase the backup supply before a shock
+              arrives.
+            </p>
+          </div>
+          <div>
+            <h2>Oxygen changes the sign</h2>
+            <p>
+              <a href="?tab=web&amp;test=vent">Halve both food and oxygen</a> and median recovery in the
+              linked web takes 44 quarters. One terrain missed the recovery window. The scavengers have
+              first access to oxygen here.
+            </p>
+            <p>
+              <a href="?tab=web&amp;test=cap">Cap their share at 25%</a> and median recovery falls to 30
+              quarters. Who gets to breathe matters as much as who eats whom.
+            </p>
+          </div>
+        </section>
+        <details>
+          <summary>Why these three webs?</summary>
+          <p>
+            The
+            <a href="https://biome.mino.mobi/cycles/robustness.html">Biome intermingling lab</a> inspired
+            the link between two food sources. We keep a carbon account for fresh tissue, krill, litter and
+            scavengers. Every transfer has a matching withdrawal. Respiration uses oxygen and burial takes
+            carbon out of circulation.
+          </p>
+          <p>
+            Each case runs for 100 years without a hunter and 100 years under fixed harvest before the
+            comparison. A twin continues without the shock. The test measures recovery from a finite
+            disturbance. It cannot establish long-term stability for arbitrary shocks.
+          </p>
+          <p>
+            Krill are counted as one-gram adult equivalents. A lighter quarterly harvest speeds recovery
+            because less of the new stock is lost. Feeding and oxygen priorities, body costs, mortality,
+            prey refuge and disturbance duration are assumptions. This is an open system supplied by the
+            forest.
+          </p>
+        </details>
+      </div>
+      <footer>
+        <p>
+          <a href="routes.csv" download>Hunts ↓ CSV</a> &nbsp; · &nbsp;
+          <a href="cuts.csv" download>Supply cuts ↓ CSV</a> &nbsp; · &nbsp;
+          <a href="recovery.csv" download>Recovery ↓ CSV</a> &nbsp; · &nbsp;
+          <a href="swarm.zip" download>Model and methods ↓ ZIP</a>
+        </p>
+        <a href="../">Grow the forest →</a> &nbsp; · &nbsp; <a href="../migration/">Follow a giant →</a>
+      </footer>
+    </main>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

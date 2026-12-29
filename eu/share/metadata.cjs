@@ -139,6 +139,14 @@ const cards = {
     description: 'Visit the 1,480-tonne scenario. Pick an outlet, inspect a tube grown under its local conditions and trace its surroundings on a fault terrace.',
     alt: 'A simulated forest of chimneys and krill beneath the ice of Europa.',
   },
+  swarm: {
+    path: 'vent/sea/neighborhoods/mouth/forest/swarm',
+    heading: 'A living<br>swarm',
+    caption: 'Europa · The food web',
+    title: 'A living swarm · Europa Atlas',
+    description: 'Watch krill gather over a vent forest and scatter as a filter feeder arrives. Can a second food source keep the swarm alive?',
+    alt: 'Golden krill gather above blue-green vent towers as an imagined filter feeder swims in.',
+  },
   migration: {
     path: 'vent/sea/neighborhoods/mouth/forest/migration',
     heading: 'The long<br>swim',

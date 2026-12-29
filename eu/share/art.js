@@ -163,6 +163,14 @@ async function evolution() {
 
 async function art(key) {
   const main = document.querySelector('main');
+  if (key === 'swarm') {
+    const {card} = await import('/vent/sea/neighborhoods/mouth/forest/swarm/scene.mjs');
+    const {traverse} = await import('/vent/sea/neighborhoods/mouth/forest/swarm/swim.mjs');
+    const canvas = plate(1200,720);
+    card(canvas, traverse().shot);
+    main.append(canvas);
+    return;
+  }
   if (key === 'migration') {
     const {card} = await import('/vent/sea/neighborhoods/mouth/forest/migration/scene.mjs');
     const {simulate} = await import('/vent/sea/neighborhoods/mouth/forest/migration/model.mjs');
