@@ -1,0 +1,20 @@
+== 0. the parts are pass 15's, unchanged (only end_s is new):
+True 41.7
+== 1. the ending in the file (normalised, dBFS) at four written holds; the second strike is pass 15's (+1.0 s)
+hold 4.5: file 45.90 s; last 50 ms above -60 dBFS ends at 40.85 s (landing + 4.15)
+  dampers at +4.5: -63.2 -> -66.0 dBFS (-48.6 dB under the landing's first 0.25 s)
+  per 0.25 s from landing: -14.6 -19.6 -21.4 -25.0 -20.5 -24.1 -27.7 -31.8 -35.6 -38.3 -41.3 -44.5 -47.8 -50.9 -54.0 -56.9 -59.8 -62.4 -65.8 -68.1 -70.9 -74.8 -79.4 -82.3 -84.9 -87.7 -90.2 -92.3 -93.9 -95.1 -95.7 -96.0 -96.3 -96.4 -96.4 -96.4 -96.2
+hold 3.5: file 44.90 s; last 50 ms above -60 dBFS ends at 40.80 s (landing + 4.10)
+  dampers at +3.5: -52.0 -> -53.7 dBFS (-37.4 dB under the landing's first 0.25 s)
+  per 0.25 s from landing: -14.6 -19.6 -21.4 -25.0 -20.5 -24.1 -27.7 -31.8 -35.6 -38.3 -41.3 -44.5 -47.8 -50.9 -54.5 -57.8 -60.4 -63.4 -66.8 -69.9 -72.9 -75.9 -79.0 -82.0 -84.9 -87.7 -90.2 -92.3 -96.1 -96.4 -96.3 -96.4 -96.3
+hold 3: file 44.40 s; last 50 ms above -60 dBFS ends at 40.75 s (landing + 4.05)
+  dampers at +3: -45.6 -> -47.2 dBFS (-31.0 dB under the landing's first 0.25 s)
+  per 0.25 s from landing: -14.6 -19.6 -21.4 -25.0 -20.5 -24.1 -27.7 -31.8 -35.6 -38.3 -41.3 -44.5 -48.0 -51.6 -54.7 -57.5 -60.5 -63.7 -66.8 -69.9 -72.9 -76.0 -79.0 -82.0 -84.9 -87.7 -95.8 -96.3 -96.2 -96.4 -96.3
+hold 2.5: file 43.90 s; last 50 ms above -60 dBFS ends at 40.75 s (landing + 4.05)
+  dampers at +2.5: -39.2 -> -40.8 dBFS (-24.6 dB under the landing's first 0.25 s)
+  per 0.25 s from landing: -14.6 -19.6 -21.4 -25.0 -20.5 -24.1 -27.7 -31.8 -35.6 -38.3 -41.4 -44.8 -48.9 -51.6 -54.2 -57.5 -60.7 -63.8 -66.8 -69.8 -72.9 -76.0 -79.0 -82.0 -94.3 -96.3 -96.3 -96.3 -96.2
+== 2. the cut: song.json rendered, then trimmed at end_s
+{"out":"/tmp/m16-t.wav","seconds_in":45.9,"seconds_out":41.7,"cut_loudest_50ms_dbfs":-70.4}
+== song.wav (untrimmed, = pass 15's) / trimmed
+cf9745efc86f3e1666b1740ba4aa3b67a35baef11abbdc28ca3aec3c70d4ca45
+5174337460533197091889b94ebefd17fe74ea4b22c969ed4c5dc080b4221472

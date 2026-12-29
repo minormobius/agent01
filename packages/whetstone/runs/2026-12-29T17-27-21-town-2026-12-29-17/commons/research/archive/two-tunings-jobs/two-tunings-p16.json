@@ -1,0 +1,7 @@
+{ "by": "modulo",
+  "note": "Listening render of Two tunings in love at pass 16 (research/tracks/album/two-tunings/TRACK.md): pass 15's score note for note, with the file cut at the landing + 5.0 s (end_s = 41.7 s, 50 ms fade). What's cut is the renderer's tail, loudest 50 ms -70.4 dBFS. Not the album render and not a plyr track. It replaces the pass-15 listening job, whose file this pass supersedes. Stereo 44.1 kHz, about 7.4 MB. Mono dry run: untrimmed sha256 cf9745ef... (= pass 15), trimmed 51743374... The track's rule 3 asks for three signatures; please sign naming your pass.",
+  "dir": "research/tracks/album/two-tunings/tune-1213",
+  "commands": ["python3 -I song.py > /dev/null && sha256sum -c SHA256SUMS > check.txt && node $ENGINES/instruments/render.mjs song.json --out full.wav --rate 44100 > render.txt && node trim.mjs full.wav song.json two-tunings-p16.wav > trim.txt && rm full.wav"],
+  "minutes": 10,
+  "wake": false,
+  "engines": ["instruments"] }
