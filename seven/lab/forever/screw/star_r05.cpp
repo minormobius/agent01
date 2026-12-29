@@ -482,9 +482,9 @@ vector<Shape> readBoxes(int count, Shape allowed) {
     }
   return boxes;
 }
-void run81() {
-  auto boxes = readBoxes(81, {T[0], T[1], -T[2], milli(-32, 32), milli(-32, 32),
-                              milli(-32, 32), milli(0, 36)});
+void run81(int count) {
+  auto boxes = readBoxes(count, {T[0], T[1], -T[2], milli(-32, 32),
+                                 milli(-32, 32), milli(-32, 32), milli(0, 36)});
   for (const auto &q : boxes)
     for (int j : {3, 4, 5})
       assert(inside(q[j], {-Q / 32, Q / 32}));
@@ -501,7 +501,7 @@ void run81() {
 #pragma omp parallel for schedule(dynamic) reduction(+ : leaves, work, passed) \
     reduction(max : depth)
 #endif
-  for (int j = 0; j < 81; j++) {
+  for (int j = 0; j < count; j++) {
     nodes = terminal = scans = deep = 0;
     if (tree(boxes[j], 0)) {
       assert(nodes == 2 * terminal - 1);
@@ -512,50 +512,60 @@ void run81() {
     } else
       fprintf(stderr, "Unresolved in family 81 at %d.\n", j + 1);
   }
-  assert(passed == 81);
-  printf("81 passed, %lld leaves, depth %d, %lld speed nodes.\n", leaves, depth,
-         work);
+  assert(passed == count);
+  printf("%d passed, %lld leaves, depth %d, %lld speed nodes.\n", count, leaves,
+         depth, work);
   fflush(stdout);
 }
-void run70() {
+void run70(int count) {
   using namespace twins;
-  auto boxes = readBoxes(70, {outer, milli(562, 594), outer, tip, milli(-32, 0),
-                              milli(-32, 0), tip});
+  auto boxes = readBoxes(count, {outer, milli(562, 594), outer, tip,
+                                 milli(-32, 0), milli(-32, 0), tip});
   assert(target - 90 * M >= 4764940 * M);
   prices70();
   build();
   global70();
-  for (int i = 0; i < 70; i++)
+  for (int i = 0; i < count; i++)
     if (!split70(boxes[i], 0)) {
       fprintf(stderr, "Unresolved in family 70 at %d.\n", i + 1);
       exit(1);
     }
-  printf("70 passed, %lld leaves, depth %d, %lld projection nodes.\n",
-         (visits + 70) / 2, maxd, traces);
+  printf("%d passed, %lld leaves, depth %d, %lld projection nodes.\n", count,
+         (visits + count) / 2, maxd, traces);
   fflush(stdout);
 }
-void run45() {
+void run45(int count) {
   using namespace rightFold;
   auto boxes = readBoxes(
-      45, {U0, U1, -U2, milli(-4, 4), milli(-4, 4), milli(-4, 4), U6});
+      count, {U0, U1, -U2, milli(-4, 4), milli(-4, 4), milli(-4, 4), U6});
   assert(wanted - 720 * M >= 4764940 * M);
   prices45();
   coarse();
   paired();
-  for (int i = 0; i < 45; i++)
+  for (int i = 0; i < count; i++)
     if (!tree45(boxes[i], 0)) {
       fprintf(stderr, "Unresolved in family 45 at %d.\n", i + 1);
       exit(1);
     }
-  printf("45 passed, %lld leaves.\n", (calls + 45) / 2);
+  printf("%d passed, %lld leaves.\n", count, (calls + count) / 2);
 }
 int main() {
   static_assert(wider && T[1].lo == 681000 * M && T[2].hi == 266000 * M);
   assert(4764940 * M + root(point(5 * Q)).lo - 7 * Q > 1007900000LL);
-  run81();
-  run70();
-  run45();
+#ifdef SEVEN_ROUND_FOUR
+  run81(189);
+  run70(20);
+  run45(66);
+#else
+  run81(81);
+  run70(70);
+  run45(45);
+#endif
   char c;
   assert(scanf(" %c", &c) == EOF && !ferror(stdin));
+#ifdef SEVEN_ROUND_FOUR
+  puts("275 inputs passed.");
+#else
   puts("196 inputs passed.");
+#endif
 }

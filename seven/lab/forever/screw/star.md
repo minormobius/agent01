@@ -17,6 +17,7 @@ any input from the previous search. It dispenses with all later rounds.
 
 **Follow-up.** [The remaining 196 boxes](star_r05.md) now pass separate
 interval tests. Together the proofs cover all of round five's output.
+[Round four and the general checker](star_sprint.md) take the audit further.
 
 **What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded
