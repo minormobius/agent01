@@ -10,11 +10,11 @@ It regenerates each open closed product down to integer endpoints.
 It does not rely on discard decisions by any historical worker.
 
 <!-- numbers -->
-At the 25,615-word checkpoint, **132,596 of 132,665** starting
-boxes pass in full. The other 69 reduce to seven double and
-seven triple words. Above 15/16 these have 35 marked products.
-Nine pass in 74,629 visits, and three are contained in earlier
-products up to symmetry. That leaves **23 explicit products**.
+At the 25,620-word checkpoint, **132,627 of 132,665** starting
+boxes pass in full. The other 38 reduce to 6 double and
+3 triple words. Above 15/16 these have 21 marked products.
+Of these, 8 pass in 107,531 visits and 3 are contained in earlier
+products up to symmetry. That leaves **10 explicit products**.
 The counts use the signed runs and checked assignments. The
 combined replay below has not been run end to end.
 <!-- end numbers -->
@@ -35,6 +35,25 @@ branches covered by symmetry too, since it is a property of
 the entire word. The inequalities are strict since one could
 choose digit 6 at 1/2 and digit 4 at 1/4. The inventory checks
 these conditions on every outstanding word.
+
+## No height equals three quarters
+
+In a double, the two remote heights, at distance at least two
+from both steep rays, are **strictly below 1/4**. The inventory
+checks that they have digits at most 4. At equality one could
+take digit 5 instead. Thus at most five heights exceed 1/4.
+In a triple **at least six heights exceed 1/4**, using digit 4
+at equality. If M ≥ .99 [all seven do](star_surf.md).
+
+Now suppose a height equals 3/4. Give it digit 7 and give every
+other such height digit 7 as well. Changing only the chosen digit
+to 6 leaves the maximum marked steep and reduces the count by
+one. Both choices must remain in the list, since the starting
+cells are closed. The only possible transition is from three
+steep rays to two, contradicting the incompatible counts above.
+This uses the entire list of outstanding words, including any
+products omitted by symmetry. All negative heights are above
+−1/4 so the overall sign convention does not change.
 
 ## A bound on the sum of the heights
 

@@ -77,6 +77,9 @@ def divide(words, plan):
             v = d[j:] + d[:j]
             assert min(v[3], v[6]) >= 4 and max(v[3], v[6]) >= 5
             assert min(v[3], v[6]) >= 5 or min(v[4:6]) >= 4
+            assert max(v[4:6]) <= 4
+        else:
+            assert sum(x >= 5 for x in d) >= 6
     return pending, dict(paid), copied
 
 

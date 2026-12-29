@@ -24,8 +24,8 @@ maximum absolute height M positively.
   heights are strictly positive.
 * Every shared neighbour has [height below 1/2](star_frontier.md).
   In every case [Σ tᵢ > 2.0455 and Σ tᵢ² > 1.74](star_frontier.md#a-bound-on-the-sum-of-the-heights).
-  With three steep rays and M ≥ .99, [six heights exceed
-  1/4](star_surf.md).
+  No [height equals 3/4](star_frontier.md#no-height-equals-three-quarters).
+  With three steep rays and M ≥ .99, [all seven exceed 1/4](star_surf.md).
 
 At the 25,608 checkpoint there are 21 unassigned words, comprising
 fourteen doubles and seven triples. Of the fifty
@@ -115,7 +115,7 @@ The two methods can overlap. Deduct their intersection just once.
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
 | Two tables then weighted chain if needed, 350 nodes | 521 | 2,399 |
 | Two tables then 512-cell chain if needed, 3,600 nodes | 100 | 623 |
-| Two tables then 512-cell chain if needed, 45,000 nodes | 12 | 53 |
+| Two tables then 512-cell chain if needed, 45,000 nodes | 15 | 62 |
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
 | Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
@@ -135,12 +135,12 @@ The two methods can overlap. Deduct their intersection just once.
 | 111/128 cut with outer branches | 114 | 318 |
 | Shared band above 27/32 | 24 | 37 |
 | One steep ray, shared bands | 16 | 32 |
-| Multiple steep rays, all height bands | 11 | 34 |
-| Proved by both methods | 1,296 | 10,271 |
-| Union | 25,615 | 132,596 |
+| Multiple steep rays, all height bands | 16 | 65 |
+| Proved by both methods | 1,299 | 10,280 |
+| Union | 25,620 | 132,627 |
 
-The union covers **25,615 of 25,629** representatives and
-**132,596 of 132,665** starting boxes.
+The union covers **25,620 of 25,629** representatives and
+**132,627 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -322,13 +322,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 48 | 31 | 74,627,225 | 37,313,477 | 319 | 0 |
+| 1 | 30 | 23 | 52,167,677 | 26,083,753 | 201 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **74,627,225** visits
-including at most **37,313,477** numerical discards.
+The conditional route still requires at most **52,167,677** visits
+including at most **26,083,753** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

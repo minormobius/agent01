@@ -69,7 +69,7 @@ def check(remaining, plan):
     print("Remaining", sorted(marks.keys() - plan.keys()))
     triple = {i for key, i, j in rest if remaining[i].count(7) == 3}
     print("Possible triples", sorted(triple))
-    assert all(sum(x >= 5 for x in remaining[i]) >= 6 for i in triple)
+    assert all(min(remaining[i]) >= 5 for i in triple)
     return groups
 
 

@@ -494,7 +494,8 @@ For each index in [the plan](star_span.plan) do the following.
    In the plan, the index is followed by one code per digit 7,
    in increasing position order. Codes 1, 2, 3 use mode 14 and
    switch 500 with budgets (1800,48,14), (24000,64,16) and
-   (135000,64,16) for visits, cells and passes. Code 0 means
+   (135000,64,16) for visits, cells and passes. Code 4 extends
+   the last visit limit to 1,000,000. Code 0 means
    the product is contained after rotation or reversal in an
    earlier tested product of the same word in this band. The
    verifier compares all fourteen endpoints using integers.

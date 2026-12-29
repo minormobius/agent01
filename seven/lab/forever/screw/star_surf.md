@@ -4,7 +4,7 @@
 [Replay](star_surf.py) · [Assumptions](star.md#1-exact-rule-and-domain)
 
 **Claim.** In a possible ordinary counterexample, if M ≥ .99
-and exactly three heights reach 3/4, then **at least six heights
+and exactly three heights reach 3/4, then **all seven heights
 strictly exceed 1/4**. Here the maximum is oriented positively.
 
 Use the same [fixed fifty words](star_patterns.md) and take
@@ -27,26 +27,26 @@ with the prior upper bound .999, the mark with [.99,.999],
 and the incident heights with [.372,.628]. Closed endpoints
 are retained. The remaining list below keeps only those marks
 whose entire enlarged product has yet to be certified. Every
-remaining triple has at least six digits ≥5. Our choice of
+remaining triple has all seven digits ≥5. Our choice of
 digit at 1/4 gives the strict inequality.
 
 <!-- progress -->
-The [plan](star_surf.plan) covers **10 of 20** marked products,
-or **11 of 31** word and position pairs. Before removing any
+The [plan](star_surf.plan) covers **13 of 20** marked products,
+or **15 of 31** word and position pairs. Before removing any
 further whole words, the remaining triples have indices
 
-    15614, 15615, 20794
+    15615, 20794
 
 The remaining free words for all multiplicities are
 
-    3357, 3457, 4357, 4447, 4457, 4757, 5757, 6757, 7557, 7567
+    3357, 3457, 4357, 4457, 5757, 6757, 7557
 
 | Code | Tests | Visits | Maximum depth |
 |---|---:|---:|---:|
 | 1 | 1 | 4,263 | 27 |
-| 2 | 9 | 108,514 | 40 |
+| 2 | 12 | 199,653 | 48 |
 
-The total is **112,777 visits**.
+The total is **203,916 visits**.
 <!-- end progress -->
 
 Each plan line gives a free word and a code. All use signed
