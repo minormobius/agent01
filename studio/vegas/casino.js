@@ -1,3 +1,5 @@
+import {monitor} from './quality.js'
+const traceFrame=monitor()
 import {capture,bindStick,releasePointers,inputGuard} from './input.js'
 import {makeRoom,tables} from './casino-room.js'
 import {wallet,finished} from './casino-rules.js'
@@ -12,8 +14,10 @@ const originHotel=params.get('from')
 const foyer=key=>'inside.html?hotel='+encodeURIComponent(key)+lap
 $('lift').onclick=()=>location.href=foyer('flamingo')+'&lift'
 if(originHotel)$('back').lastElementChild.textContent='Return'
-function exit(){location.href=originHotel?foyer(originHotel):'./?place=flamingo'+lap}
+let shift
+function exit(){if(shift){moving=false;Object.assign(pose,start);render();return shift.exit()};location.href=originHotel?foyer(originHotel):'./?place=flamingo'+lap}
 function club(){
+ if(shift){Object.assign(pose,start);render();return shift.exit()}
  if(moving||table)return
  moving=true;releasePointers();stop()
  location.href='club.html'+(params.get('lap')==='2'?'?lap=2':'')
@@ -45,7 +49,7 @@ function session(){
  if($('again'))$('again').onclick=()=>{
   info('Start over?','<p>This clears the shoe, open hand, results and balance, and gives you $1,000 in new play chips.</p><button id="reset" class="primary">Start with $1,000</button>')
   $('reset').onclick=()=>{
-   $('guide').close();game?.destroy();w=wallet();save();balance()
+   $('guide').close();game?.destroy();Object.assign(w,wallet());save();balance()
    if(table)openGame()
   }
  }
@@ -122,6 +126,7 @@ function position(){
 function render(){
  if(table)room?.draw(table.x,table.z+1.47,0,-.14,1.29)
  else{room?.draw();position()}
+ traceFrame('casino',1,room?.stats)
 }
 function openGame(){
  $('tableName').innerHTML='<b>'+table.name+'</b><small>TABLE '+table.id+'</small>'
@@ -156,6 +161,7 @@ function back(){
  game.destroy();game=null;table=null
  $('seat').hidden=true;$('seat').innerHTML='';$('floor').hidden=false;$('tableName').hidden=true
  $('back').lastElementChild.textContent=originHotel?'Return':'The Strip';balance();render()
+ shift?.back(w.round&&finished(w.round))
 }
 $('back').onclick=back
 $('center').onclick=()=>{Object.assign(pose,start);render()}
@@ -190,6 +196,7 @@ bindStick(joy,()=>{},moveStick,()=>{stick=[0,0];joy.firstElementChild.style.tran
 function stop(){keys.clear();stick=[0,0];drag=null}
 inputGuard(stop)
 window.onkeydown=e=>{
+ if(document.querySelector('#casebook[open]'))return
  if($('guide').open||e.ctrlKey||e.metaKey||e.altKey||moving)return
  if(e.key==='Escape'&&table){back();return}
  if(table)return
@@ -204,7 +211,7 @@ function loop(now){
  const dt=Math.min(.22,(now-last)/1000)
  last=now
  requestAnimationFrame(loop)
- if(moving||table||!room||$('guide').open)return
+ if(moving||table||!room||document.querySelector("#casebook[open]")||$('guide').open)return
  const key=(a,b)=>+(keys.has(a)||keys.has(b))
  const x=key('d','arrowright')-key('a','arrowleft')+stick[0],z=key('w','arrowup')-key('s','arrowdown')+stick[1]
  if(x===0&&z===0)return
@@ -222,5 +229,8 @@ window.addEventListener('pageshow',e=>{
  stop();render()
 })
 balance();render();requestAnimationFrame(loop)
-if(params.get('table')==='blackjack')sit(tables[0])
-if(params.get('table')==='roulette')sit(tables[1])
+if(params.has('shift'))shift=await (await import('./shift-indoors.js')).floorShift(w,i=>sit(tables[i]))
+else if(params.get('table')==='blackjack')sit(tables[0])
+else if(params.get('table')==='roulette')sit(tables[1])
+
+performance.mark('controls-ready')

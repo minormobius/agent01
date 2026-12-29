@@ -343,5 +343,5 @@ export function makeRoom(canvas){
   return {x:(p.x+1)*innerWidth/2,y:(1-p.y)*innerHeight/2,visible:p.z>=0&&p.z<1}
  }
  resize()
- return {pose,move,resize,draw,pick,screen}
+ return {pose,move,resize,draw,pick,screen,stats:renderer.info.render}
 }

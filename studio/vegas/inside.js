@@ -1,3 +1,6 @@
+import {governor,monitor} from './quality.js'
+const adapt=governor(),traceFrame=new URLSearchParams(location.search).has('heist')?null:monitor()
+let renderScale=1
 import {outlook} from './outlook.js'
 import {inventory,drawUnits} from './mapped.js'
 import {theater} from './hall-renderer.js'
@@ -11,7 +14,7 @@ const $=s=>document.querySelector(s),canvas=$('#room'),dlg=$('dialog'),sheet=$('
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const query=new URLSearchParams(location.search),lap=query.get('lap')==='2'?2:1
 const keys=new Set(),p={},joy=$('#stick')
-let sites,units,view,player,map,site,level,nowSite,act,prev=0,t=0,dirty=true,ride=0,stick=[0,0],looking,slow=0
+let sites,units,view,player,map,site,level,nowSite,act,prev=0,t=0,dirty=true,ride=0,stick=[0,0],looking
 const get=k=>doors(sites,k)
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const link=key=>'casino.html?from='+key+(lap===2?'&lap=2':'')
@@ -288,11 +291,12 @@ function advance(now){
 }
 function frame(now){
  requestAnimationFrame(frame)
- const elapsed=now-prev
+ const begin=performance.now()
  advance(now)
- if(!dirty||dlg.open||document.hidden)return
- if(elapsed>58&&elapsed<850&&++slow===7)view.resize(.72)
- player?.(t,p);view.draw(p,t);updateHUD();dirty=false
+ if(!dirty||dlg.open||document.hidden){adapt(now,false);return}
+ const q=adapt(now);if(q!==renderScale)view.resize(renderScale=q)
+ const work=performance.now()-begin
+ player?.(t,p);view.draw(p,t);traceFrame('hotel',renderScale,view.stats,work);updateHUD();dirty=false
  $('#loading').hidden=true
 }
 if(query.has('heist'))await import('./heist.js')
@@ -300,7 +304,7 @@ else try{
  [sites,units]=await Promise.all(['addresses','rooms'].map(async name=>(await fetch('assets/'+name+'.json')).json()))
  view=theater(canvas);controls()
  enter(get(query.get('hotel')),+query.get('floor'))
- frame(performance.now())
+ frame(performance.now());performance.mark('controls-ready')
  if(query.has('browse'))directory()
  else if(query.has('lift'))elevator()
 }catch(e){

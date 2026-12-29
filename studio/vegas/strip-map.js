@@ -81,12 +81,16 @@ function draw(ctx,w,h,streets,landmarks,sim,view,small=false){
   ctx.stroke();ctx.setLineDash([])
  }
  if(plan){trace(plan.route,cyan);if(plan.cut.length)trace(plan.cut,gold,true)}
+ if(sim.goal){
+  const end=car.s+wrap(sim.goal.s-car.s+L,2*L)-L
+  trace([car,{x:15,s:car.s},{x:15,s:end},{x:sim.goal.x,s:end}],cyan,true)
+ }
  const taken=[]
  for(let k=Math.floor((s-r)/L);k<=Math.floor((s+r)/L);k++){
   if(!small){
    const [a,b]=pos(0,k*L)
    const flat=angle!==0
-   text(flat?a+45:w*.22,flat?h*.1:b-16,'FACE '+face(k*L),cyan,11)
+   text(flat?a+45:w*.22,flat?h*.1:b-16,sim.goal?'LAP '+(face(k*L)===1?'A':'B'):'FACE '+face(k*L),cyan,11)
    if(scale>.26){
     for(const [u,z,title] of [[188,2207,'Tropicana Ave'],[205,2548,'MGM Rd'],[222,3002,'Harmon Ave'],[88,3612,'Center Strip Dr'],[286,3723,'Flamingo Rd'],[449,3932,'LINQ Ln'],[-145,3742,'W Flamingo Rd'],[122,5026,'Sands Ave'],[149,6351,'Elvis Presley Blvd']]){
      const [p,q]=pos(u,z+k*L)
@@ -145,6 +149,29 @@ function draw(ctx,w,h,streets,landmarks,sim,view,small=false){
    if(!small&&scale>1.2)text(a,b-12,name,color,10)
   }else if(small||scale>.6)circle(a,b,small?3:2,'#ffffffbd','#171331',1)
  }
+ if(contest?.ghost){
+  const [gx,gy]=pos(contest.ghost.x,contest.ghost.s)
+  circle(gx,gy,8,gold);text(gx,gy-16,'Tape',gold,11)
+ }
+ if(sim.goal){
+  const goal=sim.goal
+  for(let k=Math.floor((s-r)/L);k<=Math.floor((s+r)/L);k++){
+   const [gx,gy]=pos(goal.x,wrap(goal.s)+L*k)
+   const lap=face(L*k)===1?'A':'B',match=lap===goal.face
+   if(!visible(gx,gy))continue
+   if(match){
+    ctx.save()
+    ctx.translate(gx,gy);ctx.rotate(Math.PI/4);ctx.fillStyle=cyan
+    ctx.fillRect(-8,-8,16,16);ctx.restore()
+   }else circle(gx,gy,9,pink)
+   text(clamp(gx,58,w-58),clamp(gy-20,16,h-16),lap+' · '+(match?goal.name:'Other shift'),match?cyan:pink,12)
+  }
+  if(sim.lastSeen){
+   const [tx,ty]=pos(sim.lastSeen.x,sim.lastSeen.s)
+   circle(tx,ty,5,pink);text(tx,ty-14,'Last seen',pink)
+  }
+  if(sim.tail){const [tx,ty]=pos(sim.tail.x,sim.tail.s);circle(tx,ty,6,pink);text(tx,ty+16,'Tail',pink)}
+ }
  const [a,b]=pos(car.x,car.s)
  if(visible(a,b)){
   ctx.save();ctx.translate(a,b);ctx.rotate(car.a+angle)
@@ -186,7 +213,7 @@ export function stripMap(streets,landmarks){
   }
   ctx.setTransform(ratio,0,0,ratio,0,0)
   draw(ctx,w,h,streets,landmarks,sim,view)
-  $('atlasStatus').textContent=(sim.contest?.plan.name||sim.event?.title||'Free drive')+'  ·  Face '+face(view.s)
+  $('atlasStatus').textContent=(sim.contest?.plan.name||sim.event?.title||sim.goal?.name||'Free drive')+(sim.goal?'  ·  Lap '+(face(view.s)===1?'A':'B'):'  ·  Face '+face(view.s))
   const meter=[5,10,20,50,100,200,500,1000,2000,5000].find(q=>q*view.scale>36)||5000
   $('mapScale').style.width=meter*view.scale+'px'
   $('mapScale').textContent=meter>=1000?meter/1000+' km':meter+' m'
@@ -199,7 +226,7 @@ export function stripMap(streets,landmarks){
   const s=car.s-(face(car.s)-1)*L-wrap(car.s)
   if(i===0)view={x:car.x,s:car.s,angle,scale:Math.min(2.5,long/480)}
   if(i===1){
-   const nodes=plan?[...plan.route,...plan.gates]:[{x:0,s:sim.start},{x:0,s:sim.start+event.distance}]
+   const nodes=sim.goal?[car,{x:sim.goal.x,s:car.s+wrap(sim.goal.s-car.s+L,2*L)-L}]:plan?[...plan.route,...plan.gates]:[{x:0,s:sim.start},{x:0,s:sim.start+event.distance}]
    const xs=nodes.map(p=>p.x),ss=nodes.map(p=>p.s)
    const a=Math.min(...xs),b=Math.max(...xs),u=Math.min(...ss),v=Math.max(...ss)
    view={x:(a+b)/2,s:(u+v)/2,angle,scale:Math.min((short-55)/(b-a+110),(long-70)/(v-u+80))}
@@ -239,7 +266,9 @@ export function stripMap(streets,landmarks){
  new ResizeObserver(resize).observe(canvas)
  return run=>{
   sim=run
-  const course=!!(sim.contest||sim.event)
+  const course=!!(sim.contest||sim.event||sim.goal)
+  tabs[1].textContent=sim.goal?'Route':'Course'
+  tabs[2].textContent=sim.goal?'Lap A':'Face 1';tabs[3].textContent=sim.goal?'Lap B':'Face 2'
   tabs[1].hidden=!course
   mode=course?1:face(sim.car.s)+1
   $('mapKey').innerHTML='<b>▲ You</b><i>Strip</i><span>Roads</span><span>Alleys</span><b>⌃ Ramp</b>'+

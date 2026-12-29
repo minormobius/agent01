@@ -162,11 +162,16 @@ function steer(driver,cars,time){
  c.brake=dv<-.05;c.roll=-rate*v*.0026
 }
 
-export function streetRace(sim,id,base=sim.car.s){
+export function streetRace(sim,id,base=sim.car.s,story=null){
  const plan=coursePlan(id,base),{gates}=plan
+ if(story==='echo'){
+  plan.gates.splice(0,plan.gates.length-1)
+  gates[0].i=0;gates[0].name='Payout booth'
+  plan.name='Double Entry'
+ }
  sim.explore({s:plan.start,x:11.25,a:0},0)
  for(const c of sim.cars)if(c.s>plan.start)c.s+=97
- const pack=crew.map((_,i)=>racer(plan,i?vehicle(0,0):sim.car,i)),you=pack[0]
+ const pack=(story==='freight'?[crew[0]]:crew).map((_,i)=>racer(plan,i?vehicle(0,0):sim.car,i)),you=pack[0]
  for(const r of pack.slice(1)){
   r.car.driver=r.index;sim.cars.push(r.car)
  }
@@ -222,6 +227,7 @@ export function streetRace(sim,id,base=sim.car.s){
     reset(r,near)
    }
   }
+  race.recording?.sample()
   race.place=rank().indexOf(you)+1
   if(sim.car.space&&(Math.abs(sim.car.h)>450||Math.abs(sim.car.x)>900))recover()
   if(you.finish!==null){race.phase='result';sim.moving=false}

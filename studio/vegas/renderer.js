@@ -13,7 +13,7 @@ const vertexShader=`
  void main(){gl_Position=vec4(position.xy,0.,1.);screen=uv;}`
 const glow=`
  varying vec2 screen;
- uniform float time,sun,street,rush,spaceMix,lens;
+ uniform float time,sun,street,rush,spaceMix,lens,budget;
  uniform mat3 skyRotation;
  uniform sampler2D image;
  uniform vec2 res;
@@ -65,9 +65,10 @@ const glow=`
   vec3 col=tex.rgb+(1.-tex.a)*sky;
   vec3 halo=vec3(0.);
   for(int i=1;i<=6;i++){
-   float b=float(i);
+   if(budget<.8&&i>3)break;
+   float b=float(i)*(budget<.8?1.7:1.);
    vec3 v=texture2D(image,screen,b).rgb;
-   halo+=max(v-.13,vec3(0.))*v*.155;
+   halo+=max(v-.13,vec3(0.))*v*(budget<.8?.26:.155);
   }
   if(rush>.01){
    vec2 d=screen-.5;
@@ -86,6 +87,7 @@ export function init(canvas,data){
  const paint=paintStreets(data.streets,uniforms)
  const renderer=new T.WebGLRenderer({canvas,alpha:false,powerPreference:'high-performance'})
  const camera=new T.PerspectiveCamera(42,1,1,20000)
+ renderer.info.autoReset=false
  const scene=new T.Scene()
  const {city,lamps,roofs,triangles}=makeCity(data,scene)
  const stage=new T.Scene()
@@ -93,13 +95,14 @@ export function init(canvas,data){
  const target=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearMipmapLinearFilter,generateMipmaps:true})
  target.texture.generateMipmaps=true
  target.samples=renderer.capabilities.isWebGL2?4:0
- const shader=new T.ShaderMaterial({vertexShader,fragmentShader:glow,uniforms:{...uniforms,skyRotation:{value:new T.Matrix3()},lens:{value:1},image:{value:target.texture},res:{value:new T.Vector2()}}})
+ const shader=new T.ShaderMaterial({vertexShader,fragmentShader:glow,uniforms:{...uniforms,budget:{value:1},skyRotation:{value:new T.Matrix3()},lens:{value:1},image:{value:target.texture},res:{value:new T.Vector2()}}})
  stage.add(new T.Mesh(new T.PlaneGeometry(2,2),shader))
  let W,H
  function resize(quality=1){
   const w=canvas.clientWidth,h=canvas.clientHeight
   const r=Math.min(devicePixelRatio*1.1,2,1950/Math.max(w,h))*quality
   W=Math.round(w*r);H=Math.round(h*r)
+  shader.uniforms.budget.value=quality
   renderer.setSize(W,H,false)
   target.samples=quality<1?0:renderer.capabilities.isWebGL2?4:0
   target.setSize(W,H)
@@ -113,6 +116,7 @@ export function init(canvas,data){
  const crowds=pedestrians(scene,data.streets)
  const furniture=district(scene,data.streets)
  function draw(state,parked){
+  renderer.info.reset()
   const {street,s,x,yaw,pitch,range,az,el,day,time,eye}=state
   uniforms.time.value=time;uniforms.street.value=+street;uniforms.sun.value=day
   const space=state.driver?.car.space
@@ -166,5 +170,5 @@ export function init(canvas,data){
   renderer.render(scene,camera)
   renderer.setRenderTarget(null);renderer.render(stage,flat)
  }
- return {camera,scene,draw,resize,city,roofs,airfield:data.airfield,streets:data.streets,triangles}
+ return {stats:renderer.info.render,camera,scene,draw,resize,city,roofs,airfield:data.airfield,streets:data.streets,triangles}
 }

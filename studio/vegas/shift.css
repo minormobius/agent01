@@ -1,0 +1,100 @@
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+.shiftMenu,.shiftMenu *,#casebook,#casebook *,#shiftAction,#shiftChip{box-sizing:border-box}
+.shiftMenu,#casebook,#shiftChip,#shiftAction,#nightLink{--rose:#ff76a5;--aqua:#74f8ed;--cream:#fff3dc;--gold:#ffd278;font:500 15px/1.42 Inter,sans-serif;color:#fff6ed;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.shiftMenu{margin:0;background:radial-gradient(ellipse at 28% 5%,#361435,transparent 60%),#0b0716;min-height:100dvh;touch-action:pan-y;color-scheme:dark}
+#night{width:min(1060px,92%);min-height:100dvh;padding:max(28px,env(safe-area-inset-top)) 0 max(32px,env(safe-area-inset-bottom));margin:auto;display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-content:center;align-items:center}
+.ticketArt{position:relative;isolation:isolate;min-width:0;padding:10% 6% 6%}
+.ticketArt:before{content:'';position:absolute;inset:-10% -18% -8% -20%;z-index:-1;background:url(assets/cover.jpg) center/cover;mask-image:radial-gradient(ellipse,#0008,transparent 69%)}
+#night h1{position:relative;margin:28px 0 44px;letter-spacing:-.083em;font:920 clamp(58px,8.7vw,107px)/.83 Inter,sans-serif;letter-spacing:-.08em;text-transform:uppercase;transform:skew(-10deg);text-shadow:0 5px #762248}
+#night h1 span{color:var(--rose);display:block}
+.bill{background:repeating-linear-gradient(120deg,#fbe1bb 0px 1px,#ffedca 1px 4px);color:#2e1526;max-width:330px;transform:rotate(-5deg);display:flex;align-items:center;gap:12px;margin:0 auto;padding:13px 20px;box-shadow:5px 8px #140b1c;font:bold 14px/1.4 monospace;text-transform:uppercase;letter-spacing:.065em;border-radius:4px}
+.bill i{font:36px serif;color:#cb2855}.bill b{font:900 33px Inter,sans-serif;border-left:2px dashed #25162788;padding-left:14px;margin-left:auto}.bill b span{color:#bf2654}
+#checkIn,#casebook{background:linear-gradient(147deg,#29172c,#161227 60%,#121024);border:1px solid #ffffff31;border-radius:22px;box-shadow:0 28px 66px #03020c70;color:var(--cream)}
+#checkIn,.caseInner{padding:clamp(19px,4.3vw,34px)}
+#casebook{width:min(440px,94vw);max-width:none;max-height:calc(100dvh - 42px);inset:0;margin:auto;position:fixed;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0;text-align:left}
+#casebook:not([open]){display:none}#casebook[open]{display:block}#casebook::backdrop{background:#090517af;backdrop-filter:blur(6px)}
+#night h2,#casebook h2{font:800 clamp(25px,4.4vw,35px)/1.08 Inter,sans-serif;letter-spacing:-.05em;margin:9px 0 17px;text-wrap:balance;color:#fff6ee}
+#casebook p,#night p{font:500 15px/1.55 Inter,sans-serif;color:#f4eaf8;margin:12px 0;text-wrap:pretty}
+#night small,#casebook small{font:500 12px/1.4 Inter,sans-serif;color:#c4b6d0;margin:12px 0 0;display:block;text-align:center}
+#night .ticker,#casebook .ticker{color:var(--rose);font:bold 12px/1.35 monospace;text-transform:uppercase;letter-spacing:.11em}
+#night .ticketArt .ticker{color:#ffc2ce}
+.dispatch{display:flex;gap:18px;margin:18px 0;align-items:center}
+.dispatch>div{color:var(--speaker);display:grid;justify-items:center;gap:4px;font:800 11px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.095em}
+#casebook .dispatch p,#night .dispatch p{margin:0}
+.dispatch .portrait{background:#110d22;box-shadow:inset 0 0 30px #f5a9ff24;border-radius:50%;width:64px;height:64px;display:block;stroke:none}
+.shiftChoices{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+#casebook button,#night button{position:static;transform:none;background:#ffffff0a;display:flex;align-items:center;justify-content:center;text-align:center;font:650 14px/1.27 Inter,sans-serif;min-height:44px;height:auto;width:100%;border:1px solid #ffffff35;border-radius:13px;cursor:pointer;color:var(--cream);padding:11px 15px;white-space:normal;touch-action:manipulation;letter-spacing:0}
+#casebook button:first-child,#night button:first-child,#casebook button.mainAction{background:var(--aqua);border-color:transparent;color:#14101e;font-weight:780}
+#casebook button:hover,#night button:hover{border-color:var(--rose);filter:brightness(1.12)}
+#night button.quiet{color:#c6acc3;background:none;border:0}
+#casebook summary{color:var(--gold);font-weight:680;cursor:pointer;padding:8px 0}
+#casebook details p{font-size:13px;color:#c7bfd6}
+.punch,.manifest{display:flex;justify-content:space-between;gap:5px;align-items:center;margin:14px 0}
+.punch i{flex:1;display:grid;place-items:center;font:700 12px/2 monospace;border-radius:6px;color:#d4c6df;background:#ffffff0d}.punch i.hit{background:#2a484a;color:var(--aqua)}.punch i.now{background:var(--gold);color:#1f1021}
+.manifest{padding-bottom:14px;border-bottom:1px dashed #ffffff36;color:var(--cream);font:600 12px/1.35 Inter,sans-serif}.attention{color:var(--rose);white-space:nowrap}
+#nightLink,#shiftChip,#shiftAction{position:fixed;left:50%;transform:translateX(-50%);background:#190f26eb;border:1px solid #ff9bba77;box-shadow:0 3px 24px #10071c88;border-radius:15px;z-index:16;cursor:pointer;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;width:max-content;max-width:92vw;height:auto;font-size:14px;line-height:1.2;letter-spacing:0;touch-action:manipulation}
+#nightLink{top:calc(var(--top) + 64px);color:#ffd6e5;gap:9px;padding:12px 20px;font-weight:710;border-radius:50px;background:linear-gradient(105deg,#551632ef,#2e1332f0);border-color:#ff70a4}
+#nightLink i{font:21px/1 serif;color:var(--rose)}#nightLink small{font:700 10px monospace;letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+body:is(.walking,.cinema,.onShift,.driving) #nightLink,body:has(#loading:not([hidden])) #nightLink{display:none}
+#shiftChip{top:max(14px,env(safe-area-inset-top));padding:10px 17px;gap:4px;flex-direction:column;min-height:48px;max-width:85vw}
+#shiftChip b{font:730 14px/1.2 Inter,sans-serif;color:var(--cream)}#shiftChip span{font:600 11px/1.2 Inter,sans-serif;color:var(--aqua)}
+#shiftAction{background:var(--gold);color:#180f1f;min-height:45px;font-weight:760;padding:11px 17px;bottom:26%;z-index:17}
+#shiftAction[hidden],#shiftChip[hidden],.onShift:has(#seat:not([hidden])) :is(#shiftChip,#shiftAction),.onShift:has(.streetMeet) :is(#shiftChip,#shiftAction){display:none!important}
+.casinoShift #shiftChip,.clubShift #shiftChip,.roadShift:is(.driving,.gliding) #shiftChip{top:calc(max(14px,env(safe-area-inset-top)) + 63px)}
+.casinoShift #shiftAction{bottom:18%}.clubShift #shiftAction{bottom:25%}
+.casinoShift :is(#house,#lift,#club,#floorTip),.clubShift :is(#strip,#exit),.roadShift :is(#landmarks,#races,#casino,#inside,#heists,#home,#walkbar,#orbit,#entry,#feedback,#flightNav #raceOffer,#jumpButton,#glideReset),.roadShift.walking header,.roadShift:not(.ledge) #auto{display:none!important}
+.roadShift.ledge #walkbar{display:block!important;top:83px}
+.roadShift.ledge #walkbar .line{display:none}
+.roadShift.ledge #shiftAction{bottom:33%}
+.roadShift #shiftChip:before{content:'◆';color:var(--gold);position:absolute;left:10px}
+.roadShift #shiftChip{padding-left:27px;padding-right:22px}
+.roadShift #shiftChip:after{content:'›';position:absolute;right:10px;color:var(--rose)}
+.roadShift.driving #shiftAction{bottom:auto;top:34%}
+.hallShift #shiftChip{display:none}.hallShift #shiftAction{top:68px;bottom:auto;left:12px;transform:none;font-size:12px;min-height:36px;padding:9px 12px}
+#ghostInfo{font:700 14px Inter;color:#ffd577}
+@media(max-width:740px){
+ #night{display:flex;flex-direction:column;justify-content:center;gap:24px;max-width:460px}
+ .ticketArt{width:100%;padding:4% 4% 2%}
+ #night h1{font-size:clamp(52px,16.5vw,74px);margin:15px 0 10px}
+ .bill{position:absolute;bottom:3%;right:3%;font-size:0;padding:8px 12px;gap:0}.bill i{font-size:24px}.bill b{font-size:22px;margin-left:8px;padding-left:7px}
+ #checkIn{width:100%}
+ #night .ticker{font-size:10px}
+ #nightLink{top:calc(var(--top) + 118px);padding:10px 15px}
+}
+@media(max-height:520px){
+ #nightLink{top:auto;left:auto;transform:none;right:78px;bottom:calc(var(--bottom) + 57px);padding:8px 13px}
+ #nightLink small{display:none}#night{padding:15px 0}.ticketArt{display:none}#night{display:flex;justify-content:center}#checkIn{width:min(92vw,540px)}
+ #shiftChip,.casinoShift #shiftChip,.clubShift #shiftChip,.roadShift:is(.driving,.gliding) #shiftChip{top:8px;padding:7px 14px;max-width:42vw}
+ .clubShift #shiftChip,.casinoShift #shiftChip,.roadShift:is(.driving,.gliding) #shiftChip{top:55px}
+ .clubShift #shiftAction{bottom:29%}
+}
+#casebook .slip{color:#261227;background:repeating-linear-gradient(135deg,#ffeecf 0 2px,#ffe8cb 2px 4px);padding:14px 8px;text-align:center;border-radius:4px;font:800 15px monospace;letter-spacing:.08em;text-transform:uppercase}
+#shiftAction.aligned{background:var(--aqua);box-shadow:0 0 30px #51ffeeaa}
+#crewNames{position:fixed;left:4vw;right:4vw;top:32%;text-align:center;padding:14px;background:#1f0a21d6;color:#ffdf99;font:bold clamp(13px,2vw,26px) monospace;letter-spacing:.13em;text-shadow:0 1px 8px #ff2d84;pointer-events:none}
+#meet .nightAssist{display:flex;width:100%;margin-top:7px;min-height:39px;height:auto;background:#90fff31a;color:#8efbf6;font-weight:700;font-size:14px;border-radius:12px;padding:9px}
+.onShift #meet #roadChoices[hidden],.onShift #meet #toDrag,.onShift #meet #switchRoad{display:none}
+.onShift #meet .ticketFoot{display:flex;justify-content:space-evenly}
+.onShift #meet #roadTip{font-size:13px;line-height:1.35;max-height:none;height:auto;white-space:normal}
+.onShift #roadInvite{max-height:calc(100dvh - 76px);overflow-y:auto;touch-action:pan-y}
+.roadShift :is(#ramps,#jumpInfo,#radar,#play,#speed,#pad,#tour,#raceOffer),.shuttle :is(#controls,.auto,#camera,#joystick,#walkbar,#height),.roadShift #fly[hidden]{display:none!important}
+.shuttle #scene{pointer-events:none}
+.roadShift:has(.streetMeet) #casebook{display:block}
+.roadShift:has(.streetMeet) #casebook:not([open]){display:none}
+.signed :is(header,#labels,.auto,#camera,#controls){display:none!important}
+#recap{position:fixed;width:min(390px,92vw);background:linear-gradient(145deg,#2e152ff2,#0f1025f5);border:1px solid #ffb3d85c;padding:22px;border-radius:19px;left:5vw;bottom:6vh;max-height:90dvh;overflow:auto;box-shadow:0 15px 60px #09011bb5}
+#recap .settled{color:#ffa9c2;font:750 12px monospace;letter-spacing:.1em}#recap h2{font:900 italic 36px Inter;margin:6px 0 0;letter-spacing:-.06em}
+#recap p{margin:0 0 18px;color:#ead9ff}
+#recap canvas{position:static;width:100%;background:#0d0a1a;border-radius:8px}
+#recap .totals{display:flex;justify-content:space-between;font:700 14px monospace;color:#ffce76}
+#recap b+b{color:#7fffe8}
+#recap .shiftChoices{flex-direction:row}#recap button{flex:1;height:44px;border:1px solid #ffffff56;border-radius:13px;font-size:13px}
+#recap button:nth-child(2){background:#7fffe8;color:#1a0923;font-weight:750}
+@media(max-width:680px){#recap{left:50%;translate:-50%;bottom:3%;padding:18px}.signed #scene{transform:translateY(-20%)}}
+@media(max-height:500px){#recap{padding:12px}#recap canvas{max-height:100px}}
+.reel,.scanLock{width:100%;height:auto;display:block;border-radius:10px;margin:7px 0;background:repeating-linear-gradient(#211929,#211929 2px,#120d1f 3px,#120d1f 5px)}
+#carbonMarks{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(25% + 54px);display:flex;pointer-events:none;transition:color .15s;color:#201629;z-index:5}
+#carbonMarks[hidden]{display:none}
+#carbonMarks b{white-space:nowrap;letter-spacing:1px;font:700 12px monospace;background:#ffe3b9;padding:6px 9px;box-shadow:0 4px 7px #11091e75;border-radius:4px 0 0 4px;transform:translateX(calc(-1 * var(--misalign)))}
+#carbonMarks b+b{background:#ffa4c6;border-radius:0 4px 4px 0;transform:translateX(var(--misalign))}
+#carbonMarks.aligned b{background:#7fffe9;transform:none}
+@media(max-height:520px){#carbonMarks{bottom:calc(29% + 51px)}}

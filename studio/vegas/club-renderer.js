@@ -53,12 +53,16 @@ export function theater(canvas){
  const quad=new T.Mesh(new T.PlaneGeometry(2,2),bloom),screen=new T.OrthographicCamera()
  quad.frustumCulled=false
  let aspect,quality=1,lastAct,lastPhase,lastSolo,cast,curve
+ renderer.info.autoReset=false
+ let skip=false,lastMirror=""
  function resize(scale=quality){
+  lastMirror=""
   quality=scale
   const ratio=Math.min(2,devicePixelRatio,1900/Math.max(innerWidth,innerHeight))*scale
   const w=Math.floor(innerWidth*ratio),h=Math.floor(innerHeight*ratio)
   aspect=camera.aspect=w/h
   renderer.setSize(w,h,false)
+  image.samples=scale<1?0:Math.min(4,renderer.capabilities.maxSamples)
   image.setSize(w,h);halo.setSize(Math.ceil(w/2),Math.ceil(h/2))
   reflection.setSize(Math.ceil(w*.45),Math.ceil(h*.45))
   decor.uniforms.resolution.value.set(w,h)
@@ -126,11 +130,16 @@ export function theater(canvas){
   decor.update(camera,phase*2*Math.PI)
   // Reflect the entire moving room below its polished floor. No second
   // copy of the animation data, and no recursion into the mirror.
+  renderer.info.reset()
+  const key=act+mode+state.solo+Math.floor(phase*8)
+  if(quality>.8||lastMirror!==key||!skip||mode==='walk'||mode==='follow'){
+  lastMirror=key;skip=true
   decor.floor.visible=false
   room.scale.y=-1
   renderer.setRenderTarget(reflection)
   renderer.render(scene,camera)
   room.scale.y=1;decor.floor.visible=true
+  }else skip=false
   renderer.setRenderTarget(image)
   renderer.render(scene,camera)
   quad.material=bloom
@@ -152,5 +161,5 @@ export function theater(canvas){
   })
   return index
  }
- return {resize,draw,pick}
+ return {resize,draw,pick,stats:renderer.info.render}
 }

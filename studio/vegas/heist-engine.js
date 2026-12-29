@@ -177,7 +177,25 @@ function placements(map,nav,count,rand,start){
  }
  return pts
 }
+export function indexWalls(m){
+ const {walls,w,l}=m
+ if(m.canal||walls.length<8)return
+ const ix=x=>Math.floor((x+w)/4),iz=z=>Math.floor((z+l)/4)
+ const cols=ix(w)+1,boxes=Array.from({length:cols*(iz(l)+1)},()=>[])
+ for(const [a,b,c,d] of walls){
+  const box=[a-.26,b-.26,c+.26,d+.26]
+  for(let i=Math.max(0,ix(box[0]));i<=Math.min(ix(box[2]),ix(w));i++)
+   for(let j=Math.max(0,iz(box[1]));j<=Math.min(iz(box[3]),iz(l));j++)boxes[i+j*cols].push(box)
+ }
+ m.open=(x,z)=>{
+  if(Math.abs(x)>w-.36||Math.abs(z)>l-.38)return false
+  for(const b of boxes[ix(x)+iz(z)*cols])if(x>b[0]&&x<b[2]&&z>b[1]&&z<b[3])return false
+  return true
+ }
+}
+
 export function prepare(job,index,map){
+ indexWalls(map)
  const rand=rng(job.legs[index].seed)
  const start=map.kind==='suite'?{x:0,z:14,yaw:0,pitch:0}:{...map.spawn}
  const nav=navigation(map,start)

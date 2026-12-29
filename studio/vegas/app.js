@@ -1,3 +1,5 @@
+import {governor,monitor} from './quality.js'
+const adapt=governor(),traceFrame=monitor()
 import {stripMap} from './strip-map.js'
 import {closest,indoor,initial,roofId} from './interiors.js'
 import {stand,exitVehicle,towardStrip,edgeDistance,leap,runUp,pull,retry,toggleSuit,glide,walk,toRim} from './parachute.js'
@@ -22,7 +24,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const fine=matchMedia('(pointer:fine)').matches
 const keys=new Set(),pointers=new Map()
 let data,view,playing=false,spin=0,dirty=true,showPins=true,stick=[0,0],speed=1,previous=0
-let selected='',selectedS=0,lastMove,dist,quality=1,slowFrames=0,lastMotion=0
+let selected='',selectedS=0,lastMove,dist,quality=1
 let parked=null
 const pins=[]
 const anyDialog=()=>document.querySelector('dialog[open]')
@@ -70,7 +72,7 @@ function sliders(){
  $('route').setAttribute('aria-valuetext',name+' · Lap '+lap+' · '+Math.round(s)+' metres')
  $('height').textContent=(state.eye<10?state.eye.toFixed(1):Math.round(state.eye))+' m'
 }
-function overlook(id,base){
+function overlook(id,base,heading){
  Object.assign(state,street)
  const route=id==='hotels'?{roof:'encore',offset:.525}:id==='wrap'?{roof:'resorts',offset:.57}:null
  state.suitReady=!!route
@@ -81,7 +83,7 @@ function overlook(id,base){
  }else{
   Object.assign(state,{s:j.s+base,x:j.x,pitch:-.38})
   // Aim along the Wynn frontage or across the boulevard to the outer rim.
-  state.yaw=towardStrip(state)-(route?.offset||0)
+  state.yaw=heading??(towardStrip(state)-(route?.offset||0))
   stand(state,view.roofs.sample(state.s,state.x))
   const d=Math.max(0,edgeDistance(state,view.roofs)-2)
   state.s+=d*Math.cos(state.yaw);state.x+=d*Math.sin(state.yaw)
@@ -264,7 +266,7 @@ function board(){
  else getIn()
 }
 function takeOff(tour=false){
- if(state.driver||state.glide)return
+ if(state.driver||state.glide||view.shift&&!state.roof&&!parked?.aircraft)return
  const resume=closeToVehicle()&&parked.aircraft
  const roof=state.street&&state.roof?state:null
  mode(true)
@@ -308,6 +310,7 @@ function reset(){
 }
 let entering=false
 function enterHotel(){
+ if(view.shift)return
  if(entering)return
  entering=true
  location.href='casino.html'+(state.s>=L?'?lap=2':'')
@@ -341,6 +344,7 @@ function controls(){
  $('heists').onclick=()=>location.href='inside.html?heist'+(state.s>=L?'&lap=2':'')
  $('inside').onclick=()=>location.href=indoor('venetian',state.s>=L?2:1,2)
  $('entry').onclick=()=>{
+  if(view.shift)return
   if(!address)return
   if(address.key==='flamingo'&&!state.roof)return enterHotel()
   location.href=indoor(address.key,state.s>=L?2:1,initial(address))
@@ -446,6 +450,14 @@ function controls(){
  },advance)
  window.onkeydown=e=>{
   if(anyDialog()||e.ctrlKey||e.metaKey||e.altKey)return
+  if(view.shift){
+   if(document.body.classList.contains('shuttle'))return
+   if(!view.shift.course){
+    if(e.code==='KeyM'){view.shift.chip.click();return}
+    if(e.code==='KeyE'&&!view.shift.hud.hidden){view.shift.hud.click();return}
+    if(!state.driver&&['KeyR','Escape'].includes(e.code)){view.shift.chip.click();return}
+   }
+  }
   if(state.driver){
    if(e.code==='Tab'||e.code==='Enter')return
    if(e.code==='Space'&&e.target.matches('button:focus-visible'))return
@@ -496,6 +508,7 @@ function controls(){
  window.onresize=()=>{view.resize(quality);refresh()}
 }
 function update(dt){
+ if(view.shift?.tick(dt))return
  if(state.driver){if(state.driver.update(dt))refresh();return}
  const pressed=(a,b)=>+(keys.has(a)||keys.has(b))
  const right=pressed('KeyD','ArrowRight')-pressed('KeyA','ArrowLeft')
@@ -544,20 +557,23 @@ function advance(now){
 }
 function animate(){
  requestAnimationFrame(animate)
- const now=performance.now(),elapsed=now-previous
+ const now=performance.now()
  advance(now)
- if(document.hidden||anyDialog())return
- if(elapsed>76&&now-view.last<650)slowFrames++
- if(dirty)lastMotion=now
- const fast=slowFrames>=2&&now-lastMotion<480
- // For a slower GPU, restore full resolution when the camera settles.
- const scale=state.driver||state.glide?(fast?.74:.97):fast?.64:1
+ if(document.hidden||anyDialog()){adapt(now,false);return}
+ const simulation=performance.now()-now
+ const active=dirty&&!state.driver?.paused&&!state.driver?.menu&&!state.glide?.paused
+ const tier=adapt(now,active)
+ const scale=(state.driver||state.glide?.time!=null)?.97*tier:tier
  if(quality!==scale){quality=scale;view.resize(quality);refresh()}
- if(!dirty&&(state.driver?.paused||reduce||now-view.last<(slowFrames>=2?250:state.street?50:100)))return
+ if(!dirty&&(state.driver?.paused||reduce||now-view.last<(tier<.8?250:state.street?50:100)))return
  if(parked&&Math.hypot(state.x-parked.car.x,wrap(state.s-parked.car.s+L,2*L)-L)>420)parked=null
- if(state.street&&!state.driver&&!state.glide)sliders()
+ if(state.street&&!state.driver&&!state.glide){
+  sliders()
+  if(view.shift)$('fly').hidden=!state.roof&&!parked?.aircraft
+ }
  view.draw(state,parked);view.last=now
  labels();dirty=false
+ traceFrame(state.driver?.aircraft?'heli':state.driver?.competing?'race':state.driver?'drive':state.glide?'glide':state.street?'walk':'orbit',quality,view.stats,simulation,!active)
 }
 function fallback(){
  $('loading').classList.add('error')
@@ -566,18 +582,57 @@ function fallback(){
  canvas.style.background='center / contain no-repeat url(assets/cover.jpg)'
 }
 try{
+ const remember=new URLSearchParams(location.search).has('shift')
+ const mesh=remember?import('./city-cache.js').then(m=>m.readMesh()):null
  const [city,names,clearance,airfield,sites]=await Promise.all(['city','streets','clearance','airfield','addresses'].map(async file=>
   (await fetch('assets/'+file+'.json')).json()))
  const [,x,s]=airfield.pads.find(([n])=>n===17)
  data={...city,names,clearance,airfield,sites,flamingo:sites.find(r=>r.key==='flamingo'),buildings:city.buildings.concat(airfield.hangars),
   landmarks:{...city.landmarks,heliport:[x,s,4]}}
+ performance.mark('city-data')
  data.streets=streetMap(data)
+ data.remember=remember;data.mesh=await mesh
+ performance.mark('city-setup')
  view=init(canvas,data)
  view.atlas=stripMap(data.streets,data.landmarks)
  controls()
  setupDestinations()
  const params=new URLSearchParams(location.search)
  mode(params.has('walk'))
+ if(params.get('shift')==='play'){
+  view.shiftSites=sites
+  const streetAt=(s,x)=>{
+   play(false);parked=null;selected=''
+   Object.assign(state,street,{s:wrap(s,2*L),x,yaw:0,pitch:0});mode(true);refresh()
+  }
+  await (await import('./shift-road.js')).onRoad(view,state,{
+   refresh,street:streetAt,roof:overlook,jump:jumpNow,walk:()=>mode(true),fly:()=>takeOff(),race:code=>getIn(null,null,code),
+   parked:()=>parked,restore:r=>{parked=r},spare:()=>{
+    if(state.driver)mode(true)
+    streetAt(state.s,22.7);getIn()
+   },
+   land:p=>{
+    const top=view.roofs.sample(p.s,p.x)
+    streetAt(p.s,p.x)
+    if(p.roof>=0&&top.id===p.roof)stand(state,top)
+    state.yaw=p.yaw;state.suitReady=true
+   },
+   terrace:key=>{
+    const site=sites.find(v=>v.key===key)
+    const top=site.top||site
+    streetAt(top.s,top.x)
+    stand(state,view.roofs.sample(state.s,state.x))
+    state.yaw=towardStrip(state);state.pitch=-.36
+    if(state.roof){
+     const d=Math.max(0,edgeDistance(state,view.roofs)-2)
+     state.s+=d*Math.cos(state.yaw);state.x+=d*Math.sin(state.yaw)
+     stand(state,view.roofs.sample(state.s,state.x))
+    }
+   }
+  })
+ }else if(params.get('shift')==='ending'){
+  await (await import('./shift-ending.js')).ending(view,()=>play(true))
+ }else{
  if(Object.hasOwn(spots,params.get('place')))visit(params.get('place'))
  if(params.get('lap')==='2')state.s+=L
  returned=sites.find(r=>r.key===params.get('door'))
@@ -617,7 +672,11 @@ try{
  if(state.driver){
   for(const mode of ['space','cross','orbit'])if(params.has(mode))state.driver.navigate(mode==='space'?'free':mode)
  }
+ }
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()})
+ performance.mark('controls-ready')
+ if(anyDialog())view.draw(state,parked)
  animate()
  $('loading').hidden=true
+ performance.mark('first-scene')
 }catch(e){console.error(e);fallback()}

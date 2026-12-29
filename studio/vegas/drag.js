@@ -109,6 +109,9 @@ export function duel({hud,scene,render,audio,advance,releaseAll,reduce,id,atlas,
    pb=true;record=t
    try{localStorage.setItem(bestKey(id),String(t))}catch{}
   }
+  if(sim.won&&!paused&&t!==null&&id==='quarter'){
+   try{localStorage.setItem('vegas.nova.v1','1')}catch{}
+  }
   const gap=sim.won?(r.finish===null?Math.ceil(sim.finish-r.s)+' m':(r.finish-t).toFixed(3)+' s')+' ahead':
    t===null?'Did not finish':(t-r.finish).toFixed(3)+' s behind'
   set('verdict',paused?sim.event.title+' · '+distance(sim.finish-c.s)+' left':gap+(pb?'  ·  New best':''))

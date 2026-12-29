@@ -132,6 +132,7 @@ export function exhibits(root,leg,prize){
     for(const r of [h.radius,h.radius-.16,.21])k.ring(0,.07,0,r,rose,1.57)
    })
    draw.push(s=>{
+    drone.visible=shadow.visible=!(h.until>s.time)
     const {x,z}=sample(h,s.time),y=leg.map.canal?altitude(x,z):0
     drone.position.set(x,1.93+y+.11*Math.sin(3*s.time),z)
     shadow.position.set(x,y,z)
@@ -264,6 +265,7 @@ export function chart(canvas,markers,game){
   }
   const carry=s.phase==='carry'
   for(const h of leg.hazards){
+   if(h.type==='eye'&&h.until>time)continue
    const v=sample(h,time,carry)
    if(h.type==='eye'){
     const x=X(v.x),y=Y(v.z)

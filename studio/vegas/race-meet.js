@@ -1,3 +1,5 @@
+import {recorder,copilot} from './shift-race.js'
+import {projection} from './shift-ghost.js'
 import {$,icon} from './controls.js'
 import {courses,crew,streetRace,direction} from './street-race.js'
 import {gates,gridView} from './street-gates.js'
@@ -16,7 +18,11 @@ function best(id){
  }catch{}
  return null
 }
-export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,close,atlas}){
+export function raceMeet({shift,hud,sim,scene,id,base,audio,reduce,advance,releaseAll,close,atlas}){
+ const story=shift?.state.step
+ const record=story==='echo'?shift.state.record:null
+ const ghost=record?projection(scene,record):null
+ let assisted=false,cut=false,freight=false
  let event,road,paused=false,clock=0,lastMap=-1,camera
  const box=document.createElement('section')
  box.id='meet';box.setAttribute('aria-label','Street race')
@@ -69,17 +75,30 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
   road?.dispose();event?.detach()
   paused=false;lastMap=-1
   sim.time=0;sim.hits=sim.peak=0
-  event=streetRace(sim,code,base);road=gates(scene,event.plan)
+  event=streetRace(sim,code,base,freight?'freight':story);road=gates(scene,event.plan)
+  if(story==='echo')event.you.held=shift.state.delay||0
+  if(story==='alley'||story==='echo')event.recording=recorder(event)
   for(const b of choices)b.setAttribute('aria-pressed',b.dataset.road===code)
   const plan=event.plan,record=best(code)
-  set('roadDetail',plan.gates.length+' gates · '+plan.detail)
+  set('roadDetail',plan.gates.length+(plan.gates.length===1?' gate · ':' gates · ')+plan.detail)
   set('roadTip',plan.tip)
   set('startRoad','Start race'+(record?'  ·  Best '+formatTime(record):''))
   $('roadPips').innerHTML='<i></i>'.repeat(plan.gates.length)
+  if(shift){
+   $('roadChoices').hidden=$('toDrag').hidden=$('switchRoad').hidden=true
+   $('roadInvite').querySelector('h2').textContent=ghost?'Double Entry':plan.name
+   $('roadInvite').querySelector('.versus').textContent=shift.intro
+   set('roadTip',ghost&&event.you.held?'Tail reported · 5 s hold at green. Beat the gold car to the booth.':shift.prompt)
+   set('backDrive','Casebook')
+   set('startRoad',ghost?'Chase the tape · '+formatTime(shift.state.record.time):'Take the wheel')
+   set('roadQuit','Casebook')
+  }
   panel();road.draw(event);$('scene').focus()
  }
  function accept(){
-  advance(performance.now());releaseAll();audio.unlock();event.accept()
+  advance(performance.now());releaseAll();audio.unlock()
+  if(assisted)event.navigator=copilot(event,cut)
+  event.accept()
   audio.signal(false);panel();dashboard();$('scene').focus()
  }
  function map(){
@@ -89,7 +108,7 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
   releaseAll();audio.mute()
   const {plan,you,place}=event,t=you.finish
   let pb=best(plan.id)
-  const fresh=t!==null&&(!pb||t<pb)
+  const fresh=!assisted&&!ghost&&t!==null&&(!pb||t<pb)
   if(fresh){
    pb=t
    try{localStorage.setItem(score(plan.id),String(pb))}catch{}
@@ -104,6 +123,16 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
   set('roadScore',mphLabel()+'  ·  '+(pb?'Best '+formatTime(pb):you.next+' gates passed'))
   set('replayRoad',paused?'Resume race':'Race again')
   $('roadRestart').hidden=!paused
+  if(shift){
+   set('roadFinishLabel',shift.intro)
+   set('roadQuit',paused?'Casebook':'Retry')
+   if(!paused){
+    set('roadScore',formatTime(t)+(assisted?' · Assisted':'')+(record?' / Tape '+formatTime(record.time):' · '+mphLabel()))
+    set('roadVerdict',record?t<=record.time?'Intercepted':'Follow the case':story==='alley'?'Tape recorded':story==='sky'?'MGM Grand':'Across the twist')
+    set('replayRoad',record&&t>record.time?'Recover the payout →':'Continue shift →')
+    set('roadQuit','Retry')
+   }
+  }
   panel()
  }
  function mphLabel(){return sim.peak+' mph max  ·  '+sim.hits+' hit'+(sim.hits===1?'':'s')}
@@ -116,7 +145,19 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
   advance(performance.now());releaseAll();paused=false;audio.unlock();panel();$('scene').focus()
  }
  function restart(){select(event.plan.id);accept()}
- function leave(){close(event.phase==='result')}
+ function leave(){
+  if(!shift)return close(event.phase==='result')
+  if(event.phase==='result'){
+   assisted=cut=freight=false;select(id)
+  }else shift.book()
+ }
+ async function deliver(){
+  if(shift.busy)return
+  if(shift.state.step!==story)return
+  const {you,place,recording}=event
+  const result={course:id,time:you.finish,pose:sim.car,place,freight,trace:recording?.points,splits:recording?.splits}
+  await shift.raced(result,()=>close(true))
+ }
  function repair(){
   if(paused||event.phase!=='running')return
   event.recover();releaseAll();$('scene').focus()
@@ -136,11 +177,22 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
  }
  choices.forEach(b=>b.onclick=()=>select(b.dataset.road))
  $('meetMap').onclick=$('raceRadar').onclick=map
+ if(shift){
+  const option=(label,fn)=>{
+   const b=document.createElement('button');b.className='nightAssist';b.textContent=label
+   b.onclick=fn;$('roadInvite').append(b)
+  }
+  option(story==='rush'?'Freight lane · Solo assist':record?'Nova drives · Take the cut':'Ride with Nova · Assist',()=>{
+   assisted=true;cut=!!record;freight=story==='rush'
+   if(freight)select(id)
+   accept()
+  })
+ }
  $('startRoad').onclick=accept
  $('toDrag').onclick=()=>close(false,'lap')
  $('backDrive').onclick=$('roadQuit').onclick=leave
  $('meetPause').onclick=pause
- $('replayRoad').onclick=()=>paused?resume():restart()
+ $('replayRoad').onclick=()=>paused?resume():shift?deliver():restart()
  $('roadRestart').onclick=restart
  $('switchRoad').onclick=()=>select(event.plan.id)
  function dashboard(){
@@ -148,7 +200,7 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
   const dir=direction(plan,c,you.next)
   if(!dir)return
   const {gate,distance,angle,turn,range,useCut}=dir
-  set('placeNow',ordinal(phase==='lights'?4:place)+' / 6')
+  set('placeNow',record?'Tape '+Math.max(0,record.time-Math.max(0,time)).toFixed(1):freight?'Solo':ordinal(phase==='lights'?4:place)+' / 6')
   set('gateNow','Gate '+(gate.i+1)+' / '+plan.gates.length)
   set('roadClock',formatTime(Math.max(0,time)))
   const pips=$('roadPips').children
@@ -168,7 +220,7 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
   else if(phase==='lights')tip=plan.id==='sky'?'Set boost for the jump':'Set throttle · Go on green'
   else if(Math.cos(angle)<-.65&&distance>20)tip='Gate behind · Turn around or recover'
   else if(time>2&&Math.hypot(c.vs,c.vx)<1)tip='Accelerate or tap the wrench to recover'
-  set('roadNote',tip)
+  set('roadNote',record&&time>=0&&time<(shift.state.delay||0)?'Tail · Held '+(shift.state.delay-time).toFixed(1)+' s':assisted?'Nova at the wheel':record&&time>record.time?'Payout moving · Finish to recover':tip)
   if(time-lastMap>.063||lastMap===-1){
    radarMap(radar,sim)
    $('raceRadar').lastElementChild.textContent='Face '+(wrap(c.s,2*L)<L?1:2)
@@ -185,7 +237,7 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
    if(event.phase==='result')ticket()
    else dashboard()
   }
-  road.draw(event)
+  ghost?.draw(event);road.draw(event)
  }
  select(id)
  return {key,tick,pause,repair,get paused(){return paused},
@@ -194,7 +246,7 @@ export function raceMeet({hud,sim,scene,id,base,audio,reduce,advance,releaseAll,
   pose(cam){camera=cam;return gridView(cam,event,reduce,clock)},
   dispose(){
    if(camera?.view?.enabled)camera.clearViewOffset()
-   event.detach();road.dispose();box.remove()
+   ghost?.dispose();event.detach();road.dispose();box.remove()
    hud.classList.remove('atMeet')
   }}
 }

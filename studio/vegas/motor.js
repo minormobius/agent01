@@ -253,6 +253,7 @@ export function createRun(start=3280,seed=702,roofs=null,streets=null){
   if(user||Math.abs(car.s-e.p.s)<75)sim.events.push({...e,user,wall:!b,time:sim.time})
  }
  function step(input){
+  if(sim.contest?.navigator)input=sim.contest.navigator()
   sim.time+=STEP
   const {cars}=sim
   if(sim.boost>.28)sim.lock=false

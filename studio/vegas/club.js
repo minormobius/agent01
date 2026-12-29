@@ -1,3 +1,6 @@
+import {governor,monitor} from './quality.js'
+const adapt=governor(),traceFrame=monitor()
+let renderScale=1
 import {acts,tau,aisle} from './knot.js'
 import {swimmers} from './chorus.js'
 import {theater} from './club-renderer.js'
@@ -181,6 +184,7 @@ bindStick(joy,()=>{},e=>{
  joy.firstElementChild.style.transform='translate('+stick[0]*24+'px,'+(-stick[1]*24)+'px)'
 },()=>{stick=[0,0];joy.firstElementChild.style.transform='none'})
 window.onkeydown=e=>{
+ if(document.querySelector('#casebook[open]'))return
  if($('program').open||e.ctrlKey||e.metaKey||e.altKey)return
  if(e.code==='Space'&&e.target.matches?.('button:focus-visible'))return
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)play(!playing);return}
@@ -201,12 +205,12 @@ function walk(dt){
  const p=state.walk,k=dt*3.65/Math.max(1,Math.hypot(x,z)),s=Math.sin(p.yaw),c=Math.cos(p.yaw)
  aisle(p,k*(x*c+z*s),k*(x*s-z*c));dirty=true
 }
-let slow=0
 function animate(now){
  requestAnimationFrame(animate)
  const elapsed=previous?now-previous:0
  previous=now
- if(document.hidden||$('program').open)return
+ if(document.hidden||document.querySelector('dialog[open]')){adapt(now,false);return}
+ const begin=performance.now()
  const dt=clamp(elapsed*.001,0,.16)
  if(state.mode==='walk')walk(dt)
  if(change){
@@ -229,18 +233,25 @@ function animate(now){
   }else state.phase=(elapsed%length)/length
   dirty=true
  }
- if(!dirty)return
+ if(!dirty){adapt(now,false);return}
  if(!change){
   const length=acts[state.act].seconds
   if(state.phase*length>.24)entering=false
   const fade=Math.min(entering?state.phase:1,1-state.phase)*length/.24
   state.light=fullShow&&!state.solo&&playing&&!dragging&&!reduce?clamp(fade,.08,1):1
  }
- if(elapsed>65&&elapsed<800&&++slow===8)show.resize(.74)
+ const q=adapt(now);if(q!==renderScale)show.resize(renderScale=q)
+ shift?.()
  controls()
- show.draw(state)
+ const work=performance.now()-begin
+ show.draw(state);traceFrame('stage',renderScale,show.stats,work)
  dirty=false
 }
 window.onresize=()=>{show.resize();dirty=true}
 document.addEventListener('visibilitychange',()=>{previous=0;dirty=true;music()})
+if(params.has('marquee'))(await import('./shift-indoors.js')).marquee()
+const shift=params.has('shift')?await (await import('./shift-indoors.js')).stageShift(state,play,()=>{
+ fullShow=false;change=null;state.act=2;state.phase=.5;dirty=true
+}):null
+performance.mark('controls-ready')
 requestAnimationFrame(animate)

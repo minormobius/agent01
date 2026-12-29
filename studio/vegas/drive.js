@@ -145,6 +145,9 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   sim.explore(spot,0)
   if(spot.roof){car.roofSpeed=0;sim.moving=true}
  }
+ const spec=new URLSearchParams(location.search)
+ if(spec.has('gold'))car.livery=[1.48,.76,.06]
+ if(spec.has('garage')||view.shift?.state.rewards.includes('Spare car'))car.livery=[.06,1.32,1.36]
  const pads=launchpads(scene,roofs),jets=contrails(scene)
  const hud=cockpit(),render=fleet(scene),audio=soundKit(),fx=sparks(scene),tyres=tyreFX(scene)
  document.body.classList.add('driving')
@@ -196,13 +199,14 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
  $('flightNav').append(offer)
  offer.onclick=()=>challenge()
  function challenge(id){
+  if(view.shift&&!view.shift.course)return
   if(race||meet||car.space||car.air||car.ramp)return
   if(isStreet(id)){
    clear();reposition();audio.mute()
    const prior=sim
    sim=createRun(car.s,732,roofs,streets);car=sim.car
    hud.classList.add('streetMeet')
-   meet=raceMeet({scene,hud,sim,base:prior.car.s,id,advance,releaseAll,reduce,audio,atlas:view.atlas,close(finished,next){
+   meet=raceMeet({shift:view.shift,scene,hud,sim,base:prior.car.s,id,advance,releaseAll,reduce,audio,atlas:view.atlas,close(finished,next){
     meet.dispose();meet=null
     hud.classList.remove('streetMeet')
     // Free drive's menus and navigation retain the original run and
@@ -233,8 +237,8 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   if(meet)return code==='KeyC'&&meet.racing?camera():meet.key(code)
   if(code==='KeyT')return challenge()
   if(nav.key(code))return
-  if(code==='KeyM'){guide.open();return}
-  if(code==='KeyJ'){menu.open();return}
+  if(code==='KeyM'){if(!view.shift)guide.open();return}
+  if(!view.shift&&code==='KeyJ'){menu.open();return}
   if(code==='Escape'){exit();return}
   if(code==='Space'||code==='KeyP'){setPause(!paused);return}
   if(code==='KeyR'){repair();return}
@@ -386,6 +390,7 @@ export function driving(view,start,keys,reduce,exit,advance,parked,jump,spot){
   return paused?0:rush*rush*(car.boosting?1:.64)
  }
  return {navigate:id=>!meet&&!race&&nav.choose(id),pick:(...args)=>!meet&&!race&&nav.pick(...args),beacon:nav.beacon,challenge,
+  get menu(){return !!meet&&!meet.racing},get competing(){return !!(meet||race)},
   get paused(){return meet?meet.paused:race?race.paused:paused},get car(){return race?race.car:car},
   update,key,pose,pause:()=>meet?meet.pause():race?race.pause():setPause(true),
   drag(x,y){if(race||meet&&!meet.racing)return;changed=true;dragging=true;az-=x*.009;rise=clamp(rise+y*.005,-.19,1.15)},

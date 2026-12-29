@@ -88,7 +88,10 @@ export function theater(canvas){
  quad.frustumCulled=false
  renderer.autoClear=false
  let map,quality=1
+ renderer.info.autoReset=false
+ let skip=false,lastMirror=""
  function resize(scale=quality,width=innerWidth,height=innerHeight){
+  lastMirror=""
   quality=scale
   const d=Math.min(devicePixelRatio,2,1800/Math.max(width,height))*quality
   const w=Math.max(2,Math.round(width*d)),h=Math.max(2,Math.round(height*d))
@@ -98,7 +101,7 @@ export function theater(canvas){
   camera.updateProjectionMatrix()
  }
  function set(m){
-  dispose(room);dispose(floor);map=m
+  lastMirror="";dispose(room);dispose(floor);map=m
   u.light.value=m.canal||m.kind==='gallery'||m.kind==='hangar'?1:0
   const tile=(x,z,w,l,water=false)=>{
    const material=new T.ShaderMaterial({uniforms:{...u,water:{value:+water},marble:{value:new T.Vector3(...(m.stone||[.85,.72,.58]))}},
@@ -118,16 +121,21 @@ export function theater(canvas){
   camera.updateMatrixWorld()
   u.rotation.value.setFromMatrix4(camera.matrixWorld);u.time.value=t
   quad.material=background
+  renderer.info.reset()
+  const pose=[p.x,p.z,p.yaw,p.pitch]
+  if(quality>.8||!lastMirror||pose.some((v,i)=>Math.abs(v-lastMirror[i])>(i<2?1:.1))||!skip){
+  lastMirror=pose;skip=true
   renderer.setRenderTarget(mirror);renderer.clear()
   room.scale.y=-1
   room.position.y=map.canal?-1.04:0
   renderer.render(quad,flat);renderer.render(room,camera)
   room.scale.y=1;room.position.y=0
+  }else skip=false
   renderer.setRenderTarget(tex);renderer.clear()
   renderer.render(quad,flat);renderer.render(floor,camera);renderer.render(room,camera)
   quad.material=film
   renderer.setRenderTarget(null);renderer.clear();renderer.render(quad,flat)
  }
  resize()
- return {draw,set,resize,room}
+ return {draw,set,resize,room,stats:renderer.info.render}
 }

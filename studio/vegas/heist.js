@@ -1,3 +1,6 @@
+import {governor,monitor} from './quality.js'
+const adapt=governor()
+let renderScale=1
 import {fragment,drawFragment} from './heist-fragment.js'
 import {theater} from './hall-renderer.js'
 import {kit} from './hall-kit.js'
@@ -71,8 +74,10 @@ function mount(){
  <div id="loading">Preparing the job…</div>`
 }
 mount()
+const traceFrame=monitor()
 const canvas=$('#room'),joy=$('#stick'),panel=$('dialog'),content=$('#body'),main=$('main')
-let sites,rooms,hotels,job,s,game,view,animate,items,plot,record={},leg,prev=0,elapsed=0,slow=0
+let shift
+let sites,rooms,hotels,job,s,game,view,animate,items,plot,record={},leg,prev=0,elapsed=0
 let stick=[0,0],looking=null,act,ended=false,boardRisk
 const keys=new Set()
 const set=(el,t)=>{if(el.textContent!==t)el.textContent=t}
@@ -118,6 +123,7 @@ function help(){
  button('Back to the job',close,'primary')
 }
 function pause(){
+ if(shift)return shift.help()
  sheet('JOB '+job.seed+'  /  PAUSED',job.prize[0])
  button('Resume',close,'primary')
  button('How to play',help)
@@ -166,6 +172,14 @@ function board(){
 }
 function finish(){
  ended=true
+ if(shift){
+  if(s.phase==='won')return shift.end()
+  sheet('Double Entry · Three alarms','Caught')
+  node('p','The last safe floor is saved. You keep the earlier passes.')
+  button('Retry floor',()=>location.reload(),'primary')
+  link('Shift menu','shift.html')
+  return
+ }
  const won=s.phase==='won',stars=Math.max(1,3-s.alarms-s.hints)
  if(won){
   const k=job.prize[1];record[k]=Math.max(stars,record[k]||0)
@@ -188,12 +202,12 @@ function start(site,risk,seed){
  job=contract(site,risk,seed,rooms)
  game=run(job);s=game.s
  main.classList.remove('full')
- $('h1').textContent=job.prize[0]
+ $('h1').textContent=shift?.name||job.prize[0]
  document.documentElement.style.setProperty('--gem',hex(job.prize[2]))
  document.title=job.prize[0]+' · Vegas Heists'
  $('#caseName small').textContent='Heist   /   '+ranks[risk]+'   ·   '+seed
- history.replaceState(null,'','?heist='+seed+'&hotel='+site.key+'&risk='+risk+(lap===2?'&lap=2':''))
- load(0)
+ if(!shift)history.replaceState(null,'','?heist='+seed+'&hotel='+site.key+'&risk='+risk+(lap===2?'&lap=2':''))
+ load(shift?.start||0)
 }
 function load(index){
  releasePointers();clear()
@@ -205,6 +219,7 @@ function load(index){
  animate=map.canal?venice(view.room,k,map):build(view.room,k,map)
  k.finish()
  leg=prepare(job,index,map);game.load(leg)
+ shift?.setup(job,game,leg)
  plot=chart($('#plan'),$('#markers'),game)
  items=exhibits(view.room,leg,job.prize[2])
  hud();prev=performance.now()
@@ -213,7 +228,7 @@ function load(index){
 function hud(){
  const {map,drop,clue,last}=leg
  const carrying=s.phase==='carry',near=game.nearby(),moving=s.route.length>0
- const obj=last?job.prize[1]:'pass'
+ const obj=last?(shift?.prize||job.prize[1]):'pass'
  const here=propertyAt(job.site.key,map.level,s.p.z)
  const venue=get(here)
  set($('#venue strong'),venue.name)
@@ -295,12 +310,12 @@ function interact(){
 function controls(){
  inputGuard(clear)
  panel.onclose=()=>{prev=performance.now();clear()}
- $('#jobs').onclick=board;$('#pause').onclick=pause;$('#help').onclick=help
+ $('#jobs').onclick=shift?shift.help:board;$('#pause').onclick=pause;$('#help').onclick=help
  $('#expand').onclick=$('#fold').onclick=toggle
  $('#hint').onclick=()=>game.hint()
  $('#do').onclick=interact
  window.onkeydown=e=>{
-  if(panel.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat||ended)return
+  if(document.querySelector('dialog[open]')||e.ctrlKey||e.altKey||e.metaKey||e.repeat||ended)return
   if(e.code==='Escape')pause()
   else if(e.code==='KeyM')toggle()
   else if(e.code==='KeyE')interact()
@@ -325,21 +340,23 @@ function controls(){
   s.p.yaw-=dx*.005;s.p.pitch=Math.max(-1.39,Math.min(1.39,s.p.pitch+dy*.004))
   looking.x=e.clientX;looking.y=e.clientY
  }
- document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden&&!panel.open&&!ended)pause()})
- window.addEventListener('blur',()=>{if(!panel.open&&!ended)pause()})
+ document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden&&!document.querySelector('dialog[open]')&&!ended)pause()})
+ window.addEventListener('blur',()=>{if(!document.querySelector('dialog[open]')&&!ended)pause()})
  new ResizeObserver(resize).observe($('#scene'))
 }
 function frame(now){
  requestAnimationFrame(frame)
  const dt=Math.max(0,Math.min(.2,(now-prev)/1000));prev=now
- if(document.hidden||panel.open||ended)return
- if(dt>.06&&++slow===12)view.resize(.86,$('#scene').clientWidth,$('#scene').clientHeight)
+ if(document.hidden||panel.open||ended||document.querySelector('#casebook[open]')){adapt(now,false);return}
+ const q=adapt(now);if(q!==renderScale)view.resize(renderScale=q,$('#scene').clientWidth,$('#scene').clientHeight)
+ const begin=performance.now()
  const key=(a,b)=>+(keys.has('Key'+a)||keys.has('Arrow'+b))
  game.step(dt,stick[0]+key('D','Right')-key('A','Left'),stick[1]+key('W','Up')-key('S','Down'))
  if(s.phase==='caught'){finish();return}
  elapsed+=dt
  const t=reduce?0:elapsed
- animate?.(t,s.p);items(s);view.draw(s.p,t)
+ const work=performance.now()-begin
+ animate?.(t,s.p);items(s);view.draw(s.p,t);traceFrame('job',renderScale,view.stats,work)
  hud();plot.draw()
  $('#loading').hidden=true
 }
@@ -355,10 +372,16 @@ try{
  const home=playable?site:get('venetian')
  const risk=Math.min(home.type==='arcade'?0:rooms[home.key]?1:2,Math.max(0,Number(query.get('risk'))|0))
  const seed=Number(query.get('heist'))>>>0
+ if(query.has('shift')){
+  shift=await (await import('./shift-heist.js')).jobShift()
+  shift?.bind(()=>load(s.index+1))
+  $('#jobs').textContent='Casebook'
+ }
  view=theater(canvas)
  controls();start(home,risk,seed||roll())
- frame(performance.now())
- if(site&&!playable)board()
+ frame(performance.now());performance.mark('controls-ready')
+ if(shift)shift.entry()
+ else if(site&&!playable)board()
 }catch(err){
  console.error(err)
  $('#loading').textContent='The job could not start. '

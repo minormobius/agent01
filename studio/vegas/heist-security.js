@@ -69,9 +69,11 @@ const sensors={
  }
 }
 export function sample(h,time,carrying){
+ if(h.type==='pulse'&&h.until>time)return {hot:false,remaining:h.until-time}
  return sensors[h.type].sample(h,time,carrying)
 }
 export function detect(h,state,dt){
+ if(h.until>state.time){h.exposure=0;return}
  const sensor=sensors[h.type]
  const v=sample(h,state.time,state.phase==='carry')
  const {inside,trigger}=sensor.contact(h,v,state.p,state.leg.nav.clear,dt)

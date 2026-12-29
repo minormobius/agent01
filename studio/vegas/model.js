@@ -1,3 +1,4 @@
+import {cacheMesh} from './city-cache.js'
 import {fronts} from './fronts.js'
 import {helipads} from './aircraft.js'
 import {massing,roofMap} from './rooftops.js'
@@ -19,6 +20,7 @@ function interpolate(a,b,t){return a.map((x,i)=>x+(b[i]-x)*t)}
 export function makeCity(data,scene){
  const materialCity=material(surface(data))
  const streets=data.streets
+ const cached=data.mesh
  const p=[],colors=[],attributes=[],uv=[],indices=[], lights=[],dots=[],sizes=[]
  let base=0
  function vertex(a,c,k=2,h=0,r=0,u=0,v=0){
@@ -58,6 +60,7 @@ export function makeCity(data,scene){
   const body=massing(w,h,seed,base)
   if(!body)return
   roofs.add(body,base,id)
+  if(cached)return
   const {s,cx,points,top,rows}=body
   let col=palettes[Math.floor(seed*palettes.length)]
   if(h>60){
@@ -294,19 +297,28 @@ export function makeCity(data,scene){
  if(data.sites)fronts(data.sites,scene,rod,quad,dot)
  const seeds=data.buildings.map(rand)
  for(base of [0,L]){
-  road()
-  helipads(data.airfield,base,quad,dot)
+  if(!cached){road();helipads(data.airfield,base,quad,dot)}
   data.buildings.forEach(([h,w],i)=>podium(w,h,seeds[i],i))
-  sights()
+  if(!cached)sights()
+  else{const A=local('luxor');beam(scene,A(0,0),A(0,107))}
  }
  let geometry=new T.BufferGeometry()
- const put=(g,name,a,k=3)=>g.setAttribute(name,new T.Float32BufferAttribute(a,k))
+ const put=(g,name,a,k=3)=>{
+  const key=g===geometry?name:name==='position'?'lights':name==='tint'?'dots':'sizes'
+  g.setAttribute(name,cached?new T.BufferAttribute(cached[key],k):new T.Float32BufferAttribute(a,k))
+ }
  put(geometry,'position',p);put(geometry,'tint',colors);put(geometry,'info',attributes);put(geometry,'uv',uv,2)
- geometry.setIndex(indices)
+ geometry.setIndex(cached?new T.BufferAttribute(cached.index,1):indices)
  const city=new T.Mesh(geometry,materialCity)
  scene.add(city)
  let lightsGeometry=new T.BufferGeometry()
  put(lightsGeometry,'position',lights);put(lightsGeometry,'size',sizes,1);put(lightsGeometry,'tint',dots)
+ if(!cached&&data.remember){
+  const {position,tint,info,uv}=geometry.attributes,gl=lightsGeometry.attributes
+  cacheMesh({position:position.array,tint:tint.array,info:info.array,uv:uv.array,index:geometry.index.array,
+   lights:gl.position.array,sizes:gl.size.array,dots:gl.tint.array})
+ }
+ performance.mark('city-'+(cached?'restored':'built'))
  const lamps=new T.ShaderMaterial({
   uniforms:{...uniforms,px:{value:900}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
   vertexShader:`attribute float size;attribute vec3 tint;uniform float motor;varying vec3 c;uniform float px,sun;
@@ -316,5 +328,5 @@ export function makeCity(data,scene){
     void main(){float d=distance(gl_PointCoord,vec2(.5));gl_FragColor=vec4(c,(exp(-d*8.)+.64*exp(-d*d*360.))*smoothstep(.5,.38,d));}`
  })
  scene.add(new T.Points(lightsGeometry,lamps))
- return {city,lamps,roofs,triangles:indices.length/3}
+ return {city,lamps,roofs,triangles:geometry.index.count/3}
 }
