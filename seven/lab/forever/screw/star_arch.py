@@ -90,15 +90,29 @@ def main():
     if args.inventory:
         print("All assignments checked. No payment tests replayed.")
         return
+    replay(jobs, methods, lower, shared, rest, first, tables, args.band, args.all)
+
+
+def replay(
+    jobs,
+    methods,
+    lower,
+    shared,
+    rest,
+    first,
+    tables,
+    band_only=False,
+    all_products=False,
+):
     with TemporaryDirectory() as folder:
         star_chain.run(star_chain.compile_checker(folder), shared, SCALE)
-    if args.band:
+    if band_only:
         print("Verified the shared band above 27/32.")
         return
     star_roof.replay(jobs, lower, MAXIMUM)
     star_roof.replay(jobs, methods, ARCH)
     print("Verified all 54 additional products up to 111/128.", flush=True)
-    if args.all:
+    if all_products:
         star_middle.replay(rest, first, tables)
         print("Verified the complete cube of radius 111/128.")
 

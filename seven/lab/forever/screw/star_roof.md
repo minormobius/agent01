@@ -4,15 +4,16 @@
 [Full grid](star_start.md) · [Driver](star_roof.py) ·
 [Assignments](star_roof.plan)
 
-**Claim.** If all seven absolute heights are at most 111/128, then
+**Claim.** If all seven absolute heights are at most 7/8, then
 B > .0010079. With the independent [upper cut](star_apex.md#moving-off-a-pole)
 this forces
 
-    .8671875 < maxᵢ |tᵢ| < .9999
+    .875 < maxᵢ |tᵢ| < .9999
 
 for an ordinary star with B ≤ .0010079. This is a computer-assisted
 bound for the ordinary rule. It uses no historical worker discards.
 
+[The final band](#closing-the-band-up-to-78) starts at 111/128.
 [The extension to 111/128](#the-extension-to-111128) uses eight
 individual inside proofs from the smaller cube below. The rest
 of the smaller-cube calculation remains independently replayable.
@@ -186,10 +187,10 @@ least two reach 3/4. The verifier checks this enumeration in
 If any height is ≤−1/4, the **only** possible words are the
 first 16. There is a unique ray reaching 3/4 and a unique ray
 at or below −1/4, two steps away. Label these 0 and 2 in that
-order. This forces
+order. Including the [last band](#closing-the-band-up-to-78) gives
 
-    111/128 < t₀ < (1+√45)/8,    1/4 < t₁ ≤ (√45−1)/8,
-    −1/2 < t₂ ≤ −1/4,            .00232 < t₆ < 1/4,
+    7/8 < t₀ < (1+√45)/8,    1/4 < t₁ ≤ (√45−1)/8,
+    −1/2 < t₂ ≤ −1/4,            .01823 < t₆ < 1/4,
     |t₃|, |t₄|, |t₅| < 1/4.
 
 For strictness, any additional height at a quarter cut may
@@ -200,3 +201,54 @@ digit 4 for t₁=1/4, digit 5 for t₆=1/4, or a digit outside
 bounds on t₀ and t₁ now follow by maximizing
 (y+√(3−3y²))/2 on the allowed ranges of t₆ and t₂ respectively.
 This function is strictly increasing below 1/2.
+
+## Closing the band up to 7/8
+
+**Every ordinary star with max |tᵢ| ≤ 7/8 has B > .0010079.**
+Keep the same 54 assignments as at H=111/128. All other
+representatives already have full-product proofs. On these 54
+it suffices to check stars with H ≤ max |tᵢ| ≤ 7/8.
+
+For 30 words, choose the first index j with |tⱼ|≥H and multiply
+out the seven intervals exactly as in the [first cut](star_signs.md#a-cut-in-the-outer-quarter).
+Every word here has only positive far quarters. Cut **all**
+remaining upper endpoints down to 7/8. This gives 72 products.
+The driver uses the label 7i+j for a branch of representative i.
+Both inside and outside intervals retain the cut point.
+
+The remaining 24 words have only one far quarter, at position
+zero. In each of the following two groups take a single product
+containing all the relevant parts. In both, t₀ is in [H,7/8],
+|t₃|, |t₄|, |t₅| ≤ 1/4, and 0 ≤ t₆ ≤ 1/4.
+
+| Words with a,b,c in {3,4} | t₁ | t₂ |
+|---|---|---|
+| 753abc4 | [1/4,1/2] | [−1/4,0] |
+| 752abc4 and 762abc4 | [1/4,3/4] | [−1/2,−1/4] |
+
+The [driver](star_lift.py) checks each coordinate inclusion.
+All tests use mode 14 and switch 500.
+
+| Test | Products checked | Budget | Cells | Passes | Visits | Maximum depth |
+|---|---:|---:|---:|---:|---:|---:|
+| First cut, small | 65 | 1,000 | 48 | 14 | 7,999 | 22 |
+| First cut, larger | 7 | 15,000 | 64 | 16 | 9,047 | 29 |
+| Shared by eight | 1 | 95,000 | 64 | 16 | 61,028 | 56 |
+| Shared by sixteen | 1 | 95,000 | 64 | 16 | 16,938 | 41 |
+
+These 74 tests cost **95,012 visits**. This band is independent
+of the historical discards and does not assume the special
+[continuous region](star.md). To check the assignments, rerun
+the band, or run the band and all underlying tests, use
+
+    python3 -BS star_lift.py --inventory
+    python3 -BS star_lift.py
+    python3 -BS star_lift.py --all
+
+The neighbour bound at 7/8 improves to
+
+    .01823 < (7−√45)/16 ≤ y ≤ (7+√45)/16 < .85677.
+
+This follows from the same determinant calculation. In particular
+both neighbours at a maximum have positive height after the sign
+choice.

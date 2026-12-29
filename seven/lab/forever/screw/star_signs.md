@@ -13,7 +13,7 @@ Consequently, in any counterexample we may choose the sign for which
 the largest absolute height is positive. Using the [lower cut](star_roof.md)
 and the [upper cut](star_apex.md#moving-off-a-pole) gives
 
-    .8671875 < t₀ < .9999,     −.5 < tᵢ ≤ t₀   at every position.
+    .875 < t₀ < .9999,     −.5 < tᵢ ≤ t₀   at every position.
 
 In particular every ray of absolute height at least 1/2 is on the
 same side of the plane perpendicular to U.

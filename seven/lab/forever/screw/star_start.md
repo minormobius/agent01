@@ -12,7 +12,7 @@ added.
 
 One consequence of the direct cover is the [central cube bound](star_roof.md).
 Together with the independent [pole proof](star_apex.md), this
-forces .8671875 < maxᵢ |tᵢ| < .9999 for any counterexample at B ≤ .0010079.
+forces .875 < maxᵢ |tᵢ| < .9999 for any counterexample at B ≤ .0010079.
 
 [All 12,375 representatives](star_signs.md#both-signs-at-one-half)
 reaching both signs at half height pass. Orienting the largest
@@ -74,10 +74,10 @@ are mode 10, 30,000 visits, 64 cells, 16 passes and switch 500.
 | 2 | 2,671 | 14,744 | 21,019 | 14 |
 | 3 | 1,601 | 13,305 | 109,661 | 70 |
 | 5 | 66 | 161 | 171,187 | 30 |
-| 6 | 1 | 5 | 4,783 | 32 |
+| 6 | 2 | 8 | 8,536 | 32 |
 
-The direct proof covers **9,971 of 25,629** representatives and
-**60,465 of 132,665** starting boxes.
+The direct proof covers **9,972 of 25,629** representatives and
+**60,468 of 132,665** starting boxes.
 <!-- end roots -->
 
 [The shared table](star_strip.md) proves further whole representatives
@@ -88,14 +88,14 @@ The two methods can overlap. Deduct their intersection just once.
 <!-- shared -->
 | Proof | Representatives | Starting boxes |
 |---|---:|---:|
-| Individual chain | 9,971 | 60,465 |
+| Individual chain | 9,972 | 60,468 |
 | Shared table, 8 slices | 7,183 | 39,834 |
 | Shared table, 16 slices | 1,840 | 7,770 |
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
 | 16 slices then chain, 350 nodes | 272 | 1,187 |
 | 16 slices then weighted chain, 350 nodes | 513 | 1,831 |
 | 16 slices then 512-cell chain, 3,600 nodes | 333 | 1,296 |
-| 16 slices then 512-cell chain, 45,000 nodes | 88 | 478 |
+| 16 slices then 512-cell chain, 45,000 nodes | 89 | 481 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
@@ -118,13 +118,13 @@ The two methods can overlap. Deduct their intersection just once.
 | Three tables then chain with fold cuts if needed, 3,600 nodes | 10 | 66 |
 | Three tables then chain with pole cases if needed, 3,600 nodes | 146 | 664 |
 | Opposite sign cut and weighted table then chain, 500 nodes | 25 | 44 |
-| 111/128 cut with outer branches | 103 | 298 |
+| 111/128 cut with outer branches | 104 | 300 |
 | Shared band above 27/32 | 24 | 37 |
-| Proved by both methods | 1,286 | 10,241 |
-| Union | 25,575 | 132,500 |
+| Proved by both methods | 1,287 | 10,244 |
+| Union | 25,577 | 132,505 |
 
-The union covers **25,575 of 25,629** representatives and
-**132,500 of 132,665** starting boxes.
+The union covers **25,577 of 25,629** representatives and
+**132,505 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -306,13 +306,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 102 | 44 | 120,559,759 | 60,279,425 | 1,011 | 0 |
+| 1 | 98 | 43 | 118,817,477 | 59,408,282 | 1,011 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **120,559,759** visits
-including at most **60,279,425** numerical discards.
+The conditional route still requires at most **118,817,477** visits
+including at most **59,408,282** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

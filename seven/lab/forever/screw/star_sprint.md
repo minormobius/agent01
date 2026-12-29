@@ -219,11 +219,12 @@ the larger cube. The table settles 296 of these. The remaining
 235 take 39,152 chain visits. The next extension uses
 [54 restricted products](star_roof.md#the-extension-to-111128).
 One shared band needs the second speed scale near a right angle.
-Together with the
+The [last band](star_roof.md#closing-the-band-up-to-78) up to
+7/8 takes 95,012 visits. Together with the
 [near-pole proof](star_apex.md#moving-off-a-pole) this implies
 that any ordinary counterexample to B > .0010079 satisfies
 
-    .8671875 < maxᵢ |tᵢ| < .9999
+    .875 < maxᵢ |tᵢ| < .9999
 
 This crosses √3/2 and forces the rays reaching 111/128 in
 absolute height to be pairwise nonadjacent.
