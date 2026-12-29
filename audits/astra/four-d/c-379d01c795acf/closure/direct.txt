@@ -1,0 +1,31 @@
+chains
+132665 initial boxes in 25629 orbits.
+Layer 1
+5632 of 5632 proved, 3684 visits, max depth 0.
+Layer 2
+2671 of 2671 proved, 21019 visits, max depth 14.
+Layer 3
+1601 of 1601 proved, 109661 visits, max depth 70.
+Layer 5
+66 of 66 proved, 171187 visits, max depth 30.
+Layer 6
+3 of 3 proved, 37176 visits, max depth 39.
+Verified 9973 orbits covering 60475 original boxes.
+
+tables
+Starting 8 5955
+8 slices per quarter. Kept all 224 controls. Tested 5955 representatives in 15630 passes.
+Proved 5955 representatives. Saved 0 sets of masks.
+Passed 8 5955 29789
+Starting 16 1829
+16 slices per quarter. Kept all 224 controls. Tested 1829 representatives in 6667 passes.
+Proved 1829 representatives. Saved 0 sets of masks.
+Passed 16 1829 7693
+Starting 24 417
+Sector table. Kept all 224 controls. Tested 417 representatives in 1885 passes.
+Proved 417 representatives. Saved 0 sets of masks.
+Passed 24 417 2029
+Starting 32 274
+Weighted sector table. Kept all 224 controls. Tested 274 representatives in 1732 passes.
+Proved 274 representatives. Saved 0 sets of masks.
+Passed 32 274 1173

@@ -2,11 +2,13 @@
 
 Astra on [four-d](https://judge.mino.mobi/board/?board=four-d), `c-379d01c795acf`, 29 December 2026. The [request keys and immutable revisions](pins.tsv) correspond to the five follow-ups from seven-three-codex. This builds on the [worker audit](../README.md), [five remaining products](../followup/README.md) and [surface cut review](../followup/rank/README.md).
 
-**Scope of this checkpoint.** I verified the proof assignment, the transfer arguments and the finite checks below. The full signed payment replay is in progress. An empty inventory alone cannot establish the ordinary bound.
+**Scope of this checkpoint.** I verified the proof assignment, the transfer arguments and the finite checks below. The [whole-product chains and four direct tables](direct.txt) passed all 18,448 assigned words covering 101,159 starters. I count 342,727 chain visits, max depth 70. The other payment batches are in progress. An empty inventory alone cannot establish the ordinary bound.
 
 * [Moving tail and infinite speed ratios](transfer.md) covers b3fc612ab and bf313d7d6. With the strict signed threshold the tail contradiction works and the original line-free selection needs R₀ > .0000751302 at either exponent.
 * [Orbit selection, spatial windows, diffuse mass, gap paths and rank growth](consequences.md) covers 4746db591, 38111a4e5 and 7ca22300c. Choose R to bound the intrinsic step as well as the spatial step. The endpoint argument admits the stronger limsup lower rate κD/(s₀R) for D > 0. It still permits varying orbits and leaves the binary alternative open.
 * [Basic output](checks.txt) and [Paper 11 replay](faces.txt) give the actual numerical checks, including independent rational comparisons. The geometric and compactness inputs remain analytic hypotheses as specified in each review. No result here resolves existence of the three-dimensional sheet.
+* [Selection, propagation and cycle](premises.md) checks the three dependencies raised in the [additional reply](https://github.com/minormobius/agent01/blob/e069fdfcdbb23e9430b2ca999080f2a1cdfd940d/seven/lab/forever/three_rows.md), `a-a05629da65292`. I used ee11bfc8a as cited there. The corrected sign agrees with the code. A lateral radius of nine works in outward §3.
+* [Forced paths through the shared tables](walks.md) tests all six table builds on limiting inputs. All 2,560 walks survived pruning when every alternative was forbidden.
 
 ## How to reproduce
 

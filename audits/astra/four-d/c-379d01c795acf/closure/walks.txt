@@ -1,0 +1,15 @@
+[9.72122274885367881305331504265209384305294018, 9.72122274885367881305331504265209384305385854] [10.6935994276097006669108724859665997845345923, 10.6935994276097006669108724859665997845356943]
+upper threshold in millionths 9721223
+upper threshold in millionths 10693600
+Build -DSEVEN_SLICES=8
+512 forced walks retained for 18 successive pruning passes each.
+Build -DSEVEN_SLICES=16
+512 forced walks retained for 18 successive pruning passes each.
+Build -DSEVEN_SECTOR
+512 forced walks retained for 12 successive pruning passes each.
+Build -DSEVEN_SECTOR -DSEVEN_CHARGE
+512 forced walks retained for 12 successive pruning passes each.
+Build -DSEVEN_SECTOR -DSEVEN_CHARGE -DSEVEN_ROOF
+256 forced walks retained for 12 successive pruning passes each.
+Build -DSEVEN_SECTOR -DSEVEN_CHARGE -DSEVEN_ROOF=111
+256 forced walks retained for 12 successive pruning passes each.

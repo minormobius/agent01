@@ -1,0 +1,92 @@
+19652 two-slope comparisons
+729 marked weight arrays, smaller-endpoint and full transfers
+binary band, 5/11 by isolation, 1/2 by pairing
+22 distinct sets, 52 double fans checked {3: 36, 6: 12, 5: 4}
+10 eight-gap windows, all contain 33, none contain 22
+glide cell by ring [3, 6, 15, 39]
+moving edge orbits 57
+second rim 15 steps, glide power -2
+14 site types, 58 transitions. Off-spine fraction >= 5/8.
+9 spine sites, 7 E, 6 W. Runs by start: {('W', 7): 3, ('E', 1): 5, ('E', 4): 5}
+3 spine sites, 2 E, 2 W. Runs by start: {('W', 0): 4}
+period 5 admissible 7982 count equalities with sparse sites 10
+period 6 admissible 51524 count equalities with sparse sites 24
+n 4 rare-event multiplier 16 finite weighted product 1
+n 16 rare-event multiplier 65536 finite weighted product 1
+n 128 rare-event multiplier 340282366920938463463374607431768211456 finite weighted product 1
+binary band check passed
+23233232 10
+23233233 10
+23323233 5
+23323323 5
+32323323 13
+32332323 8
+32332332 8
+33232332 3
+33233232 3
+33233233 3
+radius 19 ancestry 40 reverse multiplicity 82
+Three signed steps, unit rays, W and the endpoint formula verified.
+Fan incidences, both edge orientations and crossing determinants verified.
+Two pins. Edge 1752, cofactors 1682, maximum depth 11.
+Slope bounds: 1776 intervals, depth 10.
+Parent edge 151276, face sign 924, crossing 285116, depth 28.
+Short fan: 1213 leaves, depth 11.
+Junction: 283708 leaves, depth 27.
+Long fan: 1372 leaves, depth 15.
+  inner products 638, arc crossings 96, slope bounds 638.
+(-2,0) 518 splits, maximum depth 15
+(-1,0) 44881 splits, maximum depth 25
+(1,-1) 11744 splits, maximum depth 27
+(2,-1) 6780 splits, maximum depth 21
+(0,1) 9096 splits, maximum depth 25
+(1,1) 6667 splits, maximum depth 21
+(2,1) 82799 splits, maximum depth 27
+(-3,0) 45720 splits, maximum depth 25
+(-4,0) 122831 splits, maximum depth 27
+(-5,0) 272403 splits, maximum depth 30
+(-6,0) 381574 splits, maximum depth 32
+(-7,0) 1379 splits, maximum depth 18
+(-8,0) 100081 splits, maximum depth 27
+(-9,0) 122729 splits, maximum depth 28
+(-10,0) 249 splits, maximum depth 13
+(-11,0) 1405451 splits, maximum depth 36
+paired
+Four sign lists. 8442 boxes, maximum depth 21.
+twopins
+Two pins. Edge 1752, cofactors 1651, maximum depth 11.
+eleven
+Slope bounds: 1566 intervals, depth 10.
+Parent edge 372894, face sign 1172, crossing 685031, depth 34.
+cycle
+Short fan: 991 leaves, depth 11.
+Junction: 283708 leaves, depth 27.
+Long fan: 1372 leaves, depth 15.
+  inner products 638, arc crossings 96, slope bounds 638.
+(-12,0) 95893 splits, maximum depth 23
+Exact velocity and face checks passed. Projection coefficients
+[-sqrt(3)/12, -sqrt(3)/3 - 1/4, -sqrt(6)/6 + sqrt(2)/4]
+[1/12, 1/3 - sqrt(3)/4, sqrt(2)/6 + sqrt(6)/4]
+[sqrt(2)/3, -sqrt(2)/6, -1/6]
+987 permitted blocks, marker spacings [8, 13]
+21 positions, radius 9 ancestral radius 19 reverse multiplicity 40
+middle total / passing / orbits total / passing 16384 11732 650 450
+16 1829 7693 6cf3b7581b0a503ff2184714b8d3a7eb077b71335d9be3cf68e189ee4fe09e2e
+24 417 2029 40fa5b7d8d9d09fb23d6877019fd1370eab7138ef60c832708ef1247ae24133b
+32 274 1173 0b8df226c79578272aac9540408f8430732082334c735162f3cb9569679d97ad
+71 25 103 c6a40a6f51a7ddd3fb56799d9e6fa3e78bee4112a78a178d8ac94d4d4c33160f
+8 5955 29789 7105798bcfd3b78e158d056ff3113bc517c32bb0478c442a60aab3d6043a01bb
+chains 9973 60475 f63304bc5bd6851c17fe1b49d2b137b9e3b9fe65f1e8e62681c4691c8230ce3e
+joined 3928 17943 12f457f32ae0ccf0edc54583e67d986a5004d20670abf1d86f5eaa6143b3cae3
+residual 3049 13029 c269dce2b6444f2345fa907ca5c495a689d53e9f6db8f8419cdb01c53e62c4a7
+short 179 431 506103c1053367e40551c228c49f215887a3ca4b50abf2c588b7bbfe183db3b5
+Whole-box budgets [(1, 5632), (2, 2671), (3, 1601), (5, 66), (6, 3)]
+Table methods [(8, 5955), (16, 1829), (17, 1415), (18, 272), (20, 511), (22, 333), (23, 88), (24, 417), (25, 347), (26, 1071), (28, 520), (30, 100), (31, 3), (32, 274), (33, 3), (34, 1296), (36, 324), (37, 37), (40, 5), (41, 21), (42, 396), (43, 4), (44, 4), (49, 10), (50, 67), (56, 3), (57, 10), (58, 137), (65, 25), (68, 114), (69, 24), (70, 16), (71, 25)]
+chains 9973 words 60475 starters
+8 5955 words 29789 starters
+16 1829 words 7693 starters
+24 417 words 2029 starters
+32 274 words 1173 starters
+71 25 words 103 starters
+other 7156 words 31403 starters
+All seven assignments and codes match. No payment tests in this comparison.
