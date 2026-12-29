@@ -64,7 +64,9 @@ def max_j2(a, b, c, d):
     return max(F(3, 4) - x * x - y * y + x * y for x, y in pairs)
 
 
-def check_queue(source, lines, visited, finished, opened, maximum, cap, r, part):
+def check_queue(
+    source, lines, visited, finished, opened, maximum, cap, r, part, observer=None
+):
     by_tag = defaultdict(list)
     for i, s in enumerate(source):
         tag, d, v = parse_row(s)
@@ -82,6 +84,7 @@ def check_queue(source, lines, visited, finished, opened, maximum, cap, r, part)
     prev = -1
     mass = defaultdict(int)
     stack = defaultdict(list)
+    owners = []
     flat = outside = 0
     for k, s in enumerate(lines):
         op = s.startswith("O ")
@@ -116,6 +119,7 @@ def check_queue(source, lines, visited, finished, opened, maximum, cap, r, part)
         ]
         assert len(parents) == 1, (r, part, k)
         i, depth, u = parents[0]
+        owners.append(i)
         if collapsed and v[axis] > u[axis + 1]:
             assert part != 13
             outside += 1
@@ -139,10 +143,12 @@ def check_queue(source, lines, visited, finished, opened, maximum, cap, r, part)
         assert items == sorted(items)
         pending = [d for d, op in items if not op]
         assert len(set(pending[:-1])) == len(pending[:-1])
+    if observer is not None:
+        observer.part(part, source, lines, owners, stack, visited, drops)
     return splits, drops, opened, flat, outside
 
 
-def run(root):
+def run(root, observer=None):
     jobs = list(grid())
     assert len({v.split()[0] for v in jobs}) == len(jobs) == 132665
     assert digest(jobs, 1) == "91b23c6a4c4c729c"
@@ -150,6 +156,9 @@ def run(root):
     for r in range(1, 8):
         if r == 3:
             jobs = list(widened(jobs))
+        audit = observer if r <= 4 else None
+        if audit is not None:
+            audit.begin(r, jobs)
         code = digest(jobs, r)
         ordered = shuffled(jobs, r)
         total = 0
@@ -209,6 +218,7 @@ def run(root):
                 160 if r < 3 else 200,
                 r,
                 part,
+                audit,
             )
             tally = [a + b for a, b in zip(tally, counts)]
             files[part] = [s.removeprefix("O ") for s in lines]
@@ -246,6 +256,8 @@ def run(root):
         if r == 4:
             assert cumulative == [217816427, 217935418, 2375]
             assert sum(cumulative) == 435754220
+        if audit is not None:
+            audit.finish(nxt)
         jobs = nxt
     data = b"".join(p.read_bytes() for p in sorted(outputs.glob("part*.txt")))
     assert (

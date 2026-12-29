@@ -52,10 +52,10 @@ tests inside these boxes.
 | Layer | Representatives | Original boxes | Successful visits | Max depth |
 |---|---:|---:|---:|---:|
 | 1 | 5,632 | 32,250 | 3,684 | 0 |
-| 2 | 180 | 1,830 | 1,450 | 12 |
+| 2 | 1,019 | 7,945 | 8,127 | 14 |
 
-The direct proof covers **5,812 of 25,629** representatives and
-**34,080 of 132,665** starting boxes.
+The direct proof covers **6,651 of 25,629** representatives and
+**40,195 of 132,665** starting boxes.
 <!-- end roots -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -96,10 +96,10 @@ at index 2 and includes the pole itself.
 |---|---:|---:|---:|---:|---:|
 | Continuous region | | 35 | 360 | | |
 | 1 | 2,345 | 1,102 | 7,794 | 16,441 | 17 |
-| 2 | 28 | 223 | 5,670 | 6,479 | 22 |
+| 2 | 121 | 223 | 5,763 | 45,070 | 42 |
 
 The proof covers **1,360 of 1,733** round-one outputs and
-**13,824 of 14,304** round-two outputs.
+**13,917 of 14,304** round-two outputs.
 <!-- end early -->
 
 Both drivers accept `--layer N` for an individual replay and
@@ -108,3 +108,64 @@ run. The early driver exports individual rows, before grouping.
 Only successful tests at ΣF > 4.764940 or the separately proved
 continuous region count toward B > .0010079. All other cases
 remain open for these direct checks.
+
+## How much of the numerical search remains necessary?
+
+The [route checker](star_route.py) follows a hypothetical B ≤ .0009
+witness through the grid and the [archived queues](star_pad.md#checking-the-actual-queues).
+It accounts for the exact proofs at each stage. Run
+
+    python3 -BS star_route.py PATH
+
+By default this checks the archive and reads the plans. Add
+`--replay` to recompute their proofs too. Neither command checks
+the machine arithmetic of the old runs.
+
+**Choose one box even on grid boundaries.** Orient the true star
+with t₀ nonnegative and maximal in magnitude, and t₁≥t₆. Assign
+k=min(3,⌊4|t|⌋) and digit k for t≥0 or −1−k otherwise. This choice
+is monotone in t and the magnitude rank k is monotone in |t|.
+It puts the star in a closed starting box with the first digit
+at least every magnitude rank, and the second digit at least
+the seventh. Exactly 53,502 grid jobs meet these two tests.
+Eliminate any with a proved full representative. This use of
+the exact orientation restriction is confined to the historical
+route. The direct count above still credits whole closed boxes.
+
+**Follow the owners.** The queue check identifies the unique
+input of every reported output in a part. A reachable input
+passes on only outputs still outside the integer proof. Before
+round three take one widened input containing each such output,
+including its binary64 endpoints. Rows with a common covering
+input can travel together. A reached output is a candidate for
+the witness, without asserting that it is feasible.
+
+**Bound the visits.** A part with no reachable input costs zero.
+In a mixed part, deduct a lower bound on the work belonging to
+each unused input. Let h be that root's depth, nⱼ the number of
+saved leaves at depth j, L their total and O the number parked.
+Starting below all leaves with c=0, for j from the greatest saved
+depth down to h+1 replace c by ⌈(c+nⱼ)/2⌉. At least this many
+distinct parents split at depth j−1. The parents required for
+deeper leaves are disjoint from the leaves saved at their level.
+Thus the sum S of these successive c values is a lower bound on
+splits. The root needs at least D=1+S−L discards and S+O+D visits,
+also when L=0. The checker tests both estimates against all 21,612
+ordered binary trees through height three with pending, parked
+or discarded leaves.
+
+<!-- route -->
+| Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 37,097 | 48 | 128,582,504 | 64,308,970 | 1,610 | 352 |
+| 2 | 352 | 48 | 176,808,158 | 88,402,864 | 2,782 | 372 |
+| 3 | 372 | 48 | 51,958,086 | 25,978,453 | 1,552 | 71 |
+| 4 | 71 | 40 | 64,130,732 | 32,065,315 | 173 | 0 |
+
+The conditional route still requires at most **421,479,480** visits
+including at most **210,755,602** numerical discards.
+<!-- end route -->
+
+The count is an upper bound on the remaining dependence. Even
+a single unresolved discard could matter. The [arithmetic argument](star_pad.md)
+and the assumptions on worker execution still require audit.
