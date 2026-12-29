@@ -80,6 +80,17 @@ and 5 at level 29 use 15,000 visits on the three and 85,000
 on the reversed order. Both use 64 cells, 16 passes and mode 14
 with switch 500. The shared fold thus has cosine below −3/8.
 
+### Two steep rays up to 15/16
+
+For **M ≤ 15/16**, two steep rays at 0 and 2 still require
+0 < t₃,t₆ < 1/4. Indeed both outside neighbours have digit 4
+in all the remaining double patterns. Each could take digit 5
+at 1/4. Moreover if the common neighbour has height at most
+1/2 then **all seven heights are strictly positive**. Choose
+digit 5 there and digit 3 at any zero. Every double pattern
+still on the list with digit 5 at the common neighbour has
+minimum digit at least 4.
+
 ## At the high end
 
 Suppose M ≥ .999. Mark **any** ray of height at least .999
@@ -156,7 +167,7 @@ negative folds of large magnitude.
 
 <!-- figures -->
 Using the plan alone, the proof covers **23 of 26** words
-through 29/32 and **16 of 26** through 15/16. At .999
+through 29/32 and **17 of 26** through 15/16. At .999
 it covers **17 of 20** marked products. The fixed list may
 include words since excluded in full. These partial bounds
 must not be added to the count of full starting products.
@@ -166,11 +177,12 @@ must not be added to the count of full starting products.
 | 29 | 1 | 41 | 3,273 | 22 |
 | 29 | 2 | 17 | 60,436 | 24 |
 | 30 | 1 | 37 | 5,138 | 22 |
+| 30 | 2 | 2 | 7,564 | 29 |
 | 999 | 1 | 3 | 2,892 | 25 |
 | 999 | 2 | 14 | 198,001 | 55 |
 
-The plan takes 112 tests and 269,740 visits. Including the 4
-additional tests gives 116 tests and 288,991 visits.
+The plan takes 114 tests and 277,304 visits. Including the 4
+additional tests gives 118 tests and 296,555 visits.
 <!-- end figures -->
 
 The [plan](star_range.plan) gives the level, the index in

@@ -153,6 +153,11 @@ def inventory(remaining):
             flush=True,
         )
         print("Unassigned", sorted(set(multiple) - cumulative))
+    for i in set(multiple) - cumulative:
+        d = multiple[i]
+        if d.count(7) == 2:
+            assert d[:4] in ((7, 5, 7, 4), (7, 6, 7, 4)) and d[6] == 4
+            assert d[1] == 6 or min(d) >= 4
     pending = set(near) - passed[999]
     print(
         "Near .999", len(passed[999]), "of 20. Unassigned", sorted(pending), flush=True
