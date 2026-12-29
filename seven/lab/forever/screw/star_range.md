@@ -90,24 +90,41 @@ words](star_patterns.md#twenty-products-near-a-pole) for positions
 [.999,.9999] and cap all other coordinates at .9999 using the
 [independent pole proof](star_apex.md).
 
-With two steep rays, only **4357 and 4457** need still be
-considered. The second steep ray fixes the orientation, here at
-position 5. In particular
+**The mark has another steep ray two steps away with a
+shared neighbour strictly below 1/2.** Indeed, take digit 6
+at either incident half-height. In each unassigned word the
+verifier considers both orders of the free digits and all marked
+positions. In the order with free digits lexicographically least
+the last free digit is 7 and the incident pair at positions 1
+and 6 is either (5,5) or (6,5). This proves the assertion,
+including ties between a word and its reflection.
 
-    0 < t₂ < 1/4,       |t₃| < 1/4,       1/4 < t₄ < 1/2.
+For this pair the scalar product bound strengthens to
+
+    u·v ≥ (2997−√(7·1999))/4000 > 23/32.
+
+Thus cos θ < −5/8 and the two projections at the shared
+neighbour are each at least **5p/8**.
+
+With two steep rays, only **4357** remains to be considered.
+The second steep ray fixes the orientation, here at position 5.
+In particular
+
+    0 < t₂ < 1/4,      −1/4 < t₃ < 0,      1/4 < t₄ < 1/2.
 
 For instance choosing digit 3 at t₂=0 or digit 6 at t₄=1/2
 gives a word absent from the remaining list, and similarly
-at the other endpoints. These conditions limit where a
-negative height could occur even when the two rays have very
-different heights. They do not imply that either word occurs.
+at the other endpoints. Thus the two-steep case here needs
+**exactly one negative height**, three positions from the
+maximum and two from the other steep ray. A nonnegative star
+reaching .999 would need three steep rays.
 
 ## Signed tests
 
 <!-- figures -->
 Using the plan alone, the proof covers **23 of 26** words
 through 29/32 and **16 of 26** through 15/16. At .999
-it covers **11 of 20** marked products. The fixed list may
+it covers **13 of 20** marked products. The fixed list may
 include words since excluded in full. These partial bounds
 must not be added to the count of full starting products.
 
@@ -117,10 +134,10 @@ must not be added to the count of full starting products.
 | 29 | 2 | 17 | 60,436 | 24 |
 | 30 | 1 | 37 | 5,138 | 22 |
 | 999 | 1 | 3 | 2,892 | 25 |
-| 999 | 2 | 8 | 102,693 | 54 |
+| 999 | 2 | 10 | 147,883 | 55 |
 
-The plan takes 106 tests and 174,432 visits. Including the 4
-additional tests gives 110 tests and 193,683 visits.
+The plan takes 108 tests and 219,622 visits. Including the 4
+additional tests gives 112 tests and 238,873 visits.
 <!-- end figures -->
 
 The [plan](star_range.plan) gives the level, the index in

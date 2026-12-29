@@ -57,6 +57,25 @@ def collar(key):
     return " ".join(map(str, cells + side))
 
 
+def sides(remaining, near, key):
+    """Keep the incident quarters when the free word determines them."""
+    cells = list(map(int, collar(key).split()))
+    choices = set()
+    for i, j in near[key]:
+        d = remaining[i]
+        v = d[j:] + d[:j]
+        a = tuple(map(int, str(key)))
+        for w in (v, v[:1] + v[:0:-1]):
+            if w[2:6] == a:
+                choices.add((w[1], w[6]))
+        assert a in (v[2:6], v[2:6][::-1])
+    assert choices and choices <= {(5, 5), (6, 5)}
+    cells[13] = Q // 2
+    if choices == {(5, 5)}:
+        cells[3] = Q // 2
+    return " ".join(map(str, cells))
+
+
 def pairs(multiple):
     """Test exactly one of two steep heights above 7/8, in the first band."""
     selected = {i: multiple[i] for i in (22029, 22041, 22043)}
@@ -105,10 +124,13 @@ def inventory(remaining):
         )
     for key in set(near) - passed[999]:
         if str(key).count("7") == 1:
-            assert key in (4357, 4457)
+            assert key == 4357
+        sides(remaining, near, key)
     # Every steep ray has a steep ray two steps away. At M>7/8
     # their intermediate fold has cosine < (sqrt(105)-13)/24 < -4/35.
     assert 105 * 35**2 < (13 * 35 - 4 * 24) ** 2
+    # x>=.999 and z>=.75 give u.v >= (2997-sqrt(7*1999))/4000 > 23/32.
+    assert (2997 - 23 * 125) ** 2 > 7 * 1999
     cumulative = set(multiple)
     for level in (29, 30):
         cumulative &= passed[level]
