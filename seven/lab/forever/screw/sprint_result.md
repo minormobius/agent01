@@ -12,8 +12,8 @@ under the [angle hypotheses](ordinary_angles.md). The proof
 starts from the closed grid. All **132,665** original products
 are covered by **25,629** symmetry representatives. None is
 pending in the regenerated inventory. The signed integer bounds
-and plans were checked in batches. There has been no single
-end-to-end repeat of the combined proof.
+and plans were checked in batches. See the later board reports below for
+the subsequent replay of all seven batches.
 
 The [historical lists](star_sprint.md#historical-output-lists)
 pass separately at this bound.
@@ -109,8 +109,16 @@ to our own deadline-limited run.
 
 ## The remaining obstruction
 
-Can the actual order of the embedded layers support those loops?
-A concrete target is a uniform subexponential bound on the first
+[Order alone permits exponential loops](order_flat.md), even
+with flat triangles whose edge lengths are uniformly as close
+to one as desired. The construction loses injectivity in the
+zero-error limit. For exact unit lengths, [a three-layer
+estimate](order_loops.md) forces cyclic loop image on each
+component where it holds. [Its failures](order_count.md)
+must have the full gap exponent. Can one use the unit edge
+equations to reduce this exponent strictly when D > 0?
+
+Another target is a uniform subexponential bound on the first
 Betti numbers of the subgroups generated inside the balls of
 [the growth theorem](rank_growth.md). That would leave D = 0.
 That case still allows arbitrarily many gaps at successively

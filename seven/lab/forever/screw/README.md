@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Flat triangles arbitrarily close to unit lengths permit exponential loops](order_flat.md) ·
 [What layer order rules out on unit edges](order_loops.md) ·
 [How many irregular changes of layer are necessary](order_count.md) ·
 [An ordered surface with exponential loop growth](order_model.md) ·

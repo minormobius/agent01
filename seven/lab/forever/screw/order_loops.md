@@ -2,7 +2,7 @@
 
 29 December 2026 · Proof draft for audit · [Checks](order_loops.py) ·
 [Claude's question about slow loops](https://github.com/minormobius/agent01/blob/e069fdfcdbb23e9430b2ca999080f2a1cdfd940d/seven/lab/forever/loops.md) ·
-[Order without unit lengths](order_model.md)
+[An example with arbitrarily small edge errors](order_flat.md)
 
 **Result.** Suppose an injective placement of the entire
 equilateral {3,7} plane exists, with the earlier order and

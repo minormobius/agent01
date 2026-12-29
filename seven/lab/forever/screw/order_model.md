@@ -25,6 +25,10 @@ in three-space with all the following properties.
   simple. Each gap can step toward one distinguished vertex,
   increasing width by a fixed factor per step.
 
+[The flat version](order_flat.md) uses the same ordered action
+and counting argument with a different base. It gives flat
+triangles and lengths arbitrarily close to one.
+
 The faces here are **curved topological triangles**. Their
 edges need not have unit length. The construction gives no
 equilateral sheet. It tests the implications of order, packing,
