@@ -393,6 +393,8 @@ The number of pieces grew, so I looked at why. For a box narrower than 0.001 the
 
 *A mistake worth keeping.* My first rule file for this put the constant sqrt 5 - 7 inside the weights, spread over the seven rays. Then slow neighbours shrink it and every corner looks better than it is. With that file all 4,148 pieces "closed" in ten minutes. The soundness test against real corners failed at once (134 of 220 bounds above the value), so that run counts for nothing. The constant now stands outside, and the driver repeats the test on every machine before it starts.
 
+**rows-1 is done (28 December), row N.** All 8 parts passed their tests. 3,368 pieces of the 8 grid boxes are left, none stuck, with volume 2.8e-16 (2.0e-14 before). My estimate of 20 core hours was too low: 42 were used. All pieces sit at one spot, heights near (0.868, 0.691, -0.254, 0, 0, 0, 0.004), in eight sign variants of the four small heights. They do not shrink towards a point: most are about 0.002 wide, as before, and it is the wide ones that disappear. More cells per box do not help. So rows-2 gives the same code 48 parts instead of 8.
+
 ### What the inequality would settle, and what it would leave
 
 If the box proof goes through at S = 1/4, the growth claim contradicts it at s = 1/4. The claim needs only s > d, and Papers 11 and 18 give d < 1/4 (this includes d = 0). So there would be no endless sheet in 3D **under two side conditions**:

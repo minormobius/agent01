@@ -5,7 +5,7 @@ import sys; A2=sys.argv[:]; sys.argv=['x']; from three_rows import *; from multi
 Ds=[float(A2[1])]
 def job(a):
     k,seed,c,start,secs=a; r=np.random.default_rng(seed); P=fill(k,r,300,Ds)
-    if start is not None and len(start): i=r.integers(len(start),size=150); P[:150]=start[i]
+    if start is not None and len(start): i=r.integers(len(start),size=150); P[:150]=start[i]; q=np.where(r.random(150)<.5)[0]; P[q,14]=np.floor(P[q,14]/SHUT)*SHUT+r.integers(0,5 if k=='V' else 7,len(q))   # the same corner with its parts dealt out anew
     for u in range(3): P,y=attack(k,P,c,Ds,r,secs/3); o=np.argsort(y); P=P[np.r_[o[:150],o[:75],o[:75]]]; y=y[np.r_[o[:150],o[:75],o[:75]]]
     y,i=np.unique(y,return_index=True); P=P[i]; return k,P[:50],y[:50]
 if __name__=='__main__':
@@ -13,9 +13,9 @@ if __name__=='__main__':
     if len(A2)>7: q=np.load(A2[7]); q={k:q[k] if q[k].shape[1]==16 else np.zeros((0,16)) if k=='V' else np.insert(q[k],14,0,axis=1) for k in 'VWE'}; H_={k:[q[k][val(k,q[k],c)<1e3]] for k in 'VWE'}
     it=0; order='VWEVWEVEWVEW'; KK=[];AK=[]
     with Pool(4) as pool:
-        for k in 'VWE': H_[k].append(fill(k,r,300,Ds))
+        for k in 'VWE': H_[k].insert(0,fill(k,r,300,Ds))
         while time.time()-t0<secs:
-            it+=1; T=float(os.environ.get('ATT') or (8 if it<8 else 16)); jobs=[(order[(it*4+i)%12],int(r.integers(2**62)),c,np.vstack(H_[order[(it*4+i)%12]][-12:]) if r.random()<.33 else None,T) for i in range(4)]; res=pool.map(job,jobs); msg=[]
+            it+=1; T=float(os.environ.get('ATT') or (8 if it<8 else 16)); jobs=[(k,int(r.integers(2**62)),c,(np.vstack(H_['V'][-12:]) if k=='V' else np.vstack(H_['W'][-12:]+H_['E'][-12:])) if r.random()<.6 else None,T) for k in (order[(it*4+i)%12] for i in range(4))]; res=pool.map(job,jobs); msg=[]
             for k,P,y in res: H_[k].append(P); msg.append('%s %.3f'%(k,y[0]))
             c2=c; mu=None; H1={k:np.vstack(H_[k]) for k in 'VWE'}; now=None
             for rep in range(6):   # cutting planes: with free weights a corner is one condition for every choice of weights, so old cuts stay

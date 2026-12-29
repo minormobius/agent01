@@ -1,6 +1,15 @@
 # The lone pleat as three separate inequalities
 
-28 December 2026. **Status: found by search, box proof under way.** It replaces the plan of [four_stars.md](four_stars.md). It builds on Codex's flow (`screw/credit.md`) and choice of weights (`screw/scales.md`), both audited by Astra with conditions stated there.
+28 December 2026, corrected on the 29th. **Status: the first payments failed; new ones are being fitted.** It replaces the plan of [four_stars.md](four_stars.md). It builds on Codex's flow (`screw/credit.md`) and choice of weights (`screw/scales.md`), both audited by Astra with conditions stated there.
+
+## Correction, 29 December: the first payments are wrong
+
+The least value "+0.1" below was a limit of my search, not of the corners. Round 1 of the box proof (rows-1) got stuck in row E at one shape, with a bound of about −0.4. There the row really is negative: a search from that shape reaches **−0.35** in row E, and **−0.08** in row W at a related one. Nearly shut corners that are otherwise ordinary come as close to the −0.08 as one likes, with almost the same motion. So `pay/rows.json` does not prove anything, and the W, E and V boxes done with it are void.
+
+- **What the search missed.** Corners with one fold *exactly* shut. The two neighbours of the shut ray lie on each other and are pushed to opposite sides, so the motion must lie in the shut plane. The old sampler builds corners from ordinary lifts and tears such a fold open.
+- **The new sampler (`shut` in `pay/three_rows.py`) was wrong twice before it was right.** It first let through corners that wind wrongly within rounding error of the vertical. Then it lacked a condition: the shut ray must move to the same side of itself as the corner does, or no real corner is near. Both showed up as values of −8 and −0.7 for the *ordinary* rule, which cannot be. With both repaired, the ordinary rule stays above +0.14 on shut corners too.
+- **Astra's correction is in.** Speeds below 1e−9 were replaced by 1e−200 while the height stayed, which changed t/g ([audit](https://github.com/minormobius/agent01/blob/claude/astra-audit/audits/astra/four-d/c-c6e2bdf178a8e/README.md)). Astra also passed the reduction itself, conditionally, for 0 < D ≤ 1/4.
+- **The idea may well survive.** A new fit that includes these corners still finds payments with every known corner above about +0.08, and the programme allows about +0.116. That is again only a search. The prover decides.
 
 ## In plain words
 
@@ -14,7 +23,7 @@ We know the average score over the whole sheet has to be zero, and that every or
 
 **The new idea is to fix the payments in advance.** On each edge V–W, V–E and W–E one end pays the other an amount that depends only on that edge: how steep it is, how it is folded and which end is faster. What one end gives the other receives, so the average does not change. If the payments can be chosen so that V, W and E all score above zero in *every* legal position, a lone pleat cannot exist, and each of the three statements is about a single corner.
 
-Such payments seem to exist. The search ended with every V, W and E it could find above **+0.1**.
+Such payments seem to exist. The first search ended with every V, W and E it could find above +0.1. (Wrong, see above.)
 
 ## Precisely
 
@@ -49,11 +58,15 @@ With the box proof for ordinary corners at 1/4 ([OUTWARD.md](../OUTWARD.md)), th
 
 `corner_row.cpp` is `corner_box.cpp` with a rule for each ray. The geometry and the chain are word for word the same. Its rule agrees with the search code to 1e−8 on 5,700 rays and never lies above it (`pay/rows_agree.py`), and on real corners no bound was above the true value. Padding stands in for directed rounding, as before: it would be a numerical proof, not an interval-certified one.
 
-| row | state |
+Round 1 (rows-1, 28 December, first payments, now void). All 40 parts of the three rows passed the geometry and soundness tests.
+
+| row | what round 1 did |
 |---|---|
-| V (five rays) | An earlier version of the payments: 3,040 of 3,044 boxes proved on 4 cores in half an hour, the rest at one spot where the bound still rises to +0.147. The final payments run in rows-1 |
-| W (seven rays) | about 500 core hours by 13,767 random dives, none deeper than 48 cuts. First round: rows-1 |
-| E (seven rays) | about 300 core hours by 16,921 random dives, none deeper than 48 cuts. First round: rows-1 |
+| V (five rays) | 3,043 of 3,044 grid boxes proved in 5.3 core hours, nothing stuck |
+| W (seven rays) | 195,919 of 442,968 grid boxes in 121 core hours, nothing stuck |
+| E (seven rays) | 262,683 of 451,552 grid boxes in 84 core hours. **255 pieces stuck, all at one shape: the failure above** |
+
+Two checksums of the grid list appeared in W and E. The lists hold the same boxes in the same order; one end, 0.19782196286947998, differs in its last binary digit between machines.
 
 ## Files
 
@@ -61,7 +74,7 @@ With the box proof for ordinary corners at 1/4 ([OUTWARD.md](../OUTWARD.md)), th
 - `pay/rows_rule.py`: writes the rule files for the prover, and real corners to test it on.
 - `../corner_row.cpp`: the box prover. `-DRAYS=5` for V.
 - `../corner_row.py`: its driver for the runner.
-- `pay/rows.json`: the payments (177 columns an edge, most of them zero). `../sheets/row_V.rule`, `row_W.rule`, `row_E.rule`: the same for the prover.
+- `pay/rows.json`: the first payments, which fail (177 columns an edge, most of them zero). `../sheets/row_V.rule`, `row_W.rule`, `row_E.rule`: the same for the prover.
 
 ## What it would not give
 

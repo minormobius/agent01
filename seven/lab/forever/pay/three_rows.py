@@ -48,7 +48,15 @@ C0=np.zeros(NC)
 if not ANY: C0[-2]=RHO; C0[-1]=2-RHO
 # ---- samplers. V: ten numbers of credit_star. W and E: seven rays; 0 back, 1 2 3 the known ones, 4 5 6. W: 1 E, 2 V, 3 next V, 4 the other E. E: 1 W, 2 V, 3 the other W, 4 and 0 shared children, 5 6 private
 PW=np.array([1,1-RHO,-1,-1,1-RHO,1,1.]); PE=np.array([1,RHO-1,-(1-2*RHO),RHO-1,1,1-RHO**2,1-RHO**2])
-def seven(X,J=7,full=False):   # J 5: the pleat corner a W E W' b. Column 14 turns the corner, so that any ray can be the one whose motion is chosen freely (1, 2, 3 below are the first three built). X: flap of ray 3 about ray 2, height and turn of the motion, spin and lift of ray 2, lifts of 1 and 3, flaps f4 f0 f5, log lifts, side of ray 6
+def seven(X,J=7,full=False):
+    i=X[:,14]>=SHUT
+    if not i.any(): return seven_(X,J,full)
+    o=shut(X[i],full); a=[np.zeros((len(X),*v.shape[1:]),v.dtype) for v in o]
+    if not i.all():
+        for x,v in zip(a,seven_(X[~i],J,full)): x[~i]=v
+    for x,v in zip(a,o): x[i]=v
+    return tuple(a)
+def seven_(X,J=7,full=False):   # J 5: the pleat corner a W E W' b. Column 14 turns the corner, so that any ray can be the one whose motion is chosen freely (1, 2, 3 below are the first three built). X: flap of ray 3 about ray 2, height and turn of the motion, spin and lift of ray 2, lifts of 1 and 3, flaps f4 f0 f5, log lifts, side of ray 6
     n=len(X); o=np.ones(n); z=0*o; r2=np.stack([z,z,o],1); r1=np.stack([H*o,z,.5*o],1); r3=np.stack([H*np.cos(X[:,0]),H*np.sin(X[:,0]),.5*o],1); st=np.sqrt(np.maximum(0,1-X[:,1]**2)); W=np.stack([st*np.cos(X[:,2]),st*np.sin(X[:,2]),X[:,1]],1); L=np.exp(np.clip(X[:,[4,5,6,10,11,12]],-60,9))*(X[:,[4,5,6,10,11,12]]>-50)
     # turning order 1,2,3: normals r1 x r2 and r2 x r3
     N12=np.cross(r1,r2)/H; N23=np.cross(r2,r3)/H; v2=np.stack([X[:,3],-L[:,0],W[:,2]],1)   # N12 = (0,-1,0): lift L0
@@ -61,8 +69,21 @@ def seven(X,J=7,full=False):   # J 5: the pleat corner a W E W' b. Column 14 tur
     R=np.stack(R,1); V=np.stack(V,1); N=np.cross(R,np.roll(R,-1,1))/H; g=np.linalg.norm(V,axis=2); tol=1e-9*(1+g); h=dot(N,W[:,None]); ok&=(h>=-1e-9).all(1)&(dot(N,V)>=-tol).all(1)&(dot(N,np.roll(V,-1,1))>=-np.roll(tol,-1,1)).all(1)
     q=(np.arange(J)+np.round(X[:,14]).astype(int)[:,None])%J; q=q[:,:,None]; R,V=[np.take_along_axis(v,np.broadcast_to(q,(n,J,3)),1) for v in (R,V)]; g,h=[np.take_along_axis(v,q[:,:,0],1) for v in (g,h)]
     if full: return R,V,W
-    t=dot(R,W[:,None]); ok&=np.abs(np.arctan2(np.maximum(h*H,0),.5-t*np.roll(t,-1,1)).sum(1)-2*PI)<1e-3; return ok&np.isfinite(g).all(1),t,fold(np.roll(R,1,1),R,np.roll(R,-1,1),W[:,None]),g
+    t=dot(R,W[:,None]); ok&=np.abs(np.arctan2(np.maximum(h*H,0),.5-t*np.roll(t,-1,1)).sum(1)-2*PI)<1e-3; t=np.where(g<1e-4,dot(R,V),t); return ok&np.isfinite(g).all(1),t,fold(np.roll(R,1,1),R,np.roll(R,-1,1),W[:,None]),g
+SHUT=100   # column 14 >= 100: a corner of seven whose ray number (column 14 - 100) is folded exactly shut. Its two neighbours a, b lie on each other, and because one goes to either side the motion must lie in the shut plane. The shut ray must move to the same side of itself (in that plane) as the corner does: otherwise no corner with an almost shut fold is near.
+# seven() cannot come near these corners: with ordinary lifts a nearly shut fold is torn open. The box prover found them (rows-1, 29 December 2026).
+def shut(X,full=False):   # X: 0 flap of the third ray, 1 turn of the fifth, 2 turn of the shut plane, 7 the motion's angle in it (0: along b), 3 free slide of a and b, lifts 4 of b, 5 of a, 6 10 11 of the second, third, fifth ray, 13 side of the fourth
+    n=len(X); o=np.ones(n); zz=0*o; z=np.stack([zz,zz,o],1); L=np.exp(np.clip(X[:,[4,5,6,10,11]],-60,16))*(X[:,[4,5,6,10,11]]>-50); az=lambda v:np.stack([np.cos(v),np.sin(v),zz],1); u=az(X[:,2]); nn=np.cross(z,u); co,si=np.cos(X[:,7]),np.sin(X[:,7]); W=co[:,None]*z+si[:,None]*u; m=.5*z+H*u
+    f=lambda w:(co[:,None]*z+X[:,3,None]*u+w[:,None]*nn); vb,va=f(-L[:,0]),f(L[:,1]); tm=dot(m,W); al=tm+co-dot(m,vb); vm=al[:,None]*z+((tm-.5*al)/H)[:,None]*u
+    def nxt(r,a,Va,l,fwd): N=(np.cross(a,r) if fwd else np.cross(r,a))/H; return solve3(np.stack([r,r-a,N],1),np.stack([dot(r,W),dot(r-a,Va),l],1))
+    r2=.5*z+H*az(zz); v2=nxt(r2,z,vb,L[:,2],True); e=np.cross(r2,np.array([.3,-.5,.81])); e/=nrm(e)[:,None]; r3=.5*r2+H*rot(r2,e,X[:,0]); v3=nxt(r3,r2,v2,L[:,3],True); r5=.5*z+H*az(X[:,1]); v5=nxt(r5,z,va,L[:,4],False)
+    c=dot(r3,r5); q=(r3+r5)*(.5/(1+c+1e-12))[:,None]; h2=1-dot(q,q); d=np.cross(nn,m); ok=(h2>1e-9)&(c<1-1e-6)&(dot(W,d)*dot(vm,d)>=0)&(np.abs(dot(W,d))>1e-9); k=np.cross(r3,r5); r4=q+(np.where(X[:,13]<0,-1,1)*np.sqrt(np.maximum(h2,0))/nrm(k))[:,None]*k; v4=solve3(np.stack([r4,r4-r3,r4-r5],1),np.stack([dot(r4,W),dot(r4-r3,v3),dot(r4-r5,v5)],1))
+    R=np.stack([m,z,r2,r3,r4,r5,z],1); V=np.stack([vm,vb,v2,v3,v4,v5,va],1); N=np.cross(R,np.roll(R,-1,1))/H; g=np.linalg.norm(V,axis=2); tol=1e-13*(1+g); h=dot(N,W[:,None]); ok&=(h[:,1:6]>1e-9).all(1)&(dot(N,V)[:,1:6]>=-tol[:,1:6]).all(1)&(dot(N,np.roll(V,-1,1))[:,1:6]>=-tol[:,2:7]).all(1)   # strict: with loose signs near the vertical, corners that wind wrongly slip through (the ordinary rule showed it)
+    th=fold(np.roll(R,1,1),R,np.roll(R,-1,1),W[:,None]); th[:,0]=PI*np.where(dot(W,d)>0,-1,1); t=dot(R,W[:,None]); ok&=(np.abs(t)<1-1e-9).all(1)&(np.abs(th[:,1:])<PI-1e-6).all(1); ok&=np.abs(np.arctan2(np.maximum(h*H,0),.5-t*np.roll(t,-1,1)).sum(1)-2*PI)<1e-4
+    t=np.where(g<1e-4,dot(R,V),t); i=(np.arange(7)-np.round(X[:,14]-SHUT).astype(int)[:,None])%7; j=np.broadcast_to(i[:,:,None],(n,7,3)); R,V=[np.take_along_axis(v,j,1) for v in (R,V)]; t,th,g=[np.take_along_axis(v,i,1) for v in (t,th,g)]
+    return (R,V,W) if full else (ok&np.isfinite(g).all(1),t,th,g)
 def turn(X,J,sh):   # the same corners, written with other starting rays: sh is the new column 14. seven() read backwards
+    if (X[:,14]>=SHUT).any(): Y=X.copy(); i=X[:,14]<SHUT; Y[i]=turn(X[i],J,sh[i]) if i.any() else Y[i]; return Y
     R,V,W=seven(X,J,True); n=len(X); q=((np.arange(J)-sh[:,None])%J)[:,:,None]; R,V=[np.take_along_axis(v,np.broadcast_to(q,(n,J,3)),1) for v in (R,V)]; Y=X.copy(); Y[:,14]=sh; k=1 if J==5 else 2; z=R[:,k]; x=(R[:,k-1]-.5*z)/H; y=np.cross(z,x); f=lambda v:np.stack([dot(v,x[:,None]),dot(v,y[:,None]),dot(v,z[:,None])],-1); R,V=f(R),f(V); W=np.stack([dot(W,x),dot(W,y),dot(W,z)],1); e0=np.array([.3,-.5,.81]); lg=lambda v:np.where(v>1e-26,np.log(np.maximum(v,1e-26)),-60.)
     Y[:,0]=np.arctan2(R[:,k+1,1],R[:,k+1,0]); Y[:,1]=W[:,2]; Y[:,2]=np.arctan2(W[:,1],W[:,0]); Y[:,3]=V[:,k,0]; Y[:,4]=lg(-V[:,k,1]); Y[:,5]=lg(-V[:,k-1,1]); Y[:,6]=lg(dot(np.cross(R[:,k],R[:,k+1])/H,V[:,k+1]))
     for i,a,b in ((0,k+1,k+2),(1,1,0),(2,4,5))[:J-4]:
@@ -72,8 +93,7 @@ def vstar(X):   # the folds at a and b lie between 0 and 90 degrees, and no face
     ok,t,th,g=seven(X,5); th=np.where(ok[:,None],th,0); c,s=np.cos(th),np.sin(th); e=-1e-9; return ok&(s[:,0]>=e)&(s[:,4]>=e)&(c[:,0]>=e)&(c[:,4]>=e)&(c[:,0]*c[:,1]-.5*s[:,0]*s[:,1]>=e)&(c[:,4]*c[:,3]-.5*s[:,4]*s[:,3]>=e),t[:,1:4],th[:,1:4],g[:,1:4]
 def row(kind,X,D,c=None):   # returns ok, constant part, matrix of the coefficients
     if ANY:
-        ok,t,th,g=(vstar if kind=='V' else seven)(X); t=np.where(ok[:,None],t,0); th=np.where(ok[:,None],th,0); g=np.where(ok[:,None],g,1); g=np.where(g<1e-9,1e-200,g); k=K(t,th,g)[0]-1+(np.array([1,1-2*RHO,1]) if kind=='V' else PW if kind=='W' else PE)
-        # a stopped neighbour: t/g is free. Its direction is not in the sample, so the sign and size are left as computed when g > 1e-9 only
+        ok,t,th,g=(vstar if kind=='V' else seven)(X); t=np.where(ok[:,None],t,0); th=np.where(ok[:,None],th,0); g=np.where(ok[:,None],g,1); g=np.maximum(g,1e-200); k=K(t,th,g)[0]-1+(np.array([1,1-2*RHO,1]) if kind=='V' else PW if kind=='W' else PE)
         A3=np.zeros((*t.shape,NC)); lab={'V':((0,0),(1,1),(2,0)),'W':((1,2),(4,2),(2,0),(3,0)),'E':((1,2),(3,2),(2,1))}[kind]
         for j,e in lab: A3[:,j,e*NF:(e+1)*NF]=feats(t[:,j],th[:,j],g[:,j],D)*(SG[kind,e] if MENU else 1)
         G=k+A3@(C0 if c is None else c); w=np.where(G>0,np.minimum(1,g)**D,1.); return ok,(w*k).sum(1),(w[...,None]*A3).sum(1)
@@ -84,8 +104,12 @@ def row(kind,X,D,c=None):   # returns ok, constant part, matrix of the coefficie
     elif kind=='W': c=(z*(k-1+PW)).sum(1); add(1,'WE'); add(4,'WE'); add(2,'VW'); add(3,'VW'); A[:,-2]=-pos(1-b[:,1])-pos(1-b[:,4]); A[:,-1]=0
     else: c=(z*(k-1+PE)).sum(1); add(1,'WE'); add(3,'WE'); add(2,'VE'); A[:,-1]=-pos(1-b[:,1])-pos(1-b[:,3])
     return ok,c,A
-def new(kind,r,n):
-    X=np.column_stack([r.uniform(-PI,PI,n),r.uniform(-1,1,n),r.uniform(-PI,PI,n),r.normal(size=n)*r.choice([.1,1,4],n),r.uniform(-12,3,(n,3)),r.uniform(-PI,PI,(n,3)),r.uniform(-12,3,(n,3)),r.choice([-1.,1],n),r.integers(0,5 if kind=='V' else 7,n)]); return X
+def new(kind,r,n,sh=False):
+    X=np.column_stack([r.uniform(-PI,PI,n),r.uniform(-1,1,n),r.uniform(-PI,PI,n),r.normal(size=n)*r.choice([.1,1,4],n),r.uniform(-12,3,(n,3)),r.uniform(-PI,PI,(n,3)),r.uniform(-12,3,(n,3)),r.choice([-1.,1],n),r.integers(0,5 if kind=='V' else 7,n)])
+    if sh:   # one fold exactly shut, some with the motion close to a ray
+        i=np.arange(n); m=n; X[i,14]+=SHUT; X[i,1]=r.uniform(-PI,PI,m); X[i,3]=r.normal(size=m)*np.exp(r.uniform(-7,7,m)); X[i,7]=np.where(r.random(m)<.4,r.choice([0,PI,PI/3,-2*PI/3],m)+r.choice([-1,1],m)*np.exp(r.uniform(-12,0,m)),r.uniform(-PI,PI,m)); X[i,4:7]+=r.uniform(0,6,(m,1)); X[i,10:12]+=r.uniform(0,6,(m,1))
+    return X
+SHUTS=bool(os.environ.get('SHUTS'))
 LOG={'V':[4,5,6,10],'W':[4,5,6,10,11,12],'E':[4,5,6,10,11,12]}
 def attack(kind,P,c,Ds,r,secs):   # P: walkers with a column for D. Differential steps, single steps and fresh ones
     n=len(P); d=P.shape[1]-1; f=lambda Z:val(kind,Z,c); y=f(P); a=np.arange(n); t0=time.time(); m=8; sc=np.ones(d); sc[LOG[kind]]=5; sc[13:]=0
@@ -102,10 +126,13 @@ def rowsof(kind,Z,c=None):
     k=np.zeros(len(Z)); A=np.zeros((len(Z),NC))
     for D in np.unique(Z[:,-1]): i=Z[:,-1]==D; _,k[i],A[i]=row(kind,Z[i,:-1],D,c)
     return k,A
-def fill(kind,r,n,Ds):
+def fill(kind,r,n,Ds):   # half of the corners of seven have a fold exactly shut
     o=[]
-    while sum(map(len,o))<n: X=new(kind,r,60000); ok=(vstar if kind=='V' else seven)(X)[0]; X=X[ok]; o.append(np.column_stack([X,r.choice(Ds,len(X))]))
-    return np.vstack(o)[:n]
+    for sh,m in ((False,n),) if kind=='V' else ((True,n),) if SHUTS else ((False,n-n//2),(True,n//2)):
+        q=[]
+        while sum(map(len,q))<m: X=new(kind,r,60000,sh); ok=(vstar if kind=='V' else seven)(X)[0]; X=X[ok]; q.append(np.column_stack([X,r.choice(Ds,len(X))]))
+        o.append(np.vstack(q)[:m])
+    return np.vstack(o)
 CAP=float(os.environ.get('CAP','.3'))
 EPS=float(os.environ.get('EPS','.003'))
 def solve(k,A,box):   # largest margin common to all rows, less EPS times the distance of the transfers from Codex's

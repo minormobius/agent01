@@ -2,7 +2,7 @@
 
 27 December 2026. A proposal and a sketch.
 
-**Newest (28 December): [three_rows.md](three_rows.md).** Payments fixed edge by edge turn the lone pleat into three statements about one corner each. A search finds all three true with room to spare, and a box proof is under way.
+**Newest (28 December): [three_rows.md](three_rows.md).** Payments fixed edge by edge turn the lone pleat into three statements about one corner each. The first payments failed at corners with a fold exactly shut (found by the box prover); new ones are being fitted.
 
 **Before that (28 December): [lone.md](lone.md).** Two results by Codex, audited by Astra, show that only a pleat with no other pleat near it is left. In searches each of its corners is paid for by its own three outer neighbours. The worst case known, by Codex, leaves only 0.436. **[quarter.md](quarter.md)**: the bound d < 1/4 seems to survive shut folds, and what would prove it. **[four_stars.md](four_stars.md)**: with Codex's revised score the lone pleat becomes a claim about four stars only, with +0.195 the least value found.
 

@@ -11,7 +11,7 @@ import glob, hashlib, os, random, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 row, margin, rnd, part, parts, minutes, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), float(sys.argv[6]), sys.argv[7]
 data = os.environ.get('SEVEN_DATA', '.'); top = os.path.join(data, out, row); os.makedirs(os.path.join(top, 'r%02d' % rnd), exist_ok=True); rule = os.path.join(HERE, 'sheets/row_%s.rule' % row)
-name = lambda r, k: os.path.join(top, 'r%02d' % r, 'part-%03d-of-%03d.txt' % (k, parts)); exe = os.path.join(data, 'corner_row_%s_%d' % (row, os.getpid()))
+name = lambda r, k, n=parts: os.path.join(top, 'r%02d' % r, 'part-%03d-of-%03d.txt' % (k, n)); exe = os.path.join(data, 'corner_row_%s_%d' % (row, os.getpid()))
 GXX = ['g++', '-O3', '-march=native', '-fno-math-errno', '-fno-trapping-math', '-ffinite-math-only', '-fno-signed-zeros', '-fopenmp', '-w']   # never -ffast-math
 env = dict(os.environ, RULE=rule, OMP_NUM_THREADS='1'); sha = lambda b: hashlib.sha256(b).hexdigest()[:16]; code = lambda f: sha(open(os.path.join(HERE, f), 'rb').read())
 def stop(why):
@@ -30,14 +30,16 @@ def todo(r):   # the list of round r, in the order it is dealt out
             L += [x[2:] if x.startswith('O ') else x for x in t[:-1]]
     elif r == 1: L = subprocess.run([exe, 'grid', '.25', margin, '0'], env=env, capture_output=True, text=True, check=True).stdout.splitlines()
     else:
-        prev, L, missing = None, [], []
-        for k in range(parts):
-            try: t = open(name(r - 1, k)).read().splitlines()
+        prev, L, missing = None, [], []; fs = glob.glob(os.path.join(top, 'r%02d' % (r - 1), 'part-*-of-*.txt')); ns = {int(f[-7:-4]) for f in fs}
+        if len(ns) != 1: stop('round %d: nothing there, or two different numbers of parts' % (r - 1))
+        n = ns.pop()   # the number of parts may change from round to round
+        for k in range(n):
+            try: t = open(name(r - 1, k, n)).read().splitlines()
             except OSError: t = []
             if t and t[-1].startswith('END in '):
                 if len(t) - 1 != int(t[-1].split()[-1]): stop('damaged: ' + name(r - 1, k))
                 L += [x[2:] if x.startswith('O ') else x for x in t[:-1]]
-            else: prev = todo(r - 1) if prev is None else prev; L += prev[k::parts]; missing.append(k)
+            else: prev = todo(r - 1) if prev is None else prev; L += prev[k::n]; missing.append(k)
         if missing: print('round %d: no report from parts %s, their boxes are taken again' % (r - 1, missing))
     L.sort(); random.Random(r).shuffle(L); return L
 
