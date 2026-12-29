@@ -24,6 +24,9 @@ strict upper bound 1/4 for the full packing exponent too.
 [The weighted cut argument](gap_flow.md) gives a path from
 every gap to a sparse exception, with an exponential lower
 bound on displacement along the path.
+At positive exponent the [local rank argument](rank_growth.md)
+forces exponential growth of the number of independent cycles
+in suitable quotient balls centered at the exceptions.
 The 3D problem remains open.
 
 ## Historical output lists

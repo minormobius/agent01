@@ -28,6 +28,8 @@ One can use as E the exceptional labels for finitely many
 comparison tests, at fixed tolerances. They include cuts and
 large discrepancies. The constants and test sizes obtained
 by compactness are not effective.
+The [local rank argument](rank_growth.md) uses these paths
+to concentrate the necessary topology near sparse exceptions.
 [Section 4](#4-control-the-intermediate-displacements) also
 bounds the intermediate displacements from below.
 
