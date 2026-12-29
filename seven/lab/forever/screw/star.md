@@ -25,6 +25,7 @@ It includes the entire [central cube](star_middle.md) where
 all absolute heights are at most 1/2.
 [All stars with a polar ray](star_apex.md) pass at the same threshold,
 with a stronger bound of .02 when two or more rays are polar.
+The [.0010079 bound extends to every absolute height at least .99999999](star_apex.md#moving-off-a-pole).
 
 **What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded

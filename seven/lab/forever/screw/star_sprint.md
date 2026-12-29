@@ -194,8 +194,8 @@ If [all seven absolute heights are at most 1/2](star_middle.md),
 then B > .0010079, including equality at the half-height cut.
 The focused replay regenerates the entire central cube.
 Consequently the largest absolute height of a counterexample
-would be strictly between 1/2 and 1.
-If it does not exceed 3/4, [at least four consecutive absolute heights](star_middle.md#a-restriction-up-to-three-quarters)
+would be strictly between 1/2 and [.99999999](star_apex.md#moving-off-a-pole).
+If it does not exceed 3/4, [at least five consecutive absolute heights](star_middle.md#a-restriction-up-to-three-quarters)
 must be at most 1/4. Exactly one must exceed 1/2 and at
 least one of its neighbours has the opposite sign in height.
 

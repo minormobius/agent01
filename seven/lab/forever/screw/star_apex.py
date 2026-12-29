@@ -165,6 +165,16 @@ def partition(kind):
     return rows, groups
 
 
+def thin_rows(wide):
+    # The enlarged products with the same index certify part of this cover.
+    narrow = list(single(Q // 100000000, Q // 8000))
+    assert len(narrow) == len(set(narrow)) == len(wide) == 1176
+    for big, small in zip(wide, narrow, strict=True):
+        x, y = list(map(int, big.split())), list(map(int, small.split()))
+        assert all(x[j] <= y[j] <= y[j + 1] <= x[j + 1] for j in range(0, 14, 2))
+    return narrow
+
+
 def run_one(exe, kind):
     rows, groups = partition(kind)
     pending = groups.pop(0, [])
@@ -175,10 +185,20 @@ def run_one(exe, kind):
                 exe, {i: (4764940, rows[i]) for i in ids}, CONFIGS[kind][k - 1]
             )
     print(f"Verified {len(rows) - len(pending)} of {len(rows)} products.", flush=True)
-    if pending:
+    if kind == "collar":
+        narrow = thin_rows(rows)
+        if pending:
+            print(
+                "Checking the remaining products at absolute height >= .99999999.",
+                flush=True,
+            )
+            star_chain.run(
+                exe,
+                {i: (4764940, narrow[i]) for i in pending},
+                (22000, 64, 16, 500, 9),
+            )
         print(
-            f"{len(pending)} omitted products are listed under code 0 of the plan.",
-            flush=True,
+            "All 1,176 products verified at absolute height >= .99999999.", flush=True
         )
 
 
@@ -193,7 +213,7 @@ def main():
     group.add_argument(
         "--collar",
         action="store_true",
-        help="check the assigned products with at least one absolute height >= .9999",
+        help="check the full thin collar and the listed wider products",
     )
     group.add_argument(
         "--pair-collar",

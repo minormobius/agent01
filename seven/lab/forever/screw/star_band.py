@@ -14,18 +14,8 @@ from star_grid import PI, S, arc, atan
 
 def classify(word):
     assert word[0] == 2 and word[6] in (-2, -1)
-    assert -1 <= word[1] <= 1 and -1 <= word[2] <= 1 and -2 <= word[5] <= 1
-    assert -1 <= word[3] <= 0 and -1 <= word[4] <= 0
-    outside = [j for j in (1, 2, 5) if word[j] not in (-1, 0)]
-    assert len(outside) <= 1
-    if outside:
-        assert word[6] == -2
-        if outside == [1]:
-            assert word[1] == 1
-        else:
-            assert outside == [5] and word[5] == -2 and word[1] == 0
-    assert any(all(word[j] in (-1, 0) for j in range(i, i + 4)) for i in (1, 2))
-    return f"extra at {outside[0]}" if outside else "none"
+    assert all(j in (-1, 0) for j in word[1:6])
+    return word[6]
 
 
 def inventory():
@@ -79,8 +69,8 @@ def inventory():
         flush=True,
     )
     assert len(paid) + sum(pending.values()) == len(words)
-    assert pending <= Counter({"none": 58, "extra at 1": 16, "extra at 5": 6})
-    assert sum(pending.values()) <= 80 and total <= 2184
+    assert pending <= Counter({-2: 32, -1: 25})
+    assert sum(pending.values()) <= 57 and total <= 1554
     print("Omitted", sorted(pending.items()), flush=True)
     return paid
 

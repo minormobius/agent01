@@ -15,10 +15,10 @@ no restriction on how often the signs change.
 Together with the [polar result](star_apex.md), any counterexample to
 the ordinary bound would satisfy
 
-    1/2 < maxᵢ |tᵢ| < 1.
+    1/2 < maxᵢ |tᵢ| < .99999999.
 
 In particular, after rotation and sign reversal the ray at 0 can be
-taken at a strict angle between 0 and π/3 from U, and all other
+taken at a strict angle between arccos(.99999999) and π/3 from U, and all other
 absolute heights are at most t₀. The possible positions inside
 that range still require proof.
 
@@ -94,7 +94,7 @@ already count toward the full grid proof.
 
 ## A restriction up to three quarters
 
-**Suppose B ≤ .0010079 and every |tᵢ| ≤ 3/4.** At least four
+**Suppose B ≤ .0010079 and every |tᵢ| ≤ 3/4.** At least five
 **consecutive** heights have absolute value at most 1/4.
 **Exactly one** has absolute value above 1/2. At least one
 neighbour of that ray has height strictly opposite in sign.
@@ -102,17 +102,12 @@ neighbour of that ray has height strictly opposite in sign.
 The calculation gives a more precise necessary pattern. After
 the symmetries above,
 
-    1/2 < t₀ ≤ 3/4,    −1/2 ≤ t₆ < 0,
-    |t₃|, |t₄| ≤ 1/4.
+    1/2 < t₀ ≤ 3/4,    −1/2 < t₆ < 0,
+    |t₁|, |t₂|, |t₃|, |t₄|, |t₅| ≤ 1/4.
 
-Write L=[−1/4,1/4]. There are only three alternatives.
-
-* All five heights t₁ through t₅ are in L.
-* t₁>1/4, t₆<−1/4 and t₂ through t₅ are in L.
-* t₅,t₆<−1/4 and t₁ through t₄ are in L, with t₁≥0.
-
-In all three alternatives the absolute heights away from 0 are
-at most 1/2.
+The lower bound on t₆ is strict since adjacent unit rays have
+distance one and t₀ > 1/2. Thus all possible counterexamples in
+this cube reduce to a single product, up to symmetry.
 
 **Initial classification.** Begin with the following larger list
 and eliminate cases by payment proofs.
@@ -144,7 +139,7 @@ Now assign every zero to [0,1/4] and canonicalize again.
 The largest digit remains positive and cannot come from a sign
 flip. In each omitted word the last digit is −2 or −1, so
 t₆ is strictly negative. Inspecting the other digits gives
-the listed alternatives.
+the listed alternatives at each stage.
 
 **Eliminating the last row.** The six remaining words with two
 high rays had t₀,t₁ in [1/2,3/4], t₂,t₆ in [−1/4,0] and
@@ -161,17 +156,17 @@ switch 500. All six pass.
 **From five rows to three.** The six proofs above eliminate the
 last row. Another 28 cases passed on the residual products from
 the tables. This eliminates all 11 exceptions at height 2 and
-reduces the counts at 1 and 5 to 16 and 6. The remaining 80
-representatives cover 2,184 products before symmetry. Further
-checks may shrink the three rows.
+reduces the counts at 1 and 5 to 16 and 6. The [80 then remaining](https://github.com/minormobius/agent01/blob/866425dbcb8d3d76d3cd7e2714fa53536e03dc46/seven/lab/forever/screw/star_middle.md)
+covered 2,184 products before symmetry.
 
-In the remaining second row the interval at 6 is [−1/2,−1/4].
-In the remaining fourth row both 5 and 6 have that interval,
-and 1 has [0,1/4]. Because the intervals at nonzero cuts were
-chosen toward zero, −1/4 itself belongs to the inner interval.
-These are precisely the three alternatives claimed above,
-and each gives four consecutive members of L. The verifier
-checks both the classification and the consecutive run.
+**From three rows to one.** Whole-box checks in layer 5 and
+further table proofs eliminate all 22 remaining exceptions at
+1 and 5 and one word in the first row. Of the 8,260 words at
+most 57 remain, covering 1,554 products before symmetry.
+For 32 the last digit is −2 and for 25 it is −1. Every
+remaining word has all five digits at 1 through 5 in {−1,0}.
+The verifier checks these restrictions on the current plans,
+allowing more words to be proved later.
 
 The verifier checks every unassigned word and rebuilds the
 coordinates of every assigned word. To enumerate only, and

@@ -116,6 +116,8 @@ any counterexample to the ordinary bound has seven nonpolar rays.
 
 ## Moving off a pole
 
+**If any |tᵢ| ≥ .99999999, then B > .0010079.**
+
 Suppose t₀=x≥1−δ, with δ=1/10,000. Each neighbour y satisfies
 
     |y−1/2| ≤ (1−x)/2 + √(3(1−x²)/4)
@@ -131,7 +133,7 @@ products. Repeat the test at B > .0010079 using
     python3 -BS star_apex.py --collar
 
 The [plan](star_collar.plan) uses the same numbering and default
-as the exact-pole test. Code 0 identifies any omitted products.
+as the exact-pole test. Code 0 lists products omitted at this larger radius.
 The first layer uses mode 8 with 350 / 40 / 14, the second mode 9
 with 3,600 / 56 / 15 and the third mode 9 with 45,000 / 80 / 18.
 All use switch 500.
@@ -141,8 +143,9 @@ All use switch 500.
 |---|---:|---:|---:|
 | 1 | 1,125 | 27,412 | 58 |
 | 2 | 39 | 40,578 | 43 |
+| 3 | 2 | 18,034 | 56 |
 
-**1,164 of 1,176** products pass, with **12** remaining.
+**1,166 of 1,176** products pass, with **10** remaining.
 <!-- end collar -->
 
 Every one of the 51 exceptions to the first layer has an interval
@@ -153,6 +156,16 @@ At equality choose an interval toward zero in the first case
 and toward −1 in the second. In the second case such a height
 can occur only at 3 or 4. Negating all heights gives the opposite
 sign version.
+
+For a uniform result take δ=10⁻⁸ and e=1/8,000. The same
+integer inequality (2e−δ)²≥6δ holds. Each of these 1,176
+products is contained in the corresponding one at δ=10⁻⁴.
+The verifier checks the containment on every coordinate. It
+reuses every proof above and runs mode 9 with 22,000 visits,
+64 cells, 16 passes and switch 500 on the smaller versions of
+**all** code-0 products. This completes the cover at δ=10⁻⁸.
+At that radius there are no omissions. Sign reversal and rotation
+put any ray with |tᵢ|≥1−δ in the required position.
 
 ## Two rays near the poles
 
