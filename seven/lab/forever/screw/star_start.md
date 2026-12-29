@@ -12,7 +12,7 @@ added.
 
 One consequence of the direct cover is the [central cube bound](star_middle.md).
 Together with the independent [pole proof](star_apex.md), this
-forces 1/2 < maxᵢ |tᵢ| < .999999 for any counterexample at B ≤ .0010079.
+forces 1/2 < maxᵢ |tᵢ| < .9999 for any counterexample at B ≤ .0010079.
 
 ## Quotient of the initial grid
 
@@ -61,10 +61,10 @@ includes an unused layer 4.
 | 1 | 5,632 | 32,250 | 3,684 | 0 |
 | 2 | 2,671 | 14,744 | 21,019 | 14 |
 | 3 | 1,601 | 13,305 | 109,661 | 70 |
-| 5 | 28 | 73 | 18,587 | 24 |
+| 5 | 51 | 116 | 86,020 | 25 |
 
-The direct proof covers **9,932 of 25,629** representatives and
-**60,372 of 132,665** starting boxes.
+The direct proof covers **9,955 of 25,629** representatives and
+**60,415 of 132,665** starting boxes.
 <!-- end roots -->
 
 [The shared table](star_strip.md) proves further whole representatives
@@ -75,38 +75,38 @@ The two methods can overlap. Deduct their intersection just once.
 <!-- shared -->
 | Proof | Representatives | Starting boxes |
 |---|---:|---:|
-| Individual chain | 9,932 | 60,372 |
+| Individual chain | 9,955 | 60,415 |
 | Shared table, 8 slices | 7,183 | 39,834 |
 | Shared table, 16 slices | 1,840 | 7,770 |
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
 | 16 slices then chain, 350 nodes | 272 | 1,187 |
-| 16 slices then weighted chain, 350 nodes | 357 | 1,561 |
-| 16 slices then 512-cell chain, 3,600 nodes | 73 | 495 |
-| 16 slices then 512-cell chain, 45,000 nodes | 4 | 29 |
+| 16 slices then weighted chain, 350 nodes | 513 | 1,831 |
+| 16 slices then 512-cell chain, 3,600 nodes | 161 | 897 |
+| 16 slices then 512-cell chain, 45,000 nodes | 35 | 231 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
-| Two tables then weighted chain if needed, 350 nodes | 463 | 2,301 |
-| Two tables then 512-cell chain if needed, 3,600 nodes | 70 | 519 |
+| Two tables then weighted chain if needed, 350 nodes | 521 | 2,399 |
+| Two tables then 512-cell chain if needed, 3,600 nodes | 97 | 617 |
 | Two tables then 512-cell chain if needed, 45,000 nodes | 3 | 26 |
 | Weighted sector table | 274 | 1,173 |
 | Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
-| Three tables then weighted chain if needed, 350 nodes | 1,215 | 4,983 |
-| Three tables then 512-cell chain if needed, 3,600 nodes | 214 | 1,176 |
-| Three tables then 512-cell chain if needed, 45,000 nodes | 7 | 42 |
+| Three tables then weighted chain if needed, 350 nodes | 1,302 | 5,139 |
+| Three tables then 512-cell chain if needed, 3,600 nodes | 309 | 1,560 |
+| Three tables then 512-cell chain if needed, 45,000 nodes | 30 | 154 |
 | 16 slices then chain with fold cuts, 350 nodes | 5 | 33 |
 | 16 slices then chain with fold cuts, 3,600 nodes | 21 | 155 |
-| 16 slices then chain with pole cases, 3,600 nodes | 50 | 219 |
+| 16 slices then chain with pole cases, 3,600 nodes | 322 | 1,623 |
 | Two tables then chain with fold cuts if needed, 3,600 nodes | 10 | 70 |
-| Two tables then chain with pole cases if needed, 3,600 nodes | 27 | 137 |
+| Two tables then chain with pole cases if needed, 3,600 nodes | 74 | 311 |
 | Three tables then chain with fold cuts if needed, 350 nodes | 3 | 21 |
 | Three tables then chain with fold cuts if needed, 3,600 nodes | 10 | 66 |
-| Three tables then chain with pole cases if needed, 3,600 nodes | 60 | 290 |
-| Proved by both methods | 1,241 | 10,136 |
-| Union | 24,107 | 127,370 |
+| Three tables then chain with pole cases if needed, 3,600 nodes | 145 | 661 |
+| Proved by both methods | 1,286 | 10,241 |
+| Union | 25,054 | 130,979 |
 
-The union covers **24,107 of 25,629** representatives and
-**127,370 of 132,665** starting boxes.
+The union covers **25,054 of 25,629** representatives and
+**130,979 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -172,12 +172,12 @@ at index 2 and includes the pole itself.
 | 3 | 63 | 2 | 62 | 393,680 | 48 |
 | 4 | 7 | 0 | 7 | 182,848 | 45 |
 | 5 | 7 | 0 | 7 | 119,158 | 28 |
-| 6 | 31 | 31 | 0 | 243,103 | 64 |
-| 7 | 3 | 3 | 0 | 594,585 | 51 |
-| Containment after symmetry | | 44 | 50 | 0 | |
+| 6 | 34 | 34 | 0 | 288,287 | 64 |
+| 7 | 4 | 4 | 0 | 667,232 | 51 |
+| Containment after symmetry | | 47 | 55 | 0 | |
 
-The proof covers **1,687 of 1,733** round-one outputs and
-**14,294 of 14,304** round-two outputs.
+The proof covers **1,694 of 1,733** round-one outputs and
+**14,299 of 14,304** round-two outputs.
 <!-- end early -->
 
 The individual chain and early drivers accept `--layer N` for an individual replay and
@@ -238,13 +238,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 2,925 | 48 | 128,548,332 | 64,274,798 | 1,610 | 40 |
-| 2 | 40 | 24 | 86,949,410 | 43,474,428 | 594 | 10 |
-| 3 | 10 | 10 | 11,204,125 | 5,602,046 | 43 | 0 |
+| 1 | 1,060 | 48 | 128,545,630 | 64,272,692 | 1,306 | 25 |
+| 2 | 25 | 17 | 63,905,150 | 31,952,466 | 243 | 5 |
+| 3 | 5 | 5 | 5,149,291 | 2,574,638 | 20 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **226,701,867** visits
-including at most **113,351,272** numerical discards.
+The conditional route still requires at most **197,600,071** visits
+including at most **98,799,796** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

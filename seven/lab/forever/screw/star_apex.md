@@ -116,7 +116,7 @@ any counterexample to the ordinary bound has seven nonpolar rays.
 
 ## Moving off a pole
 
-**If any |tᵢ| ≥ .999999, then B > .0010079.**
+**If any |tᵢ| ≥ .9999, then B > .0010079.**
 
 Suppose t₀=x≥1−δ, with δ=1/10,000. Each neighbour y satisfies
 
@@ -133,7 +133,7 @@ products. Repeat the test at B > .0010079 using
     python3 -BS star_apex.py --collar
 
 The [plan](star_collar.plan) uses the same numbering and default
-as the exact-pole test. Code 0 lists products omitted at this larger radius.
+as the exact-pole test. All products include their endpoints.
 The first layer uses mode 8 with 350 / 40 / 14, the second mode 9
 with 3,600 / 56 / 15 and the third mode 9 with 45,000 / 80 / 18.
 All use switch 500.
@@ -143,64 +143,19 @@ All use switch 500.
 |---|---:|---:|---:|
 | 1 | 1,125 | 27,412 | 58 |
 | 2 | 39 | 40,578 | 43 |
-| 3 | 4 | 33,351 | 56 |
+| 3 | 12 | 97,683 | 60 |
 
-**1,168 of 1,176** products pass, with **8** remaining.
+**All 1,176 products pass.**
 <!-- end collar -->
 
-Every one of the 51 exceptions to the first layer has an interval
-reaching +1 among t₂,…,t₅ and none reaching −1. This is checked
-directly from the plan. So the first layer proves the bound when
-all other heights are ≤3/4, or when any height is ≤−3/4.
-At equality choose an interval toward zero in the first case
-and toward −1 in the second. In the second case such a height
-can occur only at 3 or 4. Negating all heights gives the opposite
-sign version.
-
-**The eight remaining products.** Suppose that B ≤ .0010079
-and t₀ ≥ .9999. At least six heights must then be strictly
-positive. More precisely, after reversal if necessary,
-
-    t₁, t₆ ∈ [.4875,.5125],    t₂ > 0,    t₃ > −.25,
-    .25 < t₄ ≤ .75,             t₅ > .75.
-
-There is a second high ray two steps away. There are only three
-possibilities for the two other free coordinates.
-
-* If t₃ ≤ .25, then t₂ ≤ .25.
-* If .25 < t₃ ≤ .75, then t₂ > .75 and t₃ ≤ .5.
-* Otherwise t₃ > .75.
-
-To check the strict endpoints, assign a height at any interior
-cut to the interval on its left, including zero in [−.25,0].
-Then choose the representative under reversal. The verifier
-checks the four lower endpoints in each remaining product.
-The first is nonnegative, the second is at least −.25, the
-third is .25 or .5 and the last is .75. When the second is
-−.25 or 0, the first is 0. When the second lies strictly
-between 0 and .75 it is .25 and the first is .75. Thus the
-three alternatives follow. Negating all heights gives the
-corresponding result near −1.
-
-For a uniform result take δ=10⁻⁸ and e=1/8,000. The same
-integer inequality (2e−δ)²≥6δ holds. Each of these 1,176
-products is contained in the corresponding one at δ=10⁻⁴.
-The verifier checks the containment on every coordinate. It
-reuses every proof above and runs mode 9 with 22,000 visits,
-64 cells, 16 passes and switch 500 on the smaller versions of
-**all** code-0 products. This completes the cover at δ=10⁻⁸.
-At that radius there are no omissions. Sign reversal and rotation
-put any ray with |tᵢ|≥1−δ in the required position.
-
-Now take δ=10⁻⁶ and e=1/800, again with (2e−δ)²≥6δ.
-Intersect **all seven** height intervals with [−.99999999,.99999999].
-If a star falls outside this cube, the preceding result already
-applies at one of its rays. Inside the cube the verifier again
-checks containment in the corresponding wide products and uses
-their proofs where available. On the 8 remaining intersections,
-mode 8 with 36,000 visits, 64 cells, 16 passes and switch 500
-succeeds in 24,817 visits altogether at maximum depth 51.
-This proves the full result at .999999, including equality.
+The verifier checks that every one of the 51 products needing
+more than the first layer has a free interval reaching +1 and
+none reaching −1. The last layer now passes on all 12 of its
+products, including the [eight previously open](https://github.com/minormobius/agent01/blob/75aec8a48d18d023887f162a55e3b836cee80c0e/seven/lab/forever/screw/star_apex.md#moving-off-a-pole).
+The intermediate radii used there can be dropped. The combined
+proof handles the entire closed range [.9999,1] at position
+zero. Rotation and simultaneous sign reversal put any ray of
+absolute height at least .9999 in the required position.
 
 ## Two rays near the poles
 

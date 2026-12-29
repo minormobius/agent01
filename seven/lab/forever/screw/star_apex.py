@@ -142,12 +142,11 @@ def partition(kind):
     groups = {}
     for line0 in (HERE / f"star_{kind}.plan").read_text().splitlines():
         k, *ids = map(int, line0.split())
-        assert k in (0, 2, 3) and k not in groups
+        assert k in (2, 3) and k not in groups
         assert ids and ids == sorted(set(ids)) and set(ids) <= left
         left.difference_update(ids)
         groups[k] = ids
     if kind == "apex":
-        assert 0 not in groups
         # Every product needing extra work can meet another polar height.
         assert all(
             any(abs(int(v)) == Q for v in rows[i].split()[4:12])
@@ -161,79 +160,20 @@ def partition(kind):
             for i in ids:
                 values = list(map(int, rows[i].split()[4:12]))
                 assert Q in values and -Q not in values
-        # In the remaining wider products the four free lower endpoints
-        # have a short list of possibilities, up to reversal.
-        for i in groups.get(0, []):
-            a, b, c, d = (int(x) for x in rows[i].split()[4:12:2])
-            assert a >= 0 and b >= -Q // 4
-            assert c in (Q // 4, Q // 2) and d == 3 * Q // 4
-            if b <= 0:
-                assert a == 0
-            elif b != 3 * Q // 4:
-                assert a == 3 * Q // 4 and b == Q // 4
     groups[1] = sorted(left)
     return rows, groups
 
 
-def thin_rows(wide):
-    # The enlarged products with the same index certify part of this cover.
-    narrow = list(single(Q // 100000000, Q // 8000))
-    assert len(narrow) == len(set(narrow)) == len(wide) == 1176
-    for big, small in zip(wide, narrow, strict=True):
-        x, y = list(map(int, big.split())), list(map(int, small.split()))
-        assert all(x[j] <= y[j] <= y[j + 1] <= x[j + 1] for j in range(0, 14, 2))
-    return narrow
-
-
-def intermediate_rows(wide):
-    # A larger height in any coordinate has already been excluded by thin_rows.
-    cap = Q - Q // 100000000
-    rows = []
-    for small in single(Q // 1000000, Q // 800):
-        x = list(map(int, small.split()))
-        cut = [(max(-cap, a), min(cap, b)) for a, b in zip(x[::2], x[1::2], strict=True)]
-        rows.append(line(cut))
-    assert len(rows) == len(set(rows)) == len(wide) == 1176
-    for big, small in zip(wide, rows, strict=True):
-        x, y = list(map(int, big.split())), list(map(int, small.split()))
-        assert all(x[j] <= y[j] <= y[j + 1] <= x[j + 1] for j in range(0, 14, 2))
-    return rows
-
-
 def run_one(exe, kind):
     rows, groups = partition(kind)
-    pending = groups.pop(0, [])
+    assert sum(map(len, groups.values())) == len(rows)
     for k, ids in sorted(groups.items()):
         if ids:
             print(f"Checking {kind} layer {k}.", flush=True)
             star_chain.run(
                 exe, {i: (4764940, rows[i]) for i in ids}, CONFIGS[kind][k - 1]
             )
-    print(f"Verified {len(rows) - len(pending)} of {len(rows)} products.", flush=True)
-    if kind == "collar":
-        narrow = thin_rows(rows)
-        if pending:
-            print(
-                "Checking the remaining products at absolute height >= .99999999.",
-                flush=True,
-            )
-            star_chain.run(
-                exe,
-                {i: (4764940, narrow[i]) for i in pending},
-                (22000, 64, 16, 500, 9),
-            )
-        print(
-            "All 1,176 products verified at absolute height >= .99999999.", flush=True
-        )
-
-        mid = intermediate_rows(rows)
-        if pending:
-            star_chain.run(
-                exe,
-                {i: (4764940, mid[i]) for i in pending},
-                (36000, 64, 16, 500, 8),
-            )
-        print("All 1,176 products verified at absolute height >= .999999.", flush=True)
+    print(f"All {len(rows):,} {kind} products verified.", flush=True)
 
 
 def main():
@@ -247,7 +187,7 @@ def main():
     group.add_argument(
         "--collar",
         action="store_true",
-        help="check the full thin collar and the listed wider products",
+        help="check every star with an absolute height of at least .9999",
     )
     group.add_argument(
         "--pair-collar",
