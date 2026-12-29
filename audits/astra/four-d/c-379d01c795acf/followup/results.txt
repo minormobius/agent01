@@ -1,0 +1,163 @@
+Astra / four-d / c-379d01c795acf / ordinary checkpoints through d68b81af4
+Selected outputs of audit.sh. The signed batches were run separately.
+All counts below refer to this pinned set of plans.
+
+GRID
+middle total / passing / orbits total / passing 16384 11732 650 450
+revision orbit strip overlap union weights open weights
+d9c594e82 9904 15034 1241 23697 125805 1932 6860
+6bfc031ef 9904 15296 1241 23959 126865 1670 5800
+d71a45c1d 9932 15416 1241 24107 127370 1522 5295
+7e999f294 9959 16414 1286 25087 131136 542 1529
+2dad7179f 9970 16462 1286 25146 131328 483 1337
+f5d37bc6d 9970 16510 1286 25194 131535 435 1130
+342c3bff6 9970 16571 1286 25255 131689 374 976
+e978174cd 9970 16620 1286 25304 131794 325 871
+04efb5f20 9970 16889 1286 25573 132493 56 172
+8b41f05cf 9971 16890 1286 25575 132500 54 165
+d330408dd 9972 16892 1287 25577 132505 52 160
+db5c5fd9d 9972 16904 1289 25587 132523 42 142
+845be54d7 9973 16905 1290 25588 132530 41 135
+ac5b76a28 9973 16905 1290 25588 132530 41 135
+222e6e0e0 9973 16916 1293 25596 132546 33 119
+1b32e6e30 9973 16927 1294 25606 132566 23 99
+87babb72a 9973 16930 1295 25608 132572 21 93
+5b67e51a0 9973 16938 1296 25615 132596 14 69
+52327b667 9973 16946 1299 25620 132627 9 38
+d68b81af4 9973 16950 1299 25624 132647 5 18
+sign 1 20212 107848 still open []
+sign 2 12375 67751 still open []
+sign 3 1918 9448 still open []
+sign incident 8842 36998 still open []
+residual list, multiplicity
+15544=7575335*2 15563=7575435*4 15566=7575445*2 15615=7575755*3 20794=7657575*7
+adjacent unassigned pairs by lower digit [(3, 28), (5, 14)]
+fixed 50 [(1, 24), (2, 16), (3, 8), (4, 2)]
+polar words / slots 20 31
+4357 [(15563, 2, '7543575'), (19052, 0, '7643575')]
+
+INDEPENDENT CHECKS
+7e999f294 central / outer missing 11 531
+8b41f05cf missing and later restricted 54
+3/4 rejected above / below, retained / orbits 15056 39452 225428 8260
+closed 64-cell union -843750000000 843750000000
+closed 64-cell union -867187500000 867187500000
+longitude minimum excess in radians [0.001210018950499332490954498746629939138301140020058688518, 0.001210018950499332490954498746629939138301140020122834871]
+scaled credit and charge rounding cases 82620
+1446 binary trees, 161616 single-root progress tests
+region 395 hulls 3111 aliases 114
+r01 1027 hulls by layer [(1, 700), (2, 253), (3, 3), (4, 1), (6, 34), (7, 36)]
+r02 2100 hulls by layer [(1, 1646), (2, 366), (3, 62), (4, 7), (5, 7), (6, 6), (7, 6)]
+r01 via r02 [20265, 20266, 21207]
+also directly grouped in 27 [21379]
+max hull membership 4003
+Archives and original driver match 3111 hulls
+Upper assignments match. 38 distinct labels across the incremental batches.
+35280 boxes, 23288 feasible, 93152 C++ enclosures, 21496 rescaled, 12384 finite rescaled upper
+206452 comparisons, 1100 exactly on the half-height cut.
+
+BAND EXPORTS AND CONDITIONAL WORKER LIMITS
+whole uses full assignments, partial also excludes paid pieces
+plan uses tree counts, log charges possible intervals, path tracks possible queue ranks
+5b67e51a0
+unique assigned products per band on fixed multiple words [(28, 64), (29, 63), (30, 55), (32, 17)]
+independent.in 23 eed280a6298f268cdebbc087f8780d401192cdc3097bd265f4c4439a3d7ee2fa
+byte-identical to --emit
+span-extra.in 11 2d5c30563f0c1b8a9c6b06e27a7208c65b167f72b628519f340303c8c323273d
+part.in 9 4c95a37914bc932bdaba527d50416c531bf7e387e6ddb122f68cd5cb6f82f41b
+all band and partial assignments match the generated boxes
+progress lines 2055
+whole {'parts': 31, 'inputs': 48, 'outputs': 319, 'plan visits': 74627225, 'plan drops': 37313477, 'log visits': 33091299, 'log drops': 16545514, 'path visits': 21165695, 'path drops': 10582712}
+partial {'parts': 31, 'inputs': 47, 'outputs': 319, 'plan visits': 74627224, 'plan drops': 37313476, 'log visits': 32848820, 'log drops': 16424274, 'path visits': 20970496, 'path drops': 10485112}
+removed 7657574
+52327b667
+unique assigned products per band on fixed multiple words [(28, 64), (29, 63), (30, 55), (32, 31)]
+independent.in 10 89d8b4ea54b0cbb5e928d29c96ac370524c2d77f2cf58dab1fb45e4e68e4f514
+byte-identical to --emit
+span-extra.in 25 8c9c1e6c767ba16ddbea2d1fa4421e300fac32d5347bd47f78f2189167ed0da3
+part.in 8 f86284e8b1cd340c917133058acf91e1f406cf8f273eca84b5e38f2b76a24a5d
+all band and partial assignments match the generated boxes
+progress lines 2055
+whole {'parts': 23, 'inputs': 30, 'outputs': 201, 'plan visits': 52167677, 'plan drops': 26083753, 'log visits': 18829125, 'log drops': 9414477, 'path visits': 12396507, 'path drops': 6198168}
+partial {'parts': 21, 'inputs': 28, 'outputs': 201, 'plan visits': 46701761, 'plan drops': 23350794, 'log visits': 18379329, 'log drops': 9189578, 'path visits': 12005535, 'path drops': 6002681}
+removed 7575444 7575754
+d68b81af4
+unique assigned products per band on fixed multiple words [(28, 64), (29, 63), (30, 55), (32, 40)]
+independent.in 5 4daabe809c5b68fc8d2842262beb3a8cadc51eaef020e7f6bfe8e59607f59569
+byte-identical to --emit
+span-extra.in 34 152cdcea0c6b0b130391006cad2babc9615bfc1e3c02ce43de0265e015d3b105
+part.in 4 439be5c9e2b0861e343574fc1b37af5064276e76a891b37bc013a1b7c4545099
+all band and partial assignments match the generated boxes
+progress lines 2055
+whole {'parts': 14, 'inputs': 16, 'outputs': 147, 'plan visits': 31723033, 'plan drops': 15861451, 'log visits': 9022603, 'log drops': 4511236, 'path visits': 6953955, 'path drops': 3476912}
+partial {'parts': 14, 'inputs': 16, 'outputs': 147, 'plan visits': 31723033, 'plan drops': 15861451, 'log visits': 9022603, 'log drops': 4511236, 'path visits': 6953955, 'path drops': 3476912}
+removed
+
+EARLY HULLS / MODE 14
+early input b773f6a03edd33c8c1629e0581eac6e3b4656631536d7666898aa53167328150
+layer count visits deepest
+1 2345 10423 19
+2 619 141022 41
+3 63 147667 45
+4 7 105458 39
+5 7 125704 28
+6 34 284651 46
+7 36 876546 54
+total 3111 1691471 54
+20974 proved 334054 51
+21213 proved 158928 50
+20701 proved 27795 48
+21345 proved 13714 48
+0 proved 34 4
+output sorted by numeric id 96e0e8244f8cbcf8dbe5c9a3279011d963f0ebdd5a76aade31f51ce34b77b8b6
+
+CONTROLS
+62353 feasible boxes among 91125
+1042774 rescaled, 792536 stronger lower, 160521 finite upper.
+2194368 comparisons, 6720 flat, 3456 shut, 1280448 saturated, 2057220 unbounded.
+Modes 0 through 14 kept all 56 controls each.
+Single bits gave 7872 empty, 144 singleton and 176 wider hulls.
+Mixed masks gave 560 empty, 521 singleton and 7111 wider hulls.
+Checked 882 forced-height and near-equality cases.
+
+SIGNED REPLAYS
+Count is the number put through the chain after any table stage.
+The table and containment proofs can cover many words per chain run.
+Batches overlap. Depth and visits refer to the signed checker.
+batch                           count    visits depth
+apex                               30      3983    27
+polars                           1176     60250    38
+pcol                               30     11234    45
+collar                           1176    165673    60
+middle                            650     61382    25
+roof                              235     39152    21
+second                              1     14825    19
+arch                               44     31638    41
+lift                               74     95012    56
+unit                                3       603    19
+strong                              4     16378    30
+half                                4    101985    33
+span                               42    180395    31
+range                             137    550685    55
+surf                               13    203916    48
+frontier                            9     74629    39
+frontier3                           8    107531    45
+frontier4                           4     66488    34
+tail                               40    570321    57
+
+span split into four table residuals and the 38 higher tests
+inside                              4      5806    23
+higher                             38    174589    31
+
+range split by level, plus the common test from 5b67e51a0
+29                                 63    155550    37
+30 before common                   54    118220    29
+999                                20    276915    55
+30 common                           1    134431    39
+range incl. common                138    685116    55
+
+frontier, frontier3, frontier4 correspond to the three exports above in order.
+extras at 52327b667                25    461215    63
+further rows at d68b81af4           5    157942    68
+All requested rows in these batches proved. Five jobs are left in the export.
+No end-to-end --all claim. No old numerical discard validated by these runs.
