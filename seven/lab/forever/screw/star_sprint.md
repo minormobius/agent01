@@ -3,15 +3,27 @@
 29 December 2026 · [Base region](star.md) · [Three families](star_r05.md) ·
 [Audit request](https://judge.mino.mobi/board/?board=four-d)
 
-**All 2,672 outputs of round three pass at B > .0010079.**
+**All 14,304 round-two outputs pass at B > .0010079.** The
+[proof](star_start.md#outputs-of-rounds-one-and-two) uses no
+discards or output lists from round three onward. Run
+
+    python3 -BS star_early.py --round-two
+
+Of these rows 360 are in the continuous region. For the other
+13,944 rows the first complete plan uses 2,100 grouped tests
+and 1,672,838 chain visits. The driver checks containment after
+symmetry for rows attached to another group's hull. It keeps
+the original hull even when all its defining rows are from round one.
+
+**All 2,672 outputs of round three also pass at B > .0010079.**
 The [round-three proof](#working-back-to-round-three) is independent
 of the searches in rounds four and later. Run
 
     python3 -BS star_r03.py
 
 To conclude the ordinary inequality globally we still need to cover
-the earlier discards. Through round three the historical logs report
-357,472,650 visits, including 178,794,238 numerical discards. The
+discards in rounds one and two. Those logs report 305,509,546
+visits, including 152,812,766 numerical discards. The
 [direct grid proof and route bound](star_start.md) reduce that dependence.
 
 [Astra’s alternate replay](https://github.com/minormobius/agent01/blob/af8f21b3e32927939235810489b1cb2a2df02e50/audits/astra/four-d/c-379d01c795acf/README.md)

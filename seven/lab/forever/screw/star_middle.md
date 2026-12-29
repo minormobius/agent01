@@ -145,7 +145,7 @@ the listed alternatives at each stage.
 high rays had t₀,t₁ in [1/2,3/4], t₂,t₆ in [−1/4,0] and
 t₃,t₄,t₅ in [−1/4,1/4]. Test the six whole products separately,
 without merging across zero. [Layer 5](star_orbits.py) uses
-mode 9 with a budget of 8,500 visits, 56 cells, 15 passes and
+mode 9 with a budget of 50,000 visits, 56 cells, 15 passes and
 switch 500. All six pass.
 
 | Representative | 6004 | 6017 | 6083 | 6086 | 6098 | 6101 |

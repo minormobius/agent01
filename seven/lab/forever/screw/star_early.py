@@ -117,8 +117,12 @@ def main():
     p.add_argument(
         "--archive", type=Path, help="compare the snapshots with the original data"
     )
-    p.add_argument("--layer", type=int, help="replay a single layer alone")
-    p.add_argument(
+    choose = p.add_mutually_exclusive_group()
+    choose.add_argument(
+        "--round-two", action="store_true", help="verify the complete second output list"
+    )
+    choose.add_argument("--layer", type=int, help="replay a single layer alone")
+    choose.add_argument(
         "--open-input",
         type=Path,
         help="export omitted individual boxes without replaying proofs",
@@ -138,11 +142,19 @@ def main():
         return
     if args.layer is not None and args.layer not in layers:
         p.error("Unknown layer")
+    if args.round_two:
+        assert all(i >= 20000 for i in remaining)
     covered = set()
     with TemporaryDirectory() as tmp:
         exe = compile_checker(tmp)
         for code, groups in sorted(layers.items()):
-            if args.layer is None or args.layer == code:
+            if args.round_two:
+                groups = {
+                    i: item
+                    for i, item in groups.items()
+                    if any(j < 20000 for j in item[0])
+                }
+            if groups and (args.layer is None or args.layer == code):
                 print("Layer", code, flush=True)
                 run(
                     exe,
@@ -158,7 +170,10 @@ def main():
             check=True,
         )
         covered.update(region)
-        assert covered == set(boxes) - remaining
+        if args.round_two:
+            assert set(range(DATA[2][1])) <= covered
+        else:
+            assert covered == set(boxes) - remaining
     report(covered)
 
 

@@ -3,17 +3,15 @@
 import argparse
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
 import star_early
 import star_history
 import star_orbits
-import star_r03
 import star_strip
 from star import HERE
-from star_history import parse_row
 
 
 def minimum_work(h, leaves):
@@ -73,24 +71,6 @@ def grid_subset(jobs):
     return current
 
 
-def reassign(original, jobs):
-    # One covering widened input per reachable round-two row suffices.
-    groups = defaultdict(list)
-    for row in jobs:
-        tag, _, v = parse_row(row)
-        groups[tag].append((v, row))
-    out = set()
-    for s in original:
-        tag, _, x = parse_row(s)
-        row = next(
-            row
-            for v, row in groups[tag]
-            if all(v[i] <= x[i] <= x[i + 1] <= v[i + 1] for i in range(0, 14, 2))
-        )
-        out.add(row)
-    return out
-
-
 class Route:
     def __init__(self, archive):
         boxes, region = star_early.load(archive)
@@ -98,10 +78,10 @@ class Route:
         self.open = {
             1: {i - 20000 for i in remaining if i >= 20000},
             2: {i for i in remaining if i < 20000},
-            3: star_r03.partition(archive)[3],
+            3: set(),
             4: set(),
         }
-        assert not self.open[3], "Round three must have a full integer proof"
+        assert not self.open[2], "Round two must have a full integer proof"
         self.total_v = self.total_d = 0
 
     def begin(self, n, jobs):
@@ -109,8 +89,8 @@ class Route:
         assert len(set(jobs)) == len(jobs)
         if n == 1:
             self.active = grid_subset(jobs)
-        if n == 3:
-            self.active = reassign(self.active, jobs)
+        if n > 2:
+            assert not self.active
         assert self.active <= set(jobs)
         self.parts = self.visits = self.drops = 0
         self.used = {}
@@ -167,7 +147,6 @@ def main():
             "star_orbits.py",
             "star_strip.py",
             "star_early.py",
-            "star_r03.py",
         ]:
             cmd = [sys.executable, "-BS", str(HERE / script)]
             subprocess.run(cmd, check=True)

@@ -1,7 +1,7 @@
 # A fresh cover of the ordinary star
 
 29 December 2026 · [Exact rule](star.md#1-exact-rule-and-domain) ·
-[General checker](star_chain.md) · [Round-three proof](star_sprint.md)
+[General checker](star_chain.md) · [Progress and audit](star_sprint.md)
 
 There are two ways in. Start at the original grid and verify entire
 cells. Alternatively, work back through the successive lists left
@@ -61,10 +61,10 @@ includes an unused layer 4.
 | 1 | 5,632 | 32,250 | 3,684 | 0 |
 | 2 | 2,671 | 14,744 | 21,019 | 14 |
 | 3 | 1,601 | 13,305 | 109,661 | 70 |
-| 5 | 51 | 116 | 86,020 | 25 |
+| 5 | 55 | 128 | 104,787 | 30 |
 
-The direct proof covers **9,955 of 25,629** representatives and
-**60,415 of 132,665** starting boxes.
+The direct proof covers **9,959 of 25,629** representatives and
+**60,427 of 132,665** starting boxes.
 <!-- end roots -->
 
 [The shared table](star_strip.md) proves further whole representatives
@@ -75,7 +75,7 @@ The two methods can overlap. Deduct their intersection just once.
 <!-- shared -->
 | Proof | Representatives | Starting boxes |
 |---|---:|---:|
-| Individual chain | 9,955 | 60,415 |
+| Individual chain | 9,959 | 60,427 |
 | Shared table, 8 slices | 7,183 | 39,834 |
 | Shared table, 16 slices | 1,840 | 7,770 |
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
@@ -96,17 +96,17 @@ The two methods can overlap. Deduct their intersection just once.
 | Three tables then 512-cell chain if needed, 45,000 nodes | 30 | 154 |
 | 16 slices then chain with fold cuts, 350 nodes | 5 | 33 |
 | 16 slices then chain with fold cuts, 3,600 nodes | 21 | 155 |
-| 16 slices then chain with pole cases, 3,600 nodes | 322 | 1,623 |
+| 16 slices then chain with pole cases, 3,600 nodes | 351 | 1,768 |
 | Two tables then chain with fold cuts if needed, 3,600 nodes | 10 | 70 |
 | Two tables then chain with pole cases if needed, 3,600 nodes | 74 | 311 |
 | Three tables then chain with fold cuts if needed, 350 nodes | 3 | 21 |
 | Three tables then chain with fold cuts if needed, 3,600 nodes | 10 | 66 |
 | Three tables then chain with pole cases if needed, 3,600 nodes | 145 | 661 |
 | Proved by both methods | 1,286 | 10,241 |
-| Union | 25,054 | 130,979 |
+| Union | 25,087 | 131,136 |
 
-The union covers **25,054 of 25,629** representatives and
-**130,979 of 132,665** starting boxes.
+The union covers **25,087 of 25,629** representatives and
+**131,136 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -124,6 +124,33 @@ To compare every byte as well, add `--archive PATH` using the
 [archive layout](star.md#5-how-far-back-does-the-check-go).
 
     python3 -BS star_early.py
+
+**All 14,304 reported outputs of round two pass.** For a focused
+replay, check just the groups that contain a round-two output,
+including any added by symmetry, and the continuous region.
+
+    python3 -BS star_early.py --round-two
+
+The first complete plan gives this breakdown. It uses the same
+closed products on the focused run as on the combined run.
+
+| Layer | Groups needed | Round-two rows | Chain visits | Maximum depth |
+|---|---:|---:|---:|---:|
+| Continuous region | | 360 | | |
+| 1 | 1,646 | 7,794 | 10,760 | 16 |
+| 2 | 366 | 6,014 | 141,291 | 42 |
+| 3 | 62 | 62 | 391,727 | 48 |
+| 4 | 7 | 9 | 182,848 | 45 |
+| 5 | 7 | 7 | 119,158 | 28 |
+| 6 | 6 | 15 | 118,301 | 64 |
+| 7 | 6 | 43 | 708,753 | 51 |
+| Total | 2,100 | 14,304 | 1,672,838 | 64 |
+
+The last five rows follow from two round-one products. Index
+20701 contains round-two rows 11540, 11541, 11543 and 11544.
+Index 21345 contains row 13467. No symmetry is needed on these
+five. Mode 9 proves the two products in 27,897 and 13,624 visits
+respectively, both reaching depth 48.
 
 One proof can cover many thin rectangles together. Group promising
 rows using the widening heuristic in [the queue checker](star_history.py).
@@ -173,11 +200,11 @@ at index 2 and includes the pole itself.
 | 4 | 7 | 0 | 7 | 182,848 | 45 |
 | 5 | 7 | 0 | 7 | 119,158 | 28 |
 | 6 | 34 | 34 | 0 | 288,287 | 64 |
-| 7 | 4 | 4 | 0 | 667,232 | 51 |
-| Containment after symmetry | | 47 | 55 | 0 | |
+| 7 | 7 | 7 | 0 | 714,092 | 51 |
+| Containment after symmetry | | 48 | 60 | 0 | |
 
-The proof covers **1,694 of 1,733** round-one outputs and
-**14,299 of 14,304** round-two outputs.
+The proof covers **1,698 of 1,733** round-one outputs and
+**14,304 of 14,304** round-two outputs.
 <!-- end early -->
 
 The individual chain and early drivers accept `--layer N` for an individual replay and
@@ -199,8 +226,8 @@ By default this checks the archive and reads the plans. Add
 `--replay` to recompute their proofs too. Neither command checks
 the machine arithmetic of the old runs. The history check still
 compares the later archives for consistency. No numerical discard
-after round three enters the implication, and the integer replay
-can omit the separate round-four proofs.
+after round two enters the implication. The integer replay
+requires only the grid drivers and the early proof.
 
 **Choose one box even on grid boundaries.** Orient the true star
 with t₀ nonnegative and maximal in magnitude, and t₁≥t₆. Assign
@@ -215,11 +242,11 @@ route. The direct count above still credits whole closed boxes.
 
 **Follow the owners.** The queue check identifies the unique
 input of every reported output in a part. A reachable input
-passes on only outputs still outside the integer proof. Before
-round three take one widened input containing each such output,
-including its binary64 endpoints. Rows with a common covering
-input can travel together. A reached output is a candidate for
-the witness, without asserting that it is feasible.
+passes on only outputs still outside the integer proof. Each
+remaining first-round output has a matching second-round input.
+The checker requires complete second-round coverage and an empty
+set of active inputs thereafter. A reached output is a candidate
+for the witness, without asserting that it is feasible.
 
 **Bound the visits.** A part with no reachable input costs zero.
 In a mixed part, deduct a lower bound on the work belonging to
@@ -238,13 +265,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 1,060 | 48 | 128,545,630 | 64,272,692 | 1,306 | 25 |
-| 2 | 25 | 17 | 63,905,150 | 31,952,466 | 243 | 5 |
-| 3 | 5 | 5 | 5,149,291 | 2,574,638 | 20 | 0 |
+| 1 | 984 | 48 | 128,545,554 | 64,272,616 | 1,306 | 23 |
+| 2 | 23 | 16 | 61,552,565 | 30,776,201 | 186 | 0 |
+| 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **197,600,071** visits
-including at most **98,799,796** numerical discards.
+The conditional route still requires at most **190,098,119** visits
+including at most **95,048,817** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

@@ -19,6 +19,8 @@ any input from the previous search. It dispenses with all later rounds.
 interval tests. Together the proofs cover all of round five's output.
 [The general checker and a final symmetry](star_sprint.md) now cover all
 1,882 reported round-four boxes and all 2,672 round-three boxes.
+[The grouped proof](star_start.md#outputs-of-rounds-one-and-two)
+also covers all 14,304 round-two boxes.
 The [direct cover](star_start.md) also handles a subset of the
 original grid independently of the numerical exclusions.
 It includes the entire [central cube](star_middle.md) where
@@ -29,7 +31,7 @@ The [.0010079 bound extends to every absolute height at least .9999](star_apex.m
 
 **What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded
-inside rounds 1–3. Those runs used floating-point bounds with padding.
+inside rounds 1 and 2. Those runs used floating-point bounds with padding.
 Section 5 checks their inputs and handoffs. It does not certify those
 discard decisions. The proposition alone cannot yet be used to eliminate
 the lone pleat by [the tail argument](tail.md). The special E and W
