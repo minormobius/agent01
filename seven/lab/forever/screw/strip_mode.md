@@ -5,6 +5,11 @@
 [The outward argument](outward.md) · [Gap laws](scales.md) ·
 [The shape symmetry](one_line.md) · [Integer replay](rim_stop.cpp)
 
+**Follow-up.** [The 15-edge cycle fails at three parents](cycle.md).
+The local test excludes the required two-ring motion for all λ,
+including simultaneous zero projections. Its application uses
+§§1–2 below and does not require the fixed-point argument.
+
 ## Scope
 
 Take the selected binary law at D = 0, conditional on the presence
@@ -30,8 +35,9 @@ of spine indices. Almost surely the following conclusions hold.
 The third statement is a necessary linear test. Its field can be
 a convex combination or limit of rescaled motions. We do not
 identify it with the initial comparison or assert that it
-integrates to a flex. The test leaves the existence of such a
-mode, the positive-exponent case and the line-free case open.
+integrates to a flex. The reduction alone leaves the existence of such a mode open.
+The follow-up addresses the mode. The positive-exponent moving
+tail and the line-free case remain open.
 
 ## 1. A whole first rim cannot be active with the next rim quiet
 
