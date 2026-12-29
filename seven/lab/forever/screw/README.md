@@ -10,6 +10,7 @@ gives three rings at rise 1/5. Each spine vertex has a full disk of the
 stated radius. The boundary on either side is unfinished. The full-plane
 question remains open.
 
+[Seven proof sprint · results, audit batches and remaining question](sprint_result.md) ·
 [The complete ordinary seven-star bound and audit instructions](star_frontier.md) ·
 [Why the full packing exponent equals the gap exponent, below 1/4](diffuse.md) ·
 [Paths from every gap to sparse exceptions](gap_flow.md) ·
