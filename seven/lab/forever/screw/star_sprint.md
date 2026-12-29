@@ -3,6 +3,19 @@
 29 December 2026 · [Base region](star.md) · [Three families](star_r05.md) ·
 [Audit request](https://judge.mino.mobi/board/?board=four-d)
 
+**All 2,672 outputs of round three pass at B > .0010079.**
+The [round-three proof](#working-back-to-round-three) is independent
+of the searches in rounds four and later. Run
+
+    python3 -BS star_r03.py
+
+To conclude the ordinary inequality globally we still need to cover
+the earlier discards. Through round three the historical logs report
+357,472,650 visits, including 178,794,238 numerical discards. The
+[direct grid proof and route bound](star_start.md) reduce that dependence.
+
+## Round four
+
 **All 829 outside the first region now pass.** The interval proof
 covers every one of the 1,882 reported round-four boxes, including
 closed boundaries. The whole replay from this directory is
@@ -14,8 +27,6 @@ rounds still contain 435,754,220 reported visits with numerical
 discard decisions. The [queue check](star_pad.md#checking-the-actual-queues)
 separates these into 217,816,427 splits, 2,375 parked nodes and
 217,935,418 discards. The conditional audit below addresses those.
-
-## Round four
 
 The round-four export contains 1,882 boxes. Of these, 1,053 lie in the
 continuous region of [§1](star.md#1-exact-rule-and-domain). Of the other
@@ -86,9 +97,10 @@ not save table images. Their arithmetic remains conditional.
 
 ## Working back to round three
 
-The new [round-three replay](star_r03.py) covers **2,670 of 2,672**
+The new [round-three replay](star_r03.py) covers **2,672 of 2,672**
 reported outputs at B > .0010079. It uses only the continuous region
-and the general chain. The [plan](star_r03.plan) lists a layer number
+and the general chain, with a final symmetry check. The
+[plan](star_r03.plan) lists a layer number
 followed by zero-based indices in the entire 48-part round-three
 export. The plan chooses budgets. Proofs are recomputed at every run.
 The driver checks membership in the region and disjointness of the
@@ -98,7 +110,7 @@ layers before proceeding.
     python3 -BS star_r03.py --layer 1
     python3 -BS star_r03.py --open-input outside.txt
 
-The first command verifies the complete claimed subset. The second
+The first command requires complete coverage. The second
 checks just one layer. The third writes all boxes outside the claimed
 subset for a new sweep, without replaying proofs. Add `--archive PATH`
 to compare the input with the pinned seven-data export used above.
@@ -114,11 +126,14 @@ to compare the input with the pinned seven-data export used above.
 | Layer 8, 85,000 nodes, fold propagation | 46 | 700,110 | 52 | 8 |
 | Layer 9, 240,000 nodes, fold propagation | 5 | 409,298 | 58 | 3 |
 | Layer 10, 1,100,000 nodes, fold propagation | 1 | 508,178 | 65 | 2 |
+| Layer 11, 240,000 nodes, lower half of 344 | 1 | 189,881 | 55 | 1 |
+| Containment after reversal | 1 | 0 | | 0 |
 
 All layers from 3 onward in this table use 56 cells, 15 passes and switch 500.
-The plan includes only successful rows of an ongoing sweep.
-Each layer may grow. The numbers are budget identifiers and
-do not require completing the intervening layers.
+The total for the chain proofs is **3,334,996 visits**. The layer
+numbers are budget identifiers. The calculation covers 1,956
+chain inputs and 715 boxes in the continuous region. One further
+box follows by symmetry.
 [The new tests](star_chain.md#7-longitude-cuts-and-recovering-heights-from-folds)
 propagate the angular constraints back to the heights on each
 face. In particular a small longitude can now be split directly.
@@ -129,13 +144,20 @@ preserved 56 examples with known motions in `star_edges.py`.
 The chain now caches the interval arctangent at the precise pair
 of integer arguments (u, u+1), with one cache per thread. Its
 first sweep gave identical outcomes, visit counts and depths with
-and without this cache on all 1,957 inputs. Cases still open in
-round three do not affect the completed result on round four.
+and without this cache on all 1,957 inputs.
 
-[The angular calculation](star_balance.md) shows that round-three
-boxes 344 and 641 are identical up to reversal. Box 821 is one
-half of that region. It also proves a linear polar error estimate
-for a weighted combination of the folds.
+**Closing the last three.** [The relabelling](star_balance.md#1-three-boxes-reduce-to-one)
+takes the integer enclosure of 821 onto the upper half of 344
+where t₁ ∈ [7/16,1/2]. Layer 10 proves 821. Layer 11 proves
+only the closed lower half of 344 where t₁ ∈ [3/8,7/16].
+Together they cover all of 344. Reversal takes 641 onto that
+same full box. The driver checks the equalities in all seven
+coordinates and requires a separate proof of 821 before crediting
+the lower-half test toward coverage of 344. Running just layer 11
+does not prove all of 344.
+
+The [polar estimate](star_balance.md#2-a-uniform-estimate-on-a-single-face)
+for a weighted combination of folds is independent of this replay.
 
 ## From the initial grid
 

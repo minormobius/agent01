@@ -19,10 +19,11 @@ and allows the limiting costs at arbitrarily small positive speeds.
 | 45 | Control two speeds together near a right angle | 1,808 |
 
 Thus the ordinary rule no longer depends on the exclusions inside
-round 6 or any later search. **Rounds 1–5 still need justification.**
+round 6 or any later search. The subsequent [round-three proof](star_sprint.md)
+also removes the numerical dependence on rounds four and five.
 The [history check](star.md#5-how-far-back-does-the-check-go)
 reconstructs the jobs and checks the reports. It does not certify the
-padded floating-point exclusions inside those five rounds.
+padded floating-point exclusions in rounds one through three.
 
 ## 1. Common setup
 

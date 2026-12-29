@@ -17,13 +17,14 @@ any input from the previous search. It dispenses with all later rounds.
 
 **Follow-up.** [The remaining 196 boxes](star_r05.md) now pass separate
 interval tests. Together the proofs cover all of round five's output.
-[Round four and the general checker](star_sprint.md) now cover all
-1,882 reported round-four boxes. The remaining numerical exclusions
-are those inside rounds 1–4.
+[The general checker and a final symmetry](star_sprint.md) now cover all
+1,882 reported round-four boxes and all 2,672 round-three boxes.
+The [direct cover](star_start.md) also handles a subset of the
+original grid independently of the numerical exclusions.
 
 **What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded
-inside rounds 1–4. Those runs used floating-point bounds with padding.
+inside rounds 1–3. Those runs used floating-point bounds with padding.
 Section 5 checks their inputs and handoffs. It does not certify those
 discard decisions. The proposition alone cannot yet be used to eliminate
 the lone pleat by [the tail argument](tail.md). The special E and W
@@ -341,8 +342,8 @@ interval test on the [later eight parts](https://github.com/minormobius/agent01/
 The combined run gives 10,952 inputs, 45,082 leaves and 7,559,289 speed
 nodes, with identical counts under the undefined-behavior sanitizer.
 
-The outstanding issue is inside the workers. The first four rounds
-reported **435,754,220 visits**, including **217,935,418 discards**
+The outstanding issue is inside the workers. The first three rounds
+reported **357,472,650 visits**, including **178,794,238 discards**
 by [the queue check](star_pad.md#checking-the-actual-queues). Their
 [bound](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/corner_box.cpp)
 uses padded floating-point geometry, speed tables and a constrained

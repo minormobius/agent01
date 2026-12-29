@@ -11,7 +11,6 @@ import star_early
 import star_history
 import star_orbits
 import star_r03
-import star_r04
 import star_strip
 from star import HERE
 from star_history import parse_row
@@ -102,7 +101,7 @@ class Route:
             3: star_r03.partition(archive)[3],
             4: set(),
         }
-        star_r04.partition(archive)
+        assert not self.open[3], "Round three must have a full integer proof"
         self.total_v = self.total_d = 0
 
     def begin(self, n, jobs):
@@ -169,11 +168,8 @@ def main():
             "star_strip.py",
             "star_early.py",
             "star_r03.py",
-            "star_chain.py",
         ]:
             cmd = [sys.executable, "-BS", str(HERE / script)]
-            if script == "star_chain.py":
-                cmd.append("--all")
             subprocess.run(cmd, check=True)
     else:
         print("Using the plans only. No integer replay requested.")
