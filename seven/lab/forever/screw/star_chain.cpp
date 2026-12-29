@@ -185,7 +185,19 @@ I phiPt(L y, L x) {
   if (y > x)
     return pi2 - phiPt(x, y);
   L u = W(y) * Q / x;
-  return atan1({u, u + 1});
+  // atan1 is pure. Cache the exact integer argument per thread.
+  struct Entry {
+    L key;
+    I angle;
+  };
+  static_assert(sizeof(unsigned long long) * CHAR_BIT == 64);
+  static thread_local Entry memo[8192] = {};
+  auto &entry =
+      memo[(static_cast<unsigned long long>(u) * 11400714819323198485ULL) >>
+           51];
+  if (entry.key != u + 1)
+    entry = {u + 1, atan1({u, u + 1})};
+  return entry.angle;
 }
 I phiBox(I y, I x) {
   if (y.lo == 0 && x.lo <= 0 && x.hi >= 0)

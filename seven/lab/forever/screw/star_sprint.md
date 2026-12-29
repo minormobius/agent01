@@ -76,3 +76,33 @@ alone do not verify the assumptions on the worker builds. The
 and selected constants. They do not prove by themselves that every
 filter meets that budget. Please keep this separate from the integer
 replays above.
+
+## Working back to round three
+
+The new [round-three replay](star_r03.py) covers **2,190 of 2,672**
+reported outputs at B > .0010079. It uses only the continuous region
+and the general chain. The [plan](star_r03.plan) lists a layer number
+followed by zero-based indices in the entire 48-part round-three
+export. The plan chooses budgets. Proofs are recomputed at every run.
+The driver checks membership in the region and disjointness of the
+layers before proceeding.
+
+    python3 -BS star_r03.py
+    python3 -BS star_r03.py --layer 1
+    python3 -BS star_r03.py --open-input outside.txt
+
+The first command verifies the complete claimed subset. The second
+checks just one layer. The third writes all boxes outside the claimed
+subset for a new sweep, without replaying proofs. Add `--archive PATH`
+to compare the input with the pinned seven-data export used above.
+
+| Test | Boxes | Successful chain visits | Max depth | Left |
+|---|---:|---:|---:|---:|
+| Continuous region | 715 | | | 1,957 |
+| Layer 1, 120 nodes, 40 cells, 14 passes, switch 500 | 1,475 | 16,055 | 24 | 482 |
+
+The chain now caches the interval arctangent at the precise pair
+of integer arguments (u, u+1), with one cache per thread. Its
+first sweep gave identical outcomes, visit counts and depths with
+and without this cache on all 1,957 inputs. Cases still open in
+round three do not affect the completed result on round four.
