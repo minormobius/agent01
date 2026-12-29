@@ -1,0 +1,41 @@
+$ python seven/lab/corner_row.py N 0.001 2 44 48 315 rows1
+row N round 2: 3368 boxes in the list (4a33f3b7874465df), 70 here; code 7f1e98c7212b5fcd rule 651d756bedd209ac
+GEOMETRY OK
+SOUND 132 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 60 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.026 0.069 0.129 0.232
+  slice 20, 9 of 70, finished 5, visits 4122, open 0, 124s
+  slice 20, 24 of 70, finished 15, visits 5111, open 0, 263s
+  slice 20, 36 of 70, finished 23, visits 8228, open 0, 406s
+  slice 20, 53 of 70, finished 37, visits 12072, open 0, 535s
+  slice 20, 65 of 70, finished 45, visits 12889, open 0, 661s
+  slice 40, 2 of 22, finished 48, visits 13163, open 0, 785s
+  slice 40, 6 of 22, finished 49, visits 19654, open 0, 914s
+  slice 40, 11 of 22, finished 51, visits 19751, open 0, 1056s
+  slice 40, 15 of 22, finished 52, visits 20567, open 0, 1207s
+  slice 40, 18 of 22, finished 52, visits 21107, open 0, 1329s
+  slice 80, 1 of 15, finished 55, visits 21225, open 0, 1515s
+  slice 80, 5 of 15, finished 57, visits 22357, open 0, 1687s
+  slice 80, 7 of 15, finished 57, visits 22440, open 0, 1850s
+  slice 80, 9 of 15, finished 57, visits 22529, open 0, 2012s
+  slice 80, 11 of 15, finished 57, visits 23276, open 0, 2173s
+  slice 80, 13 of 15, finished 57, visits 23438, open 0, 2340s
+  slice 80, 15 of 15, finished 57, visits 23491, open 0, 2503s
+  slice 160, 2 of 13, finished 58, visits 25463, open 0, 2744s
+  slice 160, 3 of 13, finished 59, visits 25998, open 0, 2865s
+  slice 160, 4 of 13, finished 59, visits 26106, open 0, 3025s
+  slice 160, 5 of 13, finished 59, visits 26195, open 0, 3185s
+  slice 160, 6 of 13, finished 59, visits 26237, open 0, 3354s
+  slice 160, 7 of 13, finished 60, visits 26373, open 0, 3485s
+  slice 160, 8 of 13, finished 60, visits 26455, open 0, 3652s
+  slice 160, 9 of 13, finished 61, visits 27425, open 0, 3791s
+  slice 160, 10 of 13, finished 61, visits 27716, open 0, 3951s
+  slice 160, 11 of 13, finished 61, visits 27848, open 0, 4113s
+  slice 160, 12 of 13, finished 62, visits 27903, open 0, 4243s
+  slice 160, 13 of 13, finished 63, visits 28002, open 0, 4395s
+  slice 320, 1 of 7, finished 64, visits 29355, open 0, 4693s
+  slice 320, 2 of 7, finished 65, visits 29454, open 0, 4855s
+  slice 320, 4 of 7, finished 67, visits 29545, open 0, 5016s
+  slice 320, 5 of 7, finished 67, visits 29693, open 0, 5336s
+  slice 320, 7 of 7, finished 68, visits 30120, open 0, 5740s
+  slice 640, 2 of 2, finished 69, visits 30495, open 0, 6470s
+  slice 1280, 1 of 1, finished 70, visits 31252, open 0, 7280s
+WORK in 70 finished 70 left 0 open 0 visits 31252 deepest 109, 7280s

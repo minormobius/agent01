@@ -1,0 +1,45 @@
+$ python seven/lab/corner_row.py N 0.001 2 30 48 315 rows1
+row N round 2: 3368 boxes in the list (4a33f3b7874465df), 70 here; code 7f1e98c7212b5fcd rule 651d756bedd209ac
+GEOMETRY OK
+SOUND 132 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 75 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.024 0.090 0.159 0.273
+  slice 20, 13 of 70, finished 9, visits 2839, open 0, 128s
+  slice 20, 27 of 70, finished 19, visits 5142, open 0, 251s
+  slice 20, 34 of 70, finished 21, visits 7175, open 0, 372s
+  slice 20, 41 of 70, finished 22, visits 7285, open 0, 511s
+  slice 20, 49 of 70, finished 25, visits 9297, open 0, 632s
+  slice 20, 66 of 70, finished 37, visits 11141, open 0, 770s
+  slice 40, 4 of 30, finished 41, visits 14779, open 0, 923s
+  slice 40, 8 of 30, finished 42, visits 17552, open 0, 1057s
+  slice 40, 11 of 30, finished 42, visits 19820, open 0, 1186s
+  slice 40, 16 of 30, finished 45, visits 19887, open 0, 1310s
+  slice 40, 21 of 30, finished 47, visits 21848, open 0, 1470s
+  slice 40, 26 of 30, finished 51, visits 22758, open 0, 1603s
+  slice 80, 1 of 16, finished 54, visits 24947, open 0, 1758s
+  slice 80, 4 of 16, finished 55, visits 28981, open 0, 1955s
+  slice 80, 7 of 16, finished 56, visits 29115, open 0, 2156s
+  slice 80, 9 of 16, finished 57, visits 30766, open 0, 2286s
+  slice 80, 12 of 16, finished 60, visits 30847, open 0, 2456s
+  slice 80, 14 of 16, finished 60, visits 31705, open 0, 2621s
+  slice 80, 16 of 16, finished 60, visits 32783, open 0, 2784s
+  slice 160, 1 of 10, finished 60, visits 34900, open 0, 2944s
+  slice 160, 2 of 10, finished 60, visits 35020, open 0, 3106s
+  slice 160, 3 of 10, finished 60, visits 35784, open 0, 3267s
+  slice 160, 4 of 10, finished 60, visits 35840, open 0, 3434s
+  slice 160, 6 of 10, finished 61, visits 35990, open 0, 3662s
+  slice 160, 8 of 10, finished 63, visits 38343, open 0, 3879s
+  slice 160, 10 of 10, finished 64, visits 38905, open 0, 4152s
+  slice 320, 1 of 6, finished 64, visits 40899, open 0, 4472s
+  slice 320, 2 of 6, finished 64, visits 41089, open 0, 4794s
+  slice 320, 3 of 6, finished 64, visits 44565, open 0, 5114s
+  slice 320, 4 of 6, finished 65, visits 44599, open 0, 5291s
+  slice 320, 5 of 6, finished 65, visits 44970, open 0, 5613s
+  slice 320, 6 of 6, finished 65, visits 45599, open 0, 5934s
+  slice 640, 1 of 5, finished 65, visits 46688, open 0, 6588s
+  slice 640, 3 of 5, finished 66, visits 53685, open 0, 7250s
+  slice 640, 5 of 5, finished 67, visits 54740, open 0, 7913s
+  slice 1280, 1 of 3, finished 67, visits 57122, open 0, 9194s
+  slice 1280, 2 of 3, finished 67, visits 78248, open 0, 10474s
+  slice 1280, 3 of 3, finished 68, visits 79067, open 0, 11417s
+  slice 2560, 1 of 2, finished 68, visits 85211, open 0, 13980s
+  slice 5120, 1 of 1, finished 70, visits 94042, open 0, 15160s
+WORK in 70 finished 70 left 0 open 0 visits 94042 deepest 109, 15160s

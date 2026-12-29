@@ -1,0 +1,39 @@
+$ python seven/lab/corner_row.py N 0.001 2 4 48 315 rows1
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+row N round 2: 3368 boxes in the list (4a33f3b7874465df), 71 here; code 7f1e98c7212b5fcd rule 651d756bedd209ac
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+GEOMETRY OK
+SOUND 132 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 60 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.026 0.069 0.129 0.232
+  slice 20, 16 of 71, finished 11, visits 1658, open 0, 140s
+  slice 20, 27 of 71, finished 18, visits 2314, open 0, 261s
+  slice 20, 40 of 71, finished 27, visits 6002, open 0, 388s
+  slice 20, 52 of 71, finished 34, visits 7167, open 0, 528s
+  slice 20, 71 of 71, finished 50, visits 8275, open 0, 651s
+  slice 40, 5 of 21, finished 53, visits 9094, open 0, 781s
+  slice 40, 10 of 21, finished 57, visits 9189, open 0, 927s
+  slice 40, 13 of 21, finished 57, visits 10109, open 0, 1048s
+  slice 40, 16 of 21, finished 57, visits 10218, open 0, 1175s
+  slice 40, 19 of 21, finished 57, visits 10306, open 0, 1302s
+  slice 80, 1 of 14, finished 57, visits 11685, open 0, 1470s
+  slice 80, 3 of 14, finished 58, visits 11973, open 0, 1612s
+  slice 80, 6 of 14, finished 60, visits 14217, open 0, 1762s
+  slice 80, 10 of 14, finished 62, visits 14483, open 0, 1960s
+  slice 80, 12 of 14, finished 62, visits 14572, open 0, 2124s
+  slice 80, 14 of 14, finished 62, visits 14749, open 0, 2289s
+  slice 160, 1 of 9, finished 62, visits 14907, open 0, 2451s
+  slice 160, 2 of 9, finished 62, visits 15745, open 0, 2611s
+  slice 160, 3 of 9, finished 63, visits 16709, open 0, 2733s
+  slice 160, 5 of 9, finished 64, visits 16943, open 0, 2934s
+  slice 160, 7 of 9, finished 65, visits 17040, open 0, 3174s
+  slice 160, 8 of 9, finished 65, visits 17338, open 0, 3335s
+  slice 160, 9 of 9, finished 65, visits 17451, open 0, 3495s
+  slice 320, 2 of 6, finished 66, visits 18943, open 0, 3873s
+  slice 320, 4 of 6, finished 68, visits 19078, open 0, 4211s
+  slice 320, 6 of 6, finished 69, visits 19623, open 0, 4608s
+  slice 640, 1 of 2, finished 69, visits 20852, open 0, 5248s
+  slice 640, 2 of 2, finished 70, visits 21044, open 0, 5662s
+  slice 1280, 1 of 1, finished 70, visits 22024, open 0, 6942s
+  slice 2560, 1 of 1, finished 71, visits 26467, open 0, 7747s
+WORK in 71 finished 71 left 0 open 0 visits 26467 deepest 109, 7747s

@@ -1,0 +1,32 @@
+$ python seven/lab/corner_row.py N 0.001 2 21 48 315 rows1
+row N round 2: 3368 boxes in the list (4a33f3b7874465df), 70 here; code 7f1e98c7212b5fcd rule 651d756bedd209ac
+GEOMETRY OK
+SOUND 136 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 78 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.026 0.099 0.151 0.251
+  slice 20, 18 of 70, finished 14, visits 3149, open 0, 129s
+  slice 20, 31 of 70, finished 22, visits 3352, open 0, 255s
+  slice 20, 40 of 70, finished 26, visits 5530, open 0, 382s
+  slice 20, 55 of 70, finished 37, visits 8758, open 0, 503s
+  slice 40, 1 of 21, finished 49, visits 12109, open 0, 649s
+  slice 40, 4 of 21, finished 49, visits 12255, open 0, 782s
+  slice 40, 9 of 21, finished 51, visits 12368, open 0, 939s
+  slice 40, 12 of 21, finished 52, visits 14146, open 0, 1066s
+  slice 40, 18 of 21, finished 56, visits 15589, open 0, 1209s
+  slice 80, 1 of 12, finished 58, visits 16908, open 0, 1346s
+  slice 80, 3 of 12, finished 58, visits 17292, open 0, 1509s
+  slice 80, 5 of 12, finished 59, visits 17343, open 0, 1655s
+  slice 80, 7 of 12, finished 60, visits 17410, open 0, 1787s
+  slice 80, 12 of 12, finished 64, visits 18083, open 0, 1927s
+  slice 160, 1 of 6, finished 64, visits 19869, open 0, 2087s
+  slice 160, 3 of 6, finished 65, visits 20810, open 0, 2339s
+  slice 160, 5 of 6, finished 66, visits 20894, open 0, 2537s
+  slice 160, 6 of 6, finished 66, visits 20966, open 0, 2700s
+  slice 320, 1 of 4, finished 66, visits 23417, open 0, 3021s
+  slice 320, 2 of 4, finished 66, visits 23696, open 0, 3341s
+  slice 320, 3 of 4, finished 66, visits 23852, open 0, 3664s
+  slice 640, 1 of 3, finished 67, visits 25218, open 0, 4413s
+  slice 640, 2 of 3, finished 67, visits 25779, open 0, 5056s
+  slice 640, 3 of 3, finished 68, visits 25930, open 0, 5430s
+  slice 1280, 1 of 2, finished 69, visits 36363, open 0, 6543s
+  slice 1280, 2 of 2, finished 69, visits 39248, open 0, 7823s
+  slice 2560, 1 of 1, finished 70, visits 40986, open 0, 10105s
+WORK in 70 finished 70 left 0 open 0 visits 40986 deepest 109, 10105s

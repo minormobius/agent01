@@ -1,0 +1,31 @@
+$ python seven/lab/corner_row.py N 0.001 2 20 48 315 rows1
+row N round 2: 3368 boxes in the list (4a33f3b7874465df), 70 here; code 7f1e98c7212b5fcd rule 651d756bedd209ac
+GEOMETRY OK
+SOUND 136 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 93 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.029 0.105 0.159 0.276
+  slice 20, 9 of 70, finished 6, visits 573, open 0, 131s
+  slice 20, 19 of 70, finished 11, visits 1355, open 0, 267s
+  slice 20, 33 of 70, finished 21, visits 2476, open 0, 402s
+  slice 20, 49 of 70, finished 34, visits 4394, open 0, 537s
+  slice 20, 64 of 70, finished 44, visits 7200, open 0, 662s
+  slice 40, 1 of 24, finished 46, visits 7311, open 0, 791s
+  slice 40, 5 of 24, finished 47, visits 7409, open 0, 927s
+  slice 40, 8 of 24, finished 47, visits 7495, open 0, 1051s
+  slice 40, 13 of 24, finished 49, visits 7649, open 0, 1186s
+  slice 40, 17 of 24, finished 50, visits 7695, open 0, 1322s
+  slice 80, 1 of 15, finished 56, visits 8815, open 0, 1461s
+  slice 80, 3 of 15, finished 57, visits 8928, open 0, 1608s
+  slice 80, 5 of 15, finished 58, visits 9062, open 0, 1731s
+  slice 80, 7 of 15, finished 59, visits 9108, open 0, 1868s
+  slice 80, 9 of 15, finished 60, visits 9225, open 0, 2006s
+  slice 80, 12 of 15, finished 62, visits 9381, open 0, 2183s
+  slice 80, 14 of 15, finished 63, visits 9494, open 0, 2340s
+  slice 160, 1 of 6, finished 64, visits 9599, open 0, 2511s
+  slice 160, 3 of 6, finished 65, visits 9817, open 0, 2722s
+  slice 160, 5 of 6, finished 66, visits 10027, open 0, 2964s
+  slice 160, 6 of 6, finished 66, visits 10089, open 0, 3126s
+  slice 320, 1 of 4, finished 66, visits 10208, open 0, 3449s
+  slice 320, 2 of 4, finished 66, visits 10561, open 0, 3771s
+  slice 320, 3 of 4, finished 67, visits 10614, open 0, 3896s
+  slice 320, 4 of 4, finished 68, visits 10706, open 0, 4113s
+  slice 640, 1 of 2, finished 69, visits 10915, open 0, 4663s
+WORK in 70 finished 70 left 0 open 0 visits 11342 deepest 109, 4739s

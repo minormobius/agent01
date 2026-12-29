@@ -1,0 +1,24 @@
+$ python seven/lab/corner_row.py N 0.001 2 46 48 315 rows1
+row N round 2: 3368 boxes in the list (4a33f3b7874465df), 70 here; code 7f1e98c7212b5fcd rule 651d756bedd209ac
+GEOMETRY OK
+SOUND 132 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 78 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.062 0.143 0.181 0.286
+  slice 20, 13 of 70, finished 9, visits 4799, open 0, 140s
+  slice 20, 27 of 70, finished 19, visits 6186, open 0, 266s
+  slice 20, 43 of 70, finished 31, visits 7334, open 0, 387s
+  slice 20, 65 of 70, finished 50, visits 8859, open 0, 524s
+  slice 40, 4 of 17, finished 56, visits 10794, open 0, 665s
+  slice 40, 9 of 17, finished 58, visits 11091, open 0, 812s
+  slice 40, 12 of 17, finished 58, visits 11150, open 0, 938s
+  slice 40, 15 of 17, finished 58, visits 11493, open 0, 1062s
+  slice 80, 1 of 12, finished 59, visits 13457, open 0, 1189s
+  slice 80, 3 of 12, finished 59, visits 13661, open 0, 1354s
+  slice 80, 6 of 12, finished 60, visits 13797, open 0, 1518s
+  slice 80, 9 of 12, finished 62, visits 14115, open 0, 1662s
+  slice 160, 1 of 6, finished 64, visits 16000, open 0, 1914s
+  slice 160, 3 of 6, finished 65, visits 16168, open 0, 2142s
+  slice 160, 5 of 6, finished 67, visits 16340, open 0, 2360s
+  slice 160, 6 of 6, finished 67, visits 18352, open 0, 2521s
+  slice 320, 1 of 3, finished 67, visits 19358, open 0, 2843s
+  slice 320, 3 of 3, finished 69, visits 20066, open 0, 3026s
+  slice 640, 1 of 1, finished 70, visits 20520, open 0, 3581s
+WORK in 70 finished 70 left 0 open 0 visits 20520 deepest 109, 3581s

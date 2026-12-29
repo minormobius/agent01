@@ -1,0 +1,33 @@
+{
+ "group": "rows-01",
+ "status": [
+  {
+   "cmd": "python seven/lab/corner_row.py N 0.001 2 1 48 315 rows1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 9241
+  },
+  {
+   "cmd": "python seven/lab/corner_row.py N 0.001 2 13 48 315 rows1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 8951
+  },
+  {
+   "cmd": "python seven/lab/corner_row.py N 0.001 2 25 48 315 rows1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 8420
+  },
+  {
+   "cmd": "python seven/lab/corner_row.py N 0.001 2 37 48 315 rows1",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 12634
+  }
+ ]
+}
