@@ -32,7 +32,7 @@ The [.0010079 bound extends to every absolute height at least .9999](star_apex.m
 The [two-sign proof](star_signs.md) covers every ordinary star
 whose heights reach both +1/4 and −1/4. In fact any counterexample
 requires [two absolute heights strictly above 3/4](star_patterns.md#no-isolated-steep-ray)
-and [29/32 < maxᵢ |tᵢ| < .999](star_range.md).
+and [15/16 < maxᵢ |tᵢ| < .999](star_range.md).
 
 **What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded

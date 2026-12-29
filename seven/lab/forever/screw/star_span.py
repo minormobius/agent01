@@ -34,8 +34,9 @@ def cap(d):
             v[j] = [3 * Q // 4, CUT]
 
 
-def requests(jobs, selected, plan=None):
-    """Use only the requested words, with no invocation of any complement."""
+def lower(jobs, selected, through):
+    """Prove through 29/32 for selected, extending to 15/16 on through."""
+    assert set(through) <= set(selected)
     methods = {
         i: k
         for row in (HERE / "star_arch.plan").read_text().splitlines()
@@ -51,12 +52,6 @@ def requests(jobs, selected, plan=None):
         if level in (29, 30):
             assert (level, i) not in index
             index[level, i] = codes
-    if plan is None:
-        plan = {}
-        for line in (HERE / "star_span.plan").read_text().splitlines():
-            i, *codes = map(int, line.split())
-            assert i not in plan
-            plan[i] = codes
     batches = defaultdict(dict)
 
     def add(cfg, key, txt):
@@ -72,7 +67,7 @@ def requests(jobs, selected, plan=None):
             code = 2 if label in star_lift.MEDIUM else 1
             clipped = " ".join(str(min(int(x), star_lift.UPPER)) for x in leg.split())
             add(star_lift.BUDGETS[code], label, clipped)
-        for level in (29, 30):
+        for level in (29, 30) if i in through else (29,):
             if level == 29 and i in (22029, 22041, 22043):
                 # Discharge all three together later.
                 special = True
@@ -83,13 +78,6 @@ def requests(jobs, selected, plan=None):
                     level * 1000000 + key,
                     box,
                 )
-        done = []
-        for (j, box), k in zip(cap(d), plan[i], strict=True):
-            if k == 0:
-                assert any(star_range.cover(box, w) for w in done)
-                continue
-            add(SETTINGS[k], 32000000 + 7 * i + j, box)
-            done.append(box)
     if special:
         ids = (22029, 22041, 22043)
         # Check each word in the special group against the input or
@@ -106,6 +94,29 @@ def requests(jobs, selected, plan=None):
         for n, batch in enumerate(star_range.pairs(v), 4):
             for key, (_, box) in batch.items():
                 add((*star_range.COST[29][n - 1], 500, 14), n * 1000000 + key, box)
+    return methods, batches
+
+
+def requests(jobs, selected, plan=None):
+    """Cover complete products without invoking a proof of the complement."""
+    methods, batches = lower(jobs, selected, selected)
+    if plan is None:
+        plan = {}
+        for line in (HERE / "star_span.plan").read_text().splitlines():
+            i, *codes = map(int, line.split())
+            assert i not in plan
+            plan[i] = codes
+    for i in sorted(selected):
+        d = star_strip.word(jobs[i])
+        done = []
+        for (j, box), k in zip(cap(d), plan[i], strict=True):
+            if k == 0:
+                assert any(star_range.cover(box, w) for w in done)
+                continue
+            key = 32000000 + 7 * i + j
+            assert key not in batches[SETTINGS[k]]
+            batches[SETTINGS[k]][key] = (4764940, box)
+            done.append(box)
     return methods, batches
 
 

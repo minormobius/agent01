@@ -13,7 +13,7 @@ Consequently, in any counterexample we may choose the sign for which
 the largest absolute height is positive. Using the [lower cut](star_range.md)
 and the [upper cut](star_range.md#at-the-high-end) gives
 
-    29/32 < t₀ < .999,     −.25 < tᵢ ≤ t₀   at every position.
+    15/16 < t₀ < .999,     −.25 < tᵢ ≤ t₀   at every position.
 
 In particular every ray of absolute height at least 1/4 is on the
 same side of the plane perpendicular to U.

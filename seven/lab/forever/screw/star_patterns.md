@@ -6,7 +6,7 @@
 For an ordinary star with B ≤ .0010079 orient a maximum absolute
 height M positively. Call a ray steep here if its height reaches
 3/4, including equality. The [new exclusions](#no-isolated-steep-ray)
-and [height tests](star_range.md) give **29/32 < M < .999**.
+and [height tests](star_range.md) give **15/16 < M < .999**.
 [Every height exceeds −1/4](star_signs.md) and both neighbours
 of every steep ray are strictly positive. The table below is a
 fixed intermediate list used to prove these statements.

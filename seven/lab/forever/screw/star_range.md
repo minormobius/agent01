@@ -10,12 +10,11 @@ height steep if it reaches 3/4. We use the [bound](star_roof.md)
 M < .9999. The following stronger bounds use the signed tests on
 the original grid, independently of the floating-point discards.
 
-* **M < .999** for every such star.
-* **M > 29/32** and a shared fold has cosine below −1/5. The
-  [lower endpoint](#closing-every-multiple-steep-case-through-2932)
-  applies to all stars under consideration because the
-  [one-steep case](star_patterns.md#no-isolated-steep-ray)
-  has been excluded independently.
+* **15/16 < M < .999**. The [last three words](#closing-the-band-through-1516)
+  in the lower test pass in one common product.
+* Each maximum has a second steep ray two positions away.
+  The intervening fold has cosine below −.29 already by projection.
+  The [short chord estimate](star_short.md) gives a stronger bound.
 
 ## An obtuse fold at every maximum
 
@@ -49,7 +48,8 @@ u·v > 17/32 and cos θ < −3/8.
 The [short chord proof](star_short.md) improves this conclusion
 to cos θ < −1/3 for a steep partner two steps from a maximum.
 The [four-product proof](star_short.md#squared-chord-below-78)
-further gives cos θ < −5/12.
+further gives cos θ < −5/12. The [strongest test](star_short.md#fold-beyond-120-degrees)
+gives cos θ < −1/2.
 
 ## Just above 7/8
 
@@ -115,13 +115,38 @@ as well. Thus **M > 15/16** in that case. Using this instead of
     u·v > (45−√217)/64,     cos θ < (√217−29)/48 < −.29.
 
 Both quadruples pass as well, using [reflection](star_strip.md#16-multiple-steep-rays-by-height-bands).
-For M ≤ 15/16 the only possibilities among multiple-steep
-words are a subset of the same three double words as in the
-first band. In particular a
+At this stage, for M ≤ 15/16 the only possibilities among
+multiple-steep words are a subset of the same three double
+words as in the first band. In particular a
 double at 0 and 2 again needs **1/2 < t₁ < 3/4** and both
 outside neighbours strictly below 1/4. To see strictness
 choose digit 5 at either boundary 1/2 or 1/4. These digit
 choices do not change which heights reach 3/4.
+
+## Closing the band through 15/16
+
+**Every ordinary counterexample has M > 15/16.** After the
+previous tests, the only words to check are 7674334, 7674434
+and 7674444. They have two steep rays at 0 and 2. With
+A=29/32 and C=15/16 take the single closed product
+
+    A ≤ t₀ ≤ C,     1/2 ≤ t₁ ≤ 3/4,   3/4 ≤ t₂ ≤ C,
+    0 ≤ t₃,t₆ ≤ 1/4,                  |t₄|, |t₅| ≤ 1/4.
+
+If the other steep ray reaches A, reflection j ↦ 2−j mod 7
+interchanges t₀,t₂ and preserves the other restrictions. In
+particular the two remote intervals are identical even for the
+mixed sign word. The verifier checks every inclusion before
+deduplicating the common product. Mode 14 proves it in **134,431
+visits** at maximum depth 39. This is level 30 code 5, with
+budget 420,000 visits, 64 cells, 16 passes and switch 500.
+
+This finishes the last three words of all 26 multiple-steep
+words through C. Use the [single-steep exclusions](star_patterns.md#no-isolated-steep-ray)
+to finish the assertion. The projection argument in the
+preceding section therefore applies at every maximum. The
+lower-band arguments in the [chord proof](star_short.md) are
+now optional independent checks.
 
 ## A quadratic height bound
 
@@ -169,6 +194,9 @@ these 20 tests. The lower endpoint uses the [7/8 result](star_roof.md#closing-th
 and the same classification. Neither argument invokes the
 other new bound or any of the unfinished direct grid proofs.
 
+A [further check](star_surf.md) on [.99,.999] restricts
+the heights of the triples.
+
 ## Signed tests
 
 <!-- figures -->
@@ -185,13 +213,17 @@ must not be added to the count of full starting products.
 | 30 | 1 | 40 | 7,529 | 22 |
 | 30 | 2 | 10 | 58,585 | 29 |
 | 30 | 4 | 4 | 52,106 | 26 |
+| 30 | 5 | 1 | 134,431 | 39 |
 | 999 | 1 | 3 | 2,892 | 25 |
 | 999 | 2 | 16 | 237,157 | 55 |
 | 999 | 4 | 1 | 36,866 | 54 |
 
-The plan takes 132 tests and 458,844 visits. Including the 5
-additional tests gives 137 tests and 550,685 visits.
+The plan takes 133 tests and 593,275 visits. Including the 5
+additional tests gives 138 tests and 685,116 visits.
 <!-- end figures -->
+
+The five additional tests are essential in the first band.
+Including them gives **26 of 26 through 15/16**.
 
 The [plan](star_range.plan) gives the level, the index in
 the starting grid and one code per digit 7 in increasing
@@ -205,7 +237,8 @@ use the following visit limits.
 | 30 | 1,500 | 20,000 | 90,000 |
 | 999 | 2,400 | 40,000 | 180,000 |
 
-At level 30, code 4 uses 180,000 visits. Code 0 reuses an
+At level 30, code 4 uses 180,000 visits. Code 5 is the common
+product above. Code 0 reuses an
 earlier successful product of the same word after testing all
 seven coordinate inclusions, allowing rotations and reversals.
 

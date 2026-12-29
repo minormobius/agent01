@@ -152,3 +152,36 @@ The total is **16,378 visits** with budget 125,000 per product.
 The other settings are unchanged. Replay with
 
     python3 -BS star_short.py --strong
+
+## Fold beyond 120 degrees
+
+**For any maximum and any steep partner two positions away,
+the intervening fold has θ > 2π/3.** More precisely
+
+    u·v > 5/8,     |u−v|² < 3/4,      cos θ < −1/2.
+
+Both velocity projections there are at least half of the
+transverse speed. The [no-adjacency result](star_patterns.md#no-adjacent-steep-rays)
+excludes the four-steep case. Thus the partner is separated
+from the maximum by one nonsteep ray. The procedure of the
+preceding section now uses D(29/32,.897), D(.986,3/4) and
+D(15/16,.858), each strictly above 5/8.
+
+| Product | x | z | Visits | Depth |
+|---|---|---|---:|---:|
+| Lower double | [29/32,15/16] | [.75,.897] | 31,225 | 33 |
+| Upper double | [15/16,.986] | [.75,.858] | 10,045 | 26 |
+| Upper triple at 0,2,4 | [15/16,.986] | [.75,.858] | 14,824 | 29 |
+| Upper triple at 0,2,5 | [15/16,.986] | [.75,.858] | 45,891 | 32 |
+
+In the upper products the shared height y ranges over [0,.75].
+Use the same three completions as in the first table, capping
+the third steep height at .986. In the lower product use y in
+[.5,.75] and the bounds on t₃ through t₆ from the longitude lemma.
+This last test is redundant given the [full lower band](star_range.md#closing-the-band-through-1516).
+With it the total is **101,985 visits**, using the same settings
+as the four-product test. Since the upper products exclude all
+z ≤ .858 when x ≤ .986, the conclusion also gives a
+[sum bound](star_frontier.md#a-bound-on-the-sum-of-the-heights).
+
+    python3 -BS star_short.py --half

@@ -192,13 +192,9 @@ def inventory(remaining):
         len(passed[30]),
         "through 15/16.",
     )
-    for i in set(multiple) - passed[30]:
-        d = multiple[i]
-        assert d.count(7) in (2, 4)
-        if d.count(7) == 2:
-            assert d[:4] == (7, 6, 7, 4) and d[6] == 4
-            assert d[4] in (3, 4) and d[5] in (3, 4)
-    # With three steep rays M > 15/16, hence cos(theta) < -29/100.
+    # With the five extra pair products, all earlier bands are complete.
+    assert passed[30] == set(multiple)
+    # Hence M > 15/16, and cos(theta) < -29/100 at the intervening fold.
     assert 217 * 100**2 < (29 * 100 - 48 * 29) ** 2
     pending = set(near) - passed[999]
     print(
