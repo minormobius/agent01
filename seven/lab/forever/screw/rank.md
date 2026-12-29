@@ -20,14 +20,13 @@ better choice only charges loops that survive in the surface.
 In particular, every component whose loops generate at most a
 cyclic subgroup costs **zero**, regardless of the ambient group.
 
-For a line-free law selected from genuine gaps, a uniform ordinary
-margin of .0010079 would require more than **75 units of this
-defect per million vertices**, averaged by the weights of the
-selection. This conclusion at positive exponent is conditional on
-the [outstanding products](star_frontier.md). Section 4 gives an
-inequality including the probability of these products and a
-separate possible loss at exponent zero. The surface cut inequality
-itself needs no numerical seven-star assumption.
+For a line-free law selected from genuine gaps at positive exponent,
+the [full ordinary bound](star_frontier.md) requires more than
+**75 units of this defect per million vertices**, averaged by
+the weights of the selection. At exponent zero [the jump tests](rank_prices.md)
+bound the loss using only certain words with one to three
+infinite ratios. The surface cut inequality itself needs no
+numerical seven-star assumption.
 
 ## 1. A cut on a surface
 
@@ -206,18 +205,10 @@ then reuse its original growth bound.
 
 Suppose the original selected limit is almost surely line-free.
 By [ordinary angles §5](ordinary_angles.md#5-the-line-free-alternative)
-its exponent s is below 1/4. Let ε = .0010079. Count a root as
-exceptional in either of the following cases.
-
-* A neighbour has infinite speed relative to the root.
-* The height vector lies in the [outstanding products](star_frontier.md)
-  or one of their symmetry images, including overall sign changes.
-
-Let p be this probability. The first event is null at positive
-exponent by [reversal](scales.md#4-marking-reversibility-and-full-payments).
-At exponent zero we retain this possible loss. The second test
-uses the whole orbit of the closed products, so
-it cannot lose a point on a quarter boundary. Then
+its exponent s is below 1/4. Let ε = .0010079. Let p be the probability of a
+neighbour with infinite speed relative to the root. This event
+is null at positive exponent by [reversal](scales.md#4-marking-reversibility-and-full-payments).
+At exponent zero we retain this possible loss. Then
 
     6√5 R₀ + (68+ε) p ≥ ε.                                        (4)
 
@@ -256,14 +247,12 @@ sites have zero relative speed. Thus z K is at least the minimum
 of the two endpoint payments. A neighbour of speed zero gives
 z K ≥ 0, sufficient for the stationary payment even if it is
 active in the binary law. Consequently H ≥ B > ε by the ordinary
-proofs outside the listed products, **subject to their stated
+proof, **subject to its stated
 arithmetic and geometry hypotheses**. Averaging gives (4).
 
 For example, with p = 0 one needs R₀ ≥ ε/(6√5) > .000075.
-With R₀ = 0 one needs p ≥ ε/(68+ε). The second alternative
-turns a small list of test products into a quantitative restriction
-on the original law. A density here refers to sampling mass, not
-the fraction of words in the height grid.
+With R₀ = 0 one needs p ≥ ε/(68+ε). The [sharper jump bound](rank_prices.md)
+uses the positions of neighbours in a slower speed class too.
 
 This leaves two independent questions even after a full ordinary
 certificate. Can actual ordered gaps carry that much topology?
@@ -276,11 +265,10 @@ on the original labels.
 
 Suppose the law is binary. At the marked root let k be the number
 of neighbours whose speed ratio is infinite. Each is active.
-Let p₀ be the probability of k = 0 and a height vector in the
-outstanding set. For k > 0 let pₖ be the probability of that
-number of infinite ratios. Then
+For k > 0 let pₖ be the probability of that number
+of infinite ratios. Then
 
-    6√5 R₀ + (68+ε)p₀ + Σ_{k=1}^6 (68−11k+ε)pₖ ≥ ε.             (5)
+    6√5 R₀ + Σ_{k=1}^6 (68−11k+ε)pₖ ≥ ε.             (5)
 
 To prove this change the two exceptional values of K to **2 at
 infinity and 0 at zero**. They still add to two across each active
