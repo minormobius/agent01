@@ -1,3 +1,6 @@
+import {piercing,terminalRuns} from './returns-eleven.js'
+import {doubleTurn} from './returns-four.js'
+import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from './returns-split.js'
 import {candidates,comparePlacements} from './returns-pairs.js'
 import {joined,unjoined} from './returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from './returns-nine.js'
@@ -276,7 +279,7 @@ for(const b of document.querySelectorAll('[data-first]'))b.onclick=()=>{
 el('run-size').oninput=()=>{runKey='';showRun()}
 showRun()
 
-let period=9,focusGroup=0,method='outer',shape='current'
+let period=9,focusGroup=0,method='outer',shape='grown'
 function optionsForPeriod(){
  return method==='clash'?clashes:method==='minimum'?testedRuns[period]:groups[period]
 }
@@ -317,30 +320,83 @@ function compareBlocks(){
  }
  const title=document.createElement('strong')
  title.textContent=a!==b?'These placements conflict. ':a==='F'?'A larger block must follow. ':'Same placement. '
- el('block-result').replaceChildren(title,document.createTextNode(note))
+ el('block-result').replaceChildren(title,document.createTextNode(a===b?'The newer five-corner test rules this block out on its own.':note))
 }
 compareBlocks()
 const casePick=el('candidate-case')
+const grownPick=el('grown-case')
+for(const key of Object.keys(expansions).filter(k=>k.startsWith('J'))){
+ grownPick.add(new Option('66 · '+key,key))
+}
+const origins={G57:['S02','S07'],G59:['S03','S05']}
+let source=0,span=0
+const shared=[0,2,5,8,10]
+for(const b of document.querySelectorAll('[data-span]'))b.onclick=()=>{
+ span=+b.dataset.span
+ renderSpread()
+}
+for(const b of document.querySelectorAll('[data-source]'))b.onclick=()=>{
+ source=+b.dataset.source
+ renderSpread()
+}
+grownPick.onchange=renderSpread
+const triplePick=el('triple-case')
+for(const [key,rings] of Object.entries(triples)){
+ triplePick.add(new Option(key+' · '+rings.map(r=>r.ids.length).join('/'),key))
+}
+triplePick.onchange=renderSpread
+const tailPick=el('tail-case')
+for(const [key,rings] of Object.entries(tails).sort(([a],[b])=>Number(b.startsWith('O'))-Number(a.startsWith('O')))){
+ tailPick.add(new Option(key+' · '+rings.map(r=>r.ids.length).join('/'),key))
+}
+tailPick.onchange=renderSpread
+const repeatPick=el('repeat-case')
+for(const [key,rings] of Object.entries(repeats)){
+ repeatPick.add(new Option(key+' · '+rings.map(r=>r.ids.length).join('/'),key))
+}
+repeatPick.onchange=renderSpread
 const titles={A:'Two groups',B:'Right end',C:'Left end',D:'Runs · 44',E:'Runs · 49',F:'Open only'}
 for(const id of Object.keys(candidates)){
  casePick.add(new Option(id+' · '+titles[id[0]],id))
 }
 casePick.onchange=renderSpread
 for(const [id,step] of [['previous-case',-1],['next-case',1]])el(id).onclick=()=>{
- casePick.selectedIndex=(casePick.selectedIndex+step+casePick.length)%casePick.length
+ const pick=shape==='grown'?grownPick:shape==='triple'?triplePick:shape==='tail'?tailPick:shape==='front'?repeatPick:casePick
+ pick.selectedIndex=(pick.selectedIndex+step+pick.length)%pick.length
  renderSpread()
 }
 function showOuter(wheel){
  const chain=shape==='chain',open=shape==='open'
- const current=shape==='current',key=casePick.value,edgeCase=current&&key==='F'
- const rows=current?candidates[key]:chain?outerExample:open?unjoined:joined
+ const grown=shape==='grown',triple=shape==='triple',tail=shape==='tail',front=grown||triple||tail||shape==='front',current=shape==='current'
+ const key=grown?grownPick.value:triple?triplePick.value:tail?tailPick.value:front?repeatPick.value:casePick.value,edgeCase=current&&key==='F'
+ const rows=grown?expansions[key]:triple?triples[key]:tail?tails[key]:front?repeats[key]:current?candidates[key]:chain?outerExample:open?unjoined:joined
+ const shallow=grown&&key.startsWith('H53')
+ const dense=grown&&key.startsWith('K71')
+ if(!dense&&source>2)source=0
+ const five=grown&&key.startsWith('L')
+ const deeper=five||grown&&key.startsWith('J')
+ const ends=deeper?terminalRuns(rows):[]
+ const origin=grown&&!shallow&&!dense&&!deeper&&source?origins[key][source-1]:null
+ const focused=k=>dense?(!source||Math.floor(k/8)===source-1):(!source||Math.floor(k/11)===source-1)&&(!span||(k%11>=shared[span-1]&&k%11<=shared[span]))
+ const parents=shallow||dense?new Set(rows[1].parents.filter((p,k)=>focused(k)).flat()):null
+ el('gap-picks').hidden=!shallow
+ el('source-picks').hidden=!grown||deeper
+ if(grown&&!deeper){
+  selected('source',String(source))
+  const choices=dense?['All','Left','Middle','Right']:shallow?['Both runs','Left run','Right run']:['Conflicts',...origins[key]]
+  for(const b of document.querySelectorAll('[data-source]')){
+   b.hidden=+b.dataset.source>=choices.length
+   b.textContent=choices[+b.dataset.source]||''
+  }
+  selected('span',String(span))
+ }
  const slider=el('outer-pick')
  slider.max=rows.length+1
  const chosen=+slider.value
  selected('shape',shape)
- const y=j=>chain?51+j*40:61+j*(open||edgeCase?85:68)
+ const y=j=>five?48+j*54:dense?50+j*71:shallow?53+j*66:tail?43+j*29:grown?48+j*41:front?53+j*(rows.length===2?88:rows.length===3?68:49):chain?51+j*40:61+j*(open||edgeCase?85:68)
  const edge=(x1,y1,x2,y2)=>svg(wheel,'line',{x1,y1,x2,y2,stroke:'#85adba','stroke-width':2})
- svg(wheel,'rect',{x:8,y:y(chosen-2)-17,width:384,height:34,rx:8,fill:'#234858'})
+ svg(wheel,'rect',{x:8,y:y(chosen-2)-(tail?13:17),width:384,height:tail?26:34,rx:8,fill:'#234858'})
  label(wheel,29,23,'RING','#b9d4e1',14)
  label(wheel,369,23,'SITES','#b9d4e1',14)
  if(chain)svg(wheel,'line',{x1:265,y1:y(6),x2:265,y2:336,stroke:'#ffb87a','stroke-width':3,'stroke-dasharray':'4 5'})
@@ -351,24 +407,87 @@ function showOuter(wheel){
    for(const p of parents)edge(prev.x[prev.ids.indexOf(p)],y(j-1),row.x[k],y(j))
   })
   row.ids.forEach((id,k)=>{
-   if(k&&id===row.ids[k-1]+1)edge(row.x[k-1],y(j),row.x[k],y(j))
+   if(front?row.connected[k]:k&&id===row.ids[k-1]+1)edge(row.x[k-1],y(j),row.x[k],y(j))
   })
  }
  for(const [j,row] of rows.entries()){
   const color=row.ring===chosen?'#ffb87a':'#55e4c1'
   label(wheel,22,y(j)+6,row.ring,color,20)
   label(wheel,378,y(j)+6,row.ids.length,color,20)
-  row.x.forEach(cx=>svg(wheel,'circle',{cx,cy:y(j),r:current?7.5:8,fill:color,stroke:'#112e40','stroke-width':2}))
+  row.x.forEach((cx,k)=>{
+   const id=row.ids[k]
+   let fill=color
+   if(dense){
+    const run=key==='K71'?3:1
+    if(!j&&(key==='K71'?[27,42]:[21,51]).includes(id))fill='#ff9585'
+    else if(source&&(j===0?!parents.has(id):j===1?!focused(k):source!==run))fill='#547789'
+    else if(j&&row.parents[k].length===2)fill='#fff'
+   }else if(shallow){
+    if(j===0&&(key==='H53'?[16,17,33,34]:[14,15,31,32]).includes(id))fill='#ff9585'
+    else if(j===0?!parents.has(id)&&(source||span):!focused(k))fill='#547789'
+    else if(j&&row.parents[k].length===2)fill='#fff'
+   }else if(deeper){
+    const run=ends.find(r=>r.ring===row.ring&&r.ids.includes(id))
+    if(run){
+     const dist=Math.abs(run.ids.indexOf(id)-5)
+     fill=dist===0?'#fff':dist<=2?'#ff9585':color
+    }
+   }else if(origin){
+    if(triples[origin][j]?.ids.includes(id))fill='#fff'
+   }else if(front||current){
+    const group=grown?grownConflicts:(front?blocked:conflicts)[key]
+    const hit=group.findIndex(([r,i])=>r===row.ring&&i===id)
+    if(hit>=0)fill=hit===0||((triple||grown)&&hit===4)?'#fff':'#ff9585'
+   }
+   svg(wheel,'circle',{cx,cy:y(j),r:five?5.5:dense?[4.45,6,7][j]:deeper&&j===1?5.2:shallow?(j?6.5:5):front?7:7.5,'data-ring':row.ring,'data-site':id,fill,stroke:'#112e40','stroke-width':shallow||dense?1.4:2})
+  })
  }
  if(chain){
   label(wheel,124,184,'23 sites','#fff',32)
   label(wheel,124,213,'RULED OUT','#ffb2a8',16)
   svg(wheel,'circle',{cx:265,cy:y(2),r:13,stroke:'#ff9286','stroke-width':3,fill:'none'})
+ }else if(deeper){
+  label(wheel,200,253,key+'  /  '+(five?75:66)+' ACTIVE SITES','#55e4c1',17)
+  label(wheel,200,288,ends.length===1?'One blocked run':ends.length+' blocked runs','#fff',26)
+  label(wheel,200,316,'RULED OUT IN 3D','#ffb2a8',15)
+ }else if(dense){
+  const more=source===(key==='K71'?3:1)
+  label(wheel,200,245,source?(more?'This run continues':'This run ends here'):'Three runs of eight','#fff',26)
+  label(wheel,200,278,key+'   /   36 + 24 + 11 ACTIVE SITES','#55e4c1',16)
+  label(wheel,200,313,'RULED OUT IN 3D','#ffb2a8',15)
+ }else if(shallow){
+  for(const start of [0,11]){
+   for(const [k,offset] of shared.entries()){
+    const x=rows[1].x[start+offset]
+    const lit=focused(start+offset)
+    svg(wheel,'line',{x1:x,y1:133,x2:x,y2:142,stroke:lit?'#fff':'#547789','stroke-width':1.6})
+    if(!k)continue
+    const prev=rows[1].x[start+shared[k-1]]
+    const active=lit&&focused(start+shared[k-1])
+    label(wheel,(x+prev)/2,154,offset-shared[k-1],active?'#ffcf9f':'#7192a3',17)
+   }
+  }
+  label(wheel,200,190,'STEPS BETWEEN SHARED CHILDREN','#b9d4e1',14)
+  label(wheel,200,238,span?'Gap '+span+'  ·  '+(shared[span]-shared[span-1])+' steps':source?'11 sites in this run':'Two runs of eleven','#fff',28)
+  label(wheel,200,276,key+'   /   31 + 22 ACTIVE SITES','#55e4c1',17)
+  label(wheel,200,312,'RULED OUT  /  CONFLICT ON RING 2','#ffb2a8',15)
+ }else if(grown){
+  label(wheel,200,253,key+'  /  RULED OUT IN 3D','#ffb2a8',16)
+  label(wheel,200,290,source?origin+' + '+(+key.slice(1)-37)+' sites':'Two blocked triples','#fff',26)
+  label(wheel,200,317,'CENTERS 20 AND 35 ON RING 2','#b9d4e1',15)
+ }else if(triple){
+  label(wheel,200,246,key+'  /  37 SITES  /  RULED OUT IN 3D','#ffb2a8',16)
+  label(wheel,200,284,'Two blocked triples','#fff',27)
+  label(wheel,200,315,'CENTERS '+blocked[key][0][1]+' AND '+blocked[key][4][1]+' ON RING 2','#b9d4e1',16)
+ }else if(front){
+  const [ring,center]=blocked[key][0]
+  label(wheel,200,252,key+'  /  '+(tail?36:34)+' SITES  /  RULED OUT IN 3D','#ffb2a8',16)
+  label(wheel,200,288,'Four quiet arcs','#fff',28)
+  label(wheel,200,316,'AROUND SITE '+center+' ON RING '+ring,'#b9d4e1',16)
  }else if(current){
-  if(edgeCase)label(wheel,200,193,'135 needs the next block','#ffb2a8',16)
-  label(wheel,200,243,key+'  /  '+(edgeCase?'OPEN ONLY':'REPEAT TEST PASSES'),edgeCase?'#ffb2a8':'#55e4c1',16)
-  label(wheel,200,290,'43 / 52','#fff',40)
-  label(wheel,200,319,'LOWER BOUND OFF THE SPINE','#b9d4e1',15)
+  label(wheel,200,244,key+'  /  RULED OUT IN 3D','#ffb2a8',17)
+  label(wheel,200,282,'Five quiet arcs','#fff',28)
+  label(wheel,200,313,'AROUND SITE '+conflicts[key][0][1]+' ON RING '+conflicts[key][0][0],'#b9d4e1',16)
  }else{
   if(open){
    svg(wheel,'path',{d:'M334 155 L334 185 L305 185',stroke:'#ff9286','stroke-width':2,fill:'none'})
@@ -382,18 +501,12 @@ function showOuter(wheel){
  }
  const {ids}=rows[chosen-2]
  el('outer-index').textContent=chosen
- const notes={
-  A:'The two digits move the left and right groups on rings three and four independently.',
-  B:'Five consecutive sites on ring two end at 49. The group on ring four can shift.',
-  C:'Five consecutive sites on ring two begin at 44. The group on ring four can shift.',
-  D:'Two runs of eight on ring two. Site 44 connects to the group reaching ring four.',
-  E:'Two runs of eight on ring two. Site 49 connects to the group reaching ring four.',
-  F:'Site 135 needs site 52 or 136 across the join. Repeating F supplies neither.'
- }
- el('spread-note').textContent=current?notes[key[0]]:chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
+ const caption=key.startsWith('O')?'Open boundary. ':key.endsWith('R')?'Reversed reading. ':''
+ const reaches=rows.at(-1).ring
+ el('spread-note').textContent=deeper?'Every white center sits between four coral pins. The two fans cannot avoid a crossing.':dense?caption+'The coral sites '+(key==='K71'?'27 and 42':'21 and 51')+' repeat the same star. Their quiet neighbors force six rays into a plane. The last edge cannot move.':shallow?caption+'White dots have two parents. Tap a gap below the diagram to compare the same steps in each run.':front?caption+'From ring two outward, the counts are '+rows.map(r=>r.ids.length).join(' + ')+'. '+(reaches===3?'This placement crosses the block boundary.':'The last active ring is '+reaches+'.'):current?'Five coral sites surround the white center. Each has four consecutive quiet neighbors outside the star.':chain?'The red circle marks site 261. No fully active triangle touches it.':open?'This earlier pattern needs two more sites in the next block. Repeating it leaves both inactive.':'Site 49 forces sites 17 and 21 to coincide. The two required angles cannot coexist.'
  const title=document.createElement('strong')
  title.textContent='Ring '+chosen+' · '+(ids.length===1?'Site ':'Sites ')+ids.join(', ')+'. '
- const note=current?(edgeCase?'Only the open test passes.':'The activity repeats. A compatible 3D motion remains open.'):chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
+ const note=deeper?'Blocked centers on '+ends.map(v=>'ring '+v.ring+' at '+v.ids[5]).join(', ')+'.':dense?'Ring-three sites in this selection are '+rows[1].ids.filter((id,k)=>focused(k)).join(', ')+'.':shallow?'Shared sites on ring three in this selection are '+rows[1].ids.filter((id,k)=>focused(k)&&rows[1].parents[k].length===2).join(', ')+'.':grown?(origin?'White shows the 37 sites from '+origin+'. The remaining dots show the additions.':'Each coral triple has a quiet flank on the first rim. Switch to '+origins[key].join(' or ')+' to see its 37 starting sites.'):triple?'Each coral triple needs help on its flanks or outside the star. The two sets of possible helpers are disjoint.':front?'The four coral corners each have four quiet neighbors outside the white center’s star.'+(key==='W18'?' Sites 45–51 and 7–10 form one run across the join.':''):current?'The five-corner test excludes this placement even with help from nearby blocks.':chain?'The isolated chain cannot carry the motion.':open?'Site 135 needs site 52 on ring two and site 136 on ring three.':'The first conflict uses two visits to the same star, at 19 and 49.'
  el('spread-result').replaceChildren(title,document.createTextNode(note))
 }
 function renderSpread(){
@@ -405,7 +518,14 @@ function renderSpread(){
  const {centers,length,gaps,tips,extra,off,total}=spread(period,choices[period])
  const wheel=el('spread-ring')
  wheel.replaceChildren()
- el('candidate-picks').hidden=method!=='outer'||shape!=='current'
+ el('candidate-picks').hidden=method!=='outer'||!['grown','triple','tail','front','current'].includes(shape)
+ casePick.hidden=shape!=='current'
+ repeatPick.hidden=shape!=='front'
+ tailPick.hidden=shape!=='tail'
+ triplePick.hidden=shape!=='triple'
+ grownPick.hidden=shape!=='grown'
+ el('source-picks').hidden=method!=='outer'||shape!=='grown'
+ el('gap-picks').hidden=true
  el('outer-slider').hidden=el('pattern-picks').hidden=method!=='outer'
  if(method==='outer'){showOuter(wheel);return}
  function place(i,r){
@@ -515,3 +635,91 @@ for(const b of document.querySelectorAll('[data-period]'))b.onclick=()=>{
  choosePeriod(+b.dataset.period)
 }
 choosePeriod(period)
+
+function renderTurn(){
+ const z=+el('turn-z').value,steps=+el('turn-count').value
+ const {turns}=doubleTurn(z),s=el('turn-plot'),total=turns.slice(0,steps).reduce((a,b)=>a+b,0)
+ s.replaceChildren()
+ el('turn-param').textContent=z.toFixed(2)
+ el('turn-step').textContent=steps+' / 7'
+ const xy=(degrees,radius)=>{
+  const angle=degrees*Math.PI/180
+  return [200-Math.sin(angle)*radius,166-Math.cos(angle)*radius]
+ }
+ const pos=a=>xy(a,63+a/10)
+ for(const r of [63,99,135])svg(s,'circle',{cx:200,cy:166,r,fill:'none',stroke:'#39596c','stroke-dasharray':'2 5'})
+ svg(s,'line',{x1:200,y1:16,x2:200,y2:113,stroke:'#b9d4e1','stroke-width':1.5,'stroke-dasharray':'4 4'})
+ let start=0
+ for(const [j,turn] of turns.entries()){
+  const path=Array.from({length:45},(_,k)=>pos(start+turn*k/44))
+  const active=j<steps
+  const color=!active?'#466376':j<3?'#55e4c1':'#ffb87a'
+  svg(s,'polyline',{points:path.join(' '),fill:'none',stroke:color,'stroke-width':4,'stroke-linejoin':'round'})
+  const a=start+turn/2,[cx,cy]=pos(a)
+  svg(s,'path',{d:'M-6 -7L4 0L-6 7',transform:'translate('+cx+' '+cy+') rotate('+(-a+180)+')',fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round'})
+  start+=turn
+ }
+ start=0
+ for(let j=0;j<=7;j++){
+  const [cx,cy]=pos(start)
+  svg(s,'circle',{cx,cy,r:11,fill:j===steps?'#fff':'#122e40',stroke:j>steps?'#557589':j>3?'#ffb87a':'#55e4c1','stroke-width':2})
+  label(s,cx,cy+5,j%7,j===steps?'#112e40':'#d9e9ef',14)
+  start+=turns[j]||0
+ }
+ label(s,200,171,Math.round(total)+'°','#fff',26)
+ label(s,200,329,steps===7?'TWO FULL TURNS':'TURN '+steps+'    ·    +'+turns[steps-1].toFixed(1)+'°',steps===7?'#ffb87a':'#d9e9ef',15)
+ el('turn-result').textContent=steps===7?'720° around the axis. An embedded star can wind at most once.':'Through edge '+steps+' the turn is '+total.toFixed(1)+'°. The next edge adds '+turns[steps].toFixed(1)+'°.'
+}
+el('turn-z').oninput=el('turn-count').oninput=renderTurn
+renderTurn()
+
+const cut=piercing()
+let allFaces=false
+function drawPiercing(){
+ const plot=el('pierce'),deg=+el('incline').value
+ el('incline-value').textContent=deg+'°'
+ selected('fans',allFaces?'full':'cut')
+ selected('tilt',String(deg))
+ const angle=deg*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
+ const plane=([x,y,z])=>[x,c*y+s*z]
+ const {faces,hit,a,b}=cut
+ const sample=(allFaces?faces.flat():faces[1].concat([a,b])).map(plane)
+ const xs=sample.map(p=>p[0]),ys=sample.map(p=>p[1])
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys)
+ const scale=Math.min(317/(x1-x0),213/(y1-y0))
+ const screen=p=>{
+  const [x,y]=plane(p)
+  return [200+scale*(x-(x0+x1)/2),155-scale*(y-(y0+y1)/2)]
+ }
+ plot.replaceChildren()
+ label(plot,200,26,allFaces?'TWO FANS   /   NINE FACES':'ONE EDGE   /   ONE FACE','#b9d4e1',15)
+ const poly=(face,color,opacity,width)=>svg(plot,'polygon',{points:face.map(screen).join(' '),fill:color,'fill-opacity':opacity,stroke:color,'stroke-width':width,'stroke-linejoin':'round'})
+ if(allFaces)faces.forEach((f,i)=>{if(i!==1)poly(f,i===0?'#829daa':i<5?'#569e9e':'#bd896d',.12,1.7)})
+ poly(faces[1],'#55e4c1',.37,3)
+ const edge=(p,q,dash)=>svg(plot,'polyline',{points:[p,q].map(screen).join(' '),stroke:'#ffac70','stroke-linecap':'round','stroke-dasharray':dash?'6 7':'none','stroke-width':4.5})
+ edge(a,hit,true)
+ edge(hit,b,false)
+ for(const v of faces[1])svg(plot,'circle',{...point(screen(v)),r:4,fill:'#55e4c1'})
+ for(const v of [a,b])svg(plot,'circle',{...point(screen(v)),r:5.5,fill:'#ffac70'})
+ svg(plot,'circle',{...point(screen(hit)),r:7,fill:'#fff',stroke:'#112e40','stroke-width':2.5})
+ label(plot,200,301,'CROSSING   /   '+(100*cut.t).toFixed(1)+'% ALONG THE EDGE','#fff',16)
+ el('cut-result').textContent=deg===90?'The green face appears as a line. The orange endpoints lie on opposite sides.':deg===0?'The face is seen straight on. The crossing lies strictly inside all three sides.':'The endpoints are '+(-a[2]).toFixed(3)+' below and '+b[2].toFixed(3)+' above the face, in edge lengths.'
+}
+for(const b of document.querySelectorAll('[data-fans]'))b.onclick=()=>{
+ allFaces=b.dataset.fans==='full'
+ drawPiercing()
+}
+for(const b of document.querySelectorAll('[data-tilt]'))b.onclick=()=>{
+ el('incline').value=b.dataset.tilt
+ drawPiercing()
+}
+el('incline').oninput=drawPiercing
+drawPiercing()
+function payments(){
+ const k=+el('depth-payment').value,n=134*10**k
+ el('payment-count').textContent=n.toLocaleString('en-US')
+ el('payment-received').textContent='≥ '+n.toLocaleString('en-US')
+ el('payment-result').textContent='The probability of sampling ring three in this law is at most 134 divided by '+n.toLocaleString('en-US')+', or '+(100*134/n).toLocaleString('en-US',{maximumFractionDigits:5})+'%.'
+}
+el('depth-payment').oninput=payments
+payments()

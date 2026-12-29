@@ -1,3 +1,6 @@
+import {piercing,terminalRuns} from '../explore/returns-eleven.js'
+import {doubleTurn} from '../explore/returns-four.js'
+import {repeats,conflicts,tails,blocked,triples,expansions,grownConflicts} from '../explore/returns-wheel.js'
 import {candidates,comparePlacements} from '../explore/returns-pairs.js'
 import {joined,unjoined} from '../explore/returns-odd.js'
 import {testedRuns,clashes,rejected,additions,outerExample} from '../explore/returns-nine.js'
@@ -1020,6 +1023,187 @@ import {rimRun,nineRun,rearrange,offLineShare,groups as rimGroups,spread} from '
  }
  assert.deepEqual(pairs.slice(2),[60,8,10])
  console.log('All 78 placement conflicts and 13 self-comparisons pass.')
+ assert.equal(Object.keys(repeats).length,36)
+ const seenRepeats=new Set()
+ for(const [key,rows] of Object.entries(repeats)){
+  const sizes=rows.map(r=>r.ids.length)
+  assert.equal(sizes.reduce((a,b)=>a+b),34)
+  assert.equal(rows.length,key.startsWith('W18')?2:/^W(0[6-9]|1[0-3])/.test(key)?4:3)
+  assert.deepEqual(sizes,repeats[key.slice(0,3)].map(r=>r.ids.length))
+  seenRepeats.add(rows.map(r=>r.ids.join(',')).join('/'))
+  for(const [j,row] of rows.entries()){
+   assert.equal(row.ring,j+2)
+   assert.equal(row.ids.length,row.x.length)
+   assert.equal(new Set(row.ids).size,row.ids.length)
+   assert.ok(row.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-row.x[k-1]>=13)))
+   if(j){
+    assert.equal(row.parents.length,row.ids.length)
+    assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+   }
+  }
+ }
+ assert.equal(seenRepeats.size,36)
+ for(const [key,rows] of Object.entries(candidates)){
+  assert.equal(conflicts[key].length,6)
+  for(const [d,i] of conflicts[key])assert.ok(rows[d-2].ids.includes(i))
+ }
+ console.log('36 repeat diagrams, 18 reversal pairs and 13 five-corner conflicts pass.')
+ assert.equal(Object.keys(tails).length,97)
+ assert.equal(Object.keys(blocked).length,149)
+ const tailSet=new Set()
+ for(const rows of Object.values(tails)){
+  assert.equal(rows.length,7)
+  assert.equal(rows.reduce((n,r)=>n+r.ids.length,0),36)
+  tailSet.add(rows.map(r=>r.ids.join(',')).join('/'))
+  for(const [j,row] of rows.entries()){
+   assert.equal(row.ring,j+2)
+   assert.equal(row.ids.length,row.x.length)
+   assert.ok(row.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-row.x[k-1]>=13)))
+   if(j)assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+  }
+ }
+ assert.equal(tailSet.size,97)
+ // Rebuild each link from parent counts independently of the layout.
+ const levels=[null,Array.from({length:36},(_,i)=>({parents:Array(1+i%2)}))]
+ for(let d=1;d<=8;d++){
+  const children=[]
+  for(const [i,p] of levels[d].entries()){
+   const n=4-p.parents.length
+   p.kids=Array.from({length:n+1},(_,j)=>children.length+j)
+   for(let j=0;j<n;j++)children.push({parents:j?[i]:[i-1,i]})
+  }
+  levels.push(children)
+ }
+ const linkOf=([d,i])=>{
+  const p=levels[d][i]
+  return [...p.parents.map(k=>[d-1,k]),[d,i+1],...p.kids.map(k=>[d+1,k]).reverse(),[d,i-1]]
+ }
+ for(const [key,[center,...corners]] of Object.entries(blocked)){
+  if(triples[key])continue
+  const diagram=tails[key]||repeats[key]
+  const active=([d,i])=>d===1?(i%2?'110110110':'110111101')[2*Math.floor(i/2)%9]==='1':!!diagram[d-2]?.ids.includes(i)
+  assert.ok(active(center)&&corners.length===4&&corners.every(active),key)
+  const ring=linkOf(center).map(String)
+  const ix=corners.map(v=>ring.indexOf(String(v)))
+  assert.ok(ix.every(i=>i>=0)&&[1,-1].some(dir=>ix.every((i,j)=>i===(ix[0]+dir*j+7)%7)),key)
+  for(const v of corners){
+   const quiet=linkOf(v).filter(q=>String(q)!==String(center)&&!ring.includes(String(q)))
+   assert.ok(quiet.length===4&&!quiet.some(active),key)
+  }
+ }
+ for(let k=-26;k<=26;k++){
+  const {turns,rays}=doubleTurn(k/100)
+  for(const [j,v] of rays.entries()){
+   assert.ok(Math.abs(Math.hypot(...v)-1)<1e-10)
+   assert.ok(Math.abs(Math.hypot(...v.map((x,i)=>x-rays[(j+1)%7][i]))-1)<1e-10)
+  }
+  assert.ok(turns.every(t=>t>0&&t<180))
+  assert.ok(Math.abs(turns.reduce((x,y)=>x+y)-720)<1e-9)
+ }
+ assert.equal(Object.keys(triples).length,16)
+ for(const [key,rows] of Object.entries(triples)){
+  assert.equal(rows.reduce((s,r)=>s+r.ids.length,0),37)
+  const outside=new Set()
+  for(const start of [0,4]){
+   const [o,...group]=blocked[key].slice(start,start+4)
+   const ring=linkOf(o)
+   const a=ring.findIndex(q=>String(q)===String(group[2]))
+   const five=Array.from({length:5},(_,j)=>ring[(a+j+6)%7])
+   assert.deepEqual(five.slice(1,4),group.slice().reverse())
+   for(const [j,v] of five.entries()){
+    assert.ok(rows[v[0]-2].ids.includes(v[1]))
+    const b=linkOf(v),k=b.findIndex(q=>String(q)===String(o))
+    const extra=[...b,...b].slice(k+2,k+6)
+    if(j===0||j===4){
+     const near=linkOf(five[j===0?1:3]).map(String)
+     if(near.includes(String(extra[0])))extra.pop()
+     else extra.shift()
+    }
+    for(const q of extra){
+     outside.add(String(q))
+     assert.equal(rows[q[0]-2].ids.includes(q[1]),false)
+    }
+   }
+  }
+  assert.equal(outside.size,28)
+ }
+ console.log('16 double failures at 37 sites pass.')
+ console.log('133 four-corner obstructions and 53 projected double turns pass.')
+ for(const [key,parents] of Object.entries({G57:['S02','S07'],G59:['S03','S05']})){
+  const rows=expansions[key]
+  for(const [d,i] of grownConflicts)assert.ok(rows[d-2].ids.includes(i))
+  for(const [d,lo,hi] of [[2,22,23],[2,37,38],[3,55,57],[3,94,96],[4,136,143],[4,238,245]]){
+   assert.ok(rows[d-2].ids.every(j=>j<lo||j>hi))
+  }
+  assert.equal(rows.reduce((n,r)=>n+r.ids.length,0),+key.slice(1))
+  for(const name of parents)for(const [j,r] of triples[name].entries())assert.ok(r.ids.every(i=>rows[j].ids.includes(i)))
+  for(const [j,r] of rows.entries()){
+   assert.ok(r.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-r.x[k-1]>=13)))
+   if(j)assert.ok(r.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+  }
+ }
+ for(const key of ['H53','H53R']){
+  const rows=expansions[key]
+  assert.deepEqual(rows.map(r=>r.ids.length),[31,22])
+  const [inner,outer]=rows
+  for(const r of rows){
+   assert.ok(r.x.every((x,i)=>x>=43.99&&x<=356.01&&(!i||x-r.x[i-1]>9.5)))
+  }
+  assert.deepEqual(outer.ids.filter((i,j)=>!outer.connected[j]),[outer.ids[0],outer.ids[11]])
+  for(const start of [0,11]){
+   const parents=outer.parents.slice(start,start+11)
+   assert.deepEqual(parents.map(p=>p.length),[2,1,2,1,1,2,1,1,2,1,2])
+   assert.equal(new Set(parents.flat()).size,6)
+   assert.ok(parents.flat().every(i=>inner.ids.includes(i)))
+  }
+  for(let j=0;j<11;j++)assert.equal((outer.ids[j+11]-outer.ids[j]+117)%117,39)
+ }
+ console.log('Both exclusions and both 53-site diagrams with 2,3,3,2 gaps pass.')
+ const nextCases=Object.entries(expansions).filter(([key])=>/^[JK]/.test(key))
+ assert.equal(nextCases.length,20)
+ const distinct=new Set()
+ for(const [name,rows] of nextCases){
+  const shallow=name.startsWith('K')
+  assert.equal(rows.length,shallow?3:5)
+  assert.equal(rows.reduce((n,r)=>n+r.ids.length,0),shallow?71:66)
+  distinct.add(rows.map(r=>r.ids.join(',')).join('/'))
+  for(const [j,row] of rows.entries()){
+   assert.ok(row.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-row.x[k-1]>=8.8)),name)
+   if(j)assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+  }
+  const runs=[]
+  for(const linked of rows[1].connected){
+   if(!linked)runs.push(0)
+   runs[runs.length-1]++
+  }
+  if(shallow){
+   assert.deepEqual(runs,[8,8,8])
+   const chosen=new Set(rows[2].parents.flat().map(i=>Math.floor(rows[1].ids.indexOf(i)/8)))
+   assert.deepEqual([...chosen],[name==='K71'?2:0])
+  }else assert.equal(runs.filter(n=>n===11).length,2)
+ }
+ assert.equal(distinct.size,20)
+ for(const [i,counts] of [[1,[18,22,24,11]],[2,[18,22,24,11]],[3,[17,22,25,11]],[4,[17,22,25,11]]]){
+  const rows=expansions['L0'+i]
+  assert.deepEqual(rows.map(r=>r.ids.length),counts)
+  assert.ok(rows[3].connected.slice(1).every(Boolean))
+  for(const [j,row] of rows.entries()){
+   assert.ok(row.x.every((x,k)=>x>=43.99&&x<=356.01&&(!k||x-row.x[k-1]>=10)))
+   if(j)assert.ok(row.parents.flat().every(i=>rows[j-1].ids.includes(i)))
+  }
+ }
+ const patches=Object.entries(expansions).filter(([key])=>/^[JL]/.test(key))
+ assert.equal(patches.length,22)
+ const allRuns=patches.map(([,rows])=>terminalRuns(rows))
+ assert.ok(allRuns.every(r=>r.length>0))
+ assert.deepEqual([3,5,6].map(d=>allRuns.flat().filter(r=>r.ring===d).length),[36,4,12])
+ const cut=piercing()
+ for(const face of cut.faces)for(const [j,u] of face.entries())
+  assert.ok(Math.abs(Math.hypot(...u.map((x,i)=>x-face[(j+1)%3][i]))-1)<1e-11)
+ assert.ok(cut.a[2]<0&&cut.b[2]>0&&cut.t>0&&cut.t<1)
+ assert.ok(cut.weights.every(w=>w>.049))
+ assert.ok(cut.hit.every((x,k)=>Math.abs(x-cut.faces[1].reduce((v,f,i)=>v+cut.weights[i]*f[k],0))<1e-12))
+ console.log('All 52 runs, 22 excluded sets, nine unit faces and a strict crossing pass.')
  const survivors=testedRuns[9].flatMap(r=>r.sites)
  assert.deepEqual(survivors,[13,14,15,16,17,18,19,20,28,29,30,31,32,33,34,35,45,46,47,48])
  assert.deepEqual(additions,[16,17,31,32])

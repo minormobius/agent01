@@ -8,7 +8,7 @@
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="reach.css">
  <link rel="stylesheet" href="pleat.css">
- <link rel="stylesheet" href="returns.css?v=31">
+ <link rel="stylesheet" href="returns.css?v=53">
 </head>
 <body>
 <header><nav class="wrap" aria-label="Seven around">
@@ -19,7 +19,7 @@
 <main class="wrap">
  <div class="intro">
   <div><p class="eyebrow">Seven around &nbsp; / &nbsp; Flat zigzags</p><h1>The three-step return</h1></div>
-  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a> · <a href="#binary">Three and nine steps</a></p>
+  <p class="deck">Fold a zigzag onto one triangle. Its spine comes back every three steps. If three disjoint copies approach that same shape, the whole first ring has to come back too. <a href="#paths">Two paths</a> · <a href="#match">Layer order</a> · <a href="#outer">First ring</a> · <a href="#eleven">The crossing</a> · <a href="#outward">Nine steps ruled out</a></p>
  </div>
  <div class="lab">
   <section class="glass" aria-label="Cross section through a returning edge">
@@ -154,24 +154,91 @@
    <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/ec2eb211e394b28279423f6135d4e130c9d527f3/seven/lab/forever/screw/adjacent.md">Edges between tips →</a><a href="tips.html">Test the six tips →</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/outer.md">Two steps</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/spokes.md">One corner</a><a href="https://github.com/minormobius/agent01/blob/8742cedf751db80bf5c6b99dec4693dbc8009139/seven/lab/forever/screw/isolated.md">Isolation proof →</a></div>
   </div>
  </section>
+ <section class="notes" id="eleven">
+  <div class="panel">
+   <p class="eyebrow">Eleven sites &nbsp; / &nbsp; A 3D crossing</p>
+   <h2>Where the fans collide</h2>
+   <div class="modes" role="group" aria-label="Geometry shown">
+    <button data-fans="cut">Edge and face</button>
+    <button data-fans="full">Both fans</button>
+   </div>
+   <svg id="pierce" viewBox="0 0 400 320" role="img" aria-label="The orange unit edge pierces the interior of the green triangle at the white dot."></svg>
+   <label for="incline">Tilt the face <output id="incline-value"></output></label>
+   <input type="range" id="incline" min="0" max="90" value="42">
+   <div class="modes" role="group" aria-label="View angle">
+    <button data-tilt="0">Face on</button><button data-tilt="42">Tilted</button><button data-tilt="90">Edge on</button>
+   </div>
+   <div class="strip" id="cut-result" aria-live="polite"></div>
+   <p class="fine">One example from the angle search. The white point is inside the green triangle. Tilt to 90° to see the orange edge pass from one side to the other.</p>
+  </div>
+  <div>
+   <p class="eyebrow">Proof draft &nbsp; / &nbsp; Binary comparison</p>
+   <h2>All 22 patterns fail</h2>
+   <p>Every remaining pattern had a run of eleven active sites with quiet children. Only the middle seven matter. Two groups of four share the central site, like two fans meeting at a hinge.</p>
+   <p>The three quiet neighbors of that site fix a common direction of motion. Each fan can still fold through a range of angles. Could the parents stay one unit apart while the triangles avoid one another?</p>
+   <p>The proof splits the possible angles into smaller ranges until each fails a strict test. The counts below cover every range, including its endpoints.</p>
+   <div class="figures">
+    <div>Wrong distance between parents <strong>151,276</strong></div>
+    <div>Wrong direction of motion <strong>924</strong></div>
+    <div>Edge crosses the other fan <strong>285,116</strong></div>
+    <div>Unresolved ranges <strong>0</strong></div>
+   </div>
+   <p>A crossing strictly inside both the edge and the face persists if the vertices move a little. An embedded sheet can never approach that shape.</p>
+   <div class="weight-links"><a href="#spread">Find all 52 runs ↓</a><a href="https://github.com/minormobius/agent01/blob/30f7850cb725b5b0f78af6e8437db13aae95c992/seven/lab/forever/screw/eleven.md">Read the crossing proof →</a><a href="https://github.com/minormobius/agent01/blob/30f7850cb725b5b0f78af6e8437db13aae95c992/seven/lab/forever/screw/eleven.cpp">Check the intervals →</a></div>
+  </div>
+ </section>
+ <section class="notes" id="outward">
+  <div>
+   <p class="eyebrow">From a patch to the whole sheet</p>
+   <h2>Why nine steps fail at D = 0</h2>
+   <p>On a lone flat zigzag the nine-step pattern gives an active tip E₄ beside a quiet W₂. Their neighbors on ring two cannot all stay quiet. They cannot all be active either.</p>
+   <p>That mix forces activity on ring three. From there, one active site forces another on the next ring within 32 steps along the rim. A run that ends too soon would make the two fans collide or violate the earlier three-corner rule.</p>
+   <p>Now the binary weights matter. Each more distant active site can pay one unit back to each of at most 134 nearby sites on ring three. An active site on ring three would collect from every higher ring. The expected amount sent must equal the expected amount received.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/30f7850cb725b5b0f78af6e8437db13aae95c992/seven/lab/forever/screw/outward.md">Read the outward argument →</a><a href="https://github.com/minormobius/agent01/blob/30f7850cb725b5b0f78af6e8437db13aae95c992/seven/lab/forever/screw/eleven.py">Check the runs →</a></div>
+  </div>
+  <div class="panel">
+   <p class="eyebrow">Equal weights &nbsp; / &nbsp; Probability</p>
+   <h2>Take more rings</h2>
+   <label for="depth-payment">Higher rings <output id="payment-count"></output></label>
+   <input type="range" id="depth-payment" min="0" max="6" value="2">
+   <div class="figures">
+    <div>Maximum sent per site <strong>134</strong></div>
+    <div>Received at an active site on ring three <strong id="payment-received"></strong></div>
+   </div>
+   <div class="strip" id="payment-result" aria-live="polite"></div>
+   <p>Let the number of rings grow without bound. The probability goes to zero. The same argument applies at every depth from three onward. It allows the outer activity to change from block to block.</p>
+   <p class="fine">This excludes the nine-step word in the selected binary law on a lone flat zigzag. The general 3D question and positive exponents remain open. Independent review is pending.</p>
+  </div>
+ </section>
  <section class="notes" id="binary">
   <div>
-   <p class="eyebrow">Eight rings &nbsp; / &nbsp; Proof draft</p>
-   <h2>How far must motion spread?</h2>
+   <p class="eyebrow">Earlier tests &nbsp; / &nbsp; Twelve rings</p>
+   <h2>How the earlier bounds grew</h2>
+   <p><a href="#outward">The full argument above</a> excludes nine steps at D = 0. The figures here record necessary conditions from earlier tests.</p>
    <p>At least <strong>two thirds of the weight</strong> must lie off the spine in the binary case. Each active vertex counts once. Inactive vertices move negligibly compared with every active vertex.</p>
    <div class="figures">
     <div>All binary patterns <strong>2/3 · 66.67%</strong></div>
     <div>Three-step pattern <strong>7/10 · 70%</strong></div>
-    <div>Nine-step pattern <strong>43/52 · 82.69%</strong></div>
+    <div>Nine-step pattern <strong>50/59 · 84.75%</strong></div>
    </div>
    <p>The key is a local limit. At an active corner away from the spine, five neighbors in a row can’t all stay inactive. Their directions would turn in a plane, 60° at a time. One of the other two neighbors would have to pull the wrong way along a shared edge.</p>
    <p>A second rule breaks the thin chain. From ring two outward, each active vertex must touch a triangle with all three corners active. Without one, the turns around seven neighbors add up to an odd multiple of 60°. They can’t close.</p>
+   <p>In the nine-step pattern, each block needs at least <strong>37 more active sites</strong> beyond the thirteen first-ring tips. The count through ring twelve allows different patterns in every block. The earlier bound was 49/58 through eleven rings.</p>
+   <div class="figures">
+    <div>One block, rings 2–12 <strong>At least 37</strong></div>
+    <div>Repeating through ring 8 <strong>At least 54</strong></div>
+    <div>Repeating through ring 6 or 7 <strong>At least 66</strong></div>
+    <div>Repeating through ring 5 <strong>At least 75</strong></div>
+   </div>
+   <p>An active site inside ring nine costs at least five active sites across rings nine to twelve. Otherwise a short run would end in a forbidden triple or four blocked corners. The last three rows count repeated sets confined through the indicated ring. Only the active sites have to repeat. Their speeds and directions may vary.</p>
+   <p>Try <strong>36 fails</strong> in the viewer. O01–O07 are the last seven open placements. Each fails at the white center on ring seven, even allowing help from the next block.</p>
+   <p>In the separate repeat search, four consecutive corners eliminate all 36 previous placements at 34 sites. None pass at 35. All 90 at 36 fail around a center on ring seven. The sixteen at 37 survive that test, then fail twice on ring two. The one-sided rule left two patterns at 53 through ring eight. Both fail the new acute-angle test.</p>
    <p class="fine">These are lower bounds for the zero growth exponent. They leave the existence of an infinite sheet open. The exponent slider above covers a different weighting rule.</p>
-   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md">Read the two-thirds proof →</a><a href="#nine">Inspect the nine steps ↓</a></div>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/b038d224a3ede06278794c62d2e8230758eb125b/seven/lab/forever/screw/twelve.md">Read the 50/59 proof →</a><a href="https://github.com/minormobius/agent01/blob/4163f5782b7ab1e2f3bb389812bafd422bff0248/seven/lab/forever/screw/ends.md">Read the two-thirds proof →</a><a href="#nine">Inspect the nine steps ↓</a></div>
   </div>
   <div class="panel" id="spread">
-   <p class="eyebrow">Rings two to eight &nbsp; / &nbsp; Proof draft</p>
-   <h2>Which patterns can repeat?</h2>
+   <p class="eyebrow">Outer rings &nbsp; / &nbsp; Activity</p>
+   <h2>The 22 excluded patterns</h2>
    <div class="modes" role="group" aria-label="Spine pattern">
     <button data-period="3">Three steps</button><button data-period="9">Nine steps</button>
    </div>
@@ -179,14 +246,32 @@
     <button data-count="outer">Patterns</button><button data-count="minimum">20 fails</button><button data-count="clash">16 fails</button><button data-count="spacing">Spacing</button>
    </div>
    <div class="modes" id="pattern-picks" role="group" aria-label="Outer activity pattern">
-    <button data-shape="current">30 sites</button><button data-shape="joined">26 fails</button><button data-shape="open">26 open</button><button data-shape="chain">23 fails</button>
+    <button data-shape="grown"><strong>66/75</strong><span>fail</span></button>
+    <button data-shape="triple"><strong>37</strong><span>fails</span></button>
+    <button data-shape="tail"><strong>36</strong><span>fails</span></button>
+    <button data-shape="front"><strong>34</strong><span>fails</span></button>
+    <button data-shape="current"><strong>30</strong><span>fails</span></button>
+    <button data-shape="joined"><strong>26</strong><span>fails</span></button>
+    <button data-shape="open"><strong>26</strong><span>open</span></button>
+    <button data-shape="chain"><strong>23</strong><span>fails</span></button>
+
    </div>
    <div id="candidate-picks">
     <button id="previous-case" aria-label="Previous placement">←</button>
-    <select id="candidate-case" aria-label="Choose a 30-site placement"></select>
+    <select id="grown-case" aria-label="Choose a repeat"><option value="L01">75 · L01</option><option value="L02">75 · L02</option><option value="L03">75 · L03</option><option value="L04">75 · L04</option><option value="K71">71 · Ruled out</option><option value="K71R">71 · Reversed</option><option value="H53">53 · Ruled out</option><option value="H53R">53 · Reversed</option><option value="G57">57 · Ruled out</option><option value="G59">59 · Ruled out</option></select>
+    <select hidden id="triple-case" aria-label="Choose a 37-site repeat"></select>
+    <select hidden id="tail-case" aria-label="Choose a 36-site placement"></select>
+    <select hidden id="repeat-case" aria-label="Choose a 34-site repeat"></select>
+    <select hidden id="candidate-case" aria-label="Choose a 30-site placement"></select>
     <button id="next-case" aria-label="Next placement">→</button>
    </div>
+   <div id="source-picks" class="modes" role="group" aria-label="Highlight a run or starting placement">
+    <button data-source="0">All sites</button><button data-source="1">Left run</button><button data-source="2">Middle</button><button data-source="3">Right</button>
+   </div>
    <svg id="spread-ring" viewBox="0 0 400 340" role="img" aria-labelledby="spread-note"></svg>
+   <div id="gap-picks" class="modes" role="group" aria-label="Highlight a gap between shared children">
+    <button data-span="0">All</button><button data-span="1" aria-label="First gap, two steps">2</button><button data-span="2" aria-label="Second gap, three steps">3</button><button data-span="3" aria-label="Third gap, three steps">3</button><button data-span="4" aria-label="Fourth gap, two steps">2</button>
+   </div>
    <div class="fine" id="spread-note"></div>
    <div class="modes" id="group-picks" role="group" aria-label="Select a run or a pair"></div>
    <div id="outer-slider" hidden>
@@ -196,10 +281,10 @@
    <div id="spacing-slider" hidden><label for="spread-pick">Candidate child <output id="spread-index"></output></label>
    <input type="range" id="spread-pick" min="0" max="3" value="0"></div>
    <div class="strip" id="spread-result" aria-live="polite"></div>
-   <a class="fine paper" href="#pairs">Compare two 30-site placements ↓</a>
+   <a class="fine wheel-link" href="#eleven">Why the two fans cross ↑</a>
    <details class="count-proof">
     <summary>What do the colors mean?</summary>
-    <p>In <strong>Patterns</strong>, orange marks the selected ring. Each dot is an active site. Lines show edges between displayed sites, with extra space between groups. Choose a letter to compare placements. The digits move the outer groups one step along ring three. The open boundary allows activity in a neighboring block. Repeating the pattern fixes that activity.</p>
+    <p>Each dot is an active site. In the 66-site and 75-site sets, coral marks four pinned children. The white dot between the two pairs is the shared child. In K71 and H53, white marks children shared by two active parents. In K71 the coral sites mark two incompatible visits to the same star. In H53 the two coral pairs force acute angles. The numbers count steps between them. Use the gap buttons below the diagram to compare the two runs. In G57 and G59, select a starting placement to show its 37 sites in white. Orange marks the selected ring. Lines show edges, with extra space between groups. In failed patterns coral marks the excluded corners and white marks their center. S01–S08 show two separate blocked triples. O01–O07 have open sides. T01–T45 are repeats reaching ring eight. W01–W18 are the previous 34-site attempts. R reverses the reading direction. For W18 the drawing puts the wraparound group together.</p>
     <p>In <strong>20 fails</strong>, orange marks a run and white outlines show the four sites added to the old placement. This candidate forces an impossible fold.</p>
     <p><strong>Why 16 fails.</strong> Each red pair lands on the same star of triangles in the limiting sheet. The neighboring open circles in orange mark opposite sides that would both have to stay quiet. The motion at the two visits can have different speeds.</p>
     <p><strong>Spacing test.</strong> This earlier argument counts groups using only the distance between them. In nine steps it gives a weaker bound because it counts E8 and E1 together.</p>
@@ -208,17 +293,59 @@
    </details>
   </div>
  </section>
+ <section class="notes" id="corners">
+  <div>
+   <p class="eyebrow">Two corners &nbsp; / &nbsp; Proof draft</p>
+   <h2>One angle, two incompatible answers</h2>
+   <p>Choose the 53-site pattern. The coral pair at 16 and 17 has no active children. This forces the angle from 16 to 18 at their parent to be acute. Thirty positions along ring two the same angle appears between 46 and 48. Sites 46, 47 and 48 are quiet, so two turns of 60° make that angle 120°. Both readings of H53 fail.</p>
+   <h2>Four quiet rays and a fifth</h2>
+   <p>In K71, the coral sites 27 and 42 see the same seven rays. Three neighboring rays are quiet at both visits. That fixes the direction of motion, even when the speed changes. Site 27 adds a fourth quiet ray. Site 42 adds a fifth across a gap. The gap must lie in the same plane as the other five. The remaining edge would have to move in opposite directions at its two ends. Reversing K71 gives the same conflict at 21 and 51.</p>
+   <p>With activity confined through ring five, four patterns at 75 passed the earlier tests. Choose L01–L04 to compare them. Each has a single run of eleven on ring five.</p>
+   <p>With six or seven rings the lower bound is 66. In J01–J09 and their reversals two runs of eleven stop on ring three. Their motion directions must agree point by point. A smaller group grows to ring six. The crossing proof now eliminates all of these patterns.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/2783ebf5b846aa1ba55d48563e54b8820512eb73/seven/lab/forever/screw/splitarc.md">Read the fifth-ray proof →</a><a href="https://github.com/minormobius/agent01/blob/2783ebf5b846aa1ba55d48563e54b8820512eb73/seven/lab/forever/screw/splitarc.py">Replay the new counts →</a></div>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/twopins.md">Read the acute-angle proof →</a><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/twopins.py">Replay the count →</a></div>
+   <p class="eyebrow">Three corners &nbsp; / &nbsp; Proof draft</p>
+   <h2>One quiet side is enough</h2>
+   <p>In S01, look at the white centers 18 and 33. Each has three active children in a row. The neighbors outside each triple are quiet, including three on each flank. The motion equations leave one family of folds. Its rays land on a circle, and two arcs cross unless the first three directions repeat exactly.</p>
+   <p>An exact repeat forces a fold back. The two rays on either side of one remaining neighbor would then be more than 120° apart. Two 60° steps can’t span that gap. Each triple needs another active site, and no single site can help both.</p>
+   <p>Keeping all 37 sites is expensive. In every one of the sixteen cases, even eleven additions leave a conflict. Any repeat below 49 must give up at least one of the old sites.</p>
+   <p>The new proof uses the direction of motion at the center. The exact return forces all seven neighbors to move. On either side of the triple, three quiet neighbors would force a last turn that cannot close. One quiet side rules the pattern out.</p>
+   <p>In G57 and G59 the blocked triples reach the first rim. Look at centers 20 and 35 on ring two. The earlier scan skipped this boundary. Keeping every dot in either pattern now costs at least 81 sites in a repeat confined through ring eight.</p>
+   <p>The previous search through ring eight left just two patterns at 53. One reverses the other. Both end at ring three, with two runs of eleven. The shared children are spaced 2, 3, 3, 2 steps apart. Select the middle gaps in the diagram to find their common endpoint.</p>
+   <p>In the left run of H53, look at sites 67, 70 and 73. They can’t all fold onto one point. That would force the two edges from site 70 to its parents to meet at an angle other than 60°. In each run, one of the middle gaps must span more than 1/4000 of an edge length in space. This local constraint also applies to the run of eleven in K71.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/paired.md">Why one gap must stay open →</a><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/oneflank.md">Read the one-sided proof →</a><a href="https://github.com/minormobius/agent01/blob/a0361c67496cebd0b73e536ee98d8f1abf1e2607/seven/lab/forever/screw/oneflank.py">Replay the search →</a></div>
+   <p class="eyebrow">Four corners &nbsp; / &nbsp; Proof draft</p>
+   <h2>One trip around the star turns twice</h2>
+   <p>Pick four consecutive active corners around a center. Each corner has four neighbors outside the star. If they all stay quiet, their rays turn by 60° three times. The first ray points exactly opposite the last.</p>
+   <p>That leaves one continuous parameter and sixteen ways to fold the first five edges, up to reflection. Most fail because two vertices disagree on how to move along an edge. One family needs a different test.</p>
+   <p>Cut a tiny sphere around the center. An embedded sheet draws a simple loop on the sphere. Viewed around an axis that misses the loop, it can go around at most once. The last family would have to go around <strong>twice</strong>.</p>
+   <p>At zero on the slider, the first three directions repeat. Five turns of 120° and two of 60° give 720°. The replay checks that the entire branch keeps that winding, even when the directions separate.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/06818fcac01f67c0af4d3790b9e97726d916538d/seven/lab/forever/screw/four.md">Read the proof →</a><a href="https://github.com/minormobius/agent01/blob/06818fcac01f67c0af4d3790b9e97726d916538d/seven/lab/forever/screw/four.cpp">Check the angles →</a><a href="https://github.com/minormobius/agent01/blob/06818fcac01f67c0af4d3790b9e97726d916538d/seven/lab/forever/screw/four.py">Replay the count →</a></div>
+  </div>
+  <div class="panel" id="winding">
+   <p class="eyebrow">Seven edges &nbsp; / &nbsp; One axis</p>
+   <h2>Trace the double turn</h2>
+   <svg id="turn-plot" viewBox="0 0 400 350" role="img" aria-labelledby="turn-result"></svg>
+   <p class="fine">Each dot gives the bearing of a ray. Read counterclockwise from the inner 0. The path moves outward for legibility. Only angles carry geometric meaning.</p>
+   <label for="turn-count">Edges traced <output id="turn-step"></output></label>
+   <input id="turn-count" type="range" min="1" max="7" step="1" value="7">
+   <label for="turn-z">Shape parameter z <output id="turn-param"></output></label>
+   <input id="turn-z" type="range" min="-.26" max=".26" step=".01" value="0">
+   <div id="turn-result" class="strip" aria-live="polite"></div>
+   <div class="weight-links"><a href="#spread">Inspect the failed placements ↑</a></div>
+  </div>
+ </section>
  <section class="notes" id="mixing">
   <div>
    <p class="eyebrow">Nine steps &nbsp; / &nbsp; Proof draft</p>
-   <h2>Can the sheet switch patterns?</h2>
-   <p><strong>Every block that reaches the minimum must choose the same 30 sites.</strong> This holds even across the spine or with larger blocks in between. The blocks share the same limiting positions, so a turn forced in one can rule out a choice in another.</p>
+   <h2>Why the earlier patterns clash</h2>
+   <p>Before the five-corner test, thirteen 30-site placements survived. No two different placements could coexist, even across the spine or with larger blocks in between. The blocks share the same limiting positions, so a turn forced in one can rule out a choice in another.</p>
    <p>Of the 78 different pairs, 60 disagree at site 44 or 49. Eight fail one ring farther out. The last ten differ only in the placement of the outer groups. Try A00 and A10 to see how changing a single digit forces a conflict on ring four.</p>
-   <p>At the lower bound, the search for an activity pattern comes down to twelve choices. A motion could still require more sites.</p>
+   <p>This earlier test applies to the thirteen discarded placements. The four-corner proof also excludes the 34-site repeats individually.</p>
    <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/turn.md#5-no-mixing-at-the-minimum">See why all 78 pairs fail →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/same.py">Check each pair →</a></div>
   </div>
   <div class="panel" id="pairs">
-   <p class="eyebrow">All 13 placements &nbsp; / &nbsp; Pair test</p>
+   <p class="eyebrow">Earlier 30-site cases &nbsp; / &nbsp; Pair test</p>
    <h2>Compare two blocks</h2>
    <div id="block-picks">
     <label>First block<select id="block-a"></select></label>
@@ -238,8 +365,8 @@
    <p>Adding sites 16, 17, 31 and 32 closes those gaps. But the longer runs force two directions to meet at a right angle. One possible fold pulls a shared edge apart. The other cannot fit the spine.</p>
    <p>One 23-site attempt sends a single chain out to ring eight. Site 261 touches no fully active triangle. The new face rule and the repeated shapes rule out all placements with 25 sites or fewer beyond the first rim.</p>
    <p>The 26-site repeat fails at site 49. Its two quiet neighbors would force sites 17 and 21 to land at the same point in space. That would put two first-ring edges at angles the folded spine can’t make together.</p>
-   <p>The thirteen active tips now need <strong>at least 30 more sites</strong> through ring eight. That gives <strong>43 off the spine for every nine on it</strong>. Of the thirteen placements at this bound, twelve pass the local tests when repeated. Their 3D motions remain open.</p>
-   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/turn.md">43/52 proof →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/turn.py">All 13 placements →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/odd.md">Why 23 fails →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/fifth.md">Why 20 fails →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/nine.md">Why 16 fails →</a></div>
+   <p>The next search found thirteen placements at 30. Twelve passed the first repeat test. The five-corner argument above rules out all thirteen.</p>
+   <div class="weight-links"><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/turn.md">Earlier 43/52 proof →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/turn.py">All 13 placements →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/odd.md">Why 23 fails →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/fifth.md">Why 20 fails →</a><a href="https://github.com/minormobius/agent01/blob/7c5309b996b369af117ea3b7d65f4df99cd3888f/seven/lab/forever/screw/nine.md">Why 16 fails →</a></div>
   </div>
   <div class="panel" id="nine">
    <p class="eyebrow">Nine steps &nbsp; / &nbsp; Three runs</p>
@@ -293,6 +420,6 @@
  </section>
  <footer><a href="contact.html#three">← The earlier three-copy bound</a><a href="./#library">All explorers ↑</a></footer>
 </main>
-<script type="module" src="returns.js?v=31"></script>
+<script type="module" src="returns.js?v=53"></script>
 </body>
 </html>
