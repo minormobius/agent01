@@ -202,7 +202,9 @@ bin intersecting the permitted speed interval. At speed 1 either
 formula agrees. Integer score sums cannot reach the sentinel 200
 on a feasible walk. The checker bounds each finite knot value by
 13 in absolute value before the optional [polar correction](star_tilt.md).
-That correction adds less than 3 in magnitude at each knot.
+The [general correction](star_charge.md) allows coefficients
+of magnitude up to 1, adding at most 3.142 plus a rounding unit
+in magnitude at each knot.
 Including interpolation reserves each term has magnitude below
 17 and a walk has at most seven terms.
 
@@ -426,6 +428,6 @@ by rational bounds. The arctangent for α uses the half-angle
 formula with tan(α/2)=√(1/2) followed by subtraction of π/4.
 The resulting argument has magnitude below .18. At degree 55 the
 alternating remainder is below 10⁻¹⁶ even after doubling.
-Each of the four modes returned OPEN on all 56 rotations and
+Each of the five modes returned OPEN on all 56 rotations and
 sign choices with the test budget. These checks can detect a
 false exclusion. Coverage of other stars still requires the proof.

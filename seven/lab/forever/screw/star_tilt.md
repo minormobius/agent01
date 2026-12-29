@@ -96,6 +96,6 @@ from this directory.
 
     python3 -BS star_early.py --archive PATH --layer 4
 
-All four modes kept the 56 positive controls in [star_edges.py](star_edges.py).
+The first four modes kept the 56 positive controls in [star_edges.py](star_edges.py).
 This is a check for accidental rejection. The proof obligations
 for unlisted height boxes are unchanged.

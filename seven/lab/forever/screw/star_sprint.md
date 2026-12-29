@@ -73,7 +73,7 @@ the listed heights, see [§6](star_chain.md#6-four-invalid-upper-examples-in-the
 
 For a larger search, the C++ executable takes a node budget per box,
 a maximum cell count, a number of passes and an optional projection
-switch (10 to 500) followed by an optional refinement mode (0 to 3).
+switch (10 to 500) followed by an optional refinement mode (0 to 4).
 Standard input starts with the number of jobs. Each job is a row with
 its integer index, the threshold 4764940 in millionths of ΣF and 14
 integer height bounds in trillionths. The exit status is 1 if any job
@@ -138,7 +138,7 @@ box follows by symmetry.
 propagate the angular constraints back to the heights on each
 face. In particular a small longitude can now be split directly.
 The worked example there is round-three index 829, unrelated to
-the count of 829 round-four boxes. All four search modes also
+the count of 829 round-four boxes. All five search modes also
 preserved 56 examples with known motions in `star_edges.py`.
 
 The chain now caches the interval arctangent at the precise pair
@@ -165,6 +165,13 @@ on all 13,043 eligible rows passing the geometry check.
 Mode 3 [uses the bound in the prices](star_tilt.md), proving
 round-two index 860 in 11,306 visits and covering two further
 boxes by symmetry.
+
+Mode 4 uses [a general weighted face theorem](star_charge.md).
+The identity dφ = x dT + y dU holds on each legal face interior.
+It leads to an edge test for arbitrary fold coefficients, including
+sign changes and assigned polar jumps. On the original grid every
+nonempty weighted sum interval after geometry shrinks by more than
+half. The chain can use this estimate even with no steep rays.
 
 ## From the initial grid
 

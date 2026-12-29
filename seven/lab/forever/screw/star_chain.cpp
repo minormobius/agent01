@@ -16,6 +16,7 @@ int largeProjection = 10;
 // 0 preserves the original search. 1 permits longitude cuts.
 // 2 also propagates the split folds back through the adjacent faces.
 // 3 also uses the weighted polar relation and corrected prices.
+// 4 instead uses the general weighted face formula on every box.
 int refinement = 0;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
@@ -91,7 +92,7 @@ struct Prices {
   int tr[4 * K];
   int first;
   void build(I x, I d, int toll = 0) {
-    assert(-14 <= toll && toll <= 14);
+    assert(-14 <= toll && toll <= 16);
     assert(x.lo >= 0 && x.hi <= Q && far0(d) <= 4 * Q);
     Curve c{int(truncDown(d.lo)), int(truncUp(d.hi)), toll};
     first = 0;
@@ -848,6 +849,7 @@ using namespace exact;
 int maxnodes = 100, rounds = 12, maxSize = 32;
 
 #include "star_cap.h"
+#include "star_charge.h"
 struct Branch {
   bool useCap = false;
   Chain test;
@@ -870,7 +872,7 @@ struct Branch {
   bool recurse(Frame v, int dep, int layers = 0) {
     visits++;
     levels = max(levels, dep);
-    if (visits > maxnodes || dep > 70)
+    if (visits > maxnodes || dep > (refinement == 4 ? 128 : 70))
       return false;
 
     if (refinement >= 2)
@@ -884,6 +886,9 @@ struct Branch {
     array<int, 7> toll{};
     int credit = 0;
     if (useCap && !balanced::adjust(v.q, v.f, v.rel, toll, credit))
+      return true;
+    if (refinement == 4 &&
+        !chord::adjust(v.q, v.f, v.rel, toll, credit, 16))
       return true;
     limitSum -= credit;
     int ans = test.run(v.q, v.f, rounds, maxSize, toll);
@@ -986,7 +991,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 3);
+  assert(refinement >= 0 && refinement <= 4);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);

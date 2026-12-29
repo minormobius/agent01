@@ -198,8 +198,11 @@ on that whole product completes the original box. It has the same
 threshold 4.764940. Nothing is inferred from failure to close
 the product within budget.
 
-The first number on a plan line selects the method. For the last
-three methods below N=16. The general chain uses mode 2 and switch 500.
+The first number on a plan line selects the method. For all methods
+with a further chain use N=16 and switch 500. Codes 17–19 use
+mode 2. Codes 20–21 use [the general weighted face formula](star_charge.md)
+of mode 4. Adding eight to a chain code selects the same budget
+after [intersecting the two masks](star_sector.md).
 
 | Code | Slices | Further chain visits allowed per box | Cells | Passes per node |
 |---:|---:|---:|---:|---:|
@@ -208,6 +211,8 @@ three methods below N=16. The general chain uses mode 2 and switch 500.
 | 17 | 16 | 35 | 32 | 10 |
 | 18 | 16 | 350 | 40 | 14 |
 | 19 | 16 | 3,600 | 56 | 15 |
+| 20 | 16 | 350 | 40 | 14 |
+| 21 | 16 | 3,600 | 56 | 15 |
 
 The driver reconstructs all masks before replaying these proofs.
 Use `--slices 16` to replay the finer group, including these
