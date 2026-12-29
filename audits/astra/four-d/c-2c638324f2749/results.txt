@@ -1,0 +1,17 @@
+Slope bounds: 1776 intervals, depth 10.
+Parent edge 151276, face sign 924, crossing 285116, depth 28.
+22 distinct sets, 52 double fans checked {3: 36, 6: 12, 5: 4}
+10 eight-gap windows, all contain 33, none contain 22
+Three signed steps, unit rays, W and the endpoint formula verified.
+paired
+Four sign lists. 8442 boxes, maximum depth 21.
+twopins
+Two pins. Edge 1752, cofactors 1651, maximum depth 11.
+eleven
+Slope bounds: 1566 intervals, depth 10.
+Parent edge 372894, face sign 1172, crossing 685031, depth 34.
+cycle
+Short fan: 991 leaves, depth 11.
+Junction: 283708 leaves, depth 27.
+Long fan: 1372 leaves, depth 15.
+  inner products 638, arc crossings 96, slope bounds 638.

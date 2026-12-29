@@ -1,0 +1,190 @@
+--- hist
+round 1 91b23c6a4c4c729c 132665 in 128678565 visits 1733 out 51 grid ids
+64273791 splits, 64404723 discards, 51 parked, 0 collapsed, 0 outside
+round 2 eb90a95f94d06e7f 1733 in 176830981 visits 14304 out 45 grid ids
+88420614 splits, 88408043 discards, 2324 parked, 5 collapsed, 4 outside
+round 3 216d454bf0066a6f 2512 in 51963104 visits 2672 out 29 grid ids
+25981632 splits, 25981472 discards, 0 parked, 0 collapsed, 0 outside
+round 4 0f1fea377793ed2d 2672 in 78281570 visits 1882 out 18 grid ids
+39140390 splits, 39141180 discards, 0 parked, 0 collapsed, 0 outside
+round 5 1a78cfb8c66a165b 1882 in 34161169 visits 2213 out 11 grid ids
+17080750 splits, 17080419 discards, 0 parked, 0 collapsed, 0 outside
+round 6 1e0ccdabd78c2728 2213 in 14914171 visits 3436 out 8 grid ids
+7457697 splits, 7456474 discards, 0 parked, 0 collapsed, 0 outside
+round 7 3b961ac21f8c119f 3436 in 7955268 visits 4148 out 8 grid ids
+3977990 splits, 3977278 discards, 0 parked, 0 collapsed, 0 outside
+--- pad
+Conditional factored geometry and stationary-point allowances verified.
+Exact polynomial plus mesh error below 69 millionths.
+Conditional speed, transverse radius and angle allowances verified.
+Conditional independent and path allowances below 90 and 191 millionths.
+--- pri
+Table image c04e1c51a9267693dc9f716348eb90869504df563e7be7d5575c6574bd2c9d05
+All 80 coarse records passed.
+737280 fine records passed, minimum slack in billionths for P, Qa, Qb: 941 993 993
+--- source_samples
+4 of 4 proved, 4 visits, max depth 0.
+--- light
+664 boxes round 662 corners: 0 bounds above the value, 0 corners lost, 339 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.141 0.443 0.704 1.254
+--- shutLight
+1008 boxes round 252 corners: 0 bounds above the value, 0 corners lost, 2061 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 4.822 6.738 8.806 12.200
+--- localgrid
+VW 23 active, all 155 columns cancel.
+VE 17 active, all 155 columns cancel.
+WE 33 active, all 155 columns cancel.
+All 73 nonzero pairs cancel. Exact flow replacement costs below 2e-16 per ray.
+3044 worker boxes, 3029 after initial geometry, none missing.
+268942 subdivision visits, 785 retained quarter boxes.
+All 600 listed samples locate in retained boxes after reflection.
+--- vp
+Relaxed pole score in [-156419512467, -156419512020] trillionths.
+Pole radius 0, cap 4000000000000, large-speed sum >= 100333519761, bounded-speed sum >= 117947525693 (trillionths).
+Pole radius 20000000, cap 3000000000000, large-speed sum >= 39958927961, bounded-speed sum >= 42459603311 (trillionths).
+Pole radius 50000000, cap 2500000000000, large-speed sum >= 1512330488, bounded-speed sum >= 4267206199 (trillionths).
+Strip 0. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 28181473438, bounded-speed sum >= 8670714605 (trillionths).
+Strip 1. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 43470561139, bounded-speed sum >= 12657150952 (trillionths).
+Strip 2. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 58761447800, bounded-speed sum >= 16477310408 (trillionths).
+Strip 3. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 74054399047, bounded-speed sum >= 20764488366 (trillionths).
+Strip 4. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 89349422632, bounded-speed sum >= 24240620505 (trillionths).
+Strip 5. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 104646480548, bounded-speed sum >= 28733482975 (trillionths).
+Strip 6. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 119945534702, bounded-speed sum >= 32733379946 (trillionths).
+Strip 7. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 135246546934, bounded-speed sum >= 36987300063 (trillionths).
+Strip 8. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 150549479016, bounded-speed sum >= 41310118334 (trillionths).
+Strip 9. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 165854292640, bounded-speed sum >= 45424038205 (trillionths).
+Strip 10. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 181160949483, bounded-speed sum >= 48959015206 (trillionths).
+Strip 11. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 196469411078, bounded-speed sum >= 53792220937 (trillionths).
+Strip 12. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 211779638946, bounded-speed sum >= 57739542717 (trillionths).
+Strip 13. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 227091594552, bounded-speed sum >= 62967364908 (trillionths).
+Strip 14. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 242806902720, bounded-speed sum >= 72129873725 (trillionths).
+VW 23 active, all 155 columns cancel.
+VE 17 active, all 155 columns cancel.
+WE 33 active, all 155 columns cancel.
+All 73 nonzero pairs cancel. Exact flow replacement costs below 2e-16 per ray.
+--- vwhole
+Relaxed pole score in [-156419512467, -156419512020] trillionths.
+Pole radius 0, cap 4000000000000, large-speed sum >= 100333519761, bounded-speed sum >= 117947525693 (trillionths).
+Pole radius 20000000, cap 3000000000000, large-speed sum >= 39958927961, bounded-speed sum >= 42459603311 (trillionths).
+Pole radius 50000000, cap 2500000000000, large-speed sum >= 1512330488, bounded-speed sum >= 4267206199 (trillionths).
+Strip 0. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 28181473438, bounded-speed sum >= 8670714605 (trillionths).
+Strip 1. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 43470561139, bounded-speed sum >= 12657150952 (trillionths).
+Strip 2. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 58761447800, bounded-speed sum >= 16477310408 (trillionths).
+Strip 3. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 74054399047, bounded-speed sum >= 20764488366 (trillionths).
+Strip 4. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 89349422632, bounded-speed sum >= 24240620505 (trillionths).
+Strip 5. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 104646480548, bounded-speed sum >= 28733482975 (trillionths).
+Strip 6. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 119945534702, bounded-speed sum >= 32733379946 (trillionths).
+Strip 7. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 135246546934, bounded-speed sum >= 36987300063 (trillionths).
+Strip 8. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 150549479016, bounded-speed sum >= 41310118334 (trillionths).
+Strip 9. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 165854292640, bounded-speed sum >= 45424038205 (trillionths).
+Strip 10. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 181160949483, bounded-speed sum >= 48959015206 (trillionths).
+Strip 11. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 196469411078, bounded-speed sum >= 53792220937 (trillionths).
+Strip 12. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 211779638946, bounded-speed sum >= 57739542717 (trillionths).
+Strip 13. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 227091594552, bounded-speed sum >= 62967364908 (trillionths).
+Strip 14. Pole radius 2000000000, cap 4000000000000, large-speed sum >= 242806902720, bounded-speed sum >= 72129873725 (trillionths).
+VW 23 active, all 155 columns cancel.
+VE 17 active, all 155 columns cancel.
+WE 33 active, all 155 columns cancel.
+All 73 nonzero pairs cancel. Exact flow replacement costs below 2e-16 per ray.
+3044 worker boxes, 3029 after initial geometry, none missing.
+268942 subdivision visits, 785 retained quarter boxes.
+Layer 1 passed 560 of 785, 170598 successful visits, 347517 overall.
+Layer 2 passed 124 of 225, 297558 successful visits, 466030 overall.
+684 of 785 passed the price test. 101 still open.
+--- ch
+Direct checks 736708, including 456 polar and 456 other flat.
+Boxes 25629, fail geometry 1948, disjoint 26, narrower 23655, below half 23655.
+Total integer widths 1570556906933550688 to 164334999630880907.
+--- bal
+48 parts, 2512 received, 2672 remaining, 29 original grid ids
+641 reverses to 344. Transformed 821 is the upper half of 344 along t1.
+Upper coefficient for x>=1/2 [507045627506,507045627572].
+z=1/4 lower coefficient [745812563896,745812564200].
+z=1/8 lower coefficient [626454013968,626454014320].
+z=1/16 lower coefficient [573857744496,573857745088].
+z=1/32 lower coefficient [545981140864,545981141888].
+z=1/64 lower coefficient [529769358144,529769360192].
+z=1/128 lower coefficient [519783704832,519783708928].
+z=1/256 lower coefficient [513387861248,513387869440].
+z=1/512 lower coefficient [509176070656,509176087040].
+z=1/1024 lower coefficient [506346466304,506346494976].
+High 0 to low 6 residual [-267879469,7512415321].
+High 0 to low 1 residual [-267879469,7512415321].
+High 3 to low 2 residual [-8277646253,66].
+High 3 to low 4 residual [-267879469,7512415321].
+High 5 to low 4 residual [-763690916,14857183302].
+High 5 to low 6 residual [-763690916,14857183302].
+Low pair [860496110190,891122507927].
+Weighted signed cost angles [-720908883098,-627422206233]. Width 93486676865.
+High folds alone [-4431354078965,-3609228051405]. Width 822126027560.
+--- tilt
+48 parts, 132665 received, 1733 remaining, 51 original grid ids
+48 parts, 1733 received, 14304 remaining, 45 original grid ids
+Layer 4
+7 of 7 proved, 182848 visits, max depth 45.
+Round 1 verified 1 of 1733. 1732 left.
+Round 2 verified 13 of 14304. 14291 left.
+--- orbit
+132665 initial boxes in 25629 orbits.
+Layer 1
+5632 of 5632 proved, 3684 visits, max depth 0.
+Layer 2
+2671 of 2671 proved, 21019 visits, max depth 14.
+Layer 3
+1601 of 1601 proved, 109661 visits, max depth 70.
+Verified 9904 orbits covering 60299 original boxes.
+--- edges5
+Mode 0 kept all 56 controls.
+Mode 1 kept all 56 controls.
+Mode 2 kept all 56 controls.
+Mode 3 kept all 56 controls.
+Mode 4 kept all 56 controls.
+Mode 5 kept all 56 controls.
+--- star_curve
+77138725902228
+36150667644463
+186882646539961
+136652357641762
+--- r05
+48 parts, 1882 received, 2213 remaining, 11 original grid ids
+2017 contained in the continuous region, 81 + 70 + 45 outside.
+81 passed, 614451 leaves, depth 48, 124925372 speed nodes.
+70 passed, 10260 leaves, depth 21, 7608753 projection nodes.
+45 passed, 1808 leaves.
+196 inputs passed.
+Direct bound visits 1142701.
+1 inputs passed, 2645002 leaves, depth 45, 496051530 speed nodes.
+All 2213 round-five boxes covered.
+--- r04sets
+48 parts, 2672 received, 1882 remaining, 18 original grid ids
+{'region': 1053, 81: 189, 'other': 554, 45: 66, 70: 20}
+189 passed, 1689067 leaves, depth 54, 355229558 speed nodes.
+20 passed, 83966 leaves, depth 29, 63409075 projection nodes.
+66 passed, 5328 leaves.
+275 inputs passed.
+--- r04 first chain group only, 28 other cases in group.txt
+4 of 4 proved, 4 visits, max depth 0.
+48 parts, 2672 received, 1882 remaining, 18 original grid ids
+{'region': 1053, 81: 189, 'other': 554, 45: 66, 70: 20}
+526 of 526 proved, 56765 visits, max depth 37.
+--- r03 layers 1 and 2 only, complement in mode5.txt
+48 parts, 2512 received, 2672 remaining, 29 original grid ids
+Layer 1
+1475 of 1475 proved, 16055 visits, max depth 24.
+Layer 2
+274 of 274 proved, 126880 visits, max depth 44.
+--- strip partial, no exhaustive result
+8 slices per quarter. Kept all 224 controls. Tested 7183 representatives in 18338 passes.
+Proved 7183 representatives. Saved 0 sets of masks.
+16 slices per quarter. Kept all 224 controls. Tested 6037 representatives in 82258 passes.
+Checking residual hulls at budget 35.
+1417 of 1417 proved, 13311 visits, max depth 13.
+Checking residual hulls at budget 350.
+272 of 272 proved, 39165 visits, max depth 68.
+Checking residual hulls at budget 350.
+137 of 137 proved, 20122 visits, max depth 84.
+Proved 3666 representatives. Saved 2371 sets of masks.
+Sector table. Kept all 224 controls. Tested 2788 representatives in 30337 passes.
+Proved 417 representatives. Saved 2371 sets of masks.
+Weighted sector table. Kept all 224 controls. Tested 903 representatives in 9280 passes.
+Proved 274 representatives. Saved 629 sets of masks.
+5 excluded by disjoint closed masks.
+345 of 345 proved, 4348 visits, max depth 30.

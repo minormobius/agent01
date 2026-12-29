@@ -1,0 +1,14 @@
+round 1 91b23c6a4c4c729c 132665 in 128678565 visits 1733 out 51 grid ids
+round 2 eb90a95f94d06e7f 1733 in 176830981 visits 14304 out 45 grid ids
+round 3 216d454bf0066a6f 2512 in 51963104 visits 2672 out 29 grid ids
+round 4 0f1fea377793ed2d 2672 in 78281570 visits 1882 out 18 grid ids
+round 5 1a78cfb8c66a165b 1882 in 34161169 visits 2213 out 11 grid ids
+round 6 1e0ccdabd78c2728 2213 in 14914171 visits 3436 out 8 grid ids
+round 7 3b961ac21f8c119f 3436 in 7955268 visits 4148 out 8 grid ids
+48 parts, 2213 received, 3436 remaining, 8 original grid ids
+48 parts, 3436 received, 4148 remaining, 8 original grid ids
+8 parts, 4148 received, 3368 remaining, 8 original grid ids
+Direct bound visits 901622.
+10952 inputs passed, 96335 leaves, depth 27, 19198391 speed nodes.
+Direct bound visits 1142701.
+1 inputs passed, 2645002 leaves, depth 45, 496051530 speed nodes.

@@ -1,0 +1,5 @@
+weighted fold differential, saddle, boundary polynomial and polar derivative OK
+4 interior stationary candidates, ideal acos error <= 67526795 trillionths
+independent and path overstatement allowances (millionths) 89.0 190.1611557006836
+slacks at B=.0009 (millionths) 11.0 9.838844299316406
+mode 5 reserve arithmetic OK

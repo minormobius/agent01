@@ -1,0 +1,11 @@
+cycle §2: second plane product is the NEGATIVE of the printed value
+paired contact, K cancellation, edge signs, reversed determinant and glide -2 passed
+(-12,0) 95893 splits, maximum depth 23
+glide cell by ring [3, 6, 15, 39]
+moving edge orbits 57
+second rim 15 steps, glide power -2
+Short fan: 1213 leaves, depth 11.
+Junction: 283708 leaves, depth 27.
+Long fan: 1372 leaves, depth 15.
+  inner products 638, arc crossings 96, slope bounds 638.
+Fan incidences, both edge orientations and crossing determinants verified.

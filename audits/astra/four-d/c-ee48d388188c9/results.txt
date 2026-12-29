@@ -1,0 +1,8 @@
+frame signs, last edge OK, curvature < 4.835623 and headroom > 77 billionths
+r03 total, inside 2672 715
+r03 reversal of 641 = 344, reversal of 821 = upper half of 344
+r04 total, inside 1882 1053
+r05 total, inside 2213 2017
+r06 total, inside 3436 3436
+r07 total, inside 4148 4148
+N total, inside 3368 3368

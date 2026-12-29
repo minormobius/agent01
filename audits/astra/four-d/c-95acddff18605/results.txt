@@ -1,0 +1,16 @@
+delta 1/1000000 contraction upper bounds 0.9998907164854637 0.9727975358741695
+delta 3/10000000 contraction upper bounds 0.9998820822268524 0.9727892926509737
+first chord slack at least 5.3200986773875426e-05 new last power 24997/100000
+face margins 1/10000 throughout, 23/1000 at one
+contractions 99991/100000 and 39/40, Holder step through 24999/100000
+ancestor and boundary checks, collar populations [1, 2, 5, 13, 34, 89, 233, 610, 1597]
+rim 2 period 5 side current bounded by 881967 millionths
+rim 3 period 13 side current bounded by 928572 millionths
+rim 4 period 34 side current bounded by 971429 millionths
+rim 5 period 89 side current bounded by 988889 millionths
+rim 6 period 233 side current bounded by 995727 millionths
+rim 7 period 610 side current bounded by 998364 millionths
+rim 8 period 1597 side current bounded by 999375 millionths
+rim 9 period 4181 side current bounded by 999761 millionths
+rim 10 period 10946 side current bounded by 999909 millionths
+rim 11 period 28657 side current bounded by 999966 millionths

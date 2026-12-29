@@ -1,0 +1,21 @@
+round 1 2f011b35d5773518a836233d52ccfa8b77f6bf2b visits 128678565 discards 64404723
+round 2 85994cad2111ec30dd2431ddf36092edd27401e5 visits 176830981 discards 88408043
+round 3 6e61b6b28df4748be62648c8a54ceb6738b4db04 visits 51963104 discards 25981472
+cumulative 357472650 178794238
+round 4 95f66dc27395fe9e88a77e66529b14c8998f92b2 visits 78281570 discards 39141180
+cumulative 435754220 217935418
+round 5 bc1eb171b64583644f31c93b4daf56a9a4a9d78d visits 34161169 discards 17080419
+round 6 71a5303d6982c4f86dbe520dea38cad6a7741025 visits 14914171 discards 7456474
+cumulative 484829560 242472311
+.github/compute/seven-run.mjs 7b9d256627556c7d30444ddd25ad52610524ed94
+.github/workflows/seven-compute.yml 9c6e352ccfcb26563ff89bb44180070cdeafe82e
+seven/lab/corner_box.cpp beac2a90660598af1e7878558b4e8e14dd9e3ccd
+seven/lab/corner_guard.cpp 705afa8fe0cc849f16dc6bdf2dcc6ad29f3b8985
+seven/lab/corner_guard.py d8455342048fe0f74ab3171df11a734c32e09aae
+seven/lab/corner_pool.py e4b09a4b38e0ca229077d656abd1d57aef9a4420
+seven/lab/sheets/corner_box.rule 7cf44e58cda28a2125978631f761820241e1f469
+part,offset,axis,escaped,max J²,restored max J² 10 84 4 True -2.4051752e-14 -7.31035e-13
+part,offset,axis,escaped,max J²,restored max J² 12 154 3 True -2.4051752e-14 -7.31035e-13
+part,offset,axis,escaped,max J²,restored max J² 13 433 6 False -3.4210642e-10 1.9249275e-05
+part,offset,axis,escaped,max J²,restored max J² 21 1 4 True -2.3361155e-14 -1.6249853e-12
+part,offset,axis,escaped,max J²,restored max J² 31 1 3 True -2.3361155e-14 -1.6249853e-12
