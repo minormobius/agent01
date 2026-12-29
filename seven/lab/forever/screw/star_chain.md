@@ -292,3 +292,137 @@ The exclusion program uses a different lower-bound computation.
 A test against an artificially low target can reject a correct lower
 bound. These four failures alone imply no unsound discard and no
 counterexample to the desired ordinary inequality.
+
+## 7. Longitude cuts and recovering heights from folds
+
+The [round-three replay](star_r03.py) also uses two refinements.
+The optional fifth argument to the executable selects the mode after
+the node budget, cell limit, pass count and projection switch.
+The default 0 gives the earlier check. Modes 1 and 2 both use the
+following changes. These only bound the same seven-ray problem.
+They leave the price proof of §3 unchanged.
+
+### 7.1 Cutting a face longitude
+
+Retain seven intervals for φ, initially [0,π]. At each node
+intersect with the new geometric bounds and apply the sum rule.
+On a nearly vertical face a small change in height can change
+the inclination rapidly. Here it helps to cut φ itself. Both closed
+halves must pass. All descendant boxes retain the restrictions on
+longitudes as well as on folds. The heuristic considers these cuts
+for intervals of width at least .0001 with upper end at most .6.
+
+For example, take box 829 in the full round-three list. Without
+the new tests, the 30,000-node run did not settle it. With the
+improved geometry and speed tests but no longitude cuts the same
+budget also ran out. The new mode 1 takes 1,304 visits. Mode 2
+takes 1,244. All four runs use 56 cells, 15 passes and switch 500.
+
+In either mode compute the extrema of J² from §1 on the entire
+height rectangle. The quadratic is concave. Test the origin when
+present, all four corners and the stationary point on each side
+when present. Doubling both coordinates makes those last evaluations
+exact at scale 4·10²⁴. The interval for J² is also intersected with
+
+    (1−a²)(1−b²)(1−cos² φ).
+
+This is still zero at a pole, regardless of how the jump was allocated.
+Given a and J, the two possible heights of the other endpoint satisfy
+
+    b = a/2 ± √(3(1−a²)/4 − J²).
+
+Intersect each branch with the previous b interval and take the hull
+of the nonempty ones. Do this in both directions along each face.
+If the radicand is strictly negative throughout, there is no point
+to keep. If the interval touches zero keep the zero endpoint.
+
+### 7.2 Sharpening the polar residual
+
+On the branch of §1 with a positive and H bounded below by 1/32,
+write e = φ−T−π/2. Inside the legal ellipse direct differentiation
+gives
+
+    ∂e/∂a = (b+1/2)/((1+a)J),
+    ∂e/∂b = (b²−b/2+a−1)/((1−b²)J).
+
+The extension by zero at J=0 and outside the ellipse is continuous,
+as seen from −atan2((b+1/2)J,H). For fixed b the extrema on each
+legal a segment occur at its ends. Thus only the two a sides
+and a possible zero are needed. On a side take the two b endpoints
+and both roots b=1/4 ± √(17/16−a) if in range. If the rectangle
+crosses the ellipse, some corner is outside or on it by concavity,
+and its clamped evaluation includes zero. The code also includes
+zero directly when J can vanish or b can equal −1/2. If a local
+evaluation does not certify the denominator test, it contributes
+the entire old enclosure. Finally intersect this bound with the
+old one using the actual restricted range of J.
+
+### 7.3 Extra transverse-speed bounds
+
+At a ray use X,Y,p,c and the angles α,β from §2. Write A=X+Y
+and C=X−Y, with c=cos θ. Since α+β=π−θ and both angles
+are in [0,π], the difference satisfies |α−β|≤π−|θ|. Thus
+
+    A = 2p sin(θ/2) cos((α−β)/2),
+    C = −2p cos(θ/2) sin((α−β)/2),
+    |A| ≥ p(1−c),      |C| ≤ p(1+c).
+
+In particular A has the weak sign of θ. Also, for |c|<1,
+
+    p² = A²/(2(1−c)) + C²/(2(1+c)).
+
+Use the same outward division and saturation rules as in §2. A
+singular term at c=±1 has zero numerator on every compatible
+assignment. It contributes zero to the lower bound and no finite
+upper bound. The other term alone is a valid lower bound since
+|X| and |Y| never exceed p. The two inequalities above and the
+weak sign test hold directly for p=0 as well.
+
+### 7.4 Propagating a fold split in mode 2
+
+After restricting θ by the other steep rays, go back to the two
+inclinations at the ray. Restrict each T by subtracting the other
+inclination from θ. Intersect with the polar identity of §1 wherever
+available, including its reflected version. With r=h√(1−a²),
+the two equations to propagate to the adjoining face are
+
+    b = a/2 + r sin T,       J = r cos T.
+
+At a pole these reduce to b=a/2 and J=0. In particular they remain
+valid for the [allocated inclinations](ordinary_angles.md#4-matching-the-signed-folds).
+Apply §7.1 again to the opposite endpoint and recompute φ from
+J and 1/2−ab, retaining the full interval at a possible zero pair.
+A sweep ends by imposing the longitude sum. Every intersection
+retains every witness compatible with the incoming box. Stopping
+early or after five passes is sufficient for validity.
+
+### 7.5 Tests with known motions
+
+Run `python3 -BS star_edges.py`. These controls check that the
+relaxation keeps compatible data, including repeated directions.
+They make no claim of realizability as an embedded infinite sheet.
+
+Set all velocities equal to U and use k=1,2,3 north poles at
+indices 0,2,…,2k−2. All other heights are 1/2. Consecutive nonpolar
+rays have azimuthal difference α=acos(1/3). With n=7−2k, share
+the remaining positive advance 2π−nα between the k visits to
+the pole. All consecutive dot products are 1/2. An inclination
+at height 1/2 toward the pole is π/2 and toward another height
+1/2 is π/2−α. Hence the sum of the payments is
+
+    7 + R(1)((k−2)π+nα) − R(1/2)((7−k)π−2nα),
+
+where R is evaluated at speed one. A fourth control uses heights
+(1,1/2,0,0,0,0,1/2). The transition between 0 and 1/2 has azimuthal
+difference (π−α)/2. The three zero-to-zero arcs contribute π in
+total, so the jump is α. The sum of payments is
+7 + R(1)(π−α) − 2αR(1/2).
+
+[The test](star_edges.py) rounds each of these sums up to millionths
+by rational bounds. The arctangent for α uses the half-angle
+formula with tan(α/2)=√(1/2) followed by subtraction of π/4.
+The resulting argument has magnitude below .18. At degree 55 the
+alternating remainder is below 10⁻¹⁶ even after doubling.
+Each of the three modes returned OPEN on all 56 rotations and
+sign choices with the test budget. These checks can detect a
+false exclusion. Coverage of other stars still requires the proof.

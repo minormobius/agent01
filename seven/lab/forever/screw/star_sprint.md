@@ -62,7 +62,7 @@ the listed heights, see [§6](star_chain.md#6-four-invalid-upper-examples-in-the
 
 For a larger search, the C++ executable takes a node budget per box,
 a maximum cell count, a number of passes and an optional projection
-switch (10 to 500) as positional arguments.
+switch (10 to 500) followed by an optional refinement mode (0 to 2).
 Standard input starts with the number of jobs. Each job is a row with
 its integer index, the threshold 4764940 in millionths of ΣF and 14
 integer height bounds in trillionths. The exit status is 1 if any job
@@ -86,7 +86,7 @@ not save table images. Their arithmetic remains conditional.
 
 ## Working back to round three
 
-The new [round-three replay](star_r03.py) covers **2,464 of 2,672**
+The new [round-three replay](star_r03.py) covers **2,517 of 2,672**
 reported outputs at B > .0010079. It uses only the continuous region
 and the general chain. The [plan](star_r03.plan) lists a layer number
 followed by zero-based indices in the entire 48-part round-three
@@ -108,6 +108,20 @@ to compare the input with the pinned seven-data export used above.
 | Continuous region | 715 | | | 1,957 |
 | Layer 1, 120 nodes, 40 cells, 14 passes, switch 500 | 1,475 | 16,055 | 24 | 482 |
 | Layer 2, 1,800 nodes, 56 cells, 15 passes, switch 500 | 274 | 126,880 | 44 | 208 |
+| Layer 3, 30,000 nodes, original geometry | 44 | 375,624 | 39 | 164 |
+| Layer 6, 30,000 nodes, longitude cuts | 7 | 67,064 | 29 | 157 |
+| Layer 7, 30,000 nodes, fold propagation | 2 | 11,081 | 28 | 155 |
+
+Layers 3, 6 and 7 above use 56 cells, 15 passes and switch 500.
+The plan includes only successful rows of an ongoing sweep.
+Each layer may grow. The numbers are budget identifiers and
+do not require completing the intervening layers.
+[The new tests](star_chain.md#7-longitude-cuts-and-recovering-heights-from-folds)
+propagate the angular constraints back to the heights on each
+face. In particular a small longitude can now be split directly.
+The worked example there is round-three index 829, unrelated to
+the count of 829 round-four boxes. All three search modes also
+preserved 56 examples with known motions in `star_edges.py`.
 
 The chain now caches the interval arctangent at the precise pair
 of integer arguments (u, u+1), with one cache per thread. Its

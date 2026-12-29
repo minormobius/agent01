@@ -13,6 +13,9 @@ namespace exact {
 constexpr int Z = 1000000, inf = 100000000;
 thread_local int limitSum = 4764940;
 int largeProjection = 10;
+// 0 preserves the original search. 1 permits longitude cuts.
+// 2 also propagates the split folds back through the adjacent faces.
+int refinement = 0;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
 constexpr L truncDown(L x, L y = Z) { return x / y - (x % y < 0); }
@@ -263,6 +266,51 @@ bool eps(I a, I b, I j, I &e) {
   e = -incBox(q * j, den);
   return true;
 }
+
+// Extremize the concave legality quadratic on the height rectangle.
+// Working at 4 Q^2 resolves all stationary abscissas exactly.
+I exactDisc(I a, I b) {
+  W lo = 4 * W(Q) * Q, hi = -lo;
+  auto add = [&](L x, L y) {
+    W z = 3 * W(Q) * Q - W(x) * x - W(y) * y + W(x) * y;
+    lo = min(lo, z);
+    hi = max(hi, z);
+  };
+  for (L x : {a.lo, a.hi}) {
+    for (L y : {b.lo, b.hi})
+      add(2 * x, 2 * y);
+    if (2 * b.lo <= x && x <= 2 * b.hi)
+      add(2 * x, x);
+  }
+  for (L y : {b.lo, b.hi})
+    if (2 * a.lo <= y && y <= 2 * a.hi)
+      add(y, 2 * y);
+  if (!near0(a) && !near0(b))
+    add(0, 0);
+  return {L(lo / (4 * Q)) - 1, L(hi / (4 * Q)) + 1};
+}
+// Boundary of the ellipse contributes zero. Inside it the partial
+// derivatives of e have signs of b+1/2 and b^2-b/2+a-1.
+I sharpE(I a, I b, I j, I e) {
+  I v{pi.hi, -pi.hi};
+  if (!j.lo || (b.lo <= -Q / 2 && b.hi >= -Q / 2))
+    v = zero;
+  for (L x : {a.lo, a.hi}) {
+    auto add = [&](I y) {
+      I z;
+      if (width(y) < 0)
+        return;
+      bool ok = eps(point(x), y, clippedJ(point(x), y), z);
+      v = hull(v, ok ? z : e);
+    };
+    add(point(b.lo));
+    add(point(b.hi));
+    I r = root(point(17 * Q / 16 - x));
+    add(meet(b, point(Q / 4) + r));
+    add(meet(b, point(Q / 4) - r));
+  }
+  return meet(e, v);
+}
 bool trim(Shape &t) {
   for (int n = 0; n < 2; n++)
     for (int i = 0; i < 7; i++) {
@@ -300,15 +348,34 @@ struct Relation {
     return true;
   }
 };
-bool geometry(const Shape &t, Shape &f, Relation &rel) {
-  Shape p, J;
+I cs(I d);
+bool contract(I a, I &b, I j) {
+  I halfA = a * half;
+  I square = point(3 * Q / 4) * (one - sq(a)) - sq(j);
+  if (square.hi < 0)
+    return false;
+  I d = root(square);
+  I l = meet(b, halfA - d), r = meet(b, halfA + d);
+  if (width(l) < 0)
+    b = r;
+  else if (width(r) < 0)
+    b = l;
+  else
+    b = hull(l, r);
+  return width(b) >= 0;
+}
+bool geometry(Shape &t, Shape &f, Relation &rel, Shape &p) {
+  Shape J;
   I rest = pi + pi;
   for (int i = 0; i < 7; i++) {
-    I a = t[i], b = t[(i + 1) % 7], d = disc(a, b);
+    I a = t[i], b = t[(i + 1) % 7],
+      d = refinement ? exactDisc(a, b) : disc(a, b);
     if (d.hi < 0)
       return false;
     J[i] = root(d);
-    p[i] = longitude(a, b);
+    p[i] = meet(p[i], longitude(a, b));
+    if (width(p[i]) < 0)
+      return false;
     rest = rest - p[i];
   }
   if (near0(rest) > 0)
@@ -318,12 +385,31 @@ bool geometry(const Shape &t, Shape &f, Relation &rel) {
     I r = meet(p[i], {rest.lo + p[i].hi, rest.hi + p[i].lo});
     if (width(r) < 0)
       return false;
+    if (refinement)
+      p[i] = r;
     I den = half - a * b;
     J[i].hi = min(J[i].hi, (root((one - sq(a)) * (one - sq(b))) * r).hi);
     if (den.lo > 0)
       J[i].lo = max(J[i].lo, (den * r).lo);
+    if (refinement) {
+      I q = cs(r);
+      I j2 = (one - sq(a)) * (one - sq(b)) * (one - sq(q));
+      if (j2.hi < 0)
+        return false;
+      J[i] = meet(J[i], root(j2));
+    }
     if (width(J[i]) < 0)
       return false;
+  }
+  if (refinement) {
+    for (int j = 0; j < 7; j++) {
+      int k = (j + 1) % 7;
+      if (!contract(t[j], t[k], J[j]) || !contract(t[k], t[j], J[j]))
+        return false;
+    }
+    rest = pi + pi;
+    for (auto y : p)
+      rest = rest - y;
   }
   bool used[7] = {};
   for (int i = 0; i < 7; i++) {
@@ -344,6 +430,12 @@ bool geometry(const Shape &t, Shape &f, Relation &rel) {
       a = -a, b = -b, c = -c;
     I e1, e2;
     if (a.lo > 3 * Q / 10 && eps(a, b, J[i], e1) && eps(a, c, J[l], e2)) {
+      if (refinement) {
+        e1 = sharpE(a, b, J[i], e1);
+        e2 = sharpE(a, c, J[l], e2);
+        if (width(e1) < 0 || width(e2) < 0)
+          return false;
+      }
       I offset = pi + e1 + e2;
       I y =
           I{rest.lo + p[i].hi + p[l].hi, rest.hi + p[i].lo + p[l].lo} - offset;
@@ -382,6 +474,80 @@ I cospt(L a) {
 I cs(I d) { return meet(domain, {cospt(far0(d)).lo, cospt(near0(d)).hi}); }
 } // namespace exact
 namespace exact {
+
+// Reverse the two inclination formulas along an edge. The single
+// angle T at a controls both b and the common face area J. When a
+// is polar those two constraints reduce to b=a/2 and J=0.
+bool linkPass(Shape &t, Shape &p, Shape &f) {
+  Shape j;
+  for (int i = 0; i < 7; i++) {
+    I a = t[i], b = t[(i + 1) % 7];
+    I q = cs(p[i]);
+    I z = meet(exactDisc(a, b), (one - sq(a)) * (one - sq(b)) * (one - sq(q)));
+    if (z.hi < 0 || width(z) < 0)
+      return false;
+    j[i] = root(z);
+  }
+  for (int i = 0; i < 7; i++) {
+    int l = (i + 6) % 7, r = (i + 1) % 7;
+    I a = t[i];
+    bool neg = a.hi < 0;
+    I radius = H * root(pos(one - sq(a)));
+    I d[2], e[2];
+    bool have[2];
+    for (int k = 0; k < 2; k++) {
+      int u = k ? r : l, w = k ? i : l;
+      I b = t[u];
+      d[k] = inclination(a, b);
+      if (far0(a) < Q)
+        d[k] = meet(d[k], incBox(b - a * half, j[w]));
+      have[k] =
+          near0(a) > 3 * Q / 10 && eps(neg ? -a : a, neg ? -b : b, j[w], e[k]);
+      if (have[k]) {
+        I v = p[w] - pi2 - e[k];
+        d[k] = meet(d[k], neg ? -v : v);
+      }
+      if (width(d[k]) < 0)
+        return false;
+    }
+    f[i] = meet(f[i], d[0] + d[1]);
+    if (width(f[i]) < 0)
+      return false;
+    for (int k = 0; k < 2; k++) {
+      int u = k ? r : l, w = k ? i : l;
+      I theta = meet(d[k], f[i] - d[1 - k]);
+      if (width(theta) < 0)
+        return false;
+      if (have[k]) {
+        p[w] = meet(p[w], pi2 + e[k] + (neg ? -theta : theta));
+        if (width(p[w]) < 0)
+          return false;
+      }
+      I sine = cs(pi2 - theta);
+      t[u] = meet(t[u], a * half + radius * sine);
+      if (width(t[u]) < 0)
+        return false;
+      j[w] = meet(j[w], radius * cs(theta));
+      if (width(j[w]) < 0)
+        return false;
+      if (!contract(t[u], t[i], j[w]))
+        return false;
+    }
+  }
+  I rest = pi + pi;
+  for (int i = 0; i < 7; i++) {
+    I a = t[i], b = t[(i + 1) % 7];
+    p[i] = meet(p[i], phiBox(j[i], half - a * b));
+    if (width(p[i]) < 0)
+      return false;
+    rest = rest - p[i];
+  }
+  if (near0(rest) > 0)
+    return false;
+  for (I &y : p)
+    y = meet(y, {rest.lo + y.hi, rest.hi + y.lo});
+  return true;
+}
 constexpr L infP = 10000000000000000LL, cap = 1000LL * Z;
 I micro(I x) { return {truncDown(x.lo), truncUp(x.hi)}; }
 I plus(I a, I b) {
@@ -443,7 +609,7 @@ struct Cache {
   }
 };
 struct Ray {
-  I d, c, s, t;
+  I d, c, s, t, diagP, diagM;
   Cache cache;
   Prices *values = nullptr;
   I a0 = {-2 * Q, -2 * Q}, d0 = {-2 * Q, -2 * Q};
@@ -454,6 +620,10 @@ struct Ray {
     a0 = a;
     d0 = f;
     I u = cs(f);
+    if (refinement) {
+      diagP = micro(root(pos((one - u) + (one - u))));
+      diagM = micro(root(pos((one + u) + (one + u))));
+    }
     d = f;
     c = micro(u);
     s = micro(root(one - sq(u)));
@@ -469,6 +639,9 @@ struct Ray {
     }
     I u = plus(x, times(c, y)), v = plus(y, times(c, x));
     if ((pos && (u.hi < 0 || v.hi < 0)) || (neg && (u.lo > 0 || v.lo > 0)))
+      return inf;
+    I sumXY = plus(x, y);
+    if (refinement && ((pos && sumXY.hi < 0) || (neg && sumXY.lo > 0)))
       return inf;
     L m = max(near0(x), near0(y));
     // Large components use a reciprocal speed interval, including zero.
@@ -496,6 +669,19 @@ struct Ray {
                    sqr(far0(y)) + sqr(high(far0(u))));
     if (c.hi < 0)
       upperP = min(upperP, sqr(min({cap, far0(x), far0(y)}) * Z / (-c.hi) + 1));
+    if (refinement) {
+      I diff = plus(x, -y);
+      auto lowerFrac = [&](L a, L b) { return min(cap, a) * Z / max(1LL, b); };
+      auto upperFrac = [&](L a, L b) {
+        return b > 0 && a < 2 * cap ? a * Z / b + 1 : cap;
+      };
+      lowerP = max(lowerP, sqr(lowerFrac(near0(sumXY), diagP.hi)) +
+                               sqr(lowerFrac(near0(diff), diagM.hi)));
+      lowerP = max(lowerP, sqr(lowerFrac(near0(diff), Z + c.hi)));
+      upperP = min(upperP, sqr(upperFrac(far0(sumXY), diagP.lo)) +
+                               sqr(upperFrac(far0(diff), diagM.lo)));
+      upperP = min(upperP, sqr(upperFrac(far0(sumXY), Z - c.hi)));
+    }
     if (upperP < cap * cap && lowerP > upperP)
       return inf;
     L g0 = isq(sqr(t.lo) + lowerP) * Z;
@@ -639,9 +825,9 @@ struct Branch {
   Chain test;
   int visits = 0, levels = 0;
   struct Frame {
-    Shape q, f;
+    Shape q, f, p = {allPhi, allPhi, allPhi, allPhi, allPhi, allPhi, allPhi};
     Relation rel;
-    bool setup() { return trim(q) && geometry(q, f, rel); }
+    bool setup() { return trim(q) && geometry(q, f, rel, p); }
     // Only used to choose a splitting axis.
     L metric() {
       L value = 0;
@@ -653,12 +839,20 @@ struct Branch {
       return value;
     }
   };
-  bool recurse(const Frame &v, int dep, int layers = 0) {
+  bool recurse(Frame v, int dep, int layers = 0) {
     visits++;
     levels = max(levels, dep);
     if (visits > maxnodes || dep > 70)
       return false;
 
+    if (refinement >= 2)
+      for (int pass = 0; pass < 5; pass++) {
+        L old = v.metric();
+        if (!linkPass(v.q, v.p, v.f) || !v.rel.tighten(v.f))
+          return true;
+        if (old - v.metric() < 1 + old / 300)
+          break;
+      }
     int ans = test.run(v.q, v.f, rounds, maxSize);
     if (ans > limitSum)
       return true;
@@ -685,18 +879,23 @@ struct Branch {
     Frame keep[2];
     bool use[2] = {};
     int next = -1;
-    for (int j = 0; j < 7; j++) {
-      if (width(v.q[j]) < 2)
+    for (int j = 0; j < (refinement ? 14 : 7); j++) {
+      if (j >= 7 &&
+          (v.p[j - 7].hi > Q * 6 / 10 || width(v.p[j - 7]) < Q / 10000))
+        continue;
+      if (j < 7 && width(v.q[j]) < 2)
         continue;
       Frame b[2];
       bool ok[2];
       L s = 0;
       for (int i = 0; i < 2; i++) {
         b[i].q = v.q;
-        auto &x = b[i].q[j];
+        if (refinement)
+          b[i].p = v.p;
+        auto &x = j < 7 ? b[i].q[j] : b[i].p[j - 7];
         (i ? x.lo : x.hi) = (x.lo + x.hi) / 2;
         ok[i] = b[i].setup();
-        if (ok[i] && layers) {
+        if (ok[i] && (refinement || layers)) {
           for (int z = 0; z < 7; z++) {
             b[i].f[z] = meet(b[i].f[z], v.f[z]);
             if (width(b[i].f[z]) < 0)
@@ -739,8 +938,11 @@ struct Request {
   Shape t;
 };
 int main(int argc, char **argv) {
-  assert(argc == 4 || argc == 5);
-  if (argc == 5)
+  assert(argc >= 4 && argc <= 6);
+  if (argc == 6)
+    refinement = atoi(argv[5]);
+  assert(refinement >= 0 && refinement <= 2);
+  if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);
   maxnodes = atoi(argv[1]);
