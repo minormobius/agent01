@@ -22,9 +22,9 @@ It does **not** validate the numerical decisions of the archived runs.
 A proof of the global inequality still requires coverage of every
 earlier discard, or a fresh cover starting from the initial grid.
 
-The first application proves B > .0010079 on **526** of 554 boxes
+The first application proves B > .0010079 on **all 554** boxes
 outside [the earlier domains](star_sprint.md). The new replay visits
-56,765 chain nodes, maximum depth 37.
+816,419 chain nodes, maximum depth 48.
 The other application, in §6, rules out four archived scores as upper
 examples. These two applications are independent.
 
@@ -110,7 +110,8 @@ A zero lower denominator gives no upper bound. If s can vanish the
 lower quotient is still safe, since the numerator then contains zero
 at a feasible singular point. Take the larger lower and smaller upper
 estimates, then add the squared height to bound g². For projections
-exceeding 10 in guaranteed magnitude use the simpler bounds
+exceeding the chosen switch (10 or 500) in guaranteed magnitude use
+the simpler bounds
 
     max(|X|,|Y|) ≤ g ≤ 1 + (|X|+|Y|)/s,
 
@@ -144,7 +145,7 @@ nonzero height. At fixed d the lookup evaluates the two interpolated
 endpoints of the a interval and all intervening knots. Endpoints
 are rounded outward to a grid of step 1/(256·65536).
 
-Here are explicit upper bounds for the errors in units of 10⁻⁶.
+[A rational check](star_bounds.py) verifies the following upper bounds on interpolation error, in units of 10⁻⁶.
 For a twice differentiable function use the chord error
 sup|f″|·width²/8. This is applied to the individual smooth functions
 before taking minima.
@@ -227,12 +228,34 @@ From this directory run
 
     python3 -BS star_chain.py
 
-This checks §6 and the 526 cases using the bundled snapshots. The
-optional flags `--archive PATH` and `--source PATH/TO/corner_check.txt`
-compare them with the pinned exports. The zero-based indices in
-`DEFER` refer to the 554 in original report order after the domain
-tests. Exclusion of a deferred index is **not** inferred. Run
-`python3 -BS star_r04.py` separately for the 1,328 earlier cases.
+This checks §6 and all 554 chain cases using the bundled snapshots.
+For the whole round-four result, including the other 1,328, run
+
+    python3 -BS star_chain.py --all
+
+The optional flags `--archive PATH` and `--source PATH/TO/corner_check.txt`
+compare the inputs with the pinned exports. Use `--group 526`,
+`--group 23` or `--group 5` to repeat one group. The zero-based indices
+in `MORE` and `WIDE` refer to the 554 in original report order after
+the domain tests. Their only role is to assign computational budgets.
+Every box has the same threshold 4.764940 on ΣF. The size limit
+is applied to the next subdivision of the velocity cells. The switch
+is the lower bound on a projected magnitude above which the simpler
+reciprocal-speed estimate of §2 is used.
+
+| Group | Node budget per box | Cell limit | Passes | Switch | Visits | Max depth |
+|---|---:|---:|---:|---:|---:|---:|
+| First 526 | 3,800 | 56 | 15 | 10 | 56,765 | 37 |
+| 23 with two high rays | 1,500,000 | 56 | 15 | 10 | 356,867 | 30 |
+| 3 right folds and 2 polar cases | 1,500,000 | 56 | 15 | 500 | 402,787 | 48 |
+
+All five in the last row use the same projected-norm formula farther
+into the speed tail. This retains an upper bound on the speed when
+one projection is large. At an unbounded endpoint the reciprocal
+interval still reaches zero. In particular, changing the switch
+introduces no upper speed hypothesis. The polar cases 286 and 298
+took 259,289 and 142,750 visits. The last paired case, 512, took
+69,989, exceeding the first trial budget of 65,000.
 
 ## 6. Four invalid upper examples in the historical sanity check
 

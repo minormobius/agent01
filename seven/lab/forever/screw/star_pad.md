@@ -265,7 +265,7 @@ use the absolute extension 10⁻¹⁵. If the two squared quantities
 are ≤2, errors in that difference are below this extension.
 Otherwise the difference is at least half the larger square,
 since |t|≤1. The relative 10⁻⁶ extensions on p then give at
-least 8·10⁻⁷ of room after square root, storage and the float
+least 6·10⁻⁷ of room after square root, storage and the float
 division. A projection endpoint entering the numerator already
 has 10⁻⁷ absolute room before its float conversion. The extra
 10⁻²⁰ in the denominator cannot matter when dividing by a number
@@ -481,6 +481,10 @@ the old bound. This completes the conditional induction without
 any bound on the number of visited height boxes.
 
 ## 7. What this would buy
+
+The [new integer replay](star_sprint.md) allows stopping after
+round four, reducing dependence to 435,754,220 worker visits.
+The same implication also applies to the original five-round route.
 
 Under the model and the work-queue hypothesis, the matching
 [grid and handoffs](star.md#5-how-far-back-does-the-check-go)

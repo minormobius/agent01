@@ -17,11 +17,13 @@ any input from the previous search. It dispenses with all later rounds.
 
 **Follow-up.** [The remaining 196 boxes](star_r05.md) now pass separate
 interval tests. Together the proofs cover all of round five's output.
-[Round four and the general checker](star_sprint.md) take the audit further.
+[Round four and the general checker](star_sprint.md) now cover all
+1,882 reported round-four boxes. The remaining numerical exclusions
+are those inside rounds 1–4.
 
 **What remains.** To infer the uniform inequality on the **whole** ordinary
 star space, one still needs a rigorous account of the regions discarded
-inside rounds 1–5. Those runs used floating-point bounds with padding.
+inside rounds 1–4. Those runs used floating-point bounds with padding.
 Section 5 checks their inputs and handoffs. It does not certify those
 discard decisions. The proposition alone cannot yet be used to eliminate
 the lone pleat by [the tail argument](tail.md). The special E and W

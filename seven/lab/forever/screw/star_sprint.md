@@ -3,6 +3,16 @@
 29 December 2026 · [Base region](star.md) · [Three families](star_r05.md) ·
 [Audit request](https://judge.mino.mobi/board/?board=four-d)
 
+**All 829 outside the first region now pass.** The interval proof
+covers every one of the 1,882 reported round-four boxes, including
+closed boundaries. The whole replay from this directory is
+
+    python3 -BS star_chain.py --all
+
+Round five and later are unnecessary for that result. The first four
+rounds still contain 435,754,220 reported visits with numerical
+discard decisions. The conditional audit below addresses those.
+
 ## Round four
 
 The round-four export contains 1,882 boxes. Of these, 1,053 lie in the
@@ -29,24 +39,28 @@ A replay with signed overflow checks gave
 
 This proves B > .0010079 on 1,328 reported boxes. The other 554
 are available in input order from `star_r04.partition()["other"]`.
-They comprise 141 with t₁ ≥ .6, 229 with two high rays at 0 and 2
-and t₀ < .95, 153 by the right fold and 31 with t₀ > .95.
-Each box includes its closed faces. Earlier numerical exclusions remain
-a separate obligation. Even a complete check of this list would still
-leave the first four rounds of discards to justify or replace.
+Sorting by lower endpoints gives 141 with t₁ ≥ .6, 229 with two
+high rays at 0 and 2 and t₀ < .95, 153 by the right fold and 31
+with t₀ > .95. The next test covers them all.
 
 ## General chain checker
 
-[The integer proof](star_chain.md) now covers **526 of the 554**
-via geometry, velocity cells and closed walks. Together these give
-1,854 of 1,882, or **801 of the 829** outside the initial region.
-The remaining 28 are listed in `star_chain.py`. They include 23 with
-two high rays, three near a right fold and two with several near-polar
-rays. A second application proves four historical test scores too low
-for the listed heights, see [§6](star_chain.md#6-four-invalid-upper-examples-in-the-historical-sanity-check).
+[The integer proof](star_chain.md) covers **554 of 554** via geometry,
+velocity cells and closed walks. The three chain groups of 526, 23
+and 5 take 816,419 visits in all. The resulting partition is
+
+| Proof | Boxes | Running total |
+|---|---:|---:|
+| Continuous region | 1,053 | 1,053 |
+| Three earlier domains | 275 | 1,328 |
+| General chain | 554 | 1,882 |
+
+A second application proves four historical test scores too low for
+the listed heights, see [§6](star_chain.md#6-four-invalid-upper-examples-in-the-historical-sanity-check).
 
 For a larger search, the C++ executable takes a node budget per box,
-a maximum cell count and a number of refinements as positional arguments.
+a maximum cell count, a number of passes and an optional projection
+switch (10 to 500) as positional arguments.
 Standard input starts with the number of jobs. Each job is a row with
 its integer index, the threshold 4764940 in millionths of ΣF and 14
 integer height bounds in trillionths. The exit status is 1 if any job

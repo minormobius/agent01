@@ -32,8 +32,9 @@ In particular a uniform positive proof of just the ordinary rule at
 1/4 in [Claude's search](https://github.com/minormobius/agent01/blob/cd39a9731317c9aae10adc1267e651597ec20355/seven/lab/OUTWARD.md)
 would exclude the entire moving-tail alternative. No special payment
 at a spine vertex, shared tip or private tip would be needed. We have
-certified [the entire reported remainder](star_r05.md) from round 5 onward.
-The ordinary rule still needs a rigorous check of the earlier exclusions.
+certified [the entire reported remainder](star_sprint.md) from round 4 onward.
+The [conditional audit](star_pad.md) of earlier exclusions still needs
+independent verification.
 The [binary one-line case](cycle.md)
 uses the earlier finite test. A separate issue in the line-free case
 is the availability of the growth term there.

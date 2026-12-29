@@ -12,6 +12,7 @@
 namespace exact {
 constexpr int Z = 1000000, inf = 100000000;
 thread_local int limitSum = 4764940;
+int largeProjection = 10;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
 constexpr L truncDown(L x, L y = Z) { return x / y - (x % y < 0); }
@@ -459,7 +460,7 @@ struct Ray {
       return inf;
     L m = max(near0(x), near0(y));
     // Large components use a reciprocal speed interval, including zero.
-    if (m > 10 * Z) {
+    if (m > L(largeProjection) * Z) {
       L r = LLONG_MAX;
       if (far0(x) < infP && far0(y) < infP && s.lo > 0)
         r = L(min<W>(LLONG_MAX, W(far0(x) + far0(y)) * Z / s.lo + Z + 1));
@@ -726,7 +727,10 @@ struct Request {
   Shape t;
 };
 int main(int argc, char **argv) {
-  assert(argc == 4);
+  assert(argc == 4 || argc == 5);
+  if (argc == 5)
+    largeProjection = atoi(argv[4]);
+  assert(largeProjection >= 10 && largeProjection <= 500);
   maxnodes = atoi(argv[1]);
   maxSize = atoi(argv[2]);
   rounds = atoi(argv[3]);

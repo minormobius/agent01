@@ -3,18 +3,20 @@
 import argparse
 import os
 import subprocess
+import sys
 from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
+from math import ceil
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from math import ceil
 
 from star import HERE
+from star_bounds import verify
 from star_r04 import partition
 
-# Zero-based in the 554 after the domain proofs. This only selects work.
-DEFER = {
+# Zero-based in the 554 after the domain proofs. These sets only select search budgets.
+MORE = {
     0,
     2,
     55,
@@ -44,6 +46,7 @@ DEFER = {
     512,
     539,
 }
+WIDE = {99, 100, 113, 286, 298}
 SOURCE = "069e2580be5913fa2ce46c8e3bfb23ce08af5772ca76e85ea6069e659c4a2ad4"
 EXAMPLES = {213: (5000, 10000), 215: (50, 1000), 222: (5000, 1000), 527: (5000, 20000)}
 
@@ -87,11 +90,12 @@ def cases(src):
     return requests
 
 
-def run(exe, jobs, settings, log=None):
+def run(exe, jobs, settings):
     lines = [f"{i} {target} {box}" for i, (target, box) in jobs.items()]
     data = "\n".join([str(len(lines)), *lines]) + "\n"
     result = subprocess.run(
         [exe, *map(str, settings)],
+        check=False,
         input=data,
         text=True,
         capture_output=True,
@@ -114,8 +118,7 @@ def run(exe, jobs, settings, log=None):
         if state == "OPEN":
             open_ids.append(i)
     assert seen == set(jobs) and result.returncode == int(bool(open_ids))
-    if log:
-        log.write_text(result.stdout)
+
     print(
         f"{stats['proved']} of {len(seen)} proved, {stats['visits']} visits, max depth {depth}.",
         flush=True,
@@ -123,6 +126,7 @@ def run(exe, jobs, settings, log=None):
     if open_ids:
         print("Open indices", sorted(open_ids), flush=True)
         raise SystemExit(1)
+    return result.stdout
 
 
 def main():
@@ -141,21 +145,54 @@ def main():
     p.add_argument(
         "--log", type=Path, help="save a per-index report for the round-four run"
     )
+    p.add_argument(
+        "--group",
+        choices=["526", "23", "5"],
+        help="only replay this group of round-four chain cases",
+    )
+    p.add_argument(
+        "--all",
+        action="store_true",
+        help="include the 1328 domain cases from star_r04.py",
+    )
     args = p.parse_args()
+    if sum(map(bool, [args.samples, args.group, args.all])) > 1:
+        p.error("Choose one scope")
     if not __debug__:
         raise RuntimeError("Enable assertions")
+    verify()
     with TemporaryDirectory() as tmp:
         exe = compile_checker(tmp)
         run(exe, cases(args.source), (1, 96, 18))
         if args.samples:
             return
         other = partition(args.archive)["other"]
-        jobs = {i: (4764940, line) for i, line in enumerate(other) if i not in DEFER}
-        assert len(jobs) == 526 and set(jobs) | DEFER == set(range(554))
-        run(exe, jobs, (3800, 56, 15), args.log)
-        print(
-            "526 of 554 checked here. Run star_r04.py for the other 1328. 28 still open in this partition."
-        )
+        assert WIDE < MORE < set(range(554)) and len(other) == 554
+        groups = [
+            (set(range(554)) - MORE, (3800, 56, 15, 10)),
+            (MORE - WIDE, (1500000, 56, 15, 10)),
+            (WIDE, (1500000, 56, 15, 500)),
+        ]
+        assert [len(g) for g, _ in groups] == [526, 23, 5]
+        logs = []
+        for ids, settings in groups:
+            if args.group and args.group != str(len(ids)):
+                continue
+            jobs = {i: (4764940, other[i]) for i in sorted(ids)}
+            logs.append(run(exe, jobs, settings))
+        if args.log:
+            args.log.write_text("".join(logs))
+        if args.group:
+            return
+        print("All 554 chain cases passed.", flush=True)
+    if args.all:
+        cmd = [sys.executable, "-BS", str(HERE / "star_r04.py")]
+        if args.archive:
+            cmd += ["--archive", str(args.archive)]
+        subprocess.run(cmd, check=True, env={"OMP_NUM_THREADS": "4", **os.environ})
+        print("All 1882 round-four boxes passed.")
+    else:
+        print("Use --all to include the other 1328 boxes.")
 
 
 if __name__ == "__main__":
