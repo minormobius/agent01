@@ -22,6 +22,7 @@ int largeProjection = 10;
 // 6 also bounds the sum and difference of the two neighbouring heights.
 // 7 separates the two signs of a fold inside each walk transition.
 // 8 also bisects wide folds of a single sign for that transition.
+// 9 branches on exact poles and contracts the complementary angles.
 int refinement = 0;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
@@ -532,11 +533,33 @@ bool paired(I &a, I &b, I &c, I radius, I fold, const I (&d)[2]) {
   a = meet(a, b + c - (radius + radius) * sw * cd);
   return width(a) >= 0;
 }
+// For a nonpolar high ray, the inclination and longitude at a neighbour
+// of height 1/2 have bounds that persist up to (but exclude) the pole.
+bool regularFace(I a, I b, I &angle, I &advance) {
+  bool neg = a.hi < 0;
+  if (neg)
+    a = -a, b = -b, angle = -angle;
+  assert(a.lo >= 3 * Q / 4);
+  if (a.lo >= Q)
+    return false;
+  if (b.lo >= Q / 2) {
+    angle.lo = max(angle.lo, 0LL);
+    advance.lo = max(advance.lo, longitude(point(a.lo), half).lo);
+  }
+  if (b.hi <= Q / 2) {
+    angle.hi = min(angle.hi, inclination(point(a.lo), half).hi);
+    advance.hi = min(advance.hi, pi2.hi);
+  }
+  if (neg)
+    angle = -angle;
+  return width(angle) >= 0 && width(advance) >= 0;
+}
 // Reverse the two inclination formulas along an edge. The single
 // angle T at a controls both b and the common face area J. When a
 // is polar those two constraints reduce to b=a/2 and J=0.
 template <size_t Rays>
-bool linkPass(array<I, Rays> &t, array<I, Rays> &p, array<I, Rays> &f) {
+bool linkPass(array<I, Rays> &t, array<I, Rays> &p, array<I, Rays> &f,
+              unsigned regular = 0) {
   constexpr int m = int(Rays);
   array<I, Rays> j;
   for (int i = 0; i < m; i++) {
@@ -560,6 +583,8 @@ bool linkPass(array<I, Rays> &t, array<I, Rays> &p, array<I, Rays> &f) {
       d[k] = inclination(a, b);
       if (far0(a) < Q)
         d[k] = meet(d[k], incBox(b - a * half, j[w]));
+      if ((regular >> i & 1U) && !regularFace(a, b, d[k], p[w]))
+        return false;
       have[k] =
           near0(a) > 3 * Q / 10 && eps(neg ? -a : a, neg ? -b : b, j[w], e[k]);
       if (have[k]) {
@@ -946,7 +971,7 @@ struct Branch {
     if (refinement >= 2)
       for (int pass = 0; pass < 5; pass++) {
         L old = v.metric();
-        if (!linkPass(v.q, v.p, v.f) || !v.rel.tighten(v.f))
+        if (!linkPass(v.q, v.p, v.f, regular) || !v.rel.tighten(v.f))
           return true;
         if (old - v.metric() < 1 + old / 300)
           break;
@@ -1033,9 +1058,35 @@ struct Branch {
         return false;
     return true;
   }
+  // Bit i means that the witness at ray i is strictly nonpolar.
+  // Its closed height enclosure may still reach the pole.
+  unsigned regular = 0;
+  bool poles(Shape q, int i, unsigned mask) {
+    while (i < 7 && (far0(q[i]) < Q || near0(q[i]) < 3 * Q / 4))
+      i++;
+    if (i == 7) {
+      Frame f;
+      f.q = q;
+      regular = mask;
+      return !f.setup() || recurse(f, 0);
+    }
+    if (width(q[i]) > 0 && !poles(q, i + 1, mask | (1U << i)))
+      return false;
+    L pole = q[i].lo > 0 ? Q : -Q;
+    q[i] = point(pole);
+    for (int j : {(i + 1) % 7, (i + 6) % 7}) {
+      q[j] = meet(q[j], point(pole / 2));
+      if (width(q[j]) < 0)
+        return true;
+    }
+    return poles(q, i + 1, mask);
+  }
   bool prove(Shape q) {
     visits = levels = 0;
+    regular = 0;
     useCap = refinement == 3 && balanced::orient(q);
+    if (refinement == 9)
+      return poles(q, 0, 0);
     if (useCap) {
       for (int i = 0; i < 7; i++)
         if (!balanced::high(i)) {
@@ -1058,7 +1109,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 8);
+  assert(refinement >= 0 && refinement <= 9);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);

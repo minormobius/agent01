@@ -344,3 +344,14 @@ The same height product can require a different number of visits
 with different projection budgets. For example, representative
 22311 reached depth 129 with the smaller setting. The larger
 setting closed it in 432 visits at depth 94.
+
+## 10. Separate exact poles
+
+Codes 42, 50 and 58 take the one-, two- and three-table products
+of §9 respectively and use [mode 9](star_chain.md#78-a-closed-bound-on-the-nonpolar-part-of-a-box)
+with 3,600 visits, 56 cells, 15 passes and switch 500.
+
+For representative 22357 the 45,000-visit test stopped at the
+depth limit after 801 visits. The pole decomposition of the same
+product proved it in 446 visits at depth 19. Regenerating both
+tables reproduces the product and proof.

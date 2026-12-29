@@ -180,6 +180,17 @@ zero fold the neighbouring heights sum to the middle height.
 [Modes 7 and 8](star_chain.md#77-two-prices-inside-a-transition)
 keep the speed and price on the same side of a fold cut.
 
+## Eliminating polar counterexamples
+
+[Every star with a polar ray](star_apex.md) has B > .0010079.
+Two polar rays force B > .02. These proofs retain the assigned
+jumps at the poles. [Mode 9](star_chain.md#78-a-closed-bound-on-the-nonpolar-part-of-a-box)
+separates a pole from its strictly nonpolar neighbours in height
+space, allowing a one-sided bound at the half-height cut.
+This reduction leaves the open set where all seven heights are
+strictly between −1 and 1. It does not require a uniform distance
+from either pole.
+
 ## From the initial grid
 
 [The direct proof](star_start.md) uses 25,629 symmetry representatives

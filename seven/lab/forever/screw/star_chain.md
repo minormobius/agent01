@@ -430,7 +430,7 @@ by rational bounds. The arctangent for α uses the half-angle
 formula with tan(α/2)=√(1/2) followed by subtraction of π/4.
 The resulting argument has magnitude below .18. At degree 55 the
 alternating remainder is below 10⁻¹⁶ even after doubling.
-Each of the nine modes returned OPEN on all 56 rotations and
+Each of the ten modes returned OPEN on all 56 rotations and
 sign choices with the test budget. These checks can detect a
 false exclusion. Coverage of other stars still requires the proof.
 
@@ -548,3 +548,60 @@ For one fixed-budget comparison with the executable of §7.6, run
 
 The result is 243 visits with maximum depth 13. Modes 6 and 7
 both return OPEN after exhausting 350 visits on this product.
+
+### 7.8 A closed bound on the nonpolar part of a box
+
+A true pole and rays arbitrarily close to it behave differently.
+For example, when x<1 and the neighbouring height is at least
+1/2, T(x,y) is nonnegative. At x=1 and y=1/2 the assigned T
+can be negative. Treating all those angles together can force
+many cuts of negligible width.
+
+For each ray whose interval touches 1 and lies in [3/4,1], mode 9
+considers both possibilities. For a negative cap first reflect both
+heights in a face. This negates the inclination and preserves φ.
+
+* **Pole.** Put x=1 and intersect each neighbour with the point 1/2.
+  Unit length and the adjacent dot product force both equalities.
+  Keep the entire range of assigned longitudes. Use no additional
+  angle restrictions at this ray.
+* **Nonpolar.** Require x<1. Store the original closed interval,
+  recording this strict condition in a separate bit. At any later
+  propagation, if the lower height l reaches 1 the branch is empty.
+  Otherwise use the following bounds in addition to §7.4.
+
+For 3/4≤l≤x<1 they are
+
+    y≥1/2    ⇒    T(x,y)≥0,             φ(x,y)≥φ(l,1/2),
+    y≤1/2    ⇒    T(x,y)≤T(l,1/2),      φ(x,y)≤π/2.
+
+In fact (x,1/2) is legal, since J²=(1−x)(x+1/2)>0.
+For fixed x both angles increase with y on the legal interval,
+using x−y/2>0 for the derivative of φ. At y=1/2, T decreases with x
+and φ increases with x by the derivative signs in §1.
+There T≥0 and φ≤π/2 from the two atan2 numerators and denominators.
+This proves both lines, including the ends with J=0 by continuity.
+Here y cannot be polar since its neighbour x is above 1/2.
+At y=1/2 itself both lines apply. The exact pole case is handled
+separately even when the initial interval consists of that pole.
+
+The [code](star_chain.cpp) enumerates the choices before calling
+the usual mode 8 search. It omits inconsistent choices by exact
+intersection. It passes its nonpolar bits unchanged through all
+descendants, sharing one node budget across the choices. Every
+putative witness follows at least one choice and all subsequent
+angle tests on that choice. The use of a closed enclosure for a
+strict branch needs no continuity assumption on the assigned
+jump at an exact pole.
+
+[Regression test](star_poles.cpp) from this directory
+
+    g++ -O1 -std=c++17 -fsanitize=signed-integer-overflow -fno-sanitize-recover=all star_poles.cpp -o poles
+    ./poles
+
+For legal pairs x=i/1024, 768≤i<1024, and y=j/256, −64≤j≤256,
+compare the cuts at l=x and l=3/4 with direct angle enclosures.
+Test both signs. Also take y=1/2 and x=1−2ᵏ·10⁻¹² up to
+2ᵏ·10⁻¹²≤1/4. All 206,452 comparisons overlap, including 1,100
+at y=1/2 up to sign. The [motion controls](star_edges.py) check
+the assigned-pole branch independently.

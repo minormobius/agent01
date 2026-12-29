@@ -1,0 +1,114 @@
+# Ordinary seven-stars with polar rays
+
+29 December 2026 · [Ordinary rule](star.md#1-exact-rule-and-domain) ·
+[Verifier](star_apex.py) · [Chain](star_chain.md) · [Grid progress](star_start.md)
+
+**Proposition.** If any ray of an ordinary star is parallel or
+antiparallel to the central unit velocity, the score satisfies
+**B > .0010079**. If at least two rays are polar, **B > .02**.
+This includes coinciding directions. If the cyclic distance between two
+poles is three, **B > .4**. For a pair of the same sign at distance three,
+**B > .8**. These are lower bounds, with no assertion of sharpness.
+
+These proofs use neither archived worker decisions nor the
+quarter-height grid of the full seven-variable problem. They allow
+assigned angular jumps, including at a shut hinge. For the stronger
+bounds with at least two poles run
+
+    python3 -BS star_apex.py
+
+## Classify the poles
+
+Write tᵢ=U·bᵢ. A pole has tᵢ=s=±1, hence bᵢ=sU and its two neighbours
+have height s/2. Moreover |tᵢ−tᵢ₊₁|≤1 because |bᵢ−bᵢ₊₁|=1.
+No two poles are adjacent. The [symmetries of the ordinary rule](star_start.md#quotient-of-the-initial-grid)
+allow a cyclic shift, reversal and simultaneous negation of the heights.
+Choose a positive pole at 0, and a second pole at either 2 or 3.
+
+**Distance two.** The shared neighbour forces both signs positive.
+The vector is
+
+    (1, 1/2, 1, 1/2, x, y, 1/2),     −1/2≤x,y≤1.
+
+There are six quarter intervals for each variable. Reversal about
+index 1 interchanges x and y, giving 21 products. Three products
+cover the square |x|,|y|≤1/4 up to exchange. The remaining 18
+cover max(|x|,|y|)≥1/4, including equality by choosing the outer
+closed interval there. On this latter region the stronger estimate
+**B > .1** holds.
+
+**Distance three, equal signs.** The vector is
+
+    (1, 1/2, 1/2, 1, 1/2, x, 1/2),   −1/2≤x≤1.
+
+This gives six intervals. **Opposite signs** give
+
+    (1, 1/2, −1/2, −1, −1/2, x, 1/2),   −1/2≤x≤1/2.
+
+The permutation i↦3−i modulo 7 followed by sign change sends x to
+−x and preserves this form. Two intervals suffice.
+
+Thus 29 products cover all cases. A further control tests the
+three-pole configuration directly. With three poles, cyclic spacings
+are 2,2,3 because each gap is at least 2. The two short gaps force a
+common sign. The only height word up to the symmetries is
+
+    (1, 1/2, 1, 1/2, 1, 1/2, 1/2).
+
+## Check the payments
+
+Use [mode 9](star_chain.md#78-a-closed-bound-on-the-nonpolar-part-of-a-box)
+with switch 500. The exact pole branches retain the assigned jumps
+and the longitude equation. No equality of the neighbour velocities
+or choice of the jump at a pole has been imposed. For each listed
+bound b, the checker proves ΣF > 4.763933+b. Since 2.236067²<5
+this implies B=√5−7+ΣF>b.
+
+| Pole pattern | Products | b | Budget, cells, passes | Visits | Max depth |
+|---|---:|---:|---:|---:|---:|
+| Distance two, central square | 3 | .02 | 2,200 / 80 / 16 | 1,496 | 27 |
+| Distance two, outer region | 18 | .1 | 3,600 / 96 / 18 | 1,970 | 24 |
+| Distance three, opposite signs | 2 | .4 | 1,500 / 80 / 16 | 45 | 9 |
+| Distance three, equal signs | 6 | .8 | 1,500 / 80 / 16 | 353 | 15 |
+| Three-pole control | 1 | .8 | 1,500 / 80 / 16 | 119 | 16 |
+
+## A single specified pole
+
+For t₀=1 the neighbours have heights t₁=t₆=1/2.
+The remaining four entries in order lie in
+
+    [−1/2,1] × [−1,1] × [−1,1] × [−1/2,1].
+
+The quarter grid gives 6·8·8·6=2,304 products. Reversal fixes
+6·8=48 and pairs all the others. This leaves 1,176 representatives.
+They include the cases with other polar rays. Run
+
+    python3 -BS star_apex.py --single
+
+This check uses the threshold ΣF > 4.764940 and proves B > .0010079
+on each assigned product. The [plan](star_apex.plan) lists zero-based
+indices after keeping the lexicographically smaller of a word and
+its reverse. The verifier forbids omissions here. Codes 2 and 3
+select larger budgets. All unlisted indices use layer 1. The three
+settings in mode 9 are 350 / 40 / 14, 3,600 / 56 / 15 and
+45,000 / 64 / 16 for visits, cells and passes, all with switch 500.
+
+<!-- apex -->
+| Layer | Products | Visits | Maximum depth |
+|---|---:|---:|---:|
+| 1 | 1,141 | 23,946 | 24 |
+| 2 | 33 | 26,848 | 38 |
+| 3 | 2 | 9,456 | 34 |
+
+**All 1,176 products pass** in 60,250 visits.
+<!-- end apex -->
+
+All 35 products that survived layer 1 have at least one other
+quarter interval reaching a pole. Thus the first layer alone
+covers every star with a pole at 0 and all remaining heights of
+magnitude at most 3/4. At equality choose the interval toward zero.
+A surviving box touching a second pole also includes heights
+strictly below the pole. Layers 2 and 3 check those whole products
+directly, independently of the pair argument. Sign reversal and
+rotation now cover every star with at least one pole. In particular
+any counterexample to the ordinary bound has seven nonpolar rays.
