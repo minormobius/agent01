@@ -8,7 +8,9 @@ The [loop test](order_loops.md) needs a bound on the exceptions
 to one-dimensional regularity. We show **how many exceptions
 a putative sheet needs**, at actual positive gaps. At D > 0
 we use only the positive-power theory. The conclusion at D = 0
-also uses [the binary transfer](rank_limits.md).
+also uses [the binary transfer](rank_limits.md). The counting
+argument also works separately with [the fractional power
+test](order_power.md) in place of the three-layer test.
 
 ## 1. Count a failure at a particular gap
 
@@ -22,7 +24,9 @@ from the corresponding endpoint with positive sign. Call
 the incidence (L,x,g,J) bad if this scalar correspondence
 fails the bi-Lipschitz or three-point condition of
 [§2](order_loops.md#2-mark-edges-by-a-test-on-triples)
-on every sufficiently small tail. The constant in that test
+on every sufficiently small tail. When an endpoint is attained,
+treat the incidence as good. The stabilizer there is trivial
+so the whole graph already passes the cut bound. The constant in that test
 may be arbitrarily large but must be finite on some tail.
 
 The target germ exists even if a cut for g separates the

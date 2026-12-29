@@ -27,8 +27,10 @@ layers. It handles an isolated endpoint and arbitrarily
 many fixed positions accumulating there. A bound on the
 relative step tending to zero alone would be too weak.
 [Counting failures](order_count.md) shows they must have
-the full gap exponent. Controlling their number using the
-metric of the actual sheet remains open.
+the full gap exponent. [A second test](order_power.md)
+allows even zero or infinite slopes on a single analytic
+branch with fractional powers. Controlling the number of
+failures using the metric of the actual sheet remains open.
 
 For perspective, on the scalar sequence tₙ = exp(−√n),
 n ≥ 1, the shift tₙ ↦ tₙ₊₁ is an increasing bijection of

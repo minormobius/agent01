@@ -115,7 +115,9 @@ to one as desired. The construction loses injectivity in the
 zero-error limit. For exact unit lengths, [a three-layer
 estimate](order_loops.md) forces cyclic loop image on each
 component where it holds. [Its failures](order_count.md)
-must have the full gap exponent. Can one use the unit edge
+must have the full gap exponent. The same holds separately
+for [a single analytic branch in fractional powers](order_power.md),
+even at zero or infinite slope. Can one use the unit edge
 equations to reduce this exponent strictly when D > 0?
 
 Another target is a uniform subexponential bound on the first

@@ -12,6 +12,7 @@ question remains open.
 
 [Flat triangles arbitrarily close to unit lengths permit exponential loops](order_flat.md) ·
 [What layer order rules out on unit edges](order_loops.md) ·
+[Zero and infinite slopes on a single analytic branch](order_power.md) ·
 [How many irregular changes of layer are necessary](order_count.md) ·
 [An ordered surface with exponential loop growth](order_model.md) ·
 [Seven proof sprint · results, audit batches and remaining question](sprint_result.md) ·
