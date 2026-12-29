@@ -7,6 +7,9 @@
 [The strip flow](credit.md#2-a-flow-on-the-whole-tiling) ·
 [Arithmetic replay](tail.py)
 
+**Follow-up.** [Recenter inside the tail](recenter.md) to obtain a
+line-free law below quarter power, even without the local rule.
+
 ## Result
 
 Suppose the selected law at D > 0 gives positive probability to a
