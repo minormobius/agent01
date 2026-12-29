@@ -53,10 +53,10 @@ tests inside these boxes.
 |---|---:|---:|---:|---:|
 | 1 | 5,632 | 32,250 | 3,684 | 0 |
 | 2 | 2,671 | 14,744 | 21,019 | 14 |
-| 3 | 1,465 | 12,353 | 100,604 | 70 |
+| 3 | 1,601 | 13,305 | 109,661 | 70 |
 
-The direct proof covers **9,768 of 25,629** representatives and
-**59,347 of 132,665** starting boxes.
+The direct proof covers **9,904 of 25,629** representatives and
+**60,299 of 132,665** starting boxes.
 <!-- end roots -->
 
 [The shared table](star_strip.md) proves further whole representatives
@@ -67,13 +67,15 @@ The two methods can overlap. Deduct their intersection just once.
 <!-- shared -->
 | Proof | Representatives | Starting boxes |
 |---|---:|---:|
-| Individual chain | 9,768 | 59,347 |
+| Individual chain | 9,904 | 60,299 |
 | Shared table, 8 slices | 7,183 | 39,834 |
-| Proved by both methods | 1,135 | 9,394 |
-| Union | 15,816 | 89,787 |
+| Shared table, 16 slices | 1,840 | 7,770 |
+| 16 slices then chain, 35 nodes | 939 | 4,115 |
+| Proved by both methods | 1,241 | 10,136 |
+| Union | 18,625 | 101,882 |
 
-The union covers **15,816 of 25,629** representatives and
-**89,787 of 132,665** starting boxes.
+The union covers **18,625 of 25,629** representatives and
+**101,882 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -115,10 +117,10 @@ at index 2 and includes the pole itself.
 | Continuous region | | 35 | 360 | | |
 | 1 | 2,345 | 1,102 | 7,794 | 16,441 | 17 |
 | 2 | 619 | 470 | 6,014 | 244,433 | 42 |
-| 3 | 1 | 2 | 0 | 1,953 | 27 |
+| 3 | 11 | 2 | 10 | 51,637 | 42 |
 
 The proof covers **1,609 of 1,733** round-one outputs and
-**14,168 of 14,304** round-two outputs.
+**14,178 of 14,304** round-two outputs.
 <!-- end early -->
 
 The individual chain and early drivers accept `--layer N` for an individual replay and
@@ -176,13 +178,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 17,961 | 48 | 128,563,368 | 64,289,834 | 1,610 | 116 |
-| 2 | 116 | 44 | 162,029,655 | 81,014,061 | 1,649 | 132 |
-| 3 | 132 | 43 | 46,576,043 | 23,287,761 | 653 | 3 |
-| 4 | 3 | 3 | 5,926,410 | 2,963,202 | 9 | 0 |
+| 1 | 13,081 | 48 | 128,558,488 | 64,284,954 | 1,610 | 116 |
+| 2 | 116 | 44 | 162,029,655 | 81,014,061 | 1,649 | 123 |
+| 3 | 123 | 42 | 46,279,206 | 23,139,370 | 589 | 2 |
+| 4 | 2 | 2 | 2,839,377 | 1,419,685 | 9 | 0 |
 
-The conditional route still requires at most **343,095,476** visits
-including at most **171,554,858** numerical discards.
+The conditional route still requires at most **339,706,726** visits
+including at most **169,858,070** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

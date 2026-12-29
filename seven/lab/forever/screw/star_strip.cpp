@@ -310,7 +310,16 @@ int main() {
       if (i == nm - 1 && cnt >= 7 * arc::N * arc::N * G * 9 / 10)
         break;
     }
-    printf("%d %d %d\n", id, passes, cnt);
+    printf("%d %d %d", id, passes, cnt);
+    for (int h = 0; h < 7; h++) {
+      unsigned mask = 0;
+      for (int i = 0; i < arc::N; i++)
+        for (int j = 0; j < arc::N * G; j++)
+          if (!live[h][i][j])
+            mask |= 1U << (j / G);
+      printf(" %u", mask);
+    }
+    puts("");
     fflush(stdout);
   }
   char c;

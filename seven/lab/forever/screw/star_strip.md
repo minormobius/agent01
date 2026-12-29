@@ -11,7 +11,7 @@ No historical numerical exclusion enters this proof.
     python3 -BS star_strip.py
 
 Use `--slices 8` to replay the coarser group alone. The plan
-specifies only the resolution and grid indices. The lower bounds,
+specifies only a method code and grid indices. The lower bounds,
 eliminations and final count of surviving states are recomputed.
 
 ## 1. What gets shared
@@ -171,3 +171,43 @@ patterns, clipping at the outer ends. Each control uses an upper
 bound on the motion's actual payment sum. All 224 tests must
 retain states. These controls can catch lost endpoints or sign
 errors. The proof of coverage is the preceding argument.
+
+## 6. Pass only the surviving heights to the general checker
+
+An incomplete state calculation still gives a rigorous reduction.
+If a witness exists, the state just before ray h carries its
+height slice at h in the **second** subindex. For each h retain
+the mask of all such second subindices among the live states.
+Every witness has a bit set for its slice on every ray. At a cut
+this assertion needs only one consistent choice. The pruning
+argument actually preserves each such choice.
+
+Convert a bit k at quarter q to the index k for q<4 and
+N−1−k otherwise. Take the least and greatest resulting indices
+l and r. The remaining height is contained in
+
+    [(q−4)/4+l/(4N), (q−4)/4+(r+1)/(4N)].
+
+All endpoints are exact in trillionths. Use the product of these
+seven intervals. It can include gaps, impossible combinations and
+all velocities afresh. A successful independent [chain proof](star_chain.md)
+on that whole product completes the original box. It has the same
+threshold 4.764940. Nothing is inferred from failure to close
+the product within budget.
+
+The first number on a plan line selects the method. For the last
+three methods N=16. The general chain uses mode 2 and switch 500.
+
+| Code | Slices | Further chain visits allowed per box | Cells | Passes per node |
+|---:|---:|---:|---:|---:|
+| 8 | 8 | none | | |
+| 16 | 16 | none | | |
+| 17 | 16 | 35 | 32 | 10 |
+| 18 | 16 | 350 | 40 | 14 |
+| 19 | 16 | 3,600 | 56 | 15 |
+
+The driver reconstructs all masks before replaying these proofs.
+Use `--slices 16` to replay the finer group, including these
+additional checks. The finer table uses about 2.4 GB of memory.
+See the [initial grid page](star_start.md) for current counts and
+the overlap with the direct chain checks.

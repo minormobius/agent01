@@ -86,7 +86,7 @@ not save table images. Their arithmetic remains conditional.
 
 ## Working back to round three
 
-The new [round-three replay](star_r03.py) covers **2,669 of 2,672**
+The new [round-three replay](star_r03.py) covers **2,670 of 2,672**
 reported outputs at B > .0010079. It uses only the continuous region
 and the general chain. The [plan](star_r03.plan) lists a layer number
 followed by zero-based indices in the entire 48-part round-three
@@ -113,6 +113,7 @@ to compare the input with the pinned seven-data export used above.
 | Layer 7, 30,000 nodes, fold propagation | 13 | 105,815 | 35 | 54 |
 | Layer 8, 85,000 nodes, fold propagation | 46 | 700,110 | 52 | 8 |
 | Layer 9, 240,000 nodes, fold propagation | 5 | 409,298 | 58 | 3 |
+| Layer 10, 1,100,000 nodes, fold propagation | 1 | 508,178 | 65 | 2 |
 
 All layers from 3 onward in this table use 56 cells, 15 passes and switch 500.
 The plan includes only successful rows of an ongoing sweep.
@@ -131,6 +132,11 @@ first sweep gave identical outcomes, visit counts and depths with
 and without this cache on all 1,957 inputs. Cases still open in
 round three do not affect the completed result on round four.
 
+[The angular calculation](star_balance.md) shows that round-three
+boxes 344 and 641 are identical up to reversal. Box 821 is one
+half of that region. It also proves a linear polar error estimate
+for a weighted combination of the folds.
+
 ## From the initial grid
 
 [The direct proof](star_start.md) uses 25,629 symmetry representatives
@@ -138,6 +144,10 @@ for the original 132,665 boxes. The [shared table](star_strip.md)
 checks many of them together. It assigns each longitude to one
 endpoint, keeping it coupled to the fold in the price bound. The
 two grid counts overlap. The initial grid page reports their union.
+
+The [combined test](star_strip.md#6-pass-only-the-surviving-heights-to-the-general-checker)
+passes a smaller box to the chain even when the table alone leaves
+live states.
 
 The working-backwards proof also groups thin outputs of rounds
 one and two for independent integer checks. The page records the
