@@ -216,11 +216,17 @@ The [three-quarter proof](star_middle.md) covers all 8,260
 representatives in the cube |tᵢ|≤3/4. The [restricted table](star_roof.md)
 extends this to |tᵢ|≤27/32 by checking 531 more products inside
 the larger cube. The table settles 296 of these. The remaining
-235 take 39,152 chain visits. Together with the
+235 take 39,152 chain visits. The next extension uses
+[54 restricted products](star_roof.md#the-extension-to-111128).
+One shared band needs the second speed scale near a right angle.
+Together with the
 [near-pole proof](star_apex.md#moving-off-a-pole) this implies
 that any ordinary counterexample to B > .0010079 satisfies
 
-    .84375 < maxᵢ |tᵢ| < .9999.
+    .8671875 < maxᵢ |tᵢ| < .9999
+
+This crosses √3/2 and forces the rays reaching 111/128 in
+absolute height to be pairwise nonadjacent.
 
 The 15 last cases in the smaller cube take 85,167 visits.
 The independent shorter half-height proof uses 650 products.

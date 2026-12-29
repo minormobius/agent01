@@ -155,3 +155,44 @@ padding and every choice of unbounded endpoints. At c=1 use
 p²=x² plus the square of the scale. All **2,194,368** enclosures
 passed, including 6,720 flat, 3,456 shut and 2,057,220 with
 an unbounded endpoint. Mode 10 also retained all 56 motion controls.
+
+## 5. A second scale for the same cone
+
+A ray near a right angle can force two adjacent speeds into the
+thousands. If their common projection cell represents, for example,
+values between 1,500 and 3,000, replacing the top speed by infinity
+at one end and the bottom speed by 1,000 at the other loses part of
+that constraint. **Mode 14** keeps the cell and applies the theorem
+in §2 a second time. Mode 10 and its previous replays are unchanged.
+
+Write x,y for the two signed transverse projections in §1 and p
+for the transverse speed. For any s>0 the feasibility equations are
+preserved by
+
+    (x,y,p,c) ↦ (x/s,y/s,p/s,c).
+
+This holds at both singular cosines too. Intervals for x/s and y/s
+are rounded out to millionths, with either infinite endpoint kept.
+Thus a second application of the cone test can only exclude the
+original witness when that witness was impossible. Use s=100,000.
+If the original lower bound for p² is L and the rescaled bounds are
+l,u, then the full speed satisfies
+
+    max(√L, s√l) ≤ g ≤ s√u + 1.
+
+The upper bound uses |t|≤1. Omit it if u saturates. The second
+test runs only when the first upper estimate saturated and L>100.
+Use integer square roots, flooring below and adding one unit above
+before multiplying by s. Finite endpoints in millionths are at most
+100,000·(10⁹+1)+10⁶. The existing reciprocal lookup in
+[the chain](star_chain.cpp) accepts these directly, including zero
+as the lower reciprocal when the upper speed is unbounded. If the
+rounded lower speed fails the lookup's strict test g>10, fall back
+to the original estimate.
+
+The [compiled controls](star_cone.cpp) in §4 exercise this path
+1,042,774 times. In 792,536 the lower endpoint increases and in
+160,521 the upper endpoint becomes finite. Every interval retains
+the exact transverse speed and, at the upper end, also the full
+speed with squared height one. These counts overlap. Reproduce
+with `python3 -BS star_cone.py`.

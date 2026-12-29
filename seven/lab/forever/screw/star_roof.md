@@ -4,16 +4,20 @@
 [Full grid](star_start.md) · [Driver](star_roof.py) ·
 [Assignments](star_roof.plan)
 
-**Claim.** If all seven absolute heights are at most 27/32, then
+**Claim.** If all seven absolute heights are at most 111/128, then
 B > .0010079. With the independent [upper cut](star_apex.md#moving-off-a-pole)
 this forces
 
-    .84375 < maxᵢ |tᵢ| < .9999
+    .8671875 < maxᵢ |tᵢ| < .9999
 
 for an ordinary star with B ≤ .0010079. This is a computer-assisted
 bound for the ordinary rule. It uses no historical worker discards.
 
-## Restricting a symmetry representative
+[The extension to 111/128](#the-extension-to-111128) uses eight
+individual inside proofs from the smaller cube below. The rest
+of the smaller-cube calculation remains independently replayable.
+
+## Restricting a symmetry representative at 27/32
 
 The [initial enumeration](star.md#5-how-far-back-does-the-check-go)
 and [quotient](star_start.md#quotient-of-the-initial-grid) leave
@@ -104,3 +108,95 @@ zero heights, both signs, and the exact pole. This additional test
 can be repeated independently of the lower cube calculation.
 
     python3 -BS star_roof.py --second
+
+## The extension to 111/128
+
+Fix H=111/128. At the 25,575 checkpoint, 54 representatives from
+the full grid still needed a proof after restricting all seven
+absolute heights to H. The [assignment](star_arch.plan) fixes this
+list for reproduction. The [driver](star_arch.py) checks the
+disjoint union with the full proofs on the other 25,575.
+
+For 46 products replace the old cap by H. Each positive outer
+slice has width 15/1024. Check the endpoints and the same 896
+controls, then use the table and chain described above.
+
+| Inside proof at H | Products | Chain visits | Maximum depth |
+|---|---:|---:|---:|
+| Table alone | 11 | | |
+| Table, then mode 10 with 500 visits | 14 | 1,780 | 22 |
+| Table, then mode 10 with 9,000 visits | 21 | 23,109 | 33 |
+
+The last eight are precisely the words 753abc4 with a,b,c in
+{3,4}, in the [digit convention](star_signs.md). Only t₀ can
+exceed 27/32 in magnitude. Use the eight code 1 tests on the
+restricted list at 27/32, without invoking any complementary
+full-grid proof. This makes the dependency acyclic. The rest
+of the eight products lies in a single closed band.
+
+    27/32 ≤ t₀ ≤ H,   1/4 ≤ t₁ ≤ 1/2,   −1/4 ≤ t₂ ≤ 0,
+    |t₃|, |t₄|, |t₅| ≤ 1/4,   0 ≤ t₆ ≤ 1/4.
+
+The [second speed scale](star_cone.md#5-a-second-scale-for-the-same-cone)
+proves the band in **6,675 visits**, maximum depth 41. These are
+mode 14, budget 125,000, 64 cells, 16 passes and switch 500.
+This completes the proof up to H. The following commands check
+assignments only, the shared band, all 54 restricted products
+and the entire claim, respectively.
+
+    python3 -BS star_arch.py --inventory
+    python3 -BS star_arch.py --band
+    python3 -BS star_arch.py
+    python3 -BS star_arch.py --all
+
+### Consequences of crossing √3/2
+
+Since 4H²>3, an ordinary counterexample has a height beyond √3/2
+in magnitude. For any ray x=|tᵢ|≥H and either neighbour
+y=sign(tᵢ) tⱼ, j=i±1, the nonnegative face determinant requires
+
+    (x − √(3−3x²))/2 ≤ y ≤ (x + √(3−3x²))/2.
+
+The lower endpoint is increasing and the upper is decreasing on
+[H,1]. At H this gives
+
+    .00232 < (111−√12189)/256 ≤ y ≤ (111+√12189)/256 < .865.
+
+The decimal inequalities follow by squaring. In particular no
+two rays reaching H in absolute height can be consecutive, even
+at equality. A seven-cycle therefore has between one and three such rays.
+
+### The negative quarter fixes the position of the large ray
+
+Orient the maximum absolute height positively. For the following
+classification use the 54 words **before** cutting the heights
+at H. Any possible counterexample is in that list by the proofs
+on the complement. Choose the far quarter at 3/4 and the negative
+outer choice at −1/4. The weak order tests in the enumeration
+admit either incident quarter at a cut. The sign choice survives
+canonicalization because every height is above −1/2.
+
+If only one height reaches 3/4, exactly 26 words on the list
+allow that pattern. They are 752abc4, 762abc4, 753abc4 with
+a,b,c in {3,4}, and 7533335, 7534435. Choose digit 4 at a zero. Thus the star must have a
+strictly negative height. If every height is nonnegative at
+least two reach 3/4. The verifier checks this enumeration in
+`classify`.
+
+If any height is ≤−1/4, the **only** possible words are the
+first 16. There is a unique ray reaching 3/4 and a unique ray
+at or below −1/4, two steps away. Label these 0 and 2 in that
+order. This forces
+
+    111/128 < t₀ < (1+√45)/8,    1/4 < t₁ ≤ (√45−1)/8,
+    −1/2 < t₂ ≤ −1/4,            .00232 < t₆ < 1/4,
+    |t₃|, |t₄|, |t₅| < 1/4.
+
+For strictness, any additional height at a quarter cut may
+take its other incident interval while keeping digit 2 at the
+negative ray. The unique 7 and 2 fix the orientation. Taking
+digit 4 for t₁=1/4, digit 5 for t₆=1/4, or a digit outside
+{3,4} for one of t₃,t₄,t₅ is impossible in the list. The upper
+bounds on t₀ and t₁ now follow by maximizing
+(y+√(3−3y²))/2 on the allowed ranges of t₆ and t₂ respectively.
+This function is strictly increasing below 1/2.

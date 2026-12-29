@@ -25,6 +25,7 @@ int largeProjection = 10;
 // 9 branches on exact poles and contracts the complementary angles.
 // 10 uses the signed sector support for unbounded projection cells.
 // 11, 12 and 13 scale the same signed charge by 3/2, 7/4 and 5/4.
+// 14 repeats a saturated cone bound at a second scale.
 int refinement = 0;
 int quarters() {
   return refinement == 11 ? 6 : refinement == 12 ? 7 : refinement == 13 ? 5 : 4;
@@ -739,6 +740,13 @@ struct Ray {
     L lo, hi;
     if (!cone::interval(x, y, c, lo, hi))
       return inf;
+    if (refinement >= 14 && hi == cone::ceiling && lo > 100 * Q) {
+      L m, n;
+      if (!cone::rescale(x, y, c, lo, m, n))
+        return inf;
+      if (m > 10 * Z)
+        return values->huge(m, n);
+    }
     L a = isq(t.lo * t.lo + lo) * Z;
     L b = hi >= cone::ceiling ? top : (isq(t.hi * t.hi + hi) + 1) * Z;
     return values->range(a, b);
@@ -1130,7 +1138,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 13);
+  assert(refinement >= 0 && refinement <= 14);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);

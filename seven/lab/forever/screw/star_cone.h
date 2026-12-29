@@ -51,4 +51,20 @@ inline bool interval(I x, I y, I c, L &lo, L &hi) {
   hi = min(bound * bound, support(x.hi, y.hi, c.hi, true));
   return lo <= hi;
 }
+
+inline bool rescale(I x, I y, I c, L lo, L &m, L &n) {
+  // Scale the transverse components (and p) together. Keep
+  // infinite endpoints and round finite endpoints outward.
+  constexpr L scale = 100000;
+  auto shrink = [](I v) -> I {
+    return {v.lo <= -infP ? -infP : truncDown(v.lo, scale),
+            v.hi >= infP ? infP : truncUp(v.hi, scale)};
+  };
+  L low, high;
+  if (!cone::interval(shrink(x), shrink(y), c, low, high))
+    return false;
+  m = max(isq(lo), isq(low) * scale);
+  n = high == cone::ceiling ? LLONG_MAX : (isq(high) + 1) * scale + Z;
+  return m <= n;
+}
 } // namespace cone

@@ -221,7 +221,7 @@ def assignment(jobs, assigned):
 BAND = (15000, 56, 15, 500, 10)
 
 
-def band(jobs, selected):
+def inside_plan(selected):
     # Use the inside proofs only. Calling inventory/replay on the
     # full-grid complement here would introduce a circular dependency.
     inner = {}
@@ -233,6 +233,11 @@ def band(jobs, selected):
                 assert i not in inner
                 inner[i] = method
     assert inner.keys() == set(selected)
+    return inner
+
+
+def band(jobs, selected):
+    inner = inside_plan(selected)
     for i in selected:
         d = star_strip.word(jobs[i])
         assert d[0] == 7 and d[1] in (4, 5, 6) and d[6] == 3
