@@ -130,9 +130,9 @@ struct Prices {
     for (int j = 2 * K - 1; j; j--)
       tr[j] = min(tr[2 * j], tr[2 * j + 1]);
   }
-  int range(L g0, L g1) const {
+  pair<int, int> bins(L g0, L g1) const {
     if (g0 > g1)
-      return inf;
+      return {0, 0};
     // speeds[i] <= Q*(i/K)^4 <= speeds[i]+1. Reverse the bins for fast rays.
     int a = first, b = 2 * K;
     if (g0 > 0) {
@@ -151,6 +151,10 @@ struct Prices {
           b, 2 * K + 1 -
                  int(lower_bound(speeds, speeds + K + 1, L(W(Q) * Q / g1) - 1) -
                      speeds));
+    return {a, b};
+  }
+  int range(L g0, L g1) const {
+    auto [a, b] = bins(g0, g1);
     return getmin(a, b);
   }
   int huge(L m, L n) const {
@@ -621,6 +625,10 @@ struct Ray {
       return;
     a0 = a;
     d0 = f;
+    angles(a, f);
+    values = cache.get(mag(a), keyD(a, f));
+  }
+  void angles(I a, I f) {
     I u = cs(f);
     if (refinement) {
       diagP = micro(root(pos((one - u) + (one - u))));
@@ -630,10 +638,10 @@ struct Ray {
     c = micro(u);
     s = micro(root(one - sq(u)));
     t = micro(mag(a));
-    values = cache.get(mag(a), keyD(a, f));
   }
   // x,y are the transverse components toward the next and previous ray.
-  int cost(I x, I y) const {
+  int cost(I x, I y) const { return cost(x, y, *values); }
+  template <class Price> int cost(I x, I y, Price &lookup) const {
     bool pos = d.lo >= 0, neg = d.hi <= 0;
     if (c.hi < 0) {
       if ((pos && (x.hi < 0 || y.hi < 0)) || (neg && (x.lo > 0 || y.lo > 0)))
@@ -651,7 +659,7 @@ struct Ray {
       L r = LLONG_MAX;
       if (far0(x) < infP && far0(y) < infP && s.lo > 0)
         r = L(min<W>(LLONG_MAX, W(far0(x) + far0(y)) * Z / s.lo + Z + 1));
-      return values->huge(m, r);
+      return lookup.huge(m, r);
     }
     // The cap weakens lower bounds. An upper bound reaching the cap
     // is discarded. On a singular fold use only the valid side.
@@ -688,7 +696,7 @@ struct Ray {
       return inf;
     L g0 = isq(sqr(t.lo) + lowerP) * Z;
     L g1 = upperP >= cap * cap ? top : (isq(sqr(t.hi) + upperP) + 1) * Z;
-    return values->range(g0, g1);
+    return lookup.range(g0, g1);
   }
 };
 using Cells = vector<I>;

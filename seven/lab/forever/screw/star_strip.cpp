@@ -1,0 +1,318 @@
+// A shared local proof for the quarter-height grid. See star_strip.md.
+// The two tables use 8 or 16 height slices per quarter.
+#define SEVEN_CHAIN_LIBRARY
+#include "star_chain.cpp"
+
+using namespace exact;
+namespace arc {
+#ifndef SEVEN_SLICES
+#define SEVEN_SLICES 8
+#endif
+constexpr int N = SEVEN_SLICES, D = N * 8, bins = 32;
+static_assert(N == 8 || N == 16);
+using Word = array<int, 7>;
+constexpr L span = 3142 * (Q / 1000), interval = span / bins;
+static_assert(span % bins == 0);
+I t[D];
+constexpr int G = 8;
+constexpr int bad = 1 << 29;
+using Table = array<Prices, 2 * bins + 1>;
+vector<Table> prices;
+int heightIndex(int x) { return x < D / 2 ? D / 2 - 1 - x : x - D / 2; }
+// Determine the possible speed bins once, using the same constraints
+// as Ray::cost. The highest finite cell boundary here is only 1.5.
+struct Range {
+  const Table *pr;
+  int l = 0, r = 2 * K;
+  int range(L g0, L g1) {
+    auto a = (*pr)[0].bins(g0, g1);
+    l = a.first;
+    r = a.second;
+    return l >= r ? inf : 0;
+  }
+  int huge(L, L) {
+    assert(false);
+    return inf;
+  }
+  // All speed minima use the same speed cells at both D knots.
+  int low(L d) const {
+    assert(-span < d && d < span);
+    int k = (span + d) / interval;
+    L b = (span + d) % interval;
+    int a0 = (*pr)[k].getmin(l, r), a1 = (*pr)[k + 1].getmin(l, r);
+    assert(abs(a0) < 14000000 && abs(a1) < 14000000);
+    return truncDown((interval - b) * a0 + b * a1, interval);
+  }
+};
+struct Face {
+  I phi, d, u, m;
+  bool legal;
+};
+Face face[D][D];
+// The multiplier on longitude is mu/4.
+constexpr int mus[] = {0, 4, 8, 16, 2, 6, 12, 24, -2};
+constexpr int nm = size(mus);
+constexpr int divisor = 64;
+static vector<int> cost[nm];
+// The endpoint paying for longitude uses the complement of the stored
+// projection. The stored projection has the sign convention of its ray.
+I proj(int r, int j, int k, bool paid) {
+  static constexpr L edges[] = {-infP,  -1500000, -520000, -130000, 0,
+                                130000, 520000,   1500000, infP};
+  static_assert(size(edges) == G + 1);
+  I v{edges[r], edges[r + 1]};
+  if (!paid)
+    return v;
+  if ((j < D / 2) != (k < D / 2))
+    v = -v;
+  return exact::plus(face[j][k].m, -v);
+}
+void make(int i, int j, int k, Ray *ray) {
+  auto a = face[j][i], b = face[j][k];
+  if (!a.legal || !b.legal)
+    return;
+  I d = meet(allD, a.d + b.d);
+  if (width(d) < 0)
+    return;
+  I s = zero, u = zero;
+  auto add = [&](Face f, bool active) {
+    if (active) {
+      s = s + f.phi;
+      u = u + f.u;
+    } else
+      u = u + f.d;
+  };
+  bool left = heightIndex(j) > heightIndex(i);
+  bool right = heightIndex(j) >= heightIndex(k);
+  add(a, left);
+  add(b, right);
+  d = meet(d, u - s);
+  s = meet(s, u - d);
+  if (width(d) < 0 || width(s) < 0)
+    return;
+  const I intervals[] = {d, meet(d, {-pi.hi, 0}), meet(d, {0, pi.hi})};
+  for (int h = 0; h < 3; h++)
+    if (width(intervals[h]) >= 0)
+      ray[h].angles(mag(t[j]), -intervals[h]);
+  for (int v = 0; v < G; v++)
+    for (int w = 0; w < G; w++) {
+      I x = proj(w, j, k, right), y = proj(v, j, i, left);
+      I whole = exact::plus(x, y);
+      int h = whole.lo > 0 ? 1 : whole.hi < 0 ? 2 : 0;
+      I c = intervals[h];
+      if (width(c) < 0)
+        continue;
+      Range price{&prices[heightIndex(j)]};
+      if (ray[h].cost(x, y, price) >= inf)
+        continue;
+      int lo = price.low(c.lo), hi = price.low(c.hi);
+      // Subindices increase on the negative half and decrease on the
+      // positive half. Simultaneous negation changes only the quarter.
+      auto slot = [](int a) { return a < D / 2 ? a : (a ^ (N - 1)); };
+      int idx = (((j * D + slot(i)) * G + v) * D + slot(k)) * G + w;
+
+      // S is the assigned longitude sum. Bound the price plus mu*S/4
+      // on the polygon given by the ranges of D, S and D+S.
+      for (bool posi : {false, true}) {
+        L e = posi ? s.lo : s.hi, f = posi ? u.lo : u.hi;
+        L m = clamp(f - e, c.lo, c.hi);
+        int mid = m == c.lo ? lo : m == c.hi ? hi : price.low(m);
+        auto ch = [&](L x) {
+          L y = posi ? max(e, f - x) : min(e, f - x);
+          return int(posi ? truncDown(y) : truncUp(y));
+        };
+        int x0 = ch(c.lo), x1 = ch(c.hi), x2 = ch(m);
+        for (int g = 0; g < nm; g++)
+          if ((mus[g] >= 0) == posi) {
+            L mu = mus[g];
+            L a0 = 4LL * lo + mu * x0, a1 = 4LL * hi + mu * x1,
+              a2 = 4LL * mid + mu * x2;
+            L val = truncDown(min({a0, a1, a2}), divisor);
+            assert(llabs(val) < 10000000);
+            cost[g][idx] = int(val);
+          }
+      }
+    }
+}
+void init() {
+  prepare();
+  prices.resize(D / 2);
+  refinement = 2;
+  largeProjection = 500;
+  for (int j = 0; j < D; j++)
+    t[j] = {j * (2 * Q / D) - Q, (j + 1) * (2 * Q / D) - Q};
+  for (int j = D / 2; j < D; j++)
+    for (int k = -bins; k <= bins; k++) {
+      auto &pr = prices[j - D / 2][k + bins];
+      pr.build(t[j], point(k * interval));
+      int v = pr.tr[1];
+      assert(abs(v) < 14000000);
+    }
+  for (int j = 0; j < D; j++)
+    for (int i = 0; i < D; i++) {
+      auto &f = face[j][i];
+      I x = t[j], y = t[i];
+      if (j < D / 2)
+        x = -x, y = -y;
+      auto trim = [&](I a, I &b) {
+        auto up = [](I v) {
+          if (v.lo <= Q / 2 && v.hi >= Q / 2)
+            return Q;
+          I q = point(v.hi < Q / 2 ? v.hi : v.lo);
+          return (q * half + H * root(pos(one - sq(q)))).hi;
+        };
+        b = meet(b, {-up(-a), up(a)});
+        return width(b) >= 0;
+      };
+      if (!trim(x, y) || !trim(y, x))
+        continue;
+      I j2 = exactDisc(x, y);
+      if (j2.hi < 0)
+        continue;
+      I z = root(j2);
+      f.m = exact::micro((x + y) * diag);
+      f.phi = longitude(x, y);
+      f.d = -inclination(x, y);
+      f.u = f.d + f.phi;
+      I e;
+      if (x.lo > 3 * Q / 10 && eps(x, y, z, e)) {
+        e = sharpE(x, y, z, e);
+        if (width(e) < 0)
+          continue;
+        f.u = meet(f.u, pi2 + e);
+        f.d = meet(f.d, f.u - f.phi);
+        f.phi = meet(f.phi, f.u - f.d);
+      }
+      f.legal = width(f.u) >= 0 && width(f.phi) >= 0 && width(f.d) >= 0;
+    }
+  for (int g = 0; g < nm; g++)
+    cost[g].assign(D / 2 * D * D * G * G, bad);
+  auto ray = make_unique<Ray[]>(3);
+  for (int i = 0; i < D; i++)
+    for (int j = 0; j < D / 2; j++)
+      for (int k = 0; k < D; k++)
+        make(i, j, k, ray.get());
+}
+using Grid = array<array<int, N * G>, N>;
+using Layer = array<Grid, 7>;
+using FaceSeq = array<Grid, 8>;
+struct Walker {
+  Word q;
+  int limit;
+  FaceSeq f;
+  Grid z, tmp;
+  // Transfer from (left,center) to (center,right).
+  void forward(int h, int g, const Grid &a, Grid &b, const Grid &mask) {
+    int flip = q[h] < 4 ? 0 : 7;
+    int A = (q[(h + 6) % 7] ^ flip) * N, B = (q[h] ^ flip) * N,
+        C = (q[(h + 1) % 7] ^ flip) * N;
+    for (int j = 0; j < N; j++) {
+      b[j].fill(bad);
+      for (int i = 0; i < N; i++)
+        for (int v = 0; v < G; v++) {
+          int x = a[i][j * G + v];
+          if (x >= bad / 2)
+            continue;
+          const int *c =
+              &cost[g][((((B + j) * D + (A + i)) * G + v) * D + C) * G];
+          for (int k = 0; k < N * G; k++)
+            b[j][k] = min(b[j][k], x + c[k]);
+        }
+      for (int k = 0; k < N * G; k++)
+        if (mask[j][k])
+          b[j][k] = bad;
+    }
+  }
+  // Discard states for which even the cheapest path through them fails.
+  int prune(Layer &live, int g) {
+    int mu = mus[g];
+    L threshold =
+        truncDown(4LL * limit + mu * (mu >= 0 ? exact::micro(pi + pi).hi
+                                              : exact::micro(pi + pi).lo),
+                  divisor);
+    f[0] = live[0];
+    auto lap = [&]() {
+      for (int h = 0; h < 7; h++)
+        forward(h, g, f[h], f[h + 1], live[(h + 1) % 7]);
+    };
+    // Use one lap to choose a potential. The lower bound itself
+    // uses the next lap with opposite potentials at the two ends.
+    lap();
+    f[0] = f[7];
+    lap();
+    int count = 0;
+    for (int j = 0; j < N; j++)
+      for (int k = 0; k < N * G; k++) {
+        int a = f[0][j][k], b = f[7][j][k];
+        if (a >= bad / 2 || b >= bad / 2 || b - a > threshold)
+          z[j][k] = live[0][j][k] = bad;
+        else
+          z[j][k] = -a, count++;
+      }
+    if (count == 0)
+      return 0;
+    int rem = count;
+    for (int h = 6; h >= 0; h--) {
+      count = 0;
+      int flip = q[h] < 4 ? 0 : 7;
+      int A = (q[(h + 6) % 7] ^ flip) * N, B = (q[h] ^ flip) * N,
+          C = (q[(h + 1) % 7] ^ flip) * N;
+      for (int j = 0; j < N; j++)
+        for (int i = 0; i < N; i++)
+          for (int v = 0; v < G; v++) {
+            int x = f[h][i][j * G + v], y = bad;
+            auto &mark = live[h][i][j * G + v];
+            if (x < bad / 2 && !mark) {
+              const int *c =
+                  &cost[g][((((B + j) * D + (A + i)) * G + v) * D + C) * G];
+              for (int k = 0; k < N * G; k++)
+                y = min(y, c[k] + z[j][k]);
+              if (y >= bad / 2 || x + y > threshold)
+                y = bad;
+            }
+            if (y == bad)
+              mark = bad;
+            else
+              count++;
+            tmp[i][j * G + v] = y;
+          }
+      if (!count)
+        return 0;
+      if (h)
+        rem += count;
+      z = tmp;
+    }
+    return rem;
+  }
+};
+} // namespace arc
+
+int main() {
+  using namespace arc;
+  arc::init();
+  assert(4764940 * M + root(point(5 * Q)).lo - 7 * Q > 1007900000LL);
+  int n;
+  assert(scanf("%d", &n) == 1 && 0 < n && n <= 100000);
+  for (int j = 0; j < n; j++) {
+    Walker w;
+    int id;
+    assert(scanf("%d%d", &id, &w.limit) == 2 && w.limit >= 4764940 &&
+           w.limit < 50 * Z);
+    for (int &b : w.q)
+      assert(scanf("%d", &b) == 1 && 0 <= b && b < 8);
+    Layer live = {};
+    int cnt = 7 * arc::N * arc::N * G, passes = 0;
+    for (int i = 0; i < 2 * nm; i++) {
+      cnt = w.prune(live, i % nm);
+      passes++;
+      if (cnt == 0)
+        break;
+      if (i == nm - 1 && cnt >= 7 * arc::N * arc::N * G * 9 / 10)
+        break;
+    }
+    printf("%d %d %d\n", id, passes, cnt);
+    fflush(stdout);
+  }
+  char c;
+  assert(scanf(" %c", &c) == EOF && !ferror(stdin));
+}

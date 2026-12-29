@@ -12,6 +12,7 @@ import star_history
 import star_orbits
 import star_r03
 import star_r04
+import star_strip
 from star import HERE
 from star_history import parse_row
 
@@ -60,7 +61,8 @@ def grid_subset(jobs):
     reps = sorted(set(images))
     assert len(reps) == 25629 and set(reps) <= set(words)
     _, left = star_orbits.partition(range(len(reps)))
-    open_words = {reps[i] for i in left}
+    _, remaining = star_strip.partition(range(len(reps)))
+    open_words = {reps[i] for i in left & remaining}
     current = set()
     valid = 0
     for row, q, t in zip(jobs, words, images, strict=True):
@@ -155,7 +157,7 @@ def main():
     p.add_argument(
         "--replay",
         action="store_true",
-        help="also run the four independent integer proof drivers",
+        help="also run the independent integer proof drivers",
     )
     args = p.parse_args()
     if not __debug__:
@@ -164,6 +166,7 @@ def main():
     if args.replay:
         for script in [
             "star_orbits.py",
+            "star_strip.py",
             "star_early.py",
             "star_r03.py",
             "star_chain.py",

@@ -52,11 +52,29 @@ tests inside these boxes.
 | Layer | Representatives | Original boxes | Successful visits | Max depth |
 |---|---:|---:|---:|---:|
 | 1 | 5,632 | 32,250 | 3,684 | 0 |
-| 2 | 2,621 | 14,668 | 20,627 | 14 |
+| 2 | 2,671 | 14,744 | 21,019 | 14 |
+| 3 | 1,465 | 12,353 | 100,604 | 70 |
 
-The direct proof covers **8,253 of 25,629** representatives and
-**46,918 of 132,665** starting boxes.
+The direct proof covers **9,768 of 25,629** representatives and
+**59,347 of 132,665** starting boxes.
 <!-- end roots -->
+
+[The shared table](star_strip.md) proves further whole representatives
+by pricing all height triples on a fixed grid and carrying projection
+states around the ring. Run `python3 -BS star_strip.py` for that proof.
+The two methods can overlap. Deduct their intersection just once.
+
+<!-- shared -->
+| Proof | Representatives | Starting boxes |
+|---|---:|---:|
+| Individual chain | 9,768 | 59,347 |
+| Shared table, 8 slices | 7,183 | 39,834 |
+| Proved by both methods | 1,135 | 9,394 |
+| Union | 15,816 | 89,787 |
+
+The union covers **15,816 of 25,629** representatives and
+**89,787 of 132,665** starting boxes.
+<!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
 visits. An omitted representative may still succeed with a larger
@@ -96,13 +114,14 @@ at index 2 and includes the pole itself.
 |---|---:|---:|---:|---:|---:|
 | Continuous region | | 35 | 360 | | |
 | 1 | 2,345 | 1,102 | 7,794 | 16,441 | 17 |
-| 2 | 408 | 259 | 6,014 | 159,081 | 42 |
+| 2 | 619 | 470 | 6,014 | 244,433 | 42 |
+| 3 | 1 | 2 | 0 | 1,953 | 27 |
 
-The proof covers **1,396 of 1,733** round-one outputs and
+The proof covers **1,609 of 1,733** round-one outputs and
 **14,168 of 14,304** round-two outputs.
 <!-- end early -->
 
-Both drivers accept `--layer N` for an individual replay and
+The individual chain and early drivers accept `--layer N` for an individual replay and
 `--open-input FILE` to export the unclaimed inputs without a proof
 run. The early driver exports individual rows, before grouping.
 Only successful tests at ΣF > 4.764940 or the separately proved
@@ -157,13 +176,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 34,063 | 48 | 128,579,470 | 64,305,936 | 1,610 | 318 |
-| 2 | 318 | 48 | 176,807,314 | 88,402,549 | 2,534 | 132 |
-| 3 | 132 | 43 | 46,576,043 | 23,287,761 | 653 | 8 |
-| 4 | 8 | 7 | 12,706,301 | 6,353,150 | 9 | 0 |
+| 1 | 17,961 | 48 | 128,563,368 | 64,289,834 | 1,610 | 116 |
+| 2 | 116 | 44 | 162,029,655 | 81,014,061 | 1,649 | 132 |
+| 3 | 132 | 43 | 46,576,043 | 23,287,761 | 653 | 3 |
+| 4 | 3 | 3 | 5,926,410 | 2,963,202 | 9 | 0 |
 
-The conditional route still requires at most **364,669,128** visits
-including at most **182,349,396** numerical discards.
+The conditional route still requires at most **343,095,476** visits
+including at most **171,554,858** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

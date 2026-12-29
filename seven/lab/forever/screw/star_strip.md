@@ -1,0 +1,173 @@
+# A common table of three-ray bounds for the ordinary star
+
+29 December 2026 · [Initial grid](star_start.md) · [Proof driver](star_strip.py) ·
+[Integer calculation](star_strip.cpp) · [Ordinary prices](star.md#1-exact-rule-and-domain)
+
+For the representatives in the [plan](star_strip.plan), the sum
+of the seven weighted payments exceeds 4.764940. Hence
+**B > .0010079**. The inputs are entire quarter-height boxes.
+No historical numerical exclusion enters this proof.
+
+    python3 -BS star_strip.py
+
+Use `--slices 8` to replay the coarser group alone. The plan
+specifies only the resolution and grid indices. The lower bounds,
+eliminations and final count of surviving states are recomputed.
+
+## 1. What gets shared
+
+Divide each quarter interval into N equal closed slices. A state on
+a face records both endpoint slices and one of eight projection
+intervals. There are 8N² states per face of a given box. Adjacent
+states must use the same slice for the common ray. A point at a cut
+may choose either interval, consistently at both occurrences.
+
+The transition cost at ray j uses three height slices, for i, j and k
+in cyclic order, and two projection intervals. Nothing else about
+the seven heights is needed. Compute the transition once and reuse
+it for every occurrence of the same data in any input. Keep a
+separate table for each longitude multiplier.
+
+Give each slice its sign σ according to its interior, also at a zero
+endpoint. Its rank is its distance in slices from zero. **Assign the
+face longitude to the endpoint of higher rank**, breaking ties in
+favour of the first endpoint in cyclic order. Store the projection
+at the other endpoint, multiplied by that endpoint's sign. Its
+seven finite cuts are
+
+    −1.5, −.52, −.13, 0, .13, .52, 1.5.
+
+The first and last cells extend to infinity. This convention puts
+the projection grid on the less steep ray and the longitude on
+the ray where it most helps determine the fold.
+
+For ray j, normalize all three heights and projections by σⱼ.
+This is the simultaneous sign symmetry of [the grid](star_start.md).
+In this convention D = −θ, where θ is the normalized fold. At
+tⱼ=0 a positive speed gives a=w=0, so the original price does
+not depend on the sign. At rest the price is zero. Changing the
+sign convention at the cut loses no case.
+
+For an unassigned face use the stored projection directly. For an
+assigned face first convert the other projection to the normalized
+sign, then subtract it from the normalized face sum (tⱼ+tₖ)/√3.
+This gives the two projections X,Y at j in the notation of
+[the chain proof](star_chain.md#2-one-velocity-coordinate-per-face).
+
+## 2. Charging the longitude without losing the fold
+
+Let S be the sum of the longitudes assigned to j. We enclose three
+quantities jointly, D, S and D+S. For one neighbouring ray use
+x=σⱼtⱼ, y=σⱼtₖ and the inclination T and longitude φ of
+[the height calculation](star_chain.md#1-height-geometry).
+Trim y by the admissible projection interval of x and then x by
+that of y. Use the exact quadratic to reject illegal pairs.
+
+Each neighbour contributes −T to D. If assigned, it contributes
+φ to S and φ−T to D+S. Otherwise it contributes zero to S and
+−T to D+S. In the assigned case the identity
+
+    φ−T = π/2 + e(x,y)
+
+is particularly useful near the pole. Use the interval for e
+whenever the denominator test succeeds, intersecting with the
+direct ranges. This includes a longitude assigned at the pole.
+After adding the two contributions intersect D with [−π,π]
+and with the interval for D+S minus that for S. Intersect S
+with the interval for D+S minus that for D.
+
+A strictly positive X+Y implies θ≥0, a strictly negative sum
+implies θ≤0. Intersect D with the resulting half interval.
+Apply the [projection and speed tests](star_chain.md#2-one-velocity-coordinate-per-face)
+of the refined chain, with this fold interval and the whole
+central height slice. This includes the sum and difference bounds
+of [§7](star_chain.md#7-longitude-cuts-and-recovering-heights-from-folds).
+The large-projection shortcut is never needed. The least magnitude
+on each projection interval is at most 1.5 plus a face sum of
+magnitude less than 1.16, well below the switch at 500.
+
+## 3. Three points suffice for a multiplier
+
+For each central height slice precompute the [speed range minima](star_chain.md#3-a-price-table-with-a-proof-of-its-interpolation-errors)
+at 65 equally spaced D knots from −3.142 to +3.142. This is within
+the interval used by [the rational derivative check](star_bounds.py).
+Use one set of permissible speed bins for the whole transition.
+At a query D, interpolate the two neighbouring lower bounds for
+that same set. To justify this, fix any permitted height, speed
+and weight. Its price as a function of D is affine. At each knot
+the price dominates the tabulated minimum, so it also dominates
+their chord. This argument neither assumes joint attainability of
+the separate minima nor requires feasibility at the knots.
+
+Write [s,t] and [u,v] for the enclosures of S and D+S. The
+transition at multiplier μ needs a lower bound on 4F+μS.
+For μ≥0 substitute max(s,u−D) for S. For μ<0 substitute
+min(t,v−D). Either replacement only decreases the expression.
+For the fixed price just considered this gives two affine pieces
+meeting at u−s or v−t respectively. Test the two endpoints of
+the D interval and the meeting point clipped into that interval.
+At each of these three points use the interpolated lower bound.
+The minimum of these three results works for every permitted price.
+This step keeps the dependence between the high ray's price and
+the longitude even when D ranges over a large interval.
+
+Round prices and the required side of S outward to millionths,
+then floor the result for 4F+μS in units of 64 millionths. Since
+each face is assigned exactly once, a witness with ΣF≤4.764940
+would give a closed walk with cost at most
+
+    floor((4·4764940 + μ·2π·10⁶) / 64).
+
+In computing that limit round 2π upward for μ≥0 and downward
+otherwise, before the floor. The multiplier can change between
+passes because every witness satisfies every one of these tests.
+
+## 4. Removing states
+
+Fix μ. Use only the states still present. First start at layer
+zero with cost zero at every state and take seven minimum-cost
+steps forward. Let r be the resulting costs back at layer zero.
+A witness would itself supply a finite path to its starting state,
+so a missing r cannot affect it.
+
+Now start with costs r and run once around again. At a prospective
+starting state b the final minimum minus r(b) is at most the
+cost of every closed walk starting there. Discard b if this fails
+the limit. To test the intermediate states, start backwards at
+the remaining endpoints with costs −r. At each state add the
+forward and backward minima. For a witness through that state
+the two minima are at most the costs of its prefix and suffix,
+with opposite potentials at its common endpoint. These potentials
+cancel. Thus the state cannot be discarded if the witness exists.
+Backward propagation may ignore states already removed by this
+argument. The first lap chooses potentials only.
+
+Run the multipliers 0, 4, 8, 16, 2, 6, 12, 24, −2, with a
+second pass through the list if needed. Early stopping with live
+states gives no certificate. An empty layer proves the assertion.
+
+The code uses negative central slices as the stored representatives
+under simultaneous negation. Within a quarter the subindex increases
+on the negative side and decreases on the positive side. Thus
+negation maps quarter q to 7−q without changing its subindex or
+normalized projection cell. These conventions are common to both
+steps using a given face.
+
+Each nonempty arc is checked to have absolute cost below 10⁷.
+Forward paths have at most 14 terms and backward paths at most
+seven plus a seven-term potential. The sentinel 2²⁹ is distinguished
+by a cut at 2²⁸. A missing arc, even after subtracting 14·10⁷,
+cannot cross that cut. Two sentinels fit in a signed 32-bit sum.
+The interpolation numerator is bounded by 14·10⁶ times the knot
+spacing in trillionths, below 1.38·10¹⁸. The driver also enables
+signed overflow checks.
+
+## 5. Controls
+
+Each resolution checks the [56 explicit motions](star_chain.md#75-tests-with-known-motions)
+in four choices of incident quarter boxes. The choices take the
+upper intervals, the lower intervals, and the two alternating
+patterns, clipping at the outer ends. Each control uses an upper
+bound on the motion's actual payment sum. All 224 tests must
+retain states. These controls can catch lost endpoints or sign
+errors. The proof of coverage is the preceding argument.
