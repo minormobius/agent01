@@ -262,6 +262,13 @@ def shortened(jobs, assigned):
     print("Verified", len(assigned), "full products at the 111/128 cut.")
 
 
+def second():
+    """One large height and six small ones. The central cube is separate."""
+    w = Q // 4
+    bounds = [MAXIMUM, Q] + [-w, w] * 6
+    return {1: (4764940, " ".join(map(str, bounds)))}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     mode = p.add_mutually_exclusive_group()
@@ -269,10 +276,19 @@ def main():
     mode.add_argument(
         "--all", action="store_true", help="also replay the original grid proofs"
     )
+    mode.add_argument(
+        "--second", action="store_true", help="replay just the second-height extension"
+    )
     args = p.parse_args()
     if not __debug__:
         raise RuntimeError("Enable assertions")
     verify()
+    if args.second:
+        with TemporaryDirectory() as folder:
+            exe = star_chain.compile_checker(folder)
+            star_chain.run(exe, second(), (50000, 56, 15, 500, 10))
+        print("Verified the extension with six absolute heights at most 1/4.")
+        return
     jobs, _ = star_orbits.roots()
     methods, original, first, rest = inventory(jobs)
     if args.inventory:

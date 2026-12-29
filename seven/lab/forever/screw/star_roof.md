@@ -86,3 +86,21 @@ full proofs, which can take substantially longer.
     python3 -BS star_roof.py --inventory
     python3 -BS star_roof.py
     python3 -BS star_roof.py --all
+
+## The second largest absolute height
+
+**At least two distinct rays have |tᵢ| > 1/4 in any counterexample.**
+By the cube result the largest absolute height exceeds 27/32.
+Rotate that ray to position 0 and choose the global sign so it
+is positive. If every other absolute height is at most 1/4, the
+following single closed product contains the star.
+
+    27/32 ≤ t₀ ≤ 1,   −1/4 ≤ tᵢ ≤ 1/4  for 1 ≤ i ≤ 6.
+
+The signed chain in mode 10 proves ΣF > 4.764940 throughout this
+product in 14,825 visits, maximum depth 19. It uses 56 cells,
+15 passes, switch 500 and a budget of 50,000. The product includes
+zero heights, both signs, and the exact pole. This additional test
+can be repeated independently of the lower cube calculation.
+
+    python3 -BS star_roof.py --second

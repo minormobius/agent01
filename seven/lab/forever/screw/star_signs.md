@@ -1,10 +1,10 @@
-# The two signs cannot both reach three quarters
+# The two signs cannot both reach one half
 
 29 December 2026 · [Ordinary payment](star.md#1-exact-rule-and-domain) ·
 [Grid](star_start.md) · [Verifier](star_signs.py) ·
 [Height cuts](star_roof.py)
 
-**Claim.** An ordinary seven-star with max tᵢ ≥ 3/4 and min tᵢ ≤ −3/4
+**Claim.** An ordinary seven-star with max tᵢ ≥ 1/2 and min tᵢ ≤ −1/2
 satisfies B > .0010079. The two large heights may have any cyclic
 separation. This computer-assisted result is independent of the
 historical floating-point exclusions.
@@ -13,12 +13,12 @@ Consequently, in any counterexample we may choose the sign for which
 the largest absolute height is positive. Using the [lower cut](star_roof.md)
 and the [upper cut](star_apex.md#moving-off-a-pole) gives
 
-    .84375 < t₀ < .9999,     −.75 < tᵢ ≤ t₀   at every position.
+    .84375 < t₀ < .9999,     −.5 < tᵢ ≤ t₀   at every position.
 
-In particular every ray of absolute height at least 3/4 is on the
+In particular every ray of absolute height at least 1/2 is on the
 same side of the plane perpendicular to U.
 
-## Which boxes must pass?
+## First test at three quarters
 
 Use the [initial enumeration](star.md#5-how-far-back-does-the-check-go).
 Here digit d means [(d−4)/4,(d−3)/4]. Choose the quarter toward
@@ -115,6 +115,8 @@ the new method on its full grid assignments, use
 
     python3 -BS star_strip.py --shortened
 
+## Both signs at one half
+
 At the half-height threshold choose the quarters in the same way.
 The representatives must have some digit ≤1 and some digit ≥6.
 This gives 12,375 representatives for 67,751 starting boxes.
@@ -122,22 +124,28 @@ Index 23931 now passes using the inside table followed by three
 outside products at positions 0, 1 and 3. They take 4,348,
 11,059 and 4,361 visits respectively in outside method 2.
 
-**Only index 19816 remains** at the 25,304 checkpoint. This
-narrows any remaining counterexample reaching both signs at
-half height to the word 7651575, up to the grid symmetries.
-In the corresponding coordinates it must satisfy
+**Index 19816 passes too.** The word is 7651575. As before the
+weighted table at H=111/128 exhausts the inside product. There
+are two outside products. In the first, t₀≥H and t₅ retains its
+full interval. In the second, t₀≤H and t₅≥H. All other coordinates
+keep their original quarters.
 
-    3/4 < t₀,t₅ < 1,        1/2 < t₁ < 3/4,
-    1/4 < t₂,t₄,t₆ < 1/2,   −3/4 < t₃ ≤ −1/2.
+| Ray | Signed method | Visits | Maximum depth |
+|---:|---|---:|---:|
+| 0 | Mode 13, budget 80,000, 64 cells, 16 passes | 62,391 | 54 |
+| 5 | Mode 10, budget 1,600, 48 cells, 14 passes | 755 | 22 |
 
-Indeed either far ray at 1 is excluded by the pole proof and
-t₃=−3/4 by the two-sign result. If one of the other six
-coordinates lies on an interior grid cut, choose the other
-incident quarter for that coordinate alone. The new word still
-has a digit 7 and a digit 1. It cannot have the same canonical
-word. Its multiset of digits has changed, and sign reversal
-would introduce a digit 0. Thus all six strict intervals above
-are necessary. No claim of feasibility is made.
+Both use switch 500. Mode 13 multiplies the entire
+[fold correction](star_strip.md) by 5/4, including the compensating
+bound. The choices are recorded as `19816 0 3 1` in the
+[split plan](star_outer.plan).
 
-The flag `--half` requires complete coverage of this stronger
-class. It fails while even one required payment proof is missing.
+Of the 12,375 representatives, 6,073 have whole-box proofs.
+Of the rest, 6,292 use shared tables and ten use the cut at H.
+The latter ten comprise the eight above and indices 23931 and
+19816. This proves the stated claim including equality at either
+half-height threshold. The first command checks the assignment.
+The second reruns the payment tests for this whole sign class.
+
+    python3 -BS star_signs.py --half
+    python3 -BS star_signs.py --half --replay

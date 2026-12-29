@@ -241,8 +241,12 @@ absolute height positive, every height must exceed −3/4.
 
 [Each height of magnitude at least 3/4](star_signs.md#signs-of-the-two-neighbours)
 must have two strictly same-sign neighbours. One band proved
-the final 24 products. At opposite heights of magnitude at
-least 1/2 the only remaining word is 7651575.
+the final 24 products. The [half-height test](star_signs.md#both-signs-at-one-half)
+also passes. The last word 7651575 needed 62,391 and 755 visits
+on its two outside products. All 12,375 representatives pass,
+so every height exceeds −1/2 after the same sign choice.
+A [separate test](star_roof.md#the-second-largest-absolute-height)
+in 14,825 visits forces at least two absolute heights above 1/4.
 
 ## From the initial grid
 
