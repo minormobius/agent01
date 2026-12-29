@@ -115,3 +115,23 @@ Previous component runs supply the other 9,676 words (42,298
 starting products). To repeat just those remaining batches use
 
     OMP_NUM_THREADS=4 python3 -BS star_recheck.py 16 24 32 other
+
+Batch 8 finished 15,630 passes on the 5,955 representatives
+and kept all 224 controls. The deadline-limited repeat reached
+its time limit in batch 16. No result from that incomplete
+batch contributes to the focused counts. All four batches
+in the command above remain for a fresh combined audit.
+
+The closing checks of the mathematical reductions passed
+with the following commands. They check arithmetic and finite
+examples. They cannot validate the limit arguments by themselves.
+
+    python3 -BS rank_growth.py
+    python3 -BS gap_flow.py
+    python3 -BS diffuse.py
+    python3 -BS rank_windows.py
+    python3 -BS rank_escape.py
+    python3 -BS star_frontier.py
+
+The final command checks the grid assignment alone. For the
+signed binary endpoint tests see [the compile and run instructions](rank_limits.md#6-checks-and-review-requests).
