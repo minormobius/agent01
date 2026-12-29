@@ -10,17 +10,16 @@ It regenerates each open closed product down to integer endpoints.
 It does not rely on discard decisions by any historical worker.
 
 <!-- numbers -->
-At the 25,625-word checkpoint, **132,654 of 132,665** starting
-boxes pass in full. The other 11 reduce to three double words and
-one triple word. Above 15/16 these have 9 marked products.
-Of these, 2 pass in 28,804 visits and 3 are contained in earlier
-products up to symmetry. That leaves **4 explicit products**.
+At the 25,626-word checkpoint, **132,656 of 132,665** starting
+boxes pass in full. The other 9 reduce to 2 doubles and
+1 triple. Above 15/16 these have 7 marked products.
+Of these, 2 pass in 28,804 visits and 2 are contained in earlier
+products up to symmetry. That leaves **3 explicit products**.
 The counts use the signed runs and checked assignments. The
 combined replay below has not been run end to end.
 
 | Grid index | Digits | Starting boxes | Export label |
 |---:|---|---:|---:|
-| 15544 | `7575335` | 2 | 32108808 |
 | 15563 | `7575435` | 4 | 32108941 |
 | 15566 | `7575445` | 2 | 32108962 |
 | 15615 | `7575755` | 3 | 32109305 |

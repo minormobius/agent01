@@ -135,12 +135,12 @@ The two methods can overlap. Deduct their intersection just once.
 | 111/128 cut with outer branches | 114 | 318 |
 | Shared band above 27/32 | 24 | 37 |
 | One steep ray, shared bands | 16 | 32 |
-| Multiple steep rays, all height bands | 21 | 92 |
+| Multiple steep rays, all height bands | 22 | 94 |
 | Proved by both methods | 1,299 | 10,280 |
-| Union | 25,625 | 132,654 |
+| Union | 25,626 | 132,656 |
 
-The union covers **25,625 of 25,629** representatives and
-**132,654 of 132,665** starting boxes.
+The union covers **25,626 of 25,629** representatives and
+**132,656 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -322,13 +322,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 11 | 10 | 18,757,480 | 9,378,740 | 11 | 0 |
+| 1 | 9 | 9 | 15,487,956 | 7,743,977 | 11 | 0 |
 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **18,757,480** visits
-including at most **9,378,740** numerical discards.
+The conditional route still requires at most **15,487,956** visits
+including at most **7,743,977** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even
