@@ -129,3 +129,11 @@ of integer arguments (u, u+1), with one cache per thread. Its
 first sweep gave identical outcomes, visit counts and depths with
 and without this cache on all 1,957 inputs. Cases still open in
 round three do not affect the completed result on round four.
+
+## From the initial grid
+
+[The direct proof](star_start.md) uses 25,629 symmetry representatives
+for the original 132,665 boxes. It also groups thin outputs of rounds
+one and two for independent integer checks. The page records the
+verified subsets of each list and the replay commands. A proof on
+every representative would remove the historical worker assumptions.
