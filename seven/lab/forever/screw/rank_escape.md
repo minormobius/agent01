@@ -24,6 +24,9 @@ The constant in the local bound may depend on C and the placement.
 The conclusion does not require one single orbit with Δ infinite.
 It permits different finite ranks tending to infinity.
 
+[The spatial refinement](rank_windows.md) requires deficits even
+for sets whose images lie inside one fixed-size cube.
+
 The proof uses the earlier selection and spine results, the
 [ordinary grid certificate](star_frontier.md) and its
 [extension at exponent zero](rank_limits.md). The new step is

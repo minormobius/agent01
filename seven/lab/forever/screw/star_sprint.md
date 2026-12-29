@@ -15,6 +15,10 @@ subject to its preceding results. The [surface cut estimate](rank.md)
 isolates a different issue for the line-free law.
 [An extension through infinite speed ratios](rank_limits.md)
 would give the same topological obstruction at every exponent.
+[The orbit argument](rank_escape.md) then rules out a fixed
+bound on stabilizer rank as a source of unbounded gap counts.
+[The spatial refinement](rank_windows.md) forces some of that
+topology to occur within fixed-size cubes.
 The 3D problem remains open.
 
 ## Historical output lists

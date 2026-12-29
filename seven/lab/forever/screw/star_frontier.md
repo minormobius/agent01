@@ -89,6 +89,24 @@ checked assignments and the four earlier upper passes. It predates
 these five successes. All five now also pass on a second run
 without diagnostics, with identical node and depth counts.
 
+### Fresh replay of layer 71
+
+The complete layer of 25 words representing 103 starting boxes
+passed a separate run on 29 December. The verifier checked all
+896 controls, rebuilt the residual products and obtained these
+signed chain counts. Visits exclude construction of the tables.
+
+| Band | Tests passed | Visits | Maximum depth |
+|---|---:|---:|---:|
+| Above 111/128, all four bands together | 222 | 2,154,496 | 82 |
+| At or below 111/128, residuals | 15 | 8,929 | 24 |
+| Total | **237** | **2,163,425** | **82** |
+
+The five rows of the preceding table are included in these totals.
+The command below with `--full` replays this layer. The run
+also saved the signed checker output for counting, without
+changing the checker.
+
 ## Reproduction
 
 Use Python 3.11 or later with assertions enabled, and g++ with
