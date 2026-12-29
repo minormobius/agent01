@@ -137,3 +137,10 @@ for the original 132,665 boxes. It also groups thin outputs of rounds
 one and two for independent integer checks. The page records the
 verified subsets of each list and the replay commands. A proof on
 every representative would remove the historical worker assumptions.
+
+## Separate check of the second pleat payments
+
+[All 73 nonzero transfer pairs cancel](star_transfers.md) on VW,
+VE and WE. The same note reduces the five-ray V starting list
+from 3,044 to 785 by geometry. The three payment inequalities
+remain separate from the ordinary-star proof.

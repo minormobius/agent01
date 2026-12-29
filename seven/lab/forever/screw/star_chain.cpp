@@ -937,6 +937,7 @@ struct Request {
   int id, threshold;
   Shape t;
 };
+#ifndef SEVEN_CHAIN_LIBRARY
 int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
@@ -987,3 +988,4 @@ int main(int argc, char **argv) {
   }
   return done == n ? 0 : 1;
 }
+#endif
