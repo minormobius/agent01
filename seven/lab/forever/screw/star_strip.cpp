@@ -59,13 +59,22 @@ struct Range {
   }
 };
 struct Face {
-  I phi, d, u, m;
+  I phi, d, u, m, charge;
   bool legal;
 };
 Face face[D][D];
 // The multiplier on longitude is mu/4.
+#ifdef SEVEN_CHARGE
+static_assert(sector);
+constexpr bool charged = true;
+constexpr int mus[] = {4, 3, 5, 2, 6, 8};
+constexpr int nm = size(mus);
+#else
+constexpr bool charged = false;
 constexpr int mus[] = {0, 4, 8, 16, 2, 6, 12, 24, -2};
 constexpr int nm = sector ? 6 : size(mus);
+#endif
+int coeff[D];
 constexpr int divisor = 64;
 static vector<int> cost[nm];
 // The endpoint paying for longitude uses the complement of the stored
@@ -127,6 +136,22 @@ void make(int i, int j, int k, Ray *ray) {
     auto slot = [](int a) { return a < D / 2 ? a : (a ^ (N - 1)); };
     int idx = (((j * D + slot(i)) * G + v) * D + slot(k)) * G + w;
 
+    if constexpr (charged) {
+      // Each face supplies half its weighted remainder to each endpoint.
+      L p = a.charge.lo + b.charge.lo;
+      // S = (Lleft+Lright-2|a_j| D)/32
+      auto lower = [&](L x) {
+        return truncDown(p - 2 * abs(coeff[j]) * x, 32 * M);
+      };
+      L lc = lower(c.lo), hc = lower(c.hi);
+      for (int g = 0; g < nm; g++) {
+        L mu = mus[g];
+        L val = truncDown(min(4LL * lo + mu * lc, 4LL * hi + mu * hc), divisor);
+        assert(llabs(val) < 1000000);
+        cost[g][idx] = min(cost[g][idx], int(val));
+      }
+      return;
+    }
     // S is the assigned longitude sum. Bound the price plus mu*S/4
     // on the polygon given by the ranges of D, S and D+S.
     for (bool posi : {false, true}) {
@@ -208,6 +233,13 @@ void init() {
     for (int j = 0; j < D; j++)
       t[j] = {j * (2 * Q / D) - Q, (j + 1) * (2 * Q / D) - Q};
   }
+  if constexpr (charged)
+    for (int j = 0; j < D; j++) {
+      I x = t[j];
+      coeff[j] = int((16 * (x.lo + x.hi) + (x.lo >= 0 ? Q : -Q)) / (2 * Q));
+      if (far0(x) == Q)
+        coeff[j] = x.lo >= 0 ? 16 : -16;
+    }
   for (int j = D / 2; j < D; j++)
     for (int k = -bins; k <= bins; k++) {
       auto &pr = prices[j - D / 2][k + bins];
@@ -237,6 +269,9 @@ void init() {
       if (j2.hi < 0)
         continue;
       I z = root(j2);
+      if constexpr (charged)
+        f.charge = chord::box(x, y, abs(coeff[j]),
+                              j < D / 2 ? -coeff[i] : coeff[i], 16);
       f.m = exact::micro((x + y) * diag);
       f.phi = longitude(x, y);
       f.d = -inclination(x, y);

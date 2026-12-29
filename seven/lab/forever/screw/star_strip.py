@@ -23,6 +23,11 @@ REMAINDER = {
 
 
 JOINT = {k + 8: v for k, v in REMAINDER.items()}
+TRIPLE = {
+    33: (35, 32, 10, 500, 4),
+    34: (350, 40, 14, 500, 4),
+    35: (3600, 56, 15, 500, 4),
+}
 CUTS = (
     (0, 2, 6, 11, 18, 27, 38, 50, 64),
     (0, 12, 24, 35, 45, 53, 59, 62, 64),
@@ -36,7 +41,7 @@ def partition(representatives):
     layers = {}
     for line in (HERE / "star_strip.plan").read_text().splitlines():
         n, *ids = map(int, line.split())
-        assert n in (8, 16, 24, *REMAINDER, *JOINT) and n not in layers
+        assert n in (8, 16, 24, 32, *REMAINDER, *JOINT, *TRIPLE) and n not in layers
         assert ids and ids == sorted(set(ids)) and set(ids) <= left
         layers[n] = ids
         left.difference_update(ids)
@@ -102,11 +107,13 @@ def cell(digit, index, sector):
     return (-b, -a) if digit < 4 else (a, b)
 
 
-def joint(digits, uniform, sector):
+def joint(digits, uniform, sector, charged=None):
     # Intersect the two closed unions first. At a single common
     # endpoint the resulting interval can have zero width.
     hull = []
-    for digit, u, v in zip(digits, uniform, sector, strict=True):
+    if charged is not None:
+        assert len(charged) == 7 and all(0 < w < 2**8 for w in charged)
+    for j, (digit, u, v) in enumerate(zip(digits, uniform, sector, strict=True)):
         assert 0 < u < 2**16 and 0 < v < 2**8
         left = [cell(digit, i, False) for i in range(16) if u >> i & 1]
         right = [cell(digit, i, True) for i in range(8) if v >> i & 1]
@@ -116,6 +123,14 @@ def joint(digits, uniform, sector):
             for c, d in right
             if max(a, c) <= min(b, d)
         ]
+        if charged is not None:
+            third = [cell(digit, i, True) for i in range(8) if charged[j] >> i & 1]
+            pieces = [
+                (max(a, c), min(b, d))
+                for a, b in pieces
+                for c, d in third
+                if max(a, c) <= min(b, d)
+            ]
         if not pieces:
             return None
         hull.extend((min(p[0] for p in pieces), max(p[1] for p in pieces)))
@@ -124,10 +139,12 @@ def joint(digits, uniform, sector):
 
 
 def run(method, assignment, jobs):
-    sector = method == 24
+    sector = method in (24, 32)
     n = 8 if sector else method
     count_cells = 16 if sector else 8
     label = "Sector table" if sector else f"{n} slices per quarter"
+    if method == 32:
+        label = "Weighted sector table"
     data = list(examples())
     assert len(data) == 224
     data.extend((j, 4764940, word(jobs[j])) for j in assignment)
@@ -148,6 +165,7 @@ def run(method, assignment, jobs):
                 "-fno-sanitize-recover=all",
                 f"-DSEVEN_SLICES={n}",
                 *(["-DSEVEN_SECTOR"] if sector else []),
+                *(["-DSEVEN_CHARGE"] if method == 32 else []),
                 str(HERE / "star_strip.cpp"),
                 "-o",
                 exe,
@@ -180,8 +198,8 @@ def run(method, assignment, jobs):
         passes += s
         if assignment[key] == method:
             assert count == 0, (n, line)
-        elif assignment[key] in JOINT:
-            assert method in (16, 24) and count > 0
+        elif assignment[key] in JOINT or assignment[key] in TRIPLE:
+            assert method in (16, 24, 32) and count > 0
             pending[key] = masks
         else:
             assert n == 16 and count > 0
@@ -208,12 +226,16 @@ def run(method, assignment, jobs):
     return pending
 
 
-def join_proofs(assigned, jobs, uniform, sector):
+def join_proofs(assigned, jobs, uniform, sector, charged=None):
     assert uniform.keys() == sector.keys() == assigned.keys()
-    more = {code: {} for code in JOINT}
+    if charged is None:
+        charged = {}
+    assert charged.keys() == {i for i, k in assigned.items() if k in TRIPLE}
+    configs = JOINT | TRIPLE
+    more = {code: {} for code in configs}
     empty = 0
     for i, code in assigned.items():
-        box = joint(word(jobs[i]), uniform[i], sector[i])
+        box = joint(word(jobs[i]), uniform[i], sector[i], charged.get(i))
         if box is None:
             empty += 1
         else:
@@ -224,7 +246,7 @@ def join_proofs(assigned, jobs, uniform, sector):
             exe = star_chain.compile_checker(tmp)
             for code, batch in more.items():
                 if batch:
-                    star_chain.run(exe, batch, JOINT[code])
+                    star_chain.run(exe, batch, configs[code])
     print(f"Proved all {len(assigned)} joint assignments.", flush=True)
 
 
@@ -248,6 +270,20 @@ def main():
         const=25,
         help="replay just the joint proofs using two tables",
     )
+    group.add_argument(
+        "--charge",
+        dest="slices",
+        action="store_const",
+        const=32,
+        help="replay the weighted sector table alone",
+    )
+    group.add_argument(
+        "--triple",
+        dest="slices",
+        action="store_const",
+        const=33,
+        help="replay the combined proofs using all three tables",
+    )
     args = p.parse_args()
     if not __debug__:
         raise RuntimeError("Enable assertions")
@@ -259,10 +295,16 @@ def main():
         if args.slices in (None, 25)
         else {}
     )
+    triple = (
+        {i: k for k, v in layers.items() if k in TRIPLE for i in v}
+        if args.slices in (None, 33)
+        else {}
+    )
+    combined.update(triple)
     masks = {}
-    if args.slices == 25 and not combined:
+    if args.slices in (25, 33) and not combined:
         p.error("No joint assignments")
-    for n in (8, 16, 24):
+    for n in (8, 16, 24, 32):
         assigned = (
             {
                 i: k
@@ -277,10 +319,12 @@ def main():
             p.error("No assignments for this group")
         if n in (16, 24):
             assigned.update(combined)
+        if n == 32:
+            assigned.update(triple)
         if assigned:
             masks[n] = run(n, assigned, jobs)
     if combined:
-        join_proofs(combined, jobs, masks[16], masks[24])
+        join_proofs(combined, jobs, masks[16], masks[24], masks.get(32))
     if not args.slices:
         covered = set(jobs) - left
         print(

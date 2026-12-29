@@ -72,16 +72,19 @@ The two methods can overlap. Deduct their intersection just once.
 | Shared table, 16 slices | 1,840 | 7,770 |
 | 16 slices then chain, 35 nodes | 1,417 | 6,111 |
 | 16 slices then chain, 350 nodes | 272 | 1,187 |
-| 16 slices then weighted chain, 350 nodes | 7 | 34 |
+| 16 slices then weighted chain, 350 nodes | 137 | 751 |
 | Sector table | 417 | 2,029 |
 | Two tables then chain if needed, 35 nodes | 347 | 1,512 |
 | Two tables then chain if needed, 350 nodes | 1,071 | 5,383 |
-| Two tables then weighted chain if needed, 350 nodes | 23 | 140 |
+| Two tables then weighted chain if needed, 350 nodes | 324 | 1,768 |
+| Weighted sector table | 274 | 1,173 |
+| Three tables then weighted chain if needed, 35 nodes | 3 | 12 |
+| Three tables then weighted chain if needed, 350 nodes | 626 | 2,872 |
 | Proved by both methods | 1,241 | 10,136 |
-| Union | 21,240 | 114,163 |
+| Union | 22,574 | 120,565 |
 
-The union covers **21,240 of 25,629** representatives and
-**114,163 of 132,665** starting boxes.
+The union covers **22,574 of 25,629** representatives and
+**120,565 of 132,665** starting boxes.
 <!-- end shared -->
 
 A box that fails initial geometric feasibility takes zero chain
@@ -111,8 +114,10 @@ that whole box. No correctness assumption about the grouping
 heuristic or any decimal proximity cutoff is necessary. Each input is credited once.
 
 Layer 4 uses the [weighted polar relation](star_tilt.md).
-Layer 5 uses [general weighted faces](star_charge.md), with a
-60,000 visit budget, 56 cells, 15 passes, switch 500 and mode 4.
+Layers 5 and 6 use [general weighted faces](star_charge.md), with
+budgets of 60,000 and 90,000 visits respectively, 56 cells, 15
+passes, switch 500 and mode 4. The larger budget is for groups
+of round-one boxes that may also cover round-two outputs.
 A line
 `0 target source sign start step` adds one input to a previously
 listed source group. The source is the first index of that group's
@@ -133,12 +138,14 @@ at index 2 and includes the pole itself.
 | Continuous region | | 35 | 360 | | |
 | 1 | 2,345 | 1,102 | 7,794 | 16,441 | 17 |
 | 2 | 619 | 470 | 6,014 | 244,433 | 42 |
-| 3 | 61 | 2 | 60 | 372,441 | 48 |
+| 3 | 63 | 2 | 62 | 393,680 | 48 |
 | 4 | 7 | 0 | 7 | 182,848 | 45 |
-| Containment after symmetry | | 7 | 9 | 0 | |
+| 5 | 5 | 0 | 5 | 81,063 | 28 |
+| 6 | 10 | 10 | 0 | 33,079 | 30 |
+| Containment after symmetry | | 10 | 11 | 0 | |
 
-The proof covers **1,616 of 1,733** round-one outputs and
-**14,244 of 14,304** round-two outputs.
+The proof covers **1,629 of 1,733** round-one outputs and
+**14,253 of 14,304** round-two outputs.
 <!-- end early -->
 
 The individual chain and early drivers accept `--layer N` for an individual replay and
@@ -199,13 +206,13 @@ or discarded leaves.
 <!-- route -->
 | Round | Inputs to check | Parts | Visits at most | Discards at most | Reached outputs | Carry on |
 |---|---:|---:|---:|---:|---:|---:|
-| 1 | 8,499 | 48 | 128,553,906 | 64,280,372 | 1,610 | 109 |
-| 2 | 109 | 41 | 151,749,794 | 75,874,149 | 1,605 | 60 |
-| 3 | 60 | 31 | 34,635,032 | 17,317,420 | 252 | 0 |
+| 1 | 5,848 | 48 | 128,551,255 | 64,277,721 | 1,610 | 96 |
+| 2 | 96 | 40 | 149,429,511 | 74,714,127 | 1,353 | 51 |
+| 3 | 51 | 31 | 34,634,810 | 17,317,341 | 179 | 0 |
 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-The conditional route still requires at most **314,938,732** visits
-including at most **157,471,941** numerical discards.
+The conditional route still requires at most **312,615,576** visits
+including at most **156,309,189** numerical discards.
 <!-- end route -->
 
 The count is an upper bound on the remaining dependence. Even

@@ -16,6 +16,7 @@ eliminations and final count of surviving states are recomputed.
 Sections 1–6 describe the two uniform tables. The [sector proof](star_sector.md)
 uses the same recurrence with nonuniform slices, a new speed
 bound and a way to combine the two kinds of table.
+Section 7 adds the weighted face formula and a third table.
 
 ## 1. What gets shared
 
@@ -219,3 +220,73 @@ Use `--slices 16` to replay the finer group, including these
 additional checks. The finer table uses about 2.4 GB of memory.
 See the [initial grid page](star_start.md) for current counts and
 the overlap with the direct chain checks.
+
+## 7. A third table using both ends of each face
+
+Use the same [sector slices and projection cells](star_sector.md),
+including the split of the D interval and the bounds on speed.
+Assign each height slice a signed coefficient a by the [mode 4
+rule](star_charge.md#4-from-faces-to-payments) with m=16.
+Choose the coefficient from the full slice **before** trimming
+by either incident face. This makes the coefficients agree in
+the two transitions using the same ray. Reversal of all height
+signs reverses all coefficients too. The two slices touching zero
+can choose their own signs as in §1.
+
+On each incident face use the [face theorem](star_charge.md#2-face-theorem)
+to enclose L=16φ−aT−bU. The two transitions may use different
+enclosures of the same L. Write L₋,L₊ for its actual values on
+the two faces at ray j. For this table change the quantity
+assigned to the ray to
+
+    Sⱼ = (L₋ + L₊ − 2 |aⱼ| Dⱼ) / 32.
+
+Indeed the two half payments on each face add to L/16, and
+
+    Σ L = 16 Σ φ − Σ aⱼ θⱼ = 16·2π + Σ |aⱼ| Dⱼ.
+
+Hence Σ Sⱼ = 2π, exactly as required for the [closed walk test](star_strip.md).
+This identity holds even at a pole with an assigned longitude.
+The earlier bounds on the fold interval from §2 still hold.
+Those use the original assignment only as an intermediate
+geometric constraint.
+
+The six passes use μ in the order 4,3,5,2,6,8, repeated at
+most twice. The target for one transition is 4F+μSⱼ. Because
+each μ is positive we can take the lower endpoint of both L
+intervals, leaving an affine correction in D. Fixing height,
+speed and weight gives an affine F as well. The speed bins
+enclose a common range for the whole fold piece, so the two
+endpoint price estimates in §3 suffice. Evaluate the entire
+expression at each endpoint before taking the smaller result.
+For Sⱼ round down from trillionths by dividing the numerator
+by 32·10⁶, then combine in millionths and floor after division
+by 64. The table checks the absolute integer result below 10⁶,
+within the bound used in §4.
+
+Code 32 proves a full starting box if this table exhausts the
+states. Otherwise use the uniform 16-slice table, the first
+sector table and this weighted sector table together. For each
+coordinate intersect all three closed unions **before** taking
+a hull. This keeps singleton intersections even between adjacent
+slices with different indices. Empty intersections suffice on
+their own. For a nonempty product the codes below require the
+whole product to pass the weighted chain with switch 500.
+
+| Code | Visits per box | Cells | Passes per node | Mode |
+|---:|---:|---:|---:|---:|
+| 33 | 35 | 32 | 10 | 4 |
+| 34 | 350 | 40 | 14 | 4 |
+| 35 | 3,600 | 56 | 15 | 4 |
+
+Replay the two groups and check the closed interval logic with
+
+    python3 -BS star_strip.py --charge
+    python3 -BS star_strip.py --triple
+    python3 -BS star_masks.py
+
+The last command checks 8,192 single-bit combinations against
+enumeration of all points in units of 1/256, then 8,192 more
+examples with mixed masks. Every endpoint is on this grid.
+Among the single-bit tests 7,872 have empty intersection, 144
+retain exactly one point and 176 give a wider hull.
