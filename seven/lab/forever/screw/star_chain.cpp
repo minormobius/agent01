@@ -19,6 +19,7 @@ int largeProjection = 10;
 // 3 also uses the weighted polar relation and corrected prices.
 // 4 instead uses the general weighted face formula on every box.
 // 5 uses the same weighted faces with a certified half-size speed mesh.
+// 6 also bounds the sum and difference of the two neighbouring heights.
 int refinement = 0;
 constexpr int K = 1024, B = 256;
 static_assert(Q == L(Z) * Z);
@@ -97,9 +98,9 @@ struct Prices {
     assert(-14 <= toll && toll <= 16);
     assert(x.lo >= 0 && x.hi <= Q && far0(d) <= 4 * Q);
     Curve c{int(truncDown(d.lo)), int(truncUp(d.hi)), toll};
-    // Use pairs of consecutive speed bins in mode 5. Both positions
+    // Use pairs of consecutive speed bins in modes 5 and 6. Both positions
     // in the original tree will point to the same lower price.
-    int stride = refinement == 5 ? 2 : 1;
+    int stride = refinement >= 5 ? 2 : 1;
     int reserve = stride == 2 ? 160 : 220;
     first = 0;
     int last = inf, pl = -1, pr = -1;
@@ -503,6 +504,32 @@ I cs(I d) { return meet(domain, {cospt(far0(d)).lo, cospt(near0(d)).hi}); }
 } // namespace exact
 namespace exact {
 
+// Pair the inclinations at one ray before propagating back to its two
+// neighbours. Only products are needed even at a pole or a closed fold.
+bool paired(I &a, I &b, I &c, I radius, I fold, const I (&d)[2]) {
+  I w = fold * half, delta = (d[0] - d[1]) * half;
+  I sw = cs(pi2 - w), cw = meet(cs(w), {0, Q});
+  if (width(cw) < 0)
+    return false;
+  I cd = meet(cs(delta), {near0(sw), Q});
+  I sd = meet(cs(pi2 - delta), {-cw.hi, cw.hi});
+  if (width(cd) < 0 || width(sd) < 0)
+    return false;
+  I diff = (radius + radius) * cw * sd;
+  I total = a + (radius + radius) * sw * cd;
+  b = meet(b, (total + diff) * half);
+  c = meet(c, (total - diff) * half);
+  if (width(b) < 0 || width(c) < 0)
+    return false;
+  b = meet(b, meet(c + diff, total - c));
+  if (width(b) < 0)
+    return false;
+  c = meet(c, meet(b - diff, total - b));
+  if (width(c) < 0)
+    return false;
+  a = meet(a, b + c - (radius + radius) * sw * cd);
+  return width(a) >= 0;
+}
 // Reverse the two inclination formulas along an edge. The single
 // angle T at a controls both b and the common face area J. When a
 // is polar those two constraints reduce to b=a/2 and J=0.
@@ -542,6 +569,8 @@ bool linkPass(array<I, Rays> &t, array<I, Rays> &p, array<I, Rays> &f) {
     }
     f[i] = meet(f[i], d[0] + d[1]);
     if (width(f[i]) < 0)
+      return false;
+    if (refinement == 6 && !paired(t[i], t[l], t[r], radius, f[i], d))
       return false;
     for (int k = 0; k < 2; k++) {
       int u = k ? r : l, w = k ? i : l;
@@ -1002,7 +1031,7 @@ int main(int argc, char **argv) {
   assert(argc >= 4 && argc <= 6);
   if (argc == 6)
     refinement = atoi(argv[5]);
-  assert(refinement >= 0 && refinement <= 5);
+  assert(refinement >= 0 && refinement <= 6);
   if (argc >= 5)
     largeProjection = atoi(argv[4]);
   assert(largeProjection >= 10 && largeProjection <= 500);
@@ -1025,7 +1054,7 @@ int main(int argc, char **argv) {
   }
   char q;
   assert(scanf(" %c", &q) == EOF && !ferror(stdin));
-  if (refinement == 5)
+  if (refinement >= 5)
     curvature::verify();
   prepare();
   int done = 0;

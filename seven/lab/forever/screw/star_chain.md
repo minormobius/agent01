@@ -430,6 +430,62 @@ by rational bounds. The arctangent for α uses the half-angle
 formula with tan(α/2)=√(1/2) followed by subtraction of π/4.
 The resulting argument has magnitude below .18. At degree 55 the
 alternating remainder is below 10⁻¹⁶ even after doubling.
-Each of the six modes returned OPEN on all 56 rotations and
+Each of the seven modes returned OPEN on all 56 rotations and
 sign choices with the test budget. These checks can detect a
 false exclusion. Coverage of other stars still requires the proof.
+
+### 7.6 Pairing the neighbouring heights in mode 6
+
+The two updates in §7.4 can lose the information that the same fold
+controls both heights. For example, when the fold vanishes the two
+neighbouring heights sum to the middle height exactly.
+
+Let a be the middle height, b and c the preceding and following
+heights, r=h√(1−a²), and T and U the inclinations towards b and c.
+Use the assigned values at a pole. Set
+
+    w = θ/2 = (T+U)/2,       δ = (T−U)/2.
+
+Since each inclination is in [−π/2,π/2],
+
+    |δ| + |w| = max(|T|,|U|) ≤ π/2.
+
+In particular cos δ ≥ |sin w| and |sin δ| ≤ cos w. By §7.4
+and the sum and difference formulas,
+
+    b+c = a + 2r sin w cos δ,
+    b−c =     2r cos w sin δ.
+
+No division by a vanishing factor occurs. For θ≥0 the excess
+b+c−a lies between r(1−cos θ) and 2r sin(θ/2). The signs reverse
+under negating all heights. At θ=±π the difference vanishes, and
+at a pole both neighbours equal a/2 for every allowed split.
+
+Mode 6 adds these restrictions to [mode 5](star_curve.md) at each
+fold propagation. The routine `paired` intersects each height with
+the half-sum or half-difference, then uses each equation to tighten
+the other neighbour. Finally it solves the first equation for a
+using the old enclosure of r. The old radius and middle interval
+are still valid for the following steps in §7.4.
+
+[Local controls](star_pair.cpp) take m=0,…,32, n=32−m and set
+
+    a = (n²−3m²)/(n²+3m²),     r = 3mn/(n²+3m²).
+
+Choose T and U independently as 2 atan(j/16), j=−16,…,16.
+The sine is exactly 32j/(256+j²). Each starting height interval
+is the smallest enclosing interval on the trillionth grid, so a
+correct intersection keeps both endpoints. All 35,937 tests pass.
+They check the local identity without imposing closure of a star.
+
+    g++ -O1 -std=c++17 -fsanitize=signed-integer-overflow -fno-sanitize-recover=all star_pair.cpp -o pair
+    ./pair
+
+For an example at fixed budget, run the following from this directory.
+
+    g++ -O3 -std=c++17 -fopenmp -fsanitize=signed-integer-overflow -fno-sanitize-recover=all star_chain.cpp -o chain
+    printf '%s\n' 1 '22326 4764940 750000000000 1000000000000 500000000000 570312500000 750000000000 1000000000000 500000000000 750000000000 500000000000 507812500000 -507812500000 -500000000000 500000000000 507812500000' | OMP_NUM_THREADS=1 ./chain 350 40 14 500 6
+
+Mode 6 proves this product in 257 visits at maximum depth 40.
+Replacing the final 6 with 5 exhausts the budget. This comparison
+alone adds no starting boxes to the [coverage plan](star_start.md).

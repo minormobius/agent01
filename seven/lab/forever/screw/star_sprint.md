@@ -174,6 +174,9 @@ nonempty weighted sum interval after geometry shrinks by more than
 half. The chain can use this estimate even with no steep rays.
 Mode 5 combines that test with a [512-cell speed table](star_curve.md)
 using a separate interval certificate for the interpolation error.
+[Mode 6](star_chain.md#76-pairing-the-neighbouring-heights-in-mode-6)
+propagates the same fold to the two neighbours together. On a
+zero fold the neighbouring heights sum to the middle height.
 
 ## From the initial grid
 
