@@ -1,0 +1,74 @@
+The pinned grid programs, headers and plans agree.
+Whole-box budgets [(1, 5632), (2, 2671), (3, 1601), (5, 66), (6, 3)]
+Table methods [(8, 5955), (16, 1829), (17, 1415), (18, 272), (20, 511), (22, 333), (23, 88), (24, 417), (25, 347), (26, 1071), (28, 520), (30, 100), (31, 3), (32, 274), (33, 3), (34, 1296), (36, 324), (37, 37), (40, 5), (41, 21), (42, 396), (43, 4), (44, 4), (49, 10), (50, 67), (56, 3), (57, 10), (58, 137), (65, 25), (68, 114), (69, 24), (70, 16), (71, 25)]
+Assigned lower bands 0 inside proofs and 0 other tests
+Covered words 25629 of 25629 starters 132665 of 132665
+Open words 0 by steep count []
+Open tests 0 by level [] partial passes 0 by symmetry 0
+Index  Digits   Starters   Remaining (level, position)
+Inventory only. No payment tests replayed.
+middle total / passing / orbits total / passing 16384 11732 650 450
+prior remainder 5 4daabe809c5b68fc8d2842262beb3a8cadc51eaef020e7f6bfe8e59607f59569
+25 words, 103 starters, 222 distinct signed band tests [(28, 61), (29, 60), (30, 52), (32, 49)]
+four promoted partial checks agree on code, all five new products match at every endpoint
+no missing words. empty export verified
+middle total / passing / orbits total / passing 16384 11732 650 450
+16 1829 7693 6cf3b7581b0a503ff2184714b8d3a7eb077b71335d9be3cf68e189ee4fe09e2e
+24 417 2029 40fa5b7d8d9d09fb23d6877019fd1370eab7138ef60c832708ef1247ae24133b
+32 274 1173 0b8df226c79578272aac9540408f8430732082334c735162f3cb9569679d97ad
+71 25 103 c6a40a6f51a7ddd3fb56799d9e6fa3e78bee4112a78a178d8ac94d4d4c33160f
+8 5955 29789 7105798bcfd3b78e158d056ff3113bc517c32bb0478c442a60aab3d6043a01bb
+chains 9973 60475 f63304bc5bd6851c17fe1b49d2b137b9e3b9fe65f1e8e62681c4691c8230ce3e
+joined 3928 17943 12f457f32ae0ccf0edc54583e67d986a5004d20670abf1d86f5eaa6143b3cae3
+residual 3049 13029 c269dce2b6444f2345fa907ca5c495a689d53e9f6db8f8419cdb01c53e62c4a7
+short 179 431 506103c1053367e40551c228c49f215887a3ca4b50abf2c588b7bbfe183db3b5
+Whole-box budgets [(1, 5632), (2, 2671), (3, 1601), (5, 66), (6, 3)]
+Table methods [(8, 5955), (16, 1829), (17, 1415), (18, 272), (20, 511), (22, 333), (23, 88), (24, 417), (25, 347), (26, 1071), (28, 520), (30, 100), (31, 3), (32, 274), (33, 3), (34, 1296), (36, 324), (37, 37), (40, 5), (41, 21), (42, 396), (43, 4), (44, 4), (49, 10), (50, 67), (56, 3), (57, 10), (58, 137), (65, 25), (68, 114), (69, 24), (70, 16), (71, 25)]
+All coordinates, multiplicities and method choices agree.
+zero inclinations 3084 flat fold enclosures 5120
+fast 27300 flat residual 6300 both unbounded 6300
+slow 8400 negative reverse 1290
+fast 144768 both divergent 115200 flat nonzero residual 1536
+slow 147600 negative reverse 45792 minimum integer slack 160
+retained zero signs 52488
+window 28000 surplus at least 17/250000
+window 28000000 surplus at least 17/250000000
+15 chords, both depth contractions and exponent step passed
+25920 signed capped-edge checks
+96 singular-limit approximants, both orders and orientations
+3964 parts on the genus-two multigraph, 1024 flag arrays
+57834 edge/center sets, cumulative separation at most harmonic number
+32640 nonempty cut comparisons, 512 starts, 1249 extra charges
+961 pairs of two strict truncation inequalities
+face margins 1/10000 throughout, 23/1000 at one
+contractions 99991/100000 and 39/40, Holder step through 24999/100000
+ancestor and boundary checks, collar populations [1, 2, 5, 13, 34, 89, 233, 610, 1597]
+rim 2 period 5 side current bounded by 881967 millionths
+rim 3 period 13 side current bounded by 928572 millionths
+rim 4 period 34 side current bounded by 971429 millionths
+rim 5 period 89 side current bounded by 988889 millionths
+rim 6 period 233 side current bounded by 995727 millionths
+rim 7 period 610 side current bounded by 998364 millionths
+rim 8 period 1597 side current bounded by 999375 millionths
+rim 9 period 4181 side current bounded by 999761 millionths
+rim 10 period 10946 side current bounded by 999909 millionths
+rim 11 period 28657 side current bounded by 999966 millionths
+4096 sets, positive deficits 317 maximum 335259/12500
+Vertex removals 24576
+512 weighted cuts and 49-move averages
+7775 orbit mass arrays, 9 thresholds each
+Accepted 184238 outside 11864 depth 20 lower bound 68723904 / 68719476736
+Window side >= 28000 cut 111803/50000 loss at most L / 250000
+Window side >= 28000000 cut 2235061/1000000 loss at most L / 250000000
+Exact window partitions 12800
+Closed pieces 20000 zero derivative segments 2000
+Finite packing and jump checks 6528
+face margins 1/10000 throughout, 23/1000 at one
+contractions 99991/100000 and 39/40, Holder step through 24999/100000
+ancestor and boundary checks, collar populations [1, 2, 5, 13, 34, 89, 233, 610, 1597]
+Finite exchanges 23040
+Finite subsets 8192 weighted inequalities 512
+Admissible path tests 7680 skipped edges 20314
+1000 rate pairs and both margin comparisons
+Weighted partitions 21840 edge probability tests 1470
+basic passed
