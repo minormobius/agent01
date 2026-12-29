@@ -154,10 +154,14 @@ Together they cover all of 344. Reversal takes 641 onto that
 same full box. The driver checks the equalities in all seven
 coordinates and requires a separate proof of 821 before crediting
 the lower-half test toward coverage of 344. Running just layer 11
-does not prove all of 344.
+does not prove all of 344. Separate unsplit tests of 344 and
+641 both exhausted a budget of 1,100,000 visits. The two half
+proofs together used 698,059 visits.
 
 The [polar estimate](star_balance.md#2-a-uniform-estimate-on-a-single-face)
 for a weighted combination of folds is independent of this replay.
+It now extends to x≥3/4 and [narrows the angular sum](star_balance.md#5-comparison-on-the-earlier-lists)
+on all 13,043 eligible rows passing the geometry check.
 
 ## From the initial grid
 

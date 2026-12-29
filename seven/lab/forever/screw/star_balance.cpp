@@ -6,7 +6,7 @@ using namespace exact;
 // x>0 near the pole. y is the lower neighbour.
 // Return phi(x,y)-T(x,y)-T(y,x)/2 - pi/4, also at x=1.
 I residual(I x, I y) {
-  assert(x.lo >= 9 * Q / 10 && x.hi <= Q && y.lo >= Q / 4 && y.hi <= 3 * Q / 4);
+  assert(x.lo >= Q / 2 && x.hi <= Q && y.lo >= -Q / 4 && y.hi <= 19 * Q / 20);
   I j = clippedJ(x, y), q = y + half, v = x - y * half;
   I h = point(3 * Q / 4) * (one + x) - (y - x * half) * q;
   I w = H * root(one - sq(y)) + v;
@@ -36,12 +36,34 @@ I band(I x, I y) {
 I lowpair(I x, I y) {
   if (x.lo >= Q / 2 && y.hi <= Q / 2)
     swap(x, y);
-  assert(x.lo >= Q / 4 && x.hi <= Q / 2 && y.lo >= Q / 2 && y.hi <= 3 * Q / 4);
-  assert(exactDisc(x, y).lo > 0);
+  assert(x.lo >= -Q / 4 && y.lo >= -Q / 4 && x.hi <= 19 * Q / 20 &&
+         y.hi <= 19 * Q / 20);
   auto eval = [](I a, I b) {
     return longitude(a, b) - (inclination(a, b) + inclination(b, a)) * half;
   };
-  return {eval(point(x.lo), point(y.hi)).lo, eval(point(x.hi), point(y.lo)).hi};
+  // Include both possible values on the ellipse boundary when needed.
+  I out{10 * Q, -10 * Q};
+  if (exactDisc(x, y).lo <= 0)
+    out = {0, pi2.hi};
+  auto edge = [&](I a, I b) {
+    for (L t : {a.lo, a.hi}) {
+      I u = point(t);
+      for (L z : {b.lo, b.hi})
+        out = hull(out, eval(u, point(z)));
+      I disc = sq(u) - point(6 * Q) * u + point(3 * Q);
+      if (disc.hi < 0)
+        continue;
+      I d = root(pos(disc));
+      for (I v : {d, -d}) {
+        I z = meet(b, (u + one + v) * half);
+        if (width(z) >= 0)
+          out = hull(out, eval(u, z));
+      }
+    }
+  };
+  edge(x, y);
+  edge(y, x);
+  return meet(out, eval(x, y));
 }
 I bound(const Shape &t) {
   I sum = lowpair(t[1], t[2]) - pi2;
@@ -52,7 +74,78 @@ I bound(const Shape &t) {
 }
 } // namespace balanced
 #ifndef SEVEN_BALANCE_LIBRARY
-int main() {
+// Compare two independent enclosures for the same weighted sum.
+// Report widths only. No new data enter the coverage plans.
+int compare() {
+  refinement = 2;
+  int n;
+  assert(scanf("%d", &n) == 1 && 0 < n && n <= 20000);
+  for (int it = 0; it < n; it++) {
+    Shape t, f, p;
+    for (auto &x : t)
+      assert(scanf("%lld%lld", &x.lo, &x.hi) == 2 && x.lo >= -Q &&
+             x.lo <= x.hi && x.hi <= Q);
+    auto high = [](int i) { return i == 0 || i == 3 || i == 5; };
+    bool ok = true;
+    for (int i = 0; i < 7; i++) {
+      if (high(i)) {
+        assert(t[i].lo >= 3 * Q / 4);
+      } else {
+        t[i] = meet(t[i], {-Q / 4, 19 * Q / 20});
+        ok &= width(t[i]) >= 0;
+      }
+    }
+    Relation r;
+    p.fill(allPhi);
+    if (!ok || !trim(t) || !geometry(t, f, r, p)) {
+      puts("geometry");
+      continue;
+    }
+    I baseline = zero;
+    for (int i = 0; i < 7; i++)
+      baseline = baseline - (high(i) ? f[i] : f[i] * half);
+    // Include the old simultaneous bound whenever any of the
+    // selected steep folds are in the relation. Subtract each
+    // coefficient already taken to avoid counting a fold twice.
+    I other = -r.rhs;
+    for (int j = 0; j < 7; j++) {
+      I weight = high(j) ? one : half;
+      other = other - (weight - point(Q * r.sign[j])) * f[j];
+    }
+    baseline = meet(baseline, other);
+    assert(width(baseline) >= 0);
+    I interval = balanced::bound(t);
+    I overlap = meet(baseline, interval);
+    if (width(overlap) < 0) {
+      puts("empty");
+      continue;
+    }
+    printf("%lld %lld %lld\n", width(baseline), width(interval),
+           width(overlap));
+  }
+  char c;
+  assert(scanf(" %c", &c) == EOF && !ferror(stdin));
+  return 0;
+}
+int main(int argc, char **argv) {
+  if (argc == 2 && string(argv[1]) == "--compare")
+    return compare();
+  assert(argc == 1);
+  I end = balanced::residual(half, point(-Q / 4));
+  I upper = end + end;
+  assert(upper.lo > Q / 2 && upper.hi < 508 * Q / 1000);
+  printf("Upper coefficient for x>=1/2 [%lld,%lld].\n", upper.lo, upper.hi);
+  // The sharp lower coefficient occurs at the largest polar deficit.
+  for (L n : {4, 8, 16, 32, 64, 128, 256, 512, 1024}) {
+    I x = point(Q - Q / n);
+    I y = (one + x + root((one - x) * (point(13 * Q) - x))) * point(Q / 4);
+    I a = balanced::residual(x, y);
+    I c{-a.hi * n, -a.lo * n};
+    assert(c.lo > Q / 2 && c.hi < 746 * Q / 1000);
+    if (n >= 32)
+      assert(c.hi < 546 * Q / 1000);
+    printf("z=1/%lld lower coefficient [%lld,%lld].\n", n, c.lo, c.hi);
+  }
   Shape t;
   for (auto &x : t)
     assert(scanf("%lld%lld", &x.lo, &x.hi) == 2 && x.lo <= x.hi);
