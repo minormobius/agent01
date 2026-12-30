@@ -187,11 +187,22 @@ The opening of pattern 11 is certified (`sheets/open_11.json`). Pulled back with
 
 With 11 allowed, **2,592 orders** of the 124-triangle patch contain no other known lock.
 
-### Growing in those orders: 84 triangles so far
+### Growing in those orders: 112 triangles so far
 
-Start from a connected piece of 14 triangles that is open, add up to 6 triangles at a time, keep any order that still fits from the 4,416 whose only known locks are 11 and 16 (both open), take a clump off when stuck ([start.py](start.py), [grow.py](grow.py), `bash grow.sh`). In a few minutes: **84 triangles** (`sheets/patch_84.json`, order in `patches/grown_84_order.json`), and 77, 66 and 50 in three other runs. Each is one edge-connected disk and certified; in the 84 the closest parts are 0.042 apart.
+Start from a connected piece of 14 triangles that is open, add up to 6 triangles at a time, keep any order that still fits from the 4,416 whose only known locks are 11 and 16 (both open), take a clump off when stuck ([start.py](start.py), [grow.py](grow.py), `bash grow.sh`).
 
-These sheets are not small openings. Corners are up to about 1.2 edge lengths from their folded place, so they follow the layer order of the fold but say nothing direct about opening the infinite folded tiling.
+| Version | Best of the runs |
+| --- | --- |
+| Separating planes guessed again from the fold at every step | 85 twice in about 30 runs, median near 46 |
+| Planes carried over from the sheet, near triangles watched too | **112** (`sheets/patch_112.json`), all three long runs above 105 and none stuck when this was written |
+
+The old version called an open 85-triangle sheet shut; the new one opened its gaps to 0.29. Jams found with the old version say nothing about geometry. The same guess is in near.py, so its "0 of N" counts at wide openings (0.3 and 0.6) are weaker than they look.
+
+Each sheet is one edge-connected disk and certified. **Growing alone proves little:** corners end up 2 to 3 edge lengths from their folded place, and 124 triangles is only about three rings, which ordinary growing already passes.
+
+### Pulling a grown sheet back to the fold
+
+What counts for the folded tiling is how near to the fold such a sheet can live. [pull.py](pull.py) brings the farthest corner in while keeping every gap. First try, the 85-triangle sheet: from 1.5 to 0.36 edge lengths with gaps of 0.0016 and no crossings, still moving when this was written. One or two of 131 layer pairs were then not in the asked order.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -244,6 +255,6 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. Grow the 124-triangle sheet in the orders that allow pattern 11, from one connected start.
+1. Finish the 124-triangle sheet, pull it to the fold, and see where the distance stops. If it goes to zero the fold itself opens at this size, with its layers in a known order.
 2. Patterns 9, 10 and 17: open them or prove they cannot open.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.

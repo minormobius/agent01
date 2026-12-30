@@ -16,5 +16,5 @@ for f in sys.argv[1:]:
     w = x[E[:, 0]] - x[E[:, 1]]; J = np.zeros((m, 3 * len(x)))
     for k in range(3): J[np.arange(m), 3 * E[:, 0] + k] = w[:, k]; J[np.arange(m), 3 * E[:, 1] + k] = -w[:, k]
     s = math.sqrt(np.linalg.eigvalsh(J @ J.T)[0] - 1e-11); h = r * math.sqrt(28) / s ** 2; move = 2 * r / s
-    I, _, D, _ = M.contacts(x, .3); D = D.min()
+    I, _, D, _ = M.contacts(x, .3); D = D.min() if len(D) else .3      # no two parts closer than the search distance
     print(f.split('/')[-1], len(M.T), 'faces: smallest singular value', f'{s:.4f}', 'residual', f'{r:.1e}', 'criterion', f'{h:.1e} (needs 0.5)', 'exact sheet within', f'{move:.1e}', 'closest parts', f'{D:.2e}', 'PASS' if h < .5 and D > 1000 * move else 'FAIL', flush=True)

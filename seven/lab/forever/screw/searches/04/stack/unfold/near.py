@@ -100,6 +100,25 @@ def shrink(x,N,c,tau,secs_):
         else: dl*=.35
         if dl<1e-6*rho: break
     return x,N,c,rho,len(hist)
+def planes(x):
+    "widest separating plane for every pair, through the corner or edge they share"
+    N=np.zeros((np_,3));c=np.zeros(np_)
+    for k,(a,b,sh,_) in enumerate(PR_):
+        A_=[v for v in T[a] if v not in sh];B_=[v for v in T[b] if v not in sh];o=x[next(iter(sh))] if sh else None;best=-1
+        if sh:
+            G_=np.array([x[v]-o for v in A_]+[o-x[v] for v in B_]);Q=[x[v]-o for v in list(sh)[1:]] or None
+            if Q is not None:   # hinge: the plane through the edge halfway between the two faces
+                e_=Q[0]/np.linalg.norm(Q[0]);p_=G_[0]-(G_[0]@e_)*e_;q_=-(G_[1]-(G_[1]@e_)*e_);z=p_/np.linalg.norm(p_)-q_/np.linalg.norm(q_);N[k]=z/np.linalg.norm(z);c[k]=N[k]@o;continue
+            n_=G_.sum(0);n_/=np.linalg.norm(n_)
+            for _ in range(8):   # maximise the smallest gap on the ball by linear programmes on a shrinking box
+                r=linprog([0,0,0,-1],A_ub=np.c_[-G_,np.ones(len(G_))],b_ub=G_@n_,A_eq=[[*n_,0]],b_eq=[0],bounds=[(-.7**_*1.,.7**_*1.)]*3+[(None,None)],method='highs');n2=n_+r.x[:3];n2/=np.linalg.norm(n2)
+                if (G_@n2).min()>(G_@n_).min()+1e-12: n_=n2
+            N[k]=n_;c[k]=n_@o
+        else:
+            import scipy.optimize as so
+            p,q=x[T[a]],x[T[b]];M=np.c_[p.T,-q.T];w=np.ones(6)/3     # nearest points of the two triangles by Frank-Wolfe with away steps replaced by a small QP
+            r=so.minimize(lambda w:((M@w)**2).sum(),w,jac=lambda w:2*M.T@(M@w),bounds=[(0,1)]*6,constraints=[{'type':'eq','fun':lambda w:np.array([w[:3].sum()-1,w[3:].sum()-1]),'jac':lambda w:np.array([[1.,1,1,0,0,0],[0,0,0,1,1,1]])}],method='SLSQP',options={'ftol':1e-16,'maxiter':100});d=M@r.x;d/=np.linalg.norm(d);N[k]=d;c[k]=((p@d).min()+(q@d).max())/2
+    return N,c
 def realised(x):
     "order of the layers over each base face in the finished sheet: compare heights along the face normal where the two triangles overlap"
     od={}
