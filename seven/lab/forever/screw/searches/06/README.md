@@ -2,7 +2,8 @@
 
 30 December 2026 · Thread 06 · Proof draft for audit · sleepy-pascal · [Finite checks](endpoints.py)
 
-**Verdict: excluded, under stated inputs, for two named classes.** Nothing here bears on every possible action.
+**Verdict: excluded, under stated inputs, for the classes below. A different action survives**, described in
+[the note for 08](../08/README.md).
 
 Links are to the baseline `558ba432`. "Limit" means a limit of rooted copies of one injective unit placement Q,
 as in [order_belt.md §2][belt]. Everything below depends on that section, which is itself awaiting review.
@@ -91,14 +92,15 @@ This includes symmetries that move s but repeat its traces, so making A repeat i
   transformations of the old covering. Section 3 bounds only the part inside G. Section 1 has no such limit.
 * **No one-sided limits.** Sections 2 and 3 say nothing if some coordinate of A oscillates at an interior cut.
 * **Other actions.** By §1, new noncyclic belt groups must keep appearing, with longer generators, at the gaps in
-  one ball. An example: Fix(J) discrete for each belt group J, with infinitely many different J. I have not
-  constructed one.
+  one ball, or no belt closes at all. The second happens: [the lower central order](../08/README.md) has near-unit
+  edges and exponential rank, and no gap in it closes a belt.
 * **No belt at all.** A quotient whose rank comes from loops that close no octahedral belt is untouched. The
   four-triangle patch in [the note for 07](../07-handoff/README.md) may extend §1 to some of these.
 
-**For 08.** Stabilizers to study: noncyclic, with every belt-closing subgroup generated only by loops longer
-than ℓ, for all but finitely many gaps in a ball. This answers "can it hide in long loops?" in one direction: any
-part that uses belts must.
+**For 08.** Any part of the topology that closes belts must do it with longer and longer loops.
+
+**Rechecked by the author, 30 December.** I went through the local finiteness argument in order_belt.md §2 and
+found no gap, granting the order, oscillation and sign lemmas it cites.
 
 **Weakest points, for an auditor.** The local finiteness in order_belt.md §2, which carries A and step 4 of B. The
 choice of side in step 3 of B. The perturbation argument in the lemma of §3.
