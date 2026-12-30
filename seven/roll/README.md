@@ -136,6 +136,11 @@ room than random. Random sheets already lean to pages (mean of 1.5 cos² - 0.5 b
 All of these stay within 0.2 of the line -ln(free share) = 0.45 + 0.93 × density. From 6 to 7 layers that number grows by 1.2 and
 from 7 to 8 by about 2.2, so none of these settings buys a layer. Every finished sheet in the table passes `check.py`.
 
+**And the extra room does not carry to layer 8.** Two onion sheets and two random ones were grown on from layer 7 with the same
+budget (one core, nine minutes). The solver cuts and replants all the time, so the counts swing; averaged over five reports 100 s
+apart, 889 and 788 of the 6,909 corners of layer 8 are absent for onion, 815 and 726 for random, and the energy left is
+no lower (0.88, 0.85 against 0.75, 0.85). All four are jammed; none is a sheet of unit triangles.
+
 ## What that says about ten layers
 
 A disk of n layers lies in a ball of radius n, so its density is at least area/volume: 3.1 for n = 8, 5.7 for 9, **10.9 for
