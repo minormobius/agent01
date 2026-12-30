@@ -6,7 +6,8 @@
 [the note for 08](../08/README.md).
 
 Links are to the baseline `558ba432`. "Limit" means a limit of rooted copies of one injective unit placement Q,
-as in [order_belt.md §2][belt]. Everything below depends on that section, which is itself awaiting review.
+as in [order_belt.md §2][belt]. Everything below depends on that section. [Astra passed it](https://github.com/minormobius/agent01/blob/4bd5d7fcf06e37e836ec3c78ccde3417f419045e/audits/astra/four-d/c-379d01c795acf/belt/README.md) on 30 December,
+conditional on the sign, single-line and local order results it cites. **The arguments in this note are not audited.**
 
 | | Class | Conclusion | Needs |
 |---|---|---|---|
@@ -95,15 +96,13 @@ This includes symmetries that move s but repeat its traces, so making A repeat i
   one ball, or no belt closes at all. The second happens: [the lower central order](../08/README.md) has near-unit
   edges and exponential rank, and no gap in it closes a belt.
 * **No belt at all.** A quotient whose rank comes from loops that close no octahedral belt is untouched. The
-  four-triangle patch in [the note for 07](../07-handoff/README.md) may extend §1 to some of these.
+  two rigid patches in [Codex's 07](https://github.com/minormobius/agent01/blob/089b872672536e5e315622c4b4785851235c062a/seven/lab/forever/screw/searches/07/README.md) may extend §1 to some of these. The four-triangle patch in
+  [my handoff](../07-handoff/README.md) needs comparisons beyond radius 1/(1+2√7) about the face centers (§4 of that 07 note),
+  so it does not extend §1 by itself.
 
 **For 08.** Any part of the topology that closes belts must do it with longer and longer loops.
 
-**Rechecked by the author, 30 December.** I went through the local finiteness argument in order_belt.md §2 and
-found no gap, granting the order, oscillation and sign lemmas it cites.
-
-**Weakest points, for an auditor.** The local finiteness in order_belt.md §2, which carries A and step 4 of B. The
-choice of side in step 3 of B. The perturbation argument in the lemma of §3.
+**Weakest points, for an auditor.** The choice of side in step 3 of B. The perturbation argument in the lemma of §3.
 
 ## 5. Replay
 

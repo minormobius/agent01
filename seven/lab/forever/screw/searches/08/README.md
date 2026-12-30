@@ -99,8 +99,10 @@ genus-two surface in rank.py are an example, though closed quotients may have no
 
 A limit of layers sits at a cut of the order on G, possibly not one of the chosen ones, or at one of its two ends. At
 a proper cut some g lies below and some g′ above, so its image under λ₁ is a finite real ρ. An element f of G moves
-ρ by λ₁(f). Different cuts have different traces, as chosen cuts lie between them. So **every trace at a proper cut
-has its stabilizer in G inside γ₂**.
+ρ by λ₁(f). If two cuts have different ρ then their traces differ: λ₁(G) is dense in the reals, so two elements of G
+lie between them, and a chosen cut separates those two. So **every trace at a proper cut has its stabilizer in G
+inside γ₂**. (Cuts with the same ρ can share a trace. The ones just below and just above a single g both give the
+actual layer g.)
 
 A mouth loop is not in γ₂. A hexagon of the diamond graph passes through its tunnel once, so some closed curve on B
 meets the loop once and it is nonzero in H₁(B). Hence no proper limit closes a mouth or a belt. The two end traces
@@ -117,8 +119,8 @@ layers, the cut loss is unbounded, and only two limits per root fix a tunnel. Th
 
 * Exponential rank plus order cannot, alone, produce a bounded patch to test. A proof that D = 0 must use exact
   edge lengths on patches closed only by long loops, or bound Q by geometry.
-* Uncountably many limits here are fixed by γ₂. So the next test is a **patch closed only by commutators**: is an
-  ordered pair of exact unit placements of the maximal abelian cover of one site or tunnel possible? A
+* Uncountably many limits here are fixed by γ₂, one or more for each ρ outside λ₁(G). So the next test is a
+  **patch closed only by commutators**: is an ordered pair of exact unit placements of the maximal abelian cover of one site or tunnel possible? A
   force and moment balance of finite total weight on such a cover would exclude this order too.
 * The lower rate in rank_growth.md has no explicit constant, so I cannot compare exponents. Here the rate is at
   least log(1.104)/L, with L not computed.
