@@ -37,6 +37,16 @@ I did not record how far each of the 833 moved. The 12 saved ones are measured: 
 
 These surfaces all descend from one lattice. So this is strong evidence for them and weaker evidence for slow surfaces in general.
 
+**The same in ordinary finite sheets (added later the same day).** The session cool-keller-k5vx7i has a [solver](https://github.com/minormobius/agent01/blob/d9c870f0efcde829cb5f529db47ab9f0c4c57f49/seven/roll/README.md) that rolls a full seven-layer sheet in under a minute. I rolled four, seeds 3 to 6, and checked two of them with our own [verify.py](../../verify.py): unit edges, no crossing. `typical.py` asks of each corner whether it could move outwards:
+
+| Sheet | not blocked at 1 step | at 2 steps | at 3 steps |
+| --- | --- | --- | --- |
+| four rolled, seven layers | 923 of 1,200 | 21 of 1,200 | 1 of 928 |
+| our two grown ones, seven layers | 474 of 600 | 4 of 600 | 0 of 464 |
+| built to move ([outward_5](../../sheets/outward_5.json), [outward_6](../../sheets/outward_6.json)) | 600 of 600 | 532 of 532 | 317 of 317 |
+
+So being blocked is what is normal, and not special to slow surfaces. A second layer can follow an ordinary sheet closely almost nowhere, unless its gap at a corner is far smaller than at the corners up to three steps away. An endless sheet in a bounded part of space has layers that do follow each other closely. If their gaps are comparable, those layers must be of the rare kind that is built to move. Growing sheets at random does not find that kind, which fits what cool-keller sees: random rolling jams at the eighth layer.
+
 ## 3. The walk law
 
 Let S be a surface with seven triangles at every corner and finite parts A with |∂A|/|A| → 0. Take a corner o at random in A and walk n random edges from it to xₙ. Let m(y) be the mean of the seven edge vectors at y, and P the step of the walk.
@@ -69,4 +79,4 @@ So: **undecided.** Adding the walk term makes no difference to the margin, so if
 
 ## Checks
 
-`python3 check.py` (numpy, scipy, under two minutes; `walk`, `block 0 2` and `block 1 2` run the parts separately): on the 12 saved surfaces the edges are 1 to 10⁻¹², seven faces go round every corner, no two faces cross, each can bend further, the walk law holds to 10⁻⁹ both ways, and all 204 corners have certificates with errors below 10⁻¹². The counts in sections 1 and 2 and the attacks come from search scripts that are not saved here.
+`python3 check.py` (numpy, scipy, under two minutes; `walk`, `block 0 2` and `block 1 2` run the parts separately): on the 12 saved surfaces the edges are 1 to 10⁻¹², seven faces go round every corner, no two faces cross, each can bend further, the walk law holds to 10⁻⁹ both ways, and all 204 corners have certificates with errors below 10⁻¹². `python3 typical.py SHEET.json` makes the table of finite sheets, half a minute for each one of seven layers. The counts in sections 1 and 2 for the 833 surfaces, and the attacks, come from search scripts that are not saved here.
