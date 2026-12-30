@@ -19,7 +19,14 @@ bool circle(Pt& p,int i){
     }
     return true;
 }
-bool drift=false;
+bool drift=false,localViews=false;
+// Independent local views require only one face test at a time.
+// Intersect its enlarged slope intervals before propagating back.
+bool allowed(V t,I& u,I& v,I pad){
+    if(!localViews)return contract(t,u,v);
+    I x=u+pad,y=v+pad;
+    return contract(t,x,y)&&u.trim(x+pad)&&v.trim(y+pad);
+}
 int prunes[40]={},mx=0,vis=0,unknown=0;
 // Returns a positive leaf code on exclusion or successful inclusion.
 // A negative result requests a smaller shape box.
@@ -41,18 +48,21 @@ int screen(I A,I S,I& K,int depth){
     I a=shape.D*shape.U,b=shape.D*shape.Vv,c=half*K;
     V o[4]={{a,0,c},{0,b,-c},{-a,0,c},{0,-b,-c}},m[4];
     for(int i=0;i<4;i++)m[i]=shape.xyz(p[i],i);
-    I u(-5*Q,5*Q),v=u;
+    I u=localViews?I(-10*Q,10*Q):I(-5*Q,5*Q),v=u;
+    I innerPad=I(-frac(1,4000).h,frac(1,4000).h);
     V n[21];
     int num=0;
     for(int i=0;i<4;i++){
         int j=(i+1)%4;
         n[num++]=cross(o[j]-m[i],m[j]-m[i]);
-        for(auto t:m)n[num++]=cross(o[j]-o[i],t-o[i]);
+        if(localViews)n[num++]=cross(o[j]-o[i],m[i]-o[i]);
+        else for(auto t:m)n[num++]=cross(o[j]-o[i],t-o[i]);
     }
-    n[num++]=cross(m[2]-m[0],m[3]-m[1]);
+    if(!localViews)n[num++]=cross(m[2]-m[0],m[3]-m[1]);
     for(int r=0;r<8;r++){
         Z old=u.size()+v.size();
-        for(auto t:n)if(!contract(t,u,v))return 3;
+        I outerPad=slopeError(u,v);
+        for(int j=0;j<num;j++)if(!allowed(n[j],u,v,outerPad))return 3;
         if(old==u.size()+v.size())break;
     }
     // The inner circuit is now D,A,B,C. Translate C to the origin.
@@ -65,7 +75,7 @@ int screen(I A,I S,I& K,int depth){
     I fz=half*len(F)/l,fx=dot(X,F);
     if(fx.l<=0)return -5;
     I den=dot(W0,Z0);
-    if(small(den))return -5;
+    if(small(den)||(localViews&&!pos(4*sq(den)-len(W0))))return -5;
     I U=part(-dot(W0,X),den),Vv=part(-dot(W0,Y),den);
     V P=o[1]-C,R=o[2]-C;
     I ax=rt(2*l*fz-sq(fz));
@@ -83,18 +93,19 @@ int screen(I A,I S,I& K,int depth){
         if(!fits(jy/(ax*(-h)),-385,385))return -9;
     }
     // Change all view constraints to the frame of the inner rim.
-    for(V& t:n){
+    for(int j=0;j<num;j++){
+        V& t=n[j];
         V q={dot(t,X),dot(t,Y),dot(t,Z0)};
         t=den.l>0?q:(-1)*q;
     }
     auto view=[&](auto&& self,I u,I v,int d0)->int{
         for(int r=0;r<4;r++){
             Z old=u.size()+v.size();
-            for(auto t:n)if(!contract(t,u,v))return 10;
+            for(int j=0;j<num;j++)if(!allowed(n[j],u,v,innerPad))return 10;
             if(old==u.size()+v.size())break;
         }
         // Extra slope freedom for varying views, see drift.md.
-        I pad=drift?I(-frac(1,4000).h,frac(1,4000).h):I(0);
+        I pad=drift?innerPad:I(0);
         auto bound=[&](I v,V p0,I yp)->int{
             if(!fits(u,-1450,-1140)||!fits(v,-210,210))return -11;
             I d1=-u*l,g=beta-v*l,xx=ax+u*fz,yy=v*fz;
@@ -135,7 +146,7 @@ void cut(I a,I s,I k,int dep){
     if(dep>=40){
         printf("Unresolved, code %d at %lld %lld %lld\n",t,a.l,s.l,k.l);
         ++unknown;
-        return;
+        exit(1);
     }
     I& z=(k.size()>max(a.size(),s.size())?k:(3*a.size()>=s.size()?a:s));
     Z h=z.h,m=(z.l+z.h)/2;
@@ -146,7 +157,8 @@ void cut(I a,I s,I k,int dep){
 int main(int argc,char**argv){
     // The five runs cover the entire chart. No arguments runs all five.
     const int ends[]={500,512,524,536,548,590};
-    if(argc>1&&!strcmp(argv[1],"drift")){drift=true;--argc;++argv;}
+    if(argc>1&&!strcmp(argv[1],"local")){drift=localViews=true;--argc;++argv;}
+    else if(argc>1&&!strcmp(argv[1],"drift")){drift=true;--argc;++argv;}
     assert(argc<=2);
     int first=0,last=4;
     if(argc==2){

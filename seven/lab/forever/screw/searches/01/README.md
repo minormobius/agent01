@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Nearby copies must change direction](local.md)** · [Separate views at eight vertices](local.hpp) · [Final circle](pole.cpp)
+
+In any sufficiently close disjoint pair near a fixed embedded four-edge band with eight complete stars, the eight unit displacement directions cannot all lie within 1/20,000 of a single unit vector. This allows different speeds, vanishing projected edges and, under the stated local conditions, a cut-open band. The nearly flat escape below still hits one of two old triangles.
+
 **[Changing the view from vertex to vertex](drift.md)**
 
 If the original band admits a common local projection, three nearby views on the enlarged fans still force the collision or a nearly flat rhombus. The new spoke and an old edge must both approach the neighboring view direction at a rate bounded in terms of the slope change.

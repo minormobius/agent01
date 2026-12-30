@@ -1,5 +1,5 @@
 // Integer replay for collar.md. C++17, assertions required.
-#include "band.hpp"
+#include "local.hpp"
 #include <cstdlib>
 
 // The next tip satisfies a*s+b*h=d in its own edge frame.
@@ -37,7 +37,7 @@ Z visits=0, leaves=0, live=0, angles=0, contacts=0;
 int maxDepth=0;
 constexpr int limit=54;
 bool useAngle=true, useContact=true;
-bool chart=false;
+bool chart=false,localViews=false;
 Z admitted=0;
 
 // In chart mode the angle test stays off. Finish this branch only if
@@ -110,6 +110,7 @@ bool possible(Tip x,Tip y,Tip z,Tip t,int depth){
         V p=vec(all[i]);
         m[i]={i==1||i==2?-p.x:p.x,i>=2?-p.y:p.y,p.z};
     }
+    if(localViews)return localPossible(o,m,a,b,depth,useContact);
     I u=crossed?I(-10*Q,10*Q):I(-5*Q,5*Q),v=u;
     V tests[35];V side[4][4];
     int count=0;
@@ -279,6 +280,41 @@ void replay(int id){
 
 int main(int argc,char**argv){
     controls();
+    if(argc>=2&&!strcmp(argv[1],"local")){
+        assert(argc==2||argc==3);
+        const int ends[]={500,590,710,800,1000};
+        localViews=crossed=true; // use the wider area and shape ranges
+        useAngle=false;
+        // Both singular limits survive without the divided tests.
+        for(int i=0;i<2;i++){
+            skew=i?I(0):-half;
+            I a=i?rad:frac(2,3),s=i?-rt(frac(1,12)):I(0);
+            useContact=false;
+            assert(test(a,s,30));
+            useContact=true;
+            assert(!test(a,s,30));
+        }
+        skew=0;
+        assert(test(half,frac(-1,50),30));
+        chart=true;
+        int first=0,last=3;
+        if(argc==3){
+            assert(strlen(argv[2])==1);
+            first=last=argv[2][0]-'0';
+            assert(first>=0&&first<=3);
+        }
+        for(int i=first;i<=last;i++){
+            visits=leaves=live=maxDepth=admitted=0;
+            fill(begin(contactCount),end(contactCount),0);
+            Z h=frac(867,1000).h,c=frac(95,100).h;
+            run(I(frac(ends[i],1000).l,frac(ends[i+1],1000).h),I(-h,h),I(-c,c),0);
+            printf("local %d visits %lld leaves %lld depth %d unresolved %lld admitted %lld contacts %lld %lld %lld\n",
+                   i,visits,leaves,maxDepth,live,admitted,contactCount[0],contactCount[1],contactCount[2]);
+            fflush(stdout);
+            assert(!live&&visits==2*leaves-1);
+        }
+        return 0;
+    }
     if(argc==2&&!strcmp(argv[1],"chart")){
         chart=true;
         useAngle=false;

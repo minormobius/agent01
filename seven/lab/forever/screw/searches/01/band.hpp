@@ -117,3 +117,11 @@ bool block(array<V,4> m,I u,I v){
     }
     return false;
 }
+
+// For a reference W=(-u,-v,1), compare each slope of a unit vector
+// within 1/20000 of W/|W|. Here |W|<15. See local.md.
+I slopeError(I u,I v){
+    I sqnorm=1+sq(u)+sq(v);
+    Z b=(sqnorm/19985).h;
+    return {-b,b};
+}
