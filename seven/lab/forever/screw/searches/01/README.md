@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Complete fourth rings at cubic growth](long_straight.md)** · [Replay](long_straight.py) · [Construction data](long_straight4.json)
+
+Spacing the third rays farther apart makes room for a straight strip with two central lines. Both lines have full 232-vertex disks at every sufficiently late height, giving R³/432 + O(R²) marked centers through distance R. A one-sided search suffices by reflection.
+
 **[Odd H and N close together with all fourteen edges covered](long_relay_n.md)** · [Replay](long_relay_n.py) · [Free-tip exclusions](long_relay_n_free.py)
 
 Changing I and J at alternate heights preserves the complete two-ring disks and recovers a second repeating star. With the new edge tips free, ten stars are still impossible on these inner positions. Only even H and M remain undecided.
