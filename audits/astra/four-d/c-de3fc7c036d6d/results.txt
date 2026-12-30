@@ -1,0 +1,22 @@
+payments cancel across an edge, 66 terms: 9e-16
+payments cancel across an edge, 112 terms: 4e-15
+one rule, 112 terms, lowest score on 27 hard stars at each exponent: 0.1: 0.275, 0.11: 0.276, 0.125: 0.276, 0.15: 0.276, 0.175: 0.276, 0.2: 0.276, 0.25: 0.276
+s = 0.075 113 stars balance in all 112 terms: residual 7e-12 against 5.0
+s = 0.075 113 stars balance in all 112 terms: residual 1e-11 against 5.3, none with two neighbouring folds the same way past 54.7 degrees
+s = 0.05  113 stars balance in all 112 terms: residual 2e-11 against 5.6
+s = 0.05  113 stars balance in all 112 terms: residual 1e-11 against 4.5, none with two neighbouring folds the same way past 54.7 degrees
+all s up to 0.1   mean weight at least 5.541 on the hardest stars (published 4.7649; free without loops 4.7639); topology density at least 0.0579
+all s up to 0.25  mean weight at least 5.389 on the hardest stars (published 4.7649; free without loops 4.7639); topology density at least 0.0466
+269/50 23/500 signed squared gap -11/3125
+538108678429/100000000000 23/500 signed squared gap -4929908041/10000000000000000000000
+53810867843/10000000000 23/500 signed squared gap 3188527351/100000000000000000000
+2691/500 23/500 signed squared gap 739/250000
+277/50 57/1000 signed squared gap 1661/50000
+q 5.38 R floor 0.0459189959
+q 5.382 R floor 0.0460680671
+q 5.389 R floor 0.0465898163
+q 5.54 R floor 0.0578446918
+raw polar reversal, maximum feature residual 1.570796326795
+s 0.1 raw polar k+k' -2.7168653248, stored minimum 5.5407989401
+s 0.25 raw polar k+k' -3.1262862626, stored minimum 5.3894258492
+nonpolar controls, including ties and zero height, pass
