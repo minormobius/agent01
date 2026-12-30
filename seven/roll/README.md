@@ -116,17 +116,25 @@ For comparison, the largest exact patch on the board has all seven layers and 1,
 `roll` can lean on the sheet while it grows: `--pull` pushes every corner outward (below 0: inward), `--align` turns triangles
 towards one plane, `--shell` turns them to face the centre like the skins of an onion (below 0: on end, like pages). With all
 of them off the output is byte for byte what it was. The question is whether a steered sheet keeps more room at its rim than a
-random one (0.094 at 7 layers). One or two sheets a setting, so differences under about a tenth mean nothing:
+random one (0.094 at 7 layers, with a spread of 0.005 between sheets). One or two sheets a setting:
 
 | 7 layers | free share | rim radius |
 |---|---|---|
 | `--pull 1e-4` | 0.062, 0.067 | 5.72 |
 | `--pull -3e-5` (layer 7 only) | 0.104, 0.100 | 5.37 |
 | `--align 3e-5` | 0.100, 0.096 | 5.39 |
-| `--align 1e-4` | 0.108 | 5.22 |
+| `--align 1e-4` | 0.108 (the other seed did not close in 110 s) | 5.22 |
+| `--shell -1e-4` (pages) | 0.098, 0.102 | 5.44 |
+| `--shell -3e-4` (pages) | 0.090, 0.098 | 5.35 |
+| `--shell 1e-4` (onion) | **0.109, 0.118** | 5.11 |
+| `--shell 3e-4` (onion) | neither seed closed in 100 s | |
 
-Order comes at a price: an aligned sheet is also a more compact one, and the two nearly cancel. All of these stay within about
-0.1 of the line -ln(free share) = 0.45 + 0.93 × density. A layer costs a factor of 2.6 to 4 in free share, so none of this buys one.
+Order comes at a price: an ordered sheet is also a more compact one, and the two nearly cancel. Onion skins do best, a fifth more
+room than random. Random sheets already lean to pages (mean of 1.5 cos² - 0.5 between a triangle's normal and the radius is
+-0.244 ± 0.005 over 40 of them, 0 being no preference), so asking for pages changes little.
+
+All of these stay within 0.2 of the line -ln(free share) = 0.45 + 0.93 × density. From 6 to 7 layers that number grows by 1.2 and
+from 7 to 8 by about 2.2, so none of these settings buys a layer. Every finished sheet in the table passes `check.py`.
 
 ## What that says about ten layers
 
