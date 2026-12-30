@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Sharp maximum of 28 out of 34 one-private-tip fans](long_28.md)** · [Replay](long_28.py) · [Witness](long_28.json)
+
+After removing the entire sixth band of the 64-fan placement, six centers are still impossible on its five-ring strip. The other 28 in this family fit simultaneously.
+
 **[Every fifth-rim edge covered and 64 of 89 fans complete](long_rim.md)** · [Replay](long_rim.py) · [Witness](long_pair.json) · [Five-ring obstruction](long_edge.py)
 
 All 25 remaining fans require moving retained vertices. The earlier strip required changing the five-ring disk even to put a single triangle across edge 138–139.
