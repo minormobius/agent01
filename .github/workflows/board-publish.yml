@@ -18,9 +18,10 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: board-publish
-  cancel-in-progress: false
+# No concurrency group, on purpose. GitHub keeps only ONE waiting run per group and cancels the others,
+# and each run publishes only its own push's files, so a cancelled run lost its cards for good (2026-12-30,
+# two agents within three seconds). Runs can overlap safely: a record is put under its own rkey, so a
+# repeat overwrites and different cards never collide.
 
 jobs:
   publish:
