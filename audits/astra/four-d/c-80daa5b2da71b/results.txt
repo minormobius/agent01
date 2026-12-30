@@ -1,0 +1,24 @@
+Owner programs at 089b872672536e5e315622c4b4785851235c062a
+belt V/E/F 6 12 6 rank 12 nonzero moments 0 octahedral subgraphs 1
+  punctures [(0, 1, 2), (3, 4, 5)] force = moment = 0
+site V/E/F 12 30 16 rank 30 nonzero moments 0 octahedral subgraphs 0
+  punctures [(0, 6, 9), (1, 4, 10), (2, 5, 8), (3, 7, 11)] force = moment = 0
+prism uniform: scaled axial moment 1296 sqrt(6)
+prism V/E/F 9 21 11 rank 21 nonzero moments 6 octahedral subgraphs 0
+  punctures [(0, 3, 6), (1, 4, 7), (2, 5, 8)] force = moment = 0
+zigzag: rank 3, moment 2u/3, corrections 2u/3 and 28u/3, tilt 16, collapse passes
+Independent tests
+belt V E F 6 12 6 min support sqrt(2)/2 pinned (0, 1, 5) det -sqrt(2)/2
+rank 12 balanced faces 6 octahedral subsets 1
+site V E F 12 30 16 min support 1/2 pinned (0, 2, 8) det 11*sqrt(5)/32 + 25/32
+rank 30 balanced faces 16 octahedral subsets 0
+non-tree walk lengths [(3, 5), (4, 3), (5, 5), (6, 4), (7, 2)] loop rank 3
+prism V E F 9 21 11 min support -sqrt(3)/8 + sqrt(2)/4 pinned (0, 1, 2) det 3*sqrt(6)/32 + 9/16
+rank 21 balanced faces 6 octahedral subsets 0
+non-tree walk lengths [(3, 5), (4, 5), (5, 3)] loop rank 2
+support and projection estimates hold at delta=1/100
+raw normals [[1, 1, -1], [1, -1, 1], [1/3, -5/3, 1/3], [-5/3, 1/3, 1/3]] dependence [2, 1, 1, 2]
+contact moments cancel. Tilt terms [-2/3, -8/3, 16/3, 22/3] weighted sum 16
+v [sqrt(7)/27 + 107/54, 1/27 - 2*sqrt(7)/27, -109/54 + sqrt(7)/27] b [13/3, 10/3, 13/3]
+All four finite graph tests positive for 0 < h <= 1/1000.
+After clearing denominators the center and squared tests start at degrees 2 and 5.
