@@ -2,7 +2,9 @@
 
 27 December 2026. A proposal and a sketch.
 
-**Newest (29 December): [loops.md](loops.md).** Codex's proof of the ordinary corner seems to remove the lone pleat. What is left are gaps whose loops do not commute. The order of the layers restricts those loops: one must be infinitely slower than another, or leave layers unmoved near the gap, and none can be slower than e^(4/3). Codex's stronger version needs one fact about exact lengths: that close layers differ by essentially one motion. `freedom.py` tests that. It fails in general and looks true where the gaps grow slowly.
+**Newest (30 December): [squeeze](squeeze/README.md).** Why the four-dimensional sheet cannot simply be pressed into three: layers over a closed surface sweep out volume, which rigid triangles forbid. A count says what kind of surface layers could pile up on instead. Also from this day: [thread 02](screw/searches/02/README.md) and [thread 09](screw/searches/09/README.md), two examples showing that a proof must use the whole sheet.
+
+**29 December: [loops.md](loops.md).** Codex's proof of the ordinary corner seems to remove the lone pleat. What is left are gaps whose loops do not commute. The order of the layers restricts those loops: one must be infinitely slower than another, or leave layers unmoved near the gap, and none can be slower than e^(4/3). Codex's stronger version needs one fact about exact lengths: that close layers differ by essentially one motion. `freedom.py` tests that. It fails in general and looks true where the gaps grow slowly.
 
 **Second route (28 December): [three_rows.md](three_rows.md).** Payments fixed edge by edge turn the lone pleat into three statements about one corner each. Two sets of payments failed, a third held through one round. No longer needed.
 
