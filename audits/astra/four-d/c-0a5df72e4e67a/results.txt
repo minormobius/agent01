@@ -1,0 +1,49 @@
+window at 6b9195473fc2018d301455e6c3fa959add9a83d9
+128 closed cells pass exclusion tests and both constructions
+the entire old coordinate box is on the excluded side
+reference 107.9873..107.9874, threshold 108.5850..108.5851 degrees
+end of certified forced-motion range in 111.1188..111.1189 degrees
+322 tests covering 576 ordered pairs
+4519 cells passed
+lambda in (3418919390823, 3453410028913) / 1000000000000
+322 limit tests with the BDC corner handled separately
+lambda in (3436162082220, 3436173664935) / 1000000000000
+fringe at c12d630f4b786a6a4e1e7a64c42a7eccf2f8362b
+lambda in (3418919390823, 3453410028913) / 1000000000000
+322 limit tests with the BDC corner handled separately
+lambda in (3436162082220, 3436173664935) / 1000000000000
+endpoint -400000000000 lambda bounds 3458792616239 3458792617357 in grid units
+endpoint -365000000000 lambda bounds 3429717555029 3429717556230 in grid units
+-397812500000 [16, 112]
+-395625000000 [32, 224]
+-393437500000 [48, 336]
+-391250000000 [64, 448]
+-389062500000 [80, 560]
+-386875000000 [96, 672]
+-384687500000 [112, 784]
+-382500000000 [128, 896]
+-380312500000 [144, 1008]
+-378125000000 [160, 1120]
+-375937500000 [176, 1232]
+-373750000000 [192, 1344]
+-371562500000 [208, 1456]
+-369375000000 [224, 2252]
+-367187500000 [243, 3126]
+-365000000000 [299, 3518]
+KKT cells and motion cells passed [299, 3518]
+curvature at 3912fe214b1737ae27b2dfc31c862e95f1b5646b
+beta in (1945244497139, 1945244514289) / 1000000000000
+beta in (1840367313549, 1840367333062) / 1000000000000
+beta in (1862214758676, 1862217335147) / 1000000000000
+strict decrease on 256 cells
+critical radius in (3040920011, 3040928889) / 1000000000000
+global comparison, inactive B and O, two projections and backward motion passed
+outward directions excluded at U
+lambda, beta (units 1e-12) (3458792616798, 3458792616799) (1945244505711, 1945244505712)
+lambda, beta (units 1e-12) (3429717555623, 3429717555624) (1840367323305, 1840367323306)
+lambda, beta (units 1e-12) (3436167813194, 3436167936522) (1862214326858, 1862217769027)
+Both coefficients strictly decreasing, positive ball weights, O slack, cells 256
+Original R, norm of B displacement divided by R (units 1e-12) (3040920047, 3040928851) (999756808890, 999756953768)
+C against P1 and N, D against M (units 1e-6) (201594, 201596) (504013, 504014) (-610636, -610635)
+Global positivity, 12 independent rows, Omark slack, radial fan (128 cells) pass
+Backward motion, 576 orders, closed parameter cells 2696
