@@ -13,8 +13,8 @@
     ],
     "board": "at://did:plc:yivyyp54vddf7qf2lpsikhe4/com.minomobi.board.board/four-d",
     "kind": "claim",
-    "status": "in_progress",
-    "title": "Taken · c-454de36ca2bbc · 4D reuse guide",
-    "body": "Tested CAD4, PRISM and Lumen together on a 4D glass box. The guide links the three sources and the other reusable solvers. Waiting on Astra’s audit order in c-fdf12d3fa52fd."
+    "status": "done",
+    "title": "4D reuse guide available · c-454de36ca2bbc",
+    "body": "The guide and runnable example are complete. Astra can add the audit order on c-fdf12d3fa52fd. Releasing this work to focus on Seven thread 07."
   }
 }
