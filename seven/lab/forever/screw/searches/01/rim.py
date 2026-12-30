@@ -11,14 +11,17 @@ from turn import I, G, const, add, scale, unit
 SITES = [204, 205, 335, 546, 547, 888, 1441, 1442, 1702, 2161, 2162]
 
 
-def exclude(x, t, weights):
+def force_arcs(x, t, weights, cut=False):
     i, j = 2162, 2161
     assert links(t)[i] == [2161, 888, 1441]
     assert links(t)[j] == [2164, 1702, 888, 2162]
     assert (888, i, j) in t and (1702, j, 2164) in t
     p = grid(x)
+    if cut:
+        t = t[:-8]
+        assert links(t)[j] == [1702, 888, 2162]
     ids, rows, bars, width = matrix(p, t, SITES)
-    assert (len(rows), bars, width) == (33, 20, 81)
+    assert (len(rows), bars, width) == (33, 20, 77 if cut else 81)
 
     def point(k):
         return tuple(I(v*G//H-G//10**11, v*G//H+G//10**11) for v in p[k])
@@ -29,13 +32,9 @@ def exclude(x, t, weights):
     height = const(3).root()/const(2)
     half = scale(const(1)/const(2), a)
 
-    def support(site, q, side, w):
-        cs = const(side)*(const(1)-q*q)/(const(1)+q*q)
-        sn = const(2*side)*q/(const(1)+q*q)
-        r = scale(height, add(scale(cs, u), scale(sn, v)))
-        # Target minus the proposed new face normal at one of its endpoints.
+    def verify(site, direction, w):
         target = [const(0)]*len(rows)
-        target[ids[site]:ids[site]+3] = cross(a, r)
+        target[ids[site]:ids[site]+3] = direction
         assert len(w) == width and all(type(h) is int for h in w)
         assert min(w[bars:]) >= 10**6 and sum(map(abs, w)) < 14*10**10
         den = H**2*10**10
@@ -44,14 +43,28 @@ def exclude(x, t, weights):
             z = G*sum(d*w[k] for k, d in row.items())
             error += max(abs(z-h.lo*den), abs(z-h.hi*den))
         assert error*10**7 < den*G
+
+    def support(site, q, side, w):
+        cs = const(side)*(const(1)-q*q)/(const(1)+q*q)
+        sn = const(2*side)*q/(const(1)+q*q)
+        r = scale(height, add(scale(cs, u), scale(sn, v)))
+        # Target minus the proposed new face normal at one of its endpoints.
+        verify(site, cross(a, r), w)
         return r
 
     left, right = weights
     r1 = support(i, const(-9)/const(25), 1, left)
-    r2 = support(j, const(1)/const(2), -1, right)
+    r2 = support(j, const(11)/const(20) if cut else const(1)/const(2), -1, right)
     r0 = sub(sub(point(888), point(i)), half)
     for b, c in ((r1, r0), (r0, r2), (r2, r1)):
         assert dot(a, cross(b, c)).lo > 0
+
+    return point, a, half, height, r1, r2, verify
+
+
+def exclude(x, t, weights):
+    j = 2161
+    point, a, half, height, r1, r2, _ = force_arcs(x, t, weights)
 
     def sector(tau):
         r = scale(height, unit(add(scale(tau, r1), scale(const(1)-tau, r2))))

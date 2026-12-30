@@ -166,4 +166,4 @@ On the circle for $r$ about the edge in direction $e$, **21** intervals fail on 
 
 ## Next construction test
 
-Search jointly for K, the tip W across Y–R and the two remaining rays at R. Test the four-sector turn before accepting W. Keep R, Y, P and N fixed at first to separate the effect of K from changes at 888. If this family closes, require compatible openings on both new sides before treating it as a repeatable outward step. Neither a finite frame nor growth along one bridge gives disks of unbounded radius.
+The [plane test](window.md) now shows that the tip L must change sides for any completion of R with strictly one-sided motion. Search jointly for K, the tip W across Y–R and the two remaining rays at R. Test the four-sector turn before accepting W. Keep R, Y, P and N fixed at first to separate the effect of K from changes at 888. If this family closes, require compatible openings on both new sides before treating it as a repeatable outward step. Neither a finite frame nor growth along one bridge gives disks of unbounded radius.
