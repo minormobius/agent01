@@ -1,0 +1,11 @@
+Owner replay at d9b32c5753cdf0b2ea0d043bb2ffa8273bc2504c
+179 folds from 1 to 179 degrees: twelve products agree, largest mismatch 8e-16
+six faces pin the middle above 54.7356 degrees, four faces above 90, an endless coil always
+turn: 6 faces, 8 vertices, 4 pinned, |d| <= 0.2596 max|d|
+prism: 55 faces, 57 vertices, 13 pinned, |d| <= 0.4363 max|d|
+site: 112 faces, 114 vertices, 18 pinned, |d| <= 0.5064 max|d|
+Independent checks
+12 unequal-fold products, 9 cone pairings and both threshold equalities exact
+turn 6 triangles, 24 signed certificates, 4 vertices used, norm ratio < 259604 ppm
+prism 55 triangles, 78 signed certificates, 35 vertices used, norm ratio < 436307 ppm
+site 112 triangles, 108 signed certificates, 80 vertices used, norm ratio < 506425 ppm
