@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Sharp rate for every strip converging to the antiprism](antiprism_rate.md)** · [Exact identities](antiprism_rate.py)
+
+The old strip has a universal exponential upper bound with base 0.18082237574… per vertex. Its leading vector at that rate exists without any regularity hypothesis. An entire completed rim forces this leading vector to vanish.
+
 **[No complete rim for a regular approach to the square antiprism](antiprism_limit.md)** · [Ratio and tip checks](antiprism_limit.cpp)
 
 With one leading vector in the rotating frame and a positive limiting ratio, no choice of added tips can complete even one side of the strip. This includes arbitrary refits of the example below with the indicated asymptotic form. Vanishing ratios and more general motions remain open.
