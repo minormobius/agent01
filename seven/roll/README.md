@@ -111,6 +111,23 @@ minutes on four cores. From there:
 
 For comparison, the largest exact patch on the board has all seven layers and 1,813 stars of the eighth.
 
+## Steering the growth
+
+`roll` can lean on the sheet while it grows: `--pull` pushes every corner outward (below 0: inward), `--align` turns triangles
+towards one plane, `--shell` turns them to face the centre like the skins of an onion (below 0: on end, like pages). With all
+of them off the output is byte for byte what it was. The question is whether a steered sheet keeps more room at its rim than a
+random one (0.094 at 7 layers). One or two sheets a setting, so differences under about a tenth mean nothing:
+
+| 7 layers | free share | rim radius |
+|---|---|---|
+| `--pull 1e-4` | 0.062, 0.067 | 5.72 |
+| `--pull -3e-5` (layer 7 only) | 0.104, 0.100 | 5.37 |
+| `--align 3e-5` | 0.100, 0.096 | 5.39 |
+| `--align 1e-4` | 0.108 | 5.22 |
+
+Order comes at a price: an aligned sheet is also a more compact one, and the two nearly cancel. All of these stay within about
+0.1 of the line -ln(free share) = 0.45 + 0.93 × density. A layer costs a factor of 2.6 to 4 in free share, so none of this buys one.
+
 ## What that says about ten layers
 
 A disk of n layers lies in a ball of radius n, so its density is at least area/volume: 3.1 for n = 8, 5.7 for 9, **10.9 for
