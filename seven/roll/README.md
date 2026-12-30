@@ -38,7 +38,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `turns.py` | bends a sheet in turns: cuts out what holds most of the misfit, lets `roll` plant it again by the motion of the rest, keeps what is better |
 | `movable.py` | whether a whole sheet, or its first layers, can move outwards, by linear programme (its "no" can be wrong, see `certify.py`) |
 | `certify.py` | a certificate that a sheet can move outwards, which does not rest on the programme's verdict |
-| `data/outward_5*.bin` | two sheets of 5 layers that can, with their velocities (`.motion`) |
+| `data/outward_5*.bin` | two sheets of 5 layers that can, with their velocities (`.motion`); not the lab's `sheets/outward_5.json`, which crosses itself |
 | `steer.py` | how far a sheet is from being able to move outwards, and a prototype that steers it there (no contact yet) |
 | `outward.cpp` | the same with contact: bends a finished sheet until it can move outwards and never lets it cross itself |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
