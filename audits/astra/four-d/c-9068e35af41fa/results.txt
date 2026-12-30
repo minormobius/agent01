@@ -1,0 +1,10 @@
+Owner replay at cd7130718374dccc432bef5f51034acd162243e2
+fan, axial and radial identities, median and discriminant pass
+Owner replay at 39f84d3de630252c067ccefb0a74ee994bcd94c6
+fan, axial and radial identities, median, discriminant and boundary pass
+Independent checks
+fan, signs, invertibility, axial and radial identities pass symbolically
+244 reflection plus reversed link preserves all three signs
+334 front tips, median, discriminant and cotangent sum pass
+boundary 3/(8 sqrt(2)) and the directed component identity pass
+four stars <= 20 vertices, at most 32920468 flags per box per path convention by degree only
