@@ -55,8 +55,8 @@ Seeds 1000+ and 2000+, two runners, one hour: 270 sheets of six layers, 227 of s
 solver's own test. Three were checked again by `../lab/verify.py` and `check.py`. Of the 43 that did not close, 8 ran out of
 the hour and 35 were stuck in one of two deadlocks of the driver (both fixed since; 12 of the 35, drawn at random, were rolled
 again and all closed). With both fixes 40 of 40 new seeds closed in a median of 33 s, four at a time on four cores (about 440 an
-hour); `check.py` passed all 40, and they give the same free share, 0.0935 ± 0.0049. The row for 8 is one **jammed** sheet
-at three stages of relaxing: complete, not crossing, but with edges up to a few per cent off, so it is not a sheet of unit triangles.
+hour); `check.py` passed all 40, and they give the same free share, 0.0935 ± 0.0049. The row for 8 is four
+**jammed** sheets from independent seeds: complete, not crossing, but not sheets of unit triangles (see "Layer 8" below).
 
 | layers | sheets | spacing between facing parts | rim radius | sheet per unit volume near the rim | free share of a rim star's range | its log |
 |---|---|---|---|---|---|---|
@@ -65,7 +65,7 @@ at three stages of relaxing: complete, not crossing, but with edges up to a few 
 | 5 | 270 | 1.40 | 4.17 | 0.52 | 0.460 | -0.92 |
 | 6 | 270 | 1.15 | 4.91 | 1.26 | 0.246 | -1.63 |
 | 7 | 227 | 0.85 | 5.48 | 2.62 | 0.094 | -2.81 |
-| 8 (jammed) | 1 | 0.59 | 5.76 | 4.90 | 0.023 | -5.00 |
+| 8 (jammed) | 4 | 0.61 | 5.79 | 4.96 | 0.027 | -4.73 |
 
 (Density and the last two columns for 3 to 6 layers are from 60 separate rolls, for 7 from 12 of the 227; the free share alone
 over all 227 is 0.0945 ± 0.0049. Every number behind the table for 3 to 7 layers is in `data/ensemble.csv`, but for the density.)
@@ -74,10 +74,11 @@ over all 227 is 0.0945 ± 0.0049. Every number behind the table for 3 to 7 layer
    seeds at 3 layers, 0.6% at 7; alignment of facing parts: 20% to 1.5%). No quantity measured at layers 3 to 6 predicts
    the gap or the effort at layer 7: every rank correlation is within noise (0.13 for this many sheets). Only overall size
    carries over (radius at 6 against spacing at 7: -0.47). So there is no lucky family for selection to find among random rolls.
-2. **The sheet stops growing outwards.** The rim moves out by 0.78, 0.74, 0.57 and 0.28 for layers 5 to 8, while each layer
+2. **The sheet stops growing outwards.** The rim moves out by 0.78, 0.74, 0.57 and 0.31 for layers 5 to 8, while each layer
    brings 2.6 times the corners of the last. What is new goes inwards.
-3. **The room goes as if the sheet were random obstacles.** Averaged over a sheet, -ln(free share) = 0.45 + 0.93 × density
-   fits layers 5 to 8. (Star by star inside one sheet the trend has the same sign and about half the slope.)
+3. **The room goes as if the sheet were random obstacles.** Averaged over a sheet, -ln(free share) = 0.53 + 0.85 × density
+   fits layers 5 to 8 to within 0.05. Fitted on layers 5 to 7 alone the line predicts 4.92 for layer 8; the four sheets give
+   4.73 ± 0.10. (Star by star inside one sheet the trend has the same sign and about half the slope.)
 4. **The inside does not adapt.** Folds at the hub are 52° rms at every depth, rising to 90° at the rim of layer 7. Alignment
    exists only between parts closer than about 0.3.
 
@@ -92,7 +93,7 @@ found such coils only in its two largest plain sheets, one sheet a size, and ask
 | 5 | 60 | 0 of 1,386 strips | 0 of 798 | 60 |
 | 6 | 60 | 0.30 of 3,696 | 0.02 of 2,156 | 44 |
 | 7 | 267 | 9.85 of 9,744 (2 to 22) | 0.49 of 5,712 (0 to 4) | 0 |
-| 8 (jammed) | 1 | 148 of 25,578 | 3 of 15,022 | 0 |
+| 8 (jammed) | 4 | 189 of 25,578 (177 to 200) | 4 of 15,022 (2 to 7) | 0 |
 
 So it is. Every rolled sheet of seven layers has at least two places that a second layer could not follow closely.
 The note's own `scan.py` gives the same counts on the four sheets tried with both; its one grown 7-layer sheet had 10 and 0.
@@ -100,9 +101,20 @@ The note's own `scan.py` gives the same counts on the four sheets tried with bot
 ## Layer 8: complete, jammed, not solved
 
 **There is no exact 8-layer sheet here, whole or in part.** A complete one with edges a few per cent off comes in about two
-minutes on four cores. From there:
+minutes on four cores. Four such sheets, from independent seeds, were then relaxed for two and three quarter hours each on a
+four-core runner (`deep.sh`; a fifth seed stuck at layer 7). All four are whole and free of crossings, and all four are jammed:
 
-- Stiffening the springs 300 times brings the rms edge error to 0.27% and no further.
+| seed | edges within 0.1% of unit | rms edge error | worst | free share |
+|---|---|---|---|---|
+| 101 | 66% | 0.23% | 2.0% | 0.025 |
+| 102 | 76% | 0.18% | 3.6% | 0.027 |
+| 104 | 63% | 0.32% | 9.5% | 0.028 |
+| 105 | 80% | 0.15% | 1.8% | 0.028 |
+
+It levels off far from zero: once each sheet was whole, two and a half hours brought the rms error down by 16 to 30%, and the
+last 45 minutes by 1 to 6%. That is this procedure getting stuck, not a proof that there is nothing to find. An earlier sheet was pushed harder by hand:
+
+- Stiffening its springs 300 times brought the rms edge error to 0.27% and no further.
 - Taking out the fans that carry the most load (`--shed`) until the rest is nearly at rest leaves about 1,600 of the 2,639
   stars of layer 8 in place. Three or four spots on rings 6 and 7 stay locked: something is caught in them. Four attempts to
   finish such a sheet ended with 11 to 715 crossings and were thrown away.
@@ -133,8 +145,8 @@ Order comes at a price: an ordered sheet is also a more compact one, and the two
 room than random. Random sheets already lean to pages (mean of 1.5 cos² - 0.5 between a triangle's normal and the radius is
 -0.244 ± 0.005 over 40 of them, 0 being no preference), so asking for pages changes little.
 
-All of these stay within 0.2 of the line -ln(free share) = 0.45 + 0.93 × density. From 6 to 7 layers that number grows by 1.2 and
-from 7 to 8 by about 2.2, so none of these settings buys a layer. Every finished sheet in the table passes `check.py`.
+All of these stay within 0.25 of the line -ln(free share) = 0.53 + 0.85 × density. From 6 to 7 layers that number grows by 1.2 and
+from 7 to 8 by 1.9, so none of these settings buys a layer. Every finished sheet in the table passes `check.py`.
 
 **And the extra room does not carry to layer 8.** Two onion sheets and two random ones were grown on from layer 7 with the same
 budget (one core, nine minutes). The solver cuts and replants all the time, so the counts swing; averaged over five reports 100 s
@@ -148,6 +160,6 @@ A disk of n layers lies in a ball of radius n, so its density is at least area/v
 Real sheets are 1.2 to 1.6 times denser near the rim. Random rolling jams at about 5.
 
 So even at the floor, a random sheet of 9 layers is denser than what jams, and at 10 a rim star would be free in about one
-position in 40,000. A faster solver does not change that; the time per sheet is no longer the limit. Deeper disks need sheets
+position in 20,000. A faster solver does not change that; the time per sheet is no longer the limit. Deeper disks need sheets
 that are **not typical**: parts stacked in parallel over long distances, which random growth never finds. This is an
 extrapolation from finite sheets of one procedure, not a bound: it does not say that such disks do not exist.
