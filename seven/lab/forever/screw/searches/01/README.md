@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[The exact 43-center run, 71 at one step and 66 at every step](long_phase.md)** · [Period-three witness](long_phase.json) · [One-step witness](long_rim66.json) · [Counts](long_phase.py) · [Mixing rules](long_words.py) · [Necessary change at 158](long_turn158.py)
+
+All consecutive runs are classified on the fixed rim65 inner strip when a single occurrence suffices. The three-step placement completes 71, 54 and 50 centers with all 89 rim edges covered. The five tested configurations admit arbitrary concatenations of ABC and CBC. A separate one-step placement adds 121 to all 65 older centers. Reaching the single-step upper bound of 73 would force tip 158 to move more than 0.169 from A.
+
 **[The collision between 112 and 94 and all consecutive runs through length nine](long_wall.md)** · [Integer replay](long_wall.py) · [Proof data](long_wall.json) · [Search](long_wall_search.py)
 
 At most 73 of 89 centers can close at a single index on the rim65 prefix. Both outstanding nine-center runs have separate placements repeated at every index.
