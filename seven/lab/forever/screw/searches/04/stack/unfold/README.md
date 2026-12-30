@@ -94,19 +94,22 @@ At 69 triangles the second-order trouble sits at one small spot and the rest ope
 
 ### What stops 124 triangles
 
-[soft.py](soft.py) finds motions that break no rule, but a whole piece stays shut: two copies of one 16-triangle piece of the surface, lying on each other and moving as one (16 corner pairs). Searches with different limits and seeds ended at this same piece; one other order has 21 stuck pairs.
+A corner pair is **locked** if no first-order motion moves its two corners apart, not even sideways. [lockset.py](lockset.py) finds the locked pairs for a given order: a quick part strikes the pairs that some motion moves, then an integer programme over all separating directions checks the rest.
 
-| Order | Stuck pairs | Slide to first order | Freed at second order |
-| --- | ---: | ---: | ---: |
-| 69 triangles (opens) | 1 | its neighbours do, 14 rules | 1 of 1 |
-| 124, order a | 16 | none | 1 of 16 |
-| 124, order b | 16 | none | 1 of 16 |
-| 124, order c | 21 | none | 0 of 21 |
+| Order | Locked corner pairs |
+| --- | ---: |
+| 69 triangles, the order that opens | 1 of 128 |
+| 124, orders a and b | 16 of 249 |
+| 124, order c | 21 of 249 |
+| 124, order v: all large pieces above or below | 62 of 249 |
+| 124, order w: the same | 74 of 249 |
 
-- [slide.py](slide.py) and [level.py](level.py): with everything attached, no slide turned up to first order, and second order frees at most one pair, over hundreds of sampled motions each. This is evidence, not a proof.
-- Direct builds from these orders (near.py, sizes .01 to .1) all stalled just below zero, the best at -2e-7.
+`bash ring124.sh` repeats this in about a minute and a half. Each count is certain up to chance: a movable pair would escape one check about half the time, and there are 6 checks.
 
-### The lock, and how to avoid it
+- [level.py](level.py): second order frees at most one of the 16 or 21 pairs, over hundreds of sampled motions. Evidence, not a proof.
+- Direct builds from orders a, b and c (near.py, sizes .01 to .1) all stalled just below zero, the best at -2e-7.
+
+### The first lock
 
 `bash lock.sh` (half a minute) cuts it down to 34 triangles: the two copies of the 16-triangle piece and 2 more.
 
@@ -119,19 +122,25 @@ In the locked order the two copies alone are already nearly stuck: 2 of 15 corne
 
 What tells the orders apart: the piece folds over, so "above" and "on the same side of the surface" differ. In the locked order one copy keeps to the same side **of the surface** on all 16 triangles. In the free order it is **vertically above** on all 16, so it can be lifted off. Orders that avoid this lock (order c, and three later searches) all got stuck on a second piece, 18 triangles, where again one copy keeps to the same surface side on all 18.
 
-So the working rule, seen in two pieces and not proved in general: over a piece that folds over, a copy must be above or below the other, never on one side of the surface. The order rules allow this for both pieces at once, with 4 nested pairs. `fewest.py` can now demand it (SAME=ring_124_pieces.json); that search is running.
+So over a piece that folds over, keeping to one side of the surface locks, in the two pieces seen.
 
-Not settled: the lock is proved to first order only. For 124 triangles, at most 8 stuck pairs is impossible with up to 6 nested pairs; more is undecided.
+### Above or below everywhere is not enough
+
+The obvious cure is to have every large piece above or below its copy. [pieces.py](pieces.py) lists all places where two copies lie on each other: 5 large pieces (65, 33, 28, 28, 28 triangles), all others 3 or fewer. All five can be above or below at once. That takes at least 4 nested pairs, and up to turning everything over there are exactly 16 orders with 4, and 756 with at most 12.
+
+It makes things worse. The two of the 16 checked exactly have 62 and 74 locked pairs. For 11 more, the best motion found leaves 62 or 74 shut as well; 3 were not settled. So there is a second kind of lock, not understood yet.
+
+Not settled: whether any order at 124 triangles has few enough locked pairs to open. At most 8 shut pairs is impossible with up to 6 nested pairs; more is undecided. All locks here are first order.
 
 A second-order YES is weak too: the same kind of test, run on the second 69-triangle order, said it opens, but 3 short builds did not get there.
-
-`bash ring124.sh` repeats the table in about a minute.
 
 `bash ring69.sh` repeats the first two rows and the sheet in about a minute.
 
 **Not working yet.** The whole 6-layer disk. The best motions found for it still break about 70 to 120 conditions, and a sheet built from one has 1,650 crossing pairs of triangles. The order there was picked for few nested places, not for few shut gaps.
 
 ## Corrections
+
+**10:05 on 30 December.** That version offered "above or below, never on one side of the surface" as a working rule that would avoid the locks. For the 34-triangle lock it does. For the whole 124-triangle patch it fails, see above.
 
 **09:42 on 30 December.** That version said the two copies "alone separate freely", so that only what is attached holds them. That test ran on the wrong triangles (positions mixed up with triangle numbers). The copies are nearly stuck by themselves, see the lock section.
 
@@ -146,5 +155,6 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. An order for 124 triangles with both pieces above/below, then its sheet. If a third piece locks, add it to the list and repeat.
-2. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
+1. Cut the 62-pair lock of order v down, as was done for the first one, and find what causes it.
+2. Then look for orders that mix the two kinds, judged by lockset.py. If every order keeps a large lock, the FCC surface is out for 6 layers by this route, and the other three surfaces are next.
+3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
