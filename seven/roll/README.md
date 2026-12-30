@@ -50,8 +50,10 @@ nothing. The gaps here are smaller than the lab's widest sheet (0.0903) because 
 ## What 270 rolls show
 
 Seeds 1000+ and 2000+, two runners, one hour: 270 sheets of six layers, 227 of seven, every one free of crossings by the
-solver's own test. Three were checked again by `../lab/verify.py` and `check.py`. The 43 that did not close hit the time
-limit or a bug that kept the tolerance too tight after a cut (fixed since). The row for 8 is one **jammed** sheet
+solver's own test. Three were checked again by `../lab/verify.py` and `check.py`. Of the 43 that did not close, 8 ran out of
+the hour and 35 were stuck in one of two deadlocks of the driver (both fixed since; 12 of the 35, drawn at random, were rolled
+again and all closed). With both fixes 40 of 40 new seeds closed in a median of 33 s, four at a time on four cores (about 440 an
+hour); `check.py` passed all 40, and they give the same free share, 0.0935 ± 0.0049. The row for 8 is one **jammed** sheet
 at three stages of relaxing: complete, not crossing, but with edges up to a few per cent off, so it is not a sheet of unit triangles.
 
 | layers | sheets | spacing between facing parts | rim radius | sheet per unit volume near the rim | free share of a rim star's range | its log |
@@ -60,11 +62,11 @@ at three stages of relaxing: complete, not crossing, but with edges up to a few 
 | 4 | 270 | 1.58 | 3.39 | 0.22 | 0.662 | -0.52 |
 | 5 | 270 | 1.40 | 4.17 | 0.52 | 0.460 | -0.92 |
 | 6 | 270 | 1.15 | 4.91 | 1.26 | 0.246 | -1.63 |
-| 7 | 227 | 0.85 | 5.48 | 2.62 | 0.095 | -2.81 |
+| 7 | 227 | 0.85 | 5.48 | 2.62 | 0.094 | -2.81 |
 | 8 (jammed) | 1 | 0.59 | 5.76 | 4.90 | 0.023 | -5.00 |
 
 (Density and the last two columns for 3 to 6 layers are from 60 separate rolls, for 7 from 12 of the 227; the free share alone
-over all 227 is 0.0945 ± 0.0049.)
+over all 227 is 0.0945 ± 0.0049. Every number behind the table for 3 to 7 layers is in `data/ensemble.csv`, but for the density.)
 
 1. **There is one typical sheet.** The spread of every bulk quantity shrinks with depth (mean turning per corner: 4.7% between
    seeds at 3 layers, 0.6% at 7; alignment of facing parts: 20% to 1.5%). No quantity measured at layers 3 to 6 predicts
@@ -76,6 +78,20 @@ over all 227 is 0.0945 ± 0.0049.)
    fits layers 5 to 8. (Star by star inside one sheet the trend has the same sign and about half the slope.)
 4. **The inside does not adapt.** Folds at the hub are 52° rms at every depth, rising to 90° at the rim of layer 7. Alignment
    exists only between parts closer than about 0.3.
+
+## Layer 8: complete, jammed, not solved
+
+**There is no exact 8-layer sheet here, whole or in part.** A complete one with edges a few per cent off comes in about two
+minutes on four cores. From there:
+
+- Stiffening the springs 300 times brings the rms edge error to 0.27% and no further.
+- Taking out the fans that carry the most load (`--shed`) until the rest is nearly at rest leaves about 1,600 of the 2,639
+  stars of layer 8 in place. Three or four spots on rings 6 and 7 stay locked: something is caught in them. Four attempts to
+  finish such a sheet ended with 11 to 715 crossings and were thrown away.
+- Taking a locked star out and growing it again (`--unlock`) frees the spot, but its branch then regrows into dead ends. It
+  went round in circles for half an hour and lost complete stars on the way.
+
+For comparison, the largest exact patch on the board has all seven layers and 1,813 stars of the eighth.
 
 ## What that says about ten layers
 
