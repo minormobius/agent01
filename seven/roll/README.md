@@ -37,7 +37,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `corners.py` | which corners could move outwards, and how sharply the sheet is folded round them |
 | `movable.py` | whether a whole sheet, or its first layers, can move outwards, by linear programme (its "no" can be wrong, see `certify.py`) |
 | `certify.py` | a certificate that a sheet can move outwards, which does not rest on the programme's verdict |
-| `data/outward_5*.bin` | two sheets of 5 layers that can, with their motions |
+| `data/outward_5*.bin` | two sheets of 5 layers that can, with their velocities (`.motion`) |
 | `steer.py` | how far a sheet is from being able to move outwards, and a prototype that steers it there (no contact yet) |
 | `outward.cpp` | the same with contact: bends a finished sheet until it can move outwards and never lets it cross itself |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
@@ -256,8 +256,8 @@ The corner that moves furthest goes 1.1 units at three layers and 2.3 at four.
 
 **At five layers it works for 2 starts of 18.** Six different fifth layers were grown with `roll` on each of the three movable four-layer sheets, and each was
 bent for up to 75 s. Two reach a misfit of 0 (9003 with fifth layer 6 at once, 9002 with fifth layer 3 after 50 s more); they are `data/outward_5a.bin` and
-`data/outward_5b.bin`. The other 16 stop between 1.8 and 8.7, three of them with crossings. Many short tries beat long ones: bending the first five layers of a rolled
-sheet straight away failed in all ten runs of 45 to 420 s, the best of these ending at 0.195:
+`data/outward_5b.bin`. The other 16 stop between 1.8 and 8.7, three of them with crossings. Many short tries beat long ones: ten earlier runs of 45 to 420 s all failed, six straight
+from the first five layers of a rolled sheet and four with a fifth layer grown on. The four longest:
 
 | start | misfit at the end | why it ended |
 |---|---|---|
@@ -271,7 +271,7 @@ near 1 is what a rim corner costs when its two faces leave it no way out. Throwi
 over three sheets, never lowered the misfit, so that was dropped.
 
 **The verdict of a linear programme is not enough here.** HiGHS's interior-point method calls `outward_5a`, all three four-layer sheets and the lab's `side_5`
-impossible, its simplex method finds a motion for each. The speeds differ by factors of 10⁴ to 10¹² from corner to corner, and one tolerance for all of them means little.
+impossible, its default method finds a motion for each. The speeds differ by factors of 10⁴ to 10¹² from corner to corner, and one tolerance for all of them means little.
 `certify.py` gives every corner its own scale, corrects the length rates to zero in long double, and measures what is left:
 
 | sheet | length rate left, over the faster corner's speed | least outward cosine | speeds from 1 to |
