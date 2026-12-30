@@ -415,7 +415,23 @@ The place 8 family got triangle 19 on and then failed at triangle 112, 14 times 
 
 All certified, each one disk.
 
-**What this does not show.** The good sheets do not hold a complete lock yet. The triangles round lock 11 at place 14 (68 to 70, 155 to 157, 240) are still missing. That lock opens by itself as a joined piece, but the two have not been put together. Two trouble spots are known; there may be more further out. "Lies under both groups" is a pattern seen at two places, not a proved rule.
+**What this does not show.** The good sheets do not hold a complete lock yet. The triangles round lock 11 at place 14 (68 to 70, 155 to 157, 240) are still missing. That lock opens by itself as a joined piece, but the two have not been put together. (23:40: they have now, on a small piece. See the next section.) Two trouble spots are known; there may be more further out. "Lies under both groups" is a pattern seen at two places, not a proved rule.
+
+### Lock 11 and both trouble spots in one piece
+
+The large sheet in the good order went on to 108 triangles (`good_order_108`, within 0.45, 19 finished corners) and stalled four triangles short of lock 11: 155, 156, 157 and 240. So the piece round the lock was cut out of it, 23 triangles, and the lock was finished there.
+
+| Piece | Triangles | Within | Holds |
+| --- | ---: | ---: | --- |
+| `lock_and_trouble_30` | 30 | 0.43 | lock 11 at place 14 complete, triangles 19, 112, 40, 289, 290, 291 |
+| `lock_and_trouble_36` | 36 | 0.45 | the same, and 89 |
+
+- **Pulled in, two different openings of the 30 end at the same distance:** 0.253, 0.236, 0.219 and 0.213 at gaps 0.002, 0.001, 0.0003 and 0.0001. The falls get smaller, so it may level off near 0.2.
+- `bash lock14.sh` lays the last triangle, 240, in a few seconds at room 0.6. At 0.45 it took three minutes. At 0.35 it did not go on.
+- **The large sheet's stall is its position, not the order.** Lock 11 would not go into pieces of 45, 60 or 75 triangles cut from the 108 (eight minutes each), though it goes into the 23. A third trouble spot was suspected, 156 under 89. That was wrong: 89 goes on next to 156 in 43 seconds.
+- So the lock has to come first. Growing outward from it reached 53 triangles with 3 or 4 finished corners in about 25 minutes, still going, and slower than without the lock.
+
+Lock 16 at place 1, which every order of this family also contains, is not complete in any of these pieces.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -475,7 +491,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Fill the 124 in the good order (`good_order_92`, room 0.45), with lock 11 at place 14 inside. Then go on to 396.
+1. Grow from `lock_and_trouble_36` until the 124 is full in the good order, with lock 16 at place 1 inside too. Then go on to 396.
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
 1. Close the 23 triangles of the 124 it leaves open.
 1. Look for new locks in the repeating orders of 396 triangles.
