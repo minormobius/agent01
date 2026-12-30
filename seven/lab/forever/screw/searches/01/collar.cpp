@@ -37,6 +37,22 @@ Z visits=0, leaves=0, live=0, angles=0, contacts=0;
 int maxDepth=0;
 constexpr int limit=54;
 bool useAngle=true, useContact=true;
+bool chart=false;
+Z admitted=0;
+
+// In chart mode the angle test stays off. Finish this branch only if
+// the entire tip box enters the smaller domain in skew.md.
+bool captured(Tip x,Tip y,Tip z,Tip t){
+    if(max(-skew.l,skew.h)>Q/10||sq(U).h>=59*Q/100
+        ||x.s.l<=-Q/5||x.s.h>=Q/5||z.h.l<=7*Q/10||z.s.l<=-Q/5||z.s.h>=Q/5)
+        return false;
+    for(int i=0;i<2;i++){
+        Tip a=i?t:y,c=i?y:t;
+        if(a.h.l>65*Q/100&&a.s.l>Q/5&&a.s.h<Q/2&&c.h.l> -Q/10&&c.h.h<Q/4&&c.s.h<-8*Q/10)
+            return true;
+    }
+    return false;
+}
 
 bool contact(array<V,4> o,array<V,4> m,I u,I v){
     V P=o[1],Q0=o[3],E=m[0],F=m[1],G=m[2],H=m[3],d,e;
@@ -85,6 +101,7 @@ bool blockPairs(array<V,4> m,I u,I v){
 }
 
 bool possible(Tip x,Tip y,Tip z,Tip t,int depth){
+    if(chart&&captured(x,y,z,t)){admitted++;return false;}
     I a=D*U,b=D*VV,c=half*skew;
     array<V,4> o={V{a,0,c},V{0,b,-c},V{-a,0,c},V{0,-b,-c}};
     array<Tip,4> all={x,y,z,t};
@@ -262,6 +279,14 @@ void replay(int id){
 
 int main(int argc,char**argv){
     controls();
+    if(argc==2&&!strcmp(argv[1],"chart")){
+        chart=true;
+        useAngle=false;
+        replay(8);
+        printf("admitted branch boxes %lld\n",admitted);
+        assert(admitted>0&&angles==0);
+        return 0;
+    }
     if(argc==1)for(int i=0;i<=8;i++)replay(i);
     for(int i=1;i<argc;i++){
         if(!strcmp(argv[i],"controls"))continue;

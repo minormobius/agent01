@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[One inner star is the maximum](skew.md)** · [Shape bounds](skew.cpp) · [Middle edge](middle.cpp) · [Skew example](skew_control.cpp)
+
+For arbitrary refits of the four-edge band, a spatial embedding with a common injective projection on each individual fan admits at most one complete inner star. Two corners lack angular room. At a third, the middle new edge pierces the opposite face even after independent moves of 1/20,000 per involved vertex. A skew 12-face example attains one completion.
+
 **[Which corners of a four-edge collar can close?](collar.md)** · [Integer cover](collar.cpp) · [Opposite corners](collar_control.cpp) · [Forced spatial crossing](pierce.cpp)
 
 Even when only the individual fans have to project injectively in a common direction, the two rims must be nested and no adjacent inner pair can close. This allows arbitrary spatial refits. Two opposite completions can pass the local checks. With any exact outer square, a spatial crossing rules out one of those two. One embedded completion is attained.
