@@ -337,3 +337,8 @@ parallel-edge obstruction, the two remaining nonfacial triangle
 patterns and exact ordered collars for both. Under the earlier growth
 inputs the spatial cut deficit survives away from the excluded
 returns. Run `python3 -BS searches/07/collars.py` from the screw directory.
+
+[Completion test](projection.md) shows that no nonfacial three-edge
+loop keeps a common projection through the surrounding complete stars.
+The two open collars can slide by translation, but their completions
+cannot slide that way.
