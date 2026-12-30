@@ -73,7 +73,7 @@ The one-step search for 99 kept running into triangles two steps away. For the t
 
 Separate refits for 121 and 92 changed the local folds around 104 and 61, and around 97 and 63 respectively. Combining the larger of the two displacements at each point and relaxing one remaining contact gave 71. Fill the next two steps from R after dropping conflicting fans. Fourteen individual rim tips needed new angles. Local fits restored six more centers in the intervening steps. The stored integer guides reconstruct the final result without the optimizer.
 
-For E transplant from the final A only the outer points of 61, 95, 104, 105, 120, 121. Refit the sixth band against every translate, recover the original inner choices and restore the thirteen unused edge tips from R. The optional commands below use NumPy, SciPy and a C++ compiler for discovery. The second regenerates E and compares the guides before independently checking the result. The third regenerates the three exclusion trees from the next section.
+For E transplant from the final A only the outer points of 61, 95, 104, 105, 120, 121. Refit the sixth band against every translate, recover the original inner choices and restore the thirteen unused edge tips from R. The optional commands below use NumPy, SciPy and a C++ compiler for discovery. The second regenerates E and compares the guides before independently checking the result. The third regenerates the six exclusion trees for 158 and the [subsequent change at 156](long_choices.md).
 
     g++ -std=c++17 -O3 -fPIC -shared long_contact.cpp -o /tmp/long66.so
     OPENBLAS_NUM_THREADS=1 python3 -B long_66.py --refit /tmp/long66.so
@@ -100,4 +100,4 @@ Let m be the midpoint of 69 and 90, a be the position of tip 158 in A and u be a
 
 The right side is affine in u. It exceeds (169/1000)² at each of the three positive-weight rational controls. Consequently it exceeds that bound on the arc. The present tip is strictly on the other side of the plane through 69, 90 and 22.
 
-The next construction test is to change the shared tip 158 together with both neighboring fans, then refit 105, 69, 90 and 56 against the added center. The next obstruction test is whether this positive arc survives simultaneous completion along that entire chain. The open whole-plane problem also requires new inner geometry or an obstruction uniform over changing inner geometries.
+[Follow-up work](long_choices.md) proves a second necessary displacement at 156 and realizes both changes on partial strips for each branch. The whole-plane problem also requires new inner geometry or an obstruction uniform over changing inner geometries.

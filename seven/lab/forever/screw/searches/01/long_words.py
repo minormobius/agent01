@@ -7,7 +7,10 @@ from long_free import strict
 
 
 def blocks(record):
-    pos, faces, move, h = configuration(record)
+    return boxes_for(*configuration(record))
+
+
+def boxes_for(pos, faces, move, h):
 
     def boxes(d):
         p = {v: move(pos[v[0]], v[1] + d) for f in faces for v in f}

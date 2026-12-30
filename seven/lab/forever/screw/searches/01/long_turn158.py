@@ -33,10 +33,20 @@ def pierce(point, v, data):
     i = fans[v].index(tip[v])
     assert cert[0][i][0][0] == [24, 0]
     assert cert[0][i][0][2] == allowed[v] and len(cert[0][i][0]) == 3
+    return against(
+        point, v, cert, tests, 194, 35, obstacle, {tip[v]: outside(*allowed[v])}
+    )
+
+
+def against(point, v, cert, tests, edge, apex, arc, exempt):
+    """Check the four faces of a one-private-tip fan against one moving triangle."""
     o = point((v, 0))
+    a, b = rows[edge]
+    assert (a, (edge, 0), b) in faces
+    assert any(set(f) == {a, b, (apex, 0)} for f in base_faces)
     wall = [
-        (point((105, 0)), add(o, u), point((69, 0)))
-        for u, w in control(point, 194, (35, 0), *obstacle, 8, o)
+        (point(a), add(o, u), point(b))
+        for u, w in control(point, edge, (apex, 0), *arc, 8, o)
     ]
     stream = iter(tests)
 
@@ -48,7 +58,7 @@ def pierce(point, v, data):
         labels = (A.top, (l, 0), (x, 0), (r, 0), other)
         f = {(v, 0), labels[h], labels[h + 1]}
         assert any(f == set(t) for t in faces)
-        assert f.isdisjoint({(105, 0), (194, 0), (69, 0)})
+        assert f.isdisjoint({a, (edge, 0), b})
         link = [[A.a], [u for u, w in A.U], A.X, B.X, [B.a]]
         M, N = link[h : h + 2]
 
@@ -63,9 +73,9 @@ def pierce(point, v, data):
 
         assert ok([hull(M)], [hull(N)]) or ok(M, N)
 
-    ans = verify(v, point, cert, {tip[v]: outside(*allowed[v])}, remote=check)
+    ans = verify(v, point, cert, exempt, remote=check)
     assert next(stream, None) is None
-    print("against 194", v, ans)
+    print("against", edge, v, ans)
     return ans
 
 

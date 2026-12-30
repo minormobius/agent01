@@ -2,7 +2,7 @@
 
 from long_joined import load
 from long_search import ids
-from long_rim import geometry
+from long_rim import geometry, classify, check_gap, shifted
 
 
 def refit(lib):
@@ -49,7 +49,31 @@ if __name__ == "__main__":
     assert saved["wings"] == {
         t: p for t, p in parent["wings"].items() if int(t) not in ids(saved["extra"])
     }
-    geometry(saved, 10**8)
+    points, block, move = geometry(saved, 10**8)
+    cells = load("rim66_cells")
+    assert len(cells) == 23
+    assert classify(saved, points, block, move, 10**11, cells) == {
+        "sign": 14,
+        "chord": 1,
+        "piercing": 386,
+        "split": 184,
+        "distance": 406,
+    }
+    # Negative control. The old 121 proof should break on the new geometry
+    # after removing the private tips of 121.
+    from long_search import fans
+
+    private = set(fans[121][2:])
+    old = load("rim65_cells")["121"]
+    subset = {
+        shifted(f, -f[0][1]) for f in block if all(t not in private for t, _ in f)
+    }
+    try:
+        check_gap(121, old, lambda t, j: move(points[t], j), subset)
+    except AssertionError:
+        print("old exclusion at 121 rejected as expected")
+    else:
+        raise AssertionError("old 121 proof contradicts new witness")
     if args.refit:
         new = refit(args.refit)
         print("same guides and signs", new == saved)

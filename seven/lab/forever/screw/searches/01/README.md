@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Exactly 768 choices among the 24 old gaps at every index](long_choices.md)** · [Replay](long_choices.py) · [Proof data](long_choices.json) · [Second forced change](long_turn156.py)
+
+With the five inner rings fixed and the sixth band released, up to nine old gaps can close at once. The choices at different steps are independent and can retain 27 of the original fans. Keeping all points of the newer 66-center strip blocks its other 23 fans. Both branches of the required changes at 158 and 156 now have partial constructions.
+
 **[The exact 43-center run, 71 at one step and 66 at every step](long_phase.md)** · [Period-three witness](long_phase.json) · [One-step witness](long_rim66.json) · [Counts](long_phase.py) · [Mixing rules](long_words.py) · [Necessary change at 158](long_turn158.py)
 
 All consecutive runs are classified on the fixed rim65 inner strip when a single occurrence suffices. The three-step placement completes 71, 54 and 50 centers with all 89 rim edges covered. The five tested configurations admit arbitrary concatenations of ABC and CBC. A separate one-step placement adds 121 to all 65 older centers. Reaching the single-step upper bound of 73 would force tip 158 to move more than 0.169 from A.
