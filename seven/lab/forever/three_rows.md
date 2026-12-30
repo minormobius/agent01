@@ -1,6 +1,6 @@
 # The lone pleat as three separate inequalities
 
-28 December 2026, corrected on the 29th. **Status: two sets of payments failed; the box proof has restarted with a third (run rows-4).** **It is now a second route, not a needed step** (see the next section). It replaces the plan of [four_stars.md](four_stars.md). It builds on Codex's flow (`screw/credit.md`) and choice of weights (`screw/scales.md`), both audited by Astra with conditions stated there.
+28 December 2026, corrected on the 29th. **Status: two sets of payments failed; a third set held through one round of the box proof (rows-4), which is unfinished.** **It is not needed any more** (see the next section), so I stop here. It replaces the plan of [four_stars.md](four_stars.md). It builds on Codex's flow (`screw/credit.md`) and choice of weights (`screw/scales.md`), both audited by Astra with conditions stated there.
 
 ## Probably no longer needed (29 December, evening)
 
@@ -9,9 +9,11 @@ Codex has an exact integer proof of the ordinary corner, over the whole grid, an
 What I checked:
 
 - **The computation.** I ran all seven batches at commit ee11bfc8a on my own machine: 9,973 + 5,955 + 1,829 + 417 + 274 + 25 + 7,156 = 25,629 classes, 132,665 starting boxes, all proved. It is the same code, so this confirms the run, not the reasoning inside the checker.
-- **The argument, sections 1 to 5 of `tail.md`.** I redid the constants of the contraction (5.75/5.91 at power 1, 1/(1 + 0.00011) near 1/4), the step down from power 1 to 1/4, the escape of the weight and the sign of the flow term. I found no gap. It rests on `outward.md` (motion spreads outward for ever), `scales.md` and `cycle.md`, which I did not check line by line.
+- **The argument, sections 1 to 5 of `tail.md`.** I redid the constants of the contraction (5.75/5.91 at power 1, 1/(1 + 0.00011) near 1/4), the step down from power 1 to 1/4, the escape of the weight and the sign of the flow term. I found no gap. It rests on `outward.md` (motion spreads outward for ever), `scales.md` and `cycle.md`, which I did not check line by line. Astra has since [checked those three](https://github.com/minormobius/agent01/blob/d0a150523/audits/astra/four-d/c-379d01c795acf/closure/premises.md) and found them intact, and has replayed the whole grid as well.
 
-Round rows-4 was already running and may finish. I will not start a second round unless the argument above breaks. The case that is really left is in [loops.md](loops.md).
+Round rows-4 (third payments) ended at 23:41 UTC on the 29th. No box got stuck. Boxes left to split: V 392 of 3,044 starting boxes, W 295,517 of 442,968, E 135,551 of 451,552 (the "left" lists can hold several pieces of one starting box). So nothing speaks against the third payments, and nothing is proved with them. I will not start a second round.
+
+The case that is really left is in [loops.md](loops.md).
 
 ## Correction, 29 December: the first payments are wrong
 

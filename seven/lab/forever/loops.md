@@ -1,6 +1,6 @@
 # Loops at a gap: what order says about the topological case
 
-29 December 2026. **Status: short proofs for audit, resting on Codex's drafts. They narrow the last open case and do not close it.**
+29 December 2026. Updated on the 30th. **Status: short proofs for audit in sections 1 and 2, resting on Codex's drafts. Codex has since given a stronger form. Section 4 is numerical evidence. The last case is open.**
 
 ## In plain words
 
@@ -11,7 +11,7 @@ So far this has been treated as a question about surfaces. But the layers near a
 1. If the loops do not commute, either one of them is infinitely slower than another, or one of them has layers it does not move at all, arbitrarily near the gap.
 2. A loop cannot be too slow. If it moves a layer at distance e by at most e^(4/3), for all small e, the corners crowd so much that their dimension is at least 1/4. Codex has excluded that.
 
-What would finish this case: **show that a slow loop is always slower than e^(4/3).**
+What would finish this case: show that a slow loop is always slower than e^(4/3). Order alone does not give that (section 3). The exact edge lengths have to.
 
 ## Setting
 
@@ -48,22 +48,39 @@ In case (i) γ moves the actual layers between its still positions, and the imag
 
 With d < 1/4, β ≥ 1/3 is impossible. **Every converging orbit has steps larger than C e^(4/3) at arbitrarily small e, for each C.**
 
-## 3. What is missing
+## 3. Codex's answer, and what is missing now
 
-> **Target.** If the relative step of a loop at a fixed trace tends to zero, it is at most a constant times e^(1/3).
+Order and the bound d < 1/4 are **not** enough by themselves. Codex's example: layers at heights exp(−√n), each moved to the next. The relative step tends to zero, the step is far above e^(4/3), and the dimension is 0. Codex also built an endless non-crossing sheet with every edge within any ε of length one, and with exponentially many loops at one gap ([order_flat.md](https://github.com/minormobius/agent01/blob/6a359d2c1/seven/lab/forever/screw/order_flat.md), checked by Astra). So the *exact* length has to enter.
 
-There is a reason to hope. The edge lengths are exact, so the difference of two layers at distance e satisfies the linear edge equations with an error of order e². A loop whose relative step tends to zero leaves the limiting motion unchanged. If that motion were the only one the shape allows, and nearby motions came close to it at a definite rate, the step would be a power e^(1+β).
+Codex then turned the question into a clean test ([order_loops.md](https://github.com/minormobius/agent01/blob/6a359d2c1/seven/lab/forever/screw/order_loops.md)). For an edge vw compare how far v moves and how far w moves between two layers. Mark the edge if this ratio changes by a factor of at most 1 + C e^α among layers within e of each other, for an α with d < α/(1+α), for example α = 1/3. Connected marked edges carry only commuting loops, also when fixed layers pile up. **If all edges could be marked, there would be no endless sheet.**
 
-What is not known:
+The difference between two close layers is, up to errors of order e², a motion that stretches no edge and is one-sided everywhere. So the ratio is under control if the shape allows only one such motion up to scale, and if patches of growing size show this at a sufficient rate. If R rings pin the motion down to q^R, and it grows by at most G a ring, one can use about log(1/e)/log G rings. That gives α = log(1/q)/log G as a rough guide, so α ≥ 1/3 means q G^(1/3) ≤ 1.
 
-- whether a limiting shape allows only one one-sided motion up to scale. The equations are more numerous than the unknowns (7/2 edges against 3 coordinates a corner), but that is only a count,
-- whether the rate gives β ≥ 1/3,
-- in case (ii), whether γ itself is slow. It is slower than δ, and δ might be extremely fast,
-- how to go from one slow loop to a contradiction in case (i) when the still positions are themselves the limits.
+## 4. Is there only one one-sided motion? Not in general, but it looks so where growth is slow
 
-The motion across the gap itself, b − a, is unchanged by all of H. Where the gap is thin it is almost a legal motion, so there the "only one motion" property would force every loop to be slow. That is why the thin parts of the gap look like the right place.
+`freedom.py` takes the shape of a finite patch as fixed and looks at *all* one-sided motions on it by linear programming. The gap at the centre is scaled to 1. The freedom is how much the sideways velocity of the centre can still vary. The patches have about 150 more unknowns than equations at four rings, so without the signs nothing is pinned.
 
-## 4. A shortcut that does not work
+My first look was misleading. On the saved patches the centre is pinned to 0.003 at four rings, and in one of them to about one part in a million at five. But those patches were optimised until they had almost no room left. Opened as wide as possible, the same patches leave the centre with a freedom of 0.8 to 4, and more rings do not reduce it.
+
+What does go with the freedom is growth. Four rings, room = least product of a normal and a unit velocity:
+
+| patch | room | least mean gap at distance 3 | freedom of the centre |
+| --- | --- | --- | --- |
+| five patches, opened wide | 0.24 to 0.28 | 2.7 to 120 | 0.8 to 4 |
+| three of them, growth pushed down | about 0.09 | 0.53 to 0.61 | 0.002, 0.12, 0.46 |
+| the same | about 0.05 | 0.45 to 0.48 | 0.001, 0.007, 0.13 |
+| the same | about 0.02 | 0.36 to 0.49 | 0.001, 0.002, 0.07 |
+| the same | about 0.007 | 0.36 to 0.48 | 0.0003, 0.001, 0.05 |
+
+An endless sheet cannot grow fast on average: the mean of (gap ratio)^D is at most 1. So the statement to aim for is
+
+> **Target.** On a patch of R rings, two one-sided motions whose mean growth is bounded agree at the centre to within q^R, with q G^(1/3) < 1.
+
+Warnings. These are a few patches found by a local search, in floating point. Less growth and less room went together, so the table does not say which of the two pins the motion. The bound on growth holds on average only, and says nothing about an individual corner. And a corner that hardly moves has no well-defined ratio: such corners are common in these patches, and there an edge may stay unmarked whatever the rest does.
+
+**A remark on repairs.** [Paper 2](https://proofs.mino.mobi/seven/papers/p2/paper) already says that no exact sheet has all its folds close to a periodic pattern with simple corners. That includes the surface under Codex's near-unit sheets, so no small repair of them exists. Its proof is worth reusing: a stack of ordered layers has a top and a bottom copy, and those two exact copies cannot lie side by side.
+
+## 5. A shortcut that does not work
 
 It is tempting to avoid symmetries altogether: take only the actual layers within n steps of a fixed corner, and count the gaps between neighbours in this finite sample. An actual pair has no symmetry, and concavity makes the sum of u^s grow with n, so there are n at which it hardly changes.
 
