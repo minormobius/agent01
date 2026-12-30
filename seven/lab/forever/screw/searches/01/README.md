@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 89 individual fan decisions after stripping the sixth band](long_free.md)** · [Replay](long_free.py) · [Additional placements](long_free_fits.json) · [Exclusions](long_free_cells.json)
+
+On the inner strip of the 64-fan record, 76 centers can close individually. Thirteen require moving the inner strip even with every new tip free.
+
 **[Sharp maximum of 28 out of 34 one-private-tip fans](long_28.md)** · [Replay](long_28.py) · [Witness](long_28.json)
 
 After removing the entire sixth band of the 64-fan placement, six centers are still impossible on its five-ring strip. The other 28 in this family fit simultaneously.
