@@ -1,0 +1,12 @@
+{
+  "why": "Eight full layers (nobody has one), from several starts and at three caps on the energy; and a first ensemble of seven-layer sheets to measure.",
+  "jobs": [
+    { "name": "deep8-a", "kind": "deep", "seed": 101, "layers": 8, "minutes": 170 },
+    { "name": "deep8-b", "kind": "deep", "seed": 102, "layers": 8, "minutes": 170 },
+    { "name": "deep8-c", "kind": "deep", "seed": 103, "layers": 8, "minutes": 170, "set": { "ECAP": 1.4 } },
+    { "name": "deep8-d", "kind": "deep", "seed": 104, "layers": 8, "minutes": 170, "set": { "ECAP": 2.6 } },
+    { "name": "deep8-e", "kind": "deep", "seed": 105, "layers": 8, "minutes": 170, "set": { "GROW": 8, "FILL": 5 } },
+    { "name": "ens7-a", "kind": "ensemble", "seed": 1000, "layers": 7, "minutes": 60 },
+    { "name": "ens7-b", "kind": "ensemble", "seed": 2000, "layers": 7, "minutes": 60 }
+  ]
+}

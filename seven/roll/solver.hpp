@@ -140,11 +140,12 @@ struct Solver {
   }
   // the pairs closer than r that involve a moved corner, added to out: moved parts go into the grid, everything looks them up
   void contactsMoved(double r, vector<Contact>& out, const vector<V3>& x, const vector<char>& mv) const {
-    int ne = (int)D.E.size(), nt = (int)D.T.size(); V3 lo = x[0], hi = x[0]; for (auto& p : x) { lo = {std::min(lo.x, p.x), std::min(lo.y, p.y), std::min(lo.z, p.z)}; hi = {std::max(hi.x, p.x), std::max(hi.y, p.y), std::max(hi.z, p.z)}; }
+    int ne = (int)D.E.size(), nt = (int)D.T.size(); V3 lo{1e9, 1e9, 1e9}, hi{-1e9, -1e9, -1e9}; auto cover = [&](const int* v, int m) { for (int j = 0; j < m; j++) { V3 p = x[v[j]]; lo = {std::min(lo.x, p.x), std::min(lo.y, p.y), std::min(lo.z, p.z)}; hi = {std::max(hi.x, p.x), std::max(hi.y, p.y), std::max(hi.z, p.z)}; } };
+    vector<int> me, mt; vector<char> fe(ne, 0); for (int e = 0; e < ne; e++) if (onE[e] && (mv[D.E[e][0]] | mv[D.E[e][1]])) { me.push_back(e); fe[e] = 1; cover(D.E[e].data(), 2); } for (int t = 0; t < nt; t++) if (onT[t] && (mv[D.T[t][0]] | mv[D.T[t][1]] | mv[D.T[t][2]])) { mt.push_back(t); cover(D.T[t].data(), 3); } if (me.empty() && mt.empty()) return;
     double cell = std::max(0.42, r); lo = lo - V3{r, r, r}; hi = hi + V3{r, r, r}; double ic = 1 / cell; int nx = (int)((hi.x - lo.x) * ic) + 1, ny = (int)((hi.y - lo.y) * ic) + 1, nz = (int)((hi.z - lo.z) * ic) + 1; long nc = (long)nx * ny * nz;
     struct Bx { V3 a, b; int x0, x1, y0, y1, z0, z1; };
     auto box = [&](const int* v, int m, double q) { V3 l = x[v[0]], h = l; for (int j = 1; j < m; j++) { V3 p = x[v[j]]; l = {std::min(l.x, p.x), std::min(l.y, p.y), std::min(l.z, p.z)}; h = {std::max(h.x, p.x), std::max(h.y, p.y), std::max(h.z, p.z)}; } Bx b; b.a = l - V3{q, q, q}; b.b = h + V3{q, q, q}; auto cl = [](int i, int n) { return std::max(0, std::min(n - 1, i)); }; b.x0 = cl((int)((b.a.x - lo.x) * ic), nx); b.x1 = cl((int)((b.b.x - lo.x) * ic), nx); b.y0 = cl((int)((b.a.y - lo.y) * ic), ny); b.y1 = cl((int)((b.b.y - lo.y) * ic), ny); b.z0 = cl((int)((b.a.z - lo.z) * ic), nz); b.z1 = cl((int)((b.b.z - lo.z) * ic), nz); return b; };
-    vector<int> me, mt; vector<char> fe(ne, 0); for (int e = 0; e < ne; e++) if (onE[e] && (mv[D.E[e][0]] | mv[D.E[e][1]])) { me.push_back(e); fe[e] = 1; } for (int t = 0; t < nt; t++) if (onT[t] && (mv[D.T[t][0]] | mv[D.T[t][1]] | mv[D.T[t][2]])) mt.push_back(t);
+    auto away = [&](const Bx& b) { return b.b.x < lo.x || b.a.x > hi.x || b.b.y < lo.y || b.a.y > hi.y || b.b.z < lo.z || b.a.z > hi.z; };
     auto fill = [&](const vector<int>& id, bool tri, double q, vector<int>& st, vector<int>& it, vector<Bx>& B) { B.resize(id.size()); st.assign(nc + 1, 0); auto each = [&](const Bx& b, auto f) { for (int i = b.x0; i <= b.x1; i++) for (int j = b.y0; j <= b.y1; j++) for (int l = b.z0; l <= b.z1; l++) f(((long)i * ny + j) * nz + l); };
       for (size_t i = 0; i < id.size(); i++) { B[i] = tri ? box(D.T[id[i]].data(), 3, q) : box(D.E[id[i]].data(), 2, q); each(B[i], [&](long q) { st[q + 1]++; }); } for (long q = 0; q < nc; q++) st[q + 1] += st[q]; it.resize(st[nc]); vector<int> pos(st.begin(), st.end() - 1); for (size_t i = 0; i < id.size(); i++) each(B[i], [&](long q) { it[pos[q]++] = (int)i; }); };
     vector<int> es, ei, ts, ti; vector<Bx> eb, tb; fill(me, false, r / 2, es, ei, eb); fill(mt, true, r, ts, ti, tb);
@@ -155,7 +156,7 @@ struct Solver {
       auto& O = loc[omp_get_thread_num()];
 #pragma omp for schedule(dynamic, 256) nowait
       for (int g = 0; g < ne; g++) { if (!onE[g]) continue;
-        Bx b = box(D.E[g].data(), 2, r / 2); int q0 = D.E[g][0], q1 = D.E[g][1];
+        Bx b = box(D.E[g].data(), 2, r / 2); if (away(b)) continue; int q0 = D.E[g][0], q1 = D.E[g][1];
         for (int i = b.x0; i <= b.x1; i++) for (int j = b.y0; j <= b.y1; j++) for (int l = b.z0; l <= b.z1; l++) { long q = ((long)i * ny + j) * nz + l;
           for (int z = es[q]; z < es[q + 1]; z++) { int o = ei[z], e = me[o]; if (fe[g] && e <= g) continue; const Bx& B = eb[o]; if (B.a.x > b.b.x || B.b.x < b.a.x || B.a.y > b.b.y || B.b.y < b.a.y || B.a.z > b.b.z || B.b.z < b.a.z) continue;
             if (std::max(B.x0, b.x0) != i || std::max(B.y0, b.y0) != j || std::max(B.z0, b.z0) != l) continue; int p0 = D.E[e][0], p1 = D.E[e][1]; if (p0 == q0 || p0 == q1 || p1 == q0 || p1 == q1) continue;
@@ -164,10 +165,10 @@ struct Solver {
       }
       auto vt = [&](int v, int t) { auto& T = D.T[t]; if (T[0] == v || T[1] == v || T[2] == v) return; double w[3], d = closestVT(x[v], x[T[0]], x[T[1]], x[T[2]], w); if (d >= r) return; V3 n = (1 / d) * (x[v] - (w[0] * x[T[0]] + w[1] * x[T[1]] + w[2] * x[T[2]])); O.push_back({{v, T[0], T[1], T[2]}, {1, (float)-w[0], (float)-w[1], (float)-w[2]}, {(float)n.x, (float)n.y, (float)n.z}, 0, d, false}); };
 #pragma omp for schedule(dynamic, 256) nowait
-      for (int v = 0; v < V; v++) { if (!on[v]) continue; V3 p = x[v]; long q = ((long)((p.x - lo.x) * ic) * ny + (long)((p.y - lo.y) * ic)) * nz + (long)((p.z - lo.z) * ic); for (int z = ts[q]; z < ts[q + 1]; z++) { const Bx& B = tb[ti[z]]; if (p.x < B.a.x || p.x > B.b.x || p.y < B.a.y || p.y > B.b.y || p.z < B.a.z || p.z > B.b.z) continue; vt(v, mt[ti[z]]); } }
+      for (int v = 0; v < V; v++) { if (!on[v]) continue; V3 p = x[v]; if (p.x < lo.x || p.x > hi.x || p.y < lo.y || p.y > hi.y || p.z < lo.z || p.z > hi.z) continue; long q = ((long)((p.x - lo.x) * ic) * ny + (long)((p.y - lo.y) * ic)) * nz + (long)((p.z - lo.z) * ic); for (int z = ts[q]; z < ts[q + 1]; z++) { const Bx& B = tb[ti[z]]; if (p.x < B.a.x || p.x > B.b.x || p.y < B.a.y || p.y > B.b.y || p.z < B.a.z || p.z > B.b.z) continue; vt(v, mt[ti[z]]); } }
       // moved corners against triangles that did not move
 #pragma omp for schedule(dynamic, 64)
-      for (int t = 0; t < nt; t++) { if (!onT[t] || mv[D.T[t][0]] | mv[D.T[t][1]] | mv[D.T[t][2]]) continue; Bx b = box(D.T[t].data(), 3, r); for (int i = b.x0; i <= b.x1; i++) for (int j = b.y0; j <= b.y1; j++) for (int l = b.z0; l <= b.z1; l++) { long q = ((long)i * ny + j) * nz + l; for (int z = vs_[q]; z < vs_[q + 1]; z++) { int v = vi_[z]; V3 p = x[v]; if (p.x < b.a.x || p.x > b.b.x || p.y < b.a.y || p.y > b.b.y || p.z < b.a.z || p.z > b.b.z) continue; vt(v, t); } } }
+      for (int t = 0; t < nt; t++) { if (!onT[t] || mv[D.T[t][0]] | mv[D.T[t][1]] | mv[D.T[t][2]]) continue; Bx b = box(D.T[t].data(), 3, r); if (away(b)) continue; for (int i = b.x0; i <= b.x1; i++) for (int j = b.y0; j <= b.y1; j++) for (int l = b.z0; l <= b.z1; l++) { long q = ((long)i * ny + j) * nz + l; for (int z = vs_[q]; z < vs_[q + 1]; z++) { int v = vi_[z]; V3 p = x[v]; if (p.x < b.a.x || p.x > b.b.x || p.y < b.a.y || p.y > b.b.y || p.z < b.a.z || p.z > b.b.z) continue; vt(v, t); } } }
     }
     for (auto& l : loc) out.insert(out.end(), l.begin(), l.end());
   }

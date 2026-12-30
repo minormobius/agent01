@@ -1,0 +1,70 @@
+name: seven roll
+
+# Rolls many sheets of the seven-around problem with seven/roll/ (C++, compiled on the runner) and keeps them as
+# artifacts. The queue is .github/compute/seven-roll.json: a list of jobs, each { name, kind: "deep" | "ensemble", seed,
+# layers, minutes, set? }. Fired by a push to the branch below that changes that file. Deploys nothing, writes nothing
+# back to the repository, uses no secrets, makes no model calls: it spends runner minutes only.
+
+on:
+  push:
+    branches:
+      - 'claude/cool-keller-k5vx7i'
+    paths:
+      - '.github/compute/seven-roll.json'
+
+concurrency:
+  group: seven-roll
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          node -e '
+            const q = JSON.parse(require("fs").readFileSync(".github/compute/seven-roll.json", "utf8"));
+            const whole = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+            for (const j of q.jobs) {
+              if (!/^[a-z0-9-]{1,40}$/.test(j.name) || !["deep", "ensemble"].includes(j.kind)) throw new Error("bad job " + JSON.stringify(j));
+              if (!whole(j.seed, 1, 1e9) || !whole(j.layers, 3, 12) || !whole(j.minutes, 1, 300)) throw new Error("bad numbers in " + j.name);
+              for (const [k, v] of Object.entries(j.set ?? {})) if (!/^[A-Z]{2,12}$/.test(k) || !/^[0-9.e-]{1,12}$/.test(String(v))) throw new Error("bad setting in " + j.name);
+            }
+            console.log("matrix=" + JSON.stringify(q.jobs));' >> "$GITHUB_OUTPUT"
+
+  roll:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 8   # the account has 20 runners for every workflow; leave most of them for deploys
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        working-directory: seven/roll
+        run: |
+          for f in roll measure; do g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 -o $f $f.cpp & done; wait
+          nproc; lscpu | grep 'Model name'
+      - name: Roll
+        working-directory: seven/roll
+        env:
+          JOB: ${{ toJSON(matrix.job) }}
+        run: |
+          eval "$(node -e 'const j = JSON.parse(process.env.JOB); for (const [k, v] of Object.entries(j.set ?? {})) console.log(`export ${k}=${v}`); console.log(`kind=${j.kind} seed=${j.seed} layers=${j.layers} minutes=${j.minutes}`)')"
+          if [ "$kind" = deep ]; then ./deep.sh $seed $layers $minutes out ./roll 2>&1 | tee out.log | grep --line-buffered -E 'LAYER|  it |it [0-9]+ grown|out of time|CROSS|total' | cut -c1-260 || true; mkdir -p out; mv out.log out/log.txt
+          else ./ensemble.sh $seed $layers $minutes out .; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.job.name }}
+          path: seven/roll/out
+          retention-days: 30
