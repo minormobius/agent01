@@ -252,8 +252,18 @@ the first layers of three rolled sheets, 12 s each; every one passes `check.py` 
 
 The corner that moves furthest goes 1.1 units at three layers and 2.3 at four. **At five layers it has
 not worked yet:** six starts of 45 to 50 s (rolled, resisting folds, and a movable four-layer sheet with a fifth layer grown on) end at a misfit of 1.5 to
-7.6 instead of 0. Growing the fifth layer with `roll` lets the inside shift, and that alone blocks it again (`movable.py` finds no motion of its
-first four layers any more), so the inside must be held. The lab's `side_5` and `side_5b` show that five layers can be done.
+7.6 instead of 0. Four longer runs, up to 420 s:
+
+| start | misfit at the end | why it ended |
+|---|---|---|
+| seed 9001, first 5 layers | 0.195 | out of time |
+| seed 9003, first 5 layers | 2.84 | no more progress after 63 s |
+| movable 4 layers (9001) + a fifth grown on | 1.02 | no more progress after 197 s; its first 4 layers still move |
+| the same, starting speeds e^2.5 per ring | 1.02 | no more progress after 31 s; its first 4 layers still move |
+
+Growing the fifth layer with `roll` lets the inside shift, and right after it the first four layers have no motion any more; bending gives it back. A misfit
+near 1 is what a rim corner costs when its two faces leave it no way out. Throwing the worst corner's surroundings about and settling again, 70 times
+over three sheets, never lowered the misfit, so that was dropped. The lab's `side_5` and `side_5b` show that five layers can be done.
 
 ## What that says about ten layers
 
@@ -268,5 +278,6 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Five layers with `outward.cpp`: are the runs stuck or slow? Then grow ring by ring on a sheet that already moves, with the inside held.
+1. Five layers with `outward.cpp`: many different fifth layers on the movable four-layer sheets, each bent for a minute or so. If that fails, grow with
+   the inside held.
 2. Growing magical-thompson's folded sheet without opening it.
