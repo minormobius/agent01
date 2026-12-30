@@ -141,7 +141,7 @@ This is a second kind of lock. In orders a and b, corners stick in twos. Here th
 | Lock | Triangles | Locked pairs, proved ([locked.py](locked.py)) | Builds that opened |
 | --- | ---: | ---: | --- |
 | second kind (above or below) | 9 | 7 | 0 of 292; 199 of 199 in another order of the same 9 |
-| first kind (one side of the surface) | 16 | 6 | not run at this size |
+| first kind (one side of the surface) | 16 | 6 | a few: 1 of 31 and 2 of 31 at two of the places tried, 0 at the others |
 
 `bash lock9.sh` repeats it in half a minute (fewer builds). These are the smallest found, not proved smallest.
 
@@ -149,7 +149,28 @@ The 9-triangle lock, in words: one sheet is folded shut, two neighbouring triang
 
 So "do not contain this pattern" can be written as one short rule per place, and given to the order search.
 
-Not settled: whether any order that mixes the two kinds has few enough locked pairs to open at 124 triangles. At most 8 shut pairs is impossible with up to 6 nested pairs; more is undecided. All locks here are first order.
+### No order is free of first-order locks, but some locks open
+
+Search loop: pick an order with none of the known locks, count its locked pairs, cut its lock down, forbid it everywhere it fits, repeat. It stopped with 13 patterns at 153 places (`patches/locks_124.json`) and **no order left**. `bash orders.sh` repeats that last step with three solvers, using only the plain stacking rules ([orders.py](orders.py)).
+
+So every order of the 124-triangle patch has at least 6 corner pairs that no first-order motion moves apart. The lock is proved with floating-point programmes for a smallest set of 22 places; the other places are the same patterns moved, turned or mirrored.
+
+**That does not close the patch.** Five of the 13 patterns opened in builds, by a small bend that first order cannot see. All five kinds were certified (`sheets/open_*.json`).
+
+| Pattern (triangles) | Builds that opened |
+| --- | --- |
+| 9 | 0 of 292 |
+| 10 | 0 of 372 |
+| 11 | 0 of 418 |
+| 17 | 0 of 164 |
+| 13, 14, 15 d, 26 | hardly tried |
+| 11 b | about 3 in 4 |
+| 15 a | 2 of 219 |
+| 15 b | 3 of 356 |
+| 15 c | 10 of 370 |
+| 16 | 3 in all, at two places |
+
+Builds that never opened are evidence, not a proof. If only the first eight are forbidden, exactly **252 orders** are left (126 up to turning everything over). With only the first four, 504. These are the orders to build from.
 
 A second-order YES is weak too: the same kind of test, run on the second 69-triangle order, said it opens, but 3 short builds did not get there.
 
@@ -158,6 +179,8 @@ A second-order YES is weak too: the same kind of test, run on the second 69-tria
 **Not working yet.** The whole 6-layer disk. The best motions found for it still break about 70 to 120 conditions, and a sheet built from one has 1,650 crossing pairs of triangles. The order there was picked for few nested places, not for few shut gaps.
 
 ## Corrections
+
+**11:20 on 30 December.** Up to 10:42 this note treated a first-order lock as if it kept a patch shut, and planned to call the 124-triangle patch out once every order had one. Every order has one, but five of the lock patterns open anyway. "Locked" here only ever means to first order.
 
 **10:31 on 30 December.** That version said 11 of the 16 orders had only a best motion and 3 were not settled. The right numbers then were 9 and 4. All 16 are now checked.
 
@@ -176,6 +199,6 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. Give the order search both small locks as forbidden patterns, at every place where the same triangles lie. Each new order that locks gives a new small lock (lockset.py, cut.py), and so on. If no order is left, the list of locks is a proof, to first order, that this patch cannot open with few locked pairs.
-2. Then look for orders that mix the two kinds, judged by lockset.py. If every order keeps a large lock, the FCC surface is out for 6 layers by this route, and the other three surfaces are next.
+1. Build the 124-triangle sheet from the 252 orders. Each contains 15 a, 15 b or 15 c, which open rarely, so start from their openings.
+2. Prove or break the four patterns that never opened (9, 10, 11, 17 triangles) at second order.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
