@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Both full rims are impossible for any approach to the square antiprism](antiprism_both.md)** · [Replay](antiprism_both.cpp)
+
+The rim tips converge separately at the eight labels by an order argument in a transverse disk. Both rims would require at least four exceptional labels split between them, while four such labels must all have the same parity. The argument allows superexponential convergence and all refits of the tips. Other limiting shapes remain open.
+
 **[A complete rim forces faster decay than every exponential](antiprism_irregular.md)** · [Interval checker](antiprism_irregular.cpp)
 
 For an arbitrary approach to the square antiprism, completing either rim forces the normalized old displacements to approach the backward edge direction with bounded gaps. This excludes every positive exponential rate, including oscillating directions and unequal rates across labels. The exceptional direction and other limiting shapes remain open.
