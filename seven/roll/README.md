@@ -35,6 +35,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `check.py` | the independent check |
 | `coils.py` | counts places where no second layer can follow closely |
 | `corners.py` | which corners could move outwards, and how sharply the sheet is folded round them |
+| `turns.py` | bends a sheet in turns: cuts out what holds most of the misfit, lets `roll` plant it again by the motion of the rest, keeps what is better |
 | `movable.py` | whether a whole sheet, or its first layers, can move outwards, by linear programme (its "no" can be wrong, see `certify.py`) |
 | `certify.py` | a certificate that a sheet can move outwards, which does not rest on the programme's verdict |
 | `data/outward_5*.bin` | two sheets of 5 layers that can, with their velocities (`.motion`) |
