@@ -125,9 +125,54 @@ took so far, and what is missing:
 - Solving for the last corner of a star has a square-root singularity when its neighbours are 120 degrees apart. Boxes there never resolve. The cure is
   other charts: fold a different corner and solve for this one. Six charts now cover everything.
 - Controls pass: 17 embedded strips are found in all six charts, and none of 195,840 boxes round them is called crossing.
-- **No complete run exists.** Estimated from random descents of the tree, rise 0.1 needs about 5 x 10^11 boxes (give or take half), days to weeks on
-  four cores. Most of that is one place, where both corners 5 and 6 are nearly singular (chart p2 q1).
-- `cap.cpp` also has a special slab for corner 2. At rise 0.1 it was never needed.
+- **Stopped.** Choosing the best-conditioned chart brought rise 0.1 to about 2 x 10^11 boxes, still days on four cores. A test with perfect slope bounds
+  (`IDEAL=1`) needs about as many, so sharper bounds cannot rescue it. The star law below explains the threshold better than this run would have.
 
-**Next.** Give the star of (2,0) a third chart, as the star of (1,0) already has, and tighten the slope bounds. Then run rise 0.1 in chunks. After that:
-the cap per star, and whether it adds up over a wide ring. The outward rule for a moved pleat is thread 13 on the board, which builds on `pair_0148`.
+## The star law (draft, for audit)
+
+**In the limit of small rise, no closed star with non-vertical faces is split 3 against 4. At most two of its seven faces have the minority sign.**
+
+Setting: strips of fixed width, rise h -> 0, converging after passing to a subsequence. Signs are signs of n_z in the limit (J -> n_z). The three central
+faces at a corner of type 0 fold flat on each other and alternate, so they count as one minority face.
+
+1. **Overlapping faces are parallel.** Let f and g be non-vertical limit faces whose plan views overlap in an open set. Three steps of the screw lift f by
+   3h and turn it by O(h^2), so over bounded height the copies of f are a stack with gaps 3h, up to O(h). If f and g had different slopes, their height
+   difference would vary at a fixed rate over the overlap, and some copy of f would meet g at an interior point of both. So the slopes agree.
+2. **A sign change is a flat fold.** Two faces of a star on a common edge lie on opposite sides of it in plan if their signs agree, and on the same side
+   if they differ. In the second case they overlap, so by 1 they are parallel, and as unit triangles on one edge they coincide.
+3. **Count.** Go round the seven faces. If two neighbours have opposite signs they coincide, and the edges before and after the pair coincide too. Remove
+   the pair. The faces on either side now share an edge in the limit, so step 2 applies again. After removing b pairs, m = 7 - 2b faces remain, all of one
+   sign. They go round the vertex in plan at least once, each covering less than 180 degrees, so m >= 3 and b <= 2. **Seven being odd is what stops
+   everything from cancelling.** An even star could fold up completely, half and half.
+
+If b = 2 the three faces left form a corner of a regular tetrahedron.
+
+**What it does not cover.** Vertical limit faces. Some certified strips have a face with |J|/|n| as small as 0.001, so this is a real gap. Nor does it
+give an explicit rise below which it holds.
+
+**Test.** [star_law.py](star_law.py) counts with exact signs. Every strip in this folder and in `balanced/`:
+
+- Rise 0.16 and up: 11 of the 12 strips have a star with three wholly reversed and three or four wholly up. The exception is the one-way `width3.json`.
+- Rise 0.141 and below: none of the 20 has. In 19 of them no star could have three even if every mixed face were counted as minority. The other is
+  `share/split_141.json`, made to break the law, where one star has one minority face and two mixed ones.
+
+[lns_split.cpp](lns_split.cpp) then looks for such a star on purpose, 14 seconds a run, two runs at each rise. At 0.2 and 0.16 all four runs find one (`share/split_160.json`,
+certified). At 0.141, 0.12, 0.1, 0.07, 0.05 and 0.03 none of twelve does, and none gets past **one** minority face.
+
+### What reversal can look like in a tight strip
+
+Suppose every star has at most one minority face, as in those runs. Follow an edge where the sign changes. At each vertex the two fold edges bound the single minority
+triangle. So at the next vertex the minority triangle is either the same one, or the one across the edge just walked. Only two patterns are possible:
+
+- **a tuck**: one triangle reversed on its own. Tucks alone reverse at most one face in seven;
+- **an accordion**: a straight strip of triangles folded flat on each other, like the central one. It cannot end inside the sheet.
+
+So a tight sheet that is half reversed (as a proper endless one must be far out) needs further accordions besides the central one, or has to do its
+reversing at radii where the screw step is no longer small (about 1/h^2) or with nearly vertical faces.
+
+No tight strip here has a second accordion. That would need a star with six reversed faces. Searches aimed at one got no further than one
+reversed face at rise 0.1, 0.05 and 0.03 (two runs each, three rings).
+
+**Next.** Can a tight strip hold a second accordion at all? Three rings may be too narrow. In the limit an accordion collapses to one triangle that the sheet winds round,
+so it is a second screw axis, and its copies must share the same gap 3h. Either build one at four or five rings, or show that the copies run out of room.
+Then close the vertical-face gap. The outward rule for a moved pleat is thread 13 on the board.
