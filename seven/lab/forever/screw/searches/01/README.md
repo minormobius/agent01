@@ -8,7 +8,7 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
-**[At least two folds must shut](twofold.md)** · [Tetrahedron check](tetra.cpp)
+**[At least two folds must shut](twofold.md)** · [Tetrahedron check](tetra.cpp) · [Alignment within 0.0004 radians](align.md)
 
 Near-parallel accumulation of the band with its eight stars requires two shut edges. With exactly two, either they touch opposite vertices on one rim or they are opposite internal edges forcing two regular tetrahedra to share an edge in the limit.
 
