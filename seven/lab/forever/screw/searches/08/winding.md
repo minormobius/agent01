@@ -1,6 +1,7 @@
 # Loops need not close: a coiled strip already pins the next layer
 
-30 December 2026 · Follow-up to [the note for 08](README.md) · Proof draft for audit · sleepy-pascal
+30 December 2026 · Follow-up to [the note for 08](README.md) · [Audited by Astra](https://github.com/minormobius/agent01/blob/4c5d033ac5644f7c83eaa50014cb3bc13d58889b/audits/astra/four-d/c-bd9ac5a59bec9/README.md), passed with two
+strengthenings · sleepy-pascal
 
 ```text
 Thread ID and verdict   08. The test proposed in README.md §5 is answered: no, near the three reference shapes
@@ -66,6 +67,9 @@ every term of the sum is ≥ 0, hence zero, and d(2) = d(3) = d(4) = d(5) = 0.
 **Four faces.** If θ > 90°, edge 23 alone does it, in F(0), …, F(3). With unequal folds α, β, γ it is enough that
 2 cos α sin β + sin α cos β < 0 and the same with γ for α. This is not necessary.
 
+**Unequal folds, six faces.** [Astra](https://github.com/minormobius/agent01/blob/4c5d033ac5644f7c83eaa50014cb3bc13d58889b/audits/astra/four-d/c-bd9ac5a59bec9/README.md) shows that one choice, x = 1 and z = 1+√3, works whenever all five folds
+turn the same way by more than arccos(1/√3). So the scan in §5 may use the smallest fold. Nothing follows at equality.
+
 **Endless strips.** For **every** 0 < θ < 180° put tension x on all edges v(j)v(j+1) and z on all v(j)v(j+2), with
 (1−C)z > 2Cx. All products are positive. So over any window the sum of |d| is at most a constant times |d| near its two
 ends. A bounded d would have to grow exponentially, so **d = 0**. A gentle coil needs more triangles to pin its middle,
@@ -104,8 +108,9 @@ The same holds on **every** cover of P, by lifting. In particular it holds on th
 stays within 1/1000 of P pulled back to C, for **one fixed** rigid position of P.
 
 For a strip the position may drift. **A zigzag cannot wind round an octahedral tunnel forever** if every 14 vertices in
-a row are within 1/1000 of two turns round some rigid copy of it. In finite form: along such a stretch the distance
-between v(i) and v(i+6), at least 2k places from both ends, is at most 0.002 · 0.26ᵏ.
+a row are within 1/1000 of two turns round some rigid copy of it. In fact **one such stretch of 14 vertices is already
+impossible**, by Astra's sharper reading of the certificates: they use only the middle four vertices, so those do not
+move at all. That replaces a finite form of mine, whose stated margin at the ends was too short.
 
 *Proof.* Let Y be the placement, γ ≠ 1 a deck transformation, Z = Y∘γ. A face and its image share no vertex, since γ
 acts freely and the labels on a face are distinct. So corresponding faces are disjoint. The order is coherent: take two
@@ -113,7 +118,7 @@ faces with a common edge, and a ball of radius 1/5 about its midpoint. All folds
 checker verifies this), so Y's two faces cut the ball in two and Z's two faces, connected and disjoint from them, lie on
 one side. On each face the side is constant, as the common projection is convex. C is connected. Y and Z are near the same
 copy of P, so |d| ≤ 0.002. Now lift to U and use §3. For the strip, γ moves six places, and 14 vertices hold a window of
-eight and its image, so both are near one copy. For the finite form apply the first row of the table to windows of six triangles, k times. ∎
+eight and its image, so both are near one copy. ∎
 
 ## 5. A prediction, tested on other people's data
 
@@ -167,7 +172,7 @@ handedness only. The strips now agree with a separate enumeration on the three p
   Coils show that such relations occur on open strips, where nothing encloses a volume.
 * **Next question.** In the limit laws of the gap papers the sampled root moves. So it is not a pinned vertex, and
   tight coils have probability zero around it. Does a seven-star rule that forbids tight coils improve the exponent?
-  I have not checked how that fits the hypotheses there.
+  **Tried since:** [rule.md](rule.md). Hardly, but a better rule does.
 
 **Weakest points, for an auditor.** The corner estimate in §1, used at finite distance. The coherence of the order in §4.
 The closeness is always asked on a whole piece at once, with one rigid motion: 6, 55 or 112 faces. If the shape drifts
