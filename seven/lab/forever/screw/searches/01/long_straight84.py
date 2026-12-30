@@ -53,6 +53,7 @@ def recipe(state):
 
 def refit(state, common):
     guides, missing = recipe(state)
+    assert {3586, 3601, 5803, 5804, 5826} <= set(children) - missing
     return verify(guides, missing, state, common)
 
 
@@ -65,7 +66,6 @@ def verify(guides, missing, state, common):
     assert set(count) == {t for t, x in enumerate(p) if x}
     assert sum(count[t] == 7 for t in range(55, 144)) == 43
     want = set(children) - missing
-    assert {3586, 3601, 5803, 5804, 5826} <= want
     for h, goal in enumerate(
         [{322, 323, 199, 324, 325}, set(target), set(segment), want], 6
     ):

@@ -1,6 +1,8 @@
-"""Every triple on one eighth band. Periods four and five."""
+"""Every choice of four on one eighth band. Periods four and five."""
 
+from collections import Counter
 from itertools import combinations
+from math import comb
 
 from long_straight84 import recipe, verify
 from long_straight86 import new_state, record
@@ -17,6 +19,12 @@ gaps = {
     "F": {5798, 5799, 5821},
     "G": {3583, 5821, 3597},
     "H": {3582, 5799, 3590, 5821},
+    "I": {3590, 3583},
+    "J": {5821, 3583},
+    "K": {5798, 3582},
+    "L": {3590, 5798, 5799},
+    "M": {5811, 3590, 3582, 5799},
+    "N": {5825, 5826, 3597, 5808, 5822},
     "five": {3589, 5809},
     "four": {3589, 5809, 5808, 3598},
 }
@@ -43,30 +51,32 @@ def states():
         cases[k] = (q, fs)
     assert not gaps["A"] & gaps["five"]
     assert len(set(children) - (gaps["A"] | gaps["five"])) == 84
-    for n, total, low in [(2, 3916, 86), (3, 113564, 85)]:
-        scores = [
-            max(
-                len(children) - len(missing)
-                for missing in gaps.values()
-                if not missing.intersection(request)
-            )
-            for request in combinations(children, n)
-        ]
-        assert len(scores) == total and min(scores) == low
-        print(
-            "requested",
-            n,
-            "best from table",
-            {x: scores.count(x) for x in sorted(set(scores))},
-        )
-    support = sorted(set.union(*gaps.values()))
-    # Any missed four-set must be contained here since every triple fits.
-    missed = [
-        t for t in combinations(support, 4) if all(set(t) & g for g in gaps.values())
-    ]
-    print("four-star requests outside this table", len(missed))
-    assert len(missed) == 26
+    coverage()
     return p, groups, cases
+
+
+def coverage():
+    # Only intersections with the union of gap sets matter. Count all choices
+    # of centers outside that union at once.
+    support = sorted(set.union(*gaps.values()))
+    assert set(support) <= set(children)
+    outside = len(children) - len(support)
+    for n, low in [(2, 87), (3, 86), (4, 84)]:
+        hist = Counter()
+        for k in range(n + 1):
+            for selected in combinations(support, k):
+                best = max(
+                    len(children) - len(g)
+                    for g in gaps.values()
+                    if not g.intersection(selected)
+                )
+                hist[best] += comb(outside, n - k)
+        assert sum(hist.values()) == comb(89, n) and min(hist) == low
+        print("requested", n, "best from table", dict(hist))
+    missed = [
+        t for t in combinations(support, 5) if all(set(t) & g for g in gaps.values())
+    ]
+    print("five-star requests outside this table", len(missed))
 
 
 def repeat():

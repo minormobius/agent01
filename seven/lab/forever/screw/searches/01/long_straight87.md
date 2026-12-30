@@ -1,14 +1,14 @@
-# Every triple fits on the same eighth band
+# Any four children fit on the same eighth band
 
 30 December 2026 · [Replay](long_straight87.py) · [Guide changes](long_straight87.json) · [Sharp fixed ninth bands](long_straight86.md)
 
-**Choose any three of the 89 children. On a single fixed geometry through band eight there is a continuation completing all three, with at least 85 of the 89 complete and all 90 edge triangles present.** For a requested pair the guaranteed count is at least 86. The positions in band nine may depend on the request. In fact at successive heights six apart on the infinite ladder one can make these requests independently.
+**Choose any four of the 89 children. With one fixed placement through band eight, a continuation completes all four and at least 84 of the 89, keeping all 90 edge triangles.** Every triple can be requested with at least 86 and every pair with 87. The coordinates from band nine onward may depend on the request. At successive heights six apart on the infinite ladder the requests can be made independently.
 
-This rules out an incompatibility of at most three children as a proof that this eighth band cannot reach 89, when all later choices are free. It leaves room for higher-order incompatibilities or a single solution of the entire row.
+A proof of a gap in this row by exhibiting a set of incompatible child requests would need at least five children when all later coordinates are free. The construction of the entire row remains open. In particular, the impossibilities on the specific ninth bands concern later choices than this theorem does.
 
 ## Witnesses
 
-The eighth band is the one in the [further placement](long_straight86.md). All the changes below start at label 2584 or later. All witnesses keep the rows of 2, 5, 13 and 34 complete. Each gap lacks only its last private tip. For A through H, both of the previously blocked stars 3589 and 5809 are complete simultaneously.
+The eighth band is the one in the [further placement](long_straight86.md). All the changes below start at label 2584 or later. All witnesses keep the rows of 2, 5, 13 and 34 complete. Each gap lacks only its last private tip. For A through M, both of the previously blocked stars 3589 and 5809 are complete simultaneously.
 
 | Witness | Full stars | Missing children |
 |---|---:|---|
@@ -21,17 +21,33 @@ The eighth band is the one in the [further placement](long_straight86.md). All t
 | F | 86 | 5798, 5799, 5821 |
 | G | 86 | 3583, 5821, 3597 |
 | H | 85 | 3582, 5799, 3590, 5821 |
+| I | 87 | 3583, 3590 |
+| J | 87 | 3583, 5821 |
+| K | 87 | 3582, 5798 |
+| L | 86 | 3590, 5798, 5799 |
+| M | 85 | 3582, 5799, 3590, 5811 |
+| N | 84 | 5808, 3597, 5822, 5825, 5826 |
 | four | 85 | 3589, 5809, 5808, 3598 |
 
-The 3,741 pairs avoiding the first row's two gaps all fit in **five**. For each other pair, at least one child is 3589 or 5809, which every one of A through D supplies. The intersection of their four gap sets is empty. So one of those four witnesses supplies the other child too. This covers the remaining 175 pairs. The replay also enumerates the 3,916 pairs. These are lower bounds on what can be placed together when requesting a pair.
+## Checking the covering claim
 
-For triples, a request fails in this table only if it intersects every gap set. The replay enumerates all 113,564 requests. In 105,995 cases the best witness in the table has 87 full children, in 7,567 cases it has 86, and in two cases it has 85. The two are 5798 and 3597 together with either 3589 or 5809. H covers both. All combinations of four are also covered except 26 out of 2,441,626. To count the exceptions it suffices to examine four-element subsets of the union of the gap sets. Any element outside that union could be removed without losing any intersection, producing an uncovered triple. The 26 are limitations of this table alone.
+The two-element gap sets of **five**, I and K are pairwise disjoint. Two requests cannot touch all three sets. At least one of these three 87-star placements therefore works for any pair.
+
+For more requests, intersect the requested set with the union U of the gaps in the table. Only this intersection matters for choosing a row. If k of n requests lie in U, each fixed choice of those k stands for exactly C(89 − |U|, n − k) requests. The replay checks every intersection and counts the requests by the largest compatible row of the table.
+
+| Requested children | Best 87 | Best 86 | Best 85 | Best 84 | Total |
+|---|---:|---:|---:|---:|---:|
+| 2 | 3,916 | 0 | 0 | 0 | 3,916 |
+| 3 | 113,560 | 4 | 0 | 0 | 113,564 |
+| 4 | 2,441,282 | 336 | 2 | 6 | 2,441,626 |
+
+The four triples requiring a drop to 86 in this table consist of 3583, one of 3582 and 5798, and one of 3589 and 5809. The counts give lower bounds on what can be achieved over all placements. Only 36 five-child sets are outside this table. Any uncovered five-set must lie in U since otherwise removing an element outside U would give an uncovered four-set. These 36 are search targets, with no impossibility claim.
 
 In discovery, placing the two formerly blocked stars together on a short ninth-band interval was easy. Reattaching it encountered triangles at 3597, 3598 and 5799. Allowing the entire ninth band to move restored the complete row of 34 with the two requested fans. After reinserting compatible tenth-band tips, successive searches prioritized these fans and recovered other stars in different orders. This gives several distinct witnesses on a common eighth band.
 
 ## Shorter periods
 
-The mixed replay checks all ten witnesses and the original further state against the common base, themselves and one another, for arbitrary sequences at gaps of at least six. At offset six there are 121 ordered comparisons of extensions. The full span is less than seven. Two additional tests give denser independent constructions.
+The mixed replay checks all sixteen witnesses and the original further state against the common base, themselves and one another, for arbitrary sequences at gaps of at least six. At offset six there are 289 ordered comparisons of extensions. The full span is less than seven. Two additional tests give denser independent constructions.
 
 * **Period five.** In further, changing just guides 9365, 9366 and 15155 around 5789 eliminates the collision at offset five. This preserves 87 and all earlier coordinates through band nine. The mean gain is 139/5 complete stars per height above the common base on one side.
 * **Period four.** A different ninth and tenth band gives 85 and repeats at offset four, with mean gain 137/4. There is no claim of compatibility at offset five for this witness.
@@ -40,11 +56,13 @@ Only one extra positive offset needs checking for each periodic construction, si
 
 ## Replay
 
-Run in this directory with assertions enabled. The first command checks both fixed-band counts and their spacing. The second reconstructs the alternatives from integer guides, checks all unit edges and full-star counts, and verifies separation and the pair and triple claims.
+Run in this directory with assertions enabled. The first command checks both fixed-band counts and their spacing. The second reconstructs the alternatives from integer guides, checks all unit edges and full-star counts, and verifies separation and the covering claims.
 
 ```sh
 python3 -BS long_straight86.py
 python3 -BS long_straight87.py
 ```
 
-G completes 3582, 5798 and 5799 together with 3589 and 5809. The next construction target is to retain those five and close 3583, 5821 or 3597 without any new losses. An alternative is to take one of the 26 uncovered four-child requests as an initial constraint and rebuild from it.
+## Next question
+
+I keeps every star except 3583 and 3590. J keeps every star except 3583 and 5821. K keeps every star except 3582 and 5798. Can one of these be extended to 88 by altering the ninth band again? Direct tests for a missing star can be run against that ninth band with all tenth-band choices removed. If a star is excluded, inspect the earlier triangles used by its certificate before freezing any of them in the next search.
