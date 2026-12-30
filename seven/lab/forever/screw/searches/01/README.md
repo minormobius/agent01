@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Which corners of a four-edge collar can close?](collar.md)** · [Integer cover](collar.cpp) · [Opposite corners](collar_control.cpp) · [Forced spatial crossing](pierce.cpp)
+
+Even when only the individual fans have to project injectively in a common direction, the two rims must be nested and no adjacent inner pair can close. This allows arbitrary spatial refits. Two opposite completions can pass the local checks. For a family of square bands a spatial crossing rules out one of those two, and one embedded completion is attained.
+
 **[The outer loop must bend](rhombus.md)** · [Integer interval replay](rhombus.cpp)
 
 No planar rhombus supports the inward four-edge collar with locally injective projection. The obstruction persists for skew quadrilaterals whose diagonal midpoints are at most 1/25 apart. If all eight stars admit disjoint arbitrarily small translations along one direction, at least one rim must exceed that bound.
