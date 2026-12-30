@@ -187,14 +187,14 @@ The opening of pattern 11 is certified (`sheets/open_11.json`). Pulled back with
 
 With 11 allowed, **2,592 orders** of the 124-triangle patch contain no other known lock.
 
-### Growing in those orders: 112 triangles so far
+### Growing in those orders: all 124 triangles
 
 Start from a connected piece of 14 triangles that is open, add up to 6 triangles at a time, keep any order that still fits from the 4,416 whose only known locks are 11 and 16 (both open), take a clump off when stuck ([start.py](start.py), [grow.py](grow.py), `bash grow.sh`).
 
 | Version | Best of the runs |
 | --- | --- |
 | Separating planes guessed again from the fold at every step | 85 twice in about 30 runs, median near 46 |
-| Planes carried over from the sheet, near triangles watched too | **112** (`sheets/patch_112.json`), all three long runs above 105 and none stuck when this was written |
+| Planes carried over from the sheet, near triangles watched too | **124**, the whole patch (`sheets/patch_124.json`, order in `patches/grown_124_order.json`), in 19 minutes; two other long runs reached 123 and 121 |
 
 The old version called an open 85-triangle sheet shut; the new one opened its gaps to 0.29. Jams found with the old version say nothing about geometry. The same guess is in near.py, so its "0 of N" counts at wide openings (0.3 and 0.6) are weaker than they look.
 
@@ -202,7 +202,17 @@ Each sheet is one edge-connected disk and certified. **Growing alone proves litt
 
 ### Pulling a grown sheet back to the fold
 
-What counts for the folded tiling is how near to the fold such a sheet can live. [pull.py](pull.py) brings the farthest corner in while keeping every gap. First try, the 85-triangle sheet: from 1.5 to 0.36 edge lengths with gaps of 0.0016 and no crossings, still moving when this was written. One or two of 131 layer pairs were then not in the asked order.
+What counts for the folded tiling is how near to the fold such a sheet can live. [pull.py](pull.py) brings the farthest corner in while keeping every gap above a set size. For an opening that reaches the fold the distance must go to zero with the gap.
+
+| Sheet | Gap | Farthest corner from the fold |
+| --- | ---: | ---: |
+| 69 triangles, opens at the fold (control), spread out first | 0.00088 | 0.107 |
+| | 0.00027 | 0.069 |
+| | 0.00020 | 0.059, still falling |
+| 85 triangles (grown, all 131 layer pairs in the asked order) | 0.00048 | 0.344 |
+| | 0.00005 | 0.344 |
+
+So the puller works on the control, and the 85 is held at about a third of an edge length. That can still be a local dead end, not a proof that its order cannot reach the fold.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
