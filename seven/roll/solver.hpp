@@ -198,10 +198,10 @@ struct Solver {
     double t0 = now(); pair_r = dhat + skin; bool fresh = xl.size() != x.size() || rlu != pair_r; double half = 0.5 * margin * dhat; long moved = 0; mv.resize(V);
     if (!fresh) {
 #pragma omp parallel for schedule(static) reduction(+ : moved)
-      for (int v = 0; v < V; v++) { V3 q = x[v] - xl[v]; mv[v] = on[v] && dot(q, q) > half * half; moved += mv[v]; } if (moved > V / 4) fresh = true; }
-    if (fresh) { rlu = pair_r; rl = pair_r + margin * dhat; contacts(rl, near_, x); xl = x; nList++; }
+      for (int v = 0; v < V; v++) { V3 q = x[v] - xl[v]; mv[v] = on[v] && dot(q, q) > half * half; moved += mv[v]; } if (moved > V / 4 && active.empty()) fresh = true; }
+    if (fresh) { rlu = pair_r; rl = pair_r + margin * dhat; if (active.empty()) contacts(rl, near_, x); else { near_.clear(); contactsMoved(rl, near_, x, active); } xl = x; nList++; }
     else if (moved) { for (int v = 0; v < V; v++) if (mv[v]) xl[v] = x[v]; size_t j = 0; for (size_t i = 0; i < near_.size(); i++) { auto& q = near_[i]; if (!(mv[q.i[0]] | mv[q.i[1]] | mv[q.i[2]] | mv[q.i[3]])) near_[j++] = q; } near_.resize(j); contactsMoved(rl, near_, xl, mv); nPart++; }
-    long m = (long)near_.size(); double t1 = now(); tList += t1 - t0; nNear = m; static vector<vector<Contact>> loc; loc.resize(P);
+    long m = (long)near_.size(); double t1 = now(); tList += t1 - t0; nNear = m; auto& loc = wC; loc.resize(P);
 #pragma omp parallel
     { auto& O = loc[omp_get_thread_num()]; O.clear();
 #pragma omp for schedule(static)
@@ -225,7 +225,11 @@ struct Solver {
       for (int v = 0; v < V; v++) { V3 s = priv[0][v]; for (int j = 1; j < P; j++) s = s + priv[j][v]; y[v] = s; }
     }
   }
-  struct Act { int i[4]; float w[4]; __m128 n, h; }; vector<Act> act; vector<__m128> pf; vector<vector<__m128>> pvf;
+  // work space, one set for each solver, so that several can run side by side
+  struct Act { int i[4]; float w[4]; __m128 n, h; }; vector<V3> wk[5], wx0; vector<double> wkt; vector<std::array<double, 6>> wM; vector<vector<std::array<double, 6>>> wMp; vector<vector<Act>> wAct; vector<std::array<float, 4>> wef; vector<float> wsc; vector<char> wch; vector<vector<Contact>> wC;
+  // `active`, if not empty: only these corners may move, and only pairs that hold one of them are looked at
+  vector<char> active;
+  vector<Act> act; vector<__m128> pf; vector<vector<__m128>> pvf;
   // Gauss-Newton direction at the current point. The first solve takes each contact's own curvature. Then, `resolve`
   // times, each contact gets the secant curvature of its barrier over the move that the last solve predicts for it
   // (never less than `floor_` of its distance left), and the solve goes on from where it was. Contacts out of range
@@ -233,8 +237,8 @@ struct Solver {
   // `push`: an outside force on every corner (gravity, kneading, shaking), if not empty.
   int resolve = 0; double floor_ = 0.25; std::vector<V3> push;
   int direction(int maxit, double tol, double ridge) {
-    double t0 = now(); int ne = (int)D.E.size(); long m = (long)C.size(); static vector<V3> g, r, z, p, Hp; g.resize(V); r.resize(V); z.resize(V); p.resize(V); Hp.resize(V);
-    static vector<double> kt; kt.resize(ne); static vector<std::array<double, 6>> M, Me; static vector<vector<std::array<double, 6>>> Mp(256); M.resize(V); Me.resize(V);
+    double t0 = now(); int ne = (int)D.E.size(); long m = (long)C.size(); auto &g = wk[0], &r = wk[1], &z = wk[2], &p = wk[3], &Hp = wk[4]; g.resize(V); r.resize(V); z.resize(V); p.resize(V); Hp.resize(V);
+    auto& kt = wkt; kt.resize(ne); auto &M = wM; auto& Mp = wMp; Mp.resize(P); M.resize(V);
 #pragma omp parallel for schedule(static)
     for (int e = 0; e < ne; e++) kt[e] = std::max(0.0, (lam[e] + ke[e] * c[e]) / ln[e]);
 #pragma omp parallel for schedule(static)
@@ -257,12 +261,12 @@ struct Solver {
         for (long i = 0; i < m; i++) { auto& q = C[i]; if (q.h == 0) continue; V3 n{q.n[0], q.n[1], q.n[2]}; double B[6] = {n.x * n.x, n.x * n.y, n.x * n.z, n.y * n.y, n.y * n.z, n.z * n.z}; for (int j = 0; j < 4; j++) { double h = (double)q.h * q.w[j] * q.w[j]; auto& A = N[q.i[j]]; for (int l = 0; l < 6; l++) A[l] += h * B[l]; } }
 #pragma omp for schedule(static)
         for (int v = 0; v < V; v++) { std::array<double, 6> A = {ridge, 0, 0, ridge, 0, ridge}; for (int j = 0; j < P; j++) for (int l = 0; l < 6; l++) A[l] += Mp[j][v][l];
-          double a = A[0], b = A[1], cc = A[2], d = A[3], e = A[4], f = A[5], c0 = d * f - e * e, c1 = cc * e - b * f, c2 = b * e - cc * d, id = 1 / (a * c0 + b * c1 + cc * c2); M[v] = {c0 * id, c1 * id, c2 * id, (a * f - cc * cc) * id, (b * cc - a * e) * id, (a * d - b * b) * id}; } } };
+          double a = A[0], b = A[1], cc = A[2], d = A[3], e = A[4], f = A[5], c0 = d * f - e * e, c1 = cc * e - b * f, c2 = b * e - cc * d, id = 1 / (a * c0 + b * c1 + cc * c2); M[v] = {c0 * id, c1 * id, c2 * id, (a * f - cc * cc) * id, (b * cc - a * e) * id, (a * d - b * b) * id}; if (!active.empty() && !active[v]) M[v] = {0, 0, 0, 0, 0, 0}; } } };
     auto prec = [&](const vector<V3>& r, vector<V3>& z) { double s = 0;
 #pragma omp parallel for schedule(static) reduction(+ : s)
       for (int v = 0; v < V; v++) { auto& A = M[v]; V3 q = r[v]; z[v] = {A[0] * q.x + A[1] * q.y + A[2] * q.z, A[1] * q.x + A[3] * q.y + A[4] * q.z, A[2] * q.x + A[4] * q.y + A[5] * q.z}; s += dot(q, z[v]); } return s; };
     // the solve's matrix, applied in single precision to the contacts that push (a few digits are plenty for a search direction)
-    auto pack = [&]() { static vector<vector<Act>> loc; loc.resize(P);
+    auto pack = [&]() { auto& loc = wAct; loc.resize(P);
 #pragma omp parallel
       { auto& O = loc[omp_get_thread_num()]; O.clear();
 #pragma omp for schedule(static)
@@ -270,7 +274,7 @@ struct Solver {
       vector<size_t> of(P + 1, 0); for (int p = 0; p < P; p++) of[p + 1] = of[p] + loc[p].size(); act.resize(of[P]);
 #pragma omp parallel for schedule(static, 1)
       for (int p = 0; p < P; p++) std::copy(loc[p].begin(), loc[p].end(), act.begin() + of[p]); };
-    pf.resize(V); static vector<std::array<float, 4>> ef; ef.resize(ne);
+    pf.resize(V); auto& ef = wef; ef.resize(ne);
 #pragma omp parallel for schedule(static)
     for (int e = 0; e < ne; e++) { double s = ke[e] - kt[e], r = std::sqrt(std::fabs(s)); ef[e] = {(float)(r * u[e].x), (float)(r * u[e].y), (float)(r * u[e].z), (float)kt[e]}; }
     auto apply = [&](const vector<V3>& p) { double pHp = 0; long na = (long)act.size();
@@ -326,7 +330,7 @@ struct Solver {
   }
   // shorten dx corner by corner so that no close pair can meet and no far pair can come within reach
   double filter(double keep = 0.2) {
-    double t0 = now(), cap = 0.45 * pair_r; static vector<float> sc; sc.assign(V, 1.f); static vector<char> ch, ch2; ch.assign(V, 1); ch2.assign(V, 0); long m = (long)C.size();
+    double t0 = now(), cap = 0.45 * pair_r; auto& sc = wsc; sc.assign(V, 1.f); auto& ch = wch; ch.assign(V, 1); long m = (long)C.size();
 #pragma omp parallel for schedule(static)
     for (int v = 0; v < V; v++) { double r = norm(dx[v]); if (r > cap) dx[v] = (cap / r) * dx[v]; }
     for (int pass = 0; pass < 60; pass++) {
@@ -369,7 +373,7 @@ struct Solver {
   // preconditioned gradient (one block a corner, so the filter's scaling keeps it a descent direction).
   long nBack = 0, nFall = 0; double dual = 0, keep = 0.2, ridge = 0.03, ridge0 = 1e-3, ridge1 = 2; vector<double> dlam;   // dual > 0: multipliers follow the length equations as the linear solve left them
   double step(int cgit, double cgtol, double, double skin) {
-    double E0 = energy(); static vector<V3> x0; x0 = x;
+    double E0 = energy(); auto& x0 = wx0; x0 = x;
     auto extra = [&]() { double s = 0; if (!push.empty()) for (int v = 0; v < V; v++) s -= dot(push[v], x[v] - x0[v]); return s; };
     for (int tr = 0; tr < 6; tr++) {
       if (tr) { x = x0; rebuild(skin); }
