@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Tip 170 must move more than .0277 between the 81 and 130 completions on swap](long_disagree.md)** · [Replay](long_disagree.py) · [Exclusion search](long_link.py)
+
+Both centers are possible separately after removing the whole sixth band. Their tip sets are disjoint. The search also regenerates the 13 single-center and two neighboring exclusions on the 64-fan geometry.
+
 **[All 89 adjacent pair decisions and the simultaneous bound 64 to 74](long_shared.md)** · [Replay](long_shared.py) · [Joint witnesses](long_shared_fits.json)
 
 Centers 65 and 99 demand incompatible angles at tip 188. Centers 80 and 127 disagree at 216. Each of the four is possible alone, even though neither pair is possible on this five-ring geometry.
