@@ -1,0 +1,17 @@
+outward_4  s = 0.25  232 inner corners: angles and boundary within replay tolerance, least face value 0.0060, largest speed inside / speed on the boundary 0.31
+outward_4  s = 0.27  232 inner corners: angles and boundary within replay tolerance, least face value 0.0231, largest speed inside / speed on the boundary 0.28
+outward_4  s = 0.50  232 inner corners: angles and boundary within replay tolerance, least face value 0.0687, largest speed inside / speed on the boundary 0.15
+outward_4  s = 1.00  232 inner corners: angles and boundary within replay tolerance, least face value 0.0891, largest speed inside / speed on the boundary 0.15
+outward_5  s = 0.25  617 inner corners: angles and boundary within replay tolerance, least face value 0.0084, largest speed inside / speed on the boundary 0.37
+outward_5  s = 0.27  617 inner corners: angles and boundary within replay tolerance, least face value 0.0247, largest speed inside / speed on the boundary 0.36
+outward_5  s = 0.50  617 inner corners: angles and boundary within replay tolerance, least face value 0.0615, largest speed inside / speed on the boundary 0.25
+outward_5  s = 1.00  617 inner corners: angles and boundary within replay tolerance, least face value 0.0885, largest speed inside / speed on the boundary 0.16
+outward_6  s = 0.25  1625 inner corners: angles and boundary within replay tolerance, least face value 0.0050, largest speed inside / speed on the boundary 0.32
+outward_6  s = 0.27  1625 inner corners: angles and boundary within replay tolerance, least face value 0.0212, largest speed inside / speed on the boundary 0.30
+outward_6  s = 0.50  1625 inner corners: angles and boundary within replay tolerance, least face value 0.0633, largest speed inside / speed on the boundary 0.15
+outward_6  s = 1.00  1625 inner corners: angles and boundary within replay tolerance, least face value 0.0887, largest speed inside / speed on the boundary 0.04
+PASS
+128 face masks, max open edges 6, max charge 41 pi / 7, pressure constant < 2630
+patch 4 full vertices 232 double edges 1078 excluded center 0 has 7 included faces, angular and lean errors < 1e-7
+patch 5 full vertices 617 double edges 2856 excluded center 0 has 7 included faces, angular and lean errors < 1e-7
+patch 6 full vertices 1625 double edges 7511 excluded center 0 has 7 included faces, angular and lean errors < 1e-7

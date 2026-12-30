@@ -1,0 +1,9 @@
+fan, axial and radial identities, median, discriminant and boundary pass
+correction passes
+fans passes
+winding passes
+same_side passes
+opposite_sides passes
+Cartesian residual, chord, axial and radial equations, all tilt increments exact
+Median identities with transverse error, product equality and transition exact
+Scaled error budgets pass for 0 < rho <= 1, including both signs at the transition

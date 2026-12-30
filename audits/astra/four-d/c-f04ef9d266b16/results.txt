@@ -1,0 +1,19 @@
+Owner search and controls
+control, star 0: without the motion test a surface patch exists
+control, star 1: without the motion test a surface patch exists
+control, star 2: without the motion test a surface patch exists
+control, star 3: without the motion test a surface patch exists
+control, movable patch of thread 02: found movable
+PASS
+star 0: 787 corners completed in all, 571 branches end with an exact certificate, 178 because no star fits, at most 11 corners deep, none gets through
+star 1: 149 corners completed in all, 145 branches end with an exact certificate, 2 because no star fits, at most 13 corners deep, none gets through
+star 2: 5015 corners completed in all, 4048 branches end with an exact certificate, 516 because no star fits, at most 16 corners deep, none gets through
+star 3: 3779 corners completed in all, 2882 branches end with an exact certificate, 481 because no star fits, at most 14 corners deep, none gets through
+PASS
+Independent disk search
+stars 120 orbit sizes [24, 24, 48, 24]
+root 0 expanded, certified, impossible, depth [787, 571, 178, 11]
+root 1 expanded, certified, impossible, depth [149, 145, 2, 13]
+root 2 expanded, certified, impossible, depth [5015, 4048, 516, 16]
+root 3 expanded, certified, impossible, depth [3779, 2882, 481, 14]
+integer balances 7646 all residual budgets <= 1000000
