@@ -306,6 +306,18 @@ in 25 does it). So single corners are not the obstacle; neighbours that need dif
 layer grows. It needs `--from SHEET` with `SHEET.motion` beside it. With `--hold 4 --deep 1 --face 4 --faceforce 1e-3 --bend 3e-4 --done 0.015` to `0.022` the layer closes for 4 starts of 6 in under a minute
 (the other two cross at the end; two more with larger weights ran out of time), and faces turned away drop from 674 to 446 in the one counted. With all five rings held it stops at 95 to 99%.
 
+Bent for 540 s each, two sheets grown this way end lower than the two best of the twelve ordinary ones, but none comes near 0:
+
+| sixth layer | misfit after 162 s | 324 s | 540 s | crossings at the end |
+|---|---|---|---|---|
+| by the motion, from `outward_5a` | 36.9 | 22.3 | 22.2 | 11 |
+| by the motion, from `outward_5b` | 47.4 | 36.1 | 36.3 | 11 |
+| ordinary, from `outward_5a` | 49.6 | 37.7 | 39.0 | 27 |
+| ordinary, from `outward_5b` | 53.7 | 42.6 | 44.8 | 6 |
+
+The misfit stops falling when the springs are stiffened at 324 s; whether it would have gone on falling with soft springs was not tried. In all four the first five layers have lost their motion too. The runs at five
+layers that worked reached a misfit of 1 or less within 23 s.
+
 The score was also tried as a force inside `roll` while the layer grows, and dropped: with the corners held still, 30,000 steps of L-BFGS bring the misfit of the lab's
 `side_6`, which can move, only down to 20, so a force taken from it would point the wrong way. It needs a better inner solver first.
 
@@ -322,6 +334,6 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Six layers: choose the stars of the sixth layer by the motion. With rings 0 to 4 held (`--hold 4`) the velocity of every rim corner is known, so a star whose faces do not
-   turn their outer side along it can be refused when it is planted, before the sheet folds around it. The lab's `side_6` shows that six layers can be done.
+1. Six layers: growing by the motion lowers the misfit, from about 39 to 22 at best. What is left to try is more time with soft springs, and doing it in turns: bend, cut the stars that hold most of the misfit, plant them again by the motion
+   the rest has now, and keep the result only if the misfit falls. The lab's `side_6` shows that six layers can be done. If that fails, stop here: 3, 4 and 5 layers are answered.
 2. Growing magical-thompson's folded sheet without opening it.
