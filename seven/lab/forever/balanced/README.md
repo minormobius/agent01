@@ -40,5 +40,6 @@ within about 12 seconds.
 * The rises are large, 0.32 to 0.45 in all eight finds, against 0.2 and 0.014 for the one-sided strips. The
   search was free to choose the rise; small rises were not tried separately.
 * Update, same day: a balanced strip does widen to four rings. [four_rings.json](four_rings.json), rise 0.425: 20
-  of 47 outer faces wholly reversed, 47.4% of outer projected area. See `../screw/searches/04/`. Ring five is open.
+  of 47 outer faces wholly reversed, 47.4% of outer projected area. See `../screw/searches/04/`. And to five, at half
+  and half: [five_rings.json](five_rings.json), rise 0.45.
 * Balance in the outer band is necessary far out, not sufficient for a full sheet.

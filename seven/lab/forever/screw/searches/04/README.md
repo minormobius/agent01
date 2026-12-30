@@ -42,16 +42,29 @@ reversed. Found by [ring_grow.cpp](ring_grow.cpp), which closes the next ring st
 over a frozen three-ring balanced strip. Two of eight runs of 40 seconds succeeded. Codex's one-sided
 four-ring strip has rise 0.014; Codex's rise bound assumes one sign, so it does not limit these.
 
-## Where it stands: ring five
+## Five complete rings
 
-Not closed. Six runs of 40 to 50 seconds reached at most **17 of 34** stars at once, on frozen four-ring frames (float
-only, not saved or certified). Codex's certified best is 18, at a much smaller rise. On `four_rings.json` ten open stars had
-no filling at all in a short sample, so that frame probably needs a refit.
+[five_rings.json](../../../balanced/five_rings.json): rise 0.45, 198 noncentral faces per step, every one of the 34
+fourth-ring stars closed. `check.py` passes it unchanged: 415,711 pair representatives, last offset 10. The outer band
+has 123 faces, 58 wholly reversed, 57 wholly up, 8 mixed; 51.2% of its projected area is reversed. Balance
+was not asked for. Before this the widest strip had 18 of the 34 stars.
 
-Next, in order:
-1. Let the outer band of the four-ring frame move while ring five closes, instead of freezing it.
-2. Pick four-ring frames by how many of the 34 stars can be filled, not by balance alone.
-3. Give several stars a free choice at once; then a whole ring.
+    python3 -S ../../../balanced/balance_check.py ../../../balanced/five_rings.json      # a few seconds
+
+**What made the difference: the inner rings must move.** On a frozen four-ring strip the search stalled at 17.
+[lns.cpp](lns.cpp) keeps an embedded strip at all times, tears out a few stars from ring two outward with
+everything resting on them, refills, and keeps the result if about as many stars are closed. One of four
+50-second runs closed all 34 (at 46 s); the others reached 33, 24 and 22. The starting strip matters: 33 and 34 came from one,
+22 and 24 from the other.
+
+    python3 lns_in.py ../../../balanced/four_rings.json 2 in.txt
+    g++ -O3 -march=native -o lns lns.cpp && ./lns in.txt 50 .002 1 out.json
+
+Being an embedded infinite strip of width five, this says nothing yet about infinite width.
+
+## Ring six: open
+
+First minute, from `five_rings.json`: 53 of 89 stars (certified as a partial strip, not kept). Longer runs are next.
 
 Files: `star_in.py`, `star_fill.cpp` (fillings of one star and swappable sets), `ring_in.py`, `ring_grow.cpp`
-(a whole ring), `swap_check.py` (the exact check; uses the checker copies in `../../../balanced/`).
+(a whole ring, frozen inside), `lns_in.py`, `lns.cpp` (a whole ring, inside free), `swap_check.py` (the exact check; uses the checker copies in `../../../balanced/`).
