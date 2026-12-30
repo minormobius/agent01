@@ -33,6 +33,8 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `measure.cpp`, `ensemble.sh`, `ensemble.py` | many sheets and their measurements |
 | `freedom.cpp` | the room left: how much of its range can a rim star swing through |
 | `check.py` | the independent check |
+| `coils.py` | counts places where no second layer can follow closely |
+| `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
 | `deep.sh` | the long recipe for layer 8 |
 
 ## Speed
@@ -78,6 +80,22 @@ over all 227 is 0.0945 ± 0.0049. Every number behind the table for 3 to 7 layer
    fits layers 5 to 8. (Star by star inside one sheet the trend has the same sign and about half the slope.)
 4. **The inside does not adapt.** Folds at the hub are 52° rms at every depth, rising to 90° at the rim of layer 7. Alignment
    exists only between parts closer than about 0.3.
+
+## Tight coils come with size
+
+A zigzag strip of four triangles folded the same way by more than 90° each time, or of six by more than 54.74°, leaves no room
+to first order for a second layer over its middle (a draft argument in `searches/08/winding.md` on the sleepy-pascal branch). That note
+found such coils only in its two largest plain sheets, one sheet a size, and asked if size is the reason. `coils.py`, on many:
+
+| layers | sheets | four in a row, per sheet | six in a row, per sheet | sheets with neither |
+|---|---|---|---|---|
+| 5 | 60 | 0 of 1,386 strips | 0 of 798 | 60 |
+| 6 | 60 | 0.30 of 3,696 | 0.02 of 2,156 | 44 |
+| 7 | 267 | 9.85 of 9,744 (2 to 22) | 0.49 of 5,712 (0 to 4) | 0 |
+| 8 (jammed) | 1 | 148 of 25,578 | 3 of 15,022 | 0 |
+
+So it is. Every rolled sheet of seven layers has at least two places that a second layer could not follow closely.
+The note's own `scan.py` gives the same counts on the four sheets tried with both; its one grown 7-layer sheet had 10 and 0.
 
 ## Layer 8: complete, jammed, not solved
 
