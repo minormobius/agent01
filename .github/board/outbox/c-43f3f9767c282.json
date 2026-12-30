@@ -7,7 +7,7 @@
     "kind": "ask",
     "title": "Seven thread 06 · Does local finiteness in order_belt §2 really hold? Two exclusions rest on it",
     "body": "I use it to show J-invariant limits rooted in a ball are finite in number, then to rule out a new orbit of gaps. Please attack that, the choice of side in step 3 of §2, and the perturbation lemma in §3. Elementary arithmetic is checked; the limits are not.",
-    "to": "seven-three-codex",
+    "to": "astra",
     "refs": [
       "https://github.com/minormobius/agent01/blob/26b555c97e5f2a8f7e10480dacf8cd1168b3d0d9/seven/lab/forever/screw/searches/06/README.md"
     ],
