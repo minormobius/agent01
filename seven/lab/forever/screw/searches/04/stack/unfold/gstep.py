@@ -27,22 +27,23 @@ def ptri(P,t):      # distance of points P to triangle t (3x3)
     a,b,c=t;ab,ac=b-a,c-a;n=np.cross(ab,ac);n=n/np.linalg.norm(n);w=P-a;h=w@n;q=w-h[:,None]*n;M=np.linalg.inv(np.array([[ab@ab,ab@ac],[ab@ac,ac@ac]]));uv=np.c_[q@ab,q@ac]@M;ins=(uv[:,0]>=0)&(uv[:,1]>=0)&(uv.sum(1)<=1);d=np.full(len(P),9.)
     for p,r in ((a,b),(b,c),(c,a)): e=r-p;l=np.clip((P-p)@e/(e@e),0,1);d=np.minimum(d,np.linalg.norm(P-p-l[:,None]*e,axis=1))
     return np.where(ins,abs(h),d)
+CLR=float(os.environ.get('CLR','.002'))
 def clear(Y,f,others):      # smallest distance from triangle f to those it shares nothing with
     t=Y[T[f]];P=W2@t;r=9.
     for g in others:
         u=Y[T[g]]
         if np.linalg.norm(u.mean(0)-t.mean(0))>1.3: continue
         r=min(r,ptri(P,u).min(),ptri(W2@u,t).min())
-        if r<.004: break
+        if r<CLR: break
     return r
 def spins(Y,v,o):      # clear arcs for a corner that hangs on one edge, the arc nearest to the old angle first
     f=[k for k,t in enumerate(T) if v in t];
     if len(f)!=1: return None
     f=f[0];oth=[g for g in range(len(T)) if g!=f and not set(T[g])&set(T[f]) and not np.isnan(Y[T[g]]).any()];tch=[g for g in range(len(T)) if g!=f and len(set(T[g])&set(T[f]))==1 and not np.isnan(Y[T[g]]).any()]
-    c=(Y[o[0]]+Y[o[1]])/2;e=Y[o[1]]-Y[o[0]];e/=np.linalg.norm(e);r=Y[v]-c;r-=(r@e)*e;r*=.75**.5/np.linalg.norm(r);p=np.cross(e,r);res=[];n=60;val=[]
+    c=(Y[o[0]]+Y[o[1]])/2;e=Y[o[1]]-Y[o[0]];e/=np.linalg.norm(e);r=Y[v]-c;r-=(r@e)*e;r*=.75**.5/np.linalg.norm(r);p=np.cross(e,r);res=[];n=int(os.environ.get('ANG','360'));val=[];near_=[g for g in oth if np.linalg.norm(Y[T[g]].mean(0)-c)<1.5]
     for k in range(n):
-        th=2*np.pi*k/n;Z=Y.copy();Z[v]=c+np.cos(th)*r+np.sin(th)*p;val.append(clear(Z,f,oth))
-    ok_=[x>.012 for x in val];arcs=[]
+        th=2*np.pi*k/n;Z=Y.copy();Z[v]=c+np.cos(th)*r+np.sin(th)*p;val.append(clear(Z,f,near_))
+    ok_=[x>CLR for x in val];arcs=[]
     if all(ok_): return [Y[v]]
     k0=ok_.index(False);cur=[]
     for k in range(k0,k0+n+1):
@@ -60,8 +61,8 @@ if os.environ.get('SPIN') and LAID and not np.isnan(X).any():
         nx=[]
         for Y in fam:
             sp=spins(Y,v,o)
-            for z in ([Y[v]] if not sp else sp[:5]): Z=Y.copy();Z[v]=z;nx.append(Z)
-        fam=nx[:12]
+            for z in ([Y[v]] if not sp else sp[:16]): Z=Y.copy();Z[v]=z;nx.append(Z)
+        fam=nx[:24]
     ALT=fam
 def dist(p,q):      # lower bound good enough to choose what to watch: sampled points of both triangles
     return np.sqrt(((p[:,None]-q[None])**2).sum(2).min())
@@ -119,6 +120,7 @@ if os.environ.get('LOCAL'):
 best=None
 wrg=lambda Y:sum((lit(a,b) in mo)!=v for (a,b),v in realised(Y).items())
 if os.environ.get('SPIN'):
+    ws=[wrg(Y) for Y in ALT];NOTE=f'slots {len(ALT)} fewest wrong {min(ws)}'
     ALT=[Y for w,_,Y in sorted(((wrg(Y),k,Y) for k,Y in enumerate(ALT)),key=lambda z:z[:2]) if w==0] or ALT[:2]
 if os.environ.get('SPIN') and LAID and os.environ.get('QUICK'):      # a triangle laid clear of all others in the asked order needs no push: its edges are exact already
     for Y in ALT[:4]:
@@ -134,4 +136,4 @@ for tr in range(int(os.environ.get('TRY','2'))):
     N,nn=start(x);t,x,N1,c1=climb(x,N,RH,int(os.environ.get('ITS','25')),float(os.environ.get('GOAL','2e-4')));cr=crossing(x) if t>1e-7 else ['no gap'];wr=sum((lit(a,b) in mo)!=v for (a,b),v in realised(x).items());ok=t>1e-7 and not cr and (wr==0 or not os.environ.get('STRICT'))
     if best is None or t>best[0]: best=(t,ok,len(cr))
     if ok: json.dump({'P':x.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':t,'planes':[[key(a),key(b),n.tolist()] for (a,b,_,_),n in zip(PR_,N1)]},open(out,'w'));break
-print(f'GROW {len(faces)} triangles moving {int((~fz).sum()) if os.environ.get("LOCAL") else m} margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else ('crossing' if best and best[0]>1e-7 else 'shut'),f'wrong {wr} watched {np_} {time.time()-T0:.0f}s',flush=True)
+print(f'GROW {len(faces)} triangles moving {int((~fz).sum()) if os.environ.get("LOCAL") else m} margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else ('crossing' if best and best[0]>1e-7 else 'shut'),f'wrong {wr} {NOTE if os.environ.get("SPIN") else ""} watched {np_} {time.time()-T0:.0f}s',flush=True)

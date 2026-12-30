@@ -357,7 +357,36 @@ All are certified as one disk and hold lock 11 at places 13 and 20 and lock 16. 
 | 0.0006 | 0.173 | 0.481 | 0.463 | 0.464 | 0.467 | 0.570 |
 | 0.0001 | 0.164 | 0.475 | 0.461 | 0.462 | 0.462 | |
 
-From 94 to 142 it hardly moves, then the 186 sits a tenth further out. The 98, 110 and 142 share a start, and a sheet can be held by its own path, so neither the plateau nor the step up is settled. The locks alone need only 0.16. **Whether the distance stays bounded is open.**
+**These numbers are upper limits only: see the next section, where 79 triangles with nearly as many finished corners as the 98 sit within 0.30.** From 94 to 142 it hardly moves, then the 186 sits a tenth further out. The 98, 110 and 142 share a start, and a sheet can be held by its own path, so neither the plateau nor the step up is settled. The locks alone need only 0.16. **Whether the distance stays bounded is open.**
+
+### One triangle made the sheets swing out
+
+The distance 0.46 above was not a small sheet near the fold: the usual triangle had turned by about 20 degrees, some by 55. Cutting the 98 down and pulling each piece in found a jump, and one triangle behind it. Numbers are places in the list `ring_396`.
+
+| Piece | Farthest corner at gap 0.002 |
+| --- | ---: |
+| 66 triangles | 0.21 |
+| 66 and triangle 19 | **0.39** |
+| 66 and any one of the seven others added in that step | 0.21 to 0.22 |
+| 30 triangles, cut down from the 67 (`patches/swing_30.json`) | 0.32 |
+| the same without triangle 19 | 0.17 |
+
+`bash swing.sh` repeats the last two rows; at gap 0.0003 they are 0.31 and 0.16. The other side agrees. Grown outward near the fold, within 0.30, the sheet reached 79 triangles and holds 29 of these 30. The one missing is 19, tried four times.
+
+- **Exact:** every repeating order with only opened locks that contains the 42-triangle piece joining the three locks also contains this 30-triangle pattern. So the family grown today always has it.
+- **Exact:** repeating orders without the pattern exist. Of the 48 orders of the 124 that repeat as far as 1,969 triangles, 43 do not have it.
+- **But leaving out just that pattern is not a cure.** The nine orders with lock 11 at place 20 and lock 16 at place 19 lack it, yet triangle 19 still lies under 289, 290 and 291 there, and it would not go on near the fold either (58 triangles, room up to 0.6).
+- In 19 of the 48 orders triangle 19 lies above 289, 290 and 291. Seven of those have lock 11 at place 8 and no other known lock. Its joined piece opened in 24 seconds, triangle 19 included, and it grows near the fold with 19 in place, against eight other triangles so far. 289, 290 and 291 are not on yet.
+
+| Sheet | Triangles | Finished corners | Within | Locks inside |
+| --- | ---: | ---: | ---: | --- |
+| `within_030_79` | 79 | 15 | 0.30 | 11 twice, 16; triangle 19 will not go on |
+| `within_025_72` | 72 | 12 | 0.25 | 11 at place 20, 16; triangle 19 not on |
+| `within_030_place_8` | 50 | 7 | 0.30 | 11 at place 8; **triangle 19 is on** |
+
+All certified, each one disk. `bash place8.sh` grows the last family from its 22-triangle start.
+
+**Pulling in gets trapped.** The 74-triangle piece without triangle 19 stopped at 0.25 on one way in and at 0.41 on another. Growing outward near the fold gives numbers that can be trusted as upper limits and is now the way to test distance. That triangle 19 needs the swing rests on two trims, one pull with and without it, and two near-fold runs. It is not proved.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -417,7 +446,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow on towards 396 (106 finished corners) with `corners.py`, and pull in at several sizes along several paths: does the distance from the fold stay bounded?
+1. Grow the place 8 family near the fold (`place8.sh`), room 0.30: does it fill the 124 and go on? Then the same for the other orders with triangle 19 above.
+1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
 1. Close the 23 triangles of the 124 it leaves open.
 1. Look for new locks in the repeating orders of 396 triangles.
 2. Patterns 9, 10 and 17: open them or prove they cannot open.

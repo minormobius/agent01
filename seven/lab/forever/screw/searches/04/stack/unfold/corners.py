@@ -43,7 +43,7 @@ def relax(its='20'):
     if 'OPEN' in r: os.replace(f'gw_{tag}_x.json',f'gw_{tag}_cur.json');sh=f'gw_{tag}_cur.json'
     print(f'{time.time()-t0:.0f}s opened wider',r[:110],flush=True);return 'OPEN' in r
 
-LV=[{'LOCAL':'3','DL':'.05','TRY':'2','TL':'40'},{'LOCAL':'5','DL':'.05','WATCH':'1','CAP':'.3','TRY':'2','TL':'60'},{'DL':'.03','WATCH':'1','CAP':'.3','TRY':'3','TL':'120'}]
+LV=[{'LOCAL':'3','DL':'.05','TRY':'3','TL':'70'},{'LOCAL':'5','DL':'.05','WATCH':'1','CAP':'.3','TRY':'4','TL':'100'},{'DL':'.03','WATCH':'1','CAP':'.3','TRY':'3','TL':'120'}]
 age=collections.Counter();since=0;closed0=full(S)
 while time.time()-t0<secs and len(S)<len(F):
     ss=set(S);C=[O for O in OL if on(O,ss)==cur]
