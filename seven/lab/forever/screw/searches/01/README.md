@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Three repeated T positions obstruct the next triangles](long_relay_rim.md)** · [Edge choices](long_relay_rim.py) · [All rotations](long_relay_turn.py)
+
+For the cubic tails with the other nine positions fixed, every three consecutive T positions must break translation by c if the next edge triangles all fit. Both signs and all rotations of the W fan are covered. A constant refit realizes six of the seven edge types simultaneously.
+
 **[Infinitely many successive splits and cubic growth of full two-ring disks](long_relay.md)** · [Integer checks](long_relay.py) · [Radius-two replay](long_relay_two.py)
 
 Each child can start another parallel ray while its parent continues indefinitely. The fastest schedule places R³/12 + O(R²) marked centers with complete radius-two disks through graph distance R. Each row still hands off to just one successor. The full plane requires exponential growth.
