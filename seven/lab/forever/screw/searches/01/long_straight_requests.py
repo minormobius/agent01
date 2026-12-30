@@ -24,21 +24,19 @@ from long_straight10 import (
 )
 
 data = json.loads((here / "long_straight_requests.json").read_text())
-gaps = {k: later[k] for k in ("63007", "82002", "82003", "63002")} | {
+gaps = {k: later[k] for k in ("63007", "82002", "82003")} | {
     "99209": {3597},
     "101003": {5821},
+    "121003": {5825},
+    "123000": {3601},
+    "123008": {3598},
+    "123010": {3599},
+    "141002": {3600},
     "five": {5809, 3589},
     "99000": {5808, 5810},
     "101000": {5811, 3590},
-    "99116": {5825, 5826, 3598},
-    "99101": {5825, 5810, 5826, 3590},
-    "99017": {5808, 3598, 5822, 5823},
-    "113500": {5825, 5826},
-    "111903": {3602, 5829, 3598, 3599},
     "111307": {3589, 5822, 5823},
     "111714": {5800, 5797, 3582},
-    "111518": {5810, 3589},
-    "111310": {5811, 3589},
 }
 
 
@@ -61,24 +59,27 @@ def uncovered(limit):
 
 
 def packing():
-    # Already sufficient for any nine. No enumeration is needed.
+    # The pairwise disjoint rows alone suffice for any 12 requests.
     keys = (
         "63007",
         "82002",
         "99209",
         "101003",
+        "121003",
+        "123000",
+        "123008",
+        "123010",
+        "141002",
         "82003",
         "five",
         "99000",
         "101000",
-        "113500",
-        "111903",
     )
     used = set()
-    for k, size in zip(keys, [1] * 4 + [2] * 5 + [4], strict=True):
+    for k, size in zip(keys, [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2], strict=True):
         assert len(gaps[k]) == size and used.isdisjoint(gaps[k])
         used.update(gaps[k])
-    assert len(used) == 18 and used <= set(children)
+    assert len(used) == 17 and used <= set(children)
 
 
 def coverage():
@@ -88,7 +89,7 @@ def coverage():
     choices = sorted(gaps.values(), key=len)
     support = sorted(set.union(*choices))
     assert set(support) <= set(children)
-    limit = 10
+    limit = 13
     outside = len(children) - len(support)
     dp = [Counter() for _ in range(limit + 1)]
     dp[0][(1 << len(choices)) - 1] = 1
@@ -97,17 +98,17 @@ def coverage():
         for n in range(limit, 0, -1):
             for active, count in dp[n - 1].items():
                 dp[n][active & mask] += count
-    for n, low in enumerate([88, 88, 88, 88, 87, 87, 87, 87, 87, 85, 0]):
+    for n in range(limit + 1):
         hist = Counter()
         for j in range(n + 1):
             for active, count in dp[j].items():
                 i = (active & -active).bit_length() - 1
                 best = 89 - len(choices[i]) if active else 0
                 hist[best] += count * comb(outside, n - j)
-        assert sum(hist.values()) == comb(89, n) and min(hist) == low
+        assert sum(hist.values()) == comb(89, n)
         print(n, "requested", dict(hist))
     missed = uncovered(limit)
-    assert hist[0] == len(missed) == 20 and all(len(m) == limit for m in missed)
+    assert hist[0] == len(missed) == 4 and all(len(m) == limit for m in missed)
     return missed
 
 

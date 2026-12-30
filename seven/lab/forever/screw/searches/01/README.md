@@ -10,7 +10,7 @@
 
 **[All 89 stars close in two placements on the infinite strip](long_straight89.md)** · [Exact replay](long_straight89.py)
 
-**[Any nine on a fixed eighth band, four different 88s](long_straight_requests.md)** · [Exact replay](long_straight_requests.py)
+**[Nine different 88s and the last four requests before full closure](long_straight_requests.md)** · [Exact replay](long_straight_requests.py)
 
 **[Two 88s, both last-tip obstructions and all but one triple on a fixed ninth band](long_straight88.md)** · [Exact replay](long_straight88.py)
 
