@@ -1,5 +1,7 @@
-> **Draft, being corrected (30 December, 22:00 UTC).** The rule fitted at 0.075 below has since failed on patches from another run, and the
-> crossing contest has to be repeated. Do not rely on the tables yet.
+> **Draft, wrong in places, being redone (31 December, 00:10 UTC). Do not use the tables.** Two reasons. The rule fitted at 0.075 has failed on patches
+> from another run. And my validity test let in patches where a face turns backwards by almost half a turn, which nothing exact comes near. They made up
+> most of what spoke against rules when crossing is allowed. The checker now refuses them, so it stops on the old tworing.npz until that is rebuilt.
+> [rule.md](rule.md) is not affected: its stars pass the stricter test.
 
 # With two rings and no crossing, a payment rule reaches down to 1/20
 

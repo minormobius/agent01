@@ -60,7 +60,7 @@ def score(X, s, sp):
     return np.concatenate([w@E, sum(z(j)*near(P, V, 0, j, sp) for j in range(1, 8)), sum(z(k)*far(P, V, 0, k) for k in range(8, 29))])
 
 def faults(X):
-    """worst violation of: unit edges, edges kept to first order, every face product >= 0, one turn round each of the 8 stars"""
+    """worst violation of: unit edges, edges kept to first order, every face on its own side, one turn round each of the 8 stars"""
     P, V = X.reshape(2, 29, 3); a, b = np.array(ED).T; e = P[a]-P[b]; F = np.array(FA); T = P[F]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
     sp = np.linalg.norm(V, axis=1)          # each speed is measured against the corner itself, since they range over many powers of ten
     w = max(abs((e*e).sum(1)-1).max(), (abs((e*(V[a]-V[b])).sum(1))/np.maximum(sp[a], sp[b])).max(), -(np.einsum('fk,fik->fi', n, V[F])/sp[F]).min())
@@ -69,7 +69,7 @@ def faults(X):
         for i in range(7):
             k = (i+1) % 7; r = q[i-1]; u = q[k]
             if pole[i]: turn += np.arctan2(np.cross(r, u)@d, r@u-(r@d)*(u@d)) % (2*np.pi)       # both faces at a polar ray together
-            elif not pole[k]: turn += np.arctan2(np.cross(q[i], u)@d, .5-t[i]*t[k])
+            elif not pole[k]: A = np.arctan2(np.cross(q[i], u)@d, .5-t[i]*t[k]); turn += A; w = max(w, -A/np.pi)    # no face may turn backwards; near half a turn its product alone is almost 0
         w = max(w, abs(turn/(2*np.pi)-1))
     return w
 

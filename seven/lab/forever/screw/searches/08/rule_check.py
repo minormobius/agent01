@@ -61,7 +61,8 @@ def star(x, s, rich):
         n, p = b[(i+1) % 7], b[i-1]
         N = np.cross(b[i], n)
         t, tn = b[i]@U, n@U
-        turn += np.arctan2(N@U, .5-t*tn)
+        A = np.arctan2(N@U, .5-t*tn); turn += A
+        if 1-max(abs(t), abs(tn)) > POLE: bad = max(bad, -A/np.pi)      # near half a turn backwards the product alone is almost 0
         bad = max(bad, abs(b[i]@b[i]-1), abs(b[i]@n-.5), abs(V[i]@b[i]-t), abs((V[(i+1) % 7]-V[i])@(n-b[i])),
                   -(N@U), -(N@V[i]), -(N@V[(i+1) % 7]))
         f, _ = edge(b[i], n, p, U, V[i], rich)
