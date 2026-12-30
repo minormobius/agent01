@@ -5,6 +5,7 @@ V operator+(V a,V b){return {a.x+b.x,a.y+b.y,a.z+b.z};}
 bool fits(I a,int x,int y){I p=range(x,y);return a.l>=p.l&&a.h<=p.h;}
 bool pos(I a){return a.l>0;}
 I d(int a){return frac(a,1000);}
+#include "wedge.hpp"
 bool solve1(Row r,Pt& x){
     I test=r.m*x.h-r.n*x.s;
     return test.l>0?solve(r,1,x):test.h<0?solve(r,-1,x):r.ok(x);
@@ -19,7 +20,7 @@ bool circle(Pt& p,int i){
     }
     return true;
 }
-bool drift=false,localViews=false,hinge=false;
+bool drift=false,localViews=false,hinge=false,force=false;
 // Independent local views require only one face test at a time.
 // Intersect its enlarged slope intervals before propagating back.
 bool allowed(V t,I& u,I& v,I pad){
@@ -100,6 +101,18 @@ int screen(I A,I S,I& K,int depth){
         if(!pos(d(240)-dot(H,D))||!pos(d(240)-dot(T,B)))return -19;
         if(!pos(dot(cross(D,T),P))||!pos(-dot(cross(D,T),H)))return -20;
     }
+    if(force){
+        V T=o[0]-C,H=o[3]-C;
+        V strip[]={V{},T,D,P,F,R,B,H};
+        // All three-step chords must be nonzero and nonunit.
+        for(int i=0;i<8;i++){
+            I q=len(strip[i]-strip[(i+3)%8]);
+            if(!pos(q)||(!pos(q-1)&&!pos(1-q)))return -30;
+        }
+        int i=wedge(V{},T,D,P,F,R,B,1);
+        if(i>0)return i;
+        return wedge(V{},H,B,R,F,P,D,-1);
+    }
     // Change all view constraints to the frame of the inner rim.
     for(int j=0;j<num;j++){
         V& t=n[j];
@@ -170,7 +183,8 @@ void cut(I a,I s,I k,int dep){
 int main(int argc,char**argv){
     // The five runs cover the entire chart. No arguments runs all five.
     const int ends[]={500,512,524,536,548,590};
-    if(argc>1&&!strcmp(argv[1],"hinge")){hinge=drift=localViews=true;--argc;++argv;}
+    if(argc>1&&!strcmp(argv[1],"wedge")){force=hinge=drift=localViews=true;--argc;++argv;}
+    else if(argc>1&&!strcmp(argv[1],"hinge")){hinge=drift=localViews=true;--argc;++argv;}
     else if(argc>1&&!strcmp(argv[1],"local")){drift=localViews=true;--argc;++argv;}
     else if(argc>1&&!strcmp(argv[1],"drift")){drift=true;--argc;++argv;}
     assert(argc<=2);

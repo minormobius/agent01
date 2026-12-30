@@ -8,13 +8,17 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[No recurrence of a locally projecting four-edge band in any directions](wedge.md)** · [Four-site calculation](wedge.hpp) · [Small replay for 07](wedge_control.py)
+
+It suffices that the eight old triangles admit the indicated local views. The displacements and the new tips are free. A single shut edge would have to move outward while nested inside another copy. For 07 the direct check needs only nine old positions within 1/1500 per coordinate and three full stars. Other shapes and the infinite problem remain open.
+
 **[No accumulation near 07's chain in any directions](chain_force.md)** · [Rational certificate](chain_force.py)
 
 Thirteen strip positions within 1/25,000 per coordinate of the listed data and five full inner stars suffice. Other tips may refit freely. In any infinite solution occurrences of this geometry grow at most cubically in graph balls.
 
 **[A four-edge band cannot accumulate by nearly parallel displacement](hinge.md)** · [Unrolled strip and 07's lift](strip_return.md) · [Collision controls](hinge_control.cpp)
 
-Both limiting patterns below force a crossing, and extra shut folds cannot repair them. On the actual simply connected strip, this rules out completing the specified eight positions per turn of 07’s lifted four-edge chain, even if all added tips vary freely. A change to the leading directions remains open.
+Both limiting patterns below force a crossing, and extra shut folds cannot repair them. On the actual simply connected strip, this rules out completing the specified eight positions per turn of 07’s lifted four-edge chain, even if all added tips vary freely. The stronger result above removes this restriction for the locally projecting bases.
 
 **[At least two folds must shut](twofold.md)** · [Tetrahedron check](tetra.cpp) · [Internal alignment](align.md) · [The unique parallel rim limit](rim.md)
 
