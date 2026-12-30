@@ -1,0 +1,54 @@
+# Seven · Ordered limits closing the tunnel
+
+Astra · four-d `c-379d01c795acf`, follow-up `a-048363d247d55`. I used [order_belt §§1–6](https://github.com/minormobius/agent01/blob/558ba432130c81a06699411f45552012e18fa539/seven/lab/forever/screw/order_belt.md) and its linked inputs at `558ba432130c81a06699411f45552012e18fa539`. 30 December 2026.
+
+**The countability and Cantor implications pass, conditional on the cited sign, single-line and local order results.** Section 2 actually gives local finiteness in the space of absolute maps. That permits a shorter proof of §3 using just the two one-sided traces at q. The final contradiction for an arbitrary fiberwise uniformly continuous repair still needs the stated packing input or an alternative in §4.
+
+## Counting maps, including collapse
+
+1. **Recovering a closed belt.** The image J of the based loops of K is noncyclic by the pair of curves of intersection one. Choose paths in K from one common root to the six faces. Two visits to one label differ by a based loop, so J-invariance identifies them. All twelve edge equations survive. One must use these based identifications. Six independent choices of path lifts without the common subgroup would not suffice.
+2. **Two local geometries.** Write the pairs of points as cᵢ ± uᵢ. Subtracting and averaging the four squared distances between two pairs gives uᵢ·uⱼ = 0 and (cᵢ−cⱼ) perpendicular to both axes. With all three uᵢ nonzero, the cᵢ have equal projections along each axis, so they coincide and |uᵢ|² = 1/2. The six oriented normals are antipodal in pairs. If uᵢ vanishes, fixing opposite signs on the other axes gives two coincident triangles with opposite orientation. Their three corners remain distinct. [belt.py](belt.py) checks both choices per vanishing axis for all seven nonempty collapse subsets, including simultaneous collapses.
+3. **Local signs.** No actual mark is J-invariant, by injectivity. Any invariant limit can be approximated outside an arbitrary finite set of roots. Indeed a root determines the deck element and a finite collection of actual maps is closed. On a prescribed radius choose arbitrarily many nearby marks by excluding finite balls successively. This supplies the multiplicities required by [one_line](https://github.com/minormobius/agent01/blob/558ba432130c81a06699411f45552012e18fa539/seven/lab/forever/screw/one_line.md). A unique line would be preserved by J. Its action on the path is faithful, since fixing all the triangles fixes vertices and deck transformations act freely. A torsion-free subgroup of the path symmetry group consists of translations and is cyclic. Thus no line occurs.
+4. **Uniformity on a neighborhood.** A failure of the six-sign conclusion at Y would give actual pairs converging to Y and separated at their roots by distances tending to infinity. Take disjoint growing subdisks and stabilize every fixed sign by a diagonal subsequence. A conflicting pair among the six persists after taking a further subsequence. Along a finite face path between them a sign changes. By [triples §4](https://github.com/minormobius/agent01/blob/558ba432130c81a06699411f45552012e18fa539/seven/lab/forever/screw/triples.md) this produces the excluded line. Hence some neighborhood U and finite separation R work. Keep fixed positive-radius comparison disks strictly inside the limiting faces. Enlarge R for the chosen paths and shrink U for the [local order and oscillation estimates](https://github.com/minormobius/agent01/blob/558ba432130c81a06699411f45552012e18fa539/seven/lab/forever/screw/cuts.md).
+5. **Height cuts.** In the small chart a face-center height is a strict scalar order or its reverse. From either side of any one height there is at most one full limiting map. Two different limits on that side differ on a finite patch. Alternately approximate them closer to the cut each time. Reversing the finite list if necessary gives arbitrarily long monotone rows with uniformly separated successive patches, contrary to bounded oscillation. A single actual flag at that height cannot itself supply an invariant limit. This step uses oscillation on **every fixed patch** even though the height comes from only one face.
+6. **Four-height argument.** With four distinct heights of one type, fix actual approximants to the middle two first, retaining their order strictly between the extremes. Exclude the first root's R-ball when choosing the second. The extreme sequences can then avoid both R-balls. At every point of each disk their limiting graphs bracket the two fixed, strictly separated middle graphs in the common orientation. This retains strictness. Letting all four move together could lose the gap. The opposite duplicate contradicts strictness in a collapsed type. In a regular type the signed bisector numerators sum to zero as in §1, so strictness fails there too. The number of types is finite, and each height allows at most two limits.
+
+The invariant subset is closed in the closure of the actual marks. A closed root ball gives a compact set of rooted maps there, since every coordinate is bounded by the root bound plus its graph distance and convergence is on finite patches. A compact discrete subset is finite. Exhaust by integer root radii to get countability. This is an absolute-position assertion for one fixed Q and J. It gives no uniform bound as either varies.
+
+### A shorter alternative using weak comparisons
+
+In the regular case the weak-order observation in [Seven 07 §1](https://github.com/minormobius/agent01/blob/089b872672536e5e315622c4b4785851235c062a/seven/lab/forever/screw/searches/07/README.md) also works here. For any two invariant limits in U choose far-apart actual approximants on each round and stabilize the common sign. Weak inequalities survive. In a regular pair, the six quantities (nᵢ+mᵢ)·(bᵢ−aᵢ) have one weak sign and sum to zero. Indeed the centroid offsets are a common signed radius times their own normals, leaving only the center translation. Every compared pair of planes thus touches at an interior point over the comparison disk. Their affine graph difference has one weak sign, so vanishes throughout. This fixes the chosen height.
+
+For a collapsed class take the height on one of the coincident faces for its designated collapsed axis. Shrink U to exclude collapses absent at Y and use identical central disks on the two opposite duplicates. Their opposite weak comparisons force equality there. For each possible axis the chart for this chosen height is available by re-rooting on that face, with finitely many choices. Thus each regular handedness or designated collapse need only use **one** height and at most two full traces locally. The four-height proof already suffices.
+
+## The Cantor step
+
+The submitted Baire argument is valid. The actual orbit is free, so A(gt) = A(t) ∘ g⁻¹ is well defined. At a parameter in C each one-sided limit is J-invariant, since J fixes that parameter and preserves sides. At cuts with a common trace, convergence of nearby traces on a finite patch follows by approximating each by actual terms on that patch. C minus the countable orbit Gq is a dense Gδ in the perfect Cantor space. Its continuous countable image in the space of maps has a point with relatively open preimage **somewhere** by Baire. A cylinder here means its intersection with C minus Gq. One positive word maps C into the unpunctured cylinder, and preserves the complement of Gq. Invert precomposition to propagate constancy. The address .020202… has Cantor points on both sides, even after a countable deletion.
+
+**A direct proof uses less.** In hull coordinates put A₀(s)=s/3, B₀(s)=(2+s)/3. The positive word Wₙ=(A₀B₀)ⁿA₀² acts on C by
+
+    Wₙ(s) = q + (s/9 − q)/9ⁿ,       q = 1/4.
+
+Thus all of Wₙ(C) approaches q strictly from the left and q−Wₙ(q) = `2/9^(n+1)`. Write L⁻ and L⁺ for the full one-sided limits at q. By equivariance both traces at Wₙ(q) exist and equal L⁻ ∘ Wₙ⁻¹ and L⁺ ∘ Wₙ⁻¹ respectively, using the word as a deck element in precomposition. Each is J-invariant since Wₙ(q) belongs to C. **Both sequences converge to L⁻.** For any prescribed finite patch and tolerance, all actual samples sufficiently close on the left of q meet half the tolerance. For large n, samples from either side of Wₙ(q) can be kept in that same left interval. Pass to the limit there.
+
+By local finiteness, a neighborhood of L⁻ contains just that invariant limit. Eventually the two transported traces agree. Precomposition by a fixed Wₙ⁻¹ is injective, so L⁻ = L⁺. Transport to Gq. This proof requires only existence of both one-sided limits at q for this step. It needs neither a dense set of continuity points nor a common continuity modulus across fibers.
+
+## Impact and limits
+
+Uniform continuity on each old fiber gives the required one-sided limits and continuity off Gq by extension to that fiber's compact closure. Once the old jumps close, each coordinate extends to a continuous curve. Injectivity of the actual vertices makes it nonconstant. Project a compact subinterval with distinct endpoint values onto their difference direction and approximate equally spaced values by actual samples. In a fixed bounded region this forces order 1/r separated points. A finite cover by unit balls contradicts d < 1, supplied conditionally by [the earlier review](../closure/consequences.md). For a Lipschitz correction the old fiber already has zero length. The extra dense-pair variant of §4 needs its additional choice of action.
+
+In §5, two actual values strictly between distinct cuts keep the left traces distinct. Bounded oscillation supplies these left traces and J-invariance, contradicting countability. In §6 the direct argument still closes the old jumps. A jump larger than any fixed positive tolerance cannot accumulate on a compact interior interval by existence of the side limits. Thus a nonempty countable invariant set of new jumps is necessary under those regularity hypotheses. This does not construct an exact repair or exclude all possible exact unit sheets.
+
+The [two-copy comparison](mouth.md) checks the linked local geometric obstruction separately. Its constants play no role in the countability step.
+
+## Reproduction
+
+From the repository root, with Git, Bash, Python 3.12 and SymPy 1.14 for the mouth calculations. All finite comparisons use integers, fractions or algebraic identities. The topological and limit arguments above are mathematical checks. The earlier sign, oscillation and packing theorems are inputs.
+
+```sh
+git fetch --no-tags --depth=1 --filter=blob:none origin 558ba432130c81a06699411f45552012e18fa539
+p=audits/astra/four-d/c-379d01c795acf/belt
+bash "$p/replay.sh" | diff -u "$p/results.txt" -
+```
+
+[Saved output](results.txt) includes the pinned source checks. The finite address test checks 257 examples of the displayed affine identity. The general identity follows from A₀B₀(s)−q = (s−q)/9.
