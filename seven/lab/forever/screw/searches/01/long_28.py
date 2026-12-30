@@ -46,7 +46,10 @@ def old(f):
     return f
 
 
-def edge_arcs(point, tip, source, origin, counts, exempt=()):
+def edge_arcs(
+    point, tip, source, origin, counts, exempt=(), *,
+    rows=rows, faces=faces, base_faces=base_faces, old=old,
+):
     """Discard the complement of the suggested arcs with signed-volume tests."""
     assert len(source) in (3, 4)
     top, tests, allowed = source[:3]
@@ -91,10 +94,10 @@ def edge_arcs(point, tip, source, origin, counts, exempt=()):
 
     for sign in (1, -1):
         cover([[(a, b if sign == 1 else -b, c) for a, b, c in row] for row in H], 0, D)
-    return [control(point, tip, top, *arc, depth, origin) for arc in allowed]
+    return [control(point, tip, top, *arc, depth, origin, rows=rows) for arc in allowed]
 
 
-def control(point, tip, top, sign, lo, hi, depth, origin):
+def control(point, tip, top, sign, lo, hi, depth, origin, *, rows=rows):
     """Homogeneous Bernstein controls on a restricted semicircle."""
     a, b = map(point, rows[tip])
     z = point(top)

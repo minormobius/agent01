@@ -93,7 +93,7 @@ def close_H(pts, data):
     )
 
 
-def geometry(pts, data):
+def geometry(pts, data, *, core=len(base)):
     counts.clear()
 
     def patch(i, j, k):
@@ -112,7 +112,7 @@ def geometry(pts, data):
                     t = x * rat(8).root().inv()
                     la = rat(3) * t
                     nu = z - t - rat(k)
-                    if index < len(base):
+                    if index < core:
                         assert rat(-17, 10).hi < la.lo <= la.hi < rat(13, 50).lo
                         assert rat(-9, 10).hi < y.lo <= y.hi < rat(4, 5).lo
                         assert rat(-1).hi < nu.lo <= nu.hi < rat(11, 10).lo
@@ -151,7 +151,7 @@ def pair_cut(x, y, r, s, w):
     ]
 
 
-def excluded(pts, data, cells):
+def exclusion_counts(pts, data, cells, successes):
     @cache
     def point(name, i, j, m):
         return add(
@@ -160,7 +160,7 @@ def excluded(pts, data, cells):
         )
 
     totals = Counter()
-    assert set(cells) == {name + str(k) for name, k in product(fans, (0, 1))} - {"H1"}
+    assert set(cells) == {name + str(k) for name, k in product(fans, (0, 1))} - successes
     assert list(map(len, data)) == [22, 22]
     for name, (labels, tree) in cells.items():
         tag, k = name[0], int(name[1])
@@ -233,6 +233,11 @@ def excluded(pts, data, cells):
         for A, B in product(charts(u), charts(v)):
             visit(A, B)
         assert next(stream, None) is None
+    return totals
+
+
+def excluded(pts, data, cells):
+    totals = exclusion_counts(pts, data, cells, {"H1"})
     assert totals == {
         "split": 107,
         "distance": 233,

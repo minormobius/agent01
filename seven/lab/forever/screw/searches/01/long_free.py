@@ -42,7 +42,8 @@ from long_rim import geometry
 class Patch:
     """A box for one edge tip u and the next tip x about u, relative to O."""
 
-    def __init__(self, point, center, tip, U, sign, apex, j=0, D=1):
+    def __init__(self, point, center, tip, U, sign, apex, j=0, D=1, *, rows=rows):
+        self.rows = rows
         self.point = point
         self.center = center
         self.O = point(center)
@@ -68,6 +69,7 @@ class Patch:
                 self.apex if axis == 1 or i == 0 else None,
                 j,
                 D,
+                rows=self.rows,
             )
 
     @cached_property
@@ -174,7 +176,8 @@ def middle_alternative(left, right, labels, test, weak):
 class Bare:
     """A right edge-tip arc when the fan needs just one private tip."""
 
-    def __init__(self, point, C, tip, U, top, apex):
+    def __init__(self, point, C, tip, U, top, apex, *, rows=rows):
+        self.rows = rows
         self.args = point, C, tip
         self.U = U
         self.X = [u for u, _ in U]
@@ -187,7 +190,7 @@ class Bare:
     def halves(self, axis):
         assert axis == 0
         for i, U in enumerate(split(self.U)):
-            yield Bare(*self.args, U, self.top, None if i else self.apex)
+            yield Bare(*self.args, U, self.top, None if i else self.apex, rows=self.rows)
 
 
 def cone(left, right, z, index, weak=None):
@@ -250,7 +253,10 @@ def cone(left, right, z, index, weak=None):
         return missing
 
 
-def verify(v, point, certificate, exempt=None, *, defer=None, remote=None):
+def verify(
+    v, point, certificate, exempt=None, *, defer=None, remote=None,
+    fans=fans, rows=rows, faces=faces, base_faces=base_faces, old=old,
+):
     """Only the calling proof may supply additional cell obligations."""
     sides, table, tree = certificate
     l, r, *private = fans[v]
@@ -290,14 +296,17 @@ def verify(v, point, certificate, exempt=None, *, defer=None, remote=None):
                 A.pierce(cuts[k])
                 counts["pre"] += 1
 
-        arcs = edge_arcs(point, tip, record, point(C), counts, exempt.get(tip, ()))
+        arcs = edge_arcs(
+            point, tip, record, point(C), counts, exempt.get(tip, ()),
+            rows=rows, faces=faces, base_faces=base_faces, old=old,
+        )
         for U, (_, lo, _) in zip(arcs, record[2], strict=True):
             apex = tuple(record[0]) if lo == 0 else None
             if bare and tip == r:
-                out.append(Bare(point, C, tip, U, tuple(record[0]), apex))
+                out.append(Bare(point, C, tip, U, tuple(record[0]), apex, rows=rows))
                 continue
             for sign in (1, -1):
-                visit(Patch(point, C, tip, U, sign, apex))
+                visit(Patch(point, C, tip, U, sign, apex, rows=rows))
         assert next(stream, None) is None
         return out
 

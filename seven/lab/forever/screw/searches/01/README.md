@@ -8,6 +8,14 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Odd H and N close together with all fourteen edges covered](long_relay_n.md)** · [Replay](long_relay_n.py) · [Free-tip exclusions](long_relay_n_free.py)
+
+Changing I and J at alternate heights preserves the complete two-ring disks and recovers a second repeating star. With the new edge tips free, ten stars are still impossible on these inner positions. Only even H and M remain undecided.
+
+**[A six-triangle obstruction with both end controls](long_relay_free.md)** · [Replay](long_relay_free.py)
+
+On the previous fit N cannot close even in isolation with only six old faces. Changing either end of that chain permits a local completion. This gives a short test for new rows.
+
 **[Period two fits every edge and closes H at odd heights](long_relay_pair.md)** · [Replay](long_relay_pair.py) · [13 exclusions](long_relay_cells.json)
 
 Five alternations keep all seven boundary edges covered. For the first, every remaining star is classified with these tips fixed. The single success per two heights repeats over the whole interior of the tails.
