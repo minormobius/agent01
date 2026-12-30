@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 89 sixth-band edges and three independent repairs](long_straight6.md)** · [Sharp fixed-strip bound](long_straight6.py) · [Nonperiodic sequences and 38 stars](long_straight_switch.py)
+
 **[Complete fifth rings with four times the marked density](long_straight5.md)** · [Strip and packing replay](long_straight5.py) · [Construction data](long_straight5.json) · [Why two gaps had to move](long_straight_rim.py)
 
 **[Complete fourth rings at cubic growth](long_straight.md)** · [Replay](long_straight.py) · [Construction data](long_straight4.json)
