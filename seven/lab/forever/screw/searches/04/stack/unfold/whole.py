@@ -46,7 +46,7 @@ for bf,ks in fib.items():
         for (a,b),(c,d_) in itertools.combinations(fo,2):
             for x,y in ((a,b),(b,a)):
                 for s,t in ((c,d_),(d_,c)): cl(-lit(x,s),-lit(s,y),-lit(y,t));cl(-lit(s,x),-lit(x,t),-lit(t,y))
-nplace=0;mixv=[]
+nplace=0;mixv=[];mixL={}
 for bf,ks in fib.items():
     nn=norm[bf]
     for bc in bf:
@@ -59,7 +59,7 @@ for bf,ks in fib.items():
             L_=sorted({lit(a,c) for a in by[i] for c in by[j]},key=abs);nplace+=1;hi,lo_=at(i,j,nn,1),at(i,j,-nn,1)
             for l in L_[1:]: pass
             if len(L_)==1: cl(-L_[0],hi);cl(L_[0],lo_);continue
-            M_=new();mixv.append(M_);cl(*[-l for l in L_],hi);cl(*L_,lo_)
+            M_=new();mixv.append(M_);mixL[M_]=L_;cl(*[-l for l in L_],hi);cl(*L_,lo_)
             for l in L_[1:]: cl(-L_[0],l,M_);cl(L_[0],-l,M_)
             cl(-M_,at(i,j,nn,0));cl(-M_,at(i,j,-nn,0))
             for o,q_ in ((i,j),(j,i)):

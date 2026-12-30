@@ -59,4 +59,4 @@ It said: nothing lies between two neighbouring faces of an accordion; carry a fa
 - Limits with vertical faces. For single stars see [../one_star/](../one_star/README.md).
 - Endless sheets that do not collapse onto a surface over the plane.
 
-**Next.** Done in [../unfold/](../unfold/README.md): 4 and 5 layers can be built. The whole tiling cannot be pried off these surfaces to first order: a patch of 30 or 34 triangles is impossible.
+**Next.** Done in [../unfold/](../unfold/README.md): 4 and 5 layers can be built. Beyond that, a patch of 30 or 34 triangles cannot open to first order, but it does open to second order.

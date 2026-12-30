@@ -4,7 +4,8 @@
 
 **Short answer.** The {3,7} disks of 4 and 5 layers can be folded flat onto the FCC surface and then pried apart into real sheets: exactly unit edges, nothing touching. Five layers take ten seconds, checks included.
 
-**It does not go on for ever.** On all four repeating surfaces we have, a patch of 30 or 34 triangles cannot be pried apart to first order, whatever the order of the layers and however the folds nest. The whole folded tiling contains that patch.
+**First order stops there, second order does not.** On all four repeating surfaces we have, a patch of 30 or 34 triangles cannot be pried apart to first order, whatever the order of the layers and however the folds nest. But all four patches **do open to second order**: real sheets
+exist as close to the fold as we looked, with gaps that shrink like the square of the distance. So nothing found so far closes this route. A 6-layer disk has not been built this way yet.
 
 These are not record disks. Seven layers are known by growing ([seven/lab/README.md](../../../../../../README.md)). What is new is the route: it starts from a surface that carries the whole infinite tiling.
 
@@ -30,7 +31,7 @@ stored one (Newton-Kantorovich), far closer than the smallest gap. The residual 
 4. Two layers that meet at an edge or corner can pass each other on several sides. [flip.py](flip.py) picks one side each and changes only choices named in the linear programme's own certificate of failure.
 5. Step along the motion (largest move 0.3) and bring the edges back to 1 with Newton.
 
-## Why it stops
+## Why first order stops
 
 With strict orders (no fold inside a fold) 6 layers is contradictory on all four surfaces. [mincore.py](mincore.py) finds a small set of triangles that already forces a nested fold. [whole.py](whole.py) then takes that patch and
 lets one solver choose everything: the order of the layers, which folds nest, which side each mouth opens, and which plane separates layers that meet at an edge or corner.
@@ -44,7 +45,7 @@ lets one solver choose everything: the order of the layers, which folds nest, wh
 
 `bash blocked.sh` repeats this and the controls below.
 
-**The patch** is two special triangles (the ones covered by folds) joined by a chain of plain ones. The fold fixes it completely, and every centre of a surface lies in the same infinite fold, so this rules out the whole tiling there, not only one disk. Taking other centres of
+**The patch** is two special triangles (the ones covered by folds) joined by a chain of plain ones. The fold fixes it completely, and every centre of a surface lies in the same infinite fold, so no first-order motion opens the whole tiling there. Taking other centres of
 these surfaces gave another 16 impossible patches and one that can be built (below).
 
 **Checks.**
@@ -53,18 +54,40 @@ these surfaces gave another 16 impossible patches and one that can be built (bel
 - Put the rest of their stars back on those two bare folds and nesting becomes impossible: 20 of the 21 kinds of 5-corner on the four surfaces, with the last one unsettled (the solver stopped without an answer).
 
 **What this does not prove.**
-- "Impossible" is strict and first order. A motion where some gap opens only to second order is not excluded.
+- "Impossible" is strict and first order only. The next section shows that these same patches open to second order.
 - Four surfaces are not all surfaces. That every such surface has a blocked patch is a guess.
 - A finite disk has freedom at its rim, so 6 layers from these surfaces with some other choice of rim folds is open. One choice was tried here (57 triangles) and is impossible too.
 - Sheets not close to a folded surface are untouched. The known 7-layer disks are of that kind, as far as we know.
 
-**Correction.** The first version of this note (30 December, 05:49) said that 31 of 32 "minimal ways to nest" were impossible and listed one as undecided. That list was incomplete: the program fixed one mouth per nested corner and left out larger nestings. One patch alone has 15,200 mouth
+## Second order: the patches open
+
+[near.py](near.py) pins the opening to a small size, lets every pair of touching triangles have its own tilting plane, and raises the gaps with the edges held at exactly 1. Then it pulls the open sheet back towards the fold while keeping a given gap.
+
+| Surface | Gap kept / farthest corner from the fold | ... | ... | Closest pull | Gap goes like distance to the power |
+| --- | --- | --- | --- | --- | ---: |
+| FCC | 1.5e-2 / .176 | 1.7e-3 / .052 | 1.7e-4 / .015 | 1.7e-5 / .0048 | 1.7 to 2.0 |
+| `base_12_1` | 1.0e-3 / .082 | 1.1e-4 / .031 | 1.1e-5 / .010 | 1.1e-6 / .0033 | about 2.2 |
+| `base_12_2` | 2.2e-2 / .170 | 2.5e-3 / .061 | 2.5e-4 / .021 | 2.5e-5 / .0072 | 2.1 to 2.2 |
+| `base_12_11` | 2.6e-2 / .199 | 2.8e-3 / .069 | 2.8e-4 / .025 | 2.8e-5 / .0087 | 2.0 to 2.3 |
+
+The layer order never changes on the way in, two corner pairs stay nested, and no edge passes through a triangle. A gap that shrinks like the square is invisible to first order, so this agrees with the table of NOs. `bash opens.sh` repeats all of it in about a minute.
+Both ends of each pull are in `sheets/patch_open_*` and `sheets/patch_near_*`, certified (closest parts at least 2.2e-6, exact sheet within 1e-14).
+
+**How it was found.** Of the 15,200 mouth patterns, the ones with only two nested places were tried first. Between 2 and 10 of the first 26 to 210 orders opened, depending on the surface.
+**Controls.** The 37-triangle patch opens with its known order. Two whole stars with nested folds also open to second order, though not to first. The method can miss: from its own known order it failed to open the plain 3-layer disk, which does open. So a NO from `near.py` means nothing; only its sheets count.
+
+**What this does not show.** That whole disks of 6 or more layers open: many patches would have to open at once. "As close as we looked" is 0.003 to 0.009, not a proof of the limit.
+
+## Corrections
+
+**06:05 on 30 December.** That version concluded that the whole folded tiling "cannot be pried off" these surfaces and proposed loose sheets instead. The first-order statement stands. The conclusion was too strong.
+
+**05:49 on 30 December.** The first version of this note said that 31 of 32 "minimal ways to nest" were impossible and listed one as undecided. That list was incomplete: the program fixed one mouth per nested corner and left out larger nestings. One patch alone has 15,200 mouth
 patterns. The table above replaces it and covers all of them.
 
 [corner_rule.py](corner_rule.py) adds to Astra's rules that every pair of corners needs one displacement that suits all triangles around it. In its weak form (valid in the limit) it still allows 6 layers on three surfaces.
 
 ## Next
 
-1. Second order: can the 30-triangle patch open when some gaps are allowed to vanish to first order? If not, sheets close to these surfaces are ruled out altogether.
-2. Do two special triangles near each other always make a blocked patch? A yes would close the tight route for every repeating surface.
-3. If both close, the construction has to be loose: gaps that do not shrink to zero.
+1. A 6-layer disk to second order: order the layers so that nesting appears only in patches like these, start from the first-order motion that ignores the nested places (it exists), and repair with `near.py`'s method, adding triangle pairs only as they come close.
+2. Find the second-order rule behind the patch by hand. If the opening can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
