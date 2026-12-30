@@ -128,9 +128,15 @@ So over a piece that folds over, keeping to one side of the surface locks, in th
 
 The obvious cure is to have every large piece above or below its copy. [pieces.py](pieces.py) lists all places where two copies lie on each other: 5 large pieces (65, 33, 28, 28, 28 triangles), all others 3 or fewer. All five can be above or below at once. That takes at least 4 nested pairs, and up to turning everything over there are exactly 16 orders with 4, and 756 with at most 12.
 
-It makes things worse. The two of the 16 checked exactly have 62 and 74 locked pairs. For 11 more, the best motion found leaves 62 or 74 shut as well; 3 were not settled. So there is a second kind of lock, not understood yet.
+It makes things worse. All 16 orders with 4 nested pairs, each checked with lockset.py (`patches/ring_124_vertical_orders.json`):
 
-Not settled: whether any order at 124 triangles has few enough locked pairs to open. At most 8 shut pairs is impossible with up to 6 nested pairs; more is undecided. All locks here are first order.
+| Locked corner pairs, of 249 | 62 | 74 | 75 |
+| --- | ---: | ---: | ---: |
+| Orders | 8 | 7 | 1 |
+
+This is a second kind of lock. In orders a and b, corners stick in twos. Here three or more corners at one place move as one, over the same region: stacks of three to seven copies. The 53 triangles inside those stacks (order v) lock on their own, 35 pairs. Why is not understood yet. The 740 orders with 5 to 12 nested pairs are not checked.
+
+Not settled: whether any order that mixes the two kinds has few enough locked pairs to open at 124 triangles. At most 8 shut pairs is impossible with up to 6 nested pairs; more is undecided. All locks here are first order.
 
 A second-order YES is weak too: the same kind of test, run on the second 69-triangle order, said it opens, but 3 short builds did not get there.
 
@@ -139,6 +145,8 @@ A second-order YES is weak too: the same kind of test, run on the second 69-tria
 **Not working yet.** The whole 6-layer disk. The best motions found for it still break about 70 to 120 conditions, and a sheet built from one has 1,650 crossing pairs of triangles. The order there was picked for few nested places, not for few shut gaps.
 
 ## Corrections
+
+**10:31 on 30 December.** That version said 11 of the 16 orders had only a best motion and 3 were not settled. The right numbers then were 9 and 4. All 16 are now checked.
 
 **10:05 on 30 December.** That version offered "above or below, never on one side of the surface" as a working rule that would avoid the locks. For the 34-triangle lock it does. For the whole 124-triangle patch it fails, see above.
 
