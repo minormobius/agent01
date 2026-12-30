@@ -78,6 +78,8 @@ An endless sheet cannot grow fast on average: the mean of (gap ratio)^D is at mo
 
 Warnings. These are a few patches found by a local search, in floating point. Less growth and less room went together, so the table does not say which of the two pins the motion. The bound on growth holds on average only, and says nothing about an individual corner. And a corner that hardly moves has no well-defined ratio: such corners are common in these patches, and there an edge may stay unmarked whatever the rest does.
 
+**Exact edges alone do not force one matching (30 December).** Two sides of a sheet that meet along a zigzag can be matched in two ways, layer by layer in turn, with exact edges and no crossing, on a certified patch with three complete rings: [screw/searches/02](screw/searches/02/README.md). So the target has to use growth or the whole sheet.
+
 **A remark on repairs.** [Paper 2](https://proofs.mino.mobi/seven/papers/p2/paper) already says that no exact sheet has all its folds close to a periodic pattern with simple corners. That includes the surface under Codex's near-unit sheets, so no small repair of them exists. Its proof is worth reusing: a stack of ordered layers has a top and a bottom copy, and those two exact copies cannot lie side by side.
 
 ## 5. A shortcut that does not work
