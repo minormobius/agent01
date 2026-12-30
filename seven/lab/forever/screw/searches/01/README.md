@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[46 of 89 sixth-ring fans together, with four forced changes](long_six.md)** · [Exact replay](long_six.py) · [Witness](long_six.json) · [Local exclusions](long_block.py) · [Refit search](long_search.py)
+
+Every screw step has 101 full stars. Closing types 69 and 81 requires moving an adjacent edge tip more than .109 and .121 respectively. At 56 and 82 both middle vertices force triangle crossings even after .001 perturbations of the retained coordinates. The sixth band remains incomplete.
+
 **[Five complete rings on a doubly infinite screw strip](long_five.md)** · [Exact replay](long_five.py) · [Witness](long_five.json)
 
 All 34 fourth-ring types now have seven faces at every index. The construction takes the long fourth-step chord at rise 0.45990152075… and verifies all 336,509 triangle-pair representatives. Every spine vertex has its full five-ring disk. Growth beyond the 89 boundary types remains open.

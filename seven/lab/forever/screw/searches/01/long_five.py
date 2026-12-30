@@ -10,7 +10,7 @@ if not __debug__:
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parents[1]))
 import check as proof
-from strip import build, topology, shifted
+from strip import build, extend, topology, shifted
 
 
 def ball(block, depth):
@@ -35,8 +35,9 @@ def ball(block, depth):
 
 def realize(data):
     depth = data['rings']
-    block,parents = build(depth)
-    levels = topology(depth,block,parents)
+    selected = data.get('extra',[])
+    block,parents = extend(depth,selected) if selected else build(depth)
+    levels = topology(depth,block,parents,selected)
     assert data['rise_squared']=='(1+sqrt(2))/(10+sqrt(2))'
     one,rat = proof.one,proof.rat
     root = rat(2).root()
