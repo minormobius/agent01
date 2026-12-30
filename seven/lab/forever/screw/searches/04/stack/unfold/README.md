@@ -214,6 +214,19 @@ What counts for the folded tiling is how near to the fold such a sheet can live.
 
 So the puller works on the control, and the 85 is held at about a third of an edge length. That can still be a local dead end, not a proof that its order cannot reach the fold.
 
+### Growing next to the fold: 92 triangles that come down to it
+
+Same grower, but no corner may go further than 0.4 from the fold and every layer pair must be in the asked order at every step (`bash fold.sh`). In 10 minutes: 92, 90 (room 0.6), 85 and 69 triangles (room 0.3), each one certified disk. Then pulled in:
+
+| Sheet | Gap | Farthest corner from the fold | Layers out of order |
+| --- | ---: | ---: | ---: |
+| 69 triangles, new order | 0.0002 | 0.003 | 0 of 87 |
+| 92 triangles | 0.0027 | 0.115 | 0 of 186 |
+| | 0.0010 | 0.064 | 0 of 186 |
+| | 0.0009 | 0.060, still falling | 0 of 186 |
+
+`sheets/fold_69b.json` and `sheets/fold_92.json` are certified. The 69 is as good as at the fold. The 92 behaves like the control: distance falls with the gap. A limit of zero is what the numbers suggest, not something proved. Neither sheet contains any of the 13 known lock patterns; the whole patch must contain at least one, so the hard part still lies in the last 32 triangles.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide

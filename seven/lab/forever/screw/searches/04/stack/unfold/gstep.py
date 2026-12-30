@@ -61,7 +61,7 @@ for tr in range(int(os.environ.get('TRY','2'))):
     x=newton(X+(rnd.normal(size=X.shape)*.01*tr))
     if not np.isfinite(x).all(): continue
     if abs(x-P0).max()>RH: x=newton(P0+(X-P0)*.95*RH/abs(X-P0).max())
-    N,nn=start(x);t,x,N1,c1=climb(x,N,RH,int(os.environ.get('ITS','25')),float(os.environ.get('GOAL','2e-4')));cr=crossing(x) if t>1e-7 else ['no gap'];ok=t>1e-7 and not cr
+    N,nn=start(x);t,x,N1,c1=climb(x,N,RH,int(os.environ.get('ITS','25')),float(os.environ.get('GOAL','2e-4')));cr=crossing(x) if t>1e-7 else ['no gap'];wr=sum((lit(a,b) in mo)!=v for (a,b),v in realised(x).items());ok=t>1e-7 and not cr and (wr==0 or not os.environ.get('STRICT'))
     if best is None or t>best[0]: best=(t,ok,len(cr))
     if ok: json.dump({'P':x.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':t,'planes':[[key(a),key(b),n.tolist()] for (a,b,_,_),n in zip(PR_,N1)]},open(out,'w'));break
-print(f'GROW {len(faces)} triangles margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else ('crossing' if best and best[0]>1e-7 else 'shut'),f'watched {np_} {time.time()-T0:.0f}s',flush=True)
+print(f'GROW {len(faces)} triangles margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else ('crossing' if best and best[0]>1e-7 else 'shut'),f'wrong {wr} watched {np_} {time.time()-T0:.0f}s',flush=True)
