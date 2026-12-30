@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Closing 81 and 130 together while retaining 53 of 54 swap centers](long_exchange.md)** · [Replay](long_exchange.py) · [Witness](long_exchange.json)
+
+All inner vertices move less than .041. The displaced center 70 remains individually possible on the new inner strip.
+
 **[Tip 170 must move more than .0277 between the 81 and 130 completions on swap](long_disagree.md)** · [Replay](long_disagree.py) · [Exclusion search](long_link.py)
 
 Both centers are possible separately after removing the whole sixth band. Their tip sets are disjoint. The search also regenerates the 13 single-center and two neighboring exclusions on the 64-fan geometry.
