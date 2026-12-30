@@ -316,8 +316,22 @@ Bent for 540 s each, two sheets grown this way end lower than the two best of th
 | ordinary, from `outward_5a` | 49.6 | 37.7 | 39.0 | 27 |
 | ordinary, from `outward_5b` | 53.7 | 42.6 | 44.8 | 6 |
 
-The misfit stops falling when the springs are stiffened at 324 s; whether it would have gone on falling with soft springs was not tried. In all four the first five layers have lost their motion too. The runs at five
+Stiffening the springs at 324 s is not what stops them: the first of these sheets, bent for 900 s with soft springs all the way, ends at
+22.1, the same place. A sheet grown the same way from `outward_5b` (another seed) ends at 32.4. Plain bending gets stuck. In all four the first five layers have lost their motion too. The runs at five
 layers that worked reached a misfit of 1 or less within 23 s.
+
+**Bending in turns gets past that.** When it is stuck the misfit sits in few places: 6 of the 1,625 corners hold half of the 22.1, 18 hold 90%, most of them in rings 4 and 5. `turns.py` picks such a corner,
+cuts the last two layers around it (4 to 58 corners), has `roll --resume --free --face` plant them again by the motion the rest of the sheet has now, bends on, and keeps the result only
+if the misfit is less. From the first sheet of the table:
+
+| run | cores | time | misfit from | to |
+|---|---|---|---|---|
+| plain bending, soft springs | 1 | 900 s | | 22.1 |
+| turns, 9 s of bending after each repair, 50 rounds | 2 | 8 min | 44.9 | 18.6 |
+| turns, 28 s after each repair, 30 rounds | 4 | 15 min | 18.6 | 5.0 |
+
+A repair in ring 4 takes out about 47 corners and needs the longer time: after 9 s it looks worse than what it replaces. At 5.0 two corners hold half of what is left. Until edges are put back
+at 1 none of these sheets crosses itself, but they are strained by up to 2.6% and are not exact sheets.
 
 The score was also tried as a force inside `roll` while the layer grows, and dropped: with the corners held still, 30,000 steps of L-BFGS bring the misfit of the lab's
 `side_6`, which can move, only down to 20, so a force taken from it would point the wrong way. It needs a better inner solver first.
@@ -335,6 +349,5 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Six layers: growing by the motion lowers the misfit, from about 39 to 22 at best. What is left to try is more time with soft springs, and doing it in turns: bend, cut the stars that hold most of the misfit, plant them again by the motion
-   the rest has now, and keep the result only if the misfit falls. The lab's `side_6` shows that six layers can be done. If that fails, stop here: 3, 4 and 5 layers are answered.
+1. Six layers: go on with `turns.py` from misfit 5.0. At 0, put the edges back with `outward --warm`, then `check.py` and `certify.py`. The lab's `side_6` shows that six layers can be done.
 2. Growing magical-thompson's folded sheet without opening it.
