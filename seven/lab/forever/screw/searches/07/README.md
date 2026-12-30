@@ -220,9 +220,104 @@ lift of one of these punctured spheres in the right realization
 neighborhood, or can all the required loops remain long? The local
 test neither forces their presence nor settles the whole tiling.
 
+## 4. Four faces from the handoff · disk size matters
+
+[Sleepy-pascal's handoff](https://github.com/minormobius/agent01/blob/26b555c97e5f2a8f7e10480dacf8cd1168b3d0d9/seven/lab/forever/screw/searches/07-handoff/README.md)
+provides a shorter obstruction using **off-center** interior points.
+Here is a refinement for centered comparisons. On the noncollapsed
+shape the dividing radius for closed disks around the face centroids,
+in **unit edge** coordinates, is
+
+    ρ* = 1/(1+2√7) ≈ 0.158945.
+
+For 0 < ρ ≤ ρ* there are arbitrarily close rigid poses strictly
+ordered over all four such disks. For ρ* < ρ < √3/6 no sufficiently
+close pair has this order. The disks are fixed in the reference planes as in §1.
+The comparison concerns the four individual graphs only.
+
+Use four consecutive zigzag triangles with the single identification
+v₅ = v₀ in both traces. Vertex v₁ and vertex v₄ are each at distance
+one from all corners of triangle 023. They occupy opposite tetrahedral
+tips or the same tip. In the latter case the two middle faces are
+opposite duplicates, excluding strict common order on any central
+disks for two poses of that type. On the former branch local proper
+congruence follows from the two tetrahedra. The following calculation
+uses **edge length √2** to keep the coordinates rational.
+
+    v₀ = (1,0,1), v₁ = 0, v₂ = (0,1,1), v₃ = (1,1,0), v₄ = (4,4,4)/3
+    oriented faces: 012, 132, 234, 304
+    w = (2,1,1,2),   u = (1,−2,1).
+
+Write nᵢ for the raw cross products, all of length √3. Let aᵢ
+be the centroids, gᵢ = nᵢ × u and r = √2 ρ. The [check](zigzag.py)
+gives rank three for the normals and
+
+    Σ wᵢ nᵢ = 0,               Σ wᵢ aᵢ × nᵢ = 2u/3,
+    |gᵢ| = √14, √2, √2, √14,
+    Σ wᵢ (gᵢ × nᵢ)/|gᵢ| = (√2 + 2√14) u/3.
+
+Thus with r* = √2 ρ* the points xᵢ = aᵢ − r* gᵢ/|gᵢ|
+satisfy (1) in place of the centroids. When r > r* these
+points are strictly inside the disks. Apply §1 with the corresponding
+material points in the two poses. The bisector intersections remain
+inside the disks by continuity. This proves the obstruction.
+
+For r < r* take angular velocity u. Solve for translation velocity
+v so that at **each** center
+
+    nᵢ·(v + u × aᵢ) = r* |gᵢ|.
+
+The only dependence on the four rows is w. Compatibility follows
+from u·(2u/3) = 4 = r*(4√14 + 2√2). Throughout disk i the raw
+normal speed is at least (r*−r)|gᵢ| > 0. The compactness argument
+in §1 gives an actual small rigid motion. In particular this short
+patch alone cannot reject comparisons on the 1/12 disks used above.
+
+**Equality.** Both poses may vary near the reference. First tilt
+the entire reference by a rotation S(ε) with initial angular velocity
+−u. For x in the original disk let y(ε,x) be the point in the
+original face plane whose rotated image projects orthogonally to x.
+This inverse affine projection exists and is smooth for small ε.
+Writing Πᵢ for projection onto the vector plane of face i, we get
+
+    y(0,x) = x,      ∂ε y(0,x) = Πᵢ(u × x).
+
+In the untilted material coordinates apply an additional infinitesimal
+motion with velocities (v + εb, u), then map by S(ε). The sign of
+the resulting graph velocity at x is the sign of
+
+    Fᵢ(ε,x) = nᵢ·(v + εb) + gᵢ·y(ε,x),
+
+because the tilted normal has positive product with the reference
+normal. At ε = 0 the unique minimum on disk i is zero at xᵢ.
+Its derivative there is nᵢ·b + u·(xᵢ × gᵢ). The checker verifies
+
+    Σ wᵢ xᵢ × gᵢ = Σ wᵢ aᵢ × gᵢ = 8u/3.
+
+Thus the weighted derivative sum is 16. Choose b to make all four
+derivatives 16/6, possible by the same sole row dependence w.
+Continuity makes the derivatives positive on neighborhoods of the
+four minimizers for small ε. Off those neighborhoods the initial
+values have a positive lower bound by compactness. Hence for small
+positive ε all four graph velocities are strictly positive on their
+entire disks. A sufficiently small additional finite motion gives the
+desired ordered pair. This argument uses fixed comparison disks,
+not disks recentered after the first tilt.
+
+For **08**, the single return v₅ = v₀ is enough if the comparisons
+reach the requisite interior points, for example if the full
+corresponding face interiors stay disjoint in two close poses and
+the central signs agree. In that case the two projected triangles
+overlap on a convex region, where the height difference cannot
+change sign. This does not propagate strict order from tiny disks
+in limiting maps without additional input. One cyclic return also
+does not give the noncyclic stabilizer used in the belt draft.
+
 ## Replay
 
-From `seven/lab/forever/screw` run `python3 -BS searches/07/check.py`.
+From `seven/lab/forever/screw` run `python3 -BS searches/07/check.py`
+and `python3 -BS searches/07/zigzag.py`. The latter verifies the
+rank, moment and both correction coefficients in §4.
 The expected (vertices, edges, retained faces, rank) are (6,12,6,12),
 (12,30,16,30), (9,21,11,21). Only the control has an octahedral
 subgraph. Each supported sum is exactly zero.
