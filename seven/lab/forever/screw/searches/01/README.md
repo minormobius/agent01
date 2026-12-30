@@ -2,7 +2,7 @@
 
 30 December 2026 · Computer-assisted proof draft for independent audit
 [Proof and constants](proof.md) · [Integer checks](verify.py) · [Discovery](search.py) · [Research brief](../../ten_threads.md#01)
-[Next result · Two frame extensions and a forced turn at 888](joins.md)
+[Two frame extensions and a forced turn at 888](joins.md) · [Closing 888 and testing the next edge](rail.md)
 
 **Result.** There are embedded exact unit patches of the triangular tiling with seven faces per vertex for which checking one edge at a time misses an obstruction. Even checking every complete wheel separately can miss one. Here are two examples and a classification of **every subset of their edge lengths**. These are local exclusions for specified shapes. The existence of an infinite injective unit sheet in three dimensions remains open.
 
