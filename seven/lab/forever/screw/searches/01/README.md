@@ -8,7 +8,11 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
-**[Latest result · The 39-face patch cannot accumulate](stack.md)**
+**[Where the searches meet](synthesis.md)** · [Four paths between folded strips](four_paths.md) · [Ring seven on the folded FCC cell](fcc_order.md) · [Short replay](fcc_four.py)
+
+The FCC proof draft uses 96 faces for each of six center labels. It allows nested folds. The exclusion applies within 1/1000 per vertex of the specified folded template.
+
+**[The 39-face patch cannot accumulate](stack.md)**
 
 In any injective unit sheet, this old D boundary shape occurs at most polynomially often in graph balls, even allowing arbitrary new folds. The last step compares six triangles that approach the same limiting triangle. It rules out recurrence of this local geometry. Other shapes remain open.
 
