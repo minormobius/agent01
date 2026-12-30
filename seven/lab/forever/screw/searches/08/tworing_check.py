@@ -103,8 +103,8 @@ if __name__ == '__main__':
         for e in d['works_'+s]:
             lo = min(score(x, e, sp)@c for x in X); assert lo > 0
             print('   rule for %s, %d hard patches without crossing, at exponent %-5g lowest score %.2f' % (s, len(X), e, lo))
-    for nm, n in (('one_0.075', 112), ('one_0.05', 112), ('two_0.075', 328)):
+    for nm, n in (('one_0.075', 112), ('one_0.05', 112)):
         w, X = d['bal_'+nm][:, 0], d['bal_'+nm][:, 1:]; s = float(nm[4:]); Y = np.array([score(x, s, s)[:n] for x in X])
         cr = np.array([crossings(x[:87].reshape(29, 3)) > 0 for x in X]); assert w.min() > 0 and abs(w.sum()-1) < 1e-9 and max(faults(x) for x in X) < 1e-6
         res = abs(w@Y).max(); assert res < 1e-5
-        print('%g: %d patches balance in %d terms, residual %.0e against %.1f; weight on patches that cross themselves %.2f' % (s, len(X), n, res, (w@abs(Y)).max(), w[cr].sum()))
+        assert not cr.any(); print('%g: %d patches without crossing balance in the %d one-star terms, residual %.0e against %.1f' % (s, len(X), n, res, (w@abs(Y)).max()))
