@@ -1,0 +1,40 @@
+PASS: 6 corners and 12 triangles a cell, unit edges, a graph over the plane; 5 triangles at the special triangle's corners, 7 elsewhere; shadows [-3, -3, -3, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+centre 0 radius 5: 617 corners, 847 faces, 206 base faces, most layers 21, inconsistent 0
+1876 corner pairs, 86 independent order choices
+consistent 0
+centre 0 radius 6: 1625 corners, 2240 faces, 301 base faces, most layers 49, inconsistent 0
+10378 corner pairs, 329 independent order choices
+CONFLICTS 412
+centre 0 radius 6: 1625 corners, 2240 faces, 301 base faces, most layers 49, inconsistent 0
+10009 corner pairs, 797 independent order choices
+consistent 0 control
+centre 1 radius 5: 617 corners, 847 faces, 171 base faces, most layers 24, inconsistent 0
+2076 corner pairs, 61 independent order choices
+consistent 0
+centre 1 radius 6: 1625 corners, 2240 faces, 262 base faces, most layers 51, inconsistent 0
+11264 corner pairs, 400 independent order choices
+CONFLICTS 228
+centre 1 radius 6: 1625 corners, 2240 faces, 262 base faces, most layers 51, inconsistent 0
+10951 corner pairs, 856 independent order choices
+consistent 0 control
+PASS: 6 corners and 12 triangles a cell, unit edges, a graph over the plane; 5 triangles at the special triangle's corners, 7 elsewhere; shadows [-3, -3, -3, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+dual backtracks and seven-step circuits 84
+verified total orders, through, fold vs through, fold pairs 68 70 46 12
+rings 3 center 0 vertices 85 max layers 9 inconsistent corner model False inconsistent through/fold model False
+verified total orders, through, fold vs through, fold pairs 52 150 44 13
+rings 3 center 1 vertices 85 max layers 11 inconsistent corner model False inconsistent through/fold model False
+verified total orders, through, fold vs through, fold pairs 127 546 152 48
+rings 4 center 0 vertices 232 max layers 13 inconsistent corner model False inconsistent through/fold model False
+verified total orders, through, fold vs through, fold pairs 101 674 192 69
+rings 4 center 1 vertices 232 max layers 15 inconsistent corner model False inconsistent through/fold model False
+verified total orders, through, fold vs through, fold pairs 206 3462 712 287
+rings 5 center 0 vertices 617 max layers 21 inconsistent corner model False inconsistent through/fold model False
+verified total orders, through, fold vs through, fold pairs 171 3968 960 380
+rings 5 center 1 vertices 617 max layers 24 inconsistent corner model False inconsistent through/fold model False
+verified total orders, through, fold vs through, fold pairs 301 19748 4140 1828
+rings 6 center 0 vertices 1625 max layers 49 inconsistent corner model True inconsistent through/fold model False
+corner reversal [(0, 52), (2, 16), (17, 1), (55, 7), (93, 6), (255, 12), (156, 42), (56, 121), (17, 537), (8, 871), (16, 328), (52, 121), (88, 73), (241, 24), (147, 5), (52, 0)]
+verified total orders, through, fold vs through, fold pairs 262 22180 4180 1849
+rings 6 center 1 vertices 1625 max layers 51 inconsistent corner model True inconsistent through/fold model False
+corner reversal [(0, 10), (1, 37), (15, 108), (51, 179), (143, 37), (384, 21), (625, 4), (1017, 5), (385, 12), (143, 42), (51, 121), (15, 202), (1, 42), (0, 12), (3, 5), (10, 0)]
+nested unit folds, offsets and angles tending to zero, pass

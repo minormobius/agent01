@@ -1,0 +1,42 @@
+0.4500 five_rings.json 55
+0.4500 five_rings_b.json 55
+0.4250 four_rings.json 21
+0.4250 three_rings.json 8
+0.4150 two_rings.json 3
+0.1000 rise10.json 8
+0.2000 width3.json 8
+0.0300 few_0300.json 8
+0.0140 oneway_0140.json 8
+0.0148 pair_0148.json 8
+0.0205 pair_0205.json 8
+0.0326 pair_0326.json 8
+0.0140 four_014.json 21
+0.1410 split_141.json 8
+0.1600 split_160.json 8
+0.0140 three_014.json 8
+0.0200 three_020.json 8
+0.0300 three_030.json 8
+0.0500 three_050.json 8
+0.0700 three_070.json 8
+0.1000 three_100.json 8
+0.1200 three_120.json 8
+0.1410 three_141.json 8
+0.1600 three_160.json 8
+0.1800 three_180.json 8
+0.2000 three_200.json 8
+0.0300 two_030.json 3
+0.0500 two_050.json 3
+0.0700 two_070.json 3
+0.1000 two_100.json 3
+0.1800 two_180.json 3
+0.2000 two_200.json 3
+central lower count differs five_rings.json mmm++++ 0
+central lower count differs five_rings_b.json mmm++++ 0
+central lower count differs four_rings.json +-+--+m 3
+central lower count differs three_rings.json +-+--+m 3
+closed stars 341
+low 20 definite splits 0 possible splits 1
+exceptions ['split_141.json']
+high 12 definite splits 11 possible splits 11
+exceptions ['width3.json']
+128 cyclic words, every deletion sequence leaves the absolute sign imbalance

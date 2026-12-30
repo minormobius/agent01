@@ -1,0 +1,10 @@
+1. piece: 42 corners, 99 edges, 56 faces; 12 corners have seven faces, the others at most four; rims of 6, 6, 18 corners
+2. exact unit edges within 1e-10 of the listed points (inverse at most 51)
+3. seen from above: least face area 0.0274, all 1540 pairs of faces side by side, least margin 0.00549
+4. cuts 33-4-19 and 40-11-29 held: the other edges are still independent (inverse at most 57)
+PASS
+base chi -1 rims [6, 6, 18] cut disk chi 1 rim [38] edges 103 slits [(4, 19), (4, 33), (11, 29), (11, 40)]
+oriented projections 56 separated pairs 1540 integer margins > .005 in unit coordinates
+99 independent rows, right inverse infinity norm < 51 defect < 1e-5
+95 independent rows, right inverse infinity norm < 57 defect < 1e-5
+sample cyclic band retractions with degree one 1344
