@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Five complete rings on a doubly infinite screw strip](long_five.md)** · [Exact replay](long_five.py) · [Witness](long_five.json)
+
+All 34 fourth-ring types now have seven faces at every index. The construction takes the long fourth-step chord at rise 0.45990152075… and verifies all 336,509 triangle-pair representatives. Every spine vertex has its full five-ring disk. Growth beyond the 89 boundary types remains open.
+
 **[A local chord obstruction without a prescribed axis or limiting positions](antiprism_chords.md)** · [Exact branch check](antiprism_chords.py)
 
 On any fully starred forward alternating strip, infinitely often the squared three-step chord stays a fixed amount away from 1+√2 or the squared four-step chord exceeds 3. This excludes a neighborhood of the antiprism. The tolerance is existential. Other strip geometries remain open.
