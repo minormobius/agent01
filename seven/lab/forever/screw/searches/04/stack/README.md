@@ -173,6 +173,5 @@ reversing at radii where the screw step is no longer small (about 1/h^2) or with
 No tight strip here has a second accordion. That would need a star with six reversed faces. Searches aimed at one got no further than one
 reversed face at rise 0.1, 0.05 and 0.03 (two runs each, three rings).
 
-**Next.** Can a tight strip hold a second accordion at all? Three rings may be too narrow. In the limit an accordion collapses to one triangle that the sheet winds round,
-so it is a second screw axis, and its copies must share the same gap 3h. Either build one at four or five rings, or show that the copies run out of room.
-Then close the vertical-face gap. The outward rule for a moved pleat is thread 13 on the board.
+**Answered in part** in [accordion/](accordion/README.md): second accordions exist in loose strips, but two complete ones cannot share a tight sheet. The outward rule for a
+moved pleat is thread 13 on the board.
