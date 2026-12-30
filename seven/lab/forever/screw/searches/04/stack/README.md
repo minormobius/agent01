@@ -130,6 +130,8 @@ took so far, and what is missing:
 
 ## The star law (draft, for audit)
 
+**Sharpened in [one_star/](one_star/README.md):** at most one minority face, not two, and most cases no longer need faces that are not vertical.
+
 **In the limit of small rise, no closed star with non-vertical faces is split 3 against 4. At most two of its seven faces have the minority sign.**
 
 Setting: strips of fixed width, rise h -> 0, converging after passing to a subsequence. Signs are signs of n_z in the limit (J -> n_z). The three central

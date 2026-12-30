@@ -63,7 +63,7 @@ to an unlimited number of rings from the axis.
 
 **Does not.**
 - Corkscrews with a rise that is not small. No explicit bound follows.
-- Limits with vertical faces, or with two minority faces at a star. Neither is excluded.
+- Limits with vertical faces. Two minority faces at a star are now excluded apart from one pattern with vertical faces ([../one_star/](../one_star/README.md)), but the layer argument in section 4 has not been redone for vertical faces.
 - Endless sheets that do not collapse onto a surface over the plane.
 
 **Next.** The vertical faces are the main gap. Then: put a number on "small". The contradiction is finite (6 layers), so an explicit rise below which an
