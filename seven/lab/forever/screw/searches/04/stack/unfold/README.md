@@ -187,6 +187,12 @@ The opening of pattern 11 is certified (`sheets/open_11.json`). Pulled back with
 
 With 11 allowed, **2,592 orders** of the 124-triangle patch contain no other known lock.
 
+### Growing in those orders: 84 triangles so far
+
+Start from a connected piece of 14 triangles that is open, add up to 6 triangles at a time, keep any order that still fits from the 4,416 whose only known locks are 11 and 16 (both open), take a clump off when stuck ([start.py](start.py), [grow.py](grow.py), `bash grow.sh`). In a few minutes: **84 triangles** (`sheets/patch_84.json`, order in `patches/grown_84_order.json`), and 77, 66 and 50 in three other runs. Each is one edge-connected disk and certified; in the 84 the closest parts are 0.042 apart.
+
+These sheets are not small openings. Corners are up to about 1.2 edge lengths from their folded place, so they follow the layer order of the fold but say nothing direct about opening the infinite folded tiling.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
