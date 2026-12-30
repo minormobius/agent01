@@ -34,7 +34,7 @@ def at(x, label):
     )
 
 
-def angular_cover(x, point, v, tip, *, depths=(8, 8)):
+def angular_cover(x, point, v, tip, *, depths=(8, 8), extra_angles=(), focus=None):
     """Use sampled scores only to select witnesses for exact subdivision."""
     A, old = domain(x, v, base_faces)
     e = rows[tip]
@@ -54,7 +54,9 @@ def angular_cover(x, point, v, tip, *, depths=(8, 8)):
     R = eval_at(m + r) - H
     valid = np.all(abs(H) + abs(G) + abs(R) > 1.0e-11, axis=2)
     used = np.zeros(H.shape[:2], dtype=bool)
-    for t in np.r_[np.arange(256) * np.pi / 128, 0.00001, -0.00001]:
+    for t in np.r_[
+        np.arange(256) * np.pi / 128, np.asarray(extra_angles), 0.00001, -0.00001
+    ]:
         F = H + np.cos(t) * G + np.sin(t) * R
         used |= (F.min(2) > 1.0e-12) | (F.max(2) < -1.0e-12)
     labels = [(old[k], int(j)) for j, k in zip(*np.where(valid & used))]
@@ -73,7 +75,10 @@ def angular_cover(x, point, v, tip, *, depths=(8, 8)):
         if pair is not None:
             hits.update(pair)
             return
-        if n == stop:
+        # Optional refinement of just one 1/256 cell. Retain all other
+        # depth-eight leaves, scaled to the common denominator.
+        coarse = focus is not None and n >= 8 and (sign, j >> (n - 8)) != focus
+        if n == stop or coarse:
             scale = 2 ** (depth - n)
             lo, hi = scale * j, scale * (j + 1)
             if keep and keep[-1][0] == sign and keep[-1][2] == lo:
@@ -411,7 +416,18 @@ class Bare:
         return [Bare(t, self.path + str(j)) for j, t in enumerate(halves(self.U, 0))]
 
 
-def search(x, v, front, depth=3, cutoff=52, *, defer=None, remote=None, paired=False):
+def search(
+    x,
+    v,
+    front,
+    depth=3,
+    cutoff=52,
+    *,
+    defer=None,
+    remote=None,
+    paired=False,
+    edge_weight=0.0
+):
     """Prune both sides separately, then bisect the widest remaining parameter."""
     bare = len(fans[v]) == 3
     origin = at(x, tuple(front[str(fans[v][0])][0])) - x[v]
@@ -541,7 +557,16 @@ def search(x, v, front, depth=3, cutoff=52, *, defer=None, remote=None, paired=F
             # most subdivisions on x while the edge tips are still uncertain.
             delta = R[:, None, 1:] - edges(A)[None, :, :]
             size = min(1, 2.01 * np.linalg.norm(delta, axis=2).max())
-            axis = int(np.argmax([A.span[0], A.span[1] * size, *B.span]))
+            scores = [A.span[0], A.span[1] * size, *B.span]
+            if edge_weight:
+                # A private spoke near its start can stay still while
+                # its incoming edge tip rotates through a long arc.
+                for i, g in enumerate((A, B)):
+                    U = edges(g)
+                    scores[2 * i] = max(
+                        scores[2 * i], edge_weight * np.linalg.norm(U[-1] - U[0])
+                    )
+            axis = int(np.argmax(scores))
             tree.append(-2 - axis)
             side, j = divmod(axis, 2)
             obj = (A, B)[side]

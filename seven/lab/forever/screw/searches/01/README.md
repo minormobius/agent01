@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[The collision between 112 and 94 and all consecutive runs through length nine](long_wall.md)** · [Integer replay](long_wall.py) · [Proof data](long_wall.json) · [Search](long_wall_search.py)
+
+At most 73 of 89 centers can close at a single index on the rim65 prefix. Both outstanding nine-center runs have separate placements repeated at every index.
+
 **[A forced collision at 71 and 58, and all consecutive runs through length six](long_foldpair.md)** · [Replay](long_foldpair.py) · [Witnesses and exclusions](long_foldpair.json) · [Search](long_foldpair_search.py)
 
 The two centers conflict even with 92 left open. This tightens the simultaneous bounds to 65 through 74 on the rim65 prefix. The only unresolved start for seven consecutive centers is 112.
