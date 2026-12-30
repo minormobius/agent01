@@ -10,7 +10,7 @@ Each vertex has three sectors in this band. Completing a star adds four more sec
 
 **Result.** In such a view the two rims project to nested simple quadrilaterals. The outer one is convex. On the inner one **two adjacent corners cannot both take their four remaining sectors**. Thus at least two opposite inner corners are blocked. Here “blocked” means impossible even with all three internal spokes of that fan free. There is no restriction on the spatial shape of either quadrilateral. This removes the midpoint bound in [the earlier result](rhombus.md).
 
-This is sharp for the local projection question. In §6 we close two opposite corners in the same example while retaining injective projection at every individual vertex. A distant edge pierces a face. With just the first corner closed we verify an actual embedding in space.
+This is sharp for the local projection question. In §6 we close two opposite corners in the same example while retaining injective projection at every individual vertex. A distant edge pierces a face. In fact for **every exact outer square** at most one inner star can close in a spatial embedding with this local projection property. With just the first corner closed we verify an actual embedding in space.
 
 **Consequences for Seven.** No embedding of this band with all eight stars complete admits arbitrarily close disjoint translates. Even the directions of translation may vary. Also the oriented face normals of the completed neighborhood cannot all lie in an open hemisphere. The argument applies to refits of the entire band and allows overlaps in projection between distant faces. It leaves open varying displacement fields, degenerating limits and other loop types. A four-cycle in this argument is a loop on a proposed base for lifting. No such essential loop is presumed to exist in the simply connected tiling.
 
@@ -156,30 +156,48 @@ The checker proves positive radical arguments, positive projected face orientati
 * Closing vertex 1 alone gives **12 embedded faces**. All 28 pairs without a common vertex admit strict separating planes, using triangle normals or cross products of edges. The individual projections handle every shared vertex.
 * Closing 5 as well gives **16 locally projecting faces**. The edge from its middle tip 12 to 5 passes through the interior of face (2,1,0), verified by strict barycentric inequalities. Therefore local projection alone cannot rule out two opposite completions. This particular placement fails the global spatial test.
 
-### The piercing is forced throughout a family
+### The piercing is forced for every exact outer square
 
-Keep the exact square family of §6 with **.48 ≤ r ≤ .49, −.51 ≤ u ≤ −.49, v=0** as in [the open-band control](square_fan.md#6-controls-and-scope). Write A,B,C,D for 1,3,5,7. Even changing all four new sectors at C, while adding none at A, cannot produce an embedding with injective projection on the individual fans at B,C,D. Its middle new edge must pass through face (2,1,0).
+**Theorem.** If the outer rim is an exact spatial unit square and all individual fans keep a common injective projection, **at most one inner corner can close in an embedded patch**. The 12-face example realizes one. Here both the viewing direction and the entire band inside the square are free.
 
-Here is the extra [integer check](pierce.cpp). Coordinates in the view are (x+uz,y). The first new unit spoke q at C follows D−C. Write b=D−C. The tip C+q has to enter the remaining acute wedge at D, between A−D and C−D. In particular qᵧ ≥ −r. Using brackets as in §3 gives the necessary conditions
+Use the sharper spatial conclusion only for an exact square. The earlier [square argument](square_fan.md#2-parametrizing-the-band) handles the reduction. In its notation the exact alternating identity (k−g)(h₁−h₂)=0 permits a quarter turn to make h₁=h₂=h and thus r₁=r₂=r. Take h positive by reflection. A half turn puts the positive root R on the right. Hence every candidate has the form of §6, with A,B,C,D denoting 1,3,5,7 and k,g the heights of A,C. The [bounds there](square_fan.md#5-two-corners-fail-independently) and strict containment in the square give
 
-    [b,q] ≥ 0,     [A−D,q−b] ≥ 0.
+    .45 < r < .5,     −.581 < u < −.455,     |v| < .060,
+    X(A) > X(C) > X(B) = X(D),     Y(D) < Y(A),Y(C) < Y(B),
 
-For the first, [q−b,−b] = [b,q]. These same orientations give the reflected conditions for the last spoke by symmetry across y=0. The signs of the old band and location of the narrow gaps follow from the square control. The checker also checks [A−D,C−D] > 0 and that C projects strictly to the right of the vertical line BD.
+where X(p)=pₓ+u p_z, Y(p)=pᵧ+v p_z. In particular r+|v|h < .5, uh > −.5. The earlier proof already blocks B,D. We prove that **every** completion at C keeping the individual fans at B,C,D injective in this view has a middle edge piercing face (2,1,0). It does not require any new triangle at A.
 
-Cover r in 100 closed intervals. For each one subdivide qᵧ in [−1,1], using both signs of the formula in §6 and keeping possible tangencies. Every surviving q lies in the outward-rounded box
+**The two bounding rays.** Take b=D−C and let q be the first new unit spoke at C following b. Its tip must enter the narrow wedge at D between A−D and C−D. Thus X(q−b),Y(q−b) are both positive and, with the brackets of §3,
 
-    [.47,.54] × [−.05,.05] × [.84,.89].
+    [b,q] > 0,     [A−D,q−b] > 0.
 
-The calculation also proves X = qₓ+u q_z > 0 and qᵧ > −.4 X. The last spoke satisfies the reflected bound. The missing sector at C runs from the lower left through the rightward direction to the upper left. By injective projection, the middle spoke m lies between the two new bounding rays in this order, both in the right half-plane. Thus
+For the first, [q−b,−b] = [b,q]. The [additional checker](pierce.cpp) proves that every such q lies in the outward-rounded box
 
-    mₓ+u m_z ≥ 0,     |mᵧ| ≤ .4 (mₓ+u m_z).
+    [.46,.55] × [−.08,.08] × [.82,.90]
 
-Now bisect a fresh cube [−1,1]³ for m. Keep |m|²=1, q·m=1/2 with the above box, and the two displayed inequalities. For every remaining box Cramer's rule proves
+and satisfies F = Y(q) + 1.4 X(q) > 0. This implies X(q)>0, since X(b),Y(b)<0 and [b,q]>0. Reflection in y=0 sends the last new spoke to a first spoke for the view u,−v, which the same cover includes. Thus the last spoke also projects right and satisfies the reflected inequality.
+
+To check the bounds, bisect r,u,v in the displayed ranges. Enforce containment of A,B,D, the four face signs along inner edges and X(A) ≥ X(C). After these tests the checker may try a separate bisection of y=qᵧ over [−1,1]. For each y use both roots from §6 with b=(S,−r,h−g), retaining possible tangencies. An unresolved y box at depth 18 requests further subdivision of r,u,v. Failure at the final depth aborts the replay.
+
+**Two limiting cases.** Near r=1/2 a tip may project arbitrarily close to C or D. The checker uses monotonicity on .498 ≤ r ≤ .5, u ≤ −.53, within the previous view bounds. Write x=qₓ, z=q_z, j=h−g and δ=.5−r. The derivatives at fixed r,u,v solve
+
+    x x′ + z z′ = −y,      S x′ + j z′ = r.
+
+The determinant xj−Sz is positive for the minus sign of §6 and negative for the plus sign. The checker bounds it away from zero on the respective intervals and checks the following derivative signs. Here Y′ = 1+v z′ and X′ = x′+u z′.
+
+* On |y| ≤ .003, minus root, Y′ > 0 and F′ < 0. The root passes through q=(.5,δ,h) at y=δ. This follows from |q|=|q−b|=1, using h²=H(r) and g²=H(S), and the positive determinant. There X(q)=.5+uh and Y(q)=δ+vh are both strictly positive by containment. For y ≤ δ this proves F>0. For y ≥ δ we have Y(q)>0, so [b,q]>0 forces X(q)>0 as well. The derivative check includes the coordinate bounds on this whole interval.
+* On |y+.5| ≤ .003, plus root, Y′ > 0 and X′ < 0. At y=−.5 the root is q=(S−.5,−.5,−g), so q−b=(−.5,−δ,−h). Again both lengths are one and the determinant selects the branch. Both projected coordinates of q−b are strictly negative at this value. At smaller y its second coordinate stays negative and at larger y its first stays negative. No such tip enters the wedge.
+
+**The middle spoke.** The missing sector at C runs from the lower left through the rightward direction to the upper left. By injective projection, the middle spoke m lies between the two new bounding rays in this order, both in the right half-plane. Thus
+
+    X(m) ≥ 0,     |Y(m)| ≤ 1.4 X(m).
+
+For each of 500 closed r intervals bisect a fresh cube [−1,1]³ for m. Keep |m|²=1, q·m=1/2 with the above box, and the two displayed inequalities, allowing the entire view range. For every remaining box Cramer's rule proves
 
     C + t m = P + x(A−P) + y(Q−P),   P=vertex 2, Q=vertex 0,
     0 < t < 1,    x > 0,   y > 0,   x+y < 1.
 
-The checker compares determinant signs before dividing. It visits 3,228 tip boxes and 13,634 middle boxes, including 1,000 crossing certificates. These count decisions on intervals, with no assumption that every interval represents a solution. In this family B and D are already blocked by [the square theorem](square_fan.md), so at most one inner corner can close in an embedding with local projection. The first example realizes one.
+The checker compares determinant signs before dividing. It visits 16,723 shape and view boxes, 623,230 tip boxes and 183,426 middle boxes, including 23,438 crossing certificates. These count interval decisions, with no assumption that every interval represents a solution. The argument allows all four new sectors at C to change.
 
 ## 7. Translations and lifts
 
@@ -220,4 +238,4 @@ The main executable also accepts case numbers, or `controls` alone. On every inv
 | 8 | 778,459 | 389,230 | 27 | 0 |
 | **Total** | **2,379,713** | **1,189,861** | **27** | **0** |
 
-The earlier planar and 1/25 replays retain their counts after factoring out the common arithmetic. Independent review should check the two line frames, the crossed-case sign convention, the reflex-corner logic and the two uses of the common λ. The next question is whether **every** spatially embedded refit with locally injective projections also loses one of the remaining opposite pair. The crossing proof so far uses the indicated square family and views.
+The earlier planar and 1/25 replays retain their counts after factoring out the common arithmetic. Independent review should check the two line frames, the crossed-case sign convention, the reflex-corner logic and the two uses of the common λ. The next question is whether **every** spatially embedded refit with locally injective projections also loses one of the remaining opposite pair. The crossing proof now covers all views for exact outer squares. Extending it to skew outer quadrilaterals requires controlling the two bounding rays without square symmetry.

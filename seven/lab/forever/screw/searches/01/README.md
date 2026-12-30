@@ -10,7 +10,7 @@
 
 **[Which corners of a four-edge collar can close?](collar.md)** · [Integer cover](collar.cpp) · [Opposite corners](collar_control.cpp) · [Forced spatial crossing](pierce.cpp)
 
-Even when only the individual fans have to project injectively in a common direction, the two rims must be nested and no adjacent inner pair can close. This allows arbitrary spatial refits. Two opposite completions can pass the local checks. For a family of square bands a spatial crossing rules out one of those two, and one embedded completion is attained.
+Even when only the individual fans have to project injectively in a common direction, the two rims must be nested and no adjacent inner pair can close. This allows arbitrary spatial refits. Two opposite completions can pass the local checks. With any exact outer square, a spatial crossing rules out one of those two. One embedded completion is attained.
 
 **[The outer loop must bend](rhombus.md)** · [Integer interval replay](rhombus.cpp)
 
