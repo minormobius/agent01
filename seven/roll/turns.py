@@ -1,7 +1,7 @@
-# Bend in turns: python3 -I turns.py STATE.bin OUTDIR ROLL OUTWARD [--rounds 30] [--workers 4] [--seconds 10] [--plain 1] [--seed 0]     (numpy)
+# Bend in turns: python3 -I turns.py STATE.bin OUTDIR ROLL OUTWARD [--rounds 30] [--workers 4] [--seconds 10] [--plain 1] [--more 1] [--seed 0]     (numpy)
 # STATE.bin comes from `outward ... --raw 1`, with .state and .load beside it. Each round every worker picks a corner by what it adds to the misfit,
 # cuts the last two layers around it, lets `roll --resume --face` plant them again by the motion the rest has, with everything a few steps away
-# held still, and bends the whole on for some seconds. Every
+# held still, and bends the whole on for some seconds, those that come near for longer (--more). Every
 # --plain rounds one worker only bends on, for comparison. The least misfit goes on to the next round.
 import os, struct, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -62,7 +62,13 @@ def main():
         try: subprocess.run(a, env=env, stdout=open(d + '/log', 'w'), timeout=12)
         except subprocess.TimeoutExpired: return what + ', not closed', None
         if not os.path.exists(f'{d}/loose_{n}.bin'): return what + ', not closed', None
-        bend(f'{d}/loose_{n}.bin', d + '/b.bin', best + '.state'); return what, d + '/b.bin'
+        bend(f'{d}/loose_{n}.bin', d + '/b.bin', best + '.state')
+        for z in range(g('more', 1)):                                             # one that comes near gets more time
+            m = misfit(d + '/b.bin')
+            if m > (4 if z == 0 else 2) * misfit(best) + .5 or m < 1e-9: break
+            bend(d + '/b.bin', d + '/c.bin', d + '/b.bin.state'); what += '+'
+            for e in ('', '.state', '.load'): os.replace(d + '/c.bin' + e, d + '/b.bin' + e)
+        return what, d + '/b.bin'
     best = src; now = misfit(src); print(f'start: misfit {now:.4g}', flush=True)
     for t in range(g('rounds', 30)):
         with ThreadPoolExecutor(workers) as ex: res = list(ex.map(lambda k: attempt(best, k, f'w{k}', 7919 * (t + 1) * workers + k + g('seed', 0) * 1000003, t), range(workers)))

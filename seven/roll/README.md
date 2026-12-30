@@ -329,8 +329,9 @@ if the misfit is less. From the first sheet of the table:
 | plain bending, soft springs | 1 | 900 s | | 22.1 |
 | turns, 9 s of bending after each repair, 50 rounds | 2 | 8 min | 44.9 | 18.6 |
 | turns, 28 s after each repair, 30 rounds | 4 | 15 min | 18.6 | 5.0 |
+| turns, 32 s after each repair, 40 rounds | 4 | 22 min | 5.0 | 1.2 |
 
-A repair in ring 4 takes out about 47 corners and needs the longer time: after 9 s it looks worse than what it replaces. At 5.0 two corners hold half of what is left. Until edges are put back
+A repair in ring 4 takes out about 47 corners and needs the longer time: after 9 s it looks worse than what it replaces. At 1.2 two corners hold half of what is left. Until edges are put back
 at 1 none of these sheets crosses itself, but they are strained by up to 2.6% and are not exact sheets.
 
 The score was also tried as a force inside `roll` while the layer grows, and dropped: with the corners held still, 30,000 steps of L-BFGS bring the misfit of the lab's
@@ -349,5 +350,5 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Six layers: go on with `turns.py` from misfit 5.0. At 0, put the edges back with `outward --warm`, then `check.py` and `certify.py`. The lab's `side_6` shows that six layers can be done.
+1. Six layers: go on with `turns.py` from misfit 1.2. At 0, put the edges back with `outward --warm`, then `check.py` and `certify.py`. The lab's `side_6` shows that six layers can be done.
 2. Growing magical-thompson's folded sheet without opening it.
