@@ -415,7 +415,7 @@ The place 8 family got triangle 19 on and then failed at triangle 112, 14 times 
 
 All certified, each one disk.
 
-**What this does not show.** The good sheets do not hold a complete lock yet. The triangles round lock 11 at place 14 (68 to 70, 155 to 157, 240) are still missing. That lock opens by itself as a joined piece, but the two have not been put together. (23:40: they have now, on a small piece. See the next section.) Two trouble spots are known; there may be more further out. "Lies under both groups" is a pattern seen at two places, not a proved rule.
+**What this does not show.** The good sheets do not hold a complete lock yet. The triangles round lock 11 at place 14 (68 to 70, 155 to 157, 240) are still missing. That lock opens by itself as a joined piece, but the two have not been put together. (23:30: they have now, on a small piece. See the next section.) Two trouble spots are known; there may be more further out. "Lies under both groups" is a pattern seen at two places, not a proved rule.
 
 ### Lock 11 and both trouble spots in one piece
 
