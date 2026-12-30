@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Full sectors of 2, 5, 13, 34 and exact spacing](long_straight9.md)** · [Four exclusions](long_straight8_cuts.py) · [Sector checker](long_straight9.py)
+
 **[43 stars and a choice controlling the next layer](long_straight_sites.md)** · [All transitions](long_straight_sites.py) · [Four or five seventh-band closures](long_straight7.py)
 
 **[All 89 sixth-band edges and three independent repairs](long_straight6.md)** · [Sharp fixed-strip bound](long_straight6.py) · [Nonperiodic sequences and 38 stars](long_straight_switch.py)

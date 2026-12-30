@@ -29,9 +29,14 @@ def run():
         assert {t for t in segment if count[t] == 7} == {v}
         assert all(count[int(t)] for t in choices)
         clearance(p, block, move, rat(1), 10**11)
-    unresolved = sorted(set(segment) - set(map(int, fits)))
-    assert unresolved == [522, 523, 524, 850]
-    print("individual fits", len(fits), "undecided", unresolved)
+    outside = sorted(set(segment) - set(map(int, fits)))
+    assert outside == [522, 523, 524, 850]
+    print(
+        "individual fits",
+        len(fits),
+        "excluded separately by long_straight8_cuts.py",
+        outside,
+    )
 
 
 if __name__ == "__main__":
