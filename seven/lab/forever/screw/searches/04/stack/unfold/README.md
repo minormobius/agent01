@@ -155,7 +155,7 @@ Search loop: pick an order with none of the known locks, count its locked pairs,
 
 So every order of the 124-triangle patch has at least 6 corner pairs that no first-order motion moves apart. The lock is proved with floating-point programmes for a smallest set of 22 places; the other places are the same patterns moved, turned or mirrored.
 
-**That does not close the patch.** Five of the 13 patterns opened in builds, by a small bend that first order cannot see. All five kinds were certified (`sheets/open_*.json`).
+**That does not close the patch.** Five of the 13 patterns opened in builds, by a small bend that first order cannot see. One opening of each kind was certified (`sheets/open_*.json`). These are parts of the patch, some of them in several loose pieces.
 
 | Pattern (triangles) | Builds that opened |
 | --- | --- |
@@ -167,10 +167,28 @@ So every order of the 124-triangle patch has at least 6 corner pairs that no fir
 | 11 b | about 3 in 4 |
 | 15 a | 2 of 219 |
 | 15 b | 3 of 356 |
-| 15 c | 10 of 370 |
+| 15 c | 10 of 472 |
 | 16 | 3 in all, at two places |
 
 Builds that never opened are evidence, not a proof. If only the first eight are forbidden, exactly **252 orders** are left (126 up to turning everything over). With only the first four, 504. These are the orders to build from.
+
+### One small place decides, if the four stubborn patterns stay shut
+
+All 504 orders (so also the 252) contain 15 a, 15 b **and** 15 c, and always at the same place, up to turning everything over. The three overlap in 18 triangles. `orders.sh` prints which patterns the orders contain.
+
+Those 18 triangles are not one sheet: they are ten parts, joined only through the rest of the patch. Loose, they open now and then. Joined by the fewest triangles my search found, they have not:
+
+| Piece | Triangles | Builds that opened |
+| --- | ---: | --- |
+| 15 a, loose | 15 | 2 of 219 |
+| 15 a, joined | 28 | 0 of 373 |
+| 15 c, loose | 15 | 10 of 472 |
+| 15 c, joined | 29 | 0 of 297 |
+| all three, joined | 31 | 0 of 100 |
+
+At the loose rate, 15 c joined should have opened about 6 times, so joining seems to matter. For 15 a (about 3 expected) the count says little. This is sampling, not a proof. `bash joined.sh` repeats it with fewer builds.
+
+Growing from the loose opening gave open collections of 45 to 49 triangles, but each is two or three separate parts, so it is **not** a sheet of that size and is not filed under `sheets/`. The growth stopped mostly at triangles that would join the parts (28, 92 and 93 among them).
 
 A second-order YES is weak too: the same kind of test, run on the second 69-triangle order, said it opens, but 3 short builds did not get there.
 
@@ -199,6 +217,6 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. Build the 124-triangle sheet from the 252 orders. Each contains 15 a, 15 b or 15 c, which open rarely, so start from their openings.
+1. Settle the joined piece (28, 29 or 31 triangles): open it, or prove at second order that it cannot. If it opens, grow from that sheet. If it cannot, and the four patterns below cannot either, the 124-triangle patch does not open near the fold.
 2. Prove or break the four patterns that never opened (9, 10, 11, 17 triangles) at second order.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.

@@ -63,3 +63,7 @@ while time.time()-t0<float(sys.argv[4]) and S.solve():
     ms=S.get_model()[:nv];OUT.append([list(inv[v]) if v>0 else list(inv[-v])[::-1] for v in ms]);S.add_clause([-v for v in ms])
 print('orders left',len(OUT),'(all)' if not S.solve() else 'or more')
 if os.environ.get('SAVE'): json.dump(OUT,open(os.environ['SAVE'],'w'))
+C=collections.Counter()
+for o in OUT:
+    m={V[tuple(p)] for p in o};C[tuple(k for k in L if any(all(V[(at[a],at[b])] in m for a,b in c['order']) for c in L[k]))]+=1
+for k,n in C.most_common(8): print(n,'of the orders left contain patterns',k)
