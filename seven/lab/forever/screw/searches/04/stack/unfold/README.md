@@ -376,7 +376,7 @@ The distance 0.46 above was not a small sheet near the fold: the usual triangle 
 - **Exact:** every repeating order with only opened locks that contains the 42-triangle piece joining the three locks also contains this 30-triangle pattern. So the family grown today always has it.
 - **Exact:** repeating orders without the pattern exist. Of the 48 orders of the 124 that repeat as far as 1,969 triangles, 43 do not have it.
 - **But leaving out just that pattern is not a cure.** The nine orders with lock 11 at place 20 and lock 16 at place 19 lack it, yet triangle 19 still lies under 289, 290 and 291 there, and it would not go on near the fold either (58 triangles, room up to 0.6).
-- In 19 of the 48 orders triangle 19 lies above 289, 290 and 291. Seven of those have lock 11 at place 8 and no other known lock. Its joined piece opened in 24 seconds, triangle 19 included, and it grows near the fold with 19 in place, against eight other triangles so far. 289, 290 and 291 are not on yet.
+- In 19 of the 48 orders triangle 19 lies above 289, 290 and 291. Seven of those have lock 11 at place 8 and no other known lock. Its joined piece opened in 24 seconds, triangle 19 included, and it grows near the fold with 19 in place, against eight other triangles so far. 289, 290 and 291 are not on yet. (22:40: this family has a trouble of its own, triangle 112. See the next section.)
 
 | Sheet | Triangles | Finished corners | Within | Locks inside |
 | --- | ---: | ---: | ---: | --- |
@@ -386,7 +386,36 @@ The distance 0.46 above was not a small sheet near the fold: the usual triangle 
 
 All certified, each one disk. `bash place8.sh` grows the last family from its 22-triangle start.
 
-**Pulling in gets trapped.** The 74-triangle piece without triangle 19 stopped at 0.25 on one way in and at 0.41 on another. Growing outward near the fold gives numbers that can be trusted as upper limits and is now the way to test distance. That triangle 19 needs the swing rests on two trims, one pull with and without it, and two near-fold runs. It is not proved.
+**Pulling in gets trapped.** The 74-triangle piece without triangle 19 stopped at 0.25 on one way in and at 0.41 on another. Growing outward near the fold gives numbers that can be trusted as upper limits and is now the way to test distance. The grower gets trapped too: it called an 11-triangle piece shut that opens in 230 of 240 tries from scratch. That triangle 19 needs the swing rests on two trims, one pull with and without it, and two near-fold runs. It is not proved.
+
+### An order with both trouble spots in the middle of their piles: 83 to 92 triangles with everything on
+
+The place 8 family got triangle 19 on and then failed at triangle 112, 14 times in each of two runs. The two places look alike. In each, a triangle lies on two groups of others, and trouble comes when it lies under both.
+
+| Family (of the 48 orders) | Triangle 19 against 2, 3, 4, 27 / 289, 290, 291 | Triangle 112 against 40 to 43 / 243, 244 |
+| --- | --- | --- |
+| lock 11 at place 20, lock 16 (16 orders) | under / **under** | under / over (4 of the 16: over one only) |
+| lock 11 at 8, 19 and so on (19 orders) | under / over | under / **under** |
+| **lock 11 at place 14, lock 16 at place 1 (13 orders)** | under / over 290 and 291 | under / over (5 of the 13: over one only) |
+
+- **Exact:** repeating orders with only opened locks exist that avoid both. In the 48, only the 13 of the last row do.
+- **Built:** the sheet `within_025_82` differs from that family only in triangles 2 and 3. Taking those two off leaves 80. In the good order 2, 3 and 19 then went on in all three runs that had room 0.40 or 0.45 (from three different sheets), in 1 to 3 minutes. At room 0.30, triangle 19 did not go on in 6 minutes.
+- **Control:** the same tool, the same sheet, the old order: triangle 19 did not go on in 9 minutes in two runs. In one of them it went on only after triangle 291 came off, and 291 did not go back.
+- `bash good.sh` shows both sides in about four minutes.
+
+[swap.py](swap.py) is the new tool. When a triangle will not go on, it lifts some neighbours off, lays the triangle first and puts them back.
+
+| Sheet | Triangles | Finished corners | Within | |
+| --- | ---: | ---: | ---: | --- |
+| `within_025_82` | 82 | 14 | 0.25 | old order, triangle 19 missing |
+| `good_order_83` | 83 | 14 | 0.45 | good order; 19, 112, 289, 290, 291 all on |
+| `good_order_92` | 92 | 17 | 0.41 | the same, grown on |
+| `within_045_place_8_93` | 93 | 17 | 0.45 | place 8, triangle 112 missing |
+| `lock_11_place_14_27` | 27 | 0 | 0.45, comes in to 0.09 | the family's lock 11, joined, by itself |
+
+All certified, each one disk.
+
+**What this does not show.** The good sheets do not hold a complete lock yet. The triangles round lock 11 at place 14 (68 to 70, 155 to 157, 240) are still missing. That lock opens by itself as a joined piece, but the two have not been put together. Two trouble spots are known; there may be more further out. "Lies under both groups" is a pattern seen at two places, not a proved rule.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -446,7 +475,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow the place 8 family near the fold (`place8.sh`), room 0.30: does it fill the 124 and go on? Then the same for the other orders with triangle 19 above.
+1. Fill the 124 in the good order (`good_order_92`, room 0.45), with lock 11 at place 14 inside. Then go on to 396.
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
 1. Close the 23 triangles of the 124 it leaves open.
 1. Look for new locks in the repeating orders of 396 triangles.
