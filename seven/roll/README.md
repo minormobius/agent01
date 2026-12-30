@@ -208,6 +208,17 @@ So it does two things at once: more corners can move, and the rim keeps up to ha
 Stiffer sheets are slower to close (at 1e-3 one of two six-layer seeds failed in 45 s, at 3e-3 both; seven layers take 1 to 2.5
 minutes at 2e-4 and 3e-4). All the sheets in the table pass `check.py`.
 
+**At layer 8 the room is there but does not help yet.** Two random and two bent 7-layer sheets were taken through the three stages of `deep.sh` with
+equal time (one core, 32 minutes; `--bend 2e-4` kept on for the bent ones). All four are complete and jammed:
+
+| start | free share at layer 8 | rms edge error | edges within 0.1% of unit |
+|---|---|---|---|
+| random | 0.025, 0.027 | 0.40%, 0.38% | 51%, 52% |
+| resisting folds | 0.038, 0.035 | 0.55%, 0.54% | 46%, 46% |
+
+The bent sheets keep about 40% more room and are further from unit edges. The force itself may be what slows them; the runs with it swapped between
+the two kinds of sheet are not in yet.
+
 Being unblocked at two steps is far from moving as a whole. `movable.py` finds no motion of the first three layers of any rolled sheet tried
 (three). The `side` sheets do have one, with speeds from 1 to 3,000 or more at five layers and from 1 to 3 × 10⁷ or more at six. A force
 towards such motions therefore needs a scale of its own at every corner; a first version with one scale for all scored `side_6` as badly blocked and was dropped.
@@ -225,7 +236,7 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Does the extra room from `--bend` carry to layer 8? Counting absent corners cannot tell. Fill layer 8, relax it (the stages of `deep.sh`), and
-   compare the rms edge error after equal time, random against bent.
+1. Layer 8 with the force swapped: bent sheets with `--bend 0`, random sheets with `--bend 2e-4`, same stages and time. Is it the sheet or
+   the force that leaves the edges further off?
 2. A force towards outward motion with a scale at every corner; `side_5` and `side_6` must score zero before it is used.
 3. Growing magical-thompson's folded sheet without opening it.
