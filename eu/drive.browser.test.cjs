@@ -49,20 +49,62 @@ async function run(browser, mobile) {
   const pos = await el('#position').textContent();
   if (mobile) {
     const cdp = await page.context().newCDPSession(page);
-    const finger = async (key, id) => {
-      const s = '[data-key="' + key + '"]';
-      const { x, y, width, height } = await el(s).boundingBox();
-      return { x: x + width / 2, y: y + height / 2, id };
-    };
+    const finger = (box, id, u, v) => ({ x: box.x + box.width * u, y: box.y + box.height * v, id });
     const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
-    const gas = await finger('KeyW', 0),
-      right = await finger('KeyD', 1);
+    const value = async (id) => Number(await el(id).getAttribute('aria-valuenow'));
+    const stick = await el('#steer').boundingBox(),
+      rail = await el('#rail').boundingBox();
     const direction = await el('#bearing').textContent();
-    await touch('touchStart', [gas, right]);
+    await touch('touchStart', [finger(stick, 1, 0.5, 0.5), finger(rail, 2, 0.5, 0.72)]);
+    await touch('touchMove', [finger(stick, 1, 0.71, 0.53), finger(rail, 2, 0.5, 0.33)]);
     await wait(() => +document.querySelector('#velocity').textContent >= 25);
+    const power = await value('#throttle');
+    assert(power >= 48 && power <= 52);
+    assert((await value('#steer')) > 20 && (await value('#steer')) < 80);
+    assert.notEqual(await el('#bearing').textContent(), direction);
     await touch('touchEnd', []);
     await wait(() => !document.querySelector('#pedals .pressed'));
-    assert.notEqual(await el('#bearing').textContent(), direction);
+    assert.equal(await value('#steer'), 0);
+    assert.equal(await value('#throttle'), power);
+    await touch('touchStart', [finger(rail, 2, 0.5, 0.72)]);
+    await touch('touchEnd', []);
+    await wait(() => document.querySelector('#velocity').textContent === '0');
+    assert.equal(await value('#throttle'), 0);
+    await touch('touchStart', [finger(rail, 2, 0.5, 1)]);
+    assert((await value('#throttle')) < -90);
+    await touch('touchEnd', []);
+    assert.equal(await value('#throttle'), 0);
+    // Leaving the hit targets should not drop either thumb. An OS
+    // interruption, on the other hand, should release both controls.
+    await touch('touchStart', [finger(stick, 1, 0.4, 0.5), finger(rail, 2, 0.5, 0.5)]);
+    await touch('touchMove', [finger(stick, 1, 1.3, 0.5), finger(rail, 2, 0.5, -0.15)]);
+    assert.equal(await value('#throttle'), 100);
+    assert.equal(await value('#steer'), 100);
+    await touch('touchCancel', []);
+    await wait(() => !document.querySelector('#pedals .pressed'));
+    assert.equal(await value('#throttle'), 0);
+    assert.equal(await value('#steer'), 0);
+    for (const [width, height] of [
+      [320, 568],
+      [568, 320],
+      [844, 390],
+      [375, 750],
+    ]) {
+      await page.setViewportSize({ width, height });
+      const boxes = await page.evaluate(() =>
+        ['steer', 'throttle', 'cluster', 'rideTools'].map((id) =>
+          document.getElementById(id).getBoundingClientRect().toJSON(),
+        ),
+      );
+      for (const [i, b] of boxes.entries()) {
+        assert(b.width > 0 && b.left >= 0 && b.right <= width && b.top >= 0 && b.bottom <= height);
+        for (const a of boxes.slice(0, i))
+          assert(
+            a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top,
+            'overlap at ' + width + 'x' + height,
+          );
+      }
+    }
     await click('#camera');
   } else {
     await page.keyboard.down('w');

@@ -7,31 +7,125 @@ const text = (id, s) => {
 const metres = (x) => (x < 1000 ? Math.round(x) + ' m' : (x / 1000).toFixed(2) + ' km');
 export function mount(keys, refresh, engage) {
   const look = { yaw: 25, pitch: 0, hood: false, zoom: 1 };
-  const held = new Map();
-  function clear() {
-    held.clear();
-    for (const b of document.querySelectorAll('#pedals button')) b.classList.remove('pressed');
-    keys.clear();
+  let t,
+    turn = 0,
+    power = 0,
+    cruise = false;
+  const stick = $('steer'),
+    lever = $('throttle');
+  function steer(x, y = 0) {
+    // A small centre detent and progressive throw for steering at speed.
+    const travel = clamp(x, -1, 1);
+    const k = clamp((Math.abs(travel) - 0.08) / 0.92);
+    turn = Math.sign(travel) * k * (0.4 + 0.6 * k);
+    const lift = Math.sqrt(1 - travel * travel);
+    stick.lastElementChild.style.transform =
+      'translate(' + travel * 70 + '%, ' + clamp(y, -lift, lift) * 70 + '%)';
+    stick.setAttribute('aria-valuenow', Math.round(turn * 100));
   }
-  let t;
-  for (const b of document.querySelectorAll('#pedals button')) {
-    b.onpointerdown = (e) => {
+  function throttle(input) {
+    cruise = true;
+    power = Math.round(clamp(input, -1, 1) * 100) / 100;
+    const percent = Math.round(power * 100);
+    const position = power > 0 ? 66 * (1 - power) : power < 0 ? 78 - 22 * power : 72;
+    lever.style.setProperty('--throw', position + '%');
+    lever.setAttribute('aria-valuenow', percent);
+    lever.setAttribute(
+      'aria-valuetext',
+      percent < 0 ? 'Reverse ' + -percent + '%' : percent ? percent + '% thrust' : 'Stop',
+    );
+    text('power', percent < 0 ? 'REV' : percent + '%');
+  }
+  // Each thumb owns one pointer, even when it slides outside its pad.
+  function pad(el, area, move, release, grip) {
+    let id, rect, grab;
+    function track(e) {
+      if (e.pointerId !== id) return;
+      move((e.clientX - rect.left) / rect.width, (e.clientY - rect.top - grab) / rect.height);
+      refresh();
+    }
+    function end(cancel) {
+      if (id == null) return;
+      const pointer = id;
+      id = null;
+      if (el.hasPointerCapture(pointer)) el.releasePointerCapture(pointer);
+      el.classList.remove('pressed');
+      release(cancel);
+      refresh();
+    }
+    el.onpointerdown = (e) => {
+      if (id != null || e.button !== 0) return;
       e.preventDefault();
       engage();
-      b.setPointerCapture(e.pointerId);
-      held.set(e.pointerId, b.dataset.key);
-      b.classList.add('pressed');
-      refresh();
+      rect = area.getBoundingClientRect();
+      // Re-grabbing either edge of the lever must not change the setting.
+      grab = 0;
+      if (grip?.contains(e.target)) {
+        const handle = grip.getBoundingClientRect();
+        grab = e.clientY - handle.top - handle.height / 2;
+      }
+      id = e.pointerId;
+      el.setPointerCapture(id);
+      el.classList.add('pressed');
+      track(e);
     };
-    b.onlostpointercapture =
-      b.onpointerup =
-      b.onpointercancel =
+    el.onpointermove = track;
+    el.onpointerup =
+      el.onpointercancel =
+      el.onlostpointercapture =
         (e) => {
-          held.delete(e.pointerId);
-          if (![...held.values()].includes(b.dataset.key)) b.classList.remove('pressed');
-          refresh();
+          if (id === e.pointerId) end(e.type !== 'pointerup');
         };
+    return () => end(true);
   }
+  const resetStick = pad(
+    stick,
+    stick,
+    (x, y) => steer((x - 0.5) * 3, (y - 0.5) * 3),
+    () => steer(0),
+  );
+  const resetLever = pad(
+    lever,
+    $('rail'),
+    (_, y) => {
+      // Reserve a generous neutral notch between forward and reverse.
+      const d = 0.72 - y;
+      throttle(d > 0.06 ? (d - 0.06) / 0.66 : d < -0.06 ? (d + 0.06) / 0.22 : 0);
+    },
+    (cancel) => {
+      if (cancel || power < 0) throttle(0);
+    },
+    $('rail').lastElementChild,
+  );
+  function clear() {
+    resetStick();
+    resetLever();
+    steer(0);
+    throttle(0);
+    keys.clear();
+  }
+  stick.onkeydown = (e) => {
+    if (e.code !== 'ArrowLeft' && e.code !== 'ArrowRight') return;
+    e.preventDefault();
+    e.stopPropagation();
+    steer(e.code === 'ArrowLeft' ? -1 : 1);
+    refresh();
+  };
+  stick.onkeyup = stick.onblur = () => {
+    steer(0);
+    refresh();
+  };
+  lever.onkeydown = (e) => {
+    const target = { ArrowUp: power + 0.05, ArrowDown: power - 0.05, Home: 0, End: 1 }[e.code];
+    if (target == null) return;
+    e.preventDefault();
+    e.stopPropagation();
+    throttle(target);
+    refresh();
+  };
+  lever.onkeyup = lever.onblur = () => {
+    if (power < 0) throttle(0);
+  };
   addEventListener('blur', clear);
   document.addEventListener('visibilitychange', clear);
   $('camera').onclick = () => {
@@ -47,18 +141,24 @@ export function mount(keys, refresh, engage) {
     refresh();
   };
   function key(e) {
+    if (['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'].includes(e.code)) {
+      resetLever();
+      throttle(0);
+      cruise = false; // Keyboard release coasts as before.
+    }
     const button = { Space: 'jump', KeyC: 'camera', KeyR: 'restart' }[e.code];
     if (!button) return false;
     e.preventDefault();
     if (!e.repeat) $(button).click();
     return true;
   }
-  const down = (a, b) => Number(keys.has(a) || keys.has(b) || [...held.values()].includes(a));
+  let airborne, dropping;
+  const down = (a, b) => Number(keys.has(a) || keys.has(b));
   function update(model, dt, drag) {
-    const gas = down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown');
-    const turn = down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft');
-    advance(t, model, dt, gas, turn);
-    if (!drag && (Math.abs(t.speed) > 1 || turn)) {
+    const gas = cruise ? power : down('KeyW', 'ArrowUp') - down('KeyS', 'ArrowDown');
+    const steering = turn || down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft');
+    advance(t, model, dt, gas, steering, cruise && !power);
+    if (!drag && (Math.abs(t.speed) > 1 || steering)) {
       look.yaw = delta(look.yaw) * Math.exp(-dt * 4);
       look.pitch *= Math.exp(-dt * 4);
     }
@@ -77,8 +177,12 @@ export function mount(keys, refresh, engage) {
           t.lastAir.toFixed(1) +
           ' s',
       );
-    $('jump').setAttribute('aria-label', t.airborne ? 'Fire return jets' : 'Hop');
-    $('jump').setAttribute('aria-pressed', String(t.drop));
+    if (airborne !== t.airborne || dropping !== t.drop) {
+      airborne = t.airborne;
+      dropping = t.drop;
+      $('jump').setAttribute('aria-label', airborne ? 'Fire return jets' : 'Hop');
+      $('jump').setAttribute('aria-pressed', String(dropping));
+    }
     text(
       'terrainStatus',
       t.airborne
@@ -102,7 +206,7 @@ export function mount(keys, refresh, engage) {
     text('jump', t.drop ? 'Jets' : t.airborne ? 'Drop' : 'Hop');
     return !!(
       gas ||
-      turn ||
+      steering ||
       t.speed ||
       t.airborne ||
       t.vy ||

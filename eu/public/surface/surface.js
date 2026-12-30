@@ -175,6 +175,7 @@ let pending = false,
 function refresh() {
   if (!pending && loaded) {
     pending = true;
+    if (driving && !last) last = performance.now();
     requestAnimationFrame(tick);
   }
 }
@@ -400,8 +401,11 @@ for (let i = -9; i <= 9; i++) {
   $('tape').append(bar);
   ticks.push(bar);
 }
+let lastBearing;
 function instruments() {
   const h = mod(state.heading);
+  if (driving && h === lastBearing) return;
+  lastBearing = h;
   $('bearing').textContent = String(Math.round(h) % 360).padStart(3, '0') + '°';
   $('needle').style.transform = 'translate(-50%,-50%) rotate(' + h + 'deg)';
   for (let i = 0; i < ticks.length; i++) {
@@ -412,6 +416,7 @@ function instruments() {
     t.className = d % 45 === 0 ? 'major' : '';
     t.textContent = d % 45 === 0 ? ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][d / 45] : '';
   }
+  if (driving) return;
   $('heightValue').textContent = state.height.toFixed(state.height < 10 ? 1 : 0) + ' m';
   $('height').value = (Math.log(state.height / 1.8) / Math.log(1400 / 1.8)) * 1000;
   const high = state.height > 5;
@@ -488,6 +493,12 @@ function recenter() {
   };
   requestMesh(true);
 }
+// Keep the map link exact on activation, without repainting the locator
+// and 19 compass marks at the frame rate of the truck.
+let instrumentsDue = 0;
+if (driving) {
+  for (const id of ['backlink', 'locator']) $(id).addEventListener('click', updatePosition);
+}
 function driveTick(dt) {
   const moving = ride.update(model, dt, touches.size);
   x = rig.x;
@@ -498,10 +509,14 @@ function driveTick(dt) {
     return;
   }
   if (!building && Math.hypot(x - cx, z - cz) > 15) requestMesh();
-  updatePosition();
-  instruments();
+  if (!moving || last >= instrumentsDue) {
+    instrumentsDue = moving ? last + 80 : 0;
+    updatePosition();
+    instruments();
+  }
   ride.draw(state, canvas, model, renderer, moving || touches.size > 0, dt);
   if (moving) refresh();
+  else last = 0; // Do not integrate parked time as the first steering impulse.
 }
 function tick(now) {
   pending = false;

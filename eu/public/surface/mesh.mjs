@@ -26,11 +26,63 @@ function rollingGrid(level, width, step, x0, z0) {
     vertex[k + 9] = data[slot + 3];
   };
 }
+// Index small contiguous tiles in the truck. Bound the finished, stitched
+// geometry so even a steep ridge crossing a view edge stays in the draw.
+function connect(vertex, levels, side, stride) {
+  const width = side + 1,
+    per = width * width;
+  const tile = driving ? 8 : side;
+  const count = (side * side + (levels - 1) * side * side * 0.75) * 6;
+  const indices = driving ? new Uint16Array(count) : new Uint32Array(count);
+  const tiles = new Float32Array(driving ? levels * (side / tile) ** 2 * 8 : 0);
+  let idx = 0,
+    cursor = 0;
+  for (let level = 0; level < levels; level++) {
+    const base = level * per,
+      start = base * stride;
+    const step = (driving ? 1 : 0.5) * 2 ** level;
+    const left = level ? (vertex[start - per * stride] - vertex[start]) / step : 0;
+    const top = level ? (vertex[start - per * stride + 2] - vertex[start + 2]) / step : 0;
+    for (let row = 0; row < side; row += tile)
+      for (let col = 0; col < side; col += tile) {
+        const first = idx;
+        for (let j = row; j < row + tile; j++)
+          for (let i = col; i < col + tile; i++) {
+            if (level && i >= left && j >= top && i < left + side / 2 && j < top + side / 2) continue;
+            const a = base + j * width + i;
+            indices[idx++] = a;
+            indices[idx++] = a + width;
+            indices[idx++] = a + 1;
+            indices[idx++] = a + 1;
+            indices[idx++] = a + width;
+            indices[idx++] = a + width + 1;
+          }
+        if (!driving || first === idx) continue;
+        let low = Infinity,
+          high = -Infinity;
+        for (let j = row; j <= row + tile; j++)
+          for (let i = col; i <= col + tile; i++) {
+            const y = vertex[(base + j * width + i) * stride + 1];
+            low = Math.min(low, y);
+            high = Math.max(high, y);
+          }
+        tiles[cursor++] = first;
+        tiles[cursor++] = idx;
+        tiles[cursor++] = vertex[start] + col * step;
+        tiles[cursor++] = low;
+        tiles[cursor++] = vertex[start + 2] + row * step;
+        tiles[cursor++] = vertex[start] + (col + tile) * step;
+        tiles[cursor++] = high;
+        tiles[cursor++] = vertex[start + 2] + (row + tile) * step;
+      }
+  }
+  return { indices, tiles: tiles.subarray(0, cursor) };
+}
 // Nested grids. Inner spacing is 0.5 m on foot, 1 m driving. Every second point
 // lies on the next ring, and odd boundary radii are linearly stitched.
 // Absolute grid coordinates keep the detail stationary when moving.
 function build(cx, cz) {
-  const side = driving ? 80 : 120,
+  const side = driving ? 64 : 120,
     half = side / 2,
     width = side + 1,
     levels = 11;
@@ -38,10 +90,7 @@ function build(cx, cz) {
   const stride = 10,
     per = width * width;
   const vertex = new Float32Array(levels * per * stride);
-  const indices = new Uint32Array(levels * side * side * 6);
-  let lastX,
-    lastZ,
-    idx = 0;
+  let lastX, lastZ;
   for (let level = 0; level < levels; level++) {
     const step = (driving ? 1 : 0.5) * 2 ** level;
     const x0 = (2 * Math.round(cx / (2 * step)) - half) * step;
@@ -69,15 +118,6 @@ function build(cx, cz) {
           }
         }
         vertex[k + 2] = z;
-        if (i < side && j < side && !hole(x, z)) {
-          const a = base + j * width + i;
-          indices[idx++] = a;
-          indices[idx++] = a + width;
-          indices[idx++] = a + 1;
-          indices[idx++] = a + 1;
-          indices[idx++] = a + width;
-          indices[idx++] = a + width + 1;
-        }
       }
     }
     const h = (i, j) => vertex[at(i, j) + 1];
@@ -212,7 +252,14 @@ function build(cx, cz) {
         }
       }
     }
-  return { vertex, obstacles, indices: indices.slice(0, idx), pieces: new Float32Array(shards), cx, cz };
+  return {
+    vertex,
+    obstacles,
+    ...connect(vertex, levels, side, stride),
+    pieces: new Float32Array(shards),
+    cx,
+    cz,
+  };
 }
 
 self.onmessage = ({ data }) => {
@@ -224,5 +271,11 @@ self.onmessage = ({ data }) => {
     model = terrain(origin, site, seed, style, data.plates);
   }
   const result = build(x, z);
-  self.postMessage(result, [result.vertex.buffer, result.indices.buffer, result.pieces.buffer]);
+  result.reset = !!origin;
+  self.postMessage(result, [
+    result.vertex.buffer,
+    result.indices.buffer,
+    result.tiles.buffer,
+    result.pieces.buffer,
+  ]);
 };

@@ -84,22 +84,22 @@ export function pulse(t) {
   t.airborne = true;
 }
 const step = 1 / 120;
-export function advance(t, model, dt, throttle, turn) {
+export function advance(t, model, dt, throttle, turn, stop = false) {
   t.clock += dt;
   while (t.clock + 1e-10 >= step) {
     t.clock -= step;
-    integrate(t, model, step, clamp(throttle, -1, 1), clamp(turn, -1, 1));
+    integrate(t, model, step, clamp(throttle, -1, 1), clamp(turn, -1, 1), stop);
   }
 }
-function integrate(t, model, dt, throttle, turn) {
+function integrate(t, model, dt, throttle, turn, stop) {
   t.time += dt;
   t.turn = ease(t.turn, turn, dt * 9);
-  t.brake = Number(throttle < 0);
+  t.brake = Number(throttle < 0 || (stop && t.speed !== 0));
   t.throttle = ease(t.throttle, max(0, throttle), dt * 13);
   // Vectoring thrusters provide steering in flight and braking on ice.
   const drive =
     throttle > 0 ? limit * throttle : throttle < 0 && (!t.airborne || t.speed < 0) ? 22 * throttle : 0;
-  const accel = throttle < 0 ? (t.speed > 0 ? 68 : 12) : throttle > 0 ? 40 : t.airborne ? 0 : 4;
+  const accel = stop ? 68 : throttle < 0 ? (t.speed > 0 ? 68 : 12) : throttle > 0 ? 40 : t.airborne ? 0 : 4;
   t.speed = move(t.speed, drive, dt * accel);
   const v = abs(t.speed);
   t.heading = mod(

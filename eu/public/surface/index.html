@@ -149,7 +149,8 @@
       <div class="bar"><label for="height">Eye height</label><output id="heightValue"></output></div>
       <input id="height" type="range" min="0" max="1000" />
       <div class="driveNote">
-        <p>Hold thrust to reach 500 mph. Steer in the air, tap Hop to launch, or Drop to fire the return jets. Drag to look around. Switch cameras with C and restart with R.</p>
+        <p>Steer with the left stick. Slide up on the right to set speed, back to zero to stop, or hold below zero to reverse. Full thrust reaches 500 mph.</p>
+        <p>Tap Hop to launch or Drop to fire the return jets. Drag to look around. On a keyboard, drive with WASD, hop with Space, switch cameras with C and restart with R.</p>
         <p>Arcade handling with Europa’s 1.315 m/s² gravity. The four tyres sample the simulated ice. The ridges between survey points are invented.</p>
         <button id="sources" class="full">About this terrain →</button>
       </div>
@@ -204,13 +205,17 @@
       <div class="glass" id="landing" hidden></div>
       <div id="rideKeys"><span>W</span> Thrust <span>A D</span> Turn <span>S</span> Brake / reverse <span>Space</span> Hop / drop</div>
       <div id="pedals">
-        <div>
-          <button data-key="KeyA" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-          <button data-key="KeyD" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div id="steer" role="slider" tabindex="0" aria-label="Steer left or right" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M16 44l-6 6 6 6m68-12 6 6-6 6M50 8v6m0 72v6"/>
+            <path d="M24 50h52" stroke-dasharray="1 4"/>
+          </svg>
+          <i></i>
         </div>
-        <div>
-          <button data-key="KeyS" aria-label="Brake and reverse"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
-          <button data-key="KeyW" aria-label="Rocket thrust"><svg viewBox="0 0 24 24"><path d="m5 17 7-7 7 7M5 10l7-7 7 7"/></svg></button>
+        <div id="throttle" role="slider" tabindex="0" aria-label="Throttle up, brake or reverse down" aria-orientation="vertical" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+          <b id="power">0%</b>
+          <div id="rail"><i></i><span></span></div>
+          <b>REV</b>
         </div>
       </div>
     </section>

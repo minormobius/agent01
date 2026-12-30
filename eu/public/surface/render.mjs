@@ -9,7 +9,7 @@ const skyVertex = `#version 300 es
 out vec2 v;
 void main(){
  v=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2))*2.-1.;
- gl_Position=vec4(v,.9999999,1.);
+ gl_Position=vec4(v,1.,1.);
 }`;
 
 const depthVertex = `#version 300 es
@@ -22,7 +22,7 @@ void main(){
  gl_Position=vec4(p.xy/radius,-p.z/4096.,1.);
 }`;
 
-function basis(az, el) {
+export function basis(az, el) {
   const a = az * rad,
     b = el * rad,
     s = Math.sin(a),
@@ -30,6 +30,35 @@ function basis(az, el) {
     u = Math.sin(b),
     v = Math.cos(b);
   return [c, 0, s, -s * u, v, c * u, s * v, u, -c * v];
+}
+// Half spaces in world coordinates. For a perspective view the bounds
+// widen with depth. Sunlight uses a separate parallel, square projection.
+export function planes(axes, origin, lens, radius = 0) {
+  const result = [];
+  for (let i = 0; i < 2; i++)
+    for (const sign of [-1, 1]) {
+      const normal = [0, 1, 2].map((k) => axes[3 * i + k] * sign + (radius ? 0 : axes[6 + k] * lens[i]));
+      const offset = radius - normal.reduce((s, n, k) => s + n * origin[k], 0);
+      result.push([...normal, offset]);
+    }
+  return result;
+}
+// Reject a tile only when its most favourable corner is outside one
+// plane. Pack the surviving index ranges into one draw, also on phones
+// without WEBGL_multi_draw. The vertex buffer stays resident during turns.
+export function selectTiles(tiles, indices, bounds, visible) {
+  let count = 0;
+  next: for (let i = 0; i < tiles.length; i += 8) {
+    for (const p of bounds) {
+      const x = tiles[i + (p[0] < 0 ? 2 : 5)],
+        y = tiles[i + (p[1] < 0 ? 3 : 6)],
+        z = tiles[i + (p[2] < 0 ? 4 : 7)];
+      if (p[0] * x + p[1] * y + p[2] * z + p[3] < -0.05) continue next;
+    }
+    visible.set(indices.subarray(tiles[i], tiles[i + 1]), count);
+    count += tiles[i + 1] - tiles[i];
+  }
+  return count;
 }
 const shader = async (file) => {
   const r = await fetch(new URL(file, import.meta.url));
@@ -97,7 +126,7 @@ export async function createRenderer(canvas, orbit, driving = false) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.generateMipmap(gl.TEXTURE_2D);
     const ext = gl.getExtension('EXT_texture_filter_anisotropic');
-    if (ext && unit < 3) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+    if (ext && !driving && unit < 3) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
   }
   const [vert, frag, skyFrag] = await Promise.all([
     shader('ground.vert'),
@@ -114,7 +143,7 @@ export async function createRenderer(canvas, orbit, driving = false) {
   const depth = program(depthVertex, '#version 300 es\nprecision highp float;void main(){}');
   const rig = driving ? buildRig(gl, program) : null;
   const size = driving || innerWidth < 720 ? 1024 : 2048;
-  function shadowTexture(unit) {
+  function shadowTexture(unit, size) {
     const fb = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     texture(unit);
@@ -148,7 +177,8 @@ export async function createRenderer(canvas, orbit, driving = false) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     return fb;
   }
-  const shadows = [shadowTexture(5), shadowTexture(6)];
+  const nearSize = driving ? 512 : size;
+  const shadows = [shadowTexture(5, nearSize), shadowTexture(6, size)];
   texture(7);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
@@ -183,22 +213,41 @@ export async function createRenderer(canvas, orbit, driving = false) {
     pieces = 0,
     needsDepth = true,
     lightCenter,
+    farCenter,
+    tiles,
+    source,
+    visible,
     light,
     lastSun;
-  function draw() {
+  function draw(bounds) {
     vertices(vertexBuffer);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+    if (driving) {
+      const count = selectTiles(tiles, source, bounds, visible);
+      if (count) {
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, visible, gl.STREAM_DRAW, 0, count);
+        gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
+      }
+      return;
+    }
     gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_INT, 0);
     vertices(pieceBuffer);
     gl.drawArrays(gl.TRIANGLES, 0, pieces);
   }
-  function update({ vertex, indices, pieces: blocks, cx, cz }, y) {
+  function update({ vertex, indices, tiles: patches, pieces: blocks, cx, cz, reset }, y) {
     gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, vertex, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ARRAY_BUFFER, pieceBuffer);
-    gl.bufferData(gl.ARRAY_BUFFER, blocks, gl.STATIC_DRAW);
+    if (driving) {
+      tiles = patches;
+      source = indices;
+      if (!visible || visible.length < indices.length) visible = new Uint16Array(indices.length);
+      if (reset) farCenter = null;
+    } else {
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, pieceBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, blocks, gl.STATIC_DRAW);
+    }
     n = indices.length;
     pieces = blocks.length / 8;
     lightCenter = [cx, y, cz];
@@ -233,17 +282,32 @@ export async function createRenderer(canvas, orbit, driving = false) {
     const camera = basis(heading, pitch),
       lens = projection(ratio, fov);
     gl.enable(gl.DEPTH_TEST);
-    if (needsDepth || lastSun !== sunAz + sunEl * 1000) {
+    const changed = lastSun !== sunAz + sunEl * 1000;
+    if (needsDepth || changed) {
       light = basis(sunAz, sunEl);
       lastSun = sunAz + sunEl * 1000;
-      gl.viewport(0, 0, size, size);
+
       gl.enable(gl.POLYGON_OFFSET_FILL);
       gl.polygonOffset(1.35, 2);
       shadows.forEach((fb, i) => {
+        // The broad shadow field moves slowly. Reuse it across nearby
+        // mesh shifts, but invalidate on a world reset or sun movement.
+        if (
+          i &&
+          driving &&
+          !changed &&
+          farCenter &&
+          Math.hypot(...lightCenter.map((v, k) => v - farCenter[k])) < 165
+        )
+          return;
+        if (i) farCenter = lightCenter;
+        const radius = i ? 1650 : 55;
+        const span = i ? size : nearSize;
+        gl.viewport(0, 0, span, span);
         gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
         gl.clear(gl.DEPTH_BUFFER_BIT);
-        depth({ light, lightCenter, radius: i ? 1650 : 55 });
-        draw();
+        depth({ light, lightCenter, radius });
+        draw(driving && planes(light, lightCenter, null, radius));
       });
       gl.disable(gl.POLYGON_OFFSET_FILL);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -252,19 +316,6 @@ export async function createRenderer(canvas, orbit, driving = false) {
     gl.viewport(0, 0, w, h);
     gl.clear(gl.DEPTH_BUFFER_BIT);
     const sun = light.slice(6);
-    gl.disable(gl.DEPTH_TEST);
-    sky({
-      camera,
-      lens,
-      sun,
-      sunRadius: solarRadius,
-      beam: state.beam,
-      clouds: [3],
-      axis: state.sky.axis,
-      jupiter: state.sky.jupiter,
-    });
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.enable(gl.DEPTH_TEST);
     ground({
       camera,
       lens,
@@ -272,6 +323,7 @@ export async function createRenderer(canvas, orbit, driving = false) {
       sun,
       light,
       lightCenter,
+      farCenter,
       skinGrid,
       skinMap: [7],
       beam: state.beam,
@@ -287,14 +339,29 @@ export async function createRenderer(canvas, orbit, driving = false) {
       rigPos: state.rig
         ? [state.pos[0], state.pos[2], state.rig.heading * rad, state.rig.clearance]
         : [0, 0, 0, -1],
+      traverse: Number(driving && moving),
       grain: 0.022,
     });
-    draw();
+    draw(driving && planes(camera, eye, lens));
+    // Let the ice depth reject hidden sky fragments before shading.
+    gl.depthFunc(gl.LEQUAL);
+    sky({
+      camera,
+      lens,
+      sun,
+      sunRadius: solarRadius,
+      beam: state.beam,
+      clouds: [3],
+      axis: state.sky.axis,
+      jupiter: state.sky.jupiter,
+    });
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.depthFunc(gl.LESS);
     if (state.rig && !state.hood) rig(state.rig, state.pos, eye, camera, lens, sun, state.beam);
   }
   return { update, render, setSkin };
 }
-function projection(ratio, fov) {
+export function projection(ratio, fov) {
   const t = Math.tan((rad * fov) / 2);
   return [t * Math.max(1, ratio / 1.55), t / Math.min(1.55, ratio)];
 }
