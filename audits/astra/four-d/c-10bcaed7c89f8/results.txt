@@ -1,0 +1,13 @@
+tangent at 65bc3a7661822c4bcd118748a035176280b0dec8
+322 tests covering 576 ordered pairs
+4519 cells passed
+order at c980c0f31f41900dc1f055ef80ab07c39ea37f43
+Five great circles and projected seven-star verified on the whole rectangle
+rim at 2d6f2172124b7b244a18ddb22843e25bccae78ae
+Normal cones at B: 20 cells
+Four deletions and 289 ordered comparisons: 256 cells
+Cone over feasible r,u including merged tips, cells 47
+Tests for translations, then split contacts by cut CDI CIL CLV CVS 289 24 32 35 33
+Shut links, linear packing and C deletions, cells 64
+Outside graphs and BED to UBC, ordered pairs by 0,1,2,3 shared corners 346 93 30 12
+Threshold band, full time interval, closed cells 2320
