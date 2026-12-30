@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Changing the view from vertex to vertex](drift.md)**
+
+If the original band admits a common local projection, three nearby views on the enlarged fans still force the collision or a nearly flat rhombus. The new spoke and an old edge must both approach the neighboring view direction at a rate bounded in terms of the slope change.
+
 **[One inner star is the maximum](skew.md)** · [Shape bounds](skew.cpp) · [Middle edge](middle.cpp) · [Skew example](skew_control.cpp)
 
 For arbitrary refits of the four-edge band, a spatial embedding with a common injective projection on each individual fan admits at most one complete inner star. Two corners lack angular room. At a third, the middle new edge pierces the opposite face even after independent moves of 1/20,000 per involved vertex. A skew 12-face example attains one completion.

@@ -19,6 +19,7 @@ bool circle(Pt& p,int i){
     }
     return true;
 }
+bool drift=false;
 int prunes[40]={},mx=0,vis=0,unknown=0;
 // Returns a positive leaf code on exclusion or successful inclusion.
 // A negative result requests a smaller shape box.
@@ -92,6 +93,8 @@ int screen(I A,I S,I& K,int depth){
             for(auto t:n)if(!contract(t,u,v))return 10;
             if(old==u.size()+v.size())break;
         }
+        // Extra slope freedom for varying views, see drift.md.
+        I pad=drift?I(-frac(1,4000).h,frac(1,4000).h):I(0);
         auto bound=[&](I v,V p0,I yp)->int{
             if(!fits(u,-1450,-1140)||!fits(v,-210,210))return -11;
             I d1=-u*l,g=beta-v*l,xx=ax+u*fz,yy=v*fz;
@@ -99,10 +102,10 @@ int screen(I A,I S,I& K,int depth){
             I rho=(yy+g)/(xx+d1);
             if(!pos(rho-d(250))||!pos(d(125)-g+rho*d1-d(600)*v))return -13;
             I h=dot(p0,Z0)-l,dx=dot(p0,X)+u*h,dy=yp+beta+v*h;
-            if(!pos(dx)||!pos(dy+d(200)*dx)||!pos(rho*dx-dy))return -14;
+            if(!pos(dx)||!pos(dy+d(200)*dx)||(drift&&!pos(d(150)*dx-dy))||!pos(rho*dx-dy))return -14;
             I ell=l+v*beta;
             for(int sign=0;sign<2;sign++){
-                if((!sign&&v.l>d(50).h)||(sign&&v.h<d(50).l))continue;
+                if((!sign&&v.l>d(drift?51:50).h)||(sign&&v.h<d(drift?49:50).l))continue;
                 I K=sign?d(1400):d(1200),lam=(g-d1*rho)/(rho+K);
                 V w={-u,-v,1},t=V{1,-K,0}-(K*beta/ell)*w;
                 if(!pos(-dot(w,t)/ell-lam*len(t)))return -15;
@@ -110,8 +113,12 @@ int screen(I A,I S,I& K,int depth){
             return 16;
         };
         // Use the same test after reflecting the frame and exchanging B,D.
-        int h=bound(v,P,ay);
-        if(h>0)h=bound(-v,R,-by);
+        I save=u;
+        u=u+pad;
+        V st=cross(o[3]-C,o[0]-C);
+        int h=(!drift||pos(dot(st,Z0)-u*dot(st,X)-(v+pad)*dot(st,Y)))?bound(v+pad,P,ay):-17;
+        if(h>0)h=bound(-v+pad,R,-by);
+        u=save;
         if(h>0||d0<=0||max(u.size(),v.size())<=Q/300)return h;
         I& z=u.size()>=v.size()?u:v;
         Z r=z.h,c=(z.h+z.l)/2;
@@ -139,6 +146,7 @@ void cut(I a,I s,I k,int dep){
 int main(int argc,char**argv){
     // The five runs cover the entire chart. No arguments runs all five.
     const int ends[]={500,512,524,536,548,590};
+    if(argc>1&&!strcmp(argv[1],"drift")){drift=true;--argc;++argv;}
     assert(argc<=2);
     int first=0,last=4;
     if(argc==2){
