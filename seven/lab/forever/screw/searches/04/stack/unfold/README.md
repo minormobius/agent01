@@ -84,22 +84,23 @@ Does a patch still open with its surroundings attached? [ring.py](ring.py) adds 
 
 The order of the layers decides it. [fewest.py](fewest.py) asks for the order that leaves the fewest gaps shut to first order. Nested corners must be level, may have no slide, and every other shut gap costs one.
 
-| FCC patch | Nested corner pairs allowed | Fewest gaps shut to first order | Opens to second order? |
+| FCC patch | Nested corner pairs allowed | Corner pairs shut to first order | Opens to second order? |
 | --- | ---: | ---: | --- |
-| 34 triangles | 2 | 1 | yes, 47 of 47 tries (about 1 in 3 with other orders) |
-| 69 triangles | 4 (uses 3) | 3, all among the corners 5, 696, 698 | yes: `sheets/patch_69.json`, certified, closest parts 1.9e-4 |
-| 124 triangles, inner order as above | 3 | no such order | |
-| 124 triangles, inner order as above | 6 | more than 14 | not tried |
-| 124 triangles, order free | 6 | at least 1, not finished | not tried |
+| 34 triangles | 2 | 1 (fewest) | yes, 47 of 47 tries (about 1 in 3 with other orders) |
+| 69 triangles | 4 (uses 3) | 3 (fewest) | yes: `sheets/patch_69.json`, certified, closest parts 1.9e-4 |
+| 124 triangles | 4 used | 16 in the best motion so far, fewest not known | not yet |
 
-So at 69 triangles the second-order trouble sits at one small spot and the rest opens the ordinary way. But the best order for 69 triangles is a bad one for 124, so the order has to be chosen for the larger patch from the start.
-On `base_12_1` the 61-triangle patch already needs more than 12 (at most 4 nested), so the FCC surface looks best.
+At 69 triangles the second-order trouble sits at one small spot and the rest opens the ordinary way. A small count is no guarantee: a second order for 69 triangles, also with 3 shut pairs, did not open in one 30-second try. The order that did is in `patches/ring_69_order.json`.
+
+At 124 triangles, [soft.py](soft.py) finds a motion that breaks no rule, but 16 corner pairs stay shut: two copies of one 16-triangle piece of the surface, lying on each other and moving as one. Those two copies on their own separate freely, so it is the triangles around them that hold them together.
 
 `bash ring69.sh` repeats the first two rows and the sheet in about a minute.
 
 **Not working yet.** The whole 6-layer disk. The best motions found for it still break about 70 to 120 conditions, and a sheet built from one has 1,650 crossing pairs of triangles. The order there was picked for few nested places, not for few shut gaps.
 
 ## Corrections
+
+**08:16 on 30 December.** The table said "gaps" but counted rules, and one shut corner pair can make several rules. So "more than 14" at 124 triangles and "more than 12" on `base_12_1` limit rules, not corner pairs, and say little about how far an order is from opening. The two small counts, 1 and 3, are right either way. `fewest.py` now counts corner pairs.
 
 **06:05 on 30 December.** That version concluded that the whole folded tiling "cannot be pried off" these surfaces and proposed loose sheets instead. The first-order statement stands. The conclusion was too strong.
 
@@ -110,5 +111,5 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. The order for 124 triangles with the fewest shut gaps, then its sheet. If the number stays small ring after ring, the 6-layer disk should follow; if it grows quickly, say so.
+1. The order for 124 triangles with the fewest shut corner pairs, then its sheet. If the number stays small ring after ring, the 6-layer disk should follow; if it grows quickly, say so.
 2. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.

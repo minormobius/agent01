@@ -1,6 +1,6 @@
 """How many gaps have to stay shut to first order?   fewest.py BASE CENTRE RADIUS SECONDS OUT SEED    env PATCH, FREE=most nested corner pairs, KMAX=most shut gaps, LEVEL=1, FIX=order to keep
 
-The rules of whole.py, but nested corners must only be level with a slide that may be zero, and every other gap may stay shut at a price of one. The solver raises the price until an order and a motion exist,
+The rules of whole.py, but nested corners must only be level with a slide that may be zero, and every other corner pair may stay shut at a price of one. The solver raises the price until an order and a motion exist,
 so the number it stops at is the smallest for at most FREE nested pairs. OUT holds the order and the motion for near.py."""
 exec(open('foldlib.py').read())
 import highspy
@@ -112,7 +112,10 @@ for c in clauses:
     if not tw: c2.append(c);continue
     c2.append([l for l in c if l not in {twin[t] for t in tw} or l in c0m]+[price[t] for t in tw] if (c0m:=set()) is not None else c)
 clauses=c2+[[-price[v],twin[v]] for v in strict]
-tot=ITotalizer(lits=[price[v] for v in strict],ubound=KM,top_id=top);top=tot.top_id;SV=Solver(name='g4');hard=tot.cnf.clauses;[SV.add_clause(c) for c in clauses];[SV.add_clause(c) for c in hard];KB=0
+pk=lambda v:tuple(sorted((int(rows[v][0]),int(rows[v][1]))));PP={};[PP.setdefault(pk(v),None) for v in strict]
+for q_ in PP: PP[q_]=new()
+clauses+=[[-price[v],PP[pk(v)]] for v in strict]
+tot=ITotalizer(lits=list(PP.values()),ubound=KM,top_id=top);top=tot.top_id;SV=Solver(name='g4');hard=tot.cnf.clauses;[SV.add_clause(c) for c in clauses];[SV.add_clause(c) for c in hard];KB=int(os.environ.get("KMIN","0"))
 def nextmodel():
     global KB
     while KB<=KM:
@@ -156,7 +159,7 @@ def shrink(c):
         setrows(c-{v})
         if solve()>1e-7: c=core() or c
     return c
-tws=set(twin.values());clash=[];rounds=ncl=0;sz=[];res='time up';last=T0
+SAVED=[];tws=set(twin.values());clash=[];rounds=ncl=0;sz=[];res='time up';last=T0
 while time.time()-T0<secs:
     if not nextmodel(): res='IMPOSSIBLE, whatever the order and nesting';break
     mo=set(SV.get_model());act={v for v in rows if v in mo}
@@ -174,6 +177,8 @@ while time.time()-T0<secs:
         if not need&set(tr): need.add(max(tr,key=lambda v:0 if u_ is None else rows[v][2]@(u_[ix[rows[v][0]]]-u_[ix[rows[v][1]]])))
     setrows(need);f=solve();f0=f
     if f<1e-7: u=np.array(h.getSolution().col_value)[:n3].reshape(m,3);res='FIRST ORDER YES';break
+    if os.environ.get('SAVE') and f0<min(SAVED+[1e9])-1e-6 and f0<40:
+        SAVED.append(f0);uu=np.array(h.getSolution().col_value)[:n3].reshape(m,3);json.dump({'P':(P[used]+.02*uu/abs(uu).max()).tolist(),'ids':[int(v) for v in used],'short':f0,'order':[[a,b] if v in mo else [b,a] for (a,b),v in ordv.items()]},open('best_'+out,'w'));print(f'   {time.time()-T0:.0f}s saved shortfall {f0:.2f}, pairs priced {sum(z in mo for z in PP.values())}, nested {sum(M_ in mo for M_ in mixv)}',flush=True)
     left=set(need);k_=0
     while f>1e-7 and k_<12:
         c=core()
@@ -182,7 +187,7 @@ while time.time()-T0<secs:
     u=np.array(h.getSolution().col_value)[:n3].reshape(m,3)
     ph=[]
     for v,(i,j,w,r) in rows.items(): g_=w@(u[ix[i]]-u[ix[j]]);ph.append(v if g_>=r-1e-6 else -v)
-    SV.set_phases([p_ if abs(p_) not in tws else -abs(p_) for p_ in ph]+[-price[v] for v in strict]);rounds+=1
+    SV.set_phases([p_ if abs(p_) not in tws else -abs(p_) for p_ in ph]+[-price[v] for v in strict]+[-z for z in PP.values()]);rounds+=1
     if time.time()-last>float(os.environ.get("PR","15")): last=time.time();print(f"   {KB}",end="");print(f'   {time.time()-T0:.0f}s round {rounds} shortfall {f0:.1f}, clashes {ncl}, median size {int(np.median(sz))}, nested {sum(M_ in mo for M_ in mixv)}',flush=True)
 print(f'{res}: {rounds} rounds, {ncl} clashes, median size {int(np.median(sz)) if sz else 0}, worst certificate error {worst:.1e}, {time.time()-T0:.0f}s',flush=True)
 if res[0]=='I':
@@ -195,7 +200,7 @@ if res[0]=='F':
     print('edge pairs without a common plane',bad)
     json.dump({'u':{str(v):u[ix[v]].tolist() for v in used},'order':[[a,b] if v in mo else [b,a] for (a,b),v in ordv.items()]},open(out,'w'))
 
-    if FREE: shut=[v for v in strict if price[v] in mo and rows[v][2]@(u[ix[rows[v][0]]]-u[ix[rows[v][1]]])<1e-6];print('MINIMUM shut to first order',KB,'actually shut',len(shut),[(int(rows[v][0]),int(rows[v][1])) for v in shut]);print('really nested',[M_ in mo for M_ in mixv].count(True));json.dump({'P':(P[used]+float(os.environ.get('EPS','.02'))*u/abs(u).max()).tolist(),'ids':[int(v) for v in used],'order':[[a,b] if v in mo else [b,a] for (a,b),v in ordv.items()]},open(out,'w'));sys.exit()
+    if FREE: shut=[v for v in strict if price[v] in mo and rows[v][2]@(u[ix[rows[v][0]]]-u[ix[rows[v][1]]])<1e-6];print('MINIMUM shut to first order',KB,'actually shut',len(shut),'corner pairs',len({pk(v) for v in shut}),[(int(rows[v][0]),int(rows[v][1])) for v in shut]);print('really nested',[M_ in mo for M_ in mixv].count(True));json.dump({'P':(P[used]+float(os.environ.get('EPS','.02'))*u/abs(u).max()).tolist(),'ids':[int(v) for v in used],'order':[[a,b] if v in mo else [b,a] for (a,b),v in ordv.items()]},open(out,'w'));sys.exit()
     sys.path.insert(0,os.environ['SEVEN_LAB'])
     from geom import Mesh
     from scipy.sparse.linalg import splu
