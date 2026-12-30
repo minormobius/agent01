@@ -52,3 +52,13 @@ As before, each face depends on at most the choice at one height. The resulting 
 In state 1 even the triangle on edge (325,200) with required new tip 525 is impossible. Delete the entire seventh band before testing. The old apex over this edge is 124. The [rational semicircle test](long_28.md) rules out the entire circle of possible new tips by eight strict and one paired piercing tests. The old position itself is forbidden by injectivity. The checker uses a coordinate allowance of 1/1000 for each retained position conditional on the old unit constraints. Every witness is a genuine face through level six. Whenever a witness uses a different height it has no dependence on the choice at that height. In particular changing the neighboring states cannot reverse the exclusion.
 
 This gives a local decision that matters a layer later even when exactly the same 43 parents are complete. For further growth the next test is the thirteen consecutive children between the ends of the five-star run in state 2. There are nine private children and four shared tips. Determine which can be completed, then try to retain the favorable choices when rebuilding the seven-link paths underneath them.
+
+## First eighth-band checks
+
+Take state 2 at 124 at **every** height with the seven-band geometry above. The thirteen children in order are
+
+    843 844 521 845 846 522 847 523 848 849 524 850 851.
+
+The [eighth-band replay](long_straight8.py) checks [nine separate witnesses](long_straight8.json) with `python3 -BS long_straight8.py`. Each keeps all previous faces, adds the star of one listed child at every height and repeats the exact length and all-pairs tests on the whole positive side. Every new vertex stays at positive y. The four children **522, 523, 524, 850** remain undecided. A failed proposal search gives no exclusion. The nine witnesses also make separate choices of shared tips. Their simultaneous compatibility remains open.
+
+For 522, 523 and 524 the old three-face sectors each leave two new edge tips and one private tip. For 850 the two old faces leave two private tips. The next test is a free-tip certificate or a positive guide on these four, followed by a joint refit of the shared tips. The patch of five consecutive parents is small enough to compare alternate seventh-band fits directly.
