@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[At least two folds must shut](twofold.md)** · [Tetrahedron check](tetra.cpp)
+
+Near-parallel accumulation of the band with its eight stars requires two shut edges. With exactly two, either they touch opposite vertices on one rim or they are opposite internal edges forcing two regular tetrahedra to share an edge in the limit.
+
 **[Nearly parallel separation forces a fold to shut](link.md)** · [Repeated-pole control](link_control.cpp)
 
 For the band with all eight stars, arbitrarily close disjoint layers with all eight displacement directions within 1/20,000 of one unit vector force a pair of adjacent triangles to coincide in a limit. The order proof allows nonadjacent self-contact, including two visits to the same pole.
