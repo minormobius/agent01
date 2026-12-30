@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Cubic growth of complete seven-stars off the infinite strip](long_cubic.md)** · [Exact replay](long_cubic.py)
+
+The 66-center strip now has a proper extension reaching unbounded depth. Each third ray can sprout a parallel fourth ray at an arbitrary step from its second onward. Splitting at the second step everywhere gives r³/6 + O(r²) listed full stars within graph radius r. The supports between rays and the old gaps still need work.
+
 **[Exactly 768 choices among the 24 old gaps at every index](long_choices.md)** · [Replay](long_choices.py) · [Proof data](long_choices.json) · [Second forced change](long_turn156.py)
 
 With the five inner rings fixed and the sixth band released, up to nine old gaps can close at once. The choices at different steps are independent and can retain 27 of the original fans. Keeping all points of the newer 66-center strip blocks its other 23 fans. Both branches of the required changes at 158 and 156 now have partial constructions.
