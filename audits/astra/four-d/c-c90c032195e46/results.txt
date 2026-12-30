@@ -1,0 +1,25 @@
+Owner replay at fdce9faec20aeb74d91a747c04fc50105c457965
+C {'sites': 44, 'clear': 23, 'blocked': 17, 'pass': 6, 'piercing': 43, 'far': 8, 'sector': 6}
+  closes [(629, 1), (640, 1), (773, -1), (907, -1), (909, -1), (988, -1)]
+  disjoint supports, geometry / including motion 24 34
+  endpoint movement lower bounds in millionths [(702, 95479), (782, 81100), (806, 128923), (813, 126273), (827, 102239), (870, 21090), (929, 71106), (940, 63251)]
+  V E F 2181 5201 2948 full stars 623 seventh 304 of 3647 margin floor ppm 23158
+  along bridge 1769 V E F 2183 5206 2951 full stars 624 seventh 304 margin floor ppm 23158
+D {'sites': 36, 'piercing': 33, 'clear': 25, 'blocked': 21, 'far': 5, 'pass': 4, 'sector': 4}
+  closes [(692, -1), (812, 1), (909, -1), (989, 1)]
+  disjoint supports, geometry / including motion 17 26
+  endpoint movement lower bounds in millionths [(662, 17336), (827, 110774), (865, 20796), (923, 86671), (929, 73991)]
+  V E F 2161 5156 2924 full stars 621 seventh 296 of 3647 margin floor ppm 2296
+  along bridge 1698 V E F 2163 5161 2927 full stars 622 seventh 296 margin floor ppm 2296
+  along bridge 1700 V E F 2165 5166 2930 full stars 623 seventh 296 margin floor ppm 2296
+  along bridge 1702 V E F 2167 5171 2933 full stars 624 seventh 297 margin floor ppm 2296
+  D 888, positive branch pierces, negative branch blocked on four sites
+D {'sites': 36, 'piercing': 33, 'clear': 25, 'blocked': 21, 'far': 5, 'pass': 4, 'sector': 4}
+  closes [(692, -1), (812, 1), (909, -1), (989, 1)]
+  disjoint supports, geometry / including motion 17 26
+  endpoint movement lower bounds in millionths [(662, 17336), (827, 110774), (865, 20796), (923, 86671), (929, 73991)]
+  V E F 2161 5156 2924 full stars 621 seventh 296 of 3647 margin floor ppm 2296
+D turns Counter({'outer': 61, 'shared': 16, 'reach': 9})
+Independent checks
+39 force matrices, all residuals below 1e-5, induced inverse 1-norm below 7
+4 quadrants fully covered 33 closed intervals [('both outer signs', 18), ('reach', 5), ('shared', 10)]
