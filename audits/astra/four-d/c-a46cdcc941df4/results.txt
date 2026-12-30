@@ -1,0 +1,21 @@
+Owner collars.py at 103d79113e05ea9dabcd8fce9484b949f57313e0
+222 parallel edges or a 3-link
+223 parallel edges or a 3-link
+224 parallel edges or a 3-link
+225 parallel edges or a 3-link
+233 four-face return
+234 four-face return
+235 four-face return
+244 test collar
+333 belt
+334 test collar
+244 14 edges, 7 faces, projected disk passes
+334 14 edges, 7 faces, projected disk passes
+Owner zigzag.py at 15ed1662f28a1a2f594811c08b7b9ceb516a9f47
+zigzag: rank 3, moment 2u/3, corrections 2u/3 and 28u/3, tilt 16, collapse passes
+Independent tests
+oriented triples by side class 222=2 223=6 224=6 225=6 233=6 234=12 235=12 244=6 333=2 334=6
+determinant transport and inward area surplus identities verified
+sphere 7 F(2k) and ball 7 F(2k+1)-6 through radius 128
+244 minimum signed projected double area with unnormalized d = 193/1254 all links, edges, supports and total area pass
+334 minimum signed projected double area with unnormalized d = 193/1254 all links, edges, supports and total area pass
