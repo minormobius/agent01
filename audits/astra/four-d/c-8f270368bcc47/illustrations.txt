@@ -1,0 +1,7 @@
+largest coefficient by order 2.4 1 1.2 2.9 16 93 5.6e+02 3.6e+03 2.3e+04 1.5e+05 1e+06 7e+06 4.8e+07 3.3e+08 2.3e+09
+5 layers and their limit: edge error 2e-15; step ratio across the zigzag, layer by layer: [1.043, 2.065, 1.007, 2.011, 1.001]
+least gap between two layers 4.2e-05 (should be positive), all 15 pairs of layers ['4e-04', '1e-03', '2e-03', '2e-03', '2e-03', '4e-04', '6e-04', '6e-04', '7e-04', '6e-05', '2e-04', '3e-04', '6e-05', '1e-04', '4e-05']
+32 layers, edge error 3e-16, every face of a layer above the one before: least normal part of a step 0.229
+both distances measured along the edge: log slope at most 5e-02 2e-03 4e-05 2e-06 1e-07 on the gaps of generation 0 to 4 (50 of 63 edges, the rest nearly square to the motion)
+one fixed direction at each corner: change of log slope from one generation to the next, least over edges of the largest change 1.3e-02, greatest 5.9e-01; it does not fall with the scale
+fifth singular value of the five end motions of an edge, least over all edges 1.1e-04 (0 would leave room for another pair of directions)
