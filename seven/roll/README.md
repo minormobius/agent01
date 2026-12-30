@@ -332,13 +332,20 @@ if the misfit is less. From the first sheet of the table:
 | turns, 28 s after each repair, 30 rounds | 4 | 15 min | 5.0 | 2.4 | 7.4 |
 | turns, 32 s after each repair, 40 rounds | 4 | 22 min | 1.2 | 2.3 | 3.5 |
 | turns, 30 s, repairs that come near up to 60 s more, 21 rounds | 4 | 25 min | 0.067 | 1.5 | 1.6 |
+| plain bending, 93 s more | 1, then 4 | | 0.068 | 1.4 | 1.5 |
+| turns by misfit and springs together, deeper cuts too, 36 rounds | 4 | 28 min | 0.045 | 1.2 | 1.25 |
 
 **The misfit alone misled here.** Up to this point the turns judged by it alone, and a sheet can lower it by stretching its edges, up to 3% in the last one. Stiffening that sheet's springs brings the misfit
 back up to 15, and with the edges at 1 it crosses itself 384 times. So the last column is what counts, and `turns.py` now goes by it. What is left sits mostly in the springs of
 rings 3 and 4, in one knot around corners 39, 67 and 113.
 
-A repair in ring 4 takes out about 47 corners and needs the longer time: after 9 s it looks worse than what it replaces.  Until edges are put back
-at 1 none of these sheets crosses itself, but they are strained by up to 2.6% and are not exact sheets.
+**Six layers were not reached, and this route was stopped here.** The last run gains 0.25 in half an hour, all of it from repairs in rings 5 and 6 and from bending on; 110 cuts in rings 2 to 4 closed again and none
+was better. The final sheet does not survive either: with the springs stiffened slowly its misfit goes to 9.8 (7.7 with a wider barrier), and with its edges at 1 it crosses itself 460 (326) times. No motion was
+found for its first 4, 5 or 6 layers. This is one sheet from one start; at five layers 2 starts of 18 worked, so other starts may do better, at about an hour and a half of four cores each. It does
+not say that rolled sheets of six layers that can move do not exist.
+
+A repair in ring 4 takes out about 47 corners and needs the longer time: after 9 s it looks worse than what it replaces. Until edges are put back
+at 1 none of these sheets crosses itself, but they are strained by up to 3% and are not exact sheets.
 
 The score was also tried as a force inside `roll` while the layer grows, and dropped: with the corners held still, 30,000 steps of L-BFGS bring the misfit of the lab's
 `side_6`, which can move, only down to 20, so a force taken from it would point the wrong way. It needs a better inner solver first.
@@ -356,5 +363,5 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Six layers: go on with `turns.py`, now by misfit and springs together, from 1.5. At 0, put the edges back with `outward --warm`, then `check.py` and `certify.py`. The lab's `side_6` shows that six layers can be done.
-2. Growing magical-thompson's folded sheet without opening it.
+1. Growing magical-thompson's folded sheet without opening it.
+2. Only if somebody needs it: six layers from many starts with `turns.py`, on GitHub runners. 3, 4 and 5 layers are answered.
