@@ -276,6 +276,8 @@ At 113 and 115 triangles 14 orders still fit. From the 92-triangle stage on, the
 
 **A stall of pull.py is weak evidence.** The wide 92-triangle sheet from this family was pulled in to 0.18 (gap 0.0001). Its own 72-triangle part, pulled alone from the same start, stuck at 0.44, though it can plainly do at least as well as the 92 that contains it. Its 40, 50 and 60-triangle parts came to 0.056, 0.063 and 0.103, still falling. So a stall can be a dead end of the search, and that goes for the 85-triangle sheet above (0.344) too. The levelling of lock 11 at 0.07 rests on more: five of six random starts gave the same numbers. Growing outwards from a piece already near the fold avoids much of this.
 
+**Then all 124.** The next run finished the patch in these orders: `sheets/near_124.json`, one certified disk, every coordinate within 1.0 of the fold, gap 0.028, all 385 layer pairs in order. The only known locks in its order are the opened 15 a, b and c, once each. `sheets/near_90.json` (room 0.15, gap 0.00011) agrees with that order on every pair they share.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
