@@ -1,6 +1,6 @@
 """Renumber a built sheet the way seven/lab/disk.py does, by walking both from the centre; fails if they are not the same sheet.   relabel.py IN OUT"""
 import sys,json,collections
-sys.path.insert(0,'/home/user/agent01/seven/lab')
+sys.path.insert(0,__import__('os').environ['SEVEN_LAB'])
 from disk import disk
 d=json.load(open(sys.argv[1]));T=[tuple(t) for t in d['T']];n=next(k for k in range(1,12) if disk(k)[0]>=len(d['P']));V,D=disk(n)[:2];assert V==len(d['P']) and len(D)==len(T)
 def nxt(tr):

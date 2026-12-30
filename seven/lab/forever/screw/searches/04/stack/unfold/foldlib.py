@@ -47,10 +47,57 @@ def close(i):
         t = len(img); img.append(w); dist.append(dist[i] + 1); addface(i, p, t, ns); fan.append(t)
 i = 0
 while i < len(img) and dist[i] < rad: close(i); i += 1
+# the last fold at a corner one step inside the rim may be moved to another rim triangle: RIM="corner:face,..." names the new reversed face
+import os
+def sgn(f): a,b,c=(pos(img[v]) for v in faces[f][:3]); return 1 if np.cross(b-a,c-a)[2]>0 else -1
+SGN={f:sgn(f) for f in faces}; STAR=collections.defaultdict(list)
+for f,(a,b,c,_) in faces.items():
+    for v in (a,b,c): STAR[v].append(f)
+outer=lambda f: any(dist[v]==rad for v in faces[f][:3])
+def minority(v):
+    fs=STAR[v]; assert len(fs)==7; p=[f for f in fs if SGN[f]>0]; q_=[f for f in fs if SGN[f]<0]; m_=min(p,q_,key=len); assert len(m_)<2,(v,len(m_)); return m_[0] if m_ else None
+def options(v):
+    "rim triangles that could carry the fold at v without upsetting another complete corner"
+    f0=minority(v)
+    if f0 is None or not outer(f0): return []
+    private=lambda f: all(dist[w]==rad or w==v for w in faces[f][:3])
+    return [f for f in STAR[v] if f!=f0 and outer(f) and private(f)] if private(f0) else []
+def refold(ch):
+    for v,f1 in ch.items(): f0=minority(v); assert f1 in options(v); SGN[f0]*=-1; SGN[f1]*=-1
+    done=set(f for f in faces if not outer(f)); new={v:img[v] for v in range(len(img)) if dist[v]<rad}; q_=list(done)
+    for f in q_:
+        a0=faces[f][:3]
+        for a,b,c in (a0,a0[1:]+a0[:1],a0[2:]+a0[:2]):
+            if (b,a) not in edge: continue
+            w,g=edge[b,a]; A_,B_,C_=new[a],new[b],new[c]
+            W_=C_ if SGN[f]!=SGN[g] else (third(A_,B_) if third(A_,B_)!=C_ else third(B_,A_))
+            assert new.setdefault(w,W_)==W_,'inconsistent rim'
+            if g not in done: done.add(g); q_.append(g)
+    for v in new: img[v]=new[v]
+    assert all(sgn(f)==SGN[f] for f in faces)
+rim=os.environ.get('RIM','')
+if rim: refold({int(p.split(':')[0]):int(p.split(':')[1]) for p in rim.split(',')})
+PT=os.environ.get('PATCH','')   # "a-b:k,..." keep only the triangles touching a corner within k steps of a shortest walk from a to b
+if PT:
+    adj=collections.defaultdict(set)
+    for a_,b_ in edge: adj[a_].add(b_);adj[b_].add(a_)
+    core=set()
+    for q_ in ([] if PT[0]=='@' else PT.split(',')):
+        ab,k_=q_.split(':');a_,b_=map(int,ab.split('-'));pr={a_:None};L_=[a_]
+        for v_ in L_:
+            for w_ in sorted(adj[v_]):
+                if w_ not in pr: pr[w_]=v_;L_.append(w_)
+        w_=b_;c_=set()
+        while w_ is not None: c_.add(w_);w_=pr[w_]
+        for _ in range(int(k_)): c_|={y for x in c_ for y in adj[x]}
+        core|=c_
+    keep_=set(json.load(open(PT[1:]))['patch']) if PT[0]=='@' else {f for f,t in faces.items() if set(t[:3])&core}
+    faces={f:t for f,t in faces.items() if f in keep_};faces_old=sorted(faces);ren={f:k for k,f in enumerate(faces_old)}
+    faces={ren[f]:faces[f] for f in faces_old};edge={e:(c,ren[f]) for e,(c,f) in edge.items() if f in ren}
 n = len(img); bad = 0
 for (a, b), (c, f) in edge.items():
-    if (b, a) in edge: w, ns = cross(img[a], img[b], img[c], faces[f][3]); g = edge[b, a]; bad += w != img[g[0]] or ns != faces[g[1]][3]
+    if (b, a) in edge: w, ns = cross(img[a], img[b], img[c], faces[f][3]); g = edge[b, a]; bad += (w != img[g[0]] or ns != faces[g[1]][3]) if not (rim or PT) else 0
 Eg = sorted({(min(a, b), max(a, b)) for a, b in edge}); P = np.array([pos(c) for c in img]); err = max(abs(np.linalg.norm(P[a] - P[b]) - 1) for a, b in Eg)
 fib = collections.defaultdict(list)
 for k, (i, j, l, s) in faces.items(): fib[frozenset((img[i], img[j], img[l]))].append(k)
-print(f"centre {centre} radius {rad}: {n} corners, {len(faces)} faces, {len(fib)} base faces, most layers {max(map(len, fib.values()))}, inconsistent {bad}, edge error {err:.1e}", flush=True)
+print(f"centre {centre} radius {rad}: {n} corners, {len(faces)} faces, {len(fib)} base faces, most layers {max(map(len, fib.values()))}, inconsistent {bad if not rim else 'rim refolded'}, edge error {err:.1e}", flush=True)

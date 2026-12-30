@@ -37,4 +37,4 @@ t0=time.time();r=RC2(w,solver='g4',exhaust=True,minz=True,trim=2);tm=Timer(secs,
 if mo is None: print('no optimum in time; at least',r.cost,'nested places of',len(soft),f'{time.time()-t0:.0f}s')
 else:
     S=set(mo);pk=[soft[t] for t in soft if t not in S];print('fewest nested places',r.cost,'of',len(soft),f'{time.time()-t0:.0f}s; corners involved',len({v for p in pk for v in p[:2]}),'base faces',len({p[2] for p in pk}),'distance from centre',sorted(collections.Counter(max(dist[p[0]],dist[p[1]]) for p in pk).items()))
-    json.dump({'order':[[a,b] if v in S else [b,a] for (a,b),v in rk.items()],'nested':[[p[0],p[1]] for p in pk]},open(f'nest_{path[:-5]}_{centre}_{rad}.json','w'))
+    json.dump({'order':[[a,b] if v in S else [b,a] for (a,b),v in rk.items()],'nested':[[p[0],p[1],[[q_[0],list(q_[1])] for q_ in p[2]]] for p in pk]},open(f'nest_{path[:-5]}_{centre}_{rad}{os.environ.get('TAG','')}.json','w'))

@@ -1,0 +1,40 @@
+k1 way 0 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 584 clashes, 4s
+k1 way 0 opt 1: time up, shortfall 18.407772420618596 rounds 5871 clashes 5871 median size 15
+k1 way 1 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k1 way 1 opt 1: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k1 way 2 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k1 way 2 opt 1: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k1 way 3 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 574 clashes, 4s
+k1 way 3 opt 1: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 574 clashes, 4s
+k1 way 4 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 88 clashes, 1s
+k1 way 4 opt 1: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 88 clashes, 1s
+k1 way 5 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k1 way 5 opt 1: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k1 way 6 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 41 clashes, 0s
+k1 way 6 opt 1: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 41 clashes, 0s
+k1 way 7 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 4 clashes, 0s
+k1 way 7 opt 1: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 4 clashes, 0s
+k3 way 0 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k3 way 1 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 4 clashes, 0s
+k3 way 2 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k3 way 3 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k3 way 4 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 4 clashes, 0s
+k3 way 5 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 4 clashes, 0s
+k3 way 6 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k3 way 7 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 4 clashes, 0s
+k3 way 8 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 12 clashes, 0s
+k3 way 9 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 4 clashes, 0s
+k3 way 10 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k3 way 11 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k4 way 0 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k4 way 1 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k4 way 2 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k4 way 3 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k4 way 4 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k4 way 5 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k4 way 6 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k4 way 7 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k4 way 8 opt 0: IMPOSSIBLE for this folding and these nested places (first order, motions up to 10000.0): 1 clashes, 0s
+k4 way 9 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k4 way 10 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths
+k4 way 11 opt 0: IMPOSSIBLE whatever the order: the nested conditions alone clash with the edge lengths

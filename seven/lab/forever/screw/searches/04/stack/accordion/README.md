@@ -39,7 +39,7 @@ layers over each triangle.
 | 5 | 617 | 24 | yes, from both kinds of centre |
 | 6 | 1,625 | 51 | no, under one comparison per pair of corners (too strict, see below) |
 
-First order only. No sheet was built from these motions, and layers that meet only along an edge were not compared. Embedded disks of 7 layers are already known by another route.
+First order only, and layers that meet only along an edge or corner were not compared. **Those comparisons matter:** at 4 layers these motions do not give sheets. With them added, sheets of 4 and 5 layers were built and certified in [../unfold/](../unfold/README.md). Embedded disks of 7 layers are already known by another route.
 
 The failure at 6 is of the order rules, not of lengths. [order_only.py](order_only.py) uses only "above" and "below": consistent at 5 in all three cases tried, contradictory at 6 in all five. But both programs assume that two corners
 of the sheet over one point compare the same way in **every** sector round that point. Nothing justifies that at a folded corner. Astra compared layers sector by sector, let folds nest, and found
@@ -59,4 +59,4 @@ It said: nothing lies between two neighbouring faces of an accordion; carry a fa
 - Limits with vertical faces. For single stars see [../one_star/](../one_star/README.md).
 - Endless sheets that do not collapse onto a surface over the plane.
 
-**Next.** Redo [pry.py](pry.py) with Astra's rules: one order per sector, folds may nest. If a motion exists at 6, try to build the sheet from it.
+**Next.** Done in [../unfold/](../unfold/README.md): 4 and 5 layers can be built. At 6, 31 of the 32 minimal ways to nest folds are impossible to first order.
