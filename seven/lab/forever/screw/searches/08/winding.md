@@ -129,9 +129,28 @@ zigzag in them:
 | [disk, three rings][two], 112 faces | 84, 2, 18.3° | 168, 28, 40.3° |
 | limit from §2 | 54.7° | 90° |
 
-One violation would have refuted §2, and there is none. **This is weak support.** With independent random folds only about
-1% of six-triangle strips would be tight. The scan is in floating point. It flags the octahedral tunnel, as it should. My
-first version followed zigzags of one handedness only; the counts above agree with a separate enumeration.
+One violation would have refuted §2, and there is none. With independent random folds only about 1% of six-triangle
+strips would be tight, so these three patches alone are weak support. Larger sheets say more. The first four carry a
+one-sided motion, so §2 forbids tight coils in them. The others are plain embedded sheets of unit triangles, with no
+such demand.
+
+| Sheet | Triangles | One-sided motion | Tight coils, 4 in a row | Tight coils, 6 in a row |
+|---|---|---|---|---|
+| [frame C](https://github.com/minormobius/agent01/blob/fdce9faec20aeb74d91a747c04fc50105c457965/seven/lab/refit/bridges/complete/README.md) | 2,936 | yes, certified | 0 of 4,757 | 0 of 3,283 |
+| [frame D](https://github.com/minormobius/agent01/blob/fdce9faec20aeb74d91a747c04fc50105c457965/seven/lab/refit/bridges/complete/README.md) | 2,916 | yes, certified | 0 of 4,732 | 0 of 3,261 |
+| [outward_5](https://github.com/minormobius/agent01/blob/fdce9faec20aeb74d91a747c04fc50105c457965/seven/lab/sheets/outward_5.json) | 2,240 | yes, floating point | 0 of 3,696 | 0 of 2,156 |
+| [outward_4](https://github.com/minormobius/agent01/blob/fdce9faec20aeb74d91a747c04fc50105c457965/seven/lab/sheets/outward_4.json) | 847 | yes, floating point | 0 of 1,386 | 0 of 798 |
+| [grown_5](https://github.com/minormobius/agent01/blob/fdce9faec20aeb74d91a747c04fc50105c457965/seven/lab/sheets/grown_5.json), [grown_6](https://github.com/minormobius/agent01/blob/fdce9faec20aeb74d91a747c04fc50105c457965/seven/lab/sheets/grown_6.json) | 847, 2,240 | not asked | 0 of 5,082 | 0 of 2,954 |
+| [grown_7](https://github.com/minormobius/agent01/blob/fdce9faec20aeb74d91a747c04fc50105c457965/seven/lab/sheets/grown_7.json) | 5,887 | not asked | **10** of 9,744 | 0 of 5,712 |
+| [hinged_8](https://github.com/minormobius/agent01/blob/fdce9faec20aeb74d91a747c04fc50105c457965/seven/lab/sheets/hinged_8.json) | 13,266 | not asked | **54** of 21,066 | **3** of 13,370 |
+
+So **the two largest plain sheets each have places where no second layer can follow closely.** They cannot be limits of
+layers with a strictly one-sided motion, whatever is done elsewhere. A separate linear program finds the inner corners
+locked in all 67 flagged strips, and free in the tightest strips of frame C. In the plain sheets tight coils appear only
+at the larger sizes; I do not know if size is the reason.
+
+The scan is in floating point, and it flags the octahedral tunnel, as it should. My first version followed zigzags of one
+handedness only. The strips now agree with a separate enumeration on the three patches.
 
 ## 6. What this does and does not give
 

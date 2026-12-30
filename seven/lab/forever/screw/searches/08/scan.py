@@ -1,6 +1,7 @@
 """Look for tight coils in a patch: python3 -BS scan.py patch.json ...   Standard library, floating point.
 
-Input: "Q" (grid), "points", "faces" (coherently oriented), as in three-ring/template.json. By winding.md section 2 a
+Input: "Q", "points", "faces" as in three-ring/template.json, or "P", "T" as in lab/sheets, or "Q", "X", "T" as in the
+frames. Faces are coherently oriented. By winding.md section 2 a
 patch with a coil listed as TIGHT has no first-order unit motion that moves every face to its own side.
 """
 import json
@@ -41,15 +42,19 @@ def scan(points, faces):
 
 
 def main():
+    if hasattr(sys, 'set_int_max_str_digits'):
+        sys.set_int_max_str_digits(0)
     for name in sys.argv[1:]:
         d = json.load(open(name))
-        runs = scan([[x/d['Q'] for x in p] for p in d['points']], d['faces'])
-        print(name, len(d['faces']), 'faces')
+        faces = d.get('faces') or d['T']
+        points = d.get('P') or [[x*10**20//d['Q']/10**20 for x in p] for p in d.get('points') or d['X']]
+        runs = scan(points, faces)
+        print(name, len(faces), 'faces')
         for size, limit in ((4, 90), (5, 90), (6, degrees(acos(1/sqrt(3)))), (7, degrees(acos(1/sqrt(3))))):
             rows = [min(max(min(f), 0), 180) or max(min(-x for x in f), 0) for r, f in runs.items() if len(r) == size]
             tight = sum(x > limit for x in rows)
             print(f'  {size} in a row: {len(rows)} strips, {sum(x > 0 for x in rows)} fold one way, tightest {max(rows, default=0):.1f}, limit {limit:.1f}',
-                  'TIGHT' if tight else 'ok')
+                  f'TIGHT {tight}' if tight else 'ok')
 
 
 if __name__ == '__main__':
