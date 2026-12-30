@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A forced collision at 71 and 58, and all consecutive runs through length six](long_foldpair.md)** · [Replay](long_foldpair.py) · [Witnesses and exclusions](long_foldpair.json) · [Search](long_foldpair_search.py)
+
+The two centers conflict even with 92 left open. This tightens the simultaneous bounds to 65 through 74 on the rim65 prefix. The only unresolved start for seven consecutive centers is 112.
+
 **[All 89 individual centers and all 89 neighboring pairs on the rim65 prefix](long_capacity65.md)** · [Replay](long_capacity65.py) · [Trees and placements](long_capacity65.json)
 
 Exactly 75 centers and 66 neighboring pairs are possible separately. The longest simultaneous run is between 41 and 43.
