@@ -5,6 +5,8 @@ is six, so seven distinct evaluations certify each polynomial identity.
 Direction components are linear and are tested on a basis.
 """
 
+from fractions import Fraction as Qn
+
 from check import K, cross, dot, root, sub
 
 
@@ -77,12 +79,33 @@ def discriminant(m):
     assert K(1-m*m - 2*m*m) == (K(1)-r*m)*(r*m+1)
 
 
+def boundary():
+    """Constants for lift.md §3, writing w = x sqrt(2)."""
+    def cot(x):
+        # sqrt(2) times K(w)
+        return Qn(1-2*x*x, 2*x)
+
+    s, u, v = 1, Qn(-1, 2), -2
+    assert 2*u*v == 2
+    assert cot(u) == cot(s) == Qn(-1, 2)
+    assert cot(v) == Qn(7, 4)
+    cosine, sine_over_root2 = Qn(-1, 3), Qn(2, 3)
+    assert cosine/sine_over_root2 == cot(s)
+    assert (1+cosine)/sine_over_root2 == 1 < cot(v)
+    assert cot(s) + cot(v)/2 == Qn(3, 8) > 0
+    # At C write d = x CA + y CB + z k. Divide the axial identity
+    # by h. The two inward components divided by h are y and x.
+    for x, y in ((1, 0), (0, 1)):
+        assert gram4((x, y, 0), (0, 1, 0)) == 4*y + 2*x
+
+
 def main():
     for t in range(-3, 4):
         fan(t)
         median(t)
         discriminant(t)
-    print('fan, axial and radial identities, median and discriminant pass')
+    boundary()
+    print('fan, axial and radial identities, median, discriminant and boundary pass')
 
 
 if __name__ == '__main__':
