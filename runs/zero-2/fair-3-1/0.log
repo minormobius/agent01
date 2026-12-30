@@ -1,0 +1,19 @@
+$ python seven/lab/zero_duel.py fair 3 1 318
+starting patches 50
+steps 3 seed 1 round 1: margin on all patches seen 91.7794; lowest attack -132.9733, finished attacks 1; 266 rows; 318 min left
+steps 3 seed 1 round 11: margin on all patches seen 10.3494; lowest attack -48.5450, finished attacks 0; 2236 rows; 313 min left
+steps 3 seed 1 round 21: margin on all patches seen 4.5505; lowest attack -9.9590, finished attacks 2; 4095 rows; 309 min left
+steps 3 seed 1 round 31: margin on all patches seen 3.3695; lowest attack -1.1934, finished attacks 4; 6005 rows; 305 min left
+steps 3 seed 1 round 41: margin on all patches seen 2.6623; lowest attack -4.8855, finished attacks 1; 8124 rows; 301 min left
+steps 3 seed 1 round 51: margin on all patches seen 1.8707; lowest attack -2.6157, finished attacks 2; 10043 rows; 296 min left
+steps 3 seed 1 round 61: margin on all patches seen 1.4317; lowest attack -8.0477, finished attacks 1; 12189 rows; 292 min left
+steps 3 seed 1 round 71: margin on all patches seen 0.9280; lowest attack -3.0411, finished attacks 3; 13979 rows; 288 min left
+steps 3 seed 1 round 81: margin on all patches seen 0.7468; lowest attack -2.4612, finished attacks 1; 15847 rows; 284 min left
+steps 3 seed 1 round 91: margin on all patches seen 0.5678; lowest attack -1.7657, finished attacks 2; 17881 rows; 280 min left
+steps 3 seed 1 round 101: margin on all patches seen 0.4621; lowest attack -0.8620, finished attacks 2; 19738 rows; 275 min left
+steps 3 seed 1 round 111: margin on all patches seen 0.3612; lowest attack -1.3927, finished attacks 2; 21984 rows; 271 min left
+steps 3 seed 1 round 121: margin on all patches seen 0.2315; lowest attack -2.9389, finished attacks 1; 23879 rows; 267 min left
+steps 3 seed 1 round 131: margin on all patches seen 0.1543; lowest attack -0.3379, finished attacks 4; 25669 rows; 262 min left
+steps 3 seed 1 round 141: margin on all patches seen 0.0566; lowest attack -1.4883, finished attacks 2; 27548 rows; 258 min left
+steps 3 seed 1 round 146: margin on all patches seen 0.0084; lowest attack -0.6558, finished attacks 1; 28843 rows; 256 min left
+NO RULE: these terms cannot do it

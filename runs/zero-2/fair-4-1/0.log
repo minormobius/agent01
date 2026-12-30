@@ -1,0 +1,12 @@
+$ python seven/lab/zero_duel.py fair 4 1 318
+Traceback (most recent call last):
+  File "/home/runner/work/agent01/agent01/seven/lab/zero_duel.py", line 142, in <module>
+    test() if sys.argv[1] == 'test' else run(int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), sys.argv[1] == 'fair')
+                                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/agent01/agent01/seven/lab/zero_duel.py", line 120, in run
+    if N >= n: P = pieces(X, W, N, n, int(rng.integers(7))); P = [P[i] for i in rng.permutation(len(P))[:120]]; S += [q for q in P if not crosses(Duel(*q, .25).M, q[0])]
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/agent01/agent01/seven/lab/zero_duel.py", line 81, in pieces
+    i = [m[k] for k in range(v)]; out.append((X[i], W[i] / np.linalg.norm(W[o])))
+         ~^^^
+KeyError: 157
