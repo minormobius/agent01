@@ -2,14 +2,15 @@
 # A rule is a sum of terms J(o) that average to zero over any large piece with a small boundary, because each changes sign when two corners change places, or is a function of a
 # corner's star "there minus here". If one rule is above eta > 0 at the centre of every patch that can move outwards, a part A of a surface on which every corner moves has |boundary| >= c|A|.
 # Duel: a linear programme picks the best rule for the patches seen (each |coefficient| <= 30); four attackers bend patches (outward.py's moves: exact edges, n.U >= .001, no
-# crossing at a corner, far parts may cross) to break it; their patches are added. A margin that levels off above 0 is evidence, not a proof. A margin near 0 kills this list of terms.
-#   python3 zero_duel.py run <steps 3|4> <seed> <minutes>     state in $SEVEN_DATA/zero/, resumes        python3 zero_duel.py test       derivatives and averages
+# crossing at a corner) to break it; their patches are added. By default far parts may cross, and nearly all the patches that broke rules did: that is a weaker question. With `fair`
+# no two parts cross: moves keep GAP between parts that share no corner, a tenth of it one step apart, and a move that makes a crossing is refused. A margin that levels off above 0 is evidence, not a proof. A margin near 0 kills this list of terms.
+#   python3 zero_duel.py run|fair <steps 3|4> <seed> <minutes>     state in $SEVEN_DATA/zero/, resumes        python3 zero_duel.py test       derivatives and averages
 import glob, itertools, json, os, sys, time
 import numpy as np, scipy.sparse as sp
 from scipy.optimize import linprog
 import outward, side
-from outward import Patch, disk, real, RIM, load
-HERE = os.path.dirname(os.path.abspath(__file__)); CAP = 30.
+from outward import Patch, disk, programme, real, settle, RIM, load
+HERE = os.path.dirname(os.path.abspath(__file__)); CAP = 30.; GAP = .002
 
 def table(n):
     V, T, _ = disk(n); T = np.asarray(T); A = np.zeros((V, V)); opp = {}
@@ -55,16 +56,49 @@ class Duel(Patch):
             bd = bounds.copy(); bd[-1] = [0, 0]; return real(np.r_[np.nan_to_num(self.t.slope(X, W, self.w)), 0], A_ub=A, b_ub=b, A_eq=A_eq, b_eq=b_eq, bounds=bd, method=method, options=options)
         return solve
 
+def crosses(M, X): side.gap_of(M, X); return M.mesh.crossings(X)
+
+class Fair(Duel):
+    def move(self, floor, rho, j):
+        M = self.M; one = np.ones(len(M.E)); nil = np.zeros(len(M.E)); less = None; t0 = self.rim(self.X, self.W); goal = min(1.3 * floor, M.margins(self.X, self.W).min() + min(.1 * floor, .1 * rho)); g0 = side.gap_of(M, self.X)
+        for again in range(3):
+            side.linprog = self.lp(floor, rho, less); y, _ = programme(M, self.X, self.W, one, nil, rho, 2 * floor, GAP); y = y and settle(M, *y, one, nil)
+            if y is None or not self.J(*y) < j - 1e-5: return None
+            m = M.margins(*y); t = self.rim(*y)
+            if m.min() >= .5 * floor and all(M.turns(*y)): return y if side.gap_of(M, y[0]) >= .5 * min(GAP, g0) and not crosses(M, y[0]) else None
+            miss = np.concatenate([np.maximum(0, goal - m), np.maximum(0, np.minimum(RIM, .5 * np.abs(t0)) - t)]); less = 1.3 * miss if less is None else less + 1.3 * miss
+        return None
+
+def pieces(X, W, N, n, turn=0):
+    """the parts of a disk of N layers within n steps of each corner that has them all, in disk(n)'s order"""
+    V, T, R = disk(N); v, t, _ = disk(n); opp = lambda T: {(q[i], q[(i + 1) % 3]): q[(i + 2) % 3] for q in np.asarray(T).tolist() for i in range(3)}; big, small = opp(T), opp(t); out = []
+    for o in range(V):
+        if R[o] > N - n: continue
+        first = sorted(b for a, b in big if a == o); m = {0: o, 1: first[turn % len(first)]}; todo = [(0, 1), (1, 0)]
+        while todo:
+            a, b = todo.pop(); c = small.get((a, b))
+            if c is not None and c not in m: m[c] = big[m[a], m[b]]; todo += [(a, c), (c, a), (b, c), (c, b)]
+        i = [m[k] for k in range(v)]; out.append((X[i], W[i] / np.linalg.norm(W[o])))
+    return out
+
 def attack(a):
-    X, W, n, w, sec, floor = a; p = Duel(X, W / np.linalg.norm(W[0]), .25); p.t, p.w = Terms(n), w; end = time.time() + sec; rho = .1; j = p.J(p.X, p.W); F = [p.t(p.X, p.W)]
+    X, W, n, w, sec, floor, fair, kick = a; p = (Fair if fair else Duel)(X, W / np.linalg.norm(W[0]), .25); p.t, p.w = Terms(n), w; end = time.time() + sec; rho = .1; F = [p.t(p.X, p.W)]
     try:
+        if kick:                                                           # a few moves in a random direction, so that attacks do not all end at one place
+            p.w = np.random.default_rng(kick).normal(size=len(w)) * w.std()
+            for _ in range(4):
+                y = p.move(floor, .1, p.J(p.X, p.W))
+                if y is None: break
+                p.X, W = y; p.W = W / np.linalg.norm(W[0]); F.append(p.t(p.X, p.W))
+            p.w = w
+        j = p.J(p.X, p.W)
         while time.time() < end and rho > 2e-4:
             y = p.move(floor, rho, j)
             if y is None: rho /= 2; continue
             p.X, W = y; p.W = W / np.linalg.norm(W[0]); j = p.J(p.X, p.W); rho = min(.15, rho * 1.4); F.append(p.t(p.X, p.W))
     except Exception as e: print('attack stopped:', type(e).__name__, str(e)[:80], flush=True)
     finally: side.linprog = real
-    return p.X, p.W, np.array(F), j, rho <= 2e-4
+    return p.X, p.W, np.array(F), p.J(p.X, p.W), rho <= 2e-4
 
 def fit(F, w):
     """the best rule on all rows, solved on the tight ones"""
@@ -74,19 +108,23 @@ def fit(F, w):
         if not len(bad): return w, eta
         on = np.r_[on, bad[np.argsort(v[bad])[:400]]]
 
-def run(n, seed, minutes):
+def run(n, seed, minutes, fair=False):
     from multiprocessing import Pool
-    rng = np.random.default_rng([seed, int(time.time())]); d = os.path.join(side.ROOT, 'zero'); os.makedirs(d, exist_ok=True); path = os.path.join(d, f'duel_{n}_{seed}.npz'); v = disk(n)[0]; t = Terms(n); S = []; w = None; it = 0; end = time.time() + 60 * minutes; per = {3: 25, 4: 150}[n]; last = 0
+    rng = np.random.default_rng([seed, int(time.time())]); d = os.path.join(side.ROOT, 'zero'); os.makedirs(d, exist_ok=True); path = os.path.join(d, f'{"fair" if fair else "duel"}_{n}_{seed}.npz'); v = disk(n)[0]; t = Terms(n); S = []; w = None; it = 0; end = time.time() + 60 * minutes; per = {3: 25, 4: 150}[n]; last = 0
     if os.path.exists(path): z = np.load(path); S = list(zip(z['X'], z['W'])); F = z['F'].astype(float); w = z['w']; it = int(z['it']); print('resuming at round', it, 'patches', len(F), flush=True)
     else:
         for f in sorted(glob.glob(os.path.join(HERE, 'sheets', 'outward_*.json'))):
             X, W, _ = load(f)
-            if len(X) >= v: S.append((X[:v], W[:v]))
+            if fair:
+                N = next(k for k in range(1, 12) if disk(k)[0] == len(X))
+                if N >= n: P = pieces(X, W, N, n, int(rng.integers(7))); P = [P[i] for i in rng.permutation(len(P))[:120]]; S += [q for q in P if not crosses(Duel(*q, .25).M, q[0])]
+            elif len(X) >= v: S.append((X[:v], W[:v]))
+        print('starting patches', len(S), flush=True)
         F = np.array([t(X, W) for X, W in S])
     with Pool(4) as pool:
         while time.time() < end - 1.5 * per:
             w, eta = fit(F, w); val = np.array([t(X, W) @ w for X, W in S]); o = val.argsort(); pick = [o[0], o[min(len(o) - 1, int(rng.integers(1, 8)))], rng.integers(len(S)), rng.integers(min(len(S), 6))] if it % 3 else rng.integers(len(S), size=4)
-            R = pool.map(attack, [(*S[i], n, w, per, .001) for i in pick], chunksize=1); it += 1; S += [(r[0], r[1]) for r in R]; F = np.vstack([F] + [r[2] for r in R])
+            R = pool.map(attack, [(*S[i], n, w, per, .001, fair, int(rng.integers(1, 2 ** 31)) if k else 0) for k, i in enumerate(pick)], chunksize=1); it += 1; S += [(r[0], r[1]) for r in R]; F = np.vstack([F] + [r[2] for r in R])
             if len(S) > 500: val = np.array([t(X, W) @ w for X, W in S]); S = [S[i] for i in val.argsort()[:300]] + S[-100:]
             if len(F) > 40000: F = np.vstack([F[np.argsort(F[:-5000] @ w)[:20000]], F[-5000:]])
             if time.time() - last > 240 or eta < .01:
@@ -101,4 +139,4 @@ def test():
     print('terms', len(w), 'derivatives agree')
 
 if __name__ == '__main__':
-    test() if sys.argv[1] == 'test' else run(int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]))
+    test() if sys.argv[1] == 'test' else run(int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), sys.argv[1] == 'fair')

@@ -1,30 +1,30 @@
 {
- "run": "zero-1",
- "why": "Is there a law for outward motions that counts every corner equally (power 0)? In a half-hour duel in the sandbox at three steps one kept its margin above zero but the margin was still falling. Long duels at three and at four steps: a true law should level off, and with more room at four. See seven/lab/forever/slow/README.md.",
- "minutes": 335,
+ "run": "zero-2",
+ "why": "The contest for a law at power 0 again, now with patches that may not cross themselves (fair mode). In zero-1 one of the two three-step runs reached margin zero, but nearly all the patches it used cross themselves, which a real sheet cannot. The other stalled, and the starts are now varied. Two runs at three steps, two at four. See seven/lab/forever/slow/README.md, section 4.",
+ "minutes": 340,
  "groups": [
   {
-   "name": "zero-3-1",
+   "name": "fair-3-1",
    "cmds": [
-    "python seven/lab/zero_duel.py run 3 1 315"
+    "python seven/lab/zero_duel.py fair 3 1 318"
    ]
   },
   {
-   "name": "zero-3-2",
+   "name": "fair-3-2",
    "cmds": [
-    "python seven/lab/zero_duel.py run 3 2 315"
+    "python seven/lab/zero_duel.py fair 3 2 318"
    ]
   },
   {
-   "name": "zero-4-1",
+   "name": "fair-4-1",
    "cmds": [
-    "python seven/lab/zero_duel.py run 4 1 315"
+    "python seven/lab/zero_duel.py fair 4 1 318"
    ]
   },
   {
-   "name": "zero-4-2",
+   "name": "fair-4-2",
    "cmds": [
-    "python seven/lab/zero_duel.py run 4 2 315"
+    "python seven/lab/zero_duel.py fair 4 2 318"
    ]
   }
  ]

@@ -1,6 +1,6 @@
 # Slow surfaces bend, and still nothing moves outwards on them
 
-30 December 2026. Follows [pressure](../pressure/README.md) and [lattice.md](../pressure/lattice.md). Mostly experiments. Not yet read by anyone else.
+30 December 2026. Follows [pressure](../pressure/README.md) and [lattice.md](../pressure/lattice.md). Mostly experiments. Not yet read by anyone else. Section 4 rewritten later the same day, after the long runs.
 
 A *slow* surface is one that grows at most like a power of the distance, such as any repeating surface. The open question: can layers of an endless sheet pile up on one, by peeling away or spiralling in? For that, corners of the unrolled surface must be able to move outwards without stretching an edge.
 
@@ -9,7 +9,7 @@ A *slow* surface is one that grows at most like a power of the distance, such as
 1. Slow surfaces are not rigid specimens on lattices. They come in continuous families. (Numerical.)
 2. On all 845 tested after a bend, every corner is blocked within three steps. An attack that bends them on purpose does not weaken this. (Numerical certificates.)
 3. A slow surface is compact in an exact sense: a random walk on it never spreads faster than the square root of time. (Proved, short.)
-4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer duel for such a law is undecided. (Open.)
+4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer contest finds none if patches may cross themselves. Without crossing it is undecided. (Open.)
 
 ## 1. Families
 
@@ -71,9 +71,20 @@ and slow surfaces are out, without any assumption on how fast the speeds grow. T
 
 **Duel.** A linear programme picks the best rule for all patches seen so far. Attackers bend patches to break it. The terms now compare corners one, two and three steps apart: speeds, directions, distances, folds, and functions of a whole star "there minus here". I checked on three two-sided repeating surfaces that all 94 have mean zero to 10⁻¹⁶, for random velocities that also grow by a factor each period.
 
-After half an hour, 190 rounds and about 13,000 patches at three steps, the best rule still had a positive margin on every patch seen, 0.5 with coefficients up to 30 each. It had fallen from 12 to 3.4 to 0.5 without levelling off, and the attackers still broke each new rule, by 0.2 to 1.9.
+In the version used first, parts of a patch far apart along the sheet may pass through each other. That gives the attackers more than a real sheet has.
 
-So: **undecided.** Adding the walk term makes no difference to the margin, so if a rule exists it does not need slowness. The patches that press hardest are cliffs, with some neighbours 10⁴ times slower and others of about the same speed. [zero_duel.py](../../zero_duel.py) now runs for hours on the repo's runners, with three and with four steps.
+| Contest | Margin, coefficients up to 30 | Reading |
+| --- | --- | --- |
+| crossing allowed, 3 steps, first run (5 hours booked) | 658 → 4.4 → 1.9 → 0.36 → **0.004** after 316 rounds, under two hours | no rule with these 94 terms |
+| the same, second run | stuck at 3.3, all attackers ending at one place | says nothing (fixed since) |
+| crossing allowed, 4 steps, two runs of 5 hours | 26 and 14 after about 135 rounds, still falling | undecided |
+| **no crossing**, 3 steps, a trial of ten minutes | 80 → 15 → 5.5, still falling | undecided |
+
+So with crossing allowed the answer at three steps is no: there is a weighted mixture of 87 patches in which all 94 terms average to zero, to 10⁻⁴ in total. **But almost every patch in it crosses itself.** Of the 65 in the like mixture of the patches whose corners were kept, 56 do, with up to 54 crossings each. At four steps all 896 kept patches do. A repeating surface, or a real sheet, has no such patches. So this "no" is about an easier problem. `zero_duel.py fair` forbids crossing, and a separate test found none in its 139 kept patches. In the short trial the margin fell no slower than with crossing allowed, so it may well reach zero at three steps too. Runs of five hours, at three and four steps, are on.
+
+**Why this matters beyond slow surfaces.** An endless sheet in a bounded part of space gives a law of random patches, with a power D < 1/4 ([Paper 11](https://proofs.mino.mobi/seven/papers/p11/paper)). For it the same terms, weighted by min(1, ratio)^D, average to zero. So a rule at a power excludes that power as D. The session sleepy-pascal-x7zwpx found, numerically, [one rule with one corner's star](https://github.com/minormobius/agent01/blob/9a81790ec87988435d1afeb2eab87c0e7cdb6079/seven/lab/forever/screw/searches/08/rule.md) for every power from 0.10 to 1/4, and none at 0.075. Rules with more steps at every power down to zero would exclude them all. At zero itself, neighbours infinitely faster or slower need care.
+
+**What it means if no rule exists.** For a finite list of terms the linear programme then gives a mixture of patches in balance: seen from a random corner, no term prefers either side. If that stayed so for all terms and any number of steps, without crossing, the mixtures would point to a random endless sheet that moves outwards and looks the same on average from every corner. So both answers would be progress.
 
 **Even a rule would leave gaps.** Corners that are blocked while their neighbours move need their own argument. So do layers whose order changes round loops in a way that is not one factor per loop.
 
