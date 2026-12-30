@@ -223,9 +223,27 @@ Same grower, but no corner may go further than 0.4 from the fold and every layer
 | 69 triangles, new order | 0.0002 | 0.003 | 0 of 87 |
 | 92 triangles | 0.0027 | 0.115 | 0 of 186 |
 | | 0.0010 | 0.064 | 0 of 186 |
-| | 0.0009 | 0.060, still falling | 0 of 186 |
+| | 0.0003 | 0.035 | 0 of 186 |
+| | 0.0001 | 0.020, still falling | 0 of 186 |
 
 `sheets/fold_69b.json` and `sheets/fold_92.json` are certified. The 69 is as good as at the fold. The 92 behaves like the control: distance falls with the gap. A limit of zero is what the numbers suggest, not something proved. Neither sheet contains any of the 13 known lock patterns; the whole patch must contain at least one, so the hard part still lies in the last 32 triangles.
+
+### Lock 11 opens, but not at the fold
+
+The same growing run reached 96 triangles within 0.4 of the fold. In all 81 orders that still fit it the next obstacle is a lock 11, completed by triangle 101 or 107. So: how near to the fold can lock 11 live?
+
+| Gap | Lock 11 alone, 5 of 6 random starts | the sixth start | joined into one piece of 21 triangles |
+| ---: | ---: | ---: | ---: |
+| 0.003 | 0.113 | 0.150 | 0.120 |
+| 0.0003 | 0.084 | 0.130 | 0.082 |
+| 0.00003 | 0.074 | 0.127 | 0.072 |
+| 0.00001 | 0.072 (one start) | | |
+
+Each time the gap shrinks threefold the distance falls by about 0.6 of the step before, which points to a limit near **0.07, not 0**. Numbers, not a proof. All 4,416 orders contain lock 11, so the 124-triangle patch in these orders should not come to the fold either: at best it stays a small, fixed distance away.
+
+That is not the end of the route. An endless sheet does not have to lie on the fold; it has to stay in order and free of crossings, and a bounded distance would do. But "open the fold a little, everywhere" is then the wrong picture at this size: near each lock the sheet has to lean out by a definite amount.
+
+The other way to the fold is the 504 orders without lock 11. They all contain 15 a, b and c at one place, whose joined piece never opened with the older tools; it should be tried again with the new ones.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -278,6 +296,7 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. Finish the 124-triangle sheet, pull it to the fold, and see where the distance stops. If it goes to zero the fold itself opens at this size, with its layers in a known order.
+1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
+1. Retry the joined 15 a, b, c piece with the new grower, for the 504 orders without lock 11.
 2. Patterns 9, 10 and 17: open them or prove they cannot open.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
