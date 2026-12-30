@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Infinitely many successive splits and cubic growth of full two-ring disks](long_relay.md)** · [Integer checks](long_relay.py) · [Radius-two replay](long_relay_two.py)
+
+Each child can start another parallel ray while its parent continues indefinitely. The fastest schedule places R³/12 + O(R²) marked centers with complete radius-two disks through graph distance R. Each row still hands off to just one successor. The full plane requires exponential growth.
+
 **[Cubic growth of complete seven-stars off the infinite strip](long_cubic.md)** · [Exact replay](long_cubic.py)
 
 The 66-center strip now has a proper extension reaching unbounded depth. Each third ray can sprout a parallel fourth ray at an arbitrary step from its second onward. Splitting at the second step everywhere gives r³/6 + O(r²) listed full stars within graph radius r. The supports between rays and the old gaps still need work.

@@ -272,7 +272,7 @@ def geometry():
     print("new pair tests", dict(counts))
 
 
-def topology(layers, choice, fork=None):
+def topology(layers, choice, fork=None, *, split=None):
     """Independently walk actual seven-cycles in a sector of the full tiling."""
     from long_search import faces
     from strip import rim
@@ -339,11 +339,16 @@ def topology(layers, choice, fork=None):
                 _, s, w, t, y, _ = path
                 hinge = (y, q, t)
             new[address[:-1] + (address[-1] + 1,)] = (w, s, t)
-            if (
-                (rank == 1 and level >= 3)
-                or (rank == 2 and address[-1] % 2 == 0)
-                or (rank == 3 and address[-1] == fork)
-            ):
+            split_here = (
+                split(address)
+                if split is not None
+                else (
+                    (rank == 1 and level >= 3)
+                    or (rank == 2 and address[-1] % 2 == 0)
+                    or (rank == 3 and address[-1] == fork)
+                )
+            )
+            if split_here:
                 new[address + (1,)] = hinge
         assert len({x[0] for x in new.values()}) == len(new)
         row, down, active = above, band, new
