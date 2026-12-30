@@ -1,7 +1,7 @@
 """How many gaps have to stay shut to first order?   fewest.py BASE CENTRE RADIUS SECONDS OUT SEED    env PATCH, FREE=most nested corner pairs, KMAX=most shut gaps, LEVEL=1, FIX=order to keep
 
 The rules of whole.py, but nested corners must only be level with a slide that may be zero, and every other corner pair may stay shut at a price of one. The solver raises the price until an order and a motion exist,
-so the number it stops at is the smallest for at most FREE nested pairs. OUT holds the order and the motion for near.py."""
+so the number it stops at is the smallest for at most FREE nested pairs. OUT holds the order and the motion for near.py. SAME=file lists pieces that lie on each other as triangle pairs, and keeps the first of each pair above the second, or below, over the whole piece."""
 exec(open('foldlib.py').read())
 import highspy
 from pysat.solvers import Solver
@@ -115,6 +115,12 @@ clauses=c2+[[-price[v],twin[v]] for v in strict]
 pk=lambda v:tuple(sorted((int(rows[v][0]),int(rows[v][1]))));PP={};[PP.setdefault(pk(v),None) for v in strict]
 for q_ in PP: PP[q_]=new()
 clauses+=[[-price[v],PP[pk(v)]] for v in strict]
+if os.environ.get('SAME'):      # each listed piece keeps one side over its whole area
+    for tw_ in json.load(open(os.environ['SAME'])):
+        L_=[ordv[(a,b)] if (a,b) in ordv else -ordv[(b,a)] for a,b in tw_]
+        for l_ in L_[1:]: clauses+=[[-L_[0],l_],[L_[0],-l_]]
+if os.environ.get('ONLY'):
+    S9=Solver(name='cadical153',bootstrap_with=clauses);print('order rules with one-sided pieces can be met:',S9.solve(),f'{time.time()-T0:.0f}s');sys.exit()
 tot=ITotalizer(lits=list(PP.values()),ubound=KM,top_id=top);top=tot.top_id;SV=Solver(name='g4');hard=tot.cnf.clauses;[SV.add_clause(c) for c in clauses];[SV.add_clause(c) for c in hard];KB=int(os.environ.get("KMIN","0"))
 def nextmodel():
     global KB

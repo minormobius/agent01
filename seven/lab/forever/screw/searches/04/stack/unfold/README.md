@@ -103,12 +103,25 @@ At 69 triangles the second-order trouble sits at one small spot and the rest ope
 | 124, order b | 16 | none | 1 of 16 |
 | 124, order c | 21 | none | 0 of 21 |
 
-- The two copies alone separate freely, so what is attached to them holds them.
-- [block.py](block.py): the shared piece does have flexes that keep every rule on its corners level or better. So the two copies are not proved locked, and the piece alone is not the obstruction.
 - [slide.py](slide.py) and [level.py](level.py): with everything attached, no slide turned up to first order, and second order frees at most one pair, over hundreds of sampled motions each. This is evidence, not a proof.
 - Direct builds from these orders (near.py, sizes .01 to .1) all stalled just below zero, the best at -2e-7.
 
-So these three orders look locked. Whether another order avoids the stuck piece is open: at most 8 stuck pairs is impossible with up to 6 nested pairs, 9 to 15 is undecided. The closest order with 15 misses the rules by 0.57 in total.
+### The lock, and how to avoid it
+
+`bash lock.sh` (half a minute) cuts it down to 34 triangles: the two copies of the 16-triangle piece and 2 more.
+
+| Order of the 34 triangles | Largest gap between the copies, first order ([exact.py](exact.py), all directions) | Builds that opened |
+| --- | --- | --- |
+| locked, as in orders a and b | 0, proved; the pairs cannot even slide | 0 of 19 (0 of 128 in a longer run) |
+| free | 191 in total, proved | 31 of 36 |
+
+In the locked order the two copies alone are already nearly stuck: 2 of 15 corner pairs can part.
+
+What tells the orders apart: the piece folds over, so "above" and "on the same side of the surface" differ. In the locked order one copy keeps to the same side **of the surface** on all 16 triangles. In the free order it is **vertically above** on all 16, so it can be lifted off. Orders that avoid this lock (order c, and three later searches) all got stuck on a second piece, 18 triangles, where again one copy keeps to the same surface side on all 18.
+
+So the working rule, seen in two pieces and not proved in general: over a piece that folds over, a copy must be above or below the other, never on one side of the surface. The order rules allow this for both pieces at once, with 4 nested pairs. `fewest.py` can now demand it (SAME=ring_124_pieces.json); that search is running.
+
+Not settled: the lock is proved to first order only. For 124 triangles, at most 8 stuck pairs is impossible with up to 6 nested pairs; more is undecided.
 
 A second-order YES is weak too: the same kind of test, run on the second 69-triangle order, said it opens, but 3 short builds did not get there.
 
@@ -119,6 +132,8 @@ A second-order YES is weak too: the same kind of test, run on the second 69-tria
 **Not working yet.** The whole 6-layer disk. The best motions found for it still break about 70 to 120 conditions, and a sheet built from one has 1,650 crossing pairs of triangles. The order there was picked for few nested places, not for few shut gaps.
 
 ## Corrections
+
+**09:42 on 30 December.** That version said the two copies "alone separate freely", so that only what is attached holds them. That test ran on the wrong triangles (positions mixed up with triangle numbers). The copies are nearly stuck by themselves, see the lock section.
 
 **08:16 on 30 December.** The table said "gaps" but counted rules, and one shut corner pair can make several rules. So "more than 14" at 124 triangles and "more than 12" on `base_12_1` limit rules, not corner pairs, and say little about how far an order is from opening. The two small counts, 1 and 3, are right either way. `fewest.py` now counts corner pairs.
 
@@ -131,5 +146,5 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. An order for 124 triangles without the stuck 16-triangle piece (at most 15 stuck pairs), then its sheet. If there is none, find the triangles that hold the two copies together: that would be the smallest place where openings fight each other.
+1. An order for 124 triangles with both pieces above/below, then its sheet. If a third piece locks, add it to the list and repeat.
 2. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
