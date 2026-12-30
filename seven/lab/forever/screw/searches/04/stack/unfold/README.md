@@ -172,7 +172,26 @@ So every order of the 124-triangle patch has at least 6 corner pairs that no fir
 
 Builds that never opened are evidence, not a proof. If only the first eight are forbidden, exactly **252 orders** are left (126 up to turning everything over). With only the first four, 504. These are the orders to build from.
 
-### One small place decides, if the four stubborn patterns stay shut
+### Pattern 11 opens after all, and that frees thousands of orders
+
+All builds above start with an opening of about 0.1. At 0.3 the picture changes:
+
+| Pattern | opening 0.1 | 0.3 | 0.6 |
+| --- | --- | --- | --- |
+| 9 | 0 of 292 | 0 of 208 | 90 of 200, but the best sheet had one layer pair swapped |
+| 10 | 0 of 372 | 0 of 204 | 0 of 175 |
+| 11 | 0 of 418 | **52 of 234**, no layers swapped | 14 of 174 |
+| 17 | 0 of 164 | 0 of 76 | 0 of 75 |
+
+The opening of pattern 11 is certified (`sheets/open_11.json`). Pulled back with its layers in order, it came within 0.077 of the fold with a gap of 0.00008; whether it reaches the fold is open.
+
+With 11 allowed, **2,592 orders** of the 124-triangle patch contain no other known lock.
+
+**A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
+
+### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
+
+Superseded in part: pattern 11 opens, see above. The counts below are still right.
 
 All 504 orders (so also the 252) contain 15 a, 15 b **and** 15 c, and always at the same place, up to turning everything over. The three overlap in 18 triangles. `orders.sh` prints which patterns the orders contain.
 
@@ -198,6 +217,8 @@ A second-order YES is weak too: the same kind of test, run on the second 69-tria
 
 ## Corrections
 
+**12:05 on 30 December.** Up to 11:43 this note listed pattern 11 among those that never open, and the 252 and 504 orders rested on that. It opens at a wider start. The conclusion "one small place decides the patch" is withdrawn.
+
 **11:20 on 30 December.** Up to 10:42 this note treated a first-order lock as if it kept a patch shut, and planned to call the 124-triangle patch out once every order had one. Every order has one, but five of the lock patterns open anyway. "Locked" here only ever means to first order.
 
 **10:31 on 30 December.** That version said 11 of the 16 orders had only a best motion and 3 were not settled. The right numbers then were 9 and 4. All 16 are now checked.
@@ -217,6 +238,6 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. Settle the joined piece (28, 29 or 31 triangles): open it, or prove at second order that it cannot. If it opens, grow from that sheet. If it cannot, and the four patterns below cannot either, the 124-triangle patch does not open near the fold.
-2. Prove or break the four patterns that never opened (9, 10, 11, 17 triangles) at second order.
+1. Grow the 124-triangle sheet in the orders that allow pattern 11, from one connected start.
+2. Patterns 9, 10 and 17: open them or prove they cannot open.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
