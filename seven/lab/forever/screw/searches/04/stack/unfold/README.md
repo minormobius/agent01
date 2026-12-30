@@ -286,6 +286,27 @@ Pulled in (`sheets/fold_124.json`), 0 of 385 layer pairs out of order at every s
 
 It is still falling, but slowly, and these numbers do not say whether it ends at zero. At a gap of about 0.0003 the distance grows with the size of the piece within this family: 31 triangles 0.058, 40 0.082, 50 0.086, 60 0.150, 92 0.193, 124 0.217. That growth is what to watch: a sheet that goes on for ever needs it to stay bounded, or a repeating step that does not care.
 
+### Orders that repeat exist, and lock 11 cannot be avoided
+
+How the tiling folds is decided locally: a triangle's place in the folded surface and the way round it lies fix the fold of everything else (28 such states here). So the tiling has symmetries that keep the folded picture, up to a shift along the surface. An order **repeats** if every such symmetry (turning sense kept) leaves it alone. [repeat.py](repeat.py) gives all equivalent pairs one variable and asks a SAT solver. `bash repeat.sh` repeats the first three rows in a minute, `bash repeat.sh all` the last too.
+
+| Patch | Most layers | Any order without lock 11 | A repeating order whose only known lock is 11 | The 4,416 orders with lock 11 that extend: any / repeating | The 504 without lock 11 that extend |
+| ---: | ---: | --- | --- | ---: | ---: |
+| 124 | 18 | yes (504 and others) | yes | 4,416 / 148 | 504 |
+| 396 | 30 | **no** (four solvers) | **yes** | 161 / 70 | **0** |
+| 964 | 42 | no | yes | 161 / 58 | 0 |
+| 1,969 | more | no | yes | 161 / 48 | 0 |
+
+"Extend" means: to an order of the bigger patch with none of the locks 9, 10, 13, 14, 15 d, 17, 26, the ones never opened. Every lock was looked for at every place the symmetries carry it to.
+
+What follows:
+
+- **The 504 orders are a dead end.** `near_124` above is a sheet in one of them, and cannot go on to 396 triangles near the fold without a lock that has never opened. Every order of 396 triangles contains lock 11; one place is enough.
+- So a large sheet near the fold must live with lock 11, which seems to need about 0.07 of room. It cannot come down to the fold, if that number is right; the question is whether it can stay at a bounded distance.
+- **161 orders of the 124 are left** (`patches/orders_161.json`), 48 of them repeating at 1,969 triangles (`patches/orders_repeating_48.json`). An earlier sheet of 100 triangles within 0.4 of the fold already follows 4 of the 48.
+
+Limits. These are orders, not sheets. The list of 13 locks was made complete on the 124 only; a bigger patch can have locks of its own. Existence was checked up to 1,969 triangles, not proved for all sizes. And what repeats is the order, not the shape: symmetries that send every folded point to itself would put layers on top of each other if the shape had them, so the shape must change from copy to copy.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -316,6 +337,8 @@ A second-order YES is weak too: the same kind of test, run on the second 69-tria
 
 ## Corrections
 
+**16:10 on 30 December.** The 504 orders without lock 11 were called the candidates for a sheet that comes down to the fold. They are not: none of them goes on to 396 triangles without a lock that never opened.
+
 **14:00 on 30 December.** The joined piece (28, 29 or 31 triangles) was reported as never opening, 0 of about 770 builds. It opens; the old builder could not find the way.
 
 **12:05 on 30 December.** Up to 11:43 this note listed pattern 11 among those that never open, and the 252 and 504 orders rested on that. It opens at a wider start. The conclusion "one small place decides the patch" is withdrawn.
@@ -340,7 +363,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow the 90 to 124 while staying within 0.15 to 0.4 of the fold, and pull `near_124` in further: does the distance go to zero?
-1. Find what repeats: compare the order of `near_124` with itself under the symmetries of the folded surface, and look for a larger patch that contains shifted copies of it.
+1. Grow all 124 triangles in one of the 48 repeating orders, then pull in: how far from the fold does it have to stay?
+1. Grow on to 396 in the same repeating order. If the distance stays bounded, look for the rule behind the order.
+1. Look for new locks in the repeating orders of 396 triangles.
 2. Patterns 9, 10 and 17: open them or prove they cannot open.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
