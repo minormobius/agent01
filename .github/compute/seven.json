@@ -1,6 +1,6 @@
 {
- "run": "zero-2",
- "why": "The contest for a law at power 0 again, now with patches that may not cross themselves (fair mode). In zero-1 one of the two three-step runs reached margin zero, but nearly all the patches it used cross themselves, which a real sheet cannot. The other stalled, and the starts are now varied. Two runs at three steps, two at four. See seven/lab/forever/slow/README.md, section 4.",
+ "run": "zero-3",
+ "why": "The contest for a law at power 0 with patches that may not cross themselves, restarted. In zero-2 the two four-step runs crashed at the start (a bug in cutting out pieces, fixed and tested), and the three-step runs lacked the pieces of the side sheets, which cross nowhere. See seven/lab/forever/slow/README.md, section 4.",
  "minutes": 340,
  "groups": [
   {

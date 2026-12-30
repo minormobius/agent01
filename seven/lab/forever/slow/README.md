@@ -43,7 +43,9 @@ These surfaces all descend from one lattice. So this is strong evidence for them
 | --- | --- | --- | --- |
 | four rolled, seven layers | 923 of 1,200 | 21 of 1,200 | 1 of 928 |
 | our two grown ones, seven layers | 474 of 600 | 4 of 600 | 0 of 464 |
-| built to move ([outward_5](../../sheets/outward_5.json), [outward_6](../../sheets/outward_6.json)) | 600 of 600 | 532 of 532 | 317 of 317 |
+| built to move, no crossing ([side_6](../../sheets/side_6.json), [6b](../../sheets/side_6b.json), [6c](../../sheets/side_6c.json)) | 900 of 900 | 696 of 696 | 255 of 255 |
+
+(Correction: the last row first showed `outward_5` and `outward_6`. They can move at every corner too, but those sheets cross themselves. The three `side` sheets do not.)
 
 So being blocked is what is normal, and not special to slow surfaces. A second layer can follow an ordinary sheet closely almost nowhere, unless its gap at a corner is far smaller than at the corners up to three steps away. An endless sheet in a bounded part of space has layers that do follow each other closely. If their gaps are comparable, those layers must be of the rare kind that is built to move. Growing sheets at random does not find that kind, which fits what cool-keller sees: random rolling jams at the eighth layer.
 
@@ -57,9 +59,9 @@ Let S be a surface with seven triangles at every corner and finite parts A with 
 
 The bound is Keith Ball's Markov type 2 inequality for Euclidean space. On the saved bent surfaces the mean excess over n is −0.19 to −0.40 at two steps and −0.51 to −1.13 at four.
 
-**It looked like the answer.** The four saved patches that can move and reach four steps all have a *positive* excess there (0.08 to 0.34), and it grows with every further step. If every movable patch spread like that, slow surfaces would be finished.
+**It looked like the answer.** The five saved sheets that can move and do not cross themselves (`side_5` to `side_6c`) all have a *positive* excess at their centre from three steps on, 0.36 to 0.51 at four steps, and it grows with every further step. (Of the six `outward` sheets, which do cross, one is below zero up to four steps.) If every movable patch spread like that, slow surfaces would be finished.
 
-**It is not.** A search for compact movable patches ([outward.py](../../outward.py) with the walk as its goal) reaches an excess of −0.70 at three steps, −1.38 at four and −0.20 at five. The price is always the same: speeds that grow outwards by factors of 10⁴ and more in three steps.
+**It is not.** A search for compact movable patches ([outward.py](../../outward.py) with the walk as its goal) reaches an excess of −0.70 at three steps, −1.38 at four and −0.20 at five, if parts may cross. With crossing forbidden, attacks of a minute still reach −0.59 at three steps and −0.27 at four. The price is always the same: speeds that grow outwards by factors of 10⁴ and more in three steps.
 
 ## 4. Counting every corner equally
 
@@ -80,7 +82,7 @@ In the version used first, parts of a patch far apart along the sheet may pass t
 | crossing allowed, 4 steps, two runs of 5 hours | 26 and 14 after about 135 rounds, still falling | undecided |
 | **no crossing**, 3 steps, a trial of ten minutes | 80 → 15 → 5.5, still falling | undecided |
 
-So with crossing allowed the answer at three steps is no: there is a weighted mixture of 87 patches in which all 94 terms average to zero, to 10⁻⁴ in total. **But almost every patch in it crosses itself.** Of the 65 in the like mixture of the patches whose corners were kept, 56 do, with up to 54 crossings each. At four steps all 896 kept patches do. A repeating surface, or a real sheet, has no such patches. So this "no" is about an easier problem. `zero_duel.py fair` forbids crossing, and a separate test found none in its 139 kept patches. In the short trial the margin fell no slower than with crossing allowed, so it may well reach zero at three steps too. Runs of five hours, at three and four steps, are on.
+So with crossing allowed the answer at three steps is no: there is a weighted mixture of 87 patches in which all 94 terms average to zero, to 10⁻⁴ in total. **But almost every patch in it crosses itself.** Of the 65 in the like mixture of the patches whose corners were kept, 56 do, with up to 54 crossings each. At four steps all 896 kept patches do. A repeating surface, or a real sheet, has no such patches. So this "no" is about an easier problem. `zero_duel.py fair` forbids crossing, and a separate test found none in its 139 kept patches. In the short trial the margin fell no slower than with crossing allowed, so it may well reach zero at three steps too. Runs of five hours, at three and four steps, are on. They start from pieces of the `side` sheets as well: no four-step piece of the `outward` sheets is free of crossings, so the first four-step runs had nothing to start from.
 
 **Why this matters beyond slow surfaces.** An endless sheet in a bounded part of space gives a law of random patches, with a power D < 1/4 ([Paper 11](https://proofs.mino.mobi/seven/papers/p11/paper)). For it the same terms, weighted by min(1, ratio)^D, average to zero. So a rule at a power excludes that power as D. The session sleepy-pascal-x7zwpx found, numerically, [one rule with one corner's star](https://github.com/minormobius/agent01/blob/9a81790ec87988435d1afeb2eab87c0e7cdb6079/seven/lab/forever/screw/searches/08/rule.md) for every power from 0.10 to 1/4, and none at 0.075. Rules with more steps at every power down to zero would exclude them all. At zero itself, neighbours infinitely faster or slower need care.
 

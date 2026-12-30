@@ -74,10 +74,11 @@ def pieces(X, W, N, n, turn=0):
     V, T, R = disk(N); v, t, _ = disk(n); opp = lambda T: {(q[i], q[(i + 1) % 3]): q[(i + 2) % 3] for q in np.asarray(T).tolist() for i in range(3)}; big, small = opp(T), opp(t); out = []
     for o in range(V):
         if R[o] > N - n: continue
-        first = sorted(b for a, b in big if a == o); m = {0: o, 1: first[turn % len(first)]}; todo = [(0, 1), (1, 0)]
+        first = sorted(b for a, b in big if a == o); m = {0: o, 1: first[turn % len(first)]}; todo = [(0, 1), (1, 0)]; seen = set(todo)
         while todo:
             a, b = todo.pop(); c = small.get((a, b))
-            if c is not None and c not in m: m[c] = big[m[a], m[b]]; todo += [(a, c), (c, a), (b, c), (c, b)]
+            if c is None: continue
+            m.setdefault(c, big[m[a], m[b]]); assert m[c] == big[m[a], m[b]]; e = {(a, c), (c, a), (b, c), (c, b)} - seen; seen |= e; todo += e
         i = [m[k] for k in range(v)]; out.append((X[i], W[i] / np.linalg.norm(W[o])))
     return out
 
@@ -113,13 +114,14 @@ def run(n, seed, minutes, fair=False):
     rng = np.random.default_rng([seed, int(time.time())]); d = os.path.join(side.ROOT, 'zero'); os.makedirs(d, exist_ok=True); path = os.path.join(d, f'{"fair" if fair else "duel"}_{n}_{seed}.npz'); v = disk(n)[0]; t = Terms(n); S = []; w = None; it = 0; end = time.time() + 60 * minutes; per = {3: 25, 4: 150}[n]; last = 0
     if os.path.exists(path): z = np.load(path); S = list(zip(z['X'], z['W'])); F = z['F'].astype(float); w = z['w']; it = int(z['it']); print('resuming at round', it, 'patches', len(F), flush=True)
     else:
-        for f in sorted(glob.glob(os.path.join(HERE, 'sheets', 'outward_*.json'))):
+        for f in sorted(glob.glob(os.path.join(HERE, 'sheets', 'outward_*.json')) + (glob.glob(os.path.join(HERE, 'sheets', 'side_*.json')) if fair else [])):   # side_* cross nowhere
             X, W, _ = load(f)
             if fair:
                 N = next(k for k in range(1, 12) if disk(k)[0] == len(X))
                 if N >= n: P = pieces(X, W, N, n, int(rng.integers(7))); P = [P[i] for i in rng.permutation(len(P))[:120]]; S += [q for q in P if not crosses(Duel(*q, .25).M, q[0])]
             elif len(X) >= v: S.append((X[:v], W[:v]))
         print('starting patches', len(S), flush=True)
+        assert S, 'no starting patch'
         F = np.array([t(X, W) for X, W in S])
     with Pool(4) as pool:
         while time.time() < end - 1.5 * per:
@@ -137,6 +139,9 @@ def test():
     X, W, _ = load(os.path.join(HERE, 'sheets', 'outward_4.json')); v = disk(3)[0]; X, W = X[:v], W[:v] / np.linalg.norm(W[0]); t = Terms(3); rng = np.random.default_rng(1); w = rng.normal(size=len(t(X, W))); g = t.slope(X, W, w); r = np.linalg.norm(W, axis=1)[:, None]
     for _ in range(3): a, b = rng.normal(size=X.shape), rng.normal(size=X.shape); e = 1e-6; d = (t(X + e * a, W + e * b * r) - t(X - e * a, W - e * b * r)) @ w / (2 * e); assert abs(d - g @ np.r_[a.ravel(), b.ravel()]) < 1e-4 * (1 + abs(d)); 
     print('terms', len(w), 'derivatives agree')
+    for n in (3, 4):                                                       # the pieces are disks of unit triangles in disk(n)'s order, and still move outwards
+        X, W, _ = load(os.path.join(HERE, 'sheets', 'outward_5.json')); P = pieces(X, W, 6, n, 2); T = np.asarray(disk(n)[1]); M = [Duel(*q, .25).M for q in P]
+        assert max(abs(np.linalg.norm(x[T[:, i]] - x[T[:, i - 1]], axis=1) - 1).max() for x, _ in P for i in range(3)) < 1e-9 and min(m.margins(*q).min() for m, q in zip(M, P)) > 0; print(n, 'steps:', len(P), 'pieces,', sum(not crosses(m, q[0]) for m, q in zip(M, P)), 'without crossing')
 
 if __name__ == '__main__':
     test() if sys.argv[1] == 'test' else run(int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), sys.argv[1] == 'fair')
