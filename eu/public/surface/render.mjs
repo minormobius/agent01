@@ -1,3 +1,4 @@
+import { buildRig } from './rig.mjs';
 import { rad } from './world.mjs';
 
 // IAU nominal solar radius and astronomical unit in km. Use the same
@@ -35,10 +36,10 @@ const shader = async (file) => {
   if (!r.ok) throw Error('Missing shader: ' + file);
   return r.text();
 };
-export async function createRenderer(canvas, orbit) {
+export async function createRenderer(canvas, orbit, driving = false) {
   const gl = canvas.getContext('webgl2', {
     alpha: false,
-    antialias: true,
+    antialias: !driving,
     powerPreference: 'high-performance',
   });
   if (!gl)
@@ -111,7 +112,8 @@ export async function createRenderer(canvas, orbit) {
   const ground = program(vert, frag),
     sky = program(skyVertex, skyFrag);
   const depth = program(depthVertex, '#version 300 es\nprecision highp float;void main(){}');
-  const size = innerWidth < 720 ? 1024 : 2048;
+  const rig = driving ? buildRig(gl, program) : null;
+  const size = driving || innerWidth < 720 ? 1024 : 2048;
   function shadowTexture(unit) {
     const fb = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
@@ -211,13 +213,15 @@ export async function createRenderer(canvas, orbit) {
     const ratio = canvas.clientWidth / canvas.clientHeight;
     // Spend fewer fragments while panning on slower devices. Render a
     // fresh full-resolution frame once movement stops.
-    if (moving && wasMoving && ++frames % 8 === 0) {
-      if (dt > 0.052) movingPixels = Math.max(195000, movingPixels * 0.65);
+    if (driving && moving && wasMoving && dt > 0.085) {
+      movingPixels = Math.max(148000, movingPixels * 0.6);
+    } else if (moving && wasMoving && ++frames % 8 === 0) {
+      if (dt > 0.052) movingPixels = Math.max(driving ? 148000 : 195000, movingPixels * 0.65);
       else if (dt < 0.023) movingPixels = Math.min(900000, movingPixels * 1.25);
     }
     wasMoving = moving;
     const dpr = Math.min(
-      window.devicePixelRatio || 1,
+      Math.max(window.devicePixelRatio || 1, driving && !moving ? 1.25 : 1),
       Math.sqrt((moving ? movingPixels : 2450000) / (canvas.clientWidth * canvas.clientHeight)),
     );
     const w = Math.round(canvas.clientWidth * dpr),
@@ -280,9 +284,13 @@ export async function createRenderer(canvas, orbit) {
       photoUV: orbit.uv,
       uvOffset: state.uvOffset,
       screen: [w, h],
+      rigPos: state.rig
+        ? [state.pos[0], state.pos[2], state.rig.heading * rad, state.rig.clearance]
+        : [0, 0, 0, -1],
       grain: 0.022,
     });
     draw();
+    if (state.rig && !state.hood) rig(state.rig, state.pos, eye, camera, lens, sun, state.beam);
   }
   return { update, render, setSkin };
 }

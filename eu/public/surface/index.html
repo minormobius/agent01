@@ -26,6 +26,7 @@
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/base.css" />
     <link rel="stylesheet" href="surface.css" />
+    <link rel="stylesheet" href="ride.css" />
   </head>
   <body>
     <svg style="display: none" aria-hidden="true">
@@ -49,6 +50,7 @@
         <symbol id="link" viewBox="0 0 24 24">
           <path d="m9 15 6-6m-4-2 3-3a4.95 4.95 0 1 1 7 7l-3 3M6 10l-3 3a4.95 4.95 0 1 0 7 7l3-3" />
         </symbol>
+        <symbol id="truck" viewBox="0 0 24 24"><path d="M3 15v-4l2-1 2-5h9l2 5 3 1v4M6 10h12M11 5v5M9 16h6"/><circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/></symbol>
         <symbol id="air" viewBox="0 0 24 24"><path d="m4 12 8-8 8 8m-16 8 8-8 8 8" /></symbol>
         <symbol id="walk" viewBox="0 0 24 24">
           <circle cx="13.5" cy="3.5" r="1.5" />
@@ -146,6 +148,11 @@
       <input id="sunAz" type="range" min="0" max="359" />
       <div class="bar"><label for="height">Eye height</label><output id="heightValue"></output></div>
       <input id="height" type="range" min="0" max="1000" />
+      <div class="driveNote">
+        <p>Hold thrust to reach 500 mph. Steer in the air, tap Hop to launch, or Drop to fire the return jets. Drag to look around. Switch cameras with C and restart with R.</p>
+        <p>Arcade handling with Europa’s 1.315 m/s² gravity. The four tyres sample the simulated ice. The ridges between survey points are invented.</p>
+        <button id="sources" class="full">About this terrain →</button>
+      </div>
       <button id="restore" class="full">Restore original view</button>
     </aside>
     <div id="footer">
@@ -166,6 +173,9 @@
         <svg><use href="#mouse" /></svg><span>Drag to look <i>·</i> Click to move <i>·</i> WASD</span>
       </div>
       <div id="controls">
+        <button id="drive" class="glass" aria-label="Drive the rocket truck" title="Drive the rocket truck">
+          <svg><use href="#truck"/></svg><span>Drive</span>
+        </button>
         <button id="altitude" class="glass" title="Switch between ground and aerial views">
           <svg><use href="#air" /></svg><span>Rise</span>
         </button>
@@ -174,6 +184,36 @@
         </div>
       </div>
     </div>
+    <section id="cockpit" aria-label="Rocket truck">
+      <div id="rideTools">
+        <button id="camera" class="glass icon" title="Switch camera (C)" aria-label="Switch camera" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        <button id="restart" class="glass icon" title="Restart drive (R)" aria-label="Restart drive"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1.2 7"/></svg></button>
+        <button id="dismount" class="glass" title="Get out here" aria-label="Get out here and walk"><svg><use href="#walk"/></svg><span>Walk</span></button>
+      </div>
+      <div id="cluster" class="glass">
+        <div class="gauge">
+          <div><strong id="velocity">0</strong> <small>MPH</small></div>
+          <div id="rev"><i></i></div>
+        </div>
+        <div class="odo">
+          <b id="terrainStatus">ON ICE</b>
+          <span id="distance">0.00 km</span>
+        </div>
+        <button id="jump" title="Hop or return to the ice (Space)" aria-label="Hop or return to the ice">Hop</button>
+      </div>
+      <div class="glass" id="landing" hidden></div>
+      <div id="rideKeys"><span>W</span> Thrust <span>A D</span> Turn <span>S</span> Brake / reverse <span>Space</span> Hop / drop</div>
+      <div id="pedals">
+        <div>
+          <button data-key="KeyA" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button data-key="KeyD" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div>
+          <button data-key="KeyS" aria-label="Brake and reverse"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+          <button data-key="KeyW" aria-label="Rocket thrust"><svg viewBox="0 0 24 24"><path d="m5 17 7-7 7 7M5 10l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
     <div id="stick" class="glass"><span></span></div>
     <aside id="info" class="panel" hidden>
       <div class="bar">
@@ -188,7 +228,7 @@
         be much larger.
       </p>
       <p>
-        The renderer invents fine ridges, rubble, colors and cracks. The finest mesh spacing is 0.5 m. The
+        The renderer invents fine ridges, rubble, colors and cracks. The finest mesh spacing is 0.5 m on foot and 1 m in the truck. The
         view interpolates one survey at a time so different height references stay separate.
       </p>
       <p>

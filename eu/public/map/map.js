@@ -439,18 +439,18 @@ function surfaceURL(p) {
   for (const [k, v] of Object.entries(layers.options())) q.set(k, v);
   return '/surface/?' + q;
 }
-function togglePick() {
+function togglePick(mode) {
   if (measuring) toggleMeasure();
   closeProbe();
   closeMenus();
-  picking = !picking;
+  picking = mode && mode !== picking ? mode : false;
   globe.invalidate();
-  $('map').classList.toggle('picking', picking);
-  $('walk').setAttribute('aria-pressed', String(picking));
-  if (picking) toast('Pick a point to walk the simulated surface', 6000);
+  $('map').classList.toggle('picking', !!picking);
+  for (const id of ['walk','drive']) $(id).setAttribute('aria-pressed', String(picking === id));
+  if (picking) toast(picking === 'drive' ? 'Pick a point to drive the rocket truck' : 'Pick a point to walk the simulated surface', 6000);
   else $('notice').hidden = true;
 }
-$('walk').onclick = togglePick;
+for (const id of ['walk', 'drive']) $(id).onclick = () => togglePick(id);
 
 let dot;
 function closeProbe() {
@@ -524,7 +524,10 @@ function inspect(p, f) {
   walk.className = 'surfaceLink';
   walk.href = surfaceURL(p);
   walk.textContent = 'Simulated surface view →';
-  content.append(walk);
+  const drive = document.createElement('a');
+  drive.href = walk.href + '&drive=1';
+  drive.textContent = 'Drive the rocket truck →';
+  content.append(walk, drive);
   const planet = jupiter(p.lat, p.lng);
   if (planet.altitude >= -1e-8) {
     const face = document.createElement('a');
@@ -560,8 +563,9 @@ function selectPoint(p) {
   closeMenus();
   if (Math.abs(p.lat) > 90) return;
   if (picking) {
+    const href = surfaceURL(p) + (picking === 'drive' ? '&drive=1' : '');
     togglePick();
-    location.assign(surfaceURL(p));
+    location.assign(href);
   } else if (measuring) {
     if (points.length >= 50) return toast('A path can contain up to 50 points.');
     points.push(p);
@@ -904,4 +908,4 @@ if (shared && shared.length <= 1400) {
     drawRoute();
   }
 }
-if (params.has('walk') && !measuring) togglePick();
+if (!measuring && (params.has('walk') || params.has('drive'))) togglePick(params.has('drive') ? 'drive' : 'walk');

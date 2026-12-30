@@ -1,3 +1,4 @@
+import { mount } from './ride.mjs';
 import { settings, encode } from '../frost/patch.mjs';
 import { sky, steps } from '../frost/thermal.mjs';
 import { editable, selectHistory, worldParams } from '../ice/history.mjs';
@@ -11,6 +12,16 @@ const num = (k, fallback, min, max) =>
   params.has(k) && Number.isFinite(+params.get(k)) ? clamp(+params.get(k), min, max) : fallback;
 const la = num('lat', 8.981645, -90, 90),
   lo = mod(num('lon', 85.720824, -360, 360));
+const driving = params.get('drive') === '1';
+document.body.classList.toggle('driving', driving);
+if (driving) {
+  document.title = 'Rocket truck · Europa Atlas';
+  canvas.setAttribute(
+    'aria-label',
+    'Rocket truck on Europa. WASD to drive, Space to hop or drop, C for camera and R to restart.',
+  );
+  $('progress').textContent = 'Preparing the rocket truck…';
+}
 const inPatch = inside(la, lo);
 if (!inPatch) $('style').querySelector('[value=shear]').remove();
 const style =
@@ -80,6 +91,7 @@ for (const [key, name, lat, lon, h, pic] of stops) {
     '<small>' +
     coordinates(lat, lon) +
     '</small></span>';
+  if (driving) a.href += '&drive=1';
   $('regionList').append(a);
 }
 function coordinates(lat, lon) {
@@ -156,6 +168,8 @@ let target = null,
 const joystick = { forward: 0, right: 0 },
   keys = new Set(),
   touches = new Map();
+const ride = driving ? mount(keys, refresh, engage) : null;
+let rig, orbit;
 let pending = false,
   last = 0;
 function refresh() {
@@ -166,14 +180,20 @@ function refresh() {
 }
 function requestMesh(first = false) {
   building = true;
+  const lead = driving && rig && !first ? rig.speed * 0.05 : 0;
   worker.postMessage(
-    first ? { origin, site, seed: state.seed, style: state.style, plates: icePlates, x, z } : { x, z },
+    first
+      ? { origin, site, seed: state.seed, style: state.style, plates: icePlates, driving, x, z }
+      : { x: x + lead * Math.sin(state.heading * rad), z: z - lead * Math.cos(state.heading * rad) },
   );
 }
-let frostWorker, skinOrigin;
+let frostWorker,
+  skinOrigin,
+  deferredFrost = false;
 function waterMap() {
   const url = viewURL();
   url.pathname = '/frost/';
+  url.searchParams.delete('drive');
   if (phase != null) url.searchParams.set('t', phase);
   $('frost-map').href = $('water-study').href = url;
 }
@@ -185,6 +205,12 @@ function weatherLayer(first = false) {
     delete canvas.dataset.weather;
     renderer.setSkin();
   }
+  if (rig && Math.abs(rig.speed) > 12) {
+    deferredFrost = true;
+    $('weatherNote').textContent = 'Local frost updates resume at low speed.';
+    return;
+  }
+  deferredFrost = false;
   if (!$('weather').checked) {
     $('weatherNote').textContent = 'Surface processing off.';
     refresh();
@@ -285,7 +311,8 @@ function showSource() {
           west + ((Math.round(i) + 0.5) * (east - west)) / site.w,
         );
       if (site.usgs) text += '<br>USGS estimates 36–100 m vertical precision across its five models.';
-    } else text += 'No elevation reading at this point. The nearby survey constrains part of the landscape.';
+    } else
+      text += 'No elevation reading at this point. The nearby survey constrains part of the landscape.';
     text += '</p>';
   } else
     text +=
@@ -299,7 +326,8 @@ function updatePosition() {
   state.sky = frame(lat, lon);
   $('position').textContent = coordinates(lat, lon);
   const v = sample(site, lat, lon);
-  $('datum').textContent = v === null ? 'Generated relief' : 'Stereo grid · ' + Math.round(site.step) + ' m';
+  $('datum').textContent =
+    v === null ? 'Generated relief' : 'Stereo grid · ' + Math.round(site.step) + ' m';
   if (!$('info').hidden) showSource();
   const link =
     '/map/?view=' +
@@ -314,10 +342,11 @@ function updatePosition() {
   locator(lat, lon);
   if (!$('panel').hidden || !$('info').hidden) waterMap();
   if (
-    skinOrigin &&
+    (!rig || Math.abs(rig.speed) <= 12) &&
     !frostWorker &&
     $('weather').checked &&
-    Math.hypot(x - skinOrigin[0], z - skinOrigin[1]) > 32 * weather.spacing
+    (deferredFrost ||
+      (skinOrigin && Math.hypot(x - skinOrigin[0], z - skinOrigin[1]) > 32 * weather.spacing))
   )
     weatherLayer();
 }
@@ -417,7 +446,8 @@ function faceOpenGround() {
   let best = Infinity;
   for (let i = 0; i < horizon.length; i++) {
     let cost = (0.035 * Math.abs(delta(i * 10 - 265))) / 180;
-    for (let k = -3; k <= 3; k++) cost += Math.max(0, horizon[(i + k + 36) % 36] - 0.045) / (1 + Math.abs(k));
+    for (let k = -3; k <= 3; k++)
+      cost += Math.max(0, horizon[(i + k + 36) % 36] - 0.045) / (1 + Math.abs(k));
     if (cost < best) {
       best = cost;
       state.heading = i * 10;
@@ -429,11 +459,56 @@ function faceOpenGround() {
 function busy() {
   return keys.size || target || flight || joystick.forward || joystick.right;
 }
+// Change tangent planes without dropping a moving vehicle back onto the
+// ice. Rotate its compass bearing into the new east/north basis.
+function recenter() {
+  const a = rig.heading * rad;
+  const forward = state.frame.coords(x + Math.sin(a), z - Math.cos(a));
+  origin = state.frame.coords(x, z);
+  const next = frame(...origin);
+  const [u, v] = next.local(...forward);
+  rig.heading = state.heading = mod(Math.atan2(u, -v) / rad);
+  orbit.uv[0] += x * orbit.uv[2];
+  orbit.uv[1] += z * orbit.uv[3];
+  state.uvOffset[0] += x;
+  state.uvOffset[1] += z;
+  x = z = rig.x = rig.z = 0;
+  state.frame = next;
+  model = terrain(origin, site, state.seed, state.style, icePlates);
+  loaded = false;
+  renderer.setSkin();
+  frostWorker?.terminate();
+  frostWorker = null;
+  skinOrigin = [0, 0];
+  worker.onmessage = ({ data }) => {
+    worker.onmessage = ({ data }) => apply(data);
+    last = performance.now();
+    loaded = true;
+    apply(data);
+  };
+  requestMesh(true);
+}
+function driveTick(dt) {
+  const moving = ride.update(model, dt, touches.size);
+  x = rig.x;
+  z = rig.z;
+  state.heading = rig.heading;
+  if (!building && Math.hypot(x, z) > 21000) {
+    recenter();
+    return;
+  }
+  if (!building && Math.hypot(x - cx, z - cz) > 15) requestMesh();
+  updatePosition();
+  instruments();
+  ride.draw(state, canvas, model, renderer, moving || touches.size > 0, dt);
+  if (moving) refresh();
+}
 function tick(now) {
   pending = false;
   if (!loaded) return;
-  const dt = clamp((now - last) / 1000, 0.001, 0.1);
+  const dt = clamp((now - last) / 1000, 0.001, driving ? 0.18 : 0.1);
   last = now;
+  if (driving) return driveTick(dt);
   if (flight) {
     const u = clamp((now - flight.start) / 1050);
     const t = u * u * (3 - 2 * u);
@@ -506,6 +581,7 @@ function viewURL() {
     frost: +$('weather').checked,
     ...encode(weather),
   });
+  if (driving) url.searchParams.set('drive', '1');
   if (phase != null) url.searchParams.set('phase', phase);
   for (const [key, value] of mapParams) url.searchParams.set(key, value);
   if (experiment)
@@ -514,6 +590,20 @@ function viewURL() {
   url.searchParams.set('frame', origin.join(','));
   return url;
 }
+$('drive').onclick = () => {
+  const url = viewURL();
+  url.searchParams.set('drive', '1');
+  location.assign(url);
+};
+$('dismount').onclick = () => {
+  const url = viewURL();
+  url.searchParams.delete('drive');
+  url.searchParams.set('height', '1.8');
+  url.searchParams.set('p', '-4');
+  location.assign(url);
+};
+$('sources').onclick = () => $('evidence').click();
+if (driving) $('places').querySelector('.full').href = '/map/?drive=1';
 function goToGround(event) {
   const [dx, dy, dz] = direction(state, canvas, event.clientX, event.clientY);
   const eyeY = eye()[1];
@@ -546,7 +636,8 @@ function goToGround(event) {
   notice('Tap the ice nearby, or choose a point on the map.');
 }
 function setZoom(amount) {
-  state.fov = clamp(state.fov + amount, 28, 95);
+  if (driving) ride.zoom(amount);
+  else state.fov = clamp(state.fov + amount, 28, 95);
   refresh();
 }
 let dragDistance = 0;
@@ -574,6 +665,11 @@ canvas.onpointermove = (e) => {
   p.y = e.clientY;
   if (touches.size === 1) {
     const gain = state.fov / Math.min(850, canvas.clientWidth);
+    if (driving) {
+      ride.orient(dx * gain, dy * gain);
+      refresh();
+      return;
+    }
     state.heading -= dx * gain;
     state.pitch = clamp(state.pitch + dy * gain, -87, 87);
   } else if (gap) setZoom((gap - pinch()) * 0.18);
@@ -581,7 +677,7 @@ canvas.onpointermove = (e) => {
 };
 canvas.onpointerup = (e) => {
   if (!touches.delete(e.pointerId)) return;
-  if (dragDistance < 6 && !touches.size) goToGround(e);
+  if (!driving && dragDistance < 6 && !touches.size) goToGround(e);
   refresh();
 };
 canvas.onpointercancel = (e) => {
@@ -596,6 +692,10 @@ canvas.onwheel = (e) => {
 $('plus').onclick = () => setZoom(-9);
 $('minus').onclick = () => setZoom(9);
 $('compass').onclick = () => {
+  if (driving && rig) {
+    ride.look.yaw = ride.look.pitch = 0;
+    rig.heading = 0;
+  }
   state.heading = 0;
   refresh();
 };
@@ -643,6 +743,7 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (e.target.matches('input,select') || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (driving && ride.key(e)) return;
   if (
     [
       'KeyW',
@@ -761,6 +862,7 @@ function rebuild() {
   requestMesh(true);
   worker.onmessage = ({ data }) => {
     model = terrain(origin, site, state.seed, state.style, icePlates);
+    if (driving) rig = ride.start(x, z, state.heading, model);
     worker.onmessage = ({ data }) => apply(data);
     loaded = true;
     apply(data);
@@ -781,6 +883,18 @@ $('variation').onclick = () => {
   rebuild();
 };
 const originalView = location.href;
+$('restart').onclick = () => {
+  if (!loaded) return;
+  const [startX, startZ] = state.frame.local(la, lo);
+  if (Math.hypot(startX - cx, startZ - cz) > 28) return location.replace(originalView);
+  x = startX;
+  z = startZ;
+  state.heading = initialHeading;
+  rig = ride.start(x, z, state.heading, model);
+  ride.look.yaw = ride.look.pitch = 0;
+  refresh();
+};
+let initialHeading;
 $('restore').onclick = () => location.assign(originalView);
 canvas.addEventListener('webglcontextlost', () =>
   fail(Error('The graphics context was lost. Reload the page to continue.')),
@@ -802,7 +916,7 @@ async function main() {
   const [sites, images] = await Promise.all([load('sites'), load('images')]);
   site = await survey(sites);
   picture = images.filter((s) => contains(s, la, lo)).sort((a, b) => a.step - b.step)[0];
-  const orbit = orbital(picture);
+  orbit = orbital(picture);
   if (picture) {
     mini = new Image();
     mini.onload = updatePosition;
@@ -850,7 +964,7 @@ async function main() {
     worker.onmessage = ({ data }) => resolve(data);
   });
   requestMesh(true);
-  const [initial, engine] = await Promise.all([meshReady, createRenderer(canvas, orbit)]);
+  const [initial, engine] = await Promise.all([meshReady, createRenderer(canvas, orbit, driving)]);
   renderer = engine;
   worker.onmessage = ({ data }) => apply(data);
   apply(initial);
@@ -858,7 +972,11 @@ async function main() {
   state.uvOffset = state.uvOffset.map((x) => x % 1000);
   updatePosition();
   instruments();
-  renderer.render(state, eye(), false);
+  if (driving) {
+    initialHeading = state.heading;
+    rig = ride.start(x, z, state.heading, model);
+    ride.draw(state, canvas, model, renderer, false, 0);
+  } else renderer.render(state, eye(), false);
   canvas.dataset.ready = true;
   loaded = true;
   waterMap();

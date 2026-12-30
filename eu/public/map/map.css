@@ -226,6 +226,10 @@ input[type='checkbox'] {
   color: var(--accent);
   border-radius: 11px 11px 0 0;
 }
+#drive {
+  color: var(--accent);
+}
+#drive[aria-pressed='true'],
 #walk[aria-pressed='true'] {
   background: var(--accent);
   color: #130c09;

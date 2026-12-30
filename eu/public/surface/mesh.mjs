@@ -1,11 +1,36 @@
 import { random, clamp, terrain } from './world.mjs';
 
-let model, seed;
-// Nested grids. Inner vertices are 0.5 m apart. Every second boundary point
+let model, seed, driving;
+const rings = [];
+// On a fast traverse keep the unfiltered survey heights in a circular
+// buffer per level. Only the rows and columns entering the grid are new.
+function rollingGrid(level, width, step, x0, z0) {
+  const grid = (rings[level] ??= { data: new Float32Array(width * width * 4) });
+  const { data, left, top } = grid;
+  grid.left = x0;
+  grid.top = z0;
+  const wrap = (v) => (((v / step) % width) + width) % width;
+  const detail = {};
+  return (x, z, vertex, k) => {
+    const slot = 4 * (wrap(x) + width * wrap(z));
+    if (!(x >= left && z >= top && x < left + step * width && z < top + step * width)) {
+      data[slot] = model.ground(x, z, detail);
+      const active = model.ice && detail.weight;
+      data[slot + 1] = active ? -1 - detail.damage : 0;
+      data[slot + 2] = active ? detail.u : 0;
+      data[slot + 3] = active ? detail.v : 0;
+    }
+    vertex[k + 1] = data[slot];
+    vertex[k + 7] = data[slot + 1];
+    vertex[k + 8] = data[slot + 2];
+    vertex[k + 9] = data[slot + 3];
+  };
+}
+// Nested grids. Inner spacing is 0.5 m on foot, 1 m driving. Every second point
 // lies on the next ring, and odd boundary radii are linearly stitched.
 // Absolute grid coordinates keep the detail stationary when moving.
 function build(cx, cz) {
-  const side = 120,
+  const side = driving ? 80 : 120,
     half = side / 2,
     width = side + 1,
     levels = 11;
@@ -18,9 +43,10 @@ function build(cx, cz) {
     lastZ,
     idx = 0;
   for (let level = 0; level < levels; level++) {
-    const step = 0.5 * 2 ** level;
+    const step = (driving ? 1 : 0.5) * 2 ** level;
     const x0 = (2 * Math.round(cx / (2 * step)) - half) * step;
     const z0 = (2 * Math.round(cz / (2 * step)) - half) * step;
+    const reuse = driving && rollingGrid(level, width, step, x0, z0);
     const base = level * per,
       off = base * stride;
     const at = (i, j) => off + (j * width + i) * stride;
@@ -30,14 +56,17 @@ function build(cx, cz) {
       for (let i = 0; i <= side; i++) {
         const x = x0 + i * step,
           z = z0 + j * step;
-        if (hole(x - 2 * step, z - 2 * step) && hole(x + step, z + step)) continue;
+        if (!driving && hole(x - 2 * step, z - 2 * step) && hole(x + step, z + step)) continue;
         const k = at(i, j);
         vertex[k] = x;
-        vertex[k + 1] = model.ground(x, z, detail);
-        if (model.ice && detail.weight) {
-          vertex[k + 7] = -1 - detail.damage;
-          vertex[k + 8] = detail.u;
-          vertex[k + 9] = detail.v;
+        if (reuse) reuse(x, z, vertex, k);
+        else {
+          vertex[k + 1] = model.ground(x, z, detail);
+          if (model.ice && detail.weight) {
+            vertex[k + 7] = -1 - detail.damage;
+            vertex[k + 8] = detail.u;
+            vertex[k + 9] = detail.v;
+          }
         }
         vertex[k + 2] = z;
         if (i < side && j < side && !hole(x, z)) {
@@ -58,7 +87,8 @@ function build(cx, cz) {
       const weight = step === 2 ? 0.45 : 1;
       const tmp = new Float32Array(per);
       for (let j = 0; j <= side; j++)
-        for (let i = 1; i < side; i++) tmp[j * width + i] = (h(i - 1, j) + 2 * h(i, j) + h(i + 1, j)) * 0.25;
+        for (let i = 1; i < side; i++)
+          tmp[j * width + i] = (h(i - 1, j) + 2 * h(i, j) + h(i + 1, j)) * 0.25;
       for (let j = 1; j < side; j++)
         for (let i = 1; i < side; i++) {
           const k = j * width + i;
@@ -157,36 +187,39 @@ function build(cx, cz) {
       tri(p[2], [x, y + r * (top + 0.08), z], q[2], shade, 2);
     }
   }
-  for (const [size, reach] of [
-    [0.48, 15],
-    [1.75, 31],
-    [6, 75],
-    [21, 200],
-    [64, 560],
-  ]) {
-    for (let i = Math.floor((cx - reach) / size); i <= (cx + reach) / size; i++) {
-      for (let j = Math.floor((cz - reach) / size); j <= (cz + reach) / size; j++) {
-        let k = Math.round(size * 15431) + seed * 631;
-        const rand = () => random(i, j, ++k);
-        const x = (i + rand()) * size,
-          z = (j + rand()) * size;
-        const density =
-          0.05 + 0.53 * random(Math.floor(x / (size * 5)), Math.floor(z / (size * 5)), seed + 33) ** 3;
-        const ice = model.ice?.(...model.frame.coords(x, z));
-        const amount = ice?.weight ? 0.05 + 1.3 * ice.damage ** 2 : model.strength;
-        if (rand() > density * amount) continue;
-        const fade = clamp(4 * (1 - Math.hypot(cx - x, cz - z) / reach));
-        const r = fade * (0.055 + 0.43 * rand() ** 2) * size * Math.min(1, (4 / size) ** 0.4);
-        if (r > 0.02) block(x, z, r, rand, ice?.weight ? ice.angle : null);
+  if (!driving)
+    for (const [size, reach] of [
+      [0.48, 15],
+      [1.75, 31],
+      [6, 75],
+      [21, 200],
+      [64, 560],
+    ]) {
+      for (let i = Math.floor((cx - reach) / size); i <= (cx + reach) / size; i++) {
+        for (let j = Math.floor((cz - reach) / size); j <= (cz + reach) / size; j++) {
+          let k = Math.round(size * 15431) + seed * 631;
+          const rand = () => random(i, j, ++k);
+          const x = (i + rand()) * size,
+            z = (j + rand()) * size;
+          const density =
+            0.05 + 0.53 * random(Math.floor(x / (size * 5)), Math.floor(z / (size * 5)), seed + 33) ** 3;
+          const ice = model.ice?.(...model.frame.coords(x, z));
+          const amount = ice?.weight ? 0.05 + 1.3 * ice.damage ** 2 : model.strength;
+          if (rand() > density * amount) continue;
+          const fade = clamp(4 * (1 - Math.hypot(cx - x, cz - z) / reach));
+          const r = fade * (0.055 + 0.43 * rand() ** 2) * size * Math.min(1, (4 / size) ** 0.4);
+          if (r > 0.02) block(x, z, r, rand, ice?.weight ? ice.angle : null);
+        }
       }
     }
-  }
   return { vertex, obstacles, indices: indices.slice(0, idx), pieces: new Float32Array(shards), cx, cz };
 }
 
 self.onmessage = ({ data }) => {
   const { origin, site, x, z, style } = data;
   if (origin) {
+    rings.length = 0;
+    driving = !!data.driving;
     seed = data.seed;
     model = terrain(origin, site, seed, style, data.plates);
   }

@@ -1,5 +1,6 @@
 import './flexure.test.mjs';
 import './map.test.mjs';
+import './drive.test.mjs';
 import './globe.test.mjs';
 import './history.test.mjs';
 import './layers.test.mjs';

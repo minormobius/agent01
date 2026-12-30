@@ -12,7 +12,7 @@ uniform vec4 photoUV;
 uniform vec2 screen;
 uniform float grain,beam;
 uniform sampler2D skinMap;
-uniform vec4 skinGrid;
+uniform vec4 skinGrid,rigPos;
 
 float hash(vec2 p){
   vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
@@ -126,6 +126,16 @@ void main(){
   lit+=vec3(.75,.93,1.)*sparkle*diffuse*(.4*hoar+1.7*ordered);
   lit+=vec3(.042,.059,.083)*fres*ao;
   lit*=mix(.69,1.,ao);
+  // Contact occlusion on the ice fades as the wheels leave it.
+  if(rigPos.w>=0. && rigPos.w<16.){
+    vec2 d=P.xz-rigPos.xy;
+    float a=cos(rigPos.z),b=sin(rigPos.z);
+    vec2 uv=vec2(a*d.x+b*d.y,-b*d.x+a*d.y);
+    float footprint=length(uv/(vec2(2.55,3.84)+rigPos.w*.16));
+    float tires=length((abs(uv)-vec2(1.94,2.33))/vec2(.72,1.12));
+    float shade=max(1.-smoothstep(.5,1.3,footprint),1.-smoothstep(.5,1.4,tires));
+    lit*=1.-.87*shade*exp(-rigPos.w*.34);
+  }
   // Limited sensor contrast in the distance, no atmospheric sky or fog.
   lit=mix(lit,vec3(.19,.245,.30),.21*smoothstep(120.,3800.,distance));
   vec3 rgb=pow(clamp(lit*1.24/(.90+lit*.62),0.,1.),vec3(.51));
