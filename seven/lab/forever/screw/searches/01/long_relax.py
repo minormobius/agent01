@@ -112,9 +112,11 @@ class Model:
 
     mesh = None
 
-    def __init__(self, selected):
+    def __init__(self, selected, tips=()):
+        """Allow a shared rim tip even before either adjacent fan is complete."""
         self.selected = sorted(selected)
-        self.all = ids(selected)
+        self.all = sorted(set(ids(selected)).union(tips))
+        assert all(0 <= i < len(rows) for i in self.all)
         ts = set(self.all)
         self.ff = [f for f in faces if all(i in ts for i, k in f)]
         f = np.array(self.ff, dtype=np.int32)
