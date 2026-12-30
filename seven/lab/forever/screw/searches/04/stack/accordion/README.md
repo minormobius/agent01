@@ -59,4 +59,4 @@ It said: nothing lies between two neighbouring faces of an accordion; carry a fa
 - Limits with vertical faces. For single stars see [../one_star/](../one_star/README.md).
 - Endless sheets that do not collapse onto a surface over the plane.
 
-**Next.** Done in [../unfold/](../unfold/README.md): 4 and 5 layers can be built. At 6, 31 of the 32 minimal ways to nest folds are impossible to first order.
+**Next.** Done in [../unfold/](../unfold/README.md): 4 and 5 layers can be built. The whole tiling cannot be pried off these surfaces to first order: a patch of 30 or 34 triangles is impossible.

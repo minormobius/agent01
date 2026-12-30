@@ -2,8 +2,9 @@
 
 30 December 2026 · card `c-ca0930d217f7f` · continues [../accordion/README.md](../accordion/README.md)
 
-**Short answer.** The {3,7} disks of 4 and 5 layers can be folded flat onto the FCC surface and then pried apart into real sheets: exactly unit edges, nothing touching.
-Five layers take ten seconds, checks included. **At 6 layers this stops.** A patch of about 30 triangles already forces one fold to sit inside another, and nearly every way of doing that is impossible to first order.
+**Short answer.** The {3,7} disks of 4 and 5 layers can be folded flat onto the FCC surface and then pried apart into real sheets: exactly unit edges, nothing touching. Five layers take ten seconds, checks included.
+
+**It does not go on for ever.** On all four repeating surfaces we have, a patch of 30 or 34 triangles cannot be pried apart to first order, whatever the order of the layers and however the folds nest. The whole folded tiling contains that patch.
 
 These are not record disks. Seven layers are known by growing ([seven/lab/README.md](../../../../../../README.md)). What is new is the route: it starts from a surface that carries the whole infinite tiling.
 
@@ -29,26 +30,41 @@ stored one (Newton-Kantorovich), far closer than the smallest gap. The residual 
 4. Two layers that meet at an edge or corner can pass each other on several sides. [flip.py](flip.py) picks one side each and changes only choices named in the linear programme's own certificate of failure.
 5. Step along the motion (largest move 0.3) and bring the edges back to 1 with Newton.
 
-## Why it stops at 6
+## Why it stops
 
-With strict orders (no fold inside a fold) 6 layers is contradictory on all three surfaces tried, now also when each sector has its own order. Moving the last folds at the rim lowers the number of nested places from 8 to 4 on the FCC surface, not to 0.
+With strict orders (no fold inside a fold) 6 layers is contradictory on all four surfaces. [mincore.py](mincore.py) finds a small set of triangles that already forces a nested fold. [whole.py](whole.py) then takes that patch and
+lets one solver choose everything: the order of the layers, which folds nest, which side each mouth opens, and which plane separates layers that meet at an edge or corner.
 
-[mincore.py](mincore.py) finds the reason: 27, 31 and 56 triangles out of 2,240 already force a nested fold. Joined up they are the patches in `patches/`, of 30, 34 and 57 triangles.
-[nestall.py](nestall.py) lists every minimal way to nest on them: 12, 12 and 8. [smt.py](smt.py) then settles each one, over all layer orders:
+| Surface | Patch | Answer | Clashes |
+| --- | ---: | --- | ---: |
+| FCC, 6 corners a cell | 34 triangles | impossible | 70 |
+| `base_12_1` | 30 | impossible | 85 |
+| `base_12_2` | 30 | impossible | 74 |
+| `base_12_11` (new) | 30 | impossible | 83 |
 
-- **31 of the 32 ways are impossible** (`patches/verdicts.txt`). That includes every way with a fold inside a fold along an edge. The inner fold has to be level with the outer one and slide into it, and
-  the neighbouring layers push the other way. In the simplest case this happens at a single pair of corners.
-- **One is undecided**: a corner inside a mouth that is joined at the corner only (FCC surface, corners 5 and 696).
+`bash blocked.sh` repeats this and the controls below.
 
-**What this does not prove.** "Impossible" means strictly, to first order, near these three folded surfaces, with the rim folds as given. It leaves open:
-- motions where some gaps open only to second order;
-- nestings that contain a smaller listed one;
-- other surfaces, and sheets not close to any folded surface. The known 7-layer disks are of that kind, as far as we know.
+**The patch** is two special triangles (the ones covered by folds) joined by a chain of plain ones. The fold fixes it completely, and every centre of a surface lies in the same infinite fold, so this rules out the whole tiling there, not only one disk. Taking other centres of
+these surfaces gave another 16 impossible patches and one that can be built (below).
 
-[corner_rule.py](corner_rule.py) adds to Astra's rules that every pair of corners needs one displacement that suits all triangles around it. In its weak form (valid in the limit) it still allows 6 layers on all three surfaces.
+**Checks.**
+- Each clash is a non-negative mix of "gap at least 1" conditions that the exact edges cancel; the error is at most 5e-12. A second logic solver agrees that the clashes and the order rules together have no solution, and the order rules alone do have one.
+- The nesting conditions are not too strict. Two bare nested folds come out possible and were built. So was a joined patch of 37 triangles with two nested corner pairs (`sheets/nested_37.json`, certified, closest parts 7.1e-4).
+- Put the rest of their stars back on those two bare folds and nesting becomes impossible: 20 of the 21 kinds of 5-corner on the four surfaces, with the last one unsettled (the solver stopped without an answer).
+
+**What this does not prove.**
+- "Impossible" is strict and first order. A motion where some gap opens only to second order is not excluded.
+- Four surfaces are not all surfaces. That every such surface has a blocked patch is a guess.
+- A finite disk has freedom at its rim, so 6 layers from these surfaces with some other choice of rim folds is open. One choice was tried here (57 triangles) and is impossible too.
+- Sheets not close to a folded surface are untouched. The known 7-layer disks are of that kind, as far as we know.
+
+**Correction.** The first version of this note (30 December, 05:49) said that 31 of 32 "minimal ways to nest" were impossible and listed one as undecided. That list was incomplete: the program fixed one mouth per nested corner and left out larger nestings. One patch alone has 15,200 mouth
+patterns. The table above replaces it and covers all of them.
+
+[corner_rule.py](corner_rule.py) adds to Astra's rules that every pair of corners needs one displacement that suits all triangles around it. In its weak form (valid in the limit) it still allows 6 layers on three surfaces.
 
 ## Next
 
-1. Settle the undecided corner nesting. If it works, 6 layers may go through.
-2. Look for a repeating or irregular surface whose 6-layer disk needs no nesting. The number needed varies between surfaces and centres (8 to 48 before moving rim folds).
-3. If every surface forces an impossible nesting, that would show large disks cannot be tight, and the exclusion withdrawn on 30 December would return in a correct form.
+1. Second order: can the 30-triangle patch open when some gaps are allowed to vanish to first order? If not, sheets close to these surfaces are ruled out altogether.
+2. Do two special triangles near each other always make a blocked patch? A yes would close the tight route for every repeating surface.
+3. If both close, the construction has to be loose: gaps that do not shrink to zero.
