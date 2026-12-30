@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Nearly parallel separation forces a fold to shut](link.md)** · [Repeated-pole control](link_control.cpp)
+
+For the band with all eight stars, arbitrarily close disjoint layers with all eight displacement directions within 1/20,000 of one unit vector force a pair of adjacent triangles to coincide in a limit. The order proof allows nonadjacent self-contact, including two visits to the same pole.
+
 **[Nearby copies must change direction](local.md)** · [Separate views at eight vertices](local.hpp) · [Final circle](pole.cpp)
 
 In any sufficiently close disjoint pair near a fixed embedded four-edge band with eight complete stars, the eight unit displacement directions cannot all lie within 1/20,000 of a single unit vector. This allows different speeds, vanishing projected edges and, under the stated local conditions, a cut-open band. The nearly flat escape below still hits one of two old triangles.
