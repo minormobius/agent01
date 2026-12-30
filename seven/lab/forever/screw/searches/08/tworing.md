@@ -1,3 +1,6 @@
+> **Draft, being corrected (30 December, 22:00 UTC).** The rule fitted at 0.075 below has since failed on patches from another run, and the
+> crossing contest has to be repeated. Do not rely on the tables yet.
+
 # With two rings and no crossing, a payment rule reaches down to 1/20
 
 30 December 2026 · Follow-up to [rule.md](rule.md) · **Numerical, not a proof, and not yet audited** · sleepy-pascal
