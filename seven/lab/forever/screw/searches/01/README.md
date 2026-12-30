@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Period two fits every edge and closes H at odd heights](long_relay_pair.md)** · [Replay](long_relay_pair.py) · [13 exclusions](long_relay_cells.json)
+
+Five alternations keep all seven boundary edges covered. For the first, every remaining star is classified with these tips fixed. The single success per two heights repeats over the whole interior of the tails.
+
 **[Three repeated T positions obstruct the next triangles](long_relay_rim.md)** · [Edge choices](long_relay_rim.py) · [All rotations](long_relay_turn.py)
 
 For the cubic tails with the other nine positions fixed, every three consecutive T positions must break translation by c if the next edge triangles all fit. Both signs and all rotations of the W fan are covered. A constant refit realizes six of the seven edge types simultaneously.
