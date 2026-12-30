@@ -44,13 +44,13 @@ So the closer a layer comes, the faster it must leave, by a factor of at least 1
 
 ## Other sets of directions
 
-The same search works for any finite set of directions. These runs are in floating point, and crossings are allowed, which only makes it harder to block.
+The same search works for any finite set of directions. These runs are in floating point: a branch counts as blocked only with a numerical certificate in hand. **Correction:** the first version of this table counted 23 of the 42 stars below as blocked on the word of the solver alone, which was wrong in at least two branches. Different parts of the surface may cross here, which only makes it harder to block. `python3 directions.py ico` takes a second. `python3 directions.py mix` takes much longer, and star numbers can be added to run only some.
 
 | Directions | stars | result |
 | --- | --- | --- |
 | 12, face-centred cubic | 4 | blocked, exact (this note) |
 | 30, edges of the icosahedron | 2 | blocked |
-| 54, all directions in the surface of icosahedra and tunnels, with its symmetries | 42 | 23 blocked, none gets through so far, 19 not finished |
+| 54, all directions in the surface of icosahedra and tunnels, with its symmetries | 42 | 8 blocked with certificates (stars 0, 1, 2, 3, 5, 22, 26, 40), the other 34 being rerun |
 
 The surface of icosahedra joined by octahedral tunnels, which carries Codex's nearly exact sheets, is blocked already at pairs of neighbouring corners. Codex proved more there: [order_lock.md](https://github.com/minormobius/agent01/blob/9d20f561355dae763d1b839d1d36acad838b0ae3/seven/lab/forever/screw/order_lock.md).
 
