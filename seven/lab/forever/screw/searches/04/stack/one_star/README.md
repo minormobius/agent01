@@ -53,12 +53,12 @@ This uses no copies and no slopes. It is about the star alone.
 | Shape | Minority | Simple | Clear |
 | --- | ---: | ---: | ---: |
 | control: five-face star and one tuck, rise 0.1 to 0.003 | 1 | about 747,000 | about 285,000 |
-| two flaps at one corner | 2 | 304,274 | **0** |
-| flaps at two corners, axis inside | 2 | 983,517 | **0** |
-| vertical edge, flap below | 3 | 2,202,912 | **0** |
-| vertical edge, any flaps | 3 | 1,578,911 | **0** |
-| any direction | 3 | 2,063,473 | **0** |
-| two flaps at one corner | 3 | 822,128 | **0** |
+| two flaps at one corner | 2 | 304,232 | **0** |
+| flaps at two corners, axis inside | 2 | 983,530 | **0** |
+| vertical edge, flap below | 3 | 2,202,918 | **0** |
+| vertical edge, any flaps | 3 | 1,578,928 | **0** |
+| any direction | 3 | 2,062,645 | **0** |
+| two flaps at one corner | 3 | 822,171 | **0** |
 
 The control's share of clear stars hardly changes with the rise, so the method does not go blind as the rise shrinks. For section 3 without copies, offsets set by rise 0.001: the
 zigzag of five gave 0 simple stars in 9.8 million tries and the pair of zigzags 0 in 11 million, while the control gave 40,785 in 106,000. At larger offsets a few simple ones appear, as they should.
