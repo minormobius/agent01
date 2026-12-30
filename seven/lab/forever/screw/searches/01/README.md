@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Two separated repairs interfere at the next band](long_straight_repair.md)** · [Exact mixed-state test](long_straight_repair.py)
+
 **[Exactly 82 of 89 on the new ninth band](long_straight10.md)** · [Four disjoint sets that must move](long_straight10.md#a-lower-bound-on-the-changes-needed-for-89) · [Replay](long_straight10.py)
 
 **[Full sectors of 2, 5, 13, 34 and exact spacing](long_straight9.md)** · [Four exclusions](long_straight8_cuts.py) · [Sector checker](long_straight9.py)
