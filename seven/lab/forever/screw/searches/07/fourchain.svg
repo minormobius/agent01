@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="566" viewBox="0 0 1200 566" role="img" aria-labelledby="title desc">
+<title id="title">Two periods of the chain seen along the translation direction</title>
+<desc id="desc">Two projected triangulated annuli connected by a strip of five triangles. The four corners of the orange circuit in each annulus each meet seven triangles. The dashed cut follows edges 4 to 5 to 12.</desc>
+<rect width="1200" height="566" fill="#fbfaf7"/>
+<g stroke-linejoin="round" stroke-linecap="round" stroke="#344562" stroke-width="1.6">
+<polygon points="250.16,261.26 228.53,398.22 232.81,389.45" fill="#f6dbae"/>
+<polygon points="323.02,296.75 232.81,389.45 228.53,398.22" fill="#f6dbae"/>
+<polygon points="232.81,389.45 323.02,296.75 264.56,245.80" fill="#f6dbae"/>
+<polygon points="209.58,191.12 264.56,245.80 323.02,296.75" fill="#f6dbae"/>
+<polygon points="264.56,245.80 209.58,191.12 123.54,287.71" fill="#f6dbae"/>
+<polygon points="115.10,292.59 123.54,287.71 209.58,191.12" fill="#f6dbae"/>
+<polygon points="123.54,287.71 115.10,292.59 250.16,261.26" fill="#f6dbae"/>
+<polygon points="228.53,398.22 250.16,261.26 115.10,292.59" fill="#f6dbae"/>
+<polygon points="228.53,398.22 373.02,378.49 323.02,296.75" fill="#d6e5ef"/>
+<polygon points="228.53,398.22 135.52,384.38 270.55,459.40" fill="#d6e5ef"/>
+<polygon points="228.53,398.22 270.55,459.40 373.02,378.49" fill="#d6e5ef"/>
+<polygon points="323.02,296.75 309.58,197.45 209.58,191.12" fill="#d6e5ef"/>
+<polygon points="323.02,296.75 373.02,378.49 449.21,251.00" fill="#d6e5ef"/>
+<polygon points="323.02,296.75 449.21,251.00 309.58,197.45" fill="#d6e5ef"/>
+<polygon points="209.58,191.12 182.88,180.62 115.10,292.59" fill="#d6e5ef"/>
+<polygon points="209.58,191.12 309.58,197.45 247.35,61.75" fill="#d6e5ef"/>
+<polygon points="209.58,191.12 247.35,61.75 182.88,180.62" fill="#d6e5ef"/>
+<polygon points="115.10,292.59 135.52,384.38 228.53,398.22" fill="#d6e5ef"/>
+<polygon points="115.10,292.59 182.88,180.62 56.47,251.83" fill="#d6e5ef"/>
+<polygon points="115.10,292.59 56.47,251.83 135.52,384.38" fill="#d6e5ef"/>
+<polygon points="526.36,368.80 449.21,251.00 373.02,378.49" fill="#91cfcb"/>
+<polygon points="449.21,251.00 526.36,368.80 598.71,273.77" fill="#91cfcb"/>
+<polygon points="677.63,387.08 598.71,273.77 526.36,368.80" fill="#91cfcb"/>
+<polygon points="598.71,273.77 677.63,387.08 746.90,251.83" fill="#91cfcb"/>
+<polygon points="825.95,384.38 746.90,251.83 677.63,387.08" fill="#91cfcb"/>
+<polygon points="940.59,261.26 918.96,398.22 923.23,389.45" fill="#f6dbae"/>
+<polygon points="1013.45,296.75 923.23,389.45 918.96,398.22" fill="#f6dbae"/>
+<polygon points="923.23,389.45 1013.45,296.75 954.99,245.80" fill="#f6dbae"/>
+<polygon points="900.01,191.12 954.99,245.80 1013.45,296.75" fill="#f6dbae"/>
+<polygon points="954.99,245.80 900.01,191.12 813.97,287.71" fill="#f6dbae"/>
+<polygon points="805.53,292.59 813.97,287.71 900.01,191.12" fill="#f6dbae"/>
+<polygon points="813.97,287.71 805.53,292.59 940.59,261.26" fill="#f6dbae"/>
+<polygon points="918.96,398.22 940.59,261.26 805.53,292.59" fill="#f6dbae"/>
+<polygon points="918.96,398.22 1063.45,378.49 1013.45,296.75" fill="#d6e5ef"/>
+<polygon points="918.96,398.22 825.95,384.38 960.97,459.40" fill="#d6e5ef"/>
+<polygon points="918.96,398.22 960.97,459.40 1063.45,378.49" fill="#d6e5ef"/>
+<polygon points="1013.45,296.75 1000.01,197.45 900.01,191.12" fill="#d6e5ef"/>
+<polygon points="1013.45,296.75 1063.45,378.49 1139.64,251.00" fill="#d6e5ef"/>
+<polygon points="1013.45,296.75 1139.64,251.00 1000.01,197.45" fill="#d6e5ef"/>
+<polygon points="900.01,191.12 873.31,180.62 805.53,292.59" fill="#d6e5ef"/>
+<polygon points="900.01,191.12 1000.01,197.45 937.78,61.75" fill="#d6e5ef"/>
+<polygon points="900.01,191.12 937.78,61.75 873.31,180.62" fill="#d6e5ef"/>
+<polygon points="805.53,292.59 825.95,384.38 918.96,398.22" fill="#d6e5ef"/>
+<polygon points="805.53,292.59 873.31,180.62 746.90,251.83" fill="#d6e5ef"/>
+<polygon points="805.53,292.59 746.90,251.83 825.95,384.38" fill="#d6e5ef"/>
+<polygon points="228.53,398.22 323.02,296.75 209.58,191.12 115.10,292.59" stroke="#c64412" stroke-width="4" fill="none"/>
+<polyline points="264.56,245.80 209.58,191.12 247.35,61.75" stroke="#4b2a9d" stroke-width="3.5" stroke-dasharray="7 6" fill="none"/>
+<circle cx="250.16" cy="261.26" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="228.53" cy="398.22" r="5" fill="#c64412" stroke="none"/>
+<circle cx="232.81" cy="389.45" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="323.02" cy="296.75" r="5" fill="#c64412" stroke="none"/>
+<circle cx="264.56" cy="245.80" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="209.58" cy="191.12" r="5" fill="#c64412" stroke="none"/>
+<circle cx="123.54" cy="287.71" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="115.10" cy="292.59" r="5" fill="#c64412" stroke="none"/>
+<circle cx="270.55" cy="459.40" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="373.02" cy="378.49" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="449.21" cy="251.00" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="309.58" cy="197.45" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="247.35" cy="61.75" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="182.88" cy="180.62" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="56.47" cy="251.83" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="135.52" cy="384.38" r="2.5" fill="#344562" stroke="none"/>
+<polygon points="918.96,398.22 1013.45,296.75 900.01,191.12 805.53,292.59" stroke="#c64412" stroke-width="4" fill="none"/>
+<polyline points="954.99,245.80 900.01,191.12 937.78,61.75" stroke="#4b2a9d" stroke-width="3.5" stroke-dasharray="7 6" fill="none"/>
+<circle cx="940.59" cy="261.26" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="918.96" cy="398.22" r="5" fill="#c64412" stroke="none"/>
+<circle cx="923.23" cy="389.45" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="1013.45" cy="296.75" r="5" fill="#c64412" stroke="none"/>
+<circle cx="954.99" cy="245.80" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="900.01" cy="191.12" r="5" fill="#c64412" stroke="none"/>
+<circle cx="813.97" cy="287.71" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="805.53" cy="292.59" r="5" fill="#c64412" stroke="none"/>
+<circle cx="960.97" cy="459.40" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="1063.45" cy="378.49" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="1139.64" cy="251.00" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="1000.01" cy="197.45" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="937.78" cy="61.75" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="873.31" cy="180.62" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="746.90" cy="251.83" r="2.5" fill="#344562" stroke="none"/>
+<circle cx="825.95" cy="384.38" r="2.5" fill="#344562" stroke="none"/>
+</g><g font-family="DejaVu Sans, sans-serif" fill="#213348" font-size="18" font-weight="bold" text-anchor="middle">
+<text x="210.5" y="416.2">1</text>
+<text x="345.0" y="314.7">3</text>
+<text x="202.6" y="176.1">5</text>
+<text x="100.1" y="302.6">7</text>
+<text x="281.6" y="231.8">4</text>
+<text x="247.3" y="46.8">12</text>
+<text x="526.4" y="398.8">16</text>
+<text x="598.7" y="256.8">17</text>
+<text x="677.6" y="417.1">18</text>
+</g>
+<path d="M45 492 H1155" stroke="#bcc8cf"/>
+<g fill="#213348" font-family="DejaVu Sans, sans-serif" font-size="20">
+<path d="M65 530 H111" stroke="#c64412" stroke-width="5"/><text x="124" y="537">Four-edge circuit</text>
+<path d="M390 530 H436" stroke="#4b2a9d" stroke-width="4" stroke-dasharray="7 5"/><text x="450" y="537">Cut from 4 to 5 to 12</text>
+<rect x="783" y="520" width="38" height="20" rx="3" fill="#91cfcb"/><text x="834" y="537">Five-triangle bridge</text>
+</g></svg>
