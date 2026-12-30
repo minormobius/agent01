@@ -41,4 +41,4 @@ python3 -BS long_straight11.py
 
 Starting from 160123, remove band eleven and change seven guides in band ten at 9372, 9382, 15145, 15166, 15184, 15192 and 15236. Reconstruct descendants and add 24538 and 24566. The [exact replay](long_straight_exit.py) with [these guides](long_straight_exit.json) retains all 89 previous stars and both new triangles simultaneously at spacing eight. Run `python3 -BS long_straight_exit.py`.
 
-This last test includes just the two new triangles. The next step is to restore the other band-eleven choices around them, starting with 160123. Keeping the 147 while opening both edges remains unproved. The second edge touches 15183, the private tip at 3583 involved in the [previous frozen obstruction](long_straight88.md).
+This last test includes just the two new triangles. The [subsequent restoration](long_straight_restore.md) recovers the same 147 full stars with both new triangles in place. The second edge touches 15183, the private tip at 3583 involved in the [previous frozen obstruction](long_straight88.md).

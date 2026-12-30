@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 234 edge triangles with the same 147 full stars](long_straight_restore.md)** · [A change forced 55 edges away](long_straight_restore.py)
+
 **[147 of 233 with all 89 intact, two blocked edges](long_straight11.md)** · [Exact replay](long_straight11.py)
 
 **[All 89 stars close in two placements on the infinite strip](long_straight89.md)** · [Exact replay](long_straight89.py)
