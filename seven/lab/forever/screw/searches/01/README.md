@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A square outer loop blocks two opposite corners](square_fan.md)** · [Rational checks](square_fan.py)
+
+The first eight faces can be a graph. For a unit square outer loop within the stated tolerance, two opposite inner corners individually fail the four-sector extension in that view, even when the rest of the band is refitted.
+
 **[A four-edge hole cannot keep a common injective projection](quad_shadow.md)** · [Integer bounds](quad_shadow.py) · [Controls](quad_checks.py) · [What overlap would require](quad_turns.md)
 
 Any four-edge loop with complete stars at its vertices and their neighbors must bound two triangles if the projection is injective. For the inward 3333 collar, twenty faces already force a projected area excess greater than 1/40, in every direction and with arbitrary exact refits.
