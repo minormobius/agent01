@@ -105,7 +105,7 @@ def certify(r, radius, low, high):
     return box
 
 
-def backward(r, w, box):
+def backward(r, w, box, jobs=JOBS):
     # Values and derivatives at the critical limit, before translation.
     c, n, j, _, D, o = critical(r, w)
     P = minus(mul(o, half), cross(o, a))
@@ -148,14 +148,13 @@ def backward(r, w, box):
     assert counts == [173, 93, 30]
     assert 94 + 12 + 1 + 2*counts[0] + sum(counts[1:]) == len(FACES)**2
     assert JOBS.count((face, 'BDC')) == 1
-    for job in JOBS:
-        if job != (face, 'BDC'):
-            assert job[0](data, *job[1:]), job[1:]
+    pending = [job for job in jobs if job != (face, 'BDC')
+               and not job[0](data, *job[1:])]
     # For earlier UBC and later BDC use the UBC plane.
     assert dot(n, D).lo > 0
     assert {f for f in FACES if f != 'BDC' and 'B' in f and
             len(set(f) & set('BDC')) == 2} == {'UBC', 'BED'}
-    print(len(JOBS), 'limit tests with the BDC corner handled separately')
+    return pending
 
 
 def cover(x):
@@ -166,7 +165,8 @@ if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Assertions required')
     box = certify(R, q(3, 1000), q(34, 10), q(35, 10))
-    backward(R, W, box)
+    assert not backward(R, W, box)
+    print(len(JOBS), 'limit tests with the BDC corner handled separately')
     _, o0, a0, b0, c0, _ = old()
     r0, w0 = dot(a0, c0), dot(o0, b0)
     rb, wb = cover(r0), cover(w0)

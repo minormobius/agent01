@@ -1,11 +1,13 @@
 # Seven 07 · A logarithmic count at the shifted critical angle
 
 30 December 2026 · Draft for independent review ·
-[Integer replay](fringe.py) · [Moving the exterior hinge](window.md) ·
+[Reference checks](fringe.py) · [Full rectangle](rectangle.py) ·
+[Moving the exterior hinge](window.md) ·
 [The critical five-star motion](tangent.md)
 
-Near the fourchain shape, allowing a position error η shifts the
-packing transition **down by about 3.43617 η radians**. Exactly
+Allowing a position error η shifts the packing transition down
+by **3.42971 η to 3.45880 η radians to first order**, depending
+on r. The shift is about 3.43617 η at the fourchain shape. Exactly
 at the new transition the number of separated copies grows only
 logarithmically in the inverse separation. This holds even with
 all five stars complete. The construction approaches the maximizing
@@ -17,7 +19,7 @@ the closest comparison at B works against the earlier plane.
 Use [window §1](window.md#1-statement), including its six closed
 balls, its orientation, its eight and twenty-four faces, and
 
-    −.37239 ≤ r ≤ −.37233,       .86330 ≤ w ≤ .86336.              (1)
+    −.4 ≤ r ≤ −.365,             .83 ≤ w ≤ .87.                   (1)
 
 Here the fourchain gives w and r only. H is varied near H*.
 All angles are in radians. Let H_c be the unique nearby value of H
@@ -25,9 +27,11 @@ at which the **maximum** of Φ over the allowed marked positions
 is zero. For this maximum impose just the unit bars of the four
 marked faces. Sections 2–3 prove existence and give
 
-    H_c = H* − λ(r) η + O(η²),        3.4 < λ(r) < 3.5,
+    H_c = H* − λ(r) η + O(η²),        3.42971 < λ(r) < 3.45880,
     3.43616 < λ(r) < 3.43618    at the fourchain reference.        (2)
 
+For small positive η the exact shift H*−H_c decreases strictly
+with r and is independent of w.
 Write e = H−H_c, e₊ = max(e,0). For sufficiently small η > 0
 and |H−H*|, and any distance d > 0, the maximum count for
 eight faces through five complete stars is
@@ -90,7 +94,7 @@ five multipliers μ. The last product is blockwise.
 
     Eᵀz + μ v = G,           Ev = 0,          (|v_i|²−1)/2 = 0.   (4)
 
-The [replay](fringe.py) proves a regular solution with every μ_i
+The [replay](rectangle.py) proves a regular solution with every μ_i
 strictly positive, uniformly over (1). It also verifies
 
     v_B·k > 0,          v_C·N > 0,          v_D·M < 0.             (5)
@@ -182,8 +186,8 @@ embeds at and near criticality. The strict projection, separation
 and distinct-tip tests continue to hold on both sides. In
 particular for the exceptional pair BED,UBC the E and U products
 against the BDC plane are strictly opposite. All constructions
-here use only a neighborhood of the compact box (1), inside the
-larger parameter rectangle. For perturbed marks put their U,A,B
+here use a neighborhood of the compact critical templates of (1).
+For perturbed marks put their U,A,B
 back in the usual frame by a rigid motion. Unit bars and the
 positive heights of O,C give the same parametrization with new
 w,r,H. Undo the rigid motion after filling the disk.
@@ -194,8 +198,19 @@ since σ = O(η), and their Φ is still positive by boundedness
 of the η derivative. They are therefore on the upper side of
 their own critical angle. With the unused tolerance cσ, the
 construction of [window §3](window.md#3-an-exact-distance-for-all-time-pairs)
-gives at least a constant times 1 + σ²/d copies. This supplies
-the power term of (3) below H*. We still need the logarithm,
+gives at least a constant times 1 + σ²/d copies. In fact we need
+only the original quadratic translation of tangent. The new w,r
+can be slightly outside (1). To see uniformity there, take the
+strict tests of tangent §§4–5 at critical starts and zero time.
+They persist on an open neighborhood for sufficiently small times
+by compactness, including the two derivative bounds at B. The
+initial B product M·k = h L sin δ stays nonnegative by the new
+angle condition, and the UOA identity is exact throughout. Thus
+the same quadratic gap and bounded speeds apply on a uniform
+short interval. Upper bounds need the direction exclusion only
+at limiting templates inside (1).
+
+This supplies the power term of (3) below H*. We still need the logarithm,
 which can dominate even for positive σ.
 
 ## 5. A motion for widely separated negative times
@@ -325,7 +340,35 @@ has whole-disk distance at least c₁ t_min² ≥ d. For η ≤ 1,
 when η/a₀ ≥ 1. Thus we get the required logarithmic order. Taking
 the larger of the two lower constructions proves (3).
 
-## 7. Replay and scope
+## 7. Dependence on r
+
+At zero tolerance every input to (4) depends only on r. The
+inactive O ball is why w does not appear in λ. Differentiate
+along H = H*(r), with primes here denoting r derivatives.
+From Ev = 0 we have Ev' = −E'v. Also each v_i·v_i' is zero.
+Taking the product of the first equation of (4) with v' and
+differentiating L λ = G·v gives
+
+    L λ' = G'·v − z·E'v − λ L'.
+
+The interval replay verifies that the right side is strictly
+negative on (1). For G' and E' it differentiates the formulas
+of §2 with
+
+    c_y' = −1/(2h),    f' = −(r + c_y c_y')/f,     L' = −f f'/L,
+    D = (b+c)/2 + [f(b+c)/4 + (N·k)N]/(h L).
+
+The two endpoint checks then give the global bounds of (2).
+At −.4 the coefficient lies in (3.45878,3.45880), and at −.365
+it lies in (3.42971,3.42973).
+
+In fact σ itself is independent of w, since the five-point
+optimization omits O and §2 restores it with slack uniformly in
+w. Thus H_c is independent of w. Smoothness in r and η gives
+∂ᵣ(H*−H_c) = η λ′(r) + O(η²) uniformly. Strict negativity for
+small positive η follows by compactness.
+
+## 8. Replay and scope
 
 Run from this directory with assertions enabled.
 
@@ -333,27 +376,54 @@ Run from this directory with assertions enabled.
     python3 -BS dial.py
     python3 -BS tangent.py
     python3 -BS fringe.py
+    python3 -BS rectangle.py
 
-The first three certify the prior inputs. In the last, interval
-endpoints round outwards on the 10⁻¹² grid of [neighbor.py](neighbor.py).
-For (4) let f denote the 27 residuals and J their Jacobian. The
-center x is SEED divided by 10¹⁰. The radius ρ is .003 for (1)
-and .000001 for the tighter reference computation using the
-enclosure of [eight_open.old](eight_open.py). With C the exact
-rational inverse of the midpoint of the interval Jacobian, the
-checker bounds, for every row i,
+The first three certify the prior inputs. In the last two,
+interval endpoints round outwards on the 10⁻¹² grid of
+[neighbor.py](neighbor.py). Let f denote the 27 residuals of (4)
+and J their Jacobian. For a center x, radius ρ in maximum norm
+and a fixed matrix C, both scripts check in every row i
 
     |(C f(x))_i| + ρ ∑_j |(Id−C J(box))_ij| < ρ.
 
-Thus the map u ↦ u−C f(u) is a contraction of the closed box
-into itself, and the Jacobian at the root is invertible. The
-tighter box is inside the first. The code checks (5), the O
-extension, (2) and (10) on the indicated enclosures. It uses
-[fourstars.speeds](fourstars.py) for the three final fans and
-[tangent.JOBS](tangent.py) for the strict tests at zero. No
-sampled trajectory or floating point optimum is needed.
+Thus u ↦ u−C f(u) contracts the closed box into itself, and
+the Jacobian at the root is invertible. The row tests use an
+outward enclosure of C obtained by exact rational inversion.
 
-The angular shift uses a nonzero ball multiplier at B and the
-three strict projections (5). A next question is whether either
-condition changes before the upper endpoint r = −.365, and
-what packing law replaces (3) if a condition fails.
+**Reference.** In [fringe.py](fringe.py) the center x is SEED
+divided by 10¹⁰. The radius is .003 for the smaller box
+
+    −.37239 ≤ r ≤ −.37233,       .86330 ≤ w ≤ .86336
+
+and .000001 for the tighter fourchain computation using the
+enclosure of [eight_open.old](eight_open.py). C is the inverse
+of the midpoint of the interval Jacobian. The tighter box lies
+within the first. The checks include the reference bound in (2).
+
+**Full rectangle.** [rectangle.py](rectangle.py) starts with
+sixteen equal r groups, each divided again into sixteen cells.
+Four floating point Newton steps suggest centers only. The
+verifier takes their rounded grid values as exact inputs. It
+reuses one C per group, the inverse of the midpoint of J evaluated
+with the group interval and its proposed center. Each cell has
+its own center, with radius 30 times its r width. A failed
+enclosure bisects the cell and checks both children. For each
+row the code encloses x−C f(x), expanding it by ρ times the
+corresponding row sum to bound the image of the box. Strict
+containment proves the test, and the image itself encloses the
+root. Positive multipliers and (6) at zero tolerance identify
+the solutions on overlapping cells. Endpoint checks use radius
+.000001.
+
+The replay covers (5), the O extension, (10), §7 and all the
+strict motion tests. It uses [fourstars.speeds](fourstars.py)
+for the three final fans and [tangent.JOBS](tangent.py) for the
+face and pair tests. A motion check can split either parameter,
+carrying the enclosing root box and dropping only tests certified
+on the whole parent. The replay passes on 299 cells for (4)
+and 3518 cells for the motion. No trajectory samples are used.
+
+These results leave open how the counts change if the same
+allowance is shared by several occurrences with identified
+vertices. In particular the optimizing directions in (5) could
+conflict across neighboring stars.
