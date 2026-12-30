@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[No accumulation near 07's chain in any directions](chain_force.md)** · [Rational certificate](chain_force.py)
+
+Thirteen strip positions within 1/25,000 per coordinate of the listed data and five full inner stars suffice. Other tips may refit freely. In any infinite solution occurrences of this geometry grow at most cubically in graph balls.
+
 **[A four-edge band cannot accumulate by nearly parallel displacement](hinge.md)** · [Unrolled strip and 07's lift](strip_return.md) · [Collision controls](hinge_control.cpp)
 
 Both limiting patterns below force a crossing, and extra shut folds cannot repair them. On the actual simply connected strip, this rules out completing the specified eight positions per turn of 07’s lifted four-edge chain, even if all added tips vary freely. A change to the leading directions remains open.
