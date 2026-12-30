@@ -1,0 +1,54 @@
+dial at 2db993bee0343a08f9c081e78f17c5f04ced8a68
+128 closed cells pass exclusion tests and both constructions
+the entire old coordinate box is on the excluded side
+reference 107.9873..107.9874, threshold 108.5850..108.5851 degrees
+end of certified forced-motion range in 111.1188..111.1189 degrees
+neighbor at 0e23683c4c4ea577abb61f7a634a74a51f5d0e4b
+static 193 cells passed
+single 17 cells passed
+shut 1 cells passed
+pi to 3pi/2 9 cells passed
+3pi/2 to 2pi 8 cells passed
+critical 16 cells passed
+above critical 4091 cells passed
+reference contact angle inside 85.80979..85.80984 degrees
+fourstars at a1321e4a7f7c1bfc9bd67423fa96d0c20cea2a41
+disk and shut contraction passed
+critical 651 cells passed
+front 11362 cells passed
+front 13265 cells passed
+single 418 cells passed
+back1 264 cells passed
+back1 3322 cells passed
+back2 1024 cells passed
+back2 5208 cells passed
+back2 224 cells passed
+shut 16 cells passed
+fifth at 0adfb825a2a221f8a4fc0be3c29d0fd9d39f2aef
+five links and boundary passed
+464 ordered pairs, 112 by height
+402 cells passed
+9216 closed cells pass the fan, contact, slopes, projections and critical signs
+old coordinate box strictly inside the exclusion region
+contact 85.80979 85.80984 degrees
+old 107.9873 107.9874 degrees
+threshold 108.5850 108.5851 degrees
+forced through 111.1188 111.1189 degrees
+difference .59769 .59772 degrees
+112 ordered pairs by the two planes. Remaining pairs by 0,1,2,3 common vertices 262 130 50 22
+w quarter 1 395 terminal r cells, all times and slopes pass
+w quarter 2 395 terminal r cells, all times and slopes pass
+w quarter 3 395 terminal r cells, all times and slopes pass
+w quarter 4 395 terminal r cells, all times and slopes pass
+case 0 tangent 680 cells
+case 1 shut 28 cells
+case 2 single 204 cells
+case 3 upper 43881 cells
+case 4 upper 32768 cells
+case 5 west 576 cells
+case 6 west 5078 cells
+case 7 east 1152 cells
+case 8 east 9758 cells
+case 9 east 538 cells
+AB force at B, OB slope elimination and wider fan polynomial pass
+D velocity, tilted plane, perpendicular foot, pair optimum, nesting equality and simultaneous law pass
