@@ -1,0 +1,49 @@
+// Bend a finished sheet until it can move outwards, without letting it cross itself.
+//   g++ -O3 -march=native -ffast-math -fopenmp -std=c++17 -o outward outward.cpp
+//   ./outward IN.bin OUT.bin [--layers K] [--seconds 50] [--seed 0] [--shake 0] [--mu 1e-4] [--reach 0.1] [--grow 1]
+// The score is that of steer.py: velocity exp(g_v) u_v at corner v, each corner on its own scale; misfit 0 = an outward motion exists.
+// Corners, u and g go down together (L-BFGS) on  springs + w misfit + barrier between parts of the sheet, and every step is cut
+// short by the solver's filter before two parts can meet. Edges are put back at 1 at the end. Then movable.py and check.py decide.
+#include "disk.hpp"
+#include "solver.hpp"
+#include <cstring>
+#include <map>
+#include <random>
+#include <string>
+using std::string;
+int main(int argc, char** argv) {
+  std::map<string, string> opt; for (int i = 3; i + 1 < argc; i += 2) opt[argv[i] + 2] = argv[i + 1]; auto num = [&](const char* k, double d) { return opt.count(k) ? std::stod(opt[k]) : d; };
+  FILE* f = fopen(argv[1], "rb"); int hd[2]; if (!f || fread(hd, 4, 2, f) != 2) { printf("cannot read %s\n", argv[1]); return 1; } vector<V3> in(hd[1]); if (fread(in.data(), 24, hd[1], f) != (size_t)hd[1]) return 1; fclose(f);
+  int n = (int)num("layers", hd[0]); Disk D = makeDisk(n); int V = D.V, F = (int)D.T.size(), E = (int)D.E.size(); if (V > hd[1]) { printf("too few corners\n"); return 1; }
+  Solver S; S.init(D); std::mt19937_64 rng((int)num("seed", 0)); std::normal_distribution<double> N01; for (int v = 0; v < V; v++) S.x[v] = in[v];
+  const double A = std::sqrt(0.75), K = 10, skin = 0.15; S.mu = num("mu", 1e-4); S.dhat = num("reach", 0.1); S.lamMax = S.lamMin = 0; S.dual = 0; S.edges();
+  int M = 7 * V; vector<double> y(M), g(M), y1(M), g1(M), dir(M); for (int v = 0; v < V; v++) y[6 * V + v] = num("grow", 1) * D.ring[v];
+  { vector<V3> m(V, {0, 0, 0}); for (auto& t : D.T) { V3 q = (1 / A) * cross(S.x[t[1]] - S.x[t[0]], S.x[t[2]] - S.x[t[0]]); for (int v : t) m[v] = m[v] + q; } for (int v = 0; v < V; v++) { V3 q = unit(m[v]); y[3 * V + 3 * v] = q.x; y[3 * V + 3 * v + 1] = q.y; y[3 * V + 3 * v + 2] = q.z; } }
+  double shake = num("shake", 0); auto X = [&](vector<double>& y) { return (V3*)y.data(); }; auto U = [&](vector<double>& y) { return (V3*)(y.data() + 3 * V); };
+  for (int v = 0; v < V; v++) X(y)[v] = S.x[v]; double ks = 200, w = 0.1, misfit = 0;
+  auto fun = [&](vector<double>& y, vector<double>& g) {          // S.x must already be y's corners, with the contacts rebuilt
+    std::fill(g.begin(), g.end(), 0.); V3 *u = U(y), *gx = (V3*)g.data(), *gu = (V3*)(g.data() + 3 * V); double *s = &y[6 * V], *gs = &g[6 * V], W = 0, Es = 0, Ec = 0; auto& x = S.x;
+    for (int e = 0; e < E; e++) { int a = D.E[e][0], b = D.E[e][1]; V3 d = x[b] - x[a]; double l = norm(d), c = l - 1, t = std::max(-30., std::min(30., s[b] - s[a])), cb = 1 / std::sqrt(1 + std::exp(-2 * t)), ca = 1 / std::sqrt(1 + std::exp(2 * t)); Es += 0.5 * ks * c * c; V3 q = cb * u[b] - ca * u[a]; double r = dot(d, q), m = w * K * r; W += 0.5 * K * r * r;
+      V3 fx = m * q + (ks * c / l) * d; gx[b] = gx[b] + fx; gx[a] = gx[a] - fx; gu[b] = gu[b] + (m * cb) * d; gu[a] = gu[a] - (m * ca) * d; double dt = m * (cb * ca * ca * dot(d, u[b]) + ca * cb * cb * dot(d, u[a])); gs[b] += dt; gs[a] -= dt; }
+    for (int t = 0; t < F; t++) { auto& T = D.T[t]; V3 b = x[T[1]] - x[T[0]], c = x[T[2]] - x[T[0]], n = (1 / A) * cross(b, c), z{0, 0, 0}; for (int v : T) { double h = 1 - dot(n, u[v]); if (h <= 0) continue; W += 0.5 * h * h; gu[v] = gu[v] - (w * h) * n; z = z + (w * h / A) * u[v]; } V3 g1 = -1 * cross(c, z), g2 = -1 * cross(z, b); gx[T[1]] = gx[T[1]] + g1; gx[T[2]] = gx[T[2]] + g2; gx[T[0]] = gx[T[0]] - g1 - g2; }
+    for (auto& q : S.C) { double d = q.d, r = q.r; if (d >= r) continue; Ec += S.mu * S.phi(d, r); double p = S.mu * (1 / r - r / (d * d)); V3 m{q.n[0], q.n[1], q.n[2]}; for (int j = 0; j < 4; j++) gx[q.i[j]] = gx[q.i[j]] + (p * (double)q.w[j]) * m; }
+    misfit = W; return Es + w * W + Ec; };
+  auto place = [&](vector<double>& y) { for (int v = 0; v < V; v++) S.x[v] = X(y)[v]; S.rebuild(skin); };
+  S.rebuild(skin); S.reaches(); if (shake > 0) { for (int v = 0; v < V; v++) S.dx[v] = shake * V3{N01(rng), N01(rng), N01(rng)}; S.filter(0.2); for (int v = 0; v < V; v++) X(y)[v] = X(y)[v] + S.dx[v]; place(y); }
+  if (opt.count("fd")) { w = 1; vector<double> e(M); for (auto& v : e) v = N01(rng); for (int i = 3 * V; i < M; i++) y[i] += 0.1 * N01(rng); place(y); fun(y, g); double a = 0; for (int i = 0; i < M; i++) a += g[i] * e[i]; double h = 1e-6, q[2]; for (int k = 0; k < 2; k++) { for (int i = 0; i < M; i++) y1[i] = y[i] + (k ? -h : h) * e[i]; place(y1); q[k] = fun(y1, g1); } printf("gradient %.8e, differences %.8e, contacts %zu\n", a, (q[0] - q[1]) / (2 * h), S.C.size()); return 0; }
+  double T0 = now(), T = num("seconds", 50); long its = 0; const int mem = 30; struct Stage { double ks, w, mu, until; }; double mu = S.mu; Stage st[4] = {{200, .1, mu, .3}, {200, 1, mu, .6}, {2e3, 1, mu / 3, .8}, {2e4, 1, mu / 10, 1}};
+  for (auto& q : st) { ks = q.ks; w = q.w; S.mu = q.mu; place(y); double e = fun(y, g); vector<vector<double>> ss, yy; vector<double> rho; int stuck = 0; long i0 = its; double eOld = e;
+    while (now() - T0 < T * q.until) { its++;
+      dir = g; vector<double> al(ss.size()); for (int i = (int)ss.size() - 1; i >= 0; i--) { double s = 0; for (int k = 0; k < M; k++) s += ss[i][k] * dir[k]; al[i] = rho[i] * s; for (int k = 0; k < M; k++) dir[k] -= al[i] * yy[i][k]; }
+      double h0; if (ss.empty()) { double s = 0; for (double v : g) s += v * v; h0 = std::min(1e-2, 1e-2 / std::sqrt(s + 1e-300)); } else { double s = 0; for (double v : yy.back()) s += v * v; h0 = 1 / (rho.back() * s); } for (auto& v : dir) v *= h0;
+      for (size_t i = 0; i < ss.size(); i++) { double s = 0; for (int k = 0; k < M; k++) s += yy[i][k] * dir[k]; double b = rho[i] * s; for (int k = 0; k < M; k++) dir[k] += ss[i][k] * (al[i] - b); }
+      double gd = 0; for (int k = 0; k < M; k++) { dir[k] = -dir[k]; gd += dir[k] * g[k]; } if (gd >= 0) { ss.clear(); yy.clear(); rho.clear(); if (++stuck > 3) break; continue; }
+      vector<V3> x0(X(y), X(y) + V); double a = 1, e1 = 0; bool ok = false;
+      for (int tr = 0; tr < 12; tr++, a *= 0.4) { if (tr) place(y); for (int v = 0; v < V; v++) S.dx[v] = a * X(dir)[v]; S.filter(0.2); for (int k = 0; k < M; k++) y1[k] = y[k] + a * dir[k]; for (int v = 0; v < V; v++) X(y1)[v] = x0[v] + S.dx[v]; place(y1); e1 = fun(y1, g1); double dd = 0; for (int k = 0; k < M; k++) dd += g[k] * (y1[k] - y[k]); if (e1 <= e + 1e-4 * std::min(0., dd) + 1e-15) { ok = true; break; } }
+      if (!ok) { place(y); ss.clear(); yy.clear(); rho.clear(); if (++stuck > 3) break; continue; }
+      vector<double> s(M), z(M); double sz = 0, zz = 0; for (int k = 0; k < M; k++) { s[k] = y1[k] - y[k]; z[k] = g1[k] - g[k]; sz += s[k] * z[k]; zz += z[k] * z[k]; } if (sz > 1e-10 * zz * 1e-6 && sz > 0) { ss.push_back(s); yy.push_back(z); rho.push_back(1 / sz); if ((int)ss.size() > mem) { ss.erase(ss.begin()); yy.erase(yy.begin()); rho.erase(rho.begin()); } }
+      std::swap(y, y1); std::swap(g, g1); e = e1; stuck = 0; if ((its - i0) % 300 == 0) { if (eOld - e < 1e-5 * eOld) break; eOld = e; } }
+    S.edges(); printf("  springs %.0e, weight %.1f: %5ld steps, %4.1f s, misfit %.3g, strain %.1e, gap %.4f\n", ks, w, its - i0, now() - T0, misfit, S.maxStrain(), S.minGap); fflush(stdout); }
+  double far = 0; for (int v = 0; v < V; v++) far = std::max(far, norm(S.x[v] - in[v])); double err = S.polish(30); S.rebuild(skin); long cr = S.crossings(); printf("%s, %d layers: misfit %.3g, moved by up to %.2f, edge error %.1e, crossings %ld, gap %.4f\n", argv[1], n, misfit, far, err, cr, S.minGap);
+  f = fopen(argv[2], "wb"); int h[2] = {n, V}; fwrite(h, 4, 2, f); fwrite(S.x.data(), 24, V, f); fclose(f); return cr != 0;
+}

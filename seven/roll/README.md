@@ -37,6 +37,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `corners.py` | which corners could move outwards, and how sharply the sheet is folded round them |
 | `movable.py` | whether a whole sheet, or its first layers, can move outwards |
 | `steer.py` | how far a sheet is from being able to move outwards, and a prototype that steers it there (no contact yet) |
+| `outward.cpp` | the same with contact: bends a finished sheet until it can move outwards and never lets it cross itself |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
 | `deep.sh` | the long recipe for layer 8 |
 
@@ -240,6 +241,20 @@ Letting the corners move to lower it turned all four rolled pieces tried from bl
 The prototype knows nothing of contact, hence the crossings. Above five layers its minimiser stops short of zero even for `side_6`, so there a
 high score proves nothing.
 
+**With contact it works at 3 and 4 layers.** `outward.cpp` moves corners and motion together with the solver's barrier and step filter on. From
+the first layers of three rolled sheets, 12 s each; every one passes `check.py` (no crossing, edges 1 to 2e-15) and `movable.py`:
+
+| start | 3 layers: speeds from 1 to | 4 layers: speeds from 1 to |
+|---|---|---|
+| seed 9001 | 58 | 1.1 × 10⁵ |
+| seed 9002 | 109 | 4,120 |
+| seed 9003 | 505 | 5.6 × 10⁴ |
+
+The corner that moves furthest goes 1.1 units at three layers and 2.3 at four. **At five layers it has
+not worked yet:** six starts of 45 to 50 s (rolled, resisting folds, and a movable four-layer sheet with a fifth layer grown on) end at a misfit of 1.5 to
+7.6 instead of 0. Growing the fifth layer with `roll` lets the inside shift, and that alone blocks it again (`movable.py` finds no motion of its
+first four layers any more), so the inside must be held. The lab's `side_5` and `side_5b` show that five layers can be done.
+
 ## What that says about ten layers
 
 A disk of n layers lies in a ball of radius n, so its density is at least area/volume: 3.1 for n = 8, 5.7 for 9, **10.9 for
@@ -253,6 +268,5 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Put the score of `steer.py` into `roll` as a force, where the barrier keeps the sheet from crossing itself. First targets: 4 and 5 layers that
-   pass `check.py` and `movable.py` both. The lab's `side` sheets show it can be done for 5 and 6.
+1. Five layers with `outward.cpp`: are the runs stuck or slow? Then grow ring by ring on a sheet that already moves, with the inside held.
 2. Growing magical-thompson's folded sheet without opening it.
