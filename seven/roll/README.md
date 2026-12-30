@@ -36,6 +36,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `coils.py` | counts places where no second layer can follow closely |
 | `corners.py` | which corners could move outwards, and how sharply the sheet is folded round them |
 | `movable.py` | whether a whole sheet, or its first layers, can move outwards |
+| `steer.py` | how far a sheet is from being able to move outwards, and a prototype that steers it there (no contact yet) |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
 | `deep.sh` | the long recipe for layer 8 |
 
@@ -220,8 +221,22 @@ The bent sheets keep about 40% more room and are further from unit edges. The fo
 the two kinds of sheet are not in yet.
 
 Being unblocked at two steps is far from moving as a whole. `movable.py` finds no motion of the first three layers of any rolled sheet tried
-(three). The `side` sheets do have one, with speeds from 1 to 3,000 or more at five layers and from 1 to 3 × 10⁷ or more at six. A force
-towards such motions therefore needs a scale of its own at every corner; a first version with one scale for all scored `side_6` as badly blocked and was dropped.
+(three). The `side` sheets do have one, with speeds from 1 to 3,000 or more at five layers and from 1 to 3 × 10⁷ or more at six. A first
+force towards such motions, with one speed scale for the whole sheet, scored `side_6` as badly blocked and was dropped.
+
+**With a scale of its own at every corner the score works, and it can steer** (`steer.py`). It agrees with `movable.py` in all six cases tried
+at two layers (three that move: below 1e-6; three that do not: 1, 2 and 12). At four layers `side_5` scores 0.002 and rolled sheets about 30.
+Letting the corners move to lower it turned all four rolled pieces tried from blocked into movable, by the exact programme:
+
+| start | layers | after steering | speeds from 1 to | crossings |
+|---|---|---|---|---|
+| seed 9001 | 3 | moves outwards as a whole | 46 | **0**, passes `check.py` |
+| seed 9002 | 3 | moves outwards as a whole | 99 | **0**, passes `check.py` |
+| seed 9003 | 3 | moves outwards as a whole | 88 | 4 |
+| seed 9001 | 4 | moves outwards as a whole | 3,290 | 6 |
+
+The prototype knows nothing of contact, hence the crossings. Above five layers its minimiser stops short of zero even for `side_6`, so there a
+high score proves nothing.
 
 ## What that says about ten layers
 
@@ -238,5 +253,6 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 1. Layer 8 with the force swapped: bent sheets with `--bend 0`, random sheets with `--bend 2e-4`, same stages and time. Is it the sheet or
    the force that leaves the edges further off?
-2. A force towards outward motion with a scale at every corner; `side_5` and `side_6` must score zero before it is used.
+2. Put the score of `steer.py` into `roll` as a force, where the barrier keeps the sheet from crossing itself. First targets: 4 and 5 layers that
+   pass `check.py` and `movable.py` both. The lab's `side` sheets show it can be done for 5 and 6.
 3. Growing magical-thompson's folded sheet without opening it.
