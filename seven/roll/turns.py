@@ -1,6 +1,6 @@
 # Bend in turns: python3 -I turns.py STATE.bin OUTDIR ROLL OUTWARD [--rounds 30] [--workers 4] [--seconds 10] [--plain 1] [--more 1] [--seed 0]     (numpy)
-# STATE.bin comes from `outward ... --raw 1`, with .state and .load beside it. Each round every worker picks a corner by what it adds to the misfit,
-# cuts the last two layers around it, lets `roll --resume --face` plant them again by the motion the rest has, with everything a few steps away
+# STATE.bin comes from `outward ... --raw 1`, with .state and .load beside it. What counts is misfit + spring energy. Each round every worker picks a corner by what it adds to the misfit,
+# cuts the last two layers around it (three, half of the time, when it lies deep), lets `roll --resume --face` plant them again by the motion the rest has, with everything a few steps away
 # held still, and bends the whole on for some seconds, those that come near for longer (--more). Every
 # --plain rounds one worker only bends on, for comparison. The least misfit goes on to the next round.
 import os, struct, subprocess, sys
@@ -44,7 +44,9 @@ def main():
     def attempt(best, k, tag, seed, t):
         r = np.random.default_rng(seed); d = f'{out}/{tag}'; os.makedirs(d, exist_ok=True)
         if k == 0 and t % g('plain', 1) == 0: bend(best, d + '/b.bin', best + '.state'); return 'bent on', d + '/b.bin'
-        l = np.fromfile(best + '.load'); l[ring < 2] = 0; c = int(r.choice(V, p=l / l.sum())); deep = ring[c] < n - 1; wide = 2 if deep else int(r.integers(1, 3)); low = n if r.random() < .5 and not deep else n - 1; near = ball([c], wide); gone = {v for v in near if ring[v] >= low and ring[v] > ring[c] or ring[v] == n}
+        l = np.fromfile(best + '.load'); l[ring < 2] = 0; c = int(r.choice(V, p=l / l.sum())); deep = ring[c] < n - 1; wide = 2 if deep else int(r.integers(1, 3)); low = n if r.random() < .5 and not deep else n - 1
+        if ring[c] < n - 2 and r.random() < .5: low, wide = n - 2, 1
+        wide = max(wide, low - ring[c]); near = ball([c], wide); gone = {v for v in near if ring[v] >= low and ring[v] > ring[c] or ring[v] == n}
         for q in range(max(low, 3), n + 1):                                        # a fan goes as a whole, and with a corner all that stands on it
             b, ap, ex = lev[q]; m = len(b)
             for j in range(m):
@@ -69,7 +71,7 @@ def main():
             bend(d + '/b.bin', d + '/c.bin', d + '/b.bin.state'); what += '+'
             for e in ('', '.state', '.load'): os.replace(d + '/c.bin' + e, d + '/b.bin' + e)
         return what, d + '/b.bin'
-    best = src; now = misfit(src); print(f'start: misfit {now:.4g}', flush=True)
+    best = src; now = misfit(src); print(f'start: misfit + springs {now:.4g}', flush=True)
     for t in range(g('rounds', 30)):
         with ThreadPoolExecutor(workers) as ex: res = list(ex.map(lambda k: attempt(best, k, f'w{k}', 7919 * (t + 1) * workers + k + g('seed', 0) * 1000003, t), range(workers)))
         val = [(misfit(p), k) if p and os.path.exists(p + '.load') else (9e9, k) for k, (w, p) in enumerate(res)]; m, k = min(val)
@@ -78,5 +80,5 @@ def main():
             for e in ('', '.state', '.load'): open(f'{out}/best.bin{e}', 'wb').write(open(res[k][1] + e, 'rb').read())
             best, now = f'{out}/best.bin', m
         if now < 1e-9: break
-    print(f'end: misfit {now:.4g}, {best}', flush=True)
+    print(f'end: misfit + springs {now:.4g}, {best}', flush=True)
 main()
