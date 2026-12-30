@@ -2,7 +2,9 @@
 
 27 December 2026. A proposal and a sketch.
 
-**Newest (30 December): [lattice](pressure/lattice.md).** No surface of unit triangles on the face-centred cubic lattice has a corner that can move outwards to first order, peeling and spiralling included. Exact certificates.
+**Newest (30 December): [slow](slow/README.md).** Slow surfaces come in continuous families off the lattice, and on all that were tested every corner is still blocked within three steps. What would settle it is a law that counts every corner equally; a search for one is running.
+
+**Same day: [lattice](pressure/lattice.md).** No surface of unit triangles on the face-centred cubic lattice has a corner that can move outwards to first order, peeling and spiralling included. Exact certificates.
 
 **Same day: [pressure](pressure/README.md).** A finite part of any surface can only be pushed outwards if its boundary moves too. So no closed or repeating surface can be pushed outwards at all, and layers over a slow surface must peel away or spiral in.
 

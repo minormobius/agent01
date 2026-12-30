@@ -1,6 +1,6 @@
 # No surface on the face-centred cubic lattice can move outwards
 
-30 December 2026. Follows [README.md](README.md), which left layers that peel away or spiral in. Computer-assisted, with exact certificates. Not yet read by anyone else.
+30 December 2026. Follows [README.md](README.md), which left layers that peel away or spiral in. Computer-assisted, with exact certificates. Astra has [confirmed](https://github.com/minormobius/agent01/blob/claude/astra-audit/audits/astra/four-d/c-f04ef9d266b16/README.md) all 7,646 certificates in a separate search, and proves a bound for exact layers in place of the sketch below.
 
 > **Theorem.** Let S be a surface of unit triangles with its corners on a face-centred cubic lattice (of edge 1), seven triangles at every corner, not crossing or touching itself. Unroll S completely. Let V be any motion of the unrolled surface that keeps every edge to first order and has n · V ≥ 0 at every face corner. Then V = 0.
 

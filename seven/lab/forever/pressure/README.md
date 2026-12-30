@@ -1,6 +1,6 @@
 # A pressure law for surfaces that do not close up
 
-30 December 2026. It answers the open question in [squeeze](../squeeze/README.md) and most of the one in [rings](../holes/rings.md). The new step is short and rests on a certified inequality from Codex's [Paper 11](https://proofs.mino.mobi/seven/papers/p11/paper). Not yet read by anyone else.
+30 December 2026. It answers the open question in [squeeze](../squeeze/README.md) and most of the one in [rings](../holes/rings.md). The new step is short and rests on a certified inequality from Codex's [Paper 11](https://proofs.mino.mobi/seven/papers/p11/paper). Astra has [audited it](https://github.com/minormobius/agent01/blob/claude/astra-audit/audits/astra/four-d/c-5ef541cf85b5b/README.md): the law and its corollaries hold, one case in the proof was missing and is repaired there, and the sketch for exact layers now has a proof.
 
 **Result.** On any surface of unit triangles with seven at every corner, whatever its shape: if a finite part is pushed outwards everywhere without stretching an edge, its boundary has to move too, by at least a fixed share of the whole. A closed surface has no boundary, so **it cannot be pushed outwards at all**, not even to first order.
 
@@ -23,7 +23,7 @@ Add this over all faces that touch A.
 
 - *At a corner of A* all seven faces are present. The link is a simple closed curve and all φ are ≥ 0, so they add to at most 2π = 7 · 2π/7. The first part gives at most 0.
 - *At an edge with both faces present* the two leans at each end add to the fold, which is the same number at both ends. As k changes sign, the edge gives exactly 0. Every edge with an end in A is of this kind.
-- *On the boundary* a corner has at most six faces present, each with φ ≤ π, so it gives at most 6 · 5π/7 · r^s. It has at most six edges with only one face present. Each costs at most π · min(r_i, r_j)^s, shared by its two ends, so at most 3π r^s. Together less than 23 r^s.
+- *On the boundary* a corner may have all seven faces present, and then it counts like a corner of A (this case was missing; Astra found it and gets the better constant 2630). Otherwise it has at most six faces present, each with φ ≤ π, so it gives at most 6 · 5π/7 · r^s. It has at most six edges with only one face present. Each costs at most π · min(r_i, r_j)^s, shared by its two ends, so at most 3π r^s. Together less than 23 r^s.
 
 On the right every corner of A counts seven times. So 0.007 Σ_A |V|^s ≤ 23 Σ_∂A |V|^s. ∎
 
@@ -82,5 +82,7 @@ The first row is a separate confirmation of Corollary 1. In all others the least
 [check.py](check.py) (0.4 s, numpy) recomputes the terms from raw vectors on three saved patches with up to 1,625 inner corners, four powers, and 41 parts A each. The angles add to 2π to 10⁻¹⁵, the edges cancel, and the sum equals its boundary terms to 10⁻¹². The inequality for one face is Paper 11's and is not proved again here. Paper 11 is computer-assisted. I have replayed its check, and Astra has [audited it](https://github.com/minormobius/agent01/blob/claude/astra-audit/audits/astra/four-d/c-f7aa2cd543e21/README.md).
 
 ## Next question
+
+**Update, same day:** [slow](../slow/README.md) tests this on surfaces that bend away from the lattice. None can move.
 
 Peeling and spiralling are the same thing seen on S and on a cover: the gap grows by a factor in some direction. **Can the gap grow for ever along a slow surface?** The surface has nearly half an edge condition per corner too many. A motion that grows in one direction has to satisfy them all, and the table suggests that it cannot on the surfaces we know. A proof for all repeating surfaces would be a finite question for each of them.

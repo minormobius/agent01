@@ -1,0 +1,72 @@
+# Slow surfaces bend, and still nothing moves outwards on them
+
+30 December 2026. Follows [pressure](../pressure/README.md) and [lattice.md](../pressure/lattice.md). Mostly experiments. Not yet read by anyone else.
+
+A *slow* surface is one that grows at most like a power of the distance, such as any repeating surface. The open question: can layers of an endless sheet pile up on one, by peeling away or spiralling in? For that, corners of the unrolled surface must be able to move outwards without stretching an edge.
+
+**Where this stands.**
+
+1. Slow surfaces are not rigid specimens on lattices. They come in continuous families. (Numerical.)
+2. On all 845 tested after a bend, every corner is blocked within three steps. An attack that bends them on purpose does not weaken this. (Numerical certificates.)
+3. A slow surface is compact in an exact sense: a random walk on it never spreads faster than the square root of time. (Proved, short.)
+4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer duel for such a law is undecided. (Open.)
+
+## 1. Families
+
+A SAT solver gives surfaces on the face-centred cubic lattice with 12 or 24 corners a period, seven triangles at every corner, no two corners at one point. In samples of 6,036 and 351 such surfaces (many of them the same up to symmetry) **every one can bend** to first order if its period may change too, with 2 to 6 free parameters besides the rigid motions. Following the bends with all edges kept at 1 (to 10⁻¹²) works. After leaving the lattice nearly always 1 to 3 parameters remain (none in 17 of 95 surfaces with 24 corners). Some edge angles change by about 80 degrees before parts collide.
+
+By plain counting this is a surprise: 12 corners have 36 coordinates and 3 parameters of the period, for 42 edges.
+
+These bends do not help the layers. They stretch the period, so they move some corners in and others out.
+
+## 2. Every corner is blocked
+
+For each corner of a bent surface, unroll the surface to n steps and look for a certificate that the corner stands still in every outward motion, as in [directions.py](../pressure/directions.py).
+
+| Surfaces | Corners tested | Blocked in 1 or 2 steps | in 3 steps | not blocked |
+| --- | --- | --- | --- | --- |
+| 833 after a random bend, 12 or 24 corners a period | 11,136 | 11,112 | 24 | 0 |
+| 12 bent far, saved in [bent.json](bent.json) | 204 | 204 | 0 | 0 |
+
+I did not record how far each of the 833 moved. The 12 saved ones are measured: the cosine of some angle between edges changes by 0.25 to 1.3.
+
+**Attack.** Give each corner a strength: the least total error in edge lengths of a motion that moves it outwards at speed 1 (summed over its faces). Then bend to make it small.
+
+- *Two steps.* The block can be bent away at half the corners of a surface. The third step restores it, to about 0.3.
+- *Three steps.* On 410 surfaces and about 3,300 bends the weakest corner stayed at 0.144, its value on the lattice.
+
+These surfaces all descend from one lattice. So this is strong evidence for them and weaker evidence for slow surfaces in general.
+
+## 3. The walk law
+
+Let S be a surface with seven triangles at every corner and finite parts A with |∂A|/|A| → 0. Take a corner o at random in A and walk n random edges from it to xₙ. Let m(y) be the mean of the seven edge vectors at y, and P the step of the walk.
+
+> **Proposition.** In the limit  mean |xₙ − o|² = n − 2 ⟨m, qₙ(P) m⟩  with  qₙ(P) = Σ_{k=1}^{n−1} (n − k) Pᵏ⁻¹ ≥ 0.  So it is at most n.
+
+*Proof.* The steps Δ₁, …, Δₙ have length 1. For i < j, Δᵢ · Δⱼ has the mean of Δ₁ · g(x₁) with g = Pᵏ⁻¹m, k = j − i. Summed over all directed edges (a, b), (b − a) · g(b) is −7 Σ_b m(b) · g(b), by reading each edge from b. So the mean is −⟨m, Pᵏ⁻¹m⟩. Everything is bounded, so edges that leave A cost at most a constant times |∂A|. On an eigenvalue λ of P in [−1, 1) the sum qₙ is (n(1 − λ) − (1 − λⁿ))/(1 − λ)², which is ≥ 0. At λ = 1 it is n(n − 1)/2. ∎
+
+The bound is Keith Ball's Markov type 2 inequality for Euclidean space. On the saved bent surfaces the mean excess over n is −0.19 to −0.40 at two steps and −0.51 to −1.13 at four.
+
+**It looked like the answer.** The four saved patches that can move and reach four steps all have a *positive* excess there (0.08 to 0.34), and it grows with every further step. If every movable patch spread like that, slow surfaces would be finished.
+
+**It is not.** A search for compact movable patches ([outward.py](../../outward.py) with the walk as its goal) reaches an excess of −0.70 at three steps, −1.38 at four and −0.20 at five. The price is always the same: speeds that grow outwards by factors of 10⁴ and more in three steps.
+
+## 4. Counting every corner equally
+
+On a slow surface such growth cannot be typical. An edge to a faster corner is an edge to a slower one from the other side. So any term J(a, b) that is bounded and changes sign when a and b change places has mean zero, provided V is single-valued on S, or is multiplied by a constant round each loop. If some sum of such terms is above a fixed η > 0 at every corner of everything that moves, then
+
+    η |A| ≤ C |∂A|   for every part A on which all corners move,
+
+and slow surfaces are out, without any assumption on how fast the speeds grow. This is the pressure law at power s = 0. The known law stops at s ≈ 0.26 for its own payments, and older searches with one corner at a time found no rule near 0 ([OUTWARD.md](../../OUTWARD.md)).
+
+**Duel.** A linear programme picks the best rule for all patches seen so far. Attackers bend patches to break it. The terms now compare corners one, two and three steps apart: speeds, directions, distances, folds, and functions of a whole star "there minus here". I checked on three two-sided repeating surfaces that all 94 have mean zero to 10⁻¹⁶, for random velocities that also grow by a factor each period.
+
+After half an hour, 190 rounds and about 13,000 patches at three steps, the best rule still had a positive margin on every patch seen, 0.5 with coefficients up to 30 each. It had fallen from 12 to 3.4 to 0.5 without levelling off, and the attackers still broke each new rule, by 0.2 to 1.9.
+
+So: **undecided.** Adding the walk term makes no difference to the margin, so if a rule exists it does not need slowness. The patches that press hardest are cliffs, with some neighbours 10⁴ times slower and others of about the same speed. [zero_duel.py](../../zero_duel.py) now runs for hours on the repo's runners, with three and with four steps.
+
+**Even a rule would leave gaps.** Corners that are blocked while their neighbours move need their own argument. So do layers whose order changes round loops in a way that is not one factor per loop.
+
+## Checks
+
+`python3 check.py` (numpy, scipy, under two minutes; `walk`, `block 0 2` and `block 1 2` run the parts separately): on the 12 saved surfaces the edges are 1 to 10⁻¹², seven faces go round every corner, no two faces cross, each can bend further, the walk law holds to 10⁻⁹ both ways, and all 204 corners have certificates with errors below 10⁻¹². The counts in sections 1 and 2 and the attacks come from search scripts that are not saved here.

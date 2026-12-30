@@ -1,114 +1,30 @@
 {
- "run": "rows-4",
- "why": "Round 1 of the rows V, W and E of the lone pleat (exponents up to 1/4) with the third payments. Round 1 of the second ones left nothing stuck at its depth limit, but its deepest pieces led to corners where they fail: a flat ray that moves very fast beside an upright one. The third payments were fitted against scans with the box prover itself, which closes a million fresh small boxes with them.",
+ "run": "zero-1",
+ "why": "Is there a law for outward motions that counts every corner equally (power 0)? In a half-hour duel in the sandbox at three steps one kept its margin above zero but the margin was still falling. Long duels at three and at four steps: a true law should level off, and with more room at four. See seven/lab/forever/slow/README.md.",
  "minutes": 335,
  "groups": [
   {
-   "name": "rows-00",
+   "name": "zero-3-1",
    "cmds": [
-    "python seven/lab/corner_row.py V 0.001 1 0 2 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 10 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 0 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 12 24 315 rows4"
+    "python seven/lab/zero_duel.py run 3 1 315"
    ]
   },
   {
-   "name": "rows-01",
+   "name": "zero-3-2",
    "cmds": [
-    "python seven/lab/corner_row.py V 0.001 1 1 2 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 11 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 1 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 13 24 315 rows4"
+    "python seven/lab/zero_duel.py run 3 2 315"
    ]
   },
   {
-   "name": "rows-02",
+   "name": "zero-4-1",
    "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 0 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 12 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 2 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 14 24 315 rows4"
+    "python seven/lab/zero_duel.py run 4 1 315"
    ]
   },
   {
-   "name": "rows-03",
+   "name": "zero-4-2",
    "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 1 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 13 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 3 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 15 24 315 rows4"
-   ]
-  },
-  {
-   "name": "rows-04",
-   "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 2 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 14 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 4 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 16 24 315 rows4"
-   ]
-  },
-  {
-   "name": "rows-05",
-   "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 3 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 15 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 5 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 17 24 315 rows4"
-   ]
-  },
-  {
-   "name": "rows-06",
-   "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 4 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 16 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 6 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 18 24 315 rows4"
-   ]
-  },
-  {
-   "name": "rows-07",
-   "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 5 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 17 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 7 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 19 24 315 rows4"
-   ]
-  },
-  {
-   "name": "rows-08",
-   "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 6 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 18 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 8 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 20 24 315 rows4"
-   ]
-  },
-  {
-   "name": "rows-09",
-   "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 7 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 19 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 9 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 21 24 315 rows4"
-   ]
-  },
-  {
-   "name": "rows-10",
-   "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 8 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 20 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 10 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 22 24 315 rows4"
-   ]
-  },
-  {
-   "name": "rows-11",
-   "cmds": [
-    "python seven/lab/corner_row.py W 0.001 1 9 22 315 rows4",
-    "python seven/lab/corner_row.py W 0.001 1 21 22 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 11 24 315 rows4",
-    "python seven/lab/corner_row.py E 0.001 1 23 24 315 rows4"
+    "python seven/lab/zero_duel.py run 4 2 315"
    ]
   }
  ]
