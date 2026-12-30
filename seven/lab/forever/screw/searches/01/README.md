@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[147 of 233 with all 89 intact, two blocked edges](long_straight11.md)** · [Exact replay](long_straight11.py)
+
 **[All 89 stars close in two placements on the infinite strip](long_straight89.md)** · [Exact replay](long_straight89.py)
 
 **[Nine different 88s and the last four requests before full closure](long_straight_requests.md)** · [Exact replay](long_straight_requests.py)

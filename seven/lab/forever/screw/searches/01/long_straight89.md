@@ -17,7 +17,7 @@ Start at 123 and 124, two of the 43 complete fifth-level stars per period of the
 | 9 | 34 | 91 | 125 |
 | 10 | 89 | 235 | 324 |
 
-This gives 682 vertex representatives and 920 face representatives including the 402 faces of the base. All 90 boundary-edge triangles of the last step are present. The 235 outer vertices give 233 centers to try next.
+This gives 682 vertex representatives and 920 face representatives including the 402 faces of the base. All 90 boundary-edge triangles of the last step are present. The 235 outer vertices give 233 centers for the [next band](long_straight11.md).
 
 ## Certificate
 
