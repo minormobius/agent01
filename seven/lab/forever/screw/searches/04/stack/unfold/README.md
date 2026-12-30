@@ -88,11 +88,31 @@ The order of the layers decides it. [fewest.py](fewest.py) asks for the order th
 | --- | ---: | ---: | --- |
 | 34 triangles | 2 | 1 (fewest) | yes, 47 of 47 tries (about 1 in 3 with other orders) |
 | 69 triangles | 4 (uses 3) | 3 (fewest) | yes: `sheets/patch_69.json`, certified, closest parts 1.9e-4 |
-| 124 triangles | 4 used | 16 in the best motion so far, fewest not known | not yet |
+| 124 triangles | up to 6 | at least 9; 16 in the best motion so far | not on the three orders tried |
 
 At 69 triangles the second-order trouble sits at one small spot and the rest opens the ordinary way. A small count is no guarantee: a second order for 69 triangles, also with 3 shut pairs, did not open in one 30-second try. The order that did is in `patches/ring_69_order.json`.
 
-At 124 triangles, [soft.py](soft.py) finds a motion that breaks no rule, but 16 corner pairs stay shut: two copies of one 16-triangle piece of the surface, lying on each other and moving as one. Those two copies on their own separate freely, so it is the triangles around them that hold them together.
+### What stops 124 triangles
+
+[soft.py](soft.py) finds motions that break no rule, but a whole piece stays shut: two copies of one 16-triangle piece of the surface, lying on each other and moving as one (16 corner pairs). Searches with different limits and seeds ended at this same piece; one other order has 21 stuck pairs.
+
+| Order | Stuck pairs | Slide to first order | Freed at second order |
+| --- | ---: | ---: | ---: |
+| 69 triangles (opens) | 1 | its neighbours do, 14 rules | 1 of 1 |
+| 124, order a | 16 | none | 1 of 16 |
+| 124, order b | 16 | none | 1 of 16 |
+| 124, order c | 21 | none | 0 of 21 |
+
+- The two copies alone separate freely, so what is attached to them holds them.
+- [block.py](block.py): the shared piece does have flexes that keep every rule on its corners level or better. So the two copies are not proved locked, and the piece alone is not the obstruction.
+- [slide.py](slide.py) and [level.py](level.py): with everything attached, no slide turned up to first order, and second order frees at most one pair, over hundreds of sampled motions each. This is evidence, not a proof.
+- Direct builds from these orders (near.py, sizes .01 to .1) all stalled just below zero, the best at -2e-7.
+
+So these three orders look locked. Whether another order avoids the stuck piece is open: at most 8 stuck pairs is impossible with up to 6 nested pairs, 9 to 15 is undecided. The closest order with 15 misses the rules by 0.57 in total.
+
+A second-order YES is weak too: the same kind of test, run on the second 69-triangle order, said it opens, but 3 short builds did not get there.
+
+`bash ring124.sh` repeats the table in about a minute.
 
 `bash ring69.sh` repeats the first two rows and the sheet in about a minute.
 
@@ -111,5 +131,5 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. The order for 124 triangles with the fewest shut corner pairs, then its sheet. If the number stays small ring after ring, the 6-layer disk should follow; if it grows quickly, say so.
+1. An order for 124 triangles without the stuck 16-triangle piece (at most 15 stuck pairs), then its sheet. If there is none, find the triangles that hold the two copies together: that would be the smallest place where openings fight each other.
 2. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.

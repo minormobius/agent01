@@ -1,6 +1,6 @@
-"""Order fixed (FIX=file): a first-order motion that breaks no rule and opens as many gaps as it can.   soft.py BASE CENTRE RADIUS SECONDS OUT SEED    env FIX, PATCH, FREE, LEVEL=1
+"""Order fixed: a first-order motion that breaks no rule and leaves as few corner pairs shut as it can find.   BASE CENTRE RADIUS SECONDS OUT SEED    env FIX=order file, PATCH, FREE, KMAX=2, LEVEL=1, S1=seconds for the first motion
 
-Alternates a linear programme with the choice of separating directions, from many starts, so its count of shut corner pairs is an upper limit only. OUT is a start for near.py (MOTION, ORDER)."""
+Alternates a linear programme with the choice of separating directions, from many starts, so its count is an upper limit only. OUT is a start for near.py (MOTION, ORDER)."""
 exec(open('foldlib.py').read())
 import highspy
 from pysat.solvers import Solver
@@ -182,12 +182,12 @@ while time.time()-T0<secs:
         g=A@u;sel=np.array(sorted({int(o[np.argmax(g[o]+1e-9*rnd.random(len(o)))]) for o in OP}));q=len(sel);r1=R_[sel]>0;B=A[sel]
         r=linprog(np.r_[np.zeros(n3),-1.*r1],A_ub=hst([-B,identity(q)]).tocsr(),b_ub=np.zeros(q),A_eq=hst([J,csr_matrix((ne,q))]).tocsr(),b_eq=np.zeros(ne),bounds=[(-40,40)]*n3+[(0,1.*z) for z in r1],method='highs')
         if r.x is None: break
-        u=r.x[:n3];gg=B@u;pairs_={(int(I[k]),int(Jj[k])) for k,z,y in zip(sel,r1,gg) if z and y<1e-6};op_=-r.fun
+        u=r.x[:n3];gg=B@u;pairs_={tuple(sorted((int(I[k]),int(Jj[k])))) for k,z,y in zip(sel,r1,gg) if z and y<1e-6};op_=-r.fun
         if op_<last+1e-6: break
         last=op_
     if r.x is None: continue
     sh_=int((r1&(gg<1e-6)).sum())
-    if best is None or op_>best[0]+1e-6 and True:
-        best=(op_,u.reshape(m,3).copy(),sh_);print(f'   {time.time()-T0:.0f}s try {tr}: gap rules {int(r1.sum())} shut {sh_}, corner pairs shut {len(pairs_)}, total opening {op_:.1f}, {sorted((int(used[a]),int(used[b])) for a,b in pairs_)[:14]}',flush=True)
+    if best is None or (len(pairs_),-op_)<(best[3],-best[0]-1e-6):
+        best=(op_,u.reshape(m,3).copy(),sh_,len({tuple(sorted((int(I[k]),int(Jj[k])))) for k,z,y in zip(sel,r1,gg) if z and y<1e-6}));print(f'   {time.time()-T0:.0f}s try {tr}: gap rules {int(r1.sum())} shut {sh_}, corner pairs shut {len(pairs_)}, total opening {op_:.1f}, {sorted((int(used[a]),int(used[b])) for a,b in pairs_)[:14]}',flush=True)
         json.dump({'P':(w+.02*best[1]/abs(best[1]).max()).tolist(),'ids':[int(v) for v in used],'order':Dm['order'],'shut':sh_},open('soft_'+out,'w'))
 print('tries',tr,'fewest shut',best and best[2])

@@ -166,7 +166,7 @@ def pinned():
             N.append(max(op,key=lambda t:(min((t@(u[i_]-u[j_]) for i_,j_ in vv),default=0),t@mid(cs))))
         N=np.array(N);row=[]
         for eps in EPS:
-            x=newton(P0+eps*u)
+            x=newton(P0+eps*u+(eps*eps*np.array(D_['w'])/abs(np.array(D_['u'])).max()**2 if os.environ.get('SEC') else 0))
             if not np.isfinite(x).all(): break
             t,x,N1,c1=climb(x,N.copy(),3*eps,int(os.environ.get('ITS','14')),1e-3*eps*eps if len(row) and row[-1]<=0 else None,pin=(u,eps*(u*u).sum()));row.append(t)
             if t<=1e-9: break
