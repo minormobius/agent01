@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[No complete rim for a regular approach to the square antiprism](antiprism_limit.md)** · [Ratio and tip checks](antiprism_limit.cpp)
+
+With one leading vector in the rotating frame and a positive limiting ratio, no choice of added tips can complete even one side of the strip. This includes arbitrary refits of the example below with the indicated asymptotic form. Vanishing ratios and more general motions remain open.
+
 **[An infinite exact strip on the square antiprism](antiprism.md)** · [Rational checker](antiprism.py)
 
 The infinite embedded strip repeats 7,7,6,6 faces at its old vertices and approaches the antiprism with leading scale 10⁻⁸ per turn. A shared unit edge forbids both ways of closing the last gaps, even after deleting each sixth face and refitting all velocities. The infinite strip has fixed width.
