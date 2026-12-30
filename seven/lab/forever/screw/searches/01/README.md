@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A four-edge band cannot accumulate by nearly parallel displacement](hinge.md)** · [Unrolled strip and 07's lift](strip_return.md) · [Collision controls](hinge_control.cpp)
+
+Both limiting patterns below force a crossing, and extra shut folds cannot repair them. On the actual simply connected strip, this rules out completing the specified eight positions per turn of 07’s lifted four-edge chain, even if all added tips vary freely. A change to the leading directions remains open.
+
 **[At least two folds must shut](twofold.md)** · [Tetrahedron check](tetra.cpp) · [Internal alignment](align.md) · [The unique parallel rim limit](rim.md)
 
 Near-parallel accumulation of the band with its eight stars requires two shut edges. With exactly two, either they are the two rim edges at C or they are opposite internal edges forcing two regular tetrahedra to share an edge. For parallel displacements both cases now have explicit limiting geometries.

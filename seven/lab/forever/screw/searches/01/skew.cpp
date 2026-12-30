@@ -19,7 +19,7 @@ bool circle(Pt& p,int i){
     }
     return true;
 }
-bool drift=false,localViews=false;
+bool drift=false,localViews=false,hinge=false;
 // Independent local views require only one face test at a time.
 // Intersect its enlarged slope intervals before propagating back.
 bool allowed(V t,I& u,I& v,I pad){
@@ -92,6 +92,14 @@ int screen(I A,I S,I& K,int depth){
         I jy=dot(cross(F,z),Y);
         if(!fits(jy/(ax*(-h)),-385,385))return -9;
     }
+    // Extra strict tests on the other diagonals and the planes at CD.
+    // H here denotes the vertex called S in hinge.md.
+    if(hinge){
+        V T=o[0]-C,H=o[3]-C;
+        if(!pos(len(T-F)-1)||!pos(len(H-F)-1))return -18;
+        if(!pos(d(240)-dot(H,D))||!pos(d(240)-dot(T,B)))return -19;
+        if(!pos(dot(cross(D,T),P))||!pos(-dot(cross(D,T),H)))return -20;
+    }
     // Change all view constraints to the frame of the inner rim.
     for(int j=0;j<num;j++){
         V& t=n[j];
@@ -129,6 +137,11 @@ int screen(I A,I S,I& K,int depth){
         V st=cross(o[3]-C,o[0]-C);
         int h=(!drift||pos(dot(st,Z0)-u*dot(st,X)-(v+pad)*dot(st,Y)))?bound(v+pad,P,ay):-17;
         if(h>0)h=bound(-v+pad,R,-by);
+        // Both old rays S,T point into the negative hemisphere at C.
+        if(hinge&&h>0)for(int i:{0,3}){
+            V z=o[i]-C;
+            if(!pos(u*dot(z,X)+(v+pad)*dot(z,Y)-dot(z,Z0)))h=-21;
+        }
         u=save;
         if(h>0||d0<=0||max(u.size(),v.size())<=Q/300)return h;
         I& z=u.size()>=v.size()?u:v;
@@ -157,7 +170,8 @@ void cut(I a,I s,I k,int dep){
 int main(int argc,char**argv){
     // The five runs cover the entire chart. No arguments runs all five.
     const int ends[]={500,512,524,536,548,590};
-    if(argc>1&&!strcmp(argv[1],"local")){drift=localViews=true;--argc;++argv;}
+    if(argc>1&&!strcmp(argv[1],"hinge")){hinge=drift=localViews=true;--argc;++argv;}
+    else if(argc>1&&!strcmp(argv[1],"local")){drift=localViews=true;--argc;++argv;}
     else if(argc>1&&!strcmp(argv[1],"drift")){drift=true;--argc;++argv;}
     assert(argc<=2);
     int first=0,last=4;
