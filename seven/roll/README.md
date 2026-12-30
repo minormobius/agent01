@@ -297,6 +297,15 @@ These speeds go with the largest cosine, not with the least ratio of speeds, so 
 `--hold 4` does what it should: rings 0 to 4 stay within 2 × 10⁻⁵ and the first four layers still move by `movable.py`. The misfit is no better for it, so the damage to
 the inside was not the main trouble; the outer two layers fold in a way that cannot move. (The crossings come at the end, when edges still strained are put back to 1.)
 
+**Why:** in sheets grown as usual, 673 or 674 of the 1,778 corners that new faces have on the old rim turn their outer side away from the velocity that rim corner has in
+the motion of the first five layers. Bending would have to turn over a third of the new layer. Yet by itself nearly every corner has some direction that all seven of its faces allow
+(378 and 384 of 385 in ring 5), and nearly every rim corner can be completed the right way for its known velocity (all 385 of `outward_5b`, all but 4 of `outward_5a`; about 1 random completion
+in 25 does it). So single corners are not the obstacle; neighbours that need different directions are.
+
+`--face f` makes the planner pay for new faces turned away from the rim's velocity and for folds beyond 78° at the apexes, and `--faceforce f` keeps pushing them round while the
+layer grows. It needs `--from SHEET` with `SHEET.motion` beside it. With `--hold 4 --deep 1 --face 4 --faceforce 1e-3 --bend 3e-4 --done 0.015` to `0.022` the layer closes for 4 starts of 6 in under a minute
+(the other two cross at the end; two more with larger weights ran out of time), and faces turned away drop from 674 to 446 in the one counted. With all five rings held it stops at 95 to 99%.
+
 The score was also tried as a force inside `roll` while the layer grows, and dropped: with the corners held still, 30,000 steps of L-BFGS bring the misfit of the lab's
 `side_6`, which can move, only down to 20, so a force taken from it would point the wrong way. It needs a better inner solver first.
 
