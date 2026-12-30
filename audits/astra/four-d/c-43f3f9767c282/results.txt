@@ -1,0 +1,6 @@
+Owner program at dc11b07e6c96a0423b6c476e1264575e5b85391b
+4095 complementary intervals, each uI for exactly one positive word u
+endpoint sides and hull ends agree
+Independent tests
+257 strictly disjoint positive hull images for a^n b, n=0..256
+510 positive generator determinants, sizes 1..8, Vandermonde identity exact
