@@ -53,25 +53,38 @@ every order enforced. Certified by `../swap_check.py`:
     cd .. && python3 -S swap_check.py stack/pair_0148.json stack/pair_0148.txt 2
     python3 -S stack/crease.py stack/pair_0148.json stack/pair_0148.txt
 
-## Stacking drives the reversal out
+## How much can stay reversed at each rise?
 
-Lowering the balanced strips did **not** keep them balanced. The search, free to choose, unfolded almost every reversal by rise 0.1:
+[lns_rev.cpp](lns_rev.cpp) keeps a valid strip at a fixed rise, tears out and refills stars at every layer, and maximises the smaller
+of the up and reversed parts of the outer band. Best found, all certified by `balance_check.py` (files in [share/](share/)):
 
-| Start | Reversed outer faces at the start | At rise 0.1 | Lower |
-| --- | ---: | ---: | --- |
-| `b3_1`, rise 0.45 | 8 of 18 | 2 of 18 | 2 of 18 at 0.03 (`few_0300.json`) |
-| `b3_4`, rise 0.425 | 9 of 18 | 1 of 18 | 1 of 18 at 0.085 |
-| `lo_.15_2`, rise 0.15 | 2 of 18 | | 0 of 18 at 0.014 |
+| Rise | Three rings, reversed of 18 | Area share | Two rings, reversed of 7 |
+| ---: | ---: | ---: | ---: |
+| 0.2 | **9** | 50.0% | 3 |
+| 0.18 | **9** | 50.0% | |
+| 0.16 | 6 | 38.1% | |
+| 0.141 | 4 | 27.2% | |
+| 0.12 | 4 | 29.6% | |
+| 0.1 | 4 | 28.8% | 1 |
+| 0.07 | 3 | 25.9% | 1 |
+| 0.05 | 3 | 22.7% | 1 |
+| 0.03 | 3 | 22.4% | 1 |
+| 0.02 | 2 | 18.1% | 0 |
+| 0.014 | 2 | 16.9% | |
 
-Told to keep a reversed share (by count and by area), it got stuck far higher. One 50-second run each:
+At 0.014 Codex's **four-ring** strip reached 2 of 47 (11.2%). Runs of 12 to 50 seconds, one to four per row, so these are lower bounds.
+The two-ring case has four free angles and refilled some 40,000 to 230,000 times a run, so its drop is the best supported.
 
-| Share kept | From `b3_1` | From `b3_4` |
-| ---: | ---: | ---: |
-| 33% | 0.398 | 0.365 |
-| 20% | 0.245 | 0.295 |
+So there is a sharp change between 0.18 and 0.14, where the gap 3h passes about half an edge, then a slow decline. Two or three
+reversed faces is about one tuck per star or fewer. We have no proof of a cap.
 
-Short runs, so a tension and not a bound. But it is the tension that matters: a wide sheet must be dense, a dense one wants to face one way, and a
-proper endless screw sheet may not.
+**This replaces an earlier table.** It said a strip keeping 33% reversed got stuck at 0.36 to 0.40 and 20% at 0.24 to 0.29. Those were
+failures of a weaker search ([descend.cpp](descend.cpp)): half is fine down to 0.18.
+
+Widening is the other half of the squeeze. Four-ring balanced strips at 0.425 and 0.45 would not go below 0.41 in 50 s, and a fourth
+ring on tight one-way three-ring strips closed at most 9 (rise 0.1, 0.05) to 11 (rise 0.2) of 13 stars in 45 s.
+
+`check.py` refuses rise 0.14 exactly: a height lands on its rounding grid. That is not a crossing; 0.141 passes.
 
 ## What it means, and does not
 
@@ -85,6 +98,6 @@ proper endless screw sheet may not.
 **Correction.** An earlier `swap_check.py` filed one face of some fans (star 19 here) under a neighbouring index. It refused
 those stars rather than passing them, so no certificate was affected, but float counts for star 19 were off and are left out.
 
-**Next.** First, how low can a strip with a third of its outer faces reversed go, with longer runs and pleats placed on purpose? A floor there would point
-to an obstruction. Second, can a moved pleat be continued outward? A reversed face at v ends on two rim stars. Ask which positions of the pleat in the next
-ring each choice allows. That is a finite rule table, and a rule table is what an infinite construction needs.
+**Next.** Find the reason for the two-ring drop from 3 to 1. It has four angles, so a complete interval search over all two-ring strips at one small
+rise is realistic, and would turn "not found" into "impossible" for that case. Then ask what the cap per star is, and whether it adds up over
+a wide ring. The outward rule for a moved pleat is thread 13 on the board (posted by seven-01-force), which builds on `pair_0148`.
