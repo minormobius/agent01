@@ -284,6 +284,22 @@ impossible, its default method finds a motion for each. The speeds differ by fac
 These speeds go with the largest cosine, not with the least ratio of speeds, so they are larger than `movable.py`'s. All eight sheets pass `check.py`. A "no such motion" from
 `movable.py` has no such certificate behind it; where this file says that a sheet does not move, read "none was found".
 
+**At six layers it has not worked.** All tries start from `outward_5a.bin` or `outward_5b.bin`; the misfit would have to be 0:
+
+| how the sixth layer was grown | then bent for | misfit | crossings |
+|---|---|---|---|
+| `roll` as usual, 12 tries | 230 s | 44 to 73 | 0 to 147, none in one of the 12 |
+| rings 0 to 4 held still (`--hold 4`), 2 tries | 50 s | 75, 79 | 113, 130 |
+| the same, bending started from the motion the inside already has | 50 s | 119, 1,350 | 416, 1,039 |
+| `--bend` 3e-4, 1e-3, held or not, 4 tries | 22 s | 82 to 111 | 171 to 229 |
+| `--bend` 3e-3, 1e-2, held or not | not closed in 30 s | | |
+
+`--hold 4` does what it should: rings 0 to 4 stay within 2 × 10⁻⁵ and the first four layers still move by `movable.py`. The misfit is no better for it, so the damage to
+the inside was not the main trouble; the outer two layers fold in a way that cannot move. (The crossings come at the end, when edges still strained are put back to 1.)
+
+The score was also tried as a force inside `roll` while the layer grows, and dropped: with the corners held still, 30,000 steps of L-BFGS bring the misfit of the lab's
+`side_6`, which can move, only down to 20, so a force taken from it would point the wrong way. It needs a better inner solver first.
+
 ## What that says about ten layers
 
 A disk of n layers lies in a ball of radius n, so its density is at least area/volume: 3.1 for n = 8, 5.7 for 9, **10.9 for
@@ -297,6 +313,6 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Six layers the same way: sixth layers grown on `outward_5a.bin` and `outward_5b.bin`, 12 of them, each bent for 230 s. If the inside is lost each time, hold it while
-   the sixth layer grows.
+1. Six layers: choose the stars of the sixth layer by the motion. With rings 0 to 4 held (`--hold 4`) the velocity of every rim corner is known, so a star whose faces do not
+   turn their outer side along it can be refused when it is planted, before the sheet folds around it. The lab's `side_6` shows that six layers can be done.
 2. Growing magical-thompson's folded sheet without opening it.
