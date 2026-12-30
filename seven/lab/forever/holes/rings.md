@@ -61,4 +61,6 @@ The last row says how to read the others. This solver also stops after two rings
 
 The useful target is not deeper holes. It is a surface of the first kind: slow growth, handles, exact edges, and layers that leave it. The count says such a surface has about half a condition per corner too many, so its edge conditions must depend on each other. [squeeze](../squeeze/README.md) shows this happens on periodic surfaces, and that layers over a closed one then have to sweep out volume, which is forbidden.
 
+**Update, same day:** yes for layers that stay close over the whole surface, no for layers that peel away or spiral in. See [pressure](../pressure/README.md).
+
 **Next question.** Does the volume argument also rule out every surface of the first kind, not only the closed ones? A set A with few edges leaving is almost closed, so the volume it sweeps has to be paid for by its few boundary edges. If that can be made exact, only surfaces that pile up on themselves are left.

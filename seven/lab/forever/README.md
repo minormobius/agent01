@@ -2,7 +2,9 @@
 
 27 December 2026. A proposal and a sketch.
 
-**Newest (30 December): [holes](holes/README.md).** Exactly unit triangles can pile up on a surface whose loops do not commute: an endless piece round two holes, with every corner on the loops complete. The rims are not finished, so it is not a whole sheet. **[rings](holes/rings.md):** finishing a hole for ever is the same problem as the endless sheet, and a surface without handles piles up on itself.
+**Newest (30 December): [pressure](pressure/README.md).** A finite part of any surface can only be pushed outwards if its boundary moves too. So no closed or repeating surface can be pushed outwards at all, and layers over a slow surface must peel away or spiral in.
+
+**Same day: [holes](holes/README.md).** Exactly unit triangles can pile up on a surface whose loops do not commute: an endless piece round two holes, with every corner on the loops complete. The rims are not finished, so it is not a whole sheet. **[rings](holes/rings.md):** finishing a hole for ever is the same problem as the endless sheet, and a surface without handles piles up on itself.
 
 **Same day: [squeeze](squeeze/README.md).** Why the four-dimensional sheet cannot simply be pressed into three: layers over a closed surface sweep out volume, which rigid triangles forbid. A count says what kind of surface layers could pile up on instead. Also from this day: [thread 02](screw/searches/02/README.md) and [thread 09](screw/searches/09/README.md), two examples showing that a proof must use the whole sheet.
 
