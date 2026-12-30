@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
+
+The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
 **[All three pairs fit, but the triple fails across seven screw steps](long_triple.md)** · [Replay](long_triple.py) · [Search](long_triple_search.py)
 
 On the exchange prefix, 81 and 130 force one triangle through the fan at 70 seven steps away. The obstruction survives removal of all other sixth-band faces.
