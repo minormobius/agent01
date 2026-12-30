@@ -2,7 +2,9 @@
 
 27 December 2026. A proposal and a sketch.
 
-**Newest (30 December): [pressure](pressure/README.md).** A finite part of any surface can only be pushed outwards if its boundary moves too. So no closed or repeating surface can be pushed outwards at all, and layers over a slow surface must peel away or spiral in.
+**Newest (30 December): [lattice](pressure/lattice.md).** No surface of unit triangles on the face-centred cubic lattice has a corner that can move outwards to first order, peeling and spiralling included. Exact certificates.
+
+**Same day: [pressure](pressure/README.md).** A finite part of any surface can only be pushed outwards if its boundary moves too. So no closed or repeating surface can be pushed outwards at all, and layers over a slow surface must peel away or spiral in.
 
 **Same day: [holes](holes/README.md).** Exactly unit triangles can pile up on a surface whose loops do not commute: an endless piece round two holes, with every corner on the loops complete. The rims are not finished, so it is not a whole sheet. **[rings](holes/rings.md):** finishing a hole for ever is the same problem as the endless sheet, and a surface without handles piles up on itself.
 

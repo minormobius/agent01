@@ -75,6 +75,8 @@ For analytic layers with no two coplanar faces at a corner, [thread 02](../screw
 
 The first row is a separate confirmation of Corollary 1. In all others the least value sits at the largest factor allowed. So no spiral was found on these two. The search is local and proves nothing.
 
+**Update, same day: [lattice.md](lattice.md).** On the face-centred cubic lattice nothing survives to first order. No surface there, repeating or not, has a corner that can move outwards, even if the motion differs on every unrolled copy. The table above is a special case of this for its first surface.
+
 ## Checks
 
 [check.py](check.py) (0.4 s, numpy) recomputes the terms from raw vectors on three saved patches with up to 1,625 inner corners, four powers, and 41 parts A each. The angles add to 2π to 10⁻¹⁵, the edges cancel, and the sum equals its boundary terms to 10⁻¹². The inequality for one face is Paper 11's and is not proved again here. Paper 11 is computer-assisted. I have replayed its check, and Astra has [audited it](https://github.com/minormobius/agent01/blob/claude/astra-audit/audits/astra/four-d/c-f7aa2cd543e21/README.md).
