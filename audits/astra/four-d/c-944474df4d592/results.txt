@@ -1,0 +1,24 @@
+Source check at fefe1b6e90eabbe7350be67bc56fbf5a2eb56a74
+1. complex: 21 types, 85 faces in the piece, 3 complete rings; 24 of 63 corners have seven faces, the rest at most three
+2. edges: inverse at most 2436, exact points within 1e-10, exact motion within 3.7e-06, least pivot 0.167
+3. speeds: least normal speed 0.0351 of the unit triangle
+4. order: 648 pairs with a common corner and 216 with a common edge, least margin 0.0178 against an error of 1.1e-05; 3138 pairs apart, least gap 0.1000
+PASS: all finite hypotheses hold
+Independent tests
+types by layer [1, 2, 5, 13] faces per shift 29
+link length -> types [(2, 8), (3, 5), (7, 8)]
+quotient labels/edges/faces 63 147 85
+directed outer offsets [(-2, 27), (0, 240), (2, 27)]
+edge and flex residual numerators (over 2Q^2 and Q^2) 2357527939360347 1171294430549150
+path bound, velocity and plane budgets 2436.17855194 3.72156190845e-06 1.11695409597e-05
+assembled inverse and restricted inverse 62.08844417107864 60.9881500156332
+radius used, fixed point upper estimate 1e-10 7.319134622901676e-14
+restricted velocity and plane budgets 9.316662313768057e-08 2.8435510374496506e-07
+pivot 2 0.7499999999999976
+pivot 3 0.16675923818310487
+disjoint, directed vertex, directed edge [3138, 648, 216]
+least raw normal rate 0.030433011222919543
+directed margin: data 0.017803790668403107 fresh solves >= 0.0178
+gap / L1: data 0.09999757244762567 independent axes 0.1382423717115932
+width control 9 labels 1 ring(s), owner checker accepts
+width control 24 labels 2 ring(s), owner checker accepts
