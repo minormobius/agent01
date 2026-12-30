@@ -111,7 +111,11 @@ def rates(w, r):
 
 def build(rb, wb):
     r, w = form(rb, 1), form(wb, 2)
-    t = rates(w, r)
+    u = -form(q(17, 10)) * r - form(q(1, 4))
+    return motion(r, w, u, rates(w, r))
+
+
+def motion(r, w, u, t):
     A, B = tuple(map(form, a)), tuple(map(form, b))
     H = form(h)
     y = (w - form(q(1, 4))) * H.reciprocal()
@@ -119,7 +123,6 @@ def build(rb, wb):
     v = (1 - r) * (2 * H).reciprocal()
     c = (r, v, (1 - r * r - v * v).sqrt())
     n = cross(B, c)
-    u = -form(q(17, 10)) * r - form(q(1, 4))
     f = mul(plus(plus(B, c), mul(n, 2 * u)), (1 + u * u).reciprocal())
     p = common(c, o)[0]
     g = plus(B, common(minus(A, B), minus(f, B))[0])
@@ -156,9 +159,9 @@ def mid(v):
     return tuple(x.c for x in v)
 
 
-def separates(X, Y, f, g, later):
+def separates(X, Y, f, g, later, limit=LIMIT):
     # Compare X-tY on f to the limit on g, or both at time t.
-    a0, b0 = LIMIT[f], LIMIT[g]
+    a0, b0 = limit[f], limit[g]
     sh = sorted(set(a0) & set(b0))
     if not sh:
         rows = [minus(X[j], X[i]) for i in a0 for j in b0]
