@@ -81,11 +81,14 @@ and slow surfaces are out, without any assumption on how fast the speeds grow. T
 | **no crossing, 3 steps, first run** | 92 → 0.75 → 0.057 → 0.008, 146 rounds, one hour | **no rule** |
 | **no crossing, 3 steps, second run** | 86 → 0.69 → 0.021 → 0.007, 144 rounds, one hour | **no rule** |
 | parts may cross, 4 steps, two runs of 5 hours | 26 and 14 after about 135 rounds, still falling | undecided |
-| no crossing, 4 steps, two runs of 5 hours | running | |
+| no crossing, 4 steps, two runs of 5 hours | 362 → 76 (round 159) → 20, and 362 → 64 (round 164) → 26 | undecided, attack too weak |
+| the same, continued with a stronger attack | running | |
 
 The two runs without crossing started apart and ended alike. (A further contest was void: all its attackers ended at one place.) What rules a law out is a *balanced mixture*: patches with weights such that every one of the 94 terms averages to zero. [balance_3.npz](balance_3.npz) holds one of 76 patches. `python3 balance.py` checks it apart from the search: unit edges to 10⁻¹³, every face moves to its own side, no crossing in any patch, and all 94 means together come to 0.0034, where the terms themselves are of size 0.4. So a law with coefficients up to 1 has a margin of at most 0.0034. All patches of that run together bring it down to 0.00016.
 
-This is a numerical statement about these 94 terms. More terms, or more steps, could still give a law.
+**Four steps look different, but not yet for a good reason.** At round 146 the three-step margin was 0.008, the four-step one about 80. The rule of the first run was also positive on all 12,000 saved rows of the second, and one rule covers both sets with margin 20. That would be a sign of a law if the attack were strong. It was not: the attackers' patches had closed up to 10⁻⁵ and 10⁻⁸ between parts, and there almost every move was refused. With moves that first win the clearance back, the two hardest patches went from 17.4 to 11.8 and from 20.3 to 14.2 in 85 seconds, still falling. A full round of attacks took the first run's rule from 20 to −12. So that rule is broken, and the margin of 20 was no sign of a law. The runs go on from where they stopped, with that attack.
+
+The "no" at three steps is a numerical statement about these 94 terms. More terms, or more steps, could still give a law.
 
 **What the mixtures look like.** They live on cliffs. In half of the kept patches some edge joins corners whose speeds differ by a factor of 10⁵ or more. Even the calmest has a factor of 50.
 

@@ -1,20 +1,8 @@
 {
- "run": "zero-3",
- "why": "The contest for a law at power 0 with patches that may not cross themselves, restarted. In zero-2 the two four-step runs crashed at the start (a bug in cutting out pieces, fixed and tested), and the three-step runs lacked the pieces of the side sheets, which cross nowhere. See seven/lab/forever/slow/README.md, section 4.",
+ "run": "zero-4",
+ "why": "The four-step contest for a law at power 0 without crossing, continued from zero-3's saved state. There the margin stood at 20 and 26, but the attackers were frozen: parts of their patches almost touched and moves were refused. Moves now win the clearance back first. Two runs continue, two start afresh. See seven/lab/forever/slow/README.md, section 4.",
  "minutes": 340,
  "groups": [
-  {
-   "name": "fair-3-1",
-   "cmds": [
-    "python seven/lab/zero_duel.py fair 3 1 318"
-   ]
-  },
-  {
-   "name": "fair-3-2",
-   "cmds": [
-    "python seven/lab/zero_duel.py fair 3 2 318"
-   ]
-  },
   {
    "name": "fair-4-1",
    "cmds": [
@@ -25,6 +13,18 @@
    "name": "fair-4-2",
    "cmds": [
     "python seven/lab/zero_duel.py fair 4 2 318"
+   ]
+  },
+  {
+   "name": "fair-4-3",
+   "cmds": [
+    "python seven/lab/zero_duel.py fair 4 3 318"
+   ]
+  },
+  {
+   "name": "fair-4-4",
+   "cmds": [
+    "python seven/lab/zero_duel.py fair 4 4 318"
    ]
   }
  ]

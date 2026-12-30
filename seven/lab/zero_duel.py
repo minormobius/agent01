@@ -53,6 +53,8 @@ class Duel(Patch):
             M, X, W, V = self.M, self.X, self.W, self.V; q3 = len(M.ci); o = 3 * V; mg = M.margins(X, W); A = A_ub.tocsr(); A = sp.hstack([A[:, :2 * o], sp.csr_matrix((A.shape[0], 1))]).tocsr(); b = b_ub.copy(); m = len(M.open); t = self.rim(X, W)
             b[:q3] = mg - np.minimum(1.3 * floor, mg.min() + min(.1 * floor, .1 * rho)); b[q3:q3 + m] = np.where(t < RIM, -min(.05 * rho, .01), np.minimum(b[q3:q3 + m], t - RIM))
             if less is not None: b[:q3 + m] -= less
+            if getattr(self, 'part', False) and len(b) > q3 + m:           # parts that have come closer than they should must move apart again, or the attack freezes there
+                I, _, dist, _ = M.mesh.contacts(X, GAP + 2 * np.sqrt(3) * rho); want = GAP * np.where(side.near(M, I), side.NEAR, 1.); assert len(dist) == len(b) - q3 - m; b[q3 + m:] = np.where(dist < want, -np.minimum(want - dist, .05 * rho), dist - want)
             bd = bounds.copy(); bd[-1] = [0, 0]; return real(np.r_[np.nan_to_num(self.t.slope(X, W, self.w)), 0], A_ub=A, b_ub=b, A_eq=A_eq, b_eq=b_eq, bounds=bd, method=method, options=options)
         return solve
 
@@ -60,6 +62,8 @@ def crosses(M, X): side.gap_of(M, X); return M.mesh.crossings(X)
 
 class Fair(Duel):
     def move(self, floor, rho, j):
+        self.part = True; y = self.one(floor, rho, j); self.part = False; return y or self.one(floor, rho, j)
+    def one(self, floor, rho, j):
         M = self.M; one = np.ones(len(M.E)); nil = np.zeros(len(M.E)); less = None; t0 = self.rim(self.X, self.W); goal = min(1.3 * floor, M.margins(self.X, self.W).min() + min(.1 * floor, .1 * rho)); g0 = side.gap_of(M, self.X)
         for again in range(3):
             side.linprog = self.lp(floor, rho, less); y, _ = programme(M, self.X, self.W, one, nil, rho, 2 * floor, GAP); y = y and settle(M, *y, one, nil)
@@ -126,7 +130,7 @@ def run(n, seed, minutes, fair=False):
     with Pool(4) as pool:
         while time.time() < end - 1.5 * per:
             w, eta = fit(F, w); val = np.array([t(X, W) @ w for X, W in S]); o = val.argsort(); pick = [o[0], o[min(len(o) - 1, int(rng.integers(1, 8)))], rng.integers(len(S)), rng.integers(min(len(S), 6))] if it % 3 else rng.integers(len(S), size=4)
-            R = pool.map(attack, [(*S[i], n, w, per, .001, fair, int(rng.integers(1, 2 ** 31)) if k else 0) for k, i in enumerate(pick)], chunksize=1); it += 1; S += [(r[0], r[1]) for r in R]; F = np.vstack([F] + [r[2] for r in R])
+            R = pool.map(attack, [(*S[i], n, w, per, .001, fair, int(rng.integers(1, 2 ** 31)) if k else 0) for k, i in enumerate(pick)], chunksize=1); it += 1; S += [(r[0], r[1]) for r in R if len(r[2]) > 1]; F = np.vstack([F] + [r[2] for r in R])
             if len(S) > 500: val = np.array([t(X, W) @ w for X, W in S]); S = [S[i] for i in val.argsort()[:300]] + S[-100:]
             if len(F) > 40000: F = np.vstack([F[np.argsort(F[:-5000] @ w)[:20000]], F[-5000:]])
             if time.time() - last > 240 or eta < .01:
