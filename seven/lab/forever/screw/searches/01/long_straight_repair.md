@@ -12,7 +12,7 @@ Start with the stored 82-star placement. In the guide changes, `left` is A and `
 |---|---|---:|---:|
 | Original | None | 90 | 82 |
 | A | Change guides 3586 and 5804 in band nine | 90 | 81 |
-| B | Change 1375, 2225 and 2227 in band eight and twelve guides in band nine | 90 | 82 |
+| B | Change 1375, 2225 and 2227 in band eight and eleven guides in band nine | 90 | 82 |
 | AB control | Apply both changes through nine, then retain only the new fan at 3601 | 2 | 1 |
 
 A recovers 3586 and loses 5803 and 5804. B recovers 3601 and loses 5826. Relative to the original placement, these are the complete changes to the sets of full stars. The AB control deliberately deletes other tenth-band choices. Its count of one is only a witness.
@@ -28,13 +28,13 @@ Now delete the tenth band. From the combined sector through nine, remove **all**
     (850, 2225, 2226)
     (2225, 5825, 5826).
 
-In this smaller input the free fan at 3586 is already impossible. The two edge-tip covers use 40 strict and two paired tests. After 22 preliminary side cuts there are 14 × 4 products. Eleven splits give 67 terminal cells, with 57 distance tests, eight side piercings, one paired middle test and one middle piercing. The checker inflates every retained input coordinate by 10⁻⁵, subject to the old unit constraints. These two triangles suffice together with the retained context. No minimality is claimed.
+In this smaller input the free fan at 3586 is already impossible. The two edge-tip covers use 40 strict and two paired tests. After 22 preliminary side cuts there are 14 × 4 products. Eleven splits give 67 terminal cells, with 57 distance tests, eight side piercings, one paired middle test and one middle piercing. The checker inflates every retained input coordinate by 10⁻⁵, subject to the old unit constraints. The pair is **inclusion-minimal in this reduced context**. Leave just the first of the two triangles and an exact completion at 3586 exists. Leave just the second and a different exact completion exists. Both controls keep precisely the same unaffected earlier triangles and test all four new fan faces against one another and the retained input. This does not assert that deleting either triangle from the full combined sector would suffice.
 
 This rules out a repair rule that freely combines these two particular choices using only disjoint ancestry as its compatibility condition. It leaves open other earlier placements. The next search can keep A as a positive control and vary the B guides feeding 2225, 2226, 5825 and 5826. Test completion at 3586 **before** growing the other tenth-band stars. A change confined to unrelated B tips cannot remove this certificate.
 
 ## Replay
 
-Run with assertions enabled in this directory. The second command also checks the mixed ninth band, both obstructions and all cross-state comparisons.
+Run with assertions enabled in this directory. The second command also checks the mixed ninth band, both obstructions, both single-triangle controls and all cross-state comparisons.
 
 ```sh
 python3 -BS long_straight10.py

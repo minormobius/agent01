@@ -145,6 +145,41 @@ def lost(states, common):
             remote.add(tuple(t for t, k in f))
         return f
 
+    # Check the two smaller inputs with one remote triangle apiece.
+    # All retained old pairs have already been certified by the AB state.
+    assert set(patch["one"]) == {"0", "1"}
+    for j, kept in enumerate(sorted(two)):
+        control = patch["one"][str(j)]
+        assert set(map(int, control)) == set(fans[3586])
+        z = place(p[:start] + [None] * (len(p) - start), control)
+        small = [
+            g
+            for g in core
+            if not any(i in right for i, k in g) or tuple(i for i, k in g) == kept
+        ]
+        old = [
+            box(lifted(z, g, m))
+            for g in small
+            for m in (range(-7, 8) if all(i < 377 for i, k in g) else [0])
+        ]
+        heights = [move(z[i], k)[2] for g in common for i, k in g]
+        low = min(t.lo for t in heights)
+        high = max(t.hi for t in heights)
+        n = 0
+        for g in faces:
+            if not any(i >= start for i, k in g) or not all(z[i] for i, k in g):
+                continue
+            assert (3586, 0) in g
+            assert all(
+                k == 0 and high - 8 * Q < z[i][2].lo and z[i][2].hi < low + 8 * Q
+                for i, k in g
+            )
+            tri = box(lifted(z, g, 0))
+            pairs([tri], old)
+            old.append(tri)
+            n += 1
+        assert n == 4 and n + sum((3586, 0) in g for g in small) == 7
+        print("3586 possible with only", kept)
     reads = set()
     l, r, c = check_fan(
         3586,
@@ -181,5 +216,5 @@ if __name__ == "__main__":
     common = groups[6]
     base = p[:377] + [None] * (len(rows) - 377)
     states = {key: checks(key, base, common) for key in ["A", "B", "AB"]}
-    lost(states, common)
     spacing(p, common, [(p, sum(groups[7:], [])), *states.values()])
+    lost(states, common)
