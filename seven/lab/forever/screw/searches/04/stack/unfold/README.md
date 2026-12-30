@@ -311,7 +311,7 @@ Limits. These are orders, not sheets. The list of 13 locks was made complete on 
 
 The runs started from lock 11 already opened, joined into one piece of 21 triangles (`sheets/lock_11_joined.json`); it fits 16 of the 48 repeating orders.
 
-- `sheets/repeating_114.json` and `sheets/repeating_164.json`: certified disks, every coordinate within 0.8 and 1.0 of the fold, all layers in order. They fit one of the 48 orders, whose only known lock is 11, and all 141 repeating ways it goes on to the 396-triangle patch (`patches/orders_396_repeating_141.json`; they agree on 1,612 of 1,695 layer pairs). `bash onward.sh` grows on from the 114.
+- `sheets/repeating_114.json` and `sheets/repeating_164.json`: certified disks, every coordinate within 0.8 and 1.0 of the fold, all layers in order. They fit one of the 48 orders, whose only known lock is 11, and all 141 repeating ways it goes on to the 396-triangle patch (`patches/orders_396_repeating_141.json`; they agree on 1,612 of 1,695 layer pairs). They were grown with `orders_396_repeating_141.json`.
 - **They do not contain lock 11.** The run jammed at about 60 triangles, backed off by taking triangles away, took the lock apart, and grew again round the gap. In every one of the 141 orders lock 11 sits at one place of the 124, and there the sheet lacks triangle 243. So these sheets show that the rest of the order builds, not that the hard place does.
 - `sheets/with_lock_11_98.json` and `sheets/with_lock_11_94.json`: certified disks, every coordinate within 0.6 of the fold, that do hold complete locks: 98 triangles with lock 11 at two places and lock 16 at one, 94 with 11 and 16 at one place each. They fit 5 and 4 of the 48 repeating orders.
 
@@ -321,6 +321,17 @@ How near can they sit? Farthest corner after pulling in, no layer pair out of or
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 114 triangles | 0.456 | 0.396 | 0.350 | 0.336 | 0.327 | 0.278 |
 | 143 triangles | 0.526 | 0.436 | 0.427 | 0.350 | 0.334 | 0.299 |
+
+### With the locks inside: 142 triangles
+
+In the family of the 164 the only lock 11 sits at place 19 of the list. Loose, it is the same shape as every other lock 11 (all 24 places match up to a symmetry of the folded surface), and it opens: 21 of 200 builds at size 0.6. Joined into one piece of 27 triangles ([join.py](join.py)) it has not: 11 starts, at most 25 of 27, always stopped by the same triangles. Sampling, not a proof; other strips could join it.
+
+So another repeating family was chosen. `with_lock_11_98` already holds lock 11 at places 13 and 20 and lock 16 at place 19 of its list, in one certified piece. **382 repeating orders of the 396-triangle patch fit it and contain no other known lock** (`patches/orders_396_repeating_382.json`; they also go on to 964 triangles with opened locks only). Every hard place known up to 396 is then already in the sheet. Growing on with those locks never taken off (`bash onward.sh`):
+
+- **`sheets/with_locks_142.json`: 142 triangles**, one certified disk, every coordinate within 1.0 of the fold, all three locks checked to be complete in it, all 382 orders still fit, no jam in 23 minutes. 23 triangles of the 124 are still open.
+- With less room: 113 triangles within 0.8, 107 within 0.6.
+
+The 98 pulled in stops dead: 0.511, 0.486, 0.475, 0.467, 0.465, 0.463, 0.461 at gaps from 0.01 to 0.0003, and still 0.461 at 0.00008. With the locks inside this sheet stays about 0.46 from the fold, at least on this path. Whether that number grows with the sheet decides if the route can go on for ever.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -380,7 +391,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow with lock 11 kept in place (never taken apart when backing off), towards 396 in a repeating order, and measure the distance from the fold at several sizes: does it stay bounded?
+1. Grow the 142 on towards 396 with its locks kept, and pull in at several sizes: does 0.46 stay put?
+1. Close the 23 triangles of the 124 it leaves open.
 1. Look for new locks in the repeating orders of 396 triangles.
 2. Patterns 9, 10 and 17: open them or prove they cannot open.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.

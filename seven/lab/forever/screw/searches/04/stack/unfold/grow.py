@@ -13,7 +13,7 @@ def write(q,O):
 relaxed=0
 def test(q,prev,o,O,more={}):
     write(q,O);r=subprocess.run(['timeout',os.environ.get('TLIM','200'),'python3','gstep.py','base_6_1.json','1',os.environ.get('RAD','6'),'60',o,str(random.randrange(10**6))],env={**os.environ,'OMP_NUM_THREADS':'1','PREV':prev,'ORDER':f'gw_{tag}_o.json','PATCH':f'@gw_{tag}_p.json',**more},capture_output=True,text=True);g=[l for l in r.stdout.split('\n') if l.startswith('GROW')];return g[0] if g else 'GROW failed '+r.stderr[-200:]
-core=set()
+core={at[f] for f in json.load(open(os.environ['CORE']))['patch']} if os.environ.get('CORE') else set()
 on=lambda O,q:frozenset((a,b) for a,b in O if a in q and b in q)
 def connected(q):
     q=set(q);st=[next(iter(q))];se=set(st)
