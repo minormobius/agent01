@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A four-edge hole cannot keep a common injective projection](quad_shadow.md)** · [Integer bounds](quad_shadow.py) · [Controls](quad_checks.py)
+
+Any four-edge loop with complete stars at its vertices and their neighbors must bound two triangles if the projection is injective. For the inward 3333 collar, twenty faces already force a projected area excess greater than 1/40, in every direction and with arbitrary exact refits.
+
 **[Where the searches meet](synthesis.md)** · [Four paths between folded strips](four_paths.md) · [Ring seven on the folded FCC cell](fcc_order.md) · [Short replay](fcc_four.py)
 
 The FCC proof draft uses 96 faces for each of six center labels. It allows nested folds. The exclusion applies within 1/1000 per vertex of the specified folded template.
