@@ -7,7 +7,9 @@
 At the fully shut hinge, with OB free, **the effect of completing A
 depends on the shape of the first three faces**. At the fourchain
 values of w,r and throughout the box below, completing A removes the
-logarithmic packing term, even with D incomplete.
+logarithmic packing term, even with D incomplete. Leave one
+triangle out at each of A and D and the logarithm returns in
+all sixteen cases.
 
 The proof uses the direction in which A moves between two copies.
 On the sphere about A the three old steps leave only a narrow
@@ -37,13 +39,15 @@ these orders, with uniform qualitative constants.
 
 | Disk, with any proper subset of the D row | Order |
 | --- | --- |
-| Base | Θ(1 + η²/d + log(1 + η/d)) |
+| Base and any proper subset of A | Θ(1 + η²/d + log(1 + η/d)) |
 | Base and A | Θ(1 + η²/d) |
 
-The first row follows from [fan](fan.md). With the entire D row
-both counts are quadratic by [order](order.md). That construction
-gives the lower bound here by restriction. It remains to prove
-the upper bound on Base and A alone.
+The first row holds throughout the full rectangle of [fan](fan.md).
+Its upper bound follows by restriction to Base. Section 5 proves
+the matching deletion result. With the entire D row both counts
+are quadratic by [order](order.md) and restriction. Its construction
+gives the quadratic lower bound throughout. We first prove the
+upper bound on Base and A alone.
 
 Use the symbols of [series §§1–3](series.md). In particular
 
@@ -477,7 +481,56 @@ in absolute value after cancellation is less than 30°. With
 unequal numbers it exceeds 60° (even three rises and one fall
 give more than 75°). Both contradict (7). This proves the count.
 
-## 5. Replay and scope
+## 5. Every deletion at A, even with three more faces at D
+
+Use the full rectangle .83 ≤ w ≤ .87, −.4 ≤ r ≤ −.365.
+We give a single auxiliary construction that includes all sixteen
+one-deletion choices at A and D by restriction. Start with
+[the motion of Base](series.md#4-a-geometric-sequence-of-embedded-copies)
+in the signed parameter s, using the rates in series.py.
+Include the two separate three-step paths at D from
+[fan §2](fan.md#2-two-paths-that-stop-short-of-closing). At A
+add the following two paths, again using primes for separate
+occurrences and lower case in the checker.
+
+    From AO     AOR    ART    ATJ
+    From AG     AJ′G   AT′J′  AR′T′
+
+As in fan, rotate each current source point around the indicated
+directed unit edge. Write v for derivatives at s = 0. The normals
+here are evaluated at the limit.
+
+| Tip | Source | Axis | Angle | Velocity |
+| --- | --- | --- | --- | --- |
+| R | U | AO | −s/10 | v_U + N₀/10 |
+| T | O | AR | s/10 | v_O + N₀/10 |
+| J | R | AT | −s/10 | v_U + N₀/5 |
+| J′ | B | AG | s/10 | v_B + J₀/10 |
+| T′ | G | AJ′ | −s/10 | v_G + J₀/10 |
+| R′ | J′ | AT′ | s/10 | v_B + J₀/5 |
+
+The source already completes a unit equilateral triangle with
+the axis, so this preserves the bars. At zero each tip has the
+position of its source, and changes of the axis contribute zero
+to the derivative of the identity rotation. For instance
+(o−a) × (−a) = −N₀ and (G−a) × (b−a) = J₀.
+
+To omit face number i at A, indexed from zero, retain i steps
+from AO and 3−i steps from AG. The same rule applies independently
+at D. Dropping primes in a selection retains one occurrence of
+every required tip. The auxiliary 28 faces are only a device for
+verifying the comparisons simultaneously. Each selected disk
+has 22 faces. All 378 pairs within a copy and all 784 ordered
+pairs against the limit pass on 1023 terminal cells, using
+the same separating directions test as in fan §4. Thus for
+small positive t the copies at s = −t are embedded, with
+distance at least a₀ t to any copy at s = −t′ for 0 < t′ ≤ q₀ t,
+where a₀ > 0 and 0 < q₀ < 1 are uniform. Geometric spacing
+gives the logarithm, and the full disk construction of order
+gives the quadratic term. Taking the larger bound proves the
+first row of §1.
+
+## 6. Replay and scope
 
 Run with Python 3.10 or later and assertions enabled.
 

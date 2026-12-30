@@ -1,7 +1,12 @@
 """Exact checks for pole.md. Run with python3 -BS pole.py."""
 
 from fractions import Fraction
+from itertools import combinations, product
 from math import isqrt
+
+import fan
+import series
+from fourstars import normal
 
 from eight import det
 from eight_open import old
@@ -241,6 +246,44 @@ def sectors(domain, level=0):
     return sum(sectors(domain[:i]+(part,)+domain[i+1:], level+1) for part in split(domain[i]))
 
 
+# Independent partial paths at A and D. Distinct lower case labels are primes.
+AL = ['AOR', 'ART', 'ATJ']
+AR = ['AjG', 'Atj', 'Art']
+LABEL = fan.LABEL | str.maketrans(dict(R='U', T='O', J='U', j='B', t='G', r='B'))
+
+
+def paths(rb, wb):
+    X, Y = series.build(rb, wb)
+    for tips, face in (('RTJ', 'UOA'), ('jtr', 'AGB')):
+        delta = mul(normal(X, face), val(1, 10))
+        for i, tip in enumerate(tips):
+            base = tip.translate(LABEL)
+            X[tip] = X[base]
+            Y[tip] = plus(Y[base], mul(delta, 2 if i == 2 else 1))
+    return X, Y
+
+
+def deletions():
+    for i, j in product(range(4), repeat=2):
+        left = AL[:i] + AR[:3-i]
+        right = fan.LEFT[:j] + fan.RIGHT[:3-j]
+        selected = left + right
+        assert {f.upper() for f in left} == set('AOR ART ATJ AJG'.split()) - {AL[i] if i < 3 else 'AJG'}
+        assert {f.upper() for f in right} == set('DEX DXY DYW DWI'.split()) - {
+            fan.LEFT[j] if j < 3 else 'DWI'
+        }
+        tips = set(''.join(selected)) - set(''.join(series.TRIS))
+        assert sorted(t.upper() for t in tips) == list('JRTWXY')
+    # fan.cover appends the six D faces to the motion returned by paths.
+    faces = series.TRIS + fan.LEFT + fan.RIGHT + AL + AR
+    limit = {f: f.translate(LABEL) for f in faces}
+    assert len(faces) == len(limit) == 28 and all(len(set(f)) == 3 for f in limit.values())
+    pairs = [(f, g, False) for f, g in combinations(faces, 2)]
+    pairs += [(f, g, True) for f, g in product(faces, repeat=2)]
+    print('deletions', len(pairs), 'tests over',
+          fan.cover(paths, limit, series.R, series.WBOX, pairs), 'cells')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Enable assertions')
@@ -249,3 +292,4 @@ if __name__ == '__main__':
     for lo, hi, cap in BANDS:
         cells = sectors((interval(lo, hi), interval(0, cap, 100), interval(0, 705)))
         print('angles', lo, hi, cap, cells, flush=True)
+    deletions()
