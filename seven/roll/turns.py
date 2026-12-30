@@ -1,7 +1,8 @@
-# Bend in turns: python3 -I turns.py STATE.bin OUTDIR ROLL OUTWARD [--rounds 30] [--workers 4] [--seconds 10] [--seed 0]     (numpy)
+# Bend in turns: python3 -I turns.py STATE.bin OUTDIR ROLL OUTWARD [--rounds 30] [--workers 4] [--seconds 10] [--plain 1] [--seed 0]     (numpy)
 # STATE.bin comes from `outward ... --raw 1`, with .state and .load beside it. Each round every worker picks a corner by what it adds to the misfit,
 # cuts the last two layers around it, lets `roll --resume --face` plant them again by the motion the rest has, with everything a few steps away
-# held still, and bends the whole on for some seconds. One worker only bends on, for comparison. The least misfit goes on to the next round.
+# held still, and bends the whole on for some seconds. Every
+# --plain rounds one worker only bends on, for comparison. The least misfit goes on to the next round.
 import os, struct, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -40,10 +41,10 @@ def main():
         return d
     def misfit(p): return float(np.fromfile(p + '.load').sum())
     def bend(a, b, warm): subprocess.run([outward, a, b, '--seconds', str(sec), '--raw', '1', '--warm', warm, '--stall', '1e-6'], env=env, stdout=subprocess.DEVNULL, timeout=sec * 3 + 60)
-    def attempt(best, k, tag, seed):
+    def attempt(best, k, tag, seed, t):
         r = np.random.default_rng(seed); d = f'{out}/{tag}'; os.makedirs(d, exist_ok=True)
-        if k == 0: bend(best, d + '/b.bin', best + '.state'); return 'bent on', d + '/b.bin'
-        l = np.fromfile(best + '.load'); l[ring < 2] = 0; c = int(r.choice(V, p=l / l.sum())); wide = int(r.integers(1, 3)); low = n if r.random() < .5 else n - 1; near = ball([c], wide); gone = {v for v in near if ring[v] >= low and ring[v] > ring[c] or ring[v] == n}
+        if k == 0 and t % g('plain', 1) == 0: bend(best, d + '/b.bin', best + '.state'); return 'bent on', d + '/b.bin'
+        l = np.fromfile(best + '.load'); l[ring < 2] = 0; c = int(r.choice(V, p=l / l.sum())); deep = ring[c] < n - 1; wide = 2 if deep else int(r.integers(1, 3)); low = n if r.random() < .5 and not deep else n - 1; near = ball([c], wide); gone = {v for v in near if ring[v] >= low and ring[v] > ring[c] or ring[v] == n}
         for q in range(max(low, 3), n + 1):                                        # a fan goes as a whole, and with a corner all that stands on it
             b, ap, ex = lev[q]; m = len(b)
             for j in range(m):
@@ -64,7 +65,7 @@ def main():
         bend(f'{d}/loose_{n}.bin', d + '/b.bin', best + '.state'); return what, d + '/b.bin'
     best = src; now = misfit(src); print(f'start: misfit {now:.4g}', flush=True)
     for t in range(g('rounds', 30)):
-        with ThreadPoolExecutor(workers) as ex: res = list(ex.map(lambda k: attempt(best, k, f'w{k}', int(rng.integers(1 << 30)) if k == 0 else 7919 * (t + 1) * workers + k + g('seed', 0) * 1000003), range(workers)))
+        with ThreadPoolExecutor(workers) as ex: res = list(ex.map(lambda k: attempt(best, k, f'w{k}', 7919 * (t + 1) * workers + k + g('seed', 0) * 1000003, t), range(workers)))
         val = [(misfit(p), k) if p and os.path.exists(p + '.load') else (9e9, k) for k, (w, p) in enumerate(res)]; m, k = min(val)
         print(f'round {t + 1}: ' + ' | '.join(f'{w}: {v[0]:.4g}' if v[0] < 9e8 else w for (w, p), v in zip(res, val)), flush=True)
         if m < now:
