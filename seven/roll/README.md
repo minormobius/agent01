@@ -35,7 +35,9 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `check.py` | the independent check |
 | `coils.py` | counts places where no second layer can follow closely |
 | `corners.py` | which corners could move outwards, and how sharply the sheet is folded round them |
-| `movable.py` | whether a whole sheet, or its first layers, can move outwards |
+| `movable.py` | whether a whole sheet, or its first layers, can move outwards, by linear programme (its "no" can be wrong, see `certify.py`) |
+| `certify.py` | a certificate that a sheet can move outwards, which does not rest on the programme's verdict |
+| `data/outward_5*.bin` | two sheets of 5 layers that can, with their motions |
 | `steer.py` | how far a sheet is from being able to move outwards, and a prototype that steers it there (no contact yet) |
 | `outward.cpp` | the same with contact: bends a finished sheet until it can move outwards and never lets it cross itself |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
@@ -242,7 +244,7 @@ The prototype knows nothing of contact, hence the crossings. Above five layers i
 high score proves nothing.
 
 **With contact it works at 3 and 4 layers.** `outward.cpp` moves corners and motion together with the solver's barrier and step filter on. From
-the first layers of three rolled sheets, 12 s each; every one passes `check.py` (no crossing, edges 1 to 2e-15) and `movable.py`:
+the first layers of three rolled sheets, 12 s each; every one passes `check.py` (no crossing, edges 1 to 2e-15) and moves outwards by `movable.py`:
 
 | start | 3 layers: speeds from 1 to | 4 layers: speeds from 1 to |
 |---|---|---|
@@ -250,9 +252,12 @@ the first layers of three rolled sheets, 12 s each; every one passes `check.py` 
 | seed 9002 | 109 | 4,120 |
 | seed 9003 | 505 | 5.6 × 10⁴ |
 
-The corner that moves furthest goes 1.1 units at three layers and 2.3 at four. **At five layers it has
-not worked yet:** six starts of 45 to 50 s (rolled, resisting folds, and a movable four-layer sheet with a fifth layer grown on) end at a misfit of 1.5 to
-7.6 instead of 0. Four longer runs, up to 420 s:
+The corner that moves furthest goes 1.1 units at three layers and 2.3 at four. 
+
+**At five layers it works for 2 starts of 18.** Six different fifth layers were grown with `roll` on each of the three movable four-layer sheets, and each was
+bent for up to 75 s. Two reach a misfit of 0 (9003 with fifth layer 6 at once, 9002 with fifth layer 3 after 50 s more); they are `data/outward_5a.bin` and
+`data/outward_5b.bin`. The other 16 stop between 1.8 and 8.7, three of them with crossings. Many short tries beat long ones: bending the first five layers of a rolled
+sheet straight away failed in all ten runs of 45 to 420 s, the best of these ending at 0.195:
 
 | start | misfit at the end | why it ended |
 |---|---|---|
@@ -261,9 +266,23 @@ not worked yet:** six starts of 45 to 50 s (rolled, resisting folds, and a movab
 | movable 4 layers (9001) + a fifth grown on | 1.02 | no more progress after 197 s; its first 4 layers still move |
 | the same, starting speeds e^2.5 per ring | 1.02 | no more progress after 31 s; its first 4 layers still move |
 
-Growing the fifth layer with `roll` lets the inside shift, and right after it the first four layers have no motion any more; bending gives it back. A misfit
+Growing the fifth layer lets the inside shift, and right after it the first four layers have no motion any more; bending gives it back. A misfit
 near 1 is what a rim corner costs when its two faces leave it no way out. Throwing the worst corner's surroundings about and settling again, 70 times
-over three sheets, never lowered the misfit, so that was dropped. The lab's `side_5` and `side_5b` show that five layers can be done.
+over three sheets, never lowered the misfit, so that was dropped.
+
+**The verdict of a linear programme is not enough here.** HiGHS's interior-point method calls `outward_5a`, all three four-layer sheets and the lab's `side_5`
+impossible, its simplex method finds a motion for each. The speeds differ by factors of 10⁴ to 10¹² from corner to corner, and one tolerance for all of them means little.
+`certify.py` gives every corner its own scale, corrects the length rates to zero in long double, and measures what is left:
+
+| sheet | length rate left, over the faster corner's speed | least outward cosine | speeds from 1 to |
+|---|---|---|---|
+| 3 layers (three sheets) | 7 × 10⁻²⁰ | 0.109, 0.109, 0.091 | 250, 305, 943 |
+| 4 layers (three sheets) | 10⁻¹⁹ | 0.030, 0.047, 0.035 | 1.5 × 10⁶, 1.1 × 10⁴, 1.2 × 10⁶ |
+| `outward_5a.bin` | 10⁻¹⁹ | 0.026 | 7 × 10⁷ |
+| `outward_5b.bin` | 10⁻¹⁹ | 0.038 | 6 × 10¹² |
+
+These speeds go with the largest cosine, not with the least ratio of speeds, so they are larger than `movable.py`'s. All eight sheets pass `check.py`. A "no such motion" from
+`movable.py` has no such certificate behind it; where this file says that a sheet does not move, read "none was found".
 
 ## What that says about ten layers
 
@@ -278,6 +297,6 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Five layers with `outward.cpp`: many different fifth layers on the movable four-layer sheets, each bent for a minute or so. If that fails, grow with
-   the inside held.
+1. Six layers the same way: sixth layers grown on `outward_5a.bin` and `outward_5b.bin`, 12 of them, each bent for 230 s. If the inside is lost each time, hold it while
+   the sixth layer grows.
 2. Growing magical-thompson's folded sheet without opening it.

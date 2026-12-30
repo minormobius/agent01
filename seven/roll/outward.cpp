@@ -3,9 +3,11 @@
 //   ./outward IN.bin OUT.bin [--layers K] [--seconds 50] [--seed 0] [--shake 0] [--mu 1e-4] [--reach 0.1] [--grow 1] [--stall 1e-5]
 // The score is that of steer.py: velocity exp(g_v) u_v at corner v, each corner on its own scale; misfit 0 = an outward motion exists.
 // Corners, u and g go down together (L-BFGS) on  springs + w misfit + barrier between parts of the sheet, and every step is cut
-// short by the solver's filter before two parts can meet. Edges are put back at 1 at the end. Then movable.py and check.py decide.
+// short by the solver's filter before two parts can meet. Edges are put back at 1 at the end. Then movable.py or certify.py, and check.py, decide.
+// OUT.bin.motion holds the velocity of every corner, which certify.py reads.
 #include "disk.hpp"
 #include "solver.hpp"
+#include <algorithm>
 #include <cstring>
 #include <map>
 #include <random>
@@ -45,5 +47,8 @@ int main(int argc, char** argv) {
       std::swap(y, y1); std::swap(g, g1); e = e1; stuck = 0; if ((its - i0) % 300 == 0) { if (eOld - e < stall * eOld) break; eOld = e; } }
     S.edges(); printf("  springs %.0e, weight %.1f: %5ld steps, %4.1f s, misfit %.3g, strain %.1e, gap %.4f\n", ks, w, its - i0, now() - T0, misfit, S.maxStrain(), S.minGap); fflush(stdout); }
   double far = 0; for (int v = 0; v < V; v++) far = std::max(far, norm(S.x[v] - in[v])); double err = S.polish(30); S.rebuild(skin); long cr = S.crossings(); printf("%s, %d layers: misfit %.3g, moved by up to %.2f, edge error %.1e, crossings %ld, gap %.4f\n", argv[1], n, misfit, far, err, cr, S.minGap);
-  f = fopen(argv[2], "wb"); int h[2] = {n, V}; fwrite(h, 4, 2, f); fwrite(S.x.data(), 24, V, f); fclose(f); return cr != 0;
+  f = fopen(argv[2], "wb"); int h[2] = {n, V}; fwrite(h, 4, 2, f); fwrite(S.x.data(), 24, V, f); fclose(f);
+  double top = *std::max_element(y.begin() + 6 * V, y.end()); vector<V3> vel(V); for (int v = 0; v < V; v++) vel[v] = std::exp(y[6 * V + v] - top) * U(y)[v];
+  if (string(argv[2]) != "/dev/null" && (f = fopen((string(argv[2]) + ".motion").c_str(), "wb"))) { fwrite(vel.data(), 24, V, f); fclose(f); }   // the velocities, for certify.py
+  return cr != 0;
 }
