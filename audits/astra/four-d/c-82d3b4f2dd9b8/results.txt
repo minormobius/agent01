@@ -1,0 +1,67 @@
+Pinned fourchain
+patch 1 annuli, V/E/F 16 36 20 full 4 rim lengths [4, 8]
+patch 2 annuli, V/E/F 35 81 45 full 8 rim lengths [4, 4, 19]
+patch 3 annuli, V/E/F 54 126 70 full 12 rim lengths [4, 4, 4, 30]
+projection 2415 face pairs, all signed margins > 1/64
+period full row rank 45 right inverse norm <= 23
+cut held full row rank 34 right inverse norm <= 27
+ends held full row rank 9 right inverse norm <= 13
+exact periodic unit realization within 1e-9 per coordinate
+mixed folds and all-direction projection obstruction at vertex 0 pass
+Pinned inner
+new bars 20 right inverse norm <= 12
+extension checks 1254 pairs including adjacent periods
+six strict bounds from 21 comparisons and 11 bars on a lifted path
+both link sectors and all eight box corners force piercing of 345
+Pinned shut
+side 1 tip bounds and 45 projected face pairs pass
+UP split point / edge / triangle pairs [3, 6, 3]
+PW split point / edge / triangle pairs [4, 4, 3]
+side -1 tip bounds and 45 projected face pairs pass
+UP split point / edge / triangle pairs [3, 6, 3]
+PW split point / edge / triangle pairs [4, 4, 3]
+Pinned nextstar
+orientation 1
+tip -1 face UCS absolute row error < 9 times 1e-6
+tip 1 face USZ absolute row error < 11 times 1e-6
+orientation -1
+tip -1 face UCS absolute row error < 9 times 1e-6
+tip 1 face USZ absolute row error < 11 times 1e-6
+Pinned twostars
+orientation 1
+three direction bounds, dual error < 16 times 1e-6
+omit UCS projection and 5 additional split pairs pass
+omit USZ projection and 5 additional split pairs pass
+omit UZP projection and 12 additional split pairs pass
+orientation -1
+three direction bounds, dual error < 16 times 1e-6
+omit UCS projection and 5 additional split pairs pass
+omit USZ projection and 5 additional split pairs pass
+omit UZP projection and 12 additional split pairs pass
+Independent geometry
+45 rows, independent SVD right inverse norm <= 10
+34 rows, independent SVD right inverse norm <= 20
+9 rows, independent SVD right inverse norm <= 13
+20 rows, independent SVD right inverse norm <= 9
+1,2,3,9 annuli, directed incidence, closed vertices, Euler counts, 2415 projected pairs pass
+1254 space pairs pass independent integer separation or common-edge tip test
+Independent local
+orientation 1
+11 occurrences, 7 nonsingular comparison blocks, 9 pinned and 9 new dual rows, 6 cone coefficients and 8 piercing corners pass
+orientation -1
+11 occurrences, 7 nonsingular comparison blocks, 9 pinned and 9 new dual rows, 6 cone coefficients and 8 piercing corners pass
+Independent opening
+orientation 1
+UP omit None reduced faces 10 all split pairs by feature [3, 6, 3]
+PW omit None reduced faces 10 all split pairs by feature [4, 4, 3]
+PW omit 0 reduced faces 12 all split pairs by feature [7, 6, 3]
+PW omit 1 reduced faces 12 all split pairs by feature [7, 6, 3]
+PW omit 2 reduced faces 10 all split pairs by feature [9, 8, 6]
+orientation -1
+UP omit None reduced faces 10 all split pairs by feature [3, 6, 3]
+PW omit None reduced faces 10 all split pairs by feature [4, 4, 3]
+PW omit 0 reduced faces 12 all split pairs by feature [7, 6, 3]
+PW omit 1 reduced faces 12 all split pairs by feature [7, 6, 3]
+PW omit 2 reduced faces 10 all split pairs by feature [9, 8, 6]
+Independent fan
+fan rays, determinant, strict sign and length margins pass
