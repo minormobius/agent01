@@ -72,15 +72,20 @@ header > *,
   gap: 10px;
   font-weight: 500;
 }
-button.glass:hover,
-a.glass:hover,
-button[aria-expanded='true'],
-.zoom button:hover,
-.close:hover,
-.full:hover,
-#where:hover,
-#evidence:hover {
+button[aria-expanded='true'] {
   color: var(--accent);
+}
+@media (hover: hover) {
+  button.glass:hover,
+  a.glass:hover,
+  .zoom button:hover,
+  .close:hover,
+  .full:hover,
+  #where:hover,
+  #evidence:hover,
+  #regionList a:hover {
+    color: var(--accent);
+  }
 }
 .group {
   gap: 10px;
@@ -376,9 +381,6 @@ input {
 #regionList a {
   gap: 14px;
   padding: 8px 0;
-}
-#regionList a:hover {
-  color: var(--accent);
 }
 #regionList img {
   width: 60px;

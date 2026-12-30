@@ -47,6 +47,25 @@ async function run(browser, mobile) {
   assert(await el('#cluster').isVisible());
   console.log('Truck from ' + (mobile ? 'globe' : 'flat map'), page.url());
   const pos = await el('#position').textContent();
+  // Text and icons can receive a long press even while another finger steers.
+  const scale = await page.evaluate(() => visualViewport.scale);
+  assert(
+    await page.evaluate(() =>
+      ['#scene', '#velocity', '#jump', '#camera svg'].every((selector) => {
+        const node = document.querySelector(selector);
+        const style = getComputedStyle(node);
+        return (
+          style.userSelect === 'none' &&
+          style.touchAction === 'none' &&
+          ['selectstart', 'contextmenu', 'dblclick'].every(
+            (type) => !node.dispatchEvent(new Event(type, { bubbles: true, cancelable: true })),
+          )
+        );
+      }),
+    ),
+  );
+  await el('#velocity').dblclick();
+  assert(await page.evaluate(() => getSelection().isCollapsed));
   if (mobile) {
     const cdp = await page.context().newCDPSession(page);
     const finger = (box, id, u, v) => ({ x: box.x + box.width * u, y: box.y + box.height * v, id });
@@ -54,6 +73,14 @@ async function run(browser, mobile) {
     const value = async (id) => Number(await el(id).getAttribute('aria-valuenow'));
     const stick = await el('#steer').boundingBox(),
       rail = await el('#rail').boundingBox();
+    const speed = await el('#velocity').boundingBox();
+    await touch('touchStart', [finger(speed, 1, 0.5, 0.5)]);
+    await page.waitForTimeout(700);
+    await touch('touchEnd', []);
+    await el('#velocity').tap();
+    await el('#velocity').tap();
+    assert(await page.evaluate(() => getSelection().isCollapsed));
+    assert.equal(await page.evaluate(() => visualViewport.scale), scale);
     const direction = await el('#bearing').textContent();
     await touch('touchStart', [finger(stick, 1, 0.5, 0.5), finger(rail, 2, 0.5, 0.72)]);
     await touch('touchMove', [finger(stick, 1, 0.71, 0.53), finger(rail, 2, 0.5, 0.33)]);

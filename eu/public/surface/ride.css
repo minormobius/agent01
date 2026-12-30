@@ -18,6 +18,18 @@
 .driving .driveNote {
   display: block;
 }
+/* A hold can start on a label or icon as well as a thumb control. */
+.driving,
+.driving * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+}
+.driving :not(.panel, .panel *) {
+  touch-action: none;
+}
 .driving .glass {
   backdrop-filter: none;
 }
@@ -129,10 +141,6 @@
 #pedals {
   display: none;
 }
-#cockpit button {
-  touch-action: none;
-  -webkit-touch-callout: none;
-}
 #cockpit button:active {
   filter: brightness(1.45);
   transform: scale(0.95);
@@ -174,8 +182,6 @@
   #throttle {
     position: relative;
     pointer-events: auto;
-    touch-action: none;
-    -webkit-touch-callout: none;
     cursor: grab;
     box-shadow:
       0 5px 16px #0004,

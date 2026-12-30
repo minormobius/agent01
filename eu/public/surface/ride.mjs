@@ -6,6 +6,21 @@ const text = (id, s) => {
 };
 const metres = (x) => (x < 1000 ? Math.round(x) + ' m' : (x / 1000).toFixed(2) + ' km');
 export function mount(keys, refresh, engage) {
+  // Keep browser gestures off the driving surface. Leave controls' normal
+  // clicks intact so two quick taps can still fire Hop and Drop.
+  for (const type of ['selectstart', 'dragstart', 'contextmenu', 'dblclick']) {
+    document.body.addEventListener(type, (e) => {
+      if (!e.target.closest?.('.panel')) e.preventDefault();
+    });
+  }
+  // Safari can interpret a second release as smart zoom. These regions
+  // already handle taps and pinches entirely through pointer events.
+  function finishTouch(e) {
+    if (e.cancelable) e.preventDefault();
+  }
+  for (const id of ['scene', 'pedals']) {
+    $(id).addEventListener('touchend', finishTouch, { passive: false });
+  }
   const look = { yaw: 25, pitch: 0, hood: false, zoom: 1 };
   let t,
     turn = 0,
