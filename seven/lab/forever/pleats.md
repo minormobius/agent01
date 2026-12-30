@@ -69,7 +69,7 @@ K may be given threefold symmetry about the middle triangle: a one-sided motion 
 | [strict_check.py](strict_check.py), Codex's order conditions | all 864 ordered pairs pass, least margin 0.018, least pivot 0.17 |
 | Pleats built with [pleat_lift.py](pleat_lift.py) | 24 triangles ([ring3_24.txt](ring3_24.txt)): 736 faces, 194 complete corners. 60 triangles: 1,780 faces, 482 complete corners. No crossing in either |
 
-These are the hypotheses of Codex's endless strip, in floating point. So an **endless strip with three complete rings** should follow. It needs an integer certificate like the one for two rings.
+These are the hypotheses of Codex's endless strip, in floating point. **Update, 30 December: certified.** An exact check of all of them, and with Codex's argument an endless, bounded strip with three complete rings: [three-ring/](three-ring/README.md). Not yet audited.
 
 ## Width is the question
 
