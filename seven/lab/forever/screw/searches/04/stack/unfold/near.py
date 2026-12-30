@@ -1,5 +1,5 @@
 """Does a folded patch open near the fold once second order is allowed?   near.py BASE CENTRE RADIUS SECONDS OUT SEED    env PATCH, RIM as in whole.py
-ORDER=file (one layer order) or ORDERS=file (list from everyway.py), EPS=sizes of the opening; PULL=file pulls a saved open patch back towards the fold.
+ORDER=file (one layer order) or ORDERS=file (list from everyway.py), EPS=sizes of the opening; MOTION=file starts from the exact motion of fewest.py, WATCH=1 keeps only the pairs in reach of a step; PULL=file pulls a saved open patch back towards the fold.
 
 The opening is pinned to a given size along a motion that breaks no condition to first order. Then sequential linear programmes raise the gaps: every two triangles that touch in the fold have a plane
 of their own, free to tilt, and the edges are brought back to exactly 1 after each step. A sheet counts only if no edge passes through any triangle. PULL keeps a given gap and brings the farthest corner as near to its folded place as it can."""
@@ -37,30 +37,41 @@ def newton(x):
         J=csr_matrix((np.c_[w,-w].ravel(),(np.repeat(np.arange(ne),6),np.c_[3*E[:,[0]]+[0,1,2],3*E[:,[1]]+[0,1,2]].ravel())),shape=(ne,n3));x=x+(J.T@splu((J@J.T).tocsc()+1e-13*csr_matrix(np.eye(ne)).tocsc()).solve(g)).reshape(m,3)
     return x
 def climb(x,N,rho,its=30,goal=None,pin=None):
-    "sequential linear programmes for: worst margin (weighted) + average margin, each pair's margin counted up to a cap"
-    c=np.zeros(np_);cap=.3*rho/3;KT=float(os.environ.get('KT','3'));nq=nv+np_
+    "sequential linear programmes for: worst margin (weighted) + average margin up to a cap; only pairs that one step could bring under the cap are in the programme"
+    c=np.zeros(np_);cap=float(os.environ.get('CAP','1'))*.3*rho/3;KT=float(os.environ.get('KT','3'));full=not os.environ.get('WATCH')
     for k,(a,b,sh,_) in enumerate(PR_): va=N[k]@x[T[a]].T;vb=N[k]@x[T[b]].T;c[k]=(va.min()+vb.max())/2 if not sh else N[k]@x[next(iter(sh))]
-    dl=rho/6
-    def marg(x,N,c):
-        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);e_=abs((N[qk]*x[qv]).sum(1)-c[qk]).max() if len(qk) else 0.;p=np.full(np_,9.);np.minimum.at(p,rk,s);return s.min()-e_,KT*(s.min()-e_)+np.minimum(p,cap).mean()
-    t,cur=marg(x,N,c);pad=lambda M:hstack([M,csr_matrix((M.shape[0],np_))]).tocsr();small=0
-    PS=csr_matrix((np.ones(len(rk)),(np.arange(len(rk)),rk)),shape=(len(rk),np_));I_=csr_matrix((np.ones(np_),(np.arange(np_),np.arange(np_))),shape=(np_,np_));TT_=csr_matrix((np.ones(np_),(np.arange(np_),np.full(np_,nv-1))),shape=(np_,nv))
+    dl=float(os.environ.get('DL','.1667'))*rho
+    def per(x,N,c):
+        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);return p,(abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
+    def merit(p,e): t=p.min()-e.max();return t,KT*t+np.minimum(p,cap).mean()
+    p,e=per(x,N,c);t,cur=merit(p,e);small=0;t0=time.time();lim=float(os.environ.get('EACH','999'))
     for it in range(its):
-        w=x[E[:,0]]-x[E[:,1]];J=csr_matrix((np.c_[w,-w].ravel(),(np.repeat(np.arange(ne),6),np.c_[3*E[:,[0]]+[0,1,2],3*E[:,[1]]+[0,1,2]].ravel())),shape=(ne,nv))
-        A=plane_rows(rk,rv,rs,N,x,False);a0=rs*((N[rk]*x[rv]).sum(1)-c[rk]);U_=[csr_matrix((N.ravel(),(np.repeat(np.arange(np_),3),(n3+4*np.arange(np_)[:,None]+[0,1,2]).ravel())),shape=(np_,nv)),J];be=[np.zeros(np_),(1-(w*w).sum(1))/2]
-        if len(qk): U_.append(plane_rows(qk,qv,np.ones(len(qk)),N,x,False));be.append(-((N[qk]*x[qv]).sum(1)-c[qk]))
-        if pin is not None: U_.append(csr_matrix(np.r_[pin[0].ravel(),np.zeros(nv-n3)][None]));be.append(np.array([pin[1]-(pin[0]*(x-P0)).sum()]))
-        lo=np.r_[np.maximum(-dl,(P0-rho-x).ravel()),np.tile([-3*dl]*3+[-1.],np_),-1];hi=np.r_[np.minimum(dl,(P0+rho-x).ravel()),np.tile([3*dl]*3+[1.],np_),1];lo=np.minimum(lo,hi)
-        cost=np.zeros(nq);cost[nv-1]=-KT;cost[nv:]=-1/np_
-        r=linprog(cost,A_ub=vstack([hstack([-A,PS]),hstack([TT_,-I_])]).tocsr(),b_ub=np.r_[a0,np.zeros(np_)],A_eq=pad(vstack(U_)),b_eq=np.concatenate(be),bounds=np.c_[np.r_[lo,np.full(np_,-1.)],np.r_[hi,np.full(np_,cap)]],method='highs')
+        if time.time()-t0>lim: break
+        need=np.zeros(np_,bool);need[p<cap+6*dl]=True;need[qk[e>1e-9]] = True
+        if full: need[:]=True
+        act=np.where(need)[0];na=len(act);loc=np.full(np_,-1);loc[act]=np.arange(na);a_=loc[rk]>=0;Rk,Rv,Rs=loc[rk[a_]],rv[a_],rs[a_];b_=loc[qk]>=0;Qk,Qv=loc[qk[b_]],qv[b_];Na,ca=N[act],c[act];nq=n3+5*na+1
+        def rows_(kk,vv,ss,own):
+            q=len(kk);r=np.arange(q);R=[np.repeat(r,3),np.repeat(r,3),r];C=[(3*vv[:,None]+[0,1,2]).ravel(),(n3+4*kk[:,None]+[0,1,2]).ravel(),n3+4*kk+3];D=[(ss[:,None]*Na[kk]).ravel(),(ss[:,None]*x[vv]).ravel(),-ss]
+            if own: R.append(r);C.append(n3+4*na+kk);D.append(-np.ones(q))
+            return csr_matrix((np.concatenate(D),(np.concatenate(R),np.concatenate(C))),shape=(q,nq))
+        w=x[E[:,0]]-x[E[:,1]];J=csr_matrix((np.c_[w,-w].ravel(),(np.repeat(np.arange(ne),6),np.c_[3*E[:,[0]]+[0,1,2],3*E[:,[1]]+[0,1,2]].ravel())),shape=(ne,nq));z=np.arange(na)
+        U_=[csr_matrix((Na.ravel(),(np.repeat(z,3),(n3+4*z[:,None]+[0,1,2]).ravel())),shape=(na,nq)),J];be=[np.zeros(na),(1-(w*w).sum(1))/2]
+        if len(Qk): U_.append(rows_(Qk,Qv,np.ones(len(Qk)),False));be.append(-((Na[Qk]*x[Qv]).sum(1)-ca[Qk]))
+        if pin is not None: U_.append(csr_matrix(np.r_[pin[0].ravel(),np.zeros(nq-n3)][None]));be.append(np.array([pin[1]-(pin[0]*(x-P0)).sum()]))
+        TT_=csr_matrix((np.r_[np.ones(na),-np.ones(na)],(np.r_[z,z],np.r_[np.full(na,nq-1),n3+4*na+z])),shape=(na,nq))
+        lo=np.r_[np.maximum(-dl,(P0-rho-x).ravel()),np.tile([-3*dl]*3+[-1.],na)];hi=np.r_[np.minimum(dl,(P0+rho-x).ravel()),np.tile([3*dl]*3+[1.],na)];lo=np.minimum(lo,hi);cost=np.zeros(nq);cost[-1]=-KT;cost[n3+4*na:-1]=-1/np_
+        r=linprog(cost,A_ub=vstack([-rows_(Rk,Rv,Rs,True),TT_]).tocsr(),b_ub=np.r_[Rs*((Na[Rk]*x[Rv]).sum(1)-ca[Rk]),np.zeros(na)],A_eq=vstack(U_).tocsr(),b_eq=np.concatenate(be),bounds=np.c_[np.r_[lo,np.full(na+1,-1.)],np.r_[hi,np.full(na,cap),1.]],method=os.environ.get('LP','highs'))
         if r.x is None: dl*=2 if it<3 else .4;continue
-        d=r.x[:n3].reshape(m,3);q=r.x[n3:nv-1].reshape(np_,4);N2=N+q[:,:3];l=np.linalg.norm(N2,axis=1);N2/=l[:,None];c2=(c+q[:,3])/l;x2=newton(x+d)
+        d=r.x[:n3].reshape(m,3);q=r.x[n3:n3+4*na].reshape(na,4);N2,c2=N.copy(),c.copy();Nn=Na+q[:,:3];l=np.linalg.norm(Nn,axis=1);N2[act]=Nn/l[:,None];c2[act]=(ca+q[:,3])/l;x2=newton(x+d)
         if not np.isfinite(x2).all(): dl*=.3;continue
-        t2,new=marg(x2,N2,c2)
+        if not full and len(qk):      # planes nobody watched must still pass through the corner their two triangles share
+            un=~need[qk];c2[qk[un]]=(N2[qk[un]]*x2[qv[un]]).sum(1)
+        p2,e2=per(x2,N2,c2);t2,new=merit(p2,e2)
         if new>cur+1e-13:
-            small=small+1 if new-cur<1e-3*abs(cur) else 0;x,N,c,cur,t=x2,N2,c2,new,t2;dl=min(dl*1.6,rho/3)
+            small=small+1 if new-cur<1e-3*abs(cur) else 0;x,N,c,cur,t,p,e=x2,N2,c2,new,t2,p2,e2;dl=min(dl*1.6,rho/3)
             if small>=4: break
         else: dl*=.35
+        if os.environ.get('LOG'): print(f'   {time.time()-T0:.0f}s step {it} worst {t:.2e} watched {na} trust {dl:.1e}',flush=True)
         if dl<1e-7*rho: break
         if goal is not None and t>goal: break
     return t,x,N,c
@@ -145,6 +156,8 @@ def pinned():
         y,B,r1=bestu[1:];u=(Z_@y).reshape(m,3);mx=abs(u).max()
         if mx<1e-6: ts.append(-9);continue
         lp_.x[:k_]=y
+        if os.environ.get('MOTION'):
+            D_=json.load(open(os.environ['MOTION']));assert [int(v) for v in D_['ids']]==[int(v) for v in used];u=np.array(D_['P'])-P0;mx=abs(u).max()
         u/=mx;zero=int(((B@lp_.x[:k_]/mx<1e-7)&(r1>0)).sum())
         N=[]
         for a,b,sh,cs in PR_:

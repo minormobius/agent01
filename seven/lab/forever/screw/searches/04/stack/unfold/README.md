@@ -71,12 +71,33 @@ these surfaces gave another 16 impossible patches and one that can be built (bel
 | `base_12_11` | 2.6e-2 / .199 | 2.8e-3 / .069 | 2.8e-4 / .025 | 2.8e-5 / .0087 | 2.0 to 2.3 |
 
 The layer order never changes on the way in, two corner pairs stay nested, and no edge passes through a triangle. A gap that shrinks like the square is invisible to first order, so this agrees with the table of NOs. `bash opens.sh` repeats all of it in about a minute.
-Both ends of each pull are in `sheets/patch_open_*` and `sheets/patch_near_*`, certified (closest parts at least 2.2e-6, exact sheet within 1e-14).
+Both ends of each pull are in `sheets/patch_open_*` and `sheets/patch_near_*`, certified (closest parts at least 2.2e-6, exact sheet within 2e-14).
 
 **How it was found.** Of the 15,200 mouth patterns, the ones with only two nested places were tried first. Between 2 and 10 of the first 26 to 210 orders opened, depending on the surface.
 **Controls.** The 37-triangle patch opens with its known order. Two whole stars with nested folds also open to second order, though not to first. The method can miss: from its own known order it failed to open the plain 3-layer disk, which does open. So a NO from `near.py` means nothing; only its sheets count.
 
 **What this does not show.** That whole disks of 6 or more layers open: many patches would have to open at once. "As close as we looked" is 0.003 to 0.009, not a proof of the limit.
+
+## Growing the open patch
+
+Does a patch still open with its surroundings attached? [ring.py](ring.py) adds a round of neighbours to the FCC patch: 34, 69, 124, 193, 302 triangles.
+
+The order of the layers decides it. [fewest.py](fewest.py) asks for the order that leaves the fewest gaps shut to first order. Nested corners must be level, may have no slide, and every other shut gap costs one.
+
+| FCC patch | Nested corner pairs allowed | Fewest gaps shut to first order | Opens to second order? |
+| --- | ---: | ---: | --- |
+| 34 triangles | 2 | 1 | yes, 47 of 47 tries (about 1 in 3 with other orders) |
+| 69 triangles | 4 (uses 3) | 3, all among the corners 5, 696, 698 | yes: `sheets/patch_69.json`, certified, closest parts 1.9e-4 |
+| 124 triangles, inner order as above | 3 | no such order | |
+| 124 triangles, inner order as above | 6 | more than 14 | not tried |
+| 124 triangles, order free | 6 | at least 1, not finished | not tried |
+
+So at 69 triangles the second-order trouble sits at one small spot and the rest opens the ordinary way. But the best order for 69 triangles is a bad one for 124, so the order has to be chosen for the larger patch from the start.
+On `base_12_1` the 61-triangle patch already needs more than 12 (at most 4 nested), so the FCC surface looks best.
+
+`bash ring69.sh` repeats the first two rows and the sheet in about a minute.
+
+**Not working yet.** The whole 6-layer disk. The best motions found for it still break about 70 to 120 conditions, and a sheet built from one has 1,650 crossing pairs of triangles. The order there was picked for few nested places, not for few shut gaps.
 
 ## Corrections
 
@@ -89,5 +110,5 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. A 6-layer disk to second order: order the layers so that nesting appears only in patches like these, start from the first-order motion that ignores the nested places (it exists), and repair with `near.py`'s method, adding triangle pairs only as they come close.
-2. Find the second-order rule behind the patch by hand. If the opening can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
+1. The order for 124 triangles with the fewest shut gaps, then its sheet. If the number stays small ring after ring, the 6-layer disk should follow; if it grows quickly, say so.
+2. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
