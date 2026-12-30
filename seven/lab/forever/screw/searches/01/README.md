@@ -8,9 +8,13 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A local chord obstruction without a prescribed axis or limiting positions](antiprism_chords.md)** · [Exact branch check](antiprism_chords.py)
+
+On any fully starred forward alternating strip, infinitely often the squared three-step chord stays a fixed amount away from 1+√2 or the squared four-step chord exceeds 3. This excludes a neighborhood of the antiprism. The tolerance is existential. Other strip geometries remain open.
+
 **[Both full rims are impossible for any approach to the square antiprism](antiprism_both.md)** · [Replay](antiprism_both.cpp)
 
-The rim tips converge separately at the eight labels by an order argument in a transverse disk. Both rims would require at least four exceptional labels split between them, while four such labels must all have the same parity. The argument allows superexponential convergence and all refits of the tips. Other limiting shapes remain open.
+The rim tips converge separately at the eight labels by an order argument in a transverse disk. Both rims would require at least four exceptional labels split between them, while four such labels must all have the same parity. The argument allows superexponential convergence and all refits of the tips. The local chord result above extends this to nearby limiting shapes.
 
 **[A complete rim forces faster decay than every exponential](antiprism_irregular.md)** · [Interval checker](antiprism_irregular.cpp)
 

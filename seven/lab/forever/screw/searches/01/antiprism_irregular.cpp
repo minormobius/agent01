@@ -137,6 +137,9 @@ void hub(){
         }
     }
     assert(w0.z.l>0&&w1.z.l>0);
+    // The perturbed-octet argument also uses strict endpoint signs off wp.
+    for(V v:{w0,w1})assert(dot(na,v).l>0&&dot(nc,v).l>0);
+    assert(dot(na,wp).l>0); // nc.wp = (u x c).(-c) = 0 identically
 }
 void controls(){
     // Original constructive pair and its reversal, tested on the wider cone.
