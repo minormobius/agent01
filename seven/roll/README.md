@@ -11,7 +11,7 @@ Nothing here proves anything about the endless sheet. Finite sheets only. Not se
 
 ```bash
 F="-O3 -march=native -ffast-math -fopenmp -std=c++17"
-for p in roll measure selftest freedom; do g++ $F -o $p $p.cpp; done
+for p in roll measure selftest freedom nextlayer outward; do g++ $F -o $p $p.cpp; done
 ./roll --to 7 --seed 3 --threads 4 --dt .02 --mu 3e-6 --margin .7 --skin .15 --hub .1 --level 1e-4 --settle 60 --out o3   # ~11 s on 4 cores
 ./selftest o3/sheet_7.bin          # 8 checks: contact search, held corners, no tunnelling, unit edges
 python3 -I check.py o3/sheet_7.bin # an independent check, sharing no code with the solver; takes patches too
@@ -30,6 +30,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `solver.hpp` | the barrier solver: springs on the edges, a repulsion between parts closer than `dhat`, Newton steps by conjugate gradients, a step filter, an incremental contact list |
 | `roll.cpp` | growth: a new layer is planted full size by dynamic programming along the rim, strained stars are cut and planted again, the springs are stiffened as the strain falls |
 | `local.hpp` | local Monte Carlo: take out one star or branch, plant it elsewhere, relax only its surroundings, keep it if the energy is lower. Many at once, one a thread |
+| `nextlayer.cpp` | with the sheet held still: at how many rim corners is there no way to complete the star without a crossing |
 | `measure.cpp`, `ensemble.sh`, `ensemble.py` | many sheets and their measurements |
 | `freedom.cpp` | the room left: how much of its range can a rim star swing through |
 | `check.py` | the independent check |
@@ -177,8 +178,34 @@ alone would say, though the gain is modest (the line above gives 5.39 for that d
 
 Growing it on with `roll --from` works (four seeds, 6 and then 7 layers, all eight sheets pass `check.py`), but the solver opens
 the folds at once: at 6 layers the spacing is 1.08 and the alignment 0.35, like any rolled sheet. The seven-layer sheets keep a free
-share of 0.104 to 0.116, a little over random. So this did not test folded growth to 7 layers. That needs a solver that plants each new star parallel
-to what is already there and does not push layers apart.
+share of 0.104 to 0.116, a little over random. So this did not test folded growth to 7 layers.
+
+**With the folds held closed there is no sixth layer on this sheet.** `roll --hold` keeps the inner rings where they are; with a contact range of 0.05 or 0.02 (the folds are 0.10 apart) and
+45 s, the sixth layer gets this far:
+
+| held | sixth layer grown | corners absent | worst edge |
+|---|---|---|---|
+| rings 0 to 5 | 66%, 68% | 99, 89 | 28%, 35% off |
+| rings 0 to 4 | 74%, 75% | 35, 31 | 26%, 31% off |
+| rings 0 to 3 | 80% | 29 | 14% off |
+| rings 0 to 2 | 89% | 41 | 13% off |
+
+`nextlayer.cpp` says why. It holds the sheet still and tries to complete the star of each rim corner alone with random unit triangles that cross nothing:
+
+| sheet | layers | rim corners | none of 4,000 completions fits at |
+|---|---|---|---|
+| folded (`five.json`) | 5 | 385 | **200** (180 with 100,000 tries) |
+| rolled, seeds 9001 and 9002 | 5 | 385 | 3, 0 |
+| `outward_5a.bin` | 5 | 385 | 0 |
+| rolled, seeds 9001 and 9002 | 6 | 1,008 | 31, 31 (3%) |
+| rolled, seeds 9001, 9002, 9003 | 7 | 2,639 | 694, 679, 681 (26%); 571 for 9002 with 40,000 tries |
+| resisting folds (`--bend` 2e-4, 3e-4) | 7 | 2,639 | 1,029, 1,060 (40%) |
+
+At about half of the rim corners of `five.json` the folds have to open before the star can be finished. This is a random search, not a proof, and it is about this one choice of folds. It gives no false alarm on
+the first 5 layers of a finished 6-layer and a finished 7-layer sheet, where every completion is known to exist (0 of 770 corners).
+
+The same table fits what happens at layer 8: at 7 layers a quarter of the rim corners cannot be completed unless the inside moves, and sheets that resist folds are worse in this respect, though their rim stars have
+more room. That may be why the extra room did not help there.
 
 ## Resisting folds: the lever that works
 
@@ -363,5 +390,5 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Growing magical-thompson's folded sheet without opening it.
-2. Only if somebody needs it: six layers from many starts with `turns.py`, on GitHub runners. 3, 4 and 5 layers are answered.
+Nothing is open that somebody asked for. Movable sheets are answered for 3, 4 and 5 layers, the folded sheet cannot take a sixth layer with its folds held, and rolled sheets jam at layer 8.
+If somebody needs it: six movable layers from many starts with `turns.py`, on GitHub runners.
