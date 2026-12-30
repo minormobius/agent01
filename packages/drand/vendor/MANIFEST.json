@@ -1,0 +1,90 @@
+{
+  "packages": {
+    "noble-curves": {
+      "npm": "@noble/curves",
+      "version": "1.9.7",
+      "integrity": "sha512-gbKGcRUYIjA3/zCCNaWDciTMFI0dCkvou3TL8Zmy5Nc7sJ47a0jtOeZoTaMxkuqRo9cRhjOdZJXegxYE5FN/xw=="
+    },
+    "noble-hashes": {
+      "npm": "@noble/hashes",
+      "version": "1.8.0",
+      "integrity": "sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A=="
+    }
+  },
+  "files": {
+    "noble-curves/abstract/bls.js": {
+      "upstream_sha256": "b0a259aedf886fa60dc3936d16ab8b961fe5c1940e92081c18321e8e001ea455"
+    },
+    "noble-curves/abstract/curve.js": {
+      "upstream_sha256": "3aa6e31b64ee99cfeaa4e64764e0d262d8736128ebd001a9e680bc9dcf66f01d"
+    },
+    "noble-curves/abstract/hash-to-curve.js": {
+      "upstream_sha256": "52d3315f4e9bf3ad9c901deaeb2fe861c6ea2f92ff8c9f792653b7751117413f"
+    },
+    "noble-curves/abstract/modular.js": {
+      "upstream_sha256": "5b42d5ff746ac099400e96c036572548d71822bc0826de506922d66202e7ce4c"
+    },
+    "noble-curves/abstract/tower.js": {
+      "upstream_sha256": "c7a03a475a6398ca57201718b7f3cf66d804f6252f93fe5278a11faa5a047391"
+    },
+    "noble-curves/abstract/weierstrass.js": {
+      "upstream_sha256": "4ff51e1b94f9139c5bdda2a4ed91474f5af370c5a2cfeb21ec3600a2a4976e28",
+      "edits": [
+        [
+          "'@noble/hashes/hmac.js'",
+          "'../../noble-hashes/hmac.js'"
+        ],
+        [
+          "'@noble/hashes/utils'",
+          "'../../noble-hashes/utils.js'"
+        ]
+      ]
+    },
+    "noble-curves/bls12-381.js": {
+      "upstream_sha256": "9191a3767d0d18e9bd8ffb2dd2a455b02ca21491d4460bcece9088ebcb305119",
+      "edits": [
+        [
+          "'@noble/hashes/sha2.js'",
+          "'../noble-hashes/sha2.js'"
+        ]
+      ]
+    },
+    "noble-curves/utils.js": {
+      "upstream_sha256": "f293043fc8020d5a928b4fd0c2b29b0d4aa23eca7b17f6b449484ba5e74ccdf3",
+      "edits": [
+        [
+          "'@noble/hashes/utils.js'",
+          "'../noble-hashes/utils.js'"
+        ],
+        [
+          "'@noble/hashes/utils.js'",
+          "'../noble-hashes/utils.js'"
+        ]
+      ]
+    },
+    "noble-hashes/_md.js": {
+      "upstream_sha256": "cefb1557e7715cb2117c83f82ef3e3175c7e0391c80bd5795b2d4effc45fc582"
+    },
+    "noble-hashes/_u64.js": {
+      "upstream_sha256": "e48c0cfc10810439a4807b46db136ce603a3fa09b62584f513ef2f3ca496af54"
+    },
+    "noble-hashes/cryptoNode.js": {
+      "upstream_sha256": "26f80c6a85b6ef7bfd83b99d95b2b5ba8764397b9465feff32e81ba4e6416619"
+    },
+    "noble-hashes/hmac.js": {
+      "upstream_sha256": "a330af1af3fb00ebdbba2f023dd5e023aa367669081cd51c7d172eb499533d0b"
+    },
+    "noble-hashes/sha2.js": {
+      "upstream_sha256": "e729088b82e5450bff54c3a0013582aa42e1fe8f58dd31f5967f6ebe34c52299"
+    },
+    "noble-hashes/utils.js": {
+      "upstream_sha256": "4cf4c1e05affedcb4fd584a43d76ae1a3711e34a36e2251b90c27e33ecc74fad",
+      "edits": [
+        [
+          "'@noble/hashes/crypto'",
+          "'./cryptoNode.js'"
+        ]
+      ]
+    }
+  }
+}

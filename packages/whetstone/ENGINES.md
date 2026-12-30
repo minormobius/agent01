@@ -48,6 +48,7 @@ any other work.
 |---|---|---|---|
 | `cad` | `packages/cad` (without `bakeoff/`) | `node agent/build.mjs bench:plate` | `SKILL.md` |
 | `dataviz` | `packages/dataviz` | `node dataviz.selftest.mjs` | `README.md` |
+| `drand` | `packages/drand` | `node verify-join.mjs --health` | `README.md` |
 
 Next to write, when a project needs it: **sound**. Tape's enclosure needs one: the response of a
 small driver in a sealed or ported printed box (Thiele–Small parameters in, a frequency response

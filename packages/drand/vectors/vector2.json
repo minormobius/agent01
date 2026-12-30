@@ -1,0 +1,18 @@
+{
+  "why": "Turn vector 2 of the drand dice (Modulo, CHOICE 11-23 §2); passed by two desks on 2026-11-23.",
+  "round": 33613531,
+  "cid": "bafyreialr23sfjl6ibj63sgwjlmv2672jsq7cpubxifm7we6xrxx66blty",
+  "faces": [
+    3,
+    5,
+    1,
+    6,
+    2
+  ],
+  "pin": "a5064479a1ea330c",
+  "body": {
+    "round": 33613531,
+    "randomness": "c38c57f5062800921edaaae68382ed21de3831e66628379578e69ff56999eaad",
+    "signature": "8598e60ad313cf4bfca3a13cedb2c38a632c15f7cd499ae86bb86dc6f6170eeeb86fea5fd62c4432b2a0098851034b57"
+  }
+}

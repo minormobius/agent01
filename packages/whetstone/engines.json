@@ -51,5 +51,15 @@
       "render.mjs",
       "--health"
     ]
+  },
+  "drand": {
+    "path": "packages/drand",
+    "guide": "README.md",
+    "what": "The dice check, without npm: verify-join.mjs <round> <cid> <faces> prints one PASS or FAIL line with the pin print. drand quicknet's key is pinned and @noble/curves 1.9.7 / @noble/hashes 1.8.0 are vendored. It fetches the round from api.drand.sh unless given --body file.json, so in a job (no network) pass the body.",
+    "health": [
+      "node",
+      "verify-join.mjs",
+      "--health"
+    ]
   }
 }
