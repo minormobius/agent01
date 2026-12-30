@@ -1,0 +1,75 @@
+# Thread 01 · When two individually movable disks cannot move together
+
+30 December 2026 · Computer-assisted proof draft for independent audit
+[Proof and constants](proof.md) · [Integer checks](verify.py) · [Discovery](search.py) · [Research brief](../../ten_threads.md#01)
+
+**Result.** There are embedded exact unit patches of the triangular tiling with seven faces per vertex for which checking one edge at a time misses an obstruction. Even checking every complete wheel separately can miss one. Here are two examples and a classification of **every subset of their edge lengths**. These are local exclusions for specified shapes. The existence of an infinite injective unit sheet in three dimensions remains open.
+
+A wheel has seven spokes and seven rim edges. The patch includes the seven triangles at **each** of its eight sites. Two adjacent wheels share sites and edges. We always use the given vertex labels and one common spatial alignment.
+
+## What can move?
+
+Start at an exact unit realization within $10^{-10}$ per vertex of the listed coordinates. Select any subset of the patch edges to keep at length one. A pass gives a smooth family through this realization, with every two distinct nearby times giving disjoint embedded affine patches. An exclusion rules out even **two** disjoint copies near the listed coordinates with matching selected lengths. The lengths of unselected edges can change.
+
+| | A · One wheel | B · Two adjacent wheels |
+|---|---|---|
+| Coordinates and centers | [unzipped 4](../../../../sheets/unzipped_4.json), 25 | [unzipped 3](../../../../sheets/unzipped_3.json), 0 and 6 |
+| Patch vertices, edges, triangles | 29, 63, 35 | 40, 89, 50 |
+| Wheel sites and bars | 8, 14 | 12, 23 |
+| Sizes of all minimal excluding sets | 2, 5, 8, 8 | 9, 9, 10, 11, 11 |
+| Excluded selections of wheel bars | 4,384 of 16,384 | 29,696 of 8,388,608 |
+| Passing selections of wheel bars | 12,000 | 8,358,912 |
+| Extra bars whose selection never changes the verdict | 49 | 66 |
+
+**A.** For each of the 14 wheel edges, both endpoint stars together can separate with every edge of their 12 triangles at unit length. Yet keeping just **45–77 and 76–77** fixed blocks separation of the patch. Signed weights $-1,+2$ suffice. Of all 63 single edges one could release while keeping the other 62 exact, **only 76–77 works**. In the positive normal order it must shorten.
+
+**B.** Each radius-two disk by itself can separate with **all 63 lengths exact**, starting from its restriction of the same realization. Their 50-triangle union cannot. Every selection of up to eight of its 89 lengths permits separation. The following seven edges occur in every minimal obstruction.
+
+    0–4    0–7    3–4    4–5    5–12    6–7    6–12
+
+Add 0–5 and 5–6, or add 0–3 and 0–5, to get the two smallest obstructions. Releasing any one of the seven common edges permits separation with the other **88** edges exact. No other single release works. With the stored face orientation, 0–4, 0–7 and 5–12 must shorten when individually released. The other four must lengthen.
+
+These claims include all selections of the outer edges. For each maximal passing selection of wheel bars we checked a motion with **every outer bar fixed**. Each minimal exclusion uses only wheel bars. Thus the counts in the table multiply by $2^{49}$ or $2^{66}$ for the complete patches. The coverage check uses inclusion-exclusion on short lists, without iterating over $2^{89}$ subsets.
+
+## Replay
+
+Run in this directory with Python 3.10 or later. The certificate uses only the standard library. Run without optimization, since assertions are proof checks.
+
+```sh
+python3 -BS verify.py
+(cd ../.. && python3 -BS order_lock.py)
+(cd ../../../../refit/bridges/complete && python3 -BS verify_full.py | diff -u run.txt -)
+```
+
+Expected outputs include the two rows below. The second command also checks the previous 24 directed mouth incidences. The last command should produce no diff.
+
+```text
+minimal sizes [2, 5, 8, 8] excluded 4384 movable 12000 total 16384
+minimal sizes [9, 9, 10, 11, 11] excluded 29696 movable 8358912 total 8388608
+```
+
+**Controls.** The stored [C and D frames](../../../../refit/bridges/complete/README.md) each supply 232 complete wheels and 546 adjacent pairs. Restricting their stored motions gives positive corner cosines above 0.0549 and 0.0188 respectively, with all axial residuals below $10^{-180}$. The local check verifies those rational bounds. For the correction to exact frame data see the separate frame argument.
+
+## Using the filter in threads 04 and 05
+
+Input is JSON with `P` an array of three-dimensional positions on the $10^{-12}$ grid and `T` an array of coherently oriented triangles with zero-based integer indices. Place the full stars of all wheel sites in the input. A chart with identifications needs to be lifted to separate vertex labels first. Match the proposed combinatorics to the tiling separately.
+
+The optional search uses NumPy and SciPy. With no centers specified it scans every complete wheel and pair for a strictly positive force on every site. A missing hit, an unsupported cone or a solver failure leaves that patch undecided. With `--frontier` the search proposes minimal and maximal selections. Only the saved witnesses and proof checks give the classification above.
+
+```sh
+python3 -B search.py ../../../../sheets/unzipped_4.json --centers 25 --frontier --ppm 1000 --certify 20 350
+python3 -B search.py ../../../../sheets/unzipped_3.json --centers 0 6 --frontier --ppm 1000 --certify 20 350
+python3 -B search.py --motions > /tmp/seven-01-motions.json
+```
+
+The last command regenerates velocity proposals. Different LP versions may choose different witnesses. The saved [motions](motions.json) list integer triples scaled by $10^{11}$ in increasing local vertex ID order. In [patch.py](patch.py) each bit mask indexes the lexicographically sorted undirected wheel bars, starting with bit zero. Weights follow the same order on the selected bars.
+
+A force margin is measured per unit incident absolute weight. The two arguments to `--certify` give a per-vertex radius and a lower bound on the weighted length change per unit weighted separation. All three numbers use parts per million. The following values pass independently of the LP.
+
+| Selection | Force margin | Radius | Length coefficient |
+|---|---:|---:|---:|
+| Every listed minimal exclusion | 0.001 | 0.000020 | 0.000350 |
+| A, two-edge example | 0.087 | 0.002 | 0.022 |
+| B, first nine-edge example | 0.015 | 0.0003 | 0.005 |
+
+For a proposed repeating construction, test the overlap before accepting two individually feasible pieces. An exclusion applies to two disjoint copies in the **same** coordinate neighborhood. Passing a local test gives no extension theorem. The next construction question is whether two consecutive overlaps can accommodate each other's required displacement on the shared vertices, with every edge kept unit.
