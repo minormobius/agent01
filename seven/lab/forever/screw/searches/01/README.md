@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[62 of 89 sixth-ring fans and exact obstructions at every isolated gap](long_wave.md)** · [Replay](long_arcs.py) · [Witness](long_shift.json) · [Joint solver](long_relax.py)
+
+The longest completed run now has 29 centers. A refit closes 132 beyond its proved local obstruction. A separate strip closes 81 in exchange for 130, where three retained triangles force a new obstruction.
+
 **[Joint refit to 52 sixth-ring fans and a sharp three-point bound](long_joint.md)** · [Replay](long_joint.py) · [Witness](long_joint.json)
 
 Five of the six isolated gaps in the 46-fan control now close together. The remaining one, 81, requires moving one of its center or two tips by more than .202531 from this record.
