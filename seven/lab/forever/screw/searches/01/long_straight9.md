@@ -60,4 +60,4 @@ python3 -BS long_straight8_joint.py
 python3 -BS long_straight9.py
 ```
 
-Next try the 89 interior children of the 34. The test for an induction would have to control the shared edge tips at both ends of each sector and all encounters with older faces through arbitrarily many steps. The spacing table alone supplies neither condition.
+The [next replay](long_straight10.md) closes exactly 82 of the 89 interior children on a refitted ninth band. The test for an induction would have to control the shared edge tips at both ends of each sector and all encounters with older faces through arbitrarily many steps. The spacing table alone supplies neither condition.

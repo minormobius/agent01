@@ -87,15 +87,6 @@ def build(complete):
 
 
 def spacing(p, groups, complete):
-    # At positive offsets omit just the products already ruled out by
-    # the strict witnesses below. At offset zero test the maximal state.
-    def entries(m):
-        return [(h, g, box(lifted(p, g, m))) for h in range(6, 10) for g in groups[h]]
-
-    low = entries(0)
-    heights = [move(p[t], m)[2] for h, g, b in low for t, m in g]
-    span = (max(z.hi for z in heights) - min(z.lo for z in heights)) // Q
-    assert span == (4 if complete else 3)
     # Minimal forbidden pairs of depths (lower, upper), with a strict crossing
     # of two indicated triangles. Every higher level contains the lower ones.
     bad = {
@@ -105,25 +96,54 @@ def spacing(p, groups, complete):
     if complete:
         bad[2] = (7, 8, (322, 843, 844), (847, 2218, 1370), 2)
         bad[3] = (8, 9, (521, 1365, 2211), (1374, 5824, 3599), 2)
+    result = check_spacing(
+        p, groups, {k: [v] for k, v in bad.items()}, 4 if complete else 3
+    )
+    assert result == ((1505032, 9746) if complete else (1163787, 9698))
+
+
+def check_spacing(p, groups, bad, last):
+    # At positive offsets omit just the products already ruled out by
+    # the strict witnesses below. At offset zero test the maximal state.
+    def entries(m):
+        return [
+            (h, g, box(lifted(p, g, m)))
+            for h in range(6, len(groups))
+            for g in groups[h]
+        ]
+
+    low = entries(0)
+    heights = [move(p[t], m)[2] for h, g, b in low for t, m in g]
+    span = (max(z.hi for z in heights) - min(z.lo for z in heights)) // Q
+    assert span == last
+    allowed = {
+        (m, h, d)
+        for m in range(span + 1)
+        for h in range(6, len(groups))
+        for d in range(6, len(groups))
+        if not any(d >= a and h >= b for a, b, *_ in bad.get(m, ()))
+    }
     tested = near = 0
     for m in range(span + 1):
         for i, (h, g, (l, r, b, u, t, w, y)) in enumerate(entries(m)):
             for d, f, (L, R, B, U, T, W, x) in (low if m else low[:i]):
-                if m in bad and d >= bad[m][0] and h >= bad[m][1]:
+                if (m, h, d) not in allowed:
                     continue
                 tested += 1
                 if l > R or L > r or b > U or B > u or t > W or T > w:
                     continue
                 near += 1
                 compare(x, y, 0)
-    assert (tested, near) == ((1505032, 9746) if complete else (1163787, 9698))
     print("last offset", span, "compatible pairs", tested, "overlapping boxes", near)
-    for m, (d, h, lower, upper, j) in bad.items():
-        f = tuple((t, 0) for t in lower)
-        g = tuple((t, 0) for t in upper)
-        assert f in groups[d] and g in groups[h]
-        assert strict(dets([move(p[i], m) for i, k in g], [p[i] for i, k in f], j))
-        print("strict crossing", m, f, g, j)
+    for m, entries_at_m in bad.items():
+        assert 0 < m <= span
+        for d, h, lower, upper, j in entries_at_m:
+            f = tuple((t, 0) for t in lower)
+            g = tuple((t, 0) for t in upper)
+            assert f in groups[d] and g in groups[h]
+            assert strict(dets([move(p[i], m) for i, k in g], [p[i] for i, k in f], j))
+            print("strict crossing", m, f, g, j)
+    return tested, near
 
 
 def exclude(p, groups, e):

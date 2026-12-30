@@ -72,12 +72,38 @@ def star(v, cert, e):
     )
 
 
-def check_fan(v, cert, e, p, core, rows, faces, fans, order, old, defer=None):
-    pt = locate(p, move, e)
+def check_fan(
+    v,
+    cert,
+    e,
+    p,
+    core,
+    rows,
+    faces,
+    fans,
+    order,
+    old,
+    defer=None,
+    *,
+    reverse=False,
+    exempt=None,
+    reads=None,
+):
+    point = locate(p, move, e)
+
+    def pt(label):
+        if reads is not None:
+            reads.add(label)
+        return point(label)
+
     assert v not in (order[0], order[-1])
     l, r, *private = fans[v]
     assert rows[l][1] == rows[r][0] == (v, 0)
     fs = [(a, (i, 0), b) for i in (l, r) for a, b in [rows[i]]]
+    if reverse:
+        l, r = r, l
+        private.reverse()
+        fans = {v: [l, r, *private]}
     path = [l, *private, r]
     fs += [((v, 0), (t, 0), (w, 0)) for t, w in zip(path, path[1:])]
     assert set(map(canonical, fs)) <= set(map(canonical, faces))
@@ -92,6 +118,7 @@ def check_fan(v, cert, e, p, core, rows, faces, fans, order, old, defer=None):
         old=old,
         base_faces=core,
         defer=defer,
+        exempt=exempt,
     )
 
 
