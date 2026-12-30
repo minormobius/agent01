@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 89 adjacent pair decisions and the simultaneous bound 64 to 74](long_shared.md)** · [Replay](long_shared.py) · [Joint witnesses](long_shared_fits.json)
+
+Centers 65 and 99 demand incompatible angles at tip 188. Centers 80 and 127 disagree at 216. Each of the four is possible alone, even though neither pair is possible on this five-ring geometry.
+
 **[All 89 individual fan decisions after stripping the sixth band](long_free.md)** · [Replay](long_free.py) · [Additional placements](long_free_fits.json) · [Exclusions](long_free_cells.json)
 
 On the inner strip of the 64-fan record, 76 centers can close individually. Thirteen require moving the inner strip even with every new tip free.

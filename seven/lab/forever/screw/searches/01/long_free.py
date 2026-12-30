@@ -148,6 +148,25 @@ def middle_cut(left, right, test):
         assert strict([z for x, y in product(left.X, right.X) for z in terms(x, y)])
 
 
+class Bare:
+    """A right edge-tip arc when the fan needs just one private tip."""
+
+    def __init__(self, point, C, tip, U, top, apex):
+        self.args = point, C, tip
+        self.U = U
+        self.X = [u for u, _ in U]
+        (b,) = [q for q in rows[tip] if q != C]
+        self.a = sub(point(b), point(C))
+        self.top = top
+        self.t = sub(point(top), point(C))
+        self.apex = apex
+
+    def halves(self, axis):
+        assert axis == 0
+        for i, U in enumerate(split(self.U)):
+            yield Bare(*self.args, U, self.top, None if i else self.apex)
+
+
 def cone(left, right, z, index, weak=None):
     """Certify a crossing, or return the one sign that suffices for it."""
     vectors = [
@@ -159,6 +178,9 @@ def cone(left, right, z, index, weak=None):
         [right.a],
         [z],
     ]
+    bare = isinstance(right, Bare)
+    if bare:
+        vectors[4:6] = [[right.a], [right.t]]
     i, j = divmod(index, 7)
     assert 0 <= i < i + 1 < j <= 6 and (i, j) != (0, 6)
     a, b, c, d = i, i + 1, j, (j + 1) % 7
@@ -174,22 +196,18 @@ def cone(left, right, z, index, weak=None):
 
         def at(h):
             for idx, x in enumerate(vectors[h]):
-                coincident = (
-                    h == 6
-                    or idx == 0
-                    and (
-                        h == 1
-                        and left.apex is not None
-                        or h == 4
-                        and right.apex is not None
-                    )
-                )
-                yield x, int(coincident)
+                # Equal labels only at the excluded start of an edge arc.
+                label = h
+                if idx == 0 and h == 1 and left.apex is not None:
+                    label = 6
+                if idx == 0 and h == (3 if bare else 4) and right.apex is not None:
+                    label = 5 if bare else 6
+                yield x, label
 
         for (y, j1), (w, j2) in product(at(s), at(t)):
             n = cross(y, w) if sgn == 1 else cross(w, y)
             for x, j0 in at(r):
-                if j0 + j1 + j2 < 2:
+                if len({j0, j1, j2}) == 3:
                     values.append(dot(x, n))
     assert values
     if weak is None:
@@ -203,11 +221,15 @@ def cone(left, right, z, index, weak=None):
         return missing
 
 
-def verify(v, point, certificate):
+def verify(v, point, certificate, exempt=None):
     sides, table, tree = certificate
-    l, r, x, y = fans[v]
+    l, r, *private = fans[v]
+    bare = len(private) == 1
+    assert len(private) in (1, 2)
+    exempt = {} if exempt is None else exempt
+    assert set(exempt) <= {l, r}
     C = (v, 0)
-    path = [l, x, y, r]
+    path = [l, *private, r]
     assert C in rows[l] and C in rows[r]
     assert all((C, (a, 0), (b, 0)) in faces for a, b in zip(path, path[1:]))
     cuts = []
@@ -234,9 +256,12 @@ def verify(v, point, certificate):
                 A.pierce(cuts[k])
                 counts["pre"] += 1
 
-        arcs = edge_arcs(point, tip, record, point(C), counts)
+        arcs = edge_arcs(point, tip, record, point(C), counts, exempt.get(tip, ()))
         for U, (_, lo, _) in zip(arcs, record[2], strict=True):
             apex = tuple(record[0]) if lo == 0 else None
+            if bare and tip == r:
+                out.append(Bare(point, C, tip, U, tuple(record[0]), apex))
+                continue
             for sign in (1, -1):
                 visit(Patch(point, C, tip, U, sign, apex))
         assert next(stream, None) is None
@@ -244,10 +269,14 @@ def verify(v, point, certificate):
 
     assert len(sides) == 2
     L, R = side(l, sides[0]), side(r, sides[1])
-    # edge_arcs has checked the two old faces. Both meet at z.
-    assert sides[0][0][0] == sides[1][0][0]
-    assert len({C, *rows[l], *rows[r], tuple(sides[0][0][0])}) == 4
-    z = sub(point(tuple(sides[0][0][0])), point(C))
+    # The two old faces meet at z, or have one further old face between them.
+    p, q = (tuple(side[0][0]) for side in sides)
+    if bare:
+        assert any(set(f) == {C, p, q} for f in base_faces)
+    else:
+        assert p == q
+    assert len({C, *rows[l], *rows[r], p, q}) == 4 + int(bare)
+    z = sub(point(p), point(C))
     stream = iter(tree)
 
     def join(A, B):

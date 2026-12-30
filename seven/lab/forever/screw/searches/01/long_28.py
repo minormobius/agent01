@@ -46,7 +46,7 @@ def old(f):
     return f
 
 
-def edge_arcs(point, tip, source, origin, counts):
+def edge_arcs(point, tip, source, origin, counts, exempt=()):
     """Discard the complement of the suggested arcs with signed-volume tests."""
     top, tests, allowed = source
     top = tuple(top)
@@ -67,6 +67,10 @@ def edge_arcs(point, tip, source, origin, counts):
     assert all(s in (1, -1) and 0 <= a < b <= D for s, a, b in allowed)
 
     def cover(P, lo, hi):
+        # An optional list of dyadic cells handled at the OTHER end of
+        # a shared tip. Defaults to the empty list for full exclusions.
+        if any(s == sign and a <= lo and hi <= b for s, a, b in exempt):
+            return
         if any(s == sign and a <= lo and hi <= b for s, a, b in allowed):
             return
         if find(P, lo == 0) is not None:
