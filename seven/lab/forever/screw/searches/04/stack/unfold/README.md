@@ -243,7 +243,24 @@ Each time the gap shrinks threefold the distance falls by about 0.6 of the step 
 
 That is not the end of the route. An endless sheet does not have to lie on the fold; it has to stay in order and free of crossings, and a bounded distance would do. But "open the fold a little, everywhere" is then the wrong picture at this size: near each lock the sheet has to lean out by a definite amount.
 
-The other way to the fold is the 504 orders without lock 11. They all contain 15 a, b and c at one place, whose joined piece never opened with the older tools; it should be tried again with the new ones.
+### The joined piece opens, right down to the fold
+
+The other way is the 504 orders without lock 11. They all contain 15 a, b and c at one place. Joined into 31 triangles that place opened in 0 of about 770 builds with the old tool. Started from its loose opening with the repaired grower it **opens**, all 25 layer pairs in order (`sheets/open_joined_31.json`, certified). `bash limits.sh` pulls it in, next to lock 11:
+
+| Gap | joined 31 | lock 11 |
+| ---: | ---: | ---: |
+| 0.0003 | 0.058 | 0.084 |
+| 0.0001 | 0.041 | 0.078 |
+| 0.000025 | 0.034 | 0.074 |
+| 0.000006 | 0.026 | 0.072 |
+| 0.0000015 | 0.020 | 0.071 |
+| 0.0000007 | **0.016**, still falling | **0.071**, flat |
+
+The other patterns that open also come down when loose: 15 a to 0.011 (later 0.005), 15 b 0.011, 15 c 0.012, 16 to 0.027, 11 b to 0.019, all still falling. Only lock 11 levels off. The distances follow roughly the cube or fourth root of the gap, so these places open at third or fourth order: first and second order could not have settled them.
+
+The gap must be shrunk slowly. In one run it was cut too fast and the same piece stuck at 0.25.
+
+So the 504 orders are the candidates for a 124-triangle sheet that comes down to the fold.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -275,6 +292,8 @@ A second-order YES is weak too: the same kind of test, run on the second 69-tria
 
 ## Corrections
 
+**14:00 on 30 December.** The joined piece (28, 29 or 31 triangles) was reported as never opening, 0 of about 770 builds. It opens; the old builder could not find the way.
+
 **12:05 on 30 December.** Up to 11:43 this note listed pattern 11 among those that never open, and the 252 and 504 orders rested on that. It opens at a wider start. The conclusion "one small place decides the patch" is withdrawn.
 
 **11:20 on 30 December.** Up to 10:42 this note treated a first-order lock as if it kept a patch shut, and planned to call the 124-triangle patch out once every order had one. Every order has one, but five of the lock patterns open anyway. "Locked" here only ever means to first order.
@@ -297,6 +316,6 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Retry the joined 15 a, b, c piece with the new grower, for the 504 orders without lock 11.
+1. Grow all 124 triangles in the 504 orders from the joined piece, within 0.4 to 0.6 of the fold, then pull in.
 2. Patterns 9, 10 and 17: open them or prove they cannot open.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.

@@ -21,7 +21,7 @@ while np.isnan(X).any():
     if not ch: print('GROW cannot place');sys.exit()
 
 _a=X-X.mean(0);_b=P0-P0.mean(0);_U,_s,_V=np.linalg.svd(_a.T@_b);_d=np.diag([1,1,np.sign(np.linalg.det(_U@_V))]);X=_a@(_U@_d@_V)+P0.mean(0);print('aligned')
-D['planes']=[]
+D['planes']=[[p,q,(np.array(n)@(_U@_d@_V)).tolist()] for p,q,n in D.get('planes',[])] if os.environ.get('CARRY') else []
 NEAR=float(os.environ.get('NEAR','.45'))
 def dist(p,q):      # lower bound good enough to choose what to watch: sampled points of both triangles
     return np.sqrt(((p[:,None]-q[None])**2).sum(2).min())
@@ -60,11 +60,18 @@ def start(x):
     return N,len(new)
 
 # pull the sheet towards the fold: smallest possible distance of the farthest corner, every gap kept above TAU
-TAU_=float(os.environ.get('TAU','1e-3'));x=newton(X);N=actual(range(np_),x);c=np.zeros(np_)
+TAU_=float(os.environ.get('TAU','1e-3'));x=newton(X);N=np.zeros((np_,3));need_=[]
+for k,(a,b,_,_) in enumerate(PR_):
+    o=OLD.get((key(a),key(b)));o=-OLD[key(b),key(a)] if o is None and (key(b),key(a)) in OLD else o
+    if o is not None and gap(k,o,x)>0: N[k]=o
+    else: need_.append(k)
+if need_:
+    for k,n in zip(need_,actual(need_,x)): N[k]=n
+c=np.zeros(np_)
 for k,(a,b,sh,_) in enumerate(PR_): c[k]=N[k]@x[next(iter(sh))] if sh else ((N[k]@x[T[a]].T).min()+(N[k]@x[T[b]].T).max())/2
 s_=rs*((N[rk]*x[rv]).sum(1)-c[rk]);r0=abs(x-P0).max()
 if s_.min()<=0: print('PULL start not separated',s_.min());sys.exit()
 want={k:(lit(fl[k[0]],fl[k[1]]) in mo) if False else None for k in ()}
 x,N,c,rho,n=shrink(x,N,c,min(TAU_,.9*s_.min()),float(os.environ.get('SH','30')));cr=crossing(x);od=realised(x);dis=sum((lit(a,b) in mo)!=v for (a,b),v in od.items());s_=rs*((N[rk]*x[rv]).sum(1)-c[rk])
-if not cr: json.dump({'P':x.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':float(s_.min())},open(out,'w'))
+if not cr: json.dump({'P':x.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':float(s_.min()),'planes':[[key(a),key(b),n.tolist()] for (a,b,_,_),n in zip(PR_,N)]},open(out,'w'))
 print(f'PULL {len(faces)} triangles: farthest corner {r0:.3f} -> {rho:.3f}, mean {np.linalg.norm(x-P0,axis=1).mean():.3f}, steps {n}, gap {s_.min():.1e}, crossings {len(cr)}, layer pairs not in the asked order {dis} of {len(od)}',flush=True)
