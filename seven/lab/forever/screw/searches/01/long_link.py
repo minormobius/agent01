@@ -323,10 +323,15 @@ def alternate(V, bare):
                 if key not in vals:
                     a, b, c = key
                     Q = oriented(V[a], V[b], V[c])
-                    if (6 in key and 1 in key) or (
-                        5 in key and 3 in key
-                        if bare
-                        else 4 in key and (6 in key or 1 in key)
+                    if (
+                        (6 in key and 1 in key)
+                        or (2 in key and 0 in key)
+                        or (not bare and 3 in key and 5 in key)
+                        or (
+                            5 in key and 3 in key
+                            if bare
+                            else 4 in key and (6 in key or 1 in key)
+                        )
                     ):
                         Q = Q[abs(Q) > 1.0e-13]
                     vals[key] = (
@@ -368,7 +373,7 @@ class Bare:
         return [Bare(t, self.path + str(j)) for j, t in enumerate(halves(self.U, 0))]
 
 
-def search(x, v, front, depth=3, cutoff=52):
+def search(x, v, front, depth=3, cutoff=52, *, defer=None, remote=None):
     """Prune both sides separately, then bisect the widest remaining parameter."""
     bare = len(fans[v]) == 3
     origin = at(x, tuple(front[str(fans[v][0])][0])) - x[v]
@@ -397,11 +402,16 @@ def search(x, v, front, depth=3, cutoff=52):
             continue
 
         def init(R):
+            decision = defer(i, R) if defer else None
+            if decision == "defer":
+                stack.append(-4)
+                c["deferred"] += 1
+                return
             if R.label:
                 stack.append(use(R.label))
                 c["pre"] += 1
                 return
-            if R.rd and (R.ld + R.rd >= depth or not len(R.S)):
+            if decision != "split" and R.rd and (R.ld + R.rd >= depth or not len(R.S)):
                 save.append(R)
                 stack.append(-1)
                 return
@@ -444,6 +454,10 @@ def search(x, v, front, depth=3, cutoff=52):
                 tree.append(3 * use(S.label) + j)
                 c["side"] += 1
                 return True
+        if remote and remote(A, B):
+            tree.append(-7)
+            c["remote"] += 1
+            return True
         wit = sep(L, R)
         if wit:
             tree.append(3 * use(wit) + 2)

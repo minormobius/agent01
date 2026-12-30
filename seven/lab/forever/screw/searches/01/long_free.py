@@ -202,6 +202,12 @@ def cone(left, right, z, index, weak=None):
                     label = 6
                 if idx == 0 and h == (3 if bare else 4) and right.apex is not None:
                     label = 5 if bare else 6
+                # At private parameter zero the private tip equals the
+                # old neighbor. This endpoint also violates injectivity.
+                if h == 2 and left.j == 0 and idx % 3 == 0:
+                    label = 0
+                if not bare and h == 3 and right.j == 0 and idx % 3 == 0:
+                    label = 5
                 yield x, label
 
         for (y, j1), (w, j2) in product(at(s), at(t)):
@@ -221,7 +227,8 @@ def cone(left, right, z, index, weak=None):
         return missing
 
 
-def verify(v, point, certificate, exempt=None):
+def verify(v, point, certificate, exempt=None, *, defer=None, remote=None):
+    """Only the calling proof may supply additional cell obligations."""
     sides, table, tree = certificate
     l, r, *private = fans[v]
     bare = len(private) == 1
@@ -248,6 +255,10 @@ def verify(v, point, certificate, exempt=None):
             if k == -1:
                 assert A.D >= 2
                 out.append(A)
+            elif k == -4:
+                assert defer is not None
+                defer(A)
+                counts["deferred"] += 1
             elif k in (-2, -3):
                 for child in A.halves(-2 - k):
                     visit(child)
@@ -292,6 +303,10 @@ def verify(v, point, certificate, exempt=None):
                 else:
                     join(A, child)
             counts["split"] += 1
+        elif code == -7:
+            assert remote is not None
+            remote(A, B)
+            counts["remote"] += 1
         elif code == -6:
             a, b = next(stream), next(stream)
             key, t = cone(A, B, z, *divmod(a, 8))
@@ -314,7 +329,8 @@ def verify(v, point, certificate, exempt=None):
         join(A, B)
     assert next(stream, None) is None
     assert len(L) * len(R) + counts["split"] == sum(
-        counts[k] for k in ["side", "distance", "middle", "self", "alternative"]
+        counts[k]
+        for k in ["side", "distance", "middle", "self", "alternative", "remote"]
     )
     return len(L), len(R), counts
 

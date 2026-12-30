@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All three pairs fit, but the triple fails across seven screw steps](long_triple.md)** · [Replay](long_triple.py) · [Search](long_triple_search.py)
+
+On the exchange prefix, 81 and 130 force one triangle through the fan at 70 seven steps away. The obstruction survives removal of all other sixth-band faces.
+
 **[Closing 81 and 130 together while retaining 53 of 54 swap centers](long_exchange.md)** · [Replay](long_exchange.py) · [Witness](long_exchange.json)
 
 All inner vertices move less than .041. The displaced center 70 remains individually possible on the new inner strip.
