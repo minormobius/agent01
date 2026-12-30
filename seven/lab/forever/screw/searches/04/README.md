@@ -62,9 +62,44 @@ everything resting on them, refills, and keeps the result if about as many stars
 
 Being an embedded infinite strip of width five, this says nothing yet about infinite width.
 
-## Ring six: open
+A second start reached five complete rings too: `five_rings_b.json`, also exact, 376,110 pairs, 49.2% reversed.
+Two other starts stalled at 28 and 29 of 34 in 170 s; Codex's rise-0.2 strip stalled at 10 of 13 on ring four.
 
-First minute, from `five_rings.json`: 53 of 89 stars (certified as a partial strip, not kept). Longer runs are next.
+## Ring six: stalled, probably for a reason
+
+53 of 89 stars in a minute from `five_rings.json`; 45 in five minutes from `five_rings_b.json` (both pass `check.py` as
+partial strips). Triangles per step grow about 2.6 times a ring; the room within k + 0.58 of the axis grows like k² and the
+rise is below 1/2. So the density has a floor:
+
+| Rings | Triangles per step | Per unit volume |
+| ---: | ---: | --- |
+| 3, 4, 5 | 29, 76, 199 | 6 to 8, measured (inner 90%) |
+| 6 | 521 | at least 8.5 |
+| 7 | 1,364 | at least 17 |
+| 8 | 3,571 | at least 34 |
+
+Our strips point every way and have stayed at 6 to 8. Past that, triangles must lie in near-parallel stacks. So width is the
+wrong thing to chase with this search. The question is whether the freedom to swap survives stacking.
+
+## Does swapping survive stacking? First look
+
+Three-ring strips, one open star at a time, floating-point samples; "pairs" is the share of filling pairs that work in every order.
+
+| Rise | Frames | Open stars with a swappable pair | Pairs |
+| ---: | --- | ---: | ---: |
+| 0.37 to 0.45 | four balanced | 50 of 52 | about 0.98 |
+| 0.2 | Codex `width3.json` | 12 of 13 | 0.33 |
+| 0.15 | two | 17 of 26 | 0.09 |
+| 0.1 | `rise10.json` | 10 of 13 | 0.04 |
+| 0.07, 0.05 | none found in two 28 s runs each | | |
+| 0.014 | Codex `width4.json` (four rings) | 0 of 34 | 0 of 45,000 |
+
+At rise 0.1 it is certified for one star (`letters_rise10.txt`; letters still differ by a lot). The frames differ, sampling
+times and margins differ, so read the trend, not the digits. Without being asked, the strip at 0.1 came out with no outer
+face reversed: tight strips turn one-sided.
+
+**Next.** Frames between 0.1 and 0.014, by moving `rise10.json` down in small steps, and the largest swap at each rise. If it
+falls like the gap 3h, stacking kills the freedom; if some swaps stay large, look at what they have in common.
 
 Files: `star_in.py`, `star_fill.cpp` (fillings of one star and swappable sets), `ring_in.py`, `ring_grow.cpp`
 (a whole ring, frozen inside), `lns_in.py`, `lns.cpp` (a whole ring, inside free), `swap_check.py` (the exact check; uses the checker copies in `../../../balanced/`).
