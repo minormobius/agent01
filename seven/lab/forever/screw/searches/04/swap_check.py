@@ -65,7 +65,8 @@ if __name__ == "__main__":
     words = words[: int(sys.argv[3]) if len(sys.argv) > 3 else 2]
     block, parents = extend(k, [v])
     n0 = len(build(k)[1])
-    new = [f for f in block if any(t >= n0 for t, _ in f)]
+    # file every face of the fan under the index of its own star
+    new = [shifted(f, -next(j for t, j in f if t == v)) for f in block if any(t >= n0 for t, _ in f)]
     # the labels of one fan at index 0 and at index d never coincide on a new vertex
     own = [(t, j) for f in new for t, j in f if t >= n0]
     assert len({t for t, _ in own}) == len(set(own))

@@ -98,8 +98,9 @@ At rise 0.1 it is certified for one star (`letters_rise10.txt`; letters still di
 times and margins differ, so read the trend, not the digits. Without being asked, the strip at 0.1 came out with no outer
 face reversed: tight strips turn one-sided.
 
-**Next.** Frames between 0.1 and 0.014, by moving `rise10.json` down in small steps, and the largest swap at each rise. If it
-falls like the gap 3h, stacking kills the freedom; if some swaps stay large, look at what they have in common.
+**Settled the same day: see [stack/README.md](stack/README.md).** One-way stars lock to about the layer gap; stars with a
+reversed face keep large swaps, certified down to rise 0.0148. "None found" at 0.07 and 0.05 was a weak search: lowering a strip in small steps
+reaches 0.014 easily. The table above counts star 19, whose float count was slightly off; without it the picture is the same.
 
 Files: `star_in.py`, `star_fill.cpp` (fillings of one star and swappable sets), `ring_in.py`, `ring_grow.cpp`
 (a whole ring, frozen inside), `lns_in.py`, `lns.cpp` (a whole ring, inside free), `swap_check.py` (the exact check; uses the checker copies in `../../../balanced/`).
