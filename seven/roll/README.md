@@ -1,0 +1,89 @@
+# seven/roll — rolling many sheets, fast
+
+A C++ solver that grows the never-rejoining {3,7} sheet (`disk(n)`: n full layers of unit equilateral triangles, seven at
+each inner corner, nothing crossing) from nothing, and tools that measure what comes out. It exists to ask a question the
+lab could not: not "is there one more layer" but **what do the sheets look like as a population, and how much room is left
+in them at each depth**.
+
+Nothing here proves anything about the endless sheet. Finite sheets only. Not served on the web.
+
+## Run it
+
+```bash
+F="-O3 -march=native -ffast-math -fopenmp -std=c++17"
+for p in roll measure selftest freedom; do g++ $F -o $p $p.cpp; done
+./roll --to 7 --seed 3 --threads 4 --dt .02 --mu 3e-6 --margin .7 --skin .15 --hub .1 --level 1e-4 --settle 60 --out o3   # ~11 s on 4 cores
+./selftest o3/sheet_7.bin          # 8 checks: contact search, held corners, no tunnelling, unit edges
+python3 -I check.py o3/sheet_7.bin # an independent check, sharing no code with the solver; takes patches too
+./ensemble.sh 1 7 10 ens           # as many seven-layer sheets as fit in 10 minutes, one a core
+python3 -I ensemble.py ens         # what they look like, by number of layers
+./freedom ens/sheets/*.bin         # how much room is left
+```
+
+A sheet file is two int32 (layers, corners) and the corner positions as doubles, in `disk.hpp`'s order, which is
+`../lab/disk.py`'s. A corner that is NaN is absent (a patch). Long runs: `.github/compute/seven-roll.json`, a queue that
+`seven-roll.yml` runs on GitHub's machines when that file is pushed; sheets come back as artifacts.
+
+| file | holds |
+|---|---|
+| `disk.hpp` | the abstract disk |
+| `solver.hpp` | the barrier solver: springs on the edges, a repulsion between parts closer than `dhat`, Newton steps by conjugate gradients, a step filter, an incremental contact list |
+| `roll.cpp` | growth: a new layer is planted full size by dynamic programming along the rim, strained stars are cut and planted again, the springs are stiffened as the strain falls |
+| `local.hpp` | local Monte Carlo: take out one star or branch, plant it elsewhere, relax only its surroundings, keep it if the energy is lower. Many at once, one a thread |
+| `measure.cpp`, `ensemble.sh`, `ensemble.py` | many sheets and their measurements |
+| `freedom.cpp` | the room left: how much of its range can a rim star swing through |
+| `check.py` | the independent check |
+| `deep.sh` | the long recipe for layer 8 |
+
+## Speed
+
+| | before (`../lab`) | here |
+|---|---|---|
+| seven full layers | 3 to 5 hours on a runner | 13 to 18 s on one core; 11 s on four |
+| six full layers | | 2.2 to 3.5 s on one core |
+
+Before, a layer was grown from small triangles by thousands of linear programmes. Three things made the difference:
+planting whole stars at full size where they fit, Newton steps on a barrier energy (the length equations stay well
+conditioned at every depth, so plain conjugate gradients converge in about 17 steps), and never searching for contacts from
+nothing. The gaps here are smaller than the lab's widest sheet (0.0903) because each is widened for seconds, not hours.
+
+## What 270 rolls show
+
+Seeds 1000+ and 2000+, two runners, one hour: 270 sheets of six layers, 227 of seven, every one free of crossings by the
+solver's own test. Three were checked again by `../lab/verify.py` and `check.py`. The 43 that did not close hit the time
+limit or a bug that kept the tolerance too tight after a cut (fixed since). The row for 8 is one **jammed** sheet
+at three stages of relaxing: complete, not crossing, but with edges up to a few per cent off, so it is not a sheet of unit triangles.
+
+| layers | sheets | spacing between facing parts | rim radius | sheet per unit volume near the rim | free share of a rim star's range | its log |
+|---|---|---|---|---|---|---|
+| 3 | 270 | 1.52 | 2.62 | 0.16 | 0.749 | -0.37 |
+| 4 | 270 | 1.58 | 3.39 | 0.22 | 0.662 | -0.52 |
+| 5 | 270 | 1.40 | 4.17 | 0.52 | 0.460 | -0.92 |
+| 6 | 270 | 1.15 | 4.91 | 1.26 | 0.246 | -1.63 |
+| 7 | 227 | 0.85 | 5.48 | 2.62 | 0.095 | -2.81 |
+| 8 (jammed) | 1 | 0.59 | 5.76 | 4.90 | 0.023 | -5.00 |
+
+(Density and the last two columns for 3 to 6 layers are from 60 separate rolls, for 7 from 12 of the 227; the free share alone
+over all 227 is 0.0945 ± 0.0049.)
+
+1. **There is one typical sheet.** The spread of every bulk quantity shrinks with depth (mean turning per corner: 4.7% between
+   seeds at 3 layers, 0.6% at 7; alignment of facing parts: 20% to 1.5%). No quantity measured at layers 3 to 6 predicts
+   the gap or the effort at layer 7: every rank correlation is within noise (0.13 for this many sheets). Only overall size
+   carries over (radius at 6 against spacing at 7: -0.47). So there is no lucky family for selection to find among random rolls.
+2. **The sheet stops growing outwards.** The rim moves out by 0.78, 0.74, 0.57 and 0.28 for layers 5 to 8, while each layer
+   brings 2.6 times the corners of the last. What is new goes inwards.
+3. **The room goes as if the sheet were random obstacles.** Averaged over a sheet, -ln(free share) = 0.45 + 0.93 × density
+   fits layers 5 to 8. (Star by star inside one sheet the trend has the same sign and about half the slope.)
+4. **The inside does not adapt.** Folds at the hub are 52° rms at every depth, rising to 90° at the rim of layer 7. Alignment
+   exists only between parts closer than about 0.3.
+
+## What that says about ten layers
+
+A disk of n layers lies in a ball of radius n, so its density is at least area/volume: 3.1 for n = 8, 5.7 for 9, **10.9 for
+10**, 21.5 for 11. That is a hard floor, reached only by a sheet spread perfectly evenly out to the largest radius there is.
+Real sheets are 1.2 to 1.6 times denser near the rim. Random rolling jams at about 5.
+
+So even at the floor, a random sheet of 9 layers is denser than what jams, and at 10 a rim star would be free in about one
+position in 40,000. A faster solver does not change that; the time per sheet is no longer the limit. Deeper disks need sheets
+that are **not typical**: parts stacked in parallel over long distances, which random growth never finds. This is an
+extrapolation from finite sheets of one procedure, not a bound: it does not say that such disks do not exist.

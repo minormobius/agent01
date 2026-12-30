@@ -4,10 +4,15 @@
 //   phi(d) = (dhat - d)^2 / (d dhat) for d < dhat, else 0
 //
 // Contacts are corner-against-triangle and edge-against-edge pairs that share no corner. Each step is a Gauss-Newton
-// direction from a matrix-free conjugate gradient solve, then a filter that shortens it corner by corner until every
-// close pair keeps a plane between its two parts for the whole of the step. So a sheet that starts without crossings
-// keeps none. The {3,7} graph spreads out so fast that its length equations are well conditioned at every depth; that
-// is why plain CG is enough and no factorisation or linear programme is needed.
+// direction from a matrix-free conjugate gradient solve, cut short corner by corner by safe() so that no close pair
+// passes through itself on the way. crossings() then tests the result from nothing, and so does check.py, which
+// shares no code with this file: a sheet counts only after that. The {3,7} graph spreads out so fast that its length
+// equations are well conditioned at every depth; that is why plain CG is enough and no factorisation is needed.
+//
+// How a sheet is brought to rest: the stiffness k is raised step by step (strain falls as 1/sqrt(k) at equal energy)
+// and polish() ends with Newton steps on the lengths alone, to machine precision.
+// `active`: corners that are not active are held still, so a small part can be relaxed inside a frozen sheet (local.hpp).
+// `on`: corners that are not on are not there.
 #pragma once
 #include "disk.hpp"
 #include <cmath>

@@ -5,7 +5,7 @@
 #include <map>
 #include <string>
 using std::string;
-static bool load(const char* f, vector<V3>& x, int& n) { FILE* h = fopen(f, "rb"); if (!h) return false; int hd[2]; bool ok = fread(hd, 4, 2, h) == 2; n = hd[0]; x.resize(hd[1]); ok = ok && fread(x.data(), 24, x.size(), h) == x.size(); fclose(h); return ok; }
+static bool load(const char* f, vector<V3>& x, int& n) { FILE* h = fopen(f, "rb"); if (!h) return false; int hd[2]; bool ok = fread(hd, 4, 2, h) == 2; n = hd[0]; if (ok && makeDisk(n).V != hd[1]) ok = false; x.resize(ok ? hd[1] : 0); ok = ok && fread(x.data(), 24, x.size(), h) == x.size(); fclose(h); return ok; }
 template <class T> static void put(const char* k, const vector<T>& v, const char* f) { printf(",\"%s\":[", k); for (size_t i = 0; i < v.size(); i++) { if (i) printf(","); printf(f, v[i]); } printf("]"); }
 int main(int c, char** a) {
   std::map<int, Disk> disks;
