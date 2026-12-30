@@ -209,16 +209,18 @@ So it does two things at once: more corners can move, and the rim keeps up to ha
 Stiffer sheets are slower to close (at 1e-3 one of two six-layer seeds failed in 45 s, at 3e-3 both; seven layers take 1 to 2.5
 minutes at 2e-4 and 3e-4). All the sheets in the table pass `check.py`.
 
-**At layer 8 the room is there but does not help yet.** Two random and two bent 7-layer sheets were taken through the three stages of `deep.sh` with
-equal time (one core, 32 minutes; `--bend 2e-4` kept on for the bent ones). All four are complete and jammed:
+**At layer 8 the room is there but does not help.** Random and bent 7-layer sheets, two of each, were taken through the three stages of `deep.sh` with
+equal time (one core, 32 minutes), once with `--bend 2e-4` on during layer 8 and once without. All eight are complete and jammed:
 
-| start | free share at layer 8 | rms edge error | edges within 0.1% of unit |
+| 7-layer start | `--bend` during layer 8 | free share at layer 8 | rms edge error |
 |---|---|---|---|
-| random | 0.025, 0.027 | 0.40%, 0.38% | 51%, 52% |
-| resisting folds | 0.038, 0.035 | 0.55%, 0.54% | 46%, 46% |
+| random | off | 0.025, 0.027 | 0.40%, 0.38% |
+| random | on | 0.030, 0.031 | 0.38%, 0.61% |
+| resisting folds | off | 0.029, 0.034 | 0.42%, 0.52% |
+| resisting folds | on | 0.038, 0.035 | 0.55%, 0.54% |
 
-The bent sheets keep about 40% more room and are further from unit edges. The force itself may be what slows them; the runs with it swapped between
-the two kinds of sheet are not in yet.
+The start and the force each add room, and no combination gets closer to unit edges than plain random sheets. With two sheets a row, and 0.38% against 0.61%
+inside one row, the error differences are too noisy to say that bending makes layer 8 harder; only that a third more room did not make it easier.
 
 Being unblocked at two steps is far from moving as a whole. `movable.py` finds no motion of the first three layers of any rolled sheet tried
 (three). The `side` sheets do have one, with speeds from 1 to 3,000 or more at five layers and from 1 to 3 × 10⁷ or more at six. A first
@@ -251,8 +253,6 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Layer 8 with the force swapped: bent sheets with `--bend 0`, random sheets with `--bend 2e-4`, same stages and time. Is it the sheet or
-   the force that leaves the edges further off?
-2. Put the score of `steer.py` into `roll` as a force, where the barrier keeps the sheet from crossing itself. First targets: 4 and 5 layers that
+1. Put the score of `steer.py` into `roll` as a force, where the barrier keeps the sheet from crossing itself. First targets: 4 and 5 layers that
    pass `check.py` and `movable.py` both. The lab's `side` sheets show it can be done for 5 and 6.
-3. Growing magical-thompson's folded sheet without opening it.
+2. Growing magical-thompson's folded sheet without opening it.
