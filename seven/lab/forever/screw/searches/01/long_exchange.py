@@ -51,6 +51,18 @@ if __name__ == "__main__":
         -1,
     ]
     checked(dict(b, extra=[70], choices=b["choices"][:143] + tip70))
+    # Retain the exact 81 fan while adding 70 on the same inner strip.
+    pair = [
+        [-1691083163, -1651800440, -1886478637],
+        [-2703769799, -999617967, 692364201],
+        [-3029015719, -1541117661, -1834534263],
+        [-3264486037, -457604081, 1552774665],
+        -1,
+        1,
+    ]
+    control, _ = checked(dict(b, extra=[70, 81], choices=b["choices"][:143] + pair))
+    for i in fans[81]:
+        assert all(a.lo == c.lo and a.hi == c.hi for a, c in zip(control[i], Y[i]))
     pts, block, move, h = realize(b)
     clearance(pts, block, move, h, 10**6)
     dist = {v: proof.norm2(proof.sub(X[v], Y[v])) for v in range(144)}
