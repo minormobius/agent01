@@ -329,3 +329,11 @@ a chosen square root there, so a nonzero minor after reduction
 is nonzero before reduction. The checker also tests (2) on a
 nontrivial rational rotation and translation. The identity for
 every rotation follows from §1.
+
+## Follow-up for threads 06 and 08
+
+[Short returns](short_returns.md) gives a uniform trace count, a
+parallel-edge obstruction, the two remaining nonfacial triangle
+patterns and exact ordered collars for both. Under the earlier growth
+inputs the spatial cut deficit survives away from the excluded
+returns. Run `python3 -BS searches/07/collars.py` from the screw directory.
