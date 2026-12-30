@@ -1,0 +1,79 @@
+release at e8cf15249f81ee372e3b8a97fc80e905a926db7e
+tight 209 cells passed
+free 13 cells passed
+switch angle deficit (degrees), radius and curvature drop / 1000000000000
+564574243033 564576538440
+2872094694 2872106460
+323177381 323275502
+degrees beyond switch, B slack and excess / 1000000000000
+33129611662 33133650536
+739203 739405
+53 62
+narrow at 6622cb61fce5399d24ae13e5092137943114731c
+26 faces, 1001 checks over 164 cells
+22 faces, 715 checks over 121 cells
+relaxed link 4
+linear 327 342 -1 14
+linear 327 342 1 295
+linear 342 348 0 14
+linear 348 400 0 231
+linear 400 420 0 143
+linear 420 500 0 517
+linear 500 690 0 24
+linear 690 1000 0 4
+angles 327 342 21
+angles 342 348 16
+angles 348 400 33
+angles 400 420 3
+angles 420 500 5
+peak at 804118f1de7494c7218b8330fb6499581340c8a9
+sign cells 4
+concavity cells 16
+root [(341683922395, 341683946266), (466961386802, 466961416788), (858877959417, 858877964408)] derivative 0.24925053313442047 0.2492574723627054
+325 same-copy and 676 ordered comparisons certified
+shift at e14a008021b2f43de041d179c20ad5838193fa6d
+root [(341683922395, 341683946266), (466961386802, 466961416788), (858877959417, 858877964408)] derivative 0.24925053313442047 0.2492574723627054
+U squared in (450, 451) / 1000
+A squared in (99912, 99914) / 100000
+peak second derivative in (-368654, -368635) / 100000
+shift slope in (13406896, 13406899) / 10000000
+r drift in (1306377, 1306380) / 1000000
+partial w in (-3286859, -3286857) / 1000000
+slope derivative in (-478169, -478145) / 100000
+second coefficient in (-532668, -532651) / 100000
+325 same-copy tests passed
+Touching 418 cells verified
+Free 26 cells verified
+Switch degrees, R, R'' drop (1e-12) (564574241638, 564576542005) (2872094729, 2872106429) (323223833, 323229048)
+Cost divided by square of s excess (1e-9) (160442, 172639)
+Original excess degrees, B slack, R loss (1e-12) (33129609189, 33133652993) (739204, 739405) (56, 58)
+Band 327 342 -1 minors 2 angles -
+Band 327 342 1 minors 839 angles 21
+Band 342 348 0 minors 6 angles 27
+Band 348 400 0 minors 44 angles 56
+Band 400 420 0 minors 20 angles 4
+Band 420 500 0 minors 21 angles 8
+Band 500 690 0 minors 9 angles -
+Band 690 1000 0 minors 2 angles -
+Lower 1001 pairs, parameter cells 95
+Middle and corners 809 pairs, parameter cells 70
+Hessian cells 64
+Monotonicity cells 128
+Stationary u,t,w (1e-12) (341683922399, 341683946264) (466961386832, 466961416758) (858877959418, 858877964404)
+w first and second derivatives (1e-9) (249253964, 249254042) (-3686451086, -3686443596)
+Interior CLV projection and upward UZP/CDI signs passed
+Embedding {'same': 325}
+Local construction {'first': 61, 'link': 6, 'same': 325, 'strict': 603, 'support': 6}
+Stationary u,t,w (1e-12) (341683922399, 341683946264) (466961386832, 466961416758) (858877959418, 858877964404)
+w first and second derivatives (1e-9) (249253964, 249254042) (-3686451086, -3686443596)
+Interior CLV projection and upward UZP/CDI signs passed
+Five-mark optimizer on 64 closed cells (1e-9)
+U2 450382653 450382856
+A2 999126600 999126937
+Lambda 1340689641 1340689834
+drift 1306378174 1306378486
+dw -3286858414 -3286857357
+Lambda' -4781639467 -4781496250
+beta -919947865 -919932130
+Gamma -5326605213 -5326588055
+B-projection -3006136489 -3006136286
