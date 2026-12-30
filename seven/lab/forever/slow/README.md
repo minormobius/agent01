@@ -9,7 +9,7 @@ A *slow* surface is one that grows at most like a power of the distance, such as
 1. Slow surfaces are not rigid specimens on lattices. They come in continuous families. (Numerical.)
 2. On all 845 tested after a bend, every corner is blocked within three steps. An attack that bends them on purpose does not weaken this. (Numerical certificates.)
 3. A slow surface is compact in an exact sense: a random walk on it never spreads faster than the square root of time. (Proved, short.)
-4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer contest finds none if patches may cross themselves. Without crossing it is undecided. (Open.)
+4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer contest finds none with 94 terms that look three steps far. Four steps are undecided. (Numerical; open.)
 
 ## 1. Families
 
@@ -73,16 +73,23 @@ and slow surfaces are out, without any assumption on how fast the speeds grow. T
 
 **Duel.** A linear programme picks the best rule for all patches seen so far. Attackers bend patches to break it. The terms now compare corners one, two and three steps apart: speeds, directions, distances, folds, and functions of a whole star "there minus here". I checked on three two-sided repeating surfaces that all 94 have mean zero to 10⁻¹⁶, for random velocities that also grow by a factor each period.
 
-In the version used first, parts of a patch far apart along the sheet may pass through each other. That gives the attackers more than a real sheet has.
+**At three steps there is no such law, crossing or not.**
 
 | Contest | Margin, coefficients up to 30 | Reading |
 | --- | --- | --- |
-| crossing allowed, 3 steps, first run (5 hours booked) | 658 → 4.4 → 1.9 → 0.36 → **0.004** after 316 rounds, under two hours | no rule with these 94 terms |
-| the same, second run | stuck at 3.3, all attackers ending at one place | says nothing (fixed since) |
-| crossing allowed, 4 steps, two runs of 5 hours | 26 and 14 after about 135 rounds, still falling | undecided |
-| **no crossing**, 3 steps, a trial of ten minutes | 80 → 15 → 5.5, still falling | undecided |
+| parts may cross, 3 steps | 658 → 4.4 → 0.36 → 0.004, 316 rounds | no rule |
+| **no crossing, 3 steps, first run** | 92 → 0.75 → 0.057 → 0.008, 146 rounds, one hour | **no rule** |
+| **no crossing, 3 steps, second run** | 86 → 0.69 → 0.021 → 0.007, 144 rounds, one hour | **no rule** |
+| parts may cross, 4 steps, two runs of 5 hours | 26 and 14 after about 135 rounds, still falling | undecided |
+| no crossing, 4 steps, two runs of 5 hours | running | |
 
-So with crossing allowed the answer at three steps is no: there is a weighted mixture of 87 patches in which all 94 terms average to zero, to 10⁻⁴ in total. **But almost every patch in it crosses itself.** Of the 65 in the like mixture of the patches whose corners were kept, 56 do, with up to 54 crossings each. At four steps all 896 kept patches do. A repeating surface, or a real sheet, has no such patches. So this "no" is about an easier problem. `zero_duel.py fair` forbids crossing, and a separate test found none in its 139 kept patches. In the short trial the margin fell no slower than with crossing allowed, so it may well reach zero at three steps too. Runs of five hours, at three and four steps, are on. They start from pieces of the `side` sheets as well: no four-step piece of the `outward` sheets is free of crossings, so the first four-step runs had nothing to start from.
+The two runs without crossing started apart and ended alike. (A further contest was void: all its attackers ended at one place.) What rules a law out is a *balanced mixture*: patches with weights such that every one of the 94 terms averages to zero. [balance_3.npz](balance_3.npz) holds one of 76 patches. `python3 balance.py` checks it apart from the search: unit edges to 10⁻¹³, every face moves to its own side, no crossing in any patch, and all 94 means together come to 0.0034, where the terms themselves are of size 0.4. So a law with coefficients up to 1 has a margin of at most 0.0034. All patches of that run together bring it down to 0.00016.
+
+This is a numerical statement about these 94 terms. More terms, or more steps, could still give a law.
+
+**What the mixtures look like.** They live on cliffs. In half of the kept patches some edge joins corners whose speeds differ by a factor of 10⁵ or more. Even the calmest has a factor of 50.
+
+**Are cliffs needed to move at all? Not for three steps.** Making the steepest jump along an edge as small as possible, without crossing, ends at a factor of 1 for two and for three steps: all corners move at one speed. That turns out to be plain sliding in one direction. It is possible exactly when the patch is a *terrain*, met at most once by every line in that direction. An endless terrain would be an endless sheet, but there is none: [terrain.md](terrain.md) has a short proof, and at most six layers are possible. For four steps the search did not reach a terrain. The gentlest patch found there has speeds that differ by a factor of 2.0 along the steepest edge, still falling slowly after ten minutes.
 
 **Why this matters beyond slow surfaces.** An endless sheet in a bounded part of space gives a law of random patches, with a power D < 1/4 ([Paper 11](https://proofs.mino.mobi/seven/papers/p11/paper)). For it the same terms, weighted by min(1, ratio)^D, average to zero. So a rule at a power excludes that power as D. The session sleepy-pascal-x7zwpx found, numerically, [one rule with one corner's star](https://github.com/minormobius/agent01/blob/9a81790ec87988435d1afeb2eab87c0e7cdb6079/seven/lab/forever/screw/searches/08/rule.md) for every power from 0.10 to 1/4, and none at 0.075. Rules with more steps at every power down to zero would exclude them all. At zero itself, neighbours infinitely faster or slower need care.
 
@@ -92,4 +99,4 @@ So with crossing allowed the answer at three steps is no: there is a weighted mi
 
 ## Checks
 
-`python3 check.py` (numpy, scipy, under two minutes; `walk`, `block 0 2` and `block 1 2` run the parts separately): on the 12 saved surfaces the edges are 1 to 10⁻¹², seven faces go round every corner, no two faces cross, each can bend further, the walk law holds to 10⁻⁹ both ways, and all 204 corners have certificates with errors below 10⁻¹². `python3 typical.py SHEET.json` makes the table of finite sheets, half a minute for each one of seven layers. The counts in sections 1 and 2 for the 833 surfaces, and the attacks, come from search scripts that are not saved here.
+`python3 check.py` (numpy, scipy, under two minutes; `walk`, `block 0 2` and `block 1 2` run the parts separately): on the 12 saved surfaces the edges are 1 to 10⁻¹², seven faces go round every corner, no two faces cross, each can bend further, the walk law holds to 10⁻⁹ both ways, and all 204 corners have certificates with errors below 10⁻¹². `python3 balance.py` checks the balanced mixture of section 4, `python3 shadow.py` the constant in terrain.md. `python3 typical.py SHEET.json` makes the table of finite sheets, half a minute for each one of seven layers. The counts in sections 1 and 2 for the 833 surfaces, and the attacks, come from search scripts that are not saved here.

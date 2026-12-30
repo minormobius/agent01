@@ -2,7 +2,7 @@
 
 27 December 2026. A proposal and a sketch.
 
-**Newest (30 December): [slow](slow/README.md).** Slow surfaces come in continuous families off the lattice, and on all that were tested every corner is still blocked within three steps. What would settle it is a law that counts every corner equally; a search for one is running.
+**Newest (30 December): [slow](slow/README.md).** Slow surfaces come in continuous families off the lattice, and on all that were tested every corner is still blocked within three steps. What would settle it is a law that counts every corner equally. With terms that look three steps far there is none; four steps are being tried. Also: [no endless sheet is a terrain](slow/terrain.md), with a short proof.
 
 **Same day: [lattice](pressure/lattice.md).** No surface of unit triangles on the face-centred cubic lattice has a corner that can move outwards to first order, peeling and spiralling included. Exact certificates.
 
