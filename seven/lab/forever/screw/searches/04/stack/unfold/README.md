@@ -212,7 +212,7 @@ What counts for the folded tiling is how near to the fold such a sheet can live.
 | 85 triangles (grown, all 131 layer pairs in the asked order) | 0.00048 | 0.344 |
 | | 0.00005 | 0.344 |
 
-So the puller works on the control, and the 85 is held at about a third of an edge length. That can still be a local dead end, not a proof that its order cannot reach the fold.
+The puller works on the control. The 85 stopped at about a third of an edge length, but that may only be a dead end of the search (see below).
 
 ### Growing next to the fold: 92 triangles that come down to it
 
@@ -261,6 +261,20 @@ The other patterns that open also come down when loose: 15 a to 0.011 (later 0.0
 The gap must be shrunk slowly. In one run it was cut too fast and the same piece stuck at 0.25.
 
 So the 504 orders are the candidates for a 124-triangle sheet that comes down to the fold.
+
+### Growing on from the joined piece: 115 triangles, no known lock left ahead
+
+Growing from the joined 31 in the 504 orders without lock 11 (all distances are the largest single coordinate, layers strictly in order, each sheet one certified disk):
+
+| Sheet | Room allowed | Gap |
+| --- | ---: | ---: |
+| `sheets/near_115.json` | 1.0 | 0.015 |
+| 113 triangles | 0.8 | 0.020 |
+| `sheets/near_87.json`, grown outwards from a 60-triangle piece already pulled to 0.10 | 0.15 | 0.00015 |
+
+At 113 and 115 triangles 14 orders still fit. From the 92-triangle stage on, the only known locks in the orders that fit are the 15 a, b and c the sheet has already passed.
+
+**A stall of pull.py is weak evidence.** The wide 92-triangle sheet from this family was pulled in to 0.18 (gap 0.0001). Its own 72-triangle part, pulled alone from the same start, stuck at 0.44, though it can plainly do at least as well as the 92 that contains it. Its 40, 50 and 60-triangle parts came to 0.056, 0.063 and 0.103, still falling. So a stall can be a dead end of the search, and that goes for the 85-triangle sheet above (0.344) too. The levelling of lock 11 at 0.07 rests on more: five of six random starts gave the same numbers. Growing outwards from a piece already near the fold avoids much of this.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
