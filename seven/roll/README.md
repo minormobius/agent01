@@ -199,10 +199,13 @@ their patches are folded harder than any unblocked random one.
 | 6 | 3e-4 | 57°, 56° | 20%, 25% | 0.360, 0.364 |
 | 6 | 1e-3 | 53° | 30% | 0.371 |
 | 7 | 0 (random, above) | 81° | 2.6% | 0.094 ± 0.005 |
-| 7 | 1e-4 | 71°, 71° | 5.7%, 4.5% | **0.130, 0.131** |
+| 7 | 1e-4 | 71°, 71° | 5.7%, 4.5% | 0.130, 0.131 |
+| 7 | 2e-4 | 69°, 69° | 5.7%, 5.7% | **0.140, 0.147** |
+| 7 | 3e-4 | 69° | 6.5% | **0.143** |
 
-So it does two things at once: more corners can move, and the rim keeps two fifths more room at 7 layers, the most of any setting here.
-Stiffer sheets are slower to close (at 1e-3 one of two six-layer seeds failed in 45 s, at 3e-3 both; at 3e-4 neither seven-layer seed closed in 95 s).
+So it does two things at once: more corners can move, and the rim keeps up to half as much room again at 7 layers, the most of any setting here.
+Stiffer sheets are slower to close (at 1e-3 one of two six-layer seeds failed in 45 s, at 3e-3 both; seven layers take 1 to 2.5
+minutes at 2e-4 and 3e-4). All the sheets in the table pass `check.py`.
 
 Being unblocked at two steps is far from moving as a whole. `movable.py` finds no motion of the first three layers of any rolled sheet tried
 (three). The `side` sheets do have one, with speeds from 1 to 3,000 or more at five layers and from 1 to 3 × 10⁷ or more at six. A force
