@@ -150,10 +150,11 @@ room than random. Random sheets already lean to pages (mean of 1.5 cos² - 0.5 b
 All of these stay within 0.25 of the line -ln(free share) = 0.53 + 0.85 × density. From 6 to 7 layers that number grows by 1.2 and
 from 7 to 8 by 1.9, so none of these settings buys a layer. Every finished sheet in the table passes `check.py`.
 
-**And the extra room does not carry to layer 8.** Two onion sheets and two random ones were grown on from layer 7 with the same
-budget (one core, nine minutes). The solver cuts and replants all the time, so the counts swing; averaged over five reports 100 s
-apart, 889 and 788 of the 6,909 corners of layer 8 are absent for onion, 815 and 726 for random, and the energy left is
-no lower (0.88, 0.85 against 0.75, 0.85). All four are jammed; none is a sheet of unit triangles.
+**Whether the extra room carries to layer 8 is not settled.** Two onion sheets, two random ones and four that resist folds (next
+section but one) were grown on from layer 7 with one core and nine minutes each. The solver cuts and replants all the time, so the counts swing;
+averaged over five reports 100 s apart, the corners of layer 8 absent out of 6,909 are 889 and 788 (onion), 815 and 726 (random), 791, 816, 734 and 789
+(resisting folds). Eight sheets with very different room all end in one narrow band, so this count looks like a property of the cutting
+and replanting, not of the sheet, and says little either way. None of the eight is a sheet of unit triangles.
 
 ## A sheet that starts folded
 
@@ -224,6 +225,7 @@ extrapolation from finite sheets of one procedure, not a bound: it does not say 
 
 ## Next
 
-1. Does the extra room from `--bend` carry to layer 8? Grow on from bent 7-layer sheets with the budgets used for the onion test.
+1. Does the extra room from `--bend` carry to layer 8? Counting absent corners cannot tell. Fill layer 8, relax it (the stages of `deep.sh`), and
+   compare the rms edge error after equal time, random against bent.
 2. A force towards outward motion with a scale at every corner; `side_5` and `side_6` must score zero before it is used.
 3. Growing magical-thompson's folded sheet without opening it.
