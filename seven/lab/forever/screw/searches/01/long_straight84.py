@@ -30,7 +30,7 @@ gaps = excluded | {5799}
 extra = {"left": {5802}, "both": {3585}, "wide": set()}
 
 
-def refit(state, common):
+def recipe(state):
     ref = "wide" if state in record["recover"] else state
     edits = {int(t): x for t, x in record["states"][ref].items()}
     guides = {int(t): x for t, x in data["guides"].items()} | b
@@ -48,7 +48,16 @@ def refit(state, common):
         assert {t for t in more if t < start} == early
         edits.update(more)
         missing = missing - {3582}
-    use = {str(t): x for t, x in (guides | edits).items() if x is not None}
+    return guides | edits, missing
+
+
+def refit(state, common):
+    guides, missing = recipe(state)
+    return verify(guides, missing, state, common)
+
+
+def verify(guides, missing, state, common):
+    use = {str(t): x for t, x in guides.items() if x is not None}
     p = place(original[:377] + [None] * (len(rows) - 377), use)
     fs = [g for g in faces if any(t >= 377 for t, m in g) and all(p[t] for t, m in g)]
     assert all(m == 0 for g in fs for t, m in g)
