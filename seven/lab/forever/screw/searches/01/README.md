@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[The outer loop must bend](rhombus.md)** · [Integer interval replay](rhombus.cpp)
+
+No planar rhombus supports the inward four-edge collar with locally injective projection. The obstruction persists for skew quadrilaterals whose diagonal midpoints are at most 1/25 apart. If all eight stars admit disjoint arbitrarily small translations along one direction, at least one rim must exceed that bound.
+
 **[A square outer loop blocks two opposite corners](square_fan.md)** · [Rational checks](square_fan.py)
 
 The first eight faces can be a graph. For a unit square outer loop within the stated tolerance, two opposite inner corners individually fail the four-sector extension in that view, even when the rest of the band is refitted.
