@@ -147,4 +147,6 @@ The second script checks (3) directly on 196 rational combinations and the last 
 
 Both 07 certificates passed. The eight old triangles alone have positive projected areas in the certified direction. At the listed starting coordinates the outer, old hole and new hole areas are 0.894514, 0.065660 and 0.322377 to six decimals. After completion P is 4.422017, with seven reversed new faces. This is a control on the starting coordinates. The general inequalities are for exact unit edges and do not use the rounded data.
 
+**[Follow-up on the three circuits](quad_turns.md).** Two certified positive-normal fits fail the winding tests. A locally injective continuation under the stated hypotheses needs at least two self-crossings of the new projected rim.
+
 **Next test.** Try to keep the local stars positively oriented while allowing the projected inner rim to have negative signed area. Determine whether such a return can occur on one embedded collar with a common translation direction. A different escape is to turn the layer motion from corner to corner. The new result puts a lower cost on that turn under the signs of §6, without eliminating it.
