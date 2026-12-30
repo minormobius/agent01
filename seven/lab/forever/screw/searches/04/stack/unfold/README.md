@@ -134,7 +134,20 @@ It makes things worse. All 16 orders with 4 nested pairs, each checked with lock
 | --- | ---: | ---: | ---: |
 | Orders | 8 | 7 | 1 |
 
-This is a second kind of lock. In orders a and b, corners stick in twos. Here three or more corners at one place move as one, over the same region: stacks of three to seven copies. The 53 triangles inside those stacks (order v) lock on their own, 35 pairs. Why is not understood yet. The 740 orders with 5 to 12 nested pairs are not checked.
+This is a second kind of lock. In orders a and b, corners stick in twos. Here three or more corners at one place move as one, over the same region: stacks of three to seven copies. The 53 triangles inside those stacks (order v) lock on their own, 35 pairs. [cut.py](cut.py) strips it down with exact counts to 9 triangles, next section. The 740 orders with 5 to 12 nested pairs are not checked.
+
+### The locks are small
+
+| Lock | Triangles | Locked pairs, proved ([locked.py](locked.py)) | Builds that opened |
+| --- | ---: | ---: | --- |
+| second kind (above or below) | 9 | 7 | 0 of 292; 199 of 199 in another order of the same 9 |
+| first kind (one side of the surface) | 16 | 6 | not run at this size |
+
+`bash lock9.sh` repeats it in half a minute (fewer builds). These are the smallest found, not proved smallest.
+
+The 9-triangle lock, in words: one sheet is folded shut, two neighbouring triangles lying one on the other. Two more layers lie between those two. A neighbour of the top triangle lies above a neighbour of one of the inner layers, and one more pair of triangles hangs on the next corner. It depends on 8 above/below choices only.
+
+So "do not contain this pattern" can be written as one short rule per place, and given to the order search.
 
 Not settled: whether any order that mixes the two kinds has few enough locked pairs to open at 124 triangles. At most 8 shut pairs is impossible with up to 6 nested pairs; more is undecided. All locks here are first order.
 
@@ -163,6 +176,6 @@ patterns. The table above replaces it and covers all of them.
 
 ## Next
 
-1. Cut the 62-pair lock of order v down, as was done for the first one, and find what causes it.
+1. Give the order search both small locks as forbidden patterns, at every place where the same triangles lie. Each new order that locks gives a new small lock (lockset.py, cut.py), and so on. If no order is left, the list of locks is a proof, to first order, that this patch cannot open with few locked pairs.
 2. Then look for orders that mix the two kinds, judged by lockset.py. If every order keeps a large lock, the FCC surface is out for 6 layers by this route, and the other three surfaces are next.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
