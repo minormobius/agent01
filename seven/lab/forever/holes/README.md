@@ -72,7 +72,7 @@ This also sharpens the count in [squeeze](../squeeze/README.md). Let A be a fini
 - **Only holes** (A can be drawn in the plane): then A has at most 3V − 6 edges, by Euler. The count never forces a relation between the edge lengths in three dimensions, however many loops there are.
 - **Handles:** a piece with Euler number χ and R corners on its rims has 3V − 3χ − R edges. Relations are forced when R < 6 − 3χ. With h handles and k holes this is R < 6h + 3k. As each rim has at least three corners, this needs a handle.
 
-So loops alone cost nothing. Handles with short rims do. A surface on which a whole sheet piles up should have holes going off to infinity, and no handles.
+So loops alone cost nothing. Handles with short rims do. **Correction, same day:** this note went on to say that a whole sheet should pile up on a surface with holes and no handles. That was wrong as advice: a complete surface without handles piles up on itself, see [rings.md](rings.md), Theorem 2.
 
 ## What is still in the way
 
@@ -81,4 +81,4 @@ A whole sheet needs every corner of the limit surface finished, so each hole mus
 - **Second ring:** I tried to finish the small rings as well. Shapes with exact edges and all faces moving outwards exist, but the six I found all cross themselves. With larger holes no second ring was found in about a minute per case. These are short searches and prove nothing.
 - **The outer rim** is not finished either.
 
-**Next question.** How many rings can be finished in the holes? If any number can, with room left, a limit argument has something to work with. If there is a largest number, the reason for it would be an obstruction that uses two loops at once, which is what a proof needs.
+**Next question.** How many rings can be finished in the holes? [rings.md](rings.md) answers part of it: any number, if and only if there is an endless sheet.
