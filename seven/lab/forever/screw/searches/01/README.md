@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[An infinite exact strip on the square antiprism](antiprism.md)** · [Rational checker](antiprism.py)
+
+The infinite embedded strip repeats 7,7,6,6 faces at its old vertices and approaches the antiprism with leading scale 10⁻⁸ per turn. A shared unit edge forbids both ways of closing the last gaps, even after deleting each sixth face and refitting all velocities. The infinite strip has fixed width.
+
 **[No recurrence of a locally projecting four-edge band in any directions](wedge.md)** · [Four-site calculation](wedge.hpp) · [Small replay for 07](wedge_control.py)
 
 It suffices that the eight old triangles admit the indicated local views. The displacements and the new tips are free. A single shut edge would have to move outward while nested inside another copy. For 07 the direct check needs only nine old positions within 1/1500 per coordinate and three full stars. Other shapes and the infinite problem remain open.
