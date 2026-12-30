@@ -7,10 +7,11 @@ from phase import (A, B, HERE, SITES, H, G, I, Jet, jets, inner, const, frame,
                    grid, interval_points, sub, scale, cross)
 
 RATIO = const(17)/TWO
+LOWER = const(4)
 TAU = (851*G//1000, 853*G//1000)
 
 
-def targets(p, ids):
+def targets(p, ids, upper=True):
     X = sub(p[A], p[B])
     u, w = basis(X)
     for a, b in ((4900, 5575), (5575, 6250)):
@@ -18,17 +19,22 @@ def targets(p, ids):
         for x, y in product((cs.lo, cs.hi), (sn.lo, sn.hi)):
             r = sub(scale(HALF, X), scale(HEIGHT, radius(u, w, (I(x, x), I(y, y)))))
             target = [const(0)]*(3*len(ids))
-            target[ids[A]:ids[A]+3] = sub(r, X)
-            target[ids[B]:ids[B]+3] = scale(-RATIO, r)
+            target[ids[A]:ids[A]+3] = sub(r, X) if upper else sub(X, r)
+            target[ids[B]:ids[B]+3] = scale(-RATIO if upper else LOWER, r)
             yield target
 
 
-def check():
+def lower(p, ids):
+    return targets(p, ids, upper=False)
+
+
+def check(upper=True):
     x, _, old = frame('D')
     p = interval_points(x)
     ids, rows, bars, width = gate.matrix(grid(x), old, SITES)
-    weights = json.loads((HERE/'lean.json').read_text())
-    for target, z in zip(targets(p, ids), weights, strict=True):
+    name = 'lean.json' if upper else 'lean_low.json'
+    weights = json.loads((HERE/name).read_text())
+    for target, z in zip(targets(p, ids, upper), weights, strict=True):
         assert len(z) == width and all(type(h) is int for h in z)
         assert min(z[bars:]) >= 4*10**6 and sum(map(abs, z)) < 90*10**10
         den = H**2*10**10
@@ -37,7 +43,7 @@ def check():
             a = G*sum(d*z[j] for j, d in row.items())
             error += max(abs(a-h.lo*den), abs(a-h.hi*den))
         assert error*10**5 < den*G
-    print('Transport through R', len(weights))
+    print('Transport through R', name, len(weights))
 
 
 def skew():
@@ -70,3 +76,4 @@ def skew():
 if __name__ == '__main__':
     skew()
     check()
+    check(False)

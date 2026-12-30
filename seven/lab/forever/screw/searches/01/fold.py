@@ -7,6 +7,7 @@ import fold_input
 import lean
 import phase
 import port
+import shut
 from branch import circle, pair, ONE, TWO, HALF, HEIGHT, TMAX
 from lean import TAU, RATIO
 from port import BANDS, EMAX
@@ -94,6 +95,31 @@ def test(t, s, angle, q, side):
     return 'last'
 
 
+def contact():
+    """Exclude e.b = 1/2 when e x b is required to have nonnegative work."""
+    stack = [[(130*G//1000, 900*G//1000), (-250*G//1000, 700*G//1000), TAU]]
+    counts = Counter()
+    while stack:
+        t, s, angle = boxes = stack.pop()
+        b, _ = start(t)
+        _, e, _, _ = stop(s, angle)
+        h = dot(b, e)
+        if h.hi < G//2 or h.lo > G//2:
+            counts['distance'] += 1
+            continue
+        reason = sector(t, s, angle)
+        if type(reason) is str:
+            counts[reason] += 1
+            continue
+        j = max(range(3), key=lambda i: boxes[i][1]-boxes[i][0])
+        a, z = boxes[j]
+        assert z-a > 1
+        m = (a+z)//2
+        for piece in ((a, m), (m, z)):
+            stack.append(boxes[:j]+[piece]+boxes[j+1:])
+    print('Middle fold contacts', dict(counts))
+
+
 def cover():
     for lo, hi, tmin, emin in BANDS:
         counts = Counter()
@@ -122,7 +148,10 @@ if __name__ == '__main__':
     fold_input.check()
     phase.replay()
     port.replay()
+    shut.replay()
     branch.cover()
     lean.check()
+    lean.check(False)
     lean.skew()
+    contact()
     cover()

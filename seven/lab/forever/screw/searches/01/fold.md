@@ -2,6 +2,8 @@
 
 30 December 2026 · Proof draft for audit · [Replay](fold.py) · [Fixed-tip predecessor](incoming.md) · [Thread 01](README.md)
 
+**Follow-up.** [The double-fold proof](shut.md) reduces the five possibilities below to two specified folds that must shut together.
+
 **The step that failed.** On frame D the two ends 888 and 1702 of a boundary edge can both acquire their seventh triangles with strict motion. Let R be the new vertex across that edge. Even allowing **every position of R** and both ways to finish 888, completing the star of R as well destroys strict motion. This needs just 26 old positions. No velocity or new position is prescribed.
 
 **Two-copy result.** Consider disjoint embedded exact unit copies of the local patch below. For any fixed positive lower bound on five specified distances, distinct copies satisfying it have a positive minimum separation in the space of labeled placements. The separation is existential. In particular, if copies recur infinitely often in a bounded region, the smallest of those five distances must tend to zero. This conclusion allows arbitrarily unequal gaps and even self-contact of a limiting shape. Each of the five distances measures whether a pair of consecutive triangles at R folds shut.
@@ -231,6 +233,6 @@ From this directory with Python 3.10 or later, assertions enabled, run
     python3 -BS fold.py
     python3 -BS fold_test.py
 
-The first command checks the incidence, force and interval claims. The geometric and topological arguments above are for human review. The second locates the shared R of the three earlier fits in $0.5345110<q<0.5345113$ and checks rejection after removing a parameter interval, corrupting a bar coefficient or dropping a required corner weight. For full earlier controls run [rail.py](rail.py), [incoming.py](incoming.py) and [verify.py](verify.py) in the same way. The [frame checks](joins.md#reproduction) establish the upstream input. Optional [phase search](phase_search.py) and [transport search](lean_search.py) regenerate the four new JSON files with NumPy and SciPy. Different solver choices are harmless if the exact replay passes.
+The first command checks the incidence, force and interval claims. The geometric and topological arguments above are for human review. The second locates the shared R of the three earlier fits in $0.5345110<q<0.5345113$ and checks rejection after removing a parameter interval, corrupting a bar coefficient or dropping a required corner weight. For full earlier controls run [rail.py](rail.py), [incoming.py](incoming.py) and [verify.py](verify.py) in the same way. The [frame checks](joins.md#reproduction) establish the upstream input. Optional [phase search](phase_search.py) and [transport search](lean_search.py) regenerate the JSON files for both fold proofs with NumPy and SciPy. Different solver choices are harmless if the exact replay passes.
 
-**Next question.** Can the five closing folds actually provide an escape? When a single fold shuts the rest of the link still connects the two sides by face order. At two or more shuts, order may change. Distinguish these cases before assuming an embedded model of the limit. For a construction retaining strict motion, one must already change the earlier 26-site geometry or choose a different growing boundary.
+**Next question.** Can the remaining double fold actually provide an escape? For a construction retaining strict motion, one must already change the earlier 26-site geometry or choose a different growing boundary.

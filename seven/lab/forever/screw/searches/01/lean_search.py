@@ -6,7 +6,7 @@ import numpy as np
 from scipy.optimize import linprog
 
 from branch import C, HALF, HEIGHT, basis, sub, scale, radius, const
-from lean import A, H, G, HERE, SITES, gate, frame, grid, interval_points, targets
+from lean import A, H, G, HERE, SITES, gate, frame, grid, interval_points, targets, lower
 
 
 def through_k(p, ids):
@@ -24,7 +24,9 @@ def search():
     x, _, old = frame('D')
     ids, rows, bars, width = gate.matrix(grid(x), old, SITES)
     m = np.array([[r.get(i, 0)/H**2 for i in range(width)] for r in rows])
-    for task, margin, name in ((targets, .0005, 'lean.json'), (through_k, .0001, 'workbarwide.json')):
+    for task, margin, name in ((targets, .0005, 'lean.json'),
+                               (lower, .0005, 'lean_low.json'),
+                               (through_k, .0001, 'workbarwide.json')):
         weights = []
         for point in task(interval_points(x), ids):
             target = [(v.lo+v.hi)/(2*G) for v in point]
