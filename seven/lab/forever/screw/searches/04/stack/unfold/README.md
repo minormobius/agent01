@@ -337,7 +337,7 @@ A second-order YES is weak too: the same kind of test, run on the second 69-tria
 
 ## Corrections
 
-**16:10 on 30 December.** The 504 orders without lock 11 were called the candidates for a sheet that comes down to the fold. They are not: none of them goes on to 396 triangles without a lock that never opened.
+**16:00 on 30 December.** The 504 orders without lock 11 were called the candidates for a sheet that comes down to the fold. They are not: none of them goes on to 396 triangles without a lock that never opened.
 
 **14:00 on 30 December.** The joined piece (28, 29 or 31 triangles) was reported as never opening, 0 of about 770 builds. It opens; the old builder could not find the way.
 
