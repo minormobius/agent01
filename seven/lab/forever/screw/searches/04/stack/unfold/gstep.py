@@ -7,6 +7,7 @@ D=json.load(open(os.environ['PREV']));at={int(v):k for k,v in enumerate(D['ids']
 for k,v in enumerate(used):
     if int(v) in at: X[k]=D['P'][at[int(v)]]
 RH=float(os.environ.get('RH','.35'))
+LAID=[]
 while np.isnan(X).any():
     ch=False
     for t in T:
@@ -17,10 +18,51 @@ while np.isnan(X).any():
                     r_=[z for z in t2 if z not in o]
                     if set(o)<=set(t2) and len(r_)==1 and r_[0]!=v and not np.isnan(X[r_[0]]).any():
                         fr=lambda Y:(lambda e1,n:np.c_[e1,np.cross(n,e1),n])(*(lambda e1,q:(e1/np.linalg.norm(e1),np.cross(e1,q)/np.linalg.norm(np.cross(e1,q))))(Y[o[1]]-Y[o[0]],Y[r_[0]]-Y[o[0]]))
-                        X[v]=X[o[0]]+fr(X)@fr(P0).T@(P0[v]-P0[o[0]]);ch=True;break
+                        X[v]=X[o[0]]+fr(X)@fr(P0).T@(P0[v]-P0[o[0]]);ch=True;LAID.append((v,o));break
     if not ch: print('GROW cannot place');sys.exit()
 
 NEAR=float(os.environ.get('NEAR','.45'))
+W2=np.array([[i,j,8-i-j] for i in range(9) for j in range(9-i)])/8.
+def ptri(P,t):      # distance of points P to triangle t (3x3)
+    a,b,c=t;ab,ac=b-a,c-a;n=np.cross(ab,ac);n=n/np.linalg.norm(n);w=P-a;h=w@n;q=w-h[:,None]*n;M=np.linalg.inv(np.array([[ab@ab,ab@ac],[ab@ac,ac@ac]]));uv=np.c_[q@ab,q@ac]@M;ins=(uv[:,0]>=0)&(uv[:,1]>=0)&(uv.sum(1)<=1);d=np.full(len(P),9.)
+    for p,r in ((a,b),(b,c),(c,a)): e=r-p;l=np.clip((P-p)@e/(e@e),0,1);d=np.minimum(d,np.linalg.norm(P-p-l[:,None]*e,axis=1))
+    return np.where(ins,abs(h),d)
+def clear(Y,f,others):      # smallest distance from triangle f to those it shares nothing with
+    t=Y[T[f]];P=W2@t;r=9.
+    for g in others:
+        u=Y[T[g]]
+        if np.linalg.norm(u.mean(0)-t.mean(0))>1.3: continue
+        r=min(r,ptri(P,u).min(),ptri(W2@u,t).min())
+        if r<.004: break
+    return r
+def spins(Y,v,o):      # clear arcs for a corner that hangs on one edge, the arc nearest to the old angle first
+    f=[k for k,t in enumerate(T) if v in t];
+    if len(f)!=1: return None
+    f=f[0];oth=[g for g in range(len(T)) if g!=f and not set(T[g])&set(T[f]) and not np.isnan(Y[T[g]]).any()];tch=[g for g in range(len(T)) if g!=f and len(set(T[g])&set(T[f]))==1 and not np.isnan(Y[T[g]]).any()]
+    c=(Y[o[0]]+Y[o[1]])/2;e=Y[o[1]]-Y[o[0]];e/=np.linalg.norm(e);r=Y[v]-c;r-=(r@e)*e;r*=.75**.5/np.linalg.norm(r);p=np.cross(e,r);res=[];n=60;val=[]
+    for k in range(n):
+        th=2*np.pi*k/n;Z=Y.copy();Z[v]=c+np.cos(th)*r+np.sin(th)*p;val.append(clear(Z,f,oth))
+    ok_=[x>.012 for x in val];arcs=[]
+    if all(ok_): return [Y[v]]
+    k0=ok_.index(False);cur=[]
+    for k in range(k0,k0+n+1):
+        if ok_[k%n]: cur.append(k%n)
+        elif cur: arcs.append(cur);cur=[]
+    out_=[]
+    for A in arcs:
+        b=max(A,key=lambda k:val[k]);out_.append((min(min(k,n-k) for k in A),b))
+    out_.sort();return [c+np.cos(2*np.pi*b/n)*r+np.sin(2*np.pi*b/n)*p for _,b in out_]
+ALT=[X.copy()]
+if os.environ.get('SPIN') and LAID and not np.isnan(X).any():
+    ALT=[]
+    fam=[X.copy()]
+    for v,o in LAID:
+        nx=[]
+        for Y in fam:
+            sp=spins(Y,v,o)
+            for z in ([Y[v]] if not sp else sp[:5]): Z=Y.copy();Z[v]=z;nx.append(Z)
+        fam=nx[:12]
+    ALT=fam
 def dist(p,q):      # lower bound good enough to choose what to watch: sampled points of both triangles
     return np.sqrt(((p[:,None]-q[None])**2).sum(2).min())
 W_=np.array([[i,j,6-i-j] for i in range(7) for j in range(7-i)])/6.;Q_=np.einsum('sk,tkz->tsz',W_,X[T]);cen=X[T].mean(1)
@@ -56,12 +98,40 @@ def start(x):
             c_=[z/np.linalg.norm(z) for z in c_ if np.linalg.norm(z)>.1]+([n] if good and np.isfinite(n).all() else [])
             N[k]=max(c_,key=lambda z:gap(k,z,x)) if c_ else n
     return N,len(new)
+if os.environ.get('LOCAL') and LAID:      # move only corners within LOCAL steps of the new ones
+    ne_=collections.defaultdict(set)
+    for t in T:
+        for a in t: ne_[a]|=set(t)
+    # a closing triangle lays no corner: take the corners of the triangles that are not in the old sheet
+    S_=set(v for v,_ in LAID)
+else: S_=set()
+if os.environ.get('LOCAL'):
+    old={tuple(sorted(t)) for t in json.load(open(os.environ['PREV'])).get('T',[])} if False else None
+    nw=[int(z) for z in os.environ.get('NEWT','').split(',') if z]
+    ne_=collections.defaultdict(set)
+    for t in T:
+        for a in t: ne_[a]|=set(t)
+    for v in range(m):
+        if int(used[v]) in nw: S_.add(v)
+    for _ in range(int(os.environ['LOCAL'])): S_=S_|set().union(*(ne_[v] for v in S_))
+    # and corners close in space
+    fz=np.array([v not in S_ for v in range(m)]);FRZ=np.repeat(fz,3);FRP=np.array([all(fz[v] for v in T[a]) and all(fz[v] for v in T[b]) for a,b,_,_ in PR_])
 best=None
+wrg=lambda Y:sum((lit(a,b) in mo)!=v for (a,b),v in realised(Y).items())
+if os.environ.get('SPIN'):
+    ALT=[Y for w,_,Y in sorted(((wrg(Y),k,Y) for k,Y in enumerate(ALT)),key=lambda z:z[:2]) if w==0] or ALT[:2]
+if os.environ.get('SPIN') and LAID and os.environ.get('QUICK'):      # a triangle laid clear of all others in the asked order needs no push: its edges are exact already
+    for Y in ALT[:4]:
+        L_=[np.linalg.norm(Y[t[i]]-Y[t[(i+1)%3]])-1 for t in T for i in range(3)]
+        if max(map(abs,L_))<1e-9 and abs(Y-P0).max()<=RH+.02 and wrg(Y)==0 and not crossing(Y):
+            kn={tuple(k[0]+k[1]):1 for k in []};json.dump({'P':Y.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':.01,'planes':D.get('planes',[])},open(out,'w'));print(f'GROW {len(faces)} triangles margin 1.0e-02 OPEN moved {abs(Y-P0).max():.3f} wrong 0 watched {np_} laid {time.time()-T0:.0f}s',flush=True);sys.exit()
+if os.environ.get('QONLY'): print(f'GROW {len(faces)} not clear {time.time()-T0:.0f}s');sys.exit()
 for tr in range(int(os.environ.get('TRY','2'))):
-    x=newton(X+(rnd.normal(size=X.shape)*.01*tr))
+    X=ALT[tr%len(ALT)] if os.environ.get('SPIN') else X
+    x=newton(X+(rnd.normal(size=X.shape)*.01*(tr//len(ALT) if os.environ.get('SPIN') else tr)))
     if not np.isfinite(x).all(): continue
     if abs(x-P0).max()>RH: x=newton(P0+(X-P0)*.95*RH/abs(X-P0).max())
     N,nn=start(x);t,x,N1,c1=climb(x,N,RH,int(os.environ.get('ITS','25')),float(os.environ.get('GOAL','2e-4')));cr=crossing(x) if t>1e-7 else ['no gap'];wr=sum((lit(a,b) in mo)!=v for (a,b),v in realised(x).items());ok=t>1e-7 and not cr and (wr==0 or not os.environ.get('STRICT'))
     if best is None or t>best[0]: best=(t,ok,len(cr))
     if ok: json.dump({'P':x.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':t,'planes':[[key(a),key(b),n.tolist()] for (a,b,_,_),n in zip(PR_,N1)]},open(out,'w'));break
-print(f'GROW {len(faces)} triangles margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else ('crossing' if best and best[0]>1e-7 else 'shut'),f'wrong {wr} watched {np_} {time.time()-T0:.0f}s',flush=True)
+print(f'GROW {len(faces)} triangles moving {int((~fz).sum()) if os.environ.get("LOCAL") else m} margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else ('crossing' if best and best[0]>1e-7 else 'shut'),f'wrong {wr} watched {np_} {time.time()-T0:.0f}s',flush=True)

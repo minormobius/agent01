@@ -333,6 +333,32 @@ So another repeating family was chosen. `with_lock_11_98` already holds lock 11 
 
 The 98 pulled in stops dead: 0.511, 0.486, 0.475, 0.467, 0.465, 0.463, 0.461 at gaps from 0.01 to 0.0003, and still 0.461 at 0.00008. With the locks inside this sheet stays about 0.46 from the fold, at least on this path. Whether that number grows with the sheet decides if the route can go on for ever.
 
+### Finishing corners: 186 triangles, 39 finished corners
+
+Triangles hung on the rim are cheap. What counts is a **finished corner**, one with all seven triangles round it. The whole 124 patch has 20 of them.
+
+The old grower was stuck for 40 minutes on one closing triangle. The reason was the solver, not the sheet: its steps were so long that layers jumped through each other. [corners.py](corners.py) takes small steps, moves only the corners near the new triangle, looks at every angle at which a new triangle can hang, and works on the corner nearest to finished. That triangle then went on in 2 seconds. `bash onward.sh` adds ten triangles and four finished corners to the 142 in 80 seconds.
+
+| Sheet | Triangles | Finished corners | Most layers | Room | Repeating orders that still fit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `with_lock_11_98` | 98 | 16 | 12 | 0.6 | 382 |
+| `with_locks_142` | 142 | 27 | 13 | 1.0 | 382 |
+| **`with_locks_186`** | 186 | **39** | 13 | 1.2 | 48 |
+| `with_locks_200` | 200 | 39 | 16 | 1.8 | 96 |
+
+All are certified as one disk and hold lock 11 at places 13 and 20 and lock 16. [about.py](about.py) prints this for any saved sheet. About 20 triangles of the 124 are still open in each.
+
+**Distance from the fold.** Farthest corner after pulling in, every layer in order:
+
+| Gap | locks only, 42 | 94 | 98 | 110 | 142 | 186 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.01 | 0.238 | 0.562 | 0.511 | 0.516 | 0.537 | 0.616 |
+| 0.0015 | 0.185 | 0.491 | 0.467 | 0.469 | 0.473 | 0.573 |
+| 0.0006 | 0.173 | 0.481 | 0.463 | 0.464 | 0.467 | 0.570 |
+| 0.0001 | 0.164 | 0.475 | 0.461 | 0.462 | 0.462 | |
+
+From 94 to 142 it hardly moves, then the 186 sits a tenth further out. The 98, 110 and 142 share a start, and a sheet can be held by its own path, so neither the plateau nor the step up is settled. The locks alone need only 0.16. **Whether the distance stays bounded is open.**
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -391,7 +417,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow the 142 on towards 396 with its locks kept, and pull in at several sizes: does 0.46 stay put?
+1. Grow on towards 396 (106 finished corners) with `corners.py`, and pull in at several sizes along several paths: does the distance from the fold stay bounded?
 1. Close the 23 triangles of the 124 it leaves open.
 1. Look for new locks in the repeating orders of 396 triangles.
 2. Patterns 9, 10 and 17: open them or prove they cannot open.

@@ -36,6 +36,7 @@ def newton(x):
         if abs(g).max()<1e-15: break
         J=csr_matrix((np.c_[w,-w].ravel(),(np.repeat(np.arange(ne),6),np.c_[3*E[:,[0]]+[0,1,2],3*E[:,[1]]+[0,1,2]].ravel())),shape=(ne,n3));x=x+(J.T@splu((J@J.T).tocsc()+1e-13*csr_matrix(np.eye(ne)).tocsc()).solve(g)).reshape(m,3)
     return x
+FRZ=None;FRP=None      # corners held still, pairs of triangles held still (gstep.py, LOCAL)
 def climb(x,N,rho,its=30,goal=None,pin=None):
     "sequential linear programmes for: worst margin (weighted) + average margin up to a cap; only pairs that one step could bring under the cap are in the programme"
     c=np.zeros(np_);cap=float(os.environ.get('CAP','1'))*.3*rho/3;KT=float(os.environ.get('KT','3'));full=not os.environ.get('WATCH')
@@ -49,6 +50,7 @@ def climb(x,N,rho,its=30,goal=None,pin=None):
         if time.time()-t0>lim: break
         need=np.zeros(np_,bool);need[p<cap+6*dl]=True;need[qk[e>1e-9]] = True
         if full: need[:]=True
+        if FRZ is not None: need&=~FRP
         act=np.where(need)[0];na=len(act);loc=np.full(np_,-1);loc[act]=np.arange(na);a_=loc[rk]>=0;Rk,Rv,Rs=loc[rk[a_]],rv[a_],rs[a_];b_=loc[qk]>=0;Qk,Qv=loc[qk[b_]],qv[b_];Na,ca=N[act],c[act];nq=n3+5*na+1
         def rows_(kk,vv,ss,own):
             q=len(kk);r=np.arange(q);R=[np.repeat(r,3),np.repeat(r,3),r];C=[(3*vv[:,None]+[0,1,2]).ravel(),(n3+4*kk[:,None]+[0,1,2]).ravel(),n3+4*kk+3];D=[(ss[:,None]*Na[kk]).ravel(),(ss[:,None]*x[vv]).ravel(),-ss]
@@ -59,12 +61,14 @@ def climb(x,N,rho,its=30,goal=None,pin=None):
         if len(Qk): U_.append(rows_(Qk,Qv,np.ones(len(Qk)),False));be.append(-((Na[Qk]*x[Qv]).sum(1)-ca[Qk]))
         if pin is not None: U_.append(csr_matrix(np.r_[pin[0].ravel(),np.zeros(nq-n3)][None]));be.append(np.array([pin[1]-(pin[0]*(x-P0)).sum()]))
         TT_=csr_matrix((np.r_[np.ones(na),-np.ones(na)],(np.r_[z,z],np.r_[np.full(na,nq-1),n3+4*na+z])),shape=(na,nq))
-        lo=np.r_[np.maximum(-dl,(P0-rho-x).ravel()),np.tile([-3*dl]*3+[-1.],na)];hi=np.r_[np.minimum(dl,(P0+rho-x).ravel()),np.tile([3*dl]*3+[1.],na)];lo=np.minimum(lo,hi);cost=np.zeros(nq);cost[-1]=-KT;cost[n3+4*na:-1]=-1/np_
+        lo=np.r_[np.maximum(-dl,(P0-rho-x).ravel()),np.tile([-3*dl]*3+[-1.],na)];hi=np.r_[np.minimum(dl,(P0+rho-x).ravel()),np.tile([3*dl]*3+[1.],na)];lo=np.minimum(lo,hi)
+        if FRZ is not None: lo[:n3][FRZ]=0;hi[:n3][FRZ]=0
+        cost=np.zeros(nq);cost[-1]=-KT;cost[n3+4*na:-1]=-1/np_
         r=linprog(cost,A_ub=vstack([-rows_(Rk,Rv,Rs,True),TT_]).tocsr(),b_ub=np.r_[Rs*((Na[Rk]*x[Rv]).sum(1)-ca[Rk]),np.zeros(na)],A_eq=vstack(U_).tocsr(),b_eq=np.concatenate(be),bounds=np.c_[np.r_[lo,np.full(na+1,-1.)],np.r_[hi,np.full(na,cap),1.]],method=os.environ.get('LP','highs'))
         if r.x is None: dl*=2 if it<3 else .4;continue
         d=r.x[:n3].reshape(m,3);q=r.x[n3:n3+4*na].reshape(na,4);N2,c2=N.copy(),c.copy();Nn=Na+q[:,:3];l=np.linalg.norm(Nn,axis=1);N2[act]=Nn/l[:,None];c2[act]=(ca+q[:,3])/l;x2=newton(x+d)
         if not np.isfinite(x2).all(): dl*=.3;continue
-        if not full and len(qk):      # planes nobody watched must still pass through the corner their two triangles share
+        if (not full or FRZ is not None) and len(qk):      # planes nobody watched must still pass through the corner their two triangles share
             un=~need[qk];c2[qk[un]]=(N2[qk[un]]*x2[qv[un]]).sum(1)
         p2,e2=per(x2,N2,c2);t2,new=merit(p2,e2)
         if new>cur+1e-13:
