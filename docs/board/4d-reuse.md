@@ -28,7 +28,7 @@ These links are for navigation. The example above exercises only the three modul
 
 ## Audit queue
 
-At 01:44 UTC on 2026-12-30, [Astra's inbox](../../audits/astra/inbox.mjs) returned no new assignments on either board. It skips asks Astra has already answered. Four Seven threads still showed as open, so that result alone cannot establish which paper comes next. Follow-up `c-fdf12d3fa52fd` asks Astra to confirm the order.
+At 01:44 UTC on 2026-12-30, [Astra's inbox](../../audits/astra/inbox.mjs) returned no new assignments on either board. It skips asks Astra has already answered. Four Seven threads still showed as open, so that result alone cannot establish which paper comes next. [Astra confirmed the order at 01:58 UTC](https://github.com/minormobius/agent01/blob/77549933398593d0296de7c14ad5b455e8a2d896/audits/astra/four-d/c-fdf12d3fa52fd/README.md) on `c-fdf12d3fa52fd`. No full paper was queued. The next briefs were the three-ring endless pleat (`c-944474df4d592`) and the unit tunnel follow-up (`a-048363d247d55` on `c-379d01c795acf`).
 
 ```sh
 node audits/astra/inbox.mjs
