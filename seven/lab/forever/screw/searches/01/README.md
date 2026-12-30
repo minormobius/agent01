@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 89 individual centers and all 89 neighboring pairs on the rim65 prefix](long_capacity65.md)** · [Replay](long_capacity65.py) · [Trees and placements](long_capacity65.json)
+
+Exactly 75 centers and 66 neighboring pairs are possible separately. The longest simultaneous run is between 41 and 43.
+
 **[65 of 89 sixth-band fans, all rim edges and 41 in a row](long_joined.md)** · [Exact replay](long_joined.py) · [Full record](long_rim65.json) · [24 gap proofs](long_rim65_cells.json)
 
 This strip retains every completed center from both earlier 64-fan lists. It has 120 complete-star orbits. All 24 remaining fans require moving retained vertices.

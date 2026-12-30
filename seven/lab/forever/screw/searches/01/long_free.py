@@ -35,6 +35,7 @@ from long_28 import (
     hull,
 )
 from long_search import checked
+from long_edge import key
 from long_rim import geometry
 
 
@@ -146,6 +147,28 @@ def middle_cut(left, right, test):
 
     if not strict(terms(hull(left.X), hull(right.X))):
         assert strict([z for x, y in product(left.X, right.X) for z in terms(x, y)])
+
+
+def middle_alternative(left, right, labels, test, weak):
+    """Return the signed volume whose nonnegative sign suffices for a cut."""
+    f, j = test
+    assert 2 <= weak < 5 and len(set(f) & set(labels)) <= 1
+    # The segment parameters stay strict. Only one barycentric numerator
+    # may vanish. At equality the closed triangle still meets the open edge.
+    ids, orientation = key(volumes(f, labels, j)[weak])
+    other = [left.point(q) for q in f]
+
+    def terms(a, b):
+        new = [left.O, add(left.O, a), add(left.O, b)]
+        return [
+            scale_det(*v) for k, v in enumerate(volumes(other, new, j)) if k != weak
+        ]
+
+    values = terms(hull(left.X), hull(right.X))
+    if not strict(values):
+        values = [z for x, y in product(left.X, right.X) for z in terms(x, y)]
+        assert strict(values)
+    return ids, orientation if values[0].lo > 0 else -orientation
 
 
 class Bare:
@@ -303,6 +326,17 @@ def verify(v, point, certificate, exempt=None, *, defer=None, remote=None):
                 else:
                     join(A, child)
             counts["split"] += 1
+        elif code == -9:
+            labels = (C, (private[0], 0), (path[2], 0))
+
+            def witness():
+                t, j = divmod(next(stream), 5)
+                assert 0 <= t < len(cuts)
+                return middle_alternative(A, B, labels, cuts[t], j)
+
+            ids, sign = witness()
+            assert witness() == (ids, -sign)
+            counts["middle_pair"] += 1
         elif code == -7:
             assert remote is not None
             remote(A, B)
@@ -330,7 +364,15 @@ def verify(v, point, certificate, exempt=None, *, defer=None, remote=None):
     assert next(stream, None) is None
     assert len(L) * len(R) + counts["split"] == sum(
         counts[k]
-        for k in ["side", "distance", "middle", "self", "alternative", "remote"]
+        for k in [
+            "side",
+            "distance",
+            "middle",
+            "middle_pair",
+            "self",
+            "alternative",
+            "remote",
+        ]
     )
     return len(L), len(R), counts
 

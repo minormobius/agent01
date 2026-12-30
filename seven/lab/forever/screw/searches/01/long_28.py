@@ -48,7 +48,12 @@ def old(f):
 
 def edge_arcs(point, tip, source, origin, counts, exempt=()):
     """Discard the complement of the suggested arcs with signed-volume tests."""
-    top, tests, allowed = source
+    assert len(source) in (3, 4)
+    top, tests, allowed = source[:3]
+    depth = 8 if len(source) == 3 else source[3]
+    assert type(depth) is int and 8 <= depth <= 24
+    # The shared-tip exemptions are always enumerated on the original grid.
+    assert not exempt or depth == 8
     top = tuple(top)
     edge = rows[tip]
     assert (edge[0], (tip, 0), edge[1]) in faces
@@ -62,7 +67,6 @@ def edge_arcs(point, tip, source, origin, counts, exempt=()):
         seg, tri = (f, (*edge, None)) if j < 3 else ((*edge, None), f)
         assert not {seg[j % 3], seg[j % 3 - 1]} <= set(tri)
     H = list(polynomials(point, edge, top, tests))
-    depth = 8
     D = 2**depth
     assert all(s in (1, -1) and 0 <= a < b <= D for s, a, b in allowed)
 

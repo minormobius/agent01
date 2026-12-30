@@ -13,7 +13,7 @@ import time
 import numpy as np
 
 from long_cover import domain, tests
-from long_edge import polynomials, find, dual, bisect
+from long_edge import polynomials, find, dual, bisect, volumes, key
 from long_free import base_faces, Q, fans, rows
 from long_link_replay import inner, replay, split_domain
 
@@ -34,7 +34,7 @@ def at(x, label):
     )
 
 
-def angular_cover(x, point, v, tip):
+def angular_cover(x, point, v, tip, *, depths=(8, 8)):
     """Use sampled scores only to select witnesses for exact subdivision."""
     A, old = domain(x, v, base_faces)
     e = rows[tip]
@@ -62,6 +62,8 @@ def angular_cover(x, point, v, tip):
     hits = set()
     keep = []
 
+    depth = max(depths)
+
     def visit(P, j, n):
         cut = find(P, j == 0)
         if cut is not None:
@@ -71,20 +73,25 @@ def angular_cover(x, point, v, tip):
         if pair is not None:
             hits.update(pair)
             return
-        if n == 8:
-            if keep and keep[-1][0] == sign and keep[-1][2] == j:
-                keep[-1][2] = j + 1
+        if n == stop:
+            scale = 2 ** (depth - n)
+            lo, hi = scale * j, scale * (j + 1)
+            if keep and keep[-1][0] == sign and keep[-1][2] == lo:
+                keep[-1][2] = hi
             else:
-                keep.append([sign, j, j + 1])
+                keep.append([sign, lo, hi])
             return
         for t, Y in enumerate(bisect(P)):
             visit(Y, 2 * j + t, n + 1)
 
-    for sign in (1, -1):
+    for sign, stop in zip((1, -1), depths, strict=True):
         visit(
             [[(a, b if sign == 1 else -b, c) for a, b, c in poly] for poly in P], 0, 0
         )
-    return [top, [labels[k] for k in sorted(hits)], keep]
+    record = [top, [labels[k] for k in sorted(hits)], keep]
+    if depth != 8:
+        record.append(depth)
+    return record
 
 
 def halves(A, i):
@@ -103,7 +110,7 @@ def rawA(x, i, rec):
     for b, l, h in rec[2]:
 
         def coeff(j, k):
-            D = 256
+            D = 256 if len(rec) == 3 else 2 ** rec[3]
             a = (D - j) * (D - k)
             c = j * k
             s = b * ((D - j) * k + (D - k) * j)
@@ -229,7 +236,13 @@ class Rectangle:
 
     @cached_property
     def children(self):
-        j = self.j
+        return self.split(self.j)
+
+    @cached_property
+    def other(self):
+        return self.split(1 - self.j)
+
+    def split(self, j):
         return [
             Rectangle(
                 p,
@@ -246,7 +259,7 @@ class Rectangle:
         ]
 
 
-def mid(x, v):
+def mid(x, v, *, paired=False):
     """Build the 4 by 4 bilinear forms for the middle-triangle tests."""
     A, old = domain(x, v, base_faces)
     labels = [(f, j) for j in range(6) for f in old]
@@ -273,6 +286,31 @@ def mid(x, v):
             gap = np.maximum(Z.min((1, 2, 3)), -Z.max((1, 2, 3)))
             if gap.max() > tol:
                 return T[winners[gap.argmax()]]
+
+        if not paired:
+            return
+        # A pair can meet at a barycentric zero. Keep the segment conditions
+        # strict and match the undecided determinants by their actual labels.
+        signs = np.sign(ctr[:, 0])
+        good = ctr * signs[:, None] > tol
+        idx = np.flatnonzero(good[:, 0] & good[:, 1] & (good.sum(1) >= 4))
+        if not len(idx):
+            return
+        vals = L @ R[idx] @ U.T
+        ok = (vals * signs[idx, None, None, None]).min(axis=(2, 3)) > tol
+        seen = {}
+        for a in np.flatnonzero(ok[:, 0] & ok[:, 1] & (ok.sum(1) == 4)):
+            j = int(np.argmin(ok[a]))
+            label = T[idx[a]]
+            f, code = label
+            w = volumes(f, ((v, 0), (-2, 0), (-3, 0)), code)[j]
+            if len(set(w[:4])) < 4:
+                continue
+            h, g = key(w)
+            sign = int(signs[idx[a]]) * g
+            if (h, -sign) in seen:
+                return (label, j, *seen[h, -sign])
+            seen[h, sign] = (label, j)
 
     return test
 
@@ -373,7 +411,7 @@ class Bare:
         return [Bare(t, self.path + str(j)) for j, t in enumerate(halves(self.U, 0))]
 
 
-def search(x, v, front, depth=3, cutoff=52, *, defer=None, remote=None):
+def search(x, v, front, depth=3, cutoff=52, *, defer=None, remote=None, paired=False):
     """Prune both sides separately, then bisect the widest remaining parameter."""
     bare = len(fans[v]) == 3
     origin = at(x, tuple(front[str(fans[v][0])][0])) - x[v]
@@ -425,7 +463,7 @@ def search(x, v, front, depth=3, cutoff=52, *, defer=None, remote=None):
             init(Rectangle(P, S, Z, U, origin, path=str(j) + "-"))
         sides.append([record, stack])
         keep.append(save)
-    sep = mid(x, v)
+    sep = mid(x, v, paired=paired)
     print(
         "base",
         v,
@@ -459,6 +497,11 @@ def search(x, v, front, depth=3, cutoff=52, *, defer=None, remote=None):
             c["remote"] += 1
             return True
         wit = sep(L, R)
+        if wit and len(wit) == 4:
+            p, i, q, j = wit
+            tree.extend([-9, 5 * use(p) + i, 5 * use(q) + j])
+            c["middle_pair"] += 1
+            return True
         if wit:
             tree.append(3 * use(wit) + 2)
             c["middle"] += 1
@@ -492,6 +535,20 @@ def search(x, v, front, depth=3, cutoff=52, *, defer=None, remote=None):
             )
             print("paths", A.path, B.path)
             return False
+        if paired and not bare:
+            # Along the first private circle, x.y-1/2 = x.(y-u).
+            # Near y=u the angular derivative is suppressed. Avoid spending
+            # most subdivisions on x while the edge tips are still uncertain.
+            delta = R[:, None, 1:] - edges(A)[None, :, :]
+            size = min(1, 2.01 * np.linalg.norm(delta, axis=2).max())
+            axis = int(np.argmax([A.span[0], A.span[1] * size, *B.span]))
+            tree.append(-2 - axis)
+            side, j = divmod(axis, 2)
+            obj = (A, B)[side]
+            children = obj.children if obj.j == j else obj.other
+            if side == 0:
+                return all(join(Y, B, k + 1) for Y in children)
+            return all(join(A, Y, k + 1) for Y in children)
         if max(A.span) > max(B.span):
             tree.append(-2 - A.j)
             return all(join(Y, B, k + 1) for Y in A.children)
