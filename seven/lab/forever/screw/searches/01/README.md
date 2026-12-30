@@ -4,6 +4,8 @@
 [Proof and constants](proof.md) · [Integer checks](verify.py) · [Discovery](search.py) · [Research brief](../../ten_threads.md#01)
 [Two frame extensions and a forced turn at 888](joins.md) · [Closing 888 and testing the next edge](rail.md) · [The next tip must cross a plane](window.md)
 
+[Latest result · No joint closure of 1702 and 2161 on the tested 888 patch](incoming.md)
+
 **Result.** There are embedded exact unit patches of the triangular tiling with seven faces per vertex for which checking one edge at a time misses an obstruction. Even checking every complete wheel separately can miss one. Here are two examples and a classification of **every subset of their edge lengths**. These are local exclusions for specified shapes. The existence of an infinite injective unit sheet in three dimensions remains open.
 
 A wheel has seven spokes and seven rim edges. The patch includes the seven triangles at **each** of its eight sites. Two adjacent wheels share sites and edges. We always use the given vertex labels and one common spatial alignment.

@@ -68,18 +68,25 @@ def refit(x, v, t, remap, dst, ball, data, through):
     return x, v, t, remap, dst, ball
 
 
-def run(through=False):
+def run(through=False, over=False):
+    through = through or over
     base = check('D', json.loads((HERE/'joins.json').read_text())['D'])
     x, v, t = [u.copy() for u in base[:3]]
     for step in STEPS['D'][:2]:
         extend(x, v, t, *step)
     data = json.loads((HERE/'rail.json').read_text())
     if through:
-        alt = json.loads((HERE/'through.json').read_text())
+        alt = json.loads((HERE/('over.json' if over else 'through.json')).read_text())
         assert [i for i, (a, b) in enumerate(zip(data['x'], alt['x']), 2161)
                 if a != b] == [2163, 2164, 2166]
         data = alt
     result = refit(*base, data, through)
+    if over:
+        u = result[0]
+        c, d, f, b = (sub(u[k], u[2161]) for k in (1702, 888, 2162, 2164))
+        assert dot(cross(d, f), c)*1000 > 391*Q**3
+        assert dot(cross(d, f), b)*1000 > 13*Q**3
+        print('  L on positive side, triple >0.013')
     for i, j in [(2163, 2163), (2161, 2165)]:
         d = sub(x[i], result[0][j])
         z = isqrt(dot(d, d)*10**12)//Q

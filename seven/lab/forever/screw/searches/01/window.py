@@ -10,7 +10,7 @@ from turn import I, G, const, scale, add, unit, bounds
 from gate import sphere_pair
 
 
-def cover(x, t):
+def cover(x, t, positive=False):
     weights = json.loads((HERE/'window.json').read_text())
     left, right, earlier = weights
     pt, axis, half, height, _, _, verify = force_arcs(x, t, (left, right), cut=True)
@@ -51,6 +51,14 @@ def cover(x, t):
             assert dot(delta, delta).lo > G*limit**2//10**8
 
     def base(q):
+        if positive:
+            # On the other side of the plane use the projection inherited
+            # from 888 along the bar to R, as checked in incoming.py.
+            b = sub(scale(one/two, c), rad(q, u, w))
+            if dot(b, d).hi >= 0 or dot(n1, b).lo <= 0:
+                return None
+            return b, [d, sub(c, scale(one/two, d)), sub(f, scale(one/two, d))]
+
         b = sub(scale(one/two, c), rad(q, u, w))
         if dot(n1, b).lo <= 0:
             return None
@@ -77,6 +85,8 @@ def cover(x, t):
 
     def test(b, rays, frame, side, q):
         e, a, g = frame
+        if positive and (dot(e, d).hi >= 0 or max(dot(e, n1).lo, dot(e, n2).lo) <= 0):
+            return None
 
         def neg(n):
             return all(dot(n, h).hi < 0 for h in rays)
@@ -85,7 +95,7 @@ def cover(x, t):
         # multiple of the product on c, including when alpha is zero.
         def before_b(a):
             n = cross(a, b)
-            return all(dot(n, h).hi < 0 for h in (c, f, rays[3]))
+            return neg(n) if positive else all(dot(n, h).hi < 0 for h in (c, f, rays[3]))
 
         if before_b(e):
             return 'edge'
@@ -96,12 +106,18 @@ def cover(x, t):
         if not pair:
             return 'span'
         for y in pair:
-            if not (before_b(y) or neg(cross(e, y)) or neg(cross(r, y))):
-                return None
+            if before_b(y) or neg(cross(e, y)) or neg(cross(r, y)):
+                continue
+            if positive and (neg(add(cross(e, r), cross(y, b))) or
+                             neg(add(cross(r, b), cross(e, y))) or
+                             neg(add(cross(r, b), cross(r, y)))):
+                continue
+            return None
         return 'last'
 
     counts = Counter()
-    stack = [((-13*G//100, G//5), (-9*G//31, -(-8*G//17)), side, (a, a+G), 0)
+    lrange = (1839*G//10000, 35*G//100) if positive else (-13*G//100, G//5)
+    stack = [(lrange, (-9*G//31, -(-8*G//17)), side, (a, a+G), 0)
              for side in (-1, 1) for a in (-G, 0)]
     bases = {}
     while stack:

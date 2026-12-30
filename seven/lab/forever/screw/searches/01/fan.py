@@ -29,6 +29,14 @@ def exclude(x, t):
     assert dot(cross(b, d), witness).hi < 0
     normals.append(cross(e, b))
     assert dot(normals[-1], witness).lo > 0
+    rays = generators(normals)
+    assert len(rays) == 4
+    counts = complete(b, e, rays)
+    print('Through 2161, excluded strict one-sided completion', dict(counts), sum(counts.values()))
+
+
+def generators(normals):
+    """Outer list of signed extreme rays of a pointed three-dimensional cone."""
     assert dot(normals[0], cross(normals[1], normals[2])).lo > 0
     rays = []
     for j, k in combinations(range(len(normals)), 2):
@@ -36,8 +44,11 @@ def exclude(x, t):
         for w in (r, scale(const(-1), r)):
             if all(dot(n, w).hi >= 0 for n in normals):
                 rays.append(w)
-    assert len(rays) == 4
+    return rays
 
+
+def complete(b, e, rays):
+    """Reject three remaining sectors when their turn must be less than pi."""
     def fails(n):
         return all(dot(n, w).hi < 0 for w in rays)
 
@@ -59,8 +70,7 @@ def exclude(x, t):
                 return None
         return 'last'
 
-    counts = circle_cover(blocked)
-    print('Through 2161, excluded strict one-sided completion', dict(counts), sum(counts.values()))
+    return circle_cover(blocked)
 
 
 if __name__ == '__main__':

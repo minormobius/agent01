@@ -80,6 +80,10 @@ The [interval replay](window.py) starts with the two circle intervals for $b,e$ 
 
 Thus the nonpositive side is excluded. Finally the radial projections of the two reference positions for L lie strictly between the radial directions for $s=-0.13$ and $s=0.1839$. This whole short arc has negative plane sign. Distance from either reference point to its complement is bounded below by the lesser endpoint distance, since the squared distance is affine in the negative radial dot product. Both endpoints give the stated strict bounds even allowing $10^{-10}$ per component around the two stored proposals.
 
-## Next test
+## Follow-up
+
+[The joint test at 1702 and 2161](incoming.md) now excludes the remaining side for the same R and Y with two more old positions constrained. It also gives a third moving fit on the required side before 2161 closes.
+
+## Search question at this stage
 
 Search the positive side together with the closure at 1702. The new condition rules out keeping either L but does not guarantee room on the other side. The test at R has deliberately omitted the two further sectors from L through K to 1700 and the motion constraints at those tips. Their compatibility with the remaining side is the next question.
