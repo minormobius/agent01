@@ -1,0 +1,43 @@
+patch 1 annuli, V/E/F 16 36 20 full 4 rim lengths [4, 8]
+patch 2 annuli, V/E/F 35 81 45 full 8 rim lengths [4, 4, 19]
+patch 3 annuli, V/E/F 54 126 70 full 12 rim lengths [4, 4, 4, 30]
+projection 2415 face pairs, all signed margins > 1/64
+period full row rank 45 right inverse norm <= 23
+cut held full row rank 34 right inverse norm <= 27
+ends held full row rank 9 right inverse norm <= 13
+exact periodic unit realization within 1e-9 per coordinate
+mixed folds and all-direction projection obstruction at vertex 0 pass
+new bars 20 right inverse norm <= 12
+extension checks 1254 pairs including adjacent periods
+six strict bounds from 21 comparisons and 11 bars on a lifted path
+both link sectors and all eight box corners force piercing of 345
+old cone, tip shadow and velocity inequalities pass
+both tips in the changed-sign case pass
+125 intervals cover the entire remaining hinge range
+boundary case excluded by sign or transverse link crossing
+rows 15 L <= 11 correction < 9 times 1e-6
+omit UOA all corner signs and 21 face pairs pass
+rows 15 L <= 9 correction < 8 times 1e-6
+omit UAB all corner signs and 21 face pairs pass
+rows 16 L <= 6 correction < 5 times 1e-6
+omit UBC all corner signs and 21 face pairs pass
+omit BDC all corner signs and 21 face pairs pass
+omit UCS all corner signs and 21 face pairs pass
+omit USZ all corner signs and 21 face pairs pass
+omit UZP all corner signs and 21 face pairs pass
+omit UPO all corner signs and 21 face pairs pass
+bar transfer, three dual rays, determinant and scalar margins pass
+three centers, old swept arc and both changed-sign tips pass
+64 closed intervals and both endpoint branches pass
+UOA 15 rows, inverse norm < 3 trial correction < 22 x 1e-7
+omit UOA 21 positive corner products, separated pairs by shared vertices 3 12 6
+UAB 15 rows, inverse norm < 3 trial correction < 21 x 1e-7
+omit UAB 21 positive corner products, separated pairs by shared vertices 4 11 6
+UBC 16 rows, inverse norm < 4 trial correction < 36 x 1e-7
+omit UBC 21 positive corner products, separated pairs by shared vertices 4 12 5
+omit BDC 21 positive corner products, separated pairs by shared vertices 0 14 7
+omit UCS 21 positive corner products, separated pairs by shared vertices 4 11 6
+omit USZ 21 positive corner products, separated pairs by shared vertices 3 12 6
+omit UZP 21 positive corner products, separated pairs by shared vertices 3 12 6
+omit UPO 21 positive corner products, separated pairs by shared vertices 3 12 6
+total by 0, 1, 2 shared vertices 24 96 48
