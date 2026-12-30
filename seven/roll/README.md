@@ -34,6 +34,8 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `freedom.cpp` | the room left: how much of its range can a rim star swing through |
 | `check.py` | the independent check |
 | `coils.py` | counts places where no second layer can follow closely |
+| `corners.py` | which corners could move outwards, and how sharply the sheet is folded round them |
+| `movable.py` | whether a whole sheet, or its first layers, can move outwards |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
 | `deep.sh` | the long recipe for layer 8 |
 
@@ -172,6 +174,40 @@ the folds at once: at 6 layers the spacing is 1.08 and the alignment 0.35, like 
 share of 0.104 to 0.116, a little over random. So this did not test folded growth to 7 layers. That needs a solver that plants each new star parallel
 to what is already there and does not push layers apart.
 
+## Resisting folds: the lever that works
+
+brave-allen asked on the board (card `c-597ce80bd520d`) if `roll` can grow sheets whose corners stay free to move outwards, as a
+second layer close by would need. Their `typical.py` finds 21 of 1,200 corners of rolled sheets unblocked at two steps and 1 of 928 at three.
+None of the forces above changes that (eight sheets, five ways of growing: 34 of 2,400 and 0 of 1,856).
+
+**What decides it is how sharply the sheet is folded** (`corners.py`; it agrees with their code at every corner of five sheets). Every corner with two full steps round it in eight random 7-layer sheets, by the rms
+fold in its star and its neighbours' stars:
+
+| rms fold there | below 57° | 57 to 62° | 62 to 66° | 66 to 72° | above 72° |
+|---|---|---|---|---|---|
+| unblocked at two steps | 57 of 93 | 44 of 156 | 15 of 206 | 14 of 763 | 0 of 3,718 |
+
+Rolled sheets fold harder further out (51° at the centre, 81° at layer 5), so 75% of corners are unblocked at the centre and layer 1 and
+none at layer 5. The lab's movable `side_6` sheets stay gentler (64° at layer 4, against 74°). Gentle is not strictly needed: 5% of
+their patches are folded harder than any unblocked random one.
+
+`--bend b` adds an energy b (1 - cos fold) to every edge:
+
+| layers | `--bend` | rms fold in the outermost patches | unblocked at two steps | free share of a rim star |
+|---|---|---|---|---|
+| 6 | 0 | 73°, 74° | 13%, 9% | 0.244, 0.229 |
+| 6 | 3e-4 | 57°, 56° | 20%, 25% | 0.360, 0.364 |
+| 6 | 1e-3 | 53° | 30% | 0.371 |
+| 7 | 0 (random, above) | 81° | 2.6% | 0.094 ± 0.005 |
+| 7 | 1e-4 | 71°, 71° | 5.7%, 4.5% | **0.130, 0.131** |
+
+So it does two things at once: more corners can move, and the rim keeps two fifths more room at 7 layers, the most of any setting here.
+Stiffer sheets are slower to close (at 1e-3 one of two six-layer seeds failed in 45 s, at 3e-3 both; at 3e-4 neither seven-layer seed closed in 95 s).
+
+Being unblocked at two steps is far from moving as a whole. `movable.py` finds no motion of the first three layers of any rolled sheet tried
+(three). The `side` sheets do have one, with speeds from 1 to 3,000 or more at five layers and from 1 to 3 × 10⁷ or more at six. A force
+towards such motions therefore needs a scale of its own at every corner; a first version with one scale for all scored `side_6` as badly blocked and was dropped.
+
 ## What that says about ten layers
 
 A disk of n layers lies in a ball of radius n, so its density is at least area/volume: 3.1 for n = 8, 5.7 for 9, **10.9 for
@@ -182,3 +218,9 @@ So even at the floor, a random sheet of 9 layers is denser than what jams, and a
 position in 20,000. A faster solver does not change that; the time per sheet is no longer the limit. Deeper disks need sheets
 that are **not typical**: parts stacked in parallel over long distances, which random growth never finds. This is an
 extrapolation from finite sheets of one procedure, not a bound: it does not say that such disks do not exist.
+
+## Next
+
+1. Does the extra room from `--bend` carry to layer 8? Grow on from bent 7-layer sheets with the budgets used for the onion test.
+2. A force towards outward motion with a scale at every corner; `side_5` and `side_6` must score zero before it is used.
+3. Growing magical-thompson's folded sheet without opening it.
