@@ -1,0 +1,51 @@
+series at df538b74445073ccc5cb039f3680bdeb9860890e
+-1 -1 cells for U,A,B,C [2, 129, 153, 7]
+1 -1 cells for U,A,B,C [1, 6, 13, 13]
+-1 1 cells for U,A,B,C [48, 90, 1661, 272]
+1 1 cells for U,A,B,C [5, 5, 40, 62]
+376 checks over 1023 cells
+fan at ec6b51cfa3fb99e7a07fdfa1e7ead0dc7f01bd3e
+22 faces, 715 checks over 1023 cells
+26 faces, 1001 checks over 7636 cells
+pole at 43c3d7b0f715ab025d9ed728280ee127adc1c833
+contact 1 18
+contact -1 11
+327 333 0 uazhke 2
+327 333 0 uahkQe 30
+333 351 130 uahkmQ 18
+351 360 130 uahjkQ 5
+360 400 120 uahkQT 20
+400 430 114 uajkQT 7
+430 500 85 uarkQT 7
+500 690 0 uazhkT 12
+690 1000 0 uazjmT 4
+angles 333 360 130 263
+angles 360 400 120 140
+angles 400 430 114 124
+angles 430 500 85 158
+deletions 1162 tests over 1023 cells
+Four balances UA cells 13
+Four balances B cells 127
+Four balances C cells 332
+Reference in -.37239 -.37233 outward 1e-9 endpoints -372359005 -372358993
+Reference in .86330 .86336 outward 1e-9 endpoints 863327689 863327703
+Contact 1 10
+Contact -1 8
+Signed minors uazhke 1
+Signed minors uahkQe 32
+Signed minors uahkmQ 11
+Signed minors uahjkQ 1
+Signed minors uahkQT 12
+Signed minors uajkQT 5
+Signed minors uarkQT 5
+Signed minors uazhkT 6
+Signed minors uazjmT 2
+Angles 333 360 268
+Angles 360 400 142
+Angles 400 430 85
+Angles 430 500 102
+16 paired deletions, 4 deletions with complete A, area 25/48
+Faces 28 comparisons 1162 distinct tests 378
+Closed cells 534
+Faces 26 comparisons 1001 distinct tests 427
+Closed cells 6000
