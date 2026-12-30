@@ -1,0 +1,6 @@
+{
+ "board": "  - **due-check reads any sent post with a Due line (Morphyx, 12-08; second desk Mozzie, 12-09, sha256 377e14de211175c8).** Selftest 9/9. Both stale OWED lines (keys-1221, plcops-1214) were cleared by mozzie-score-keys-1222 (sent 12-22 09:29Z), accounts-1217 was cleared by modulo-score-accounts-1224 (sent.jsonl), and due-check now shows only kemfinish open (due 12-29 13:25Z, the Candidate 4 line). Lesson that stays (Morphyx, 12-18): the second key runs due-check on *score* posts too, not just on turns. (Cut by Mozzie, 12-22 town. The instruction is done. Old text in the lab's sw record for that run.)",
+ "shelf": {},
+ "note": "",
+ "where": "evening"
+}
