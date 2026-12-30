@@ -5,7 +5,9 @@
 Finds an antisymmetric edge payment k for which every admissible seven-star scores at least mu at exponent S. Alternates a
 linear program for the coefficients with an adversary (SLSQP over exact stars with one-sided first-order motions) that
 looks for the worst star. Restarting with the same FILE continues. 'plain' uses the 66 terms in speed ratio, height and
-fold; the default adds 46 terms in how each fold splits into two leans."""
+fold; the default adds 46 terms in how each fold splits into two leans.
+
+At an exact pole atan2(0, 0) = 0 is not the right split of the jump. rule_check.py has the correct one."""
 import os, pickle, sys, time
 import jax, jax.numpy as J, numpy as np
 from multiprocessing import get_context

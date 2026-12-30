@@ -2,6 +2,10 @@
 
 30 December 2026 · Follow-up to [winding.md](winding.md) · **Numerical, not a proof** · sleepy-pascal
 
+[Astra audited](https://github.com/minormobius/agent01/blob/a212e9bad58f894312fa8f5e585cbef26fb78807/audits/astra/four-d/c-de3fc7c036d6d/README.md) the step from the inequality to R₀, not the inequality. It passes for D > 0,
+with two corrections made here: my first bound 5.38 was rounded too far to give 0.046 (5.382 is needed), and my checker read
+a ray along the velocity wrongly. D = 0 stays open (§5).
+
 ```text
 Thread ID and verdict   08. The question at the end of winding.md §6, answered numerically
 Claim                   §§2-4. New edge payments for one seven-star. Floating point, attacked by search, not certified
@@ -18,9 +22,9 @@ same kind I find, numerically,
 
 | | Published | Best rule found here |
 |---|---|---|
-| Mean weight E Σ z, all exponents up to 1/4 (4.7639 is free) | > 4.7649 | **> 5.38** |
+| Mean weight E Σ z, 0 < D ≤ 1/4 (4.7639 is free) | > 4.7649 | **> 5.385** |
 | Loops needed per corner, R₀ (a closed surface has 1/6 = 0.167) | > 0.000075 | **> 0.046** |
-| Same, all exponents up to 1/10 | same | **> 5.54, R₀ > 0.057** |
+| Same, 0 < D ≤ 1/10 | same | **> 5.54, R₀ > 0.057** |
 | Exponents that are impossible outright | D ≥ 1/4 | D ≥ 1/10 (seen before, below) |
 
 A ban on tight coils, the reason I started, adds little (§4).
@@ -73,7 +77,7 @@ in [Paper 11][p11].
 ## 3. The weight, and what it says about topology
 
 Below 1/10 the weight question takes over. To cover all exponents 0 < D ≤ s₁ at once, let each slower neighbor's z be
-anything in [g^s₁, 1], as star.md does with s₁ = 1/4. This also covers a neighbor of speed ratio zero, active or not.
+anything in [g^s₁, 1], as star.md does with s₁ = 1/4. The exchange identity itself is only used with the true z.
 
 | Exponents | Best q from the program | 75,094 collected stars | Fresh attack on the frozen rule |
 |---|---|---|---|
@@ -111,11 +115,13 @@ mixing constants. I did not pursue this.
 2. **A target for the certifier** is Σ z(1+k) > 4.77 with a new rule. The published certificate had to fight for a
    margin of 0.001 over 132,665 starting boxes. A margin of the order of 0.6 would allow much coarser boxes, and a simpler rule
    that gives up most of it. OUTWARD.md estimates the size of such a proof and names the hard places.
-3. **Poles and shut hinges.** At a ray along the velocity the two leans depend on how the jump of longitude is shared.
-   The star search approaches poles from all directions, but the sharing must be fixed as in ordinary_angles.md §4 for
-   the new terms.
-4. **Infinite ratios at D = 0.** rank_limits.md passes there using the widths in its own programs. That step must be
-   redone for a new rule.
+3. **Poles and shut hinges.** At a ray along the velocity each side gets half of the jump of longitude, as in
+   ordinary_angles.md §4. The search only came near poles, with other splits. I priced the 4,320 collected stars at a pole,
+   and 7,575 more within 10⁻⁵ of one, again with the half split. The lowest values are 0.270 at 0.10, and 5.386 and 5.571
+   for the two weights. `rule_check.py` now contains Astra's test edge, on which its first version failed. A polar hinge
+   that is fully shut also needs its side, and is not handled.
+4. **D = 0.** A neighbor in a slower or faster class, but active, keeps weight one. Letting z vary does not cover its
+   angles. [Astra](https://github.com/minormobius/agent01/blob/a212e9bad58f894312fa8f5e585cbef26fb78807/audits/astra/four-d/c-de3fc7c036d6d/README.md) lists what must be bounded there. rank_limits.md does it with cells made for the published rule.
 
 I have not checked again the papers this rests on. If one of their steps fails, so does the reading of these numbers.
 

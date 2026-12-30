@@ -8,9 +8,16 @@ H = os.path.dirname(os.path.abspath(__file__))
 L = lambda x: (x-1)/(x+1)
 S = lambda x: 2*x/(1+x*x)
 
+POLE = 1e-9          # a ray this close to the velocity counts as polar
+
 def leans(p, q, n, d):
-    """inclinations at a corner along unit ray p, toward rays q (right) and n (left), for unit velocity d"""
+    """inclinations at a corner along unit ray p, toward the next ray q and the previous ray n, for unit velocity d.
+    At a pole each side gets half of the advance c of longitude: c/2-pi/2 at north, the negative at south (ordinary_angles.md
+    section 4, pointed out by Astra). A polar shut hinge (c = 0 or 2 pi) would also need its side; it is not handled."""
     t = p@d
+    if 1-abs(t) < POLE:
+        c = np.arctan2(np.cross(n, q)@d, n@q-(n@d)*(q@d)) % (2*np.pi)
+        return t, np.sign(t)*(c/2-np.pi/2), np.sign(t)*(c/2-np.pi/2)
     return t, np.arctan2(q@d-t/2, np.cross(p, q)@d), np.arctan2(n@d-t/2, np.cross(n, p)@d)
 
 def edge(b, bn, bp, U, V, rich):
@@ -18,18 +25,17 @@ def edge(b, bn, bp, U, V, rich):
     u, v = np.linalg.norm(U), np.linalg.norm(V)
     t, aR, aL = leans(b, bn, bp, U/u)
     # at the far end the same right-hand face lies between the rays -b and bn-b
-    tf = -b@V/v
-    bR = np.arctan2((bn-b)@V/v-tf/2, np.cross(b, bn)@V/v)
-    bL = np.arctan2((bp-b)@V/v-tf/2, np.cross(bp, b)@V/v)
+    _, bL, bR = leans(-b, bp-b, bn-b, V/v)
     root_slow = v > u
     a = min(abs(t)*u/min(u, v), 1.)
     r = min(u, v)/max(u, v)
     sg = 1. if root_slow else -1.
-    D = -np.sign(t)*(aR+aL)*sg
+    th = aR+aL
+    D = -np.sign(t)*th*sg
     f = []
     for p in (.25, .5, 1, 2, 6):
         for x in (1, a, a*a, a**4):
-            f += [L(r**p)*x, L(r**p)*x*D*D/4]
+            f += [L(r**p)*x, L(r**p)*x*th*th/4]
     for q in (1, S(r**.25), S(r), S(r**4)):
         for x in (a, a*a, a**4):
             f += [q*x*D, q*x*D**3/6]
@@ -83,10 +89,20 @@ def antisymmetry(rng, rich):
         w = max(w, abs(f+g).max(), abs(m1), abs(m2))
     return w
 
+def pole_test(rich):
+    """Astra's edge: the near end has the velocity along the edge, with a jump of pi/2. The payments must still cancel."""
+    h = np.sqrt(.75); b, bn, bp = np.array([1., 0, 0]), np.array([.5, h, 0]), np.array([.5, 0, -h]); V = np.array([1., -1, 1])
+    w = 0
+    for bn, bp in ((bn, bp), (bp, bn)):
+        for W in (V, -V):          # both face orders, north and south
+            f, m = edge(b, bn, bp, W[0]*b, W, rich); g, _ = edge(-b, bp-b, bn-b, W, W[0]*b, rich)
+            if min(np.cross(b, bn)@W, np.cross(bp, b)@W) >= 0: w = max(w, abs(f+g).max(), abs(m))
+    return w
+
 if __name__ == '__main__':
     d = json.load(open(os.path.join(H, 'rule.json'))); rng = np.random.default_rng(1)
     for rich in (False, True):
-        w = antisymmetry(rng, rich); assert w < 1e-9; print('payments cancel across an edge, %d terms: %.0e' % (112 if rich else 66, w))
+        w = max(antisymmetry(rng, rich), pole_test(rich)); assert w < 1e-9; print('payments cancel across an edge, %d terms: %.0e' % (112 if rich else 66, w))
     for e in d['rules']:
         lo = {}
         for s in e['s']:
