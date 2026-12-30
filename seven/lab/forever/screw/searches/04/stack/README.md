@@ -130,12 +130,12 @@ took so far, and what is missing:
 
 ## The star law (draft, for audit)
 
-**Sharpened in [one_star/](one_star/README.md):** at most one minority face, not two, and most cases no longer need faces that are not vertical.
+**Audited:** Astra confirmed the law below for limits without vertical faces, and showed that a lone tuck away from the rim is impossible there too. **Sharpened in [one_star/](one_star/README.md)** (unaudited): at most one minority face, not two, at any slope.
 
 **In the limit of small rise, no closed star with non-vertical faces is split 3 against 4. At most two of its seven faces have the minority sign.**
 
 Setting: strips of fixed width, rise h -> 0, converging after passing to a subsequence. Signs are signs of n_z in the limit (J -> n_z). The three central
-faces at a corner of type 0 fold flat on each other and alternate, so they count as one minority face.
+faces at a corner of type 0 alternate in sign; `star_law.py` reads their signs off one of them (corrected after the audit; no strip at 0.141 or below changed).
 
 1. **Overlapping faces are parallel.** Let f and g be non-vertical limit faces whose plan views overlap in an open set. Three steps of the screw lift f by
    3h and turn it by O(h^2), so over bounded height the copies of f are a stack with gaps 3h, up to O(h). If f and g had different slopes, their height
@@ -175,5 +175,5 @@ reversing at radii where the screw step is no longer small (about 1/h^2) or with
 No tight strip here has a second accordion. That would need a star with six reversed faces. Searches aimed at one got no further than one
 reversed face at rise 0.1, 0.05 and 0.03 (two runs each, three rings).
 
-**Answered in part** in [accordion/](accordion/README.md): second accordions exist in loose strips, but two complete ones cannot share a tight sheet. The outward rule for a
+**See** [accordion/](accordion/README.md): second accordions exist in loose strips. Whether two complete ones can share a tight sheet is open (a claimed exclusion is withdrawn). The outward rule for a
 moved pleat is thread 13 on the board.

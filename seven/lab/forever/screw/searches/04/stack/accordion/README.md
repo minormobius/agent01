@@ -2,9 +2,11 @@
 
 30 December 2026 · card `c-ca0930d217f7f` · draft arguments for audit; examples and counts by computer. Follows "The star law" in [../README.md](../README.md).
 
+**Withdrawn, 30 December.** This note claimed that two complete accordions cannot share a tight sheet. [Astra's audit](https://github.com/minormobius/agent01/blob/ed9d9e8560acfc7779c9533647e5977e0ddd7954/audits/astra/four-d/c-1dd61f71b4a29/README.md)
+shows the proof fails, and that the order of the layers can be made consistent at 6 rings when folds may nest. See section 4.
+
 **Short answer.** A second accordion exists in loose strips. In the tight limit a sheet with accordions folds onto one surface over the plane, and
-repeating surfaces of that kind exist, one of them on the FCC lattice. But **two complete accordions cannot share a tight sheet**: the order of the
-layers contradicts itself. So a corkscrew cannot do its reversing near the axis as its rise goes to 0.
+repeating surfaces of that kind exist, one of them on the FCC lattice (confirmed by the audit). Whether several accordions can share a tight sheet is **open**.
 
 ## 1. They exist when the strip is loose
 
@@ -35,36 +37,26 @@ layers over each triangle.
 | 3 | 85 | 11 | yes |
 | 4 | 232 | 15 | yes |
 | 5 | 617 | 24 | yes, from both kinds of centre |
-| 6 | 1,625 | 51 | **no: the order of the layers contradicts itself** |
+| 6 | 1,625 | 51 | no, under one comparison per pair of corners (too strict, see below) |
 
 First order only. No sheet was built from these motions, and layers that meet only along an edge were not compared. Embedded disks of 7 layers are already known by another route.
 
-The failure at 6 has nothing to do with lengths. [order_only.py](order_only.py) uses only "above" and "below". Three different surfaces, five centres: consistent at
-5 in all three cases tried, contradictory at 6 in all five. Control: without comparing accordion faces that open on different sides, so that the fold rule below is
-not used, the two cases tried at 6 are consistent.
+The failure at 6 is of the order rules, not of lengths. [order_only.py](order_only.py) uses only "above" and "below": consistent at 5 in all three cases tried, contradictory at 6 in all five. But both programs assume that two corners
+of the sheet over one point compare the same way in **every** sector round that point. Nothing justifies that at a folded corner. Astra compared layers sector by sector, let folds nest, and found
+consistent orders at 6 for both kinds of centre. So the "no" is a fact about my model, not about the sheet. The motions at 3, 4 and 5 satisfy the stricter rules, so they stand.
 
-## 4. Why: two complete accordions exclude each other (draft)
+## 4. The exclusion argument, and where it breaks
 
-1. Two neighbouring faces of an accordion share an edge and lie on each other. A layer between them would have to end at that edge or cross it. So
-   **nothing lies between neighbouring accordion faces**.
-2. Take two layers over one point and carry both along the same path in plan. As long as both stay inside the sheet, the upper one stays the upper one.
-3. Let x be a face of accordion 2, hx its neighbour above it. Let g be one step along accordion 1 (for a corkscrew, the central one and the screw step), taken upward,
-   so gx is above x. By 1, gx is not between x and hx. So the order is x, hx, gx.
-4. Carry all three to accordion 1. There x and gx become neighbouring faces of accordion 1, and hx a layer strictly between them. That contradicts 1.
+It said: nothing lies between two neighbouring faces of an accordion; carry a face of accordion 2, its neighbour and its image one screw step on to accordion 1; there one of them lies between neighbours.
 
-It needs only a finite piece: both accordions, and beyond accordion 2 as much sheet as lies between the two. Tucks do not stop a path in plan from being followed.
+1. **A fold can nest inside a fold.** A layer that runs on through the edge cannot lie between the two faces. A layer that also turns back there can. Astra gives four unit triangles that do.
+2. **The carrying path may not exist.** Neighbouring faces of an accordion open on different sides, so a path that leaves one may hit a fold on the other.
+3. **The screw step turns by 120 degrees.** Only the third step returns to the same place in plan, and it moves three faces along the central accordion, not one.
 
-## 5. What this does and does not rule out
+## 5. What is open
 
-**Does (if the draft stands).** In the tight limit of a corkscrew strip, a second accordion at some distance from the core needs less than that distance of
-sheet beyond it. So it can only run through roughly the outer half of the strip. In the inner half the only reversals are tucks, at most 1 face in 7. A
-proper endless corkscrew must be half reversed far out. So along any family of endless corkscrews with rise going to 0, the reversing moves off
-to an unlimited number of rings from the axis.
-
-**Does not.**
-- Corkscrews with a rise that is not small. No explicit bound follows.
-- Limits with vertical faces. Two minority faces at a star are now excluded apart from one pattern with vertical faces ([../one_star/](../one_star/README.md)), but the layer argument in section 4 has not been redone for vertical faces.
+- **Can several accordions share a tight sheet?** The order rules allow it as far as 6 rings. The conclusion that a tight strip has to do its reversing far from the axis is withdrawn too.
+- Limits with vertical faces. For single stars see [../one_star/](../one_star/README.md).
 - Endless sheets that do not collapse onto a surface over the plane.
 
-**Next.** The vertical faces are the main gap. Then: put a number on "small". The contradiction is finite (6 layers), so an explicit rise below which an
-inner accordion is impossible should be within reach.
+**Next.** Redo [pry.py](pry.py) with Astra's rules: one order per sector, folds may nest. If a motion exists at 6, try to build the sheet from it.

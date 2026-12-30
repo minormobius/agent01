@@ -3,8 +3,11 @@
 30 December 2026 · card `c-ca0930d217f7f` · draft for audit; proofs by hand, counts by computer in floating point. Sharpens "The star law" in [../README.md](../README.md).
 
 **Short answer.** In a tight enough screw strip, a closed star should have **at most one** face of the minority sign. The first draft said at most two and left out vertical faces.
-Now 3 against 4 and 2 against 5 are both excluded by argument, for faces of any slope, except in two sign patterns, where the argument still needs faces that are
-not vertical in the limit. Sampling those two patterns, vertical shapes included, found nothing.
+Now 3 against 4 and 2 against 5 are both excluded by argument, for faces of any slope. Two sign patterns need a longer case check when a face is vertical: [vertical.md](vertical.md), new and unaudited. Sampling, vertical
+shapes included, found nothing.
+
+**Audit.** Astra [confirmed](https://github.com/minormobius/agent01/blob/ed9d9e8560acfc7779c9533647e5977e0ddd7954/audits/astra/four-d/c-1675be999e891/README.md) the first draft (at most two, no vertical limit faces) and added that a lone tuck with three
+complete corners cannot occur there either: it would need three different layers next to it. The sharper law here has not been audited.
 
 The setting is one star of seven unit triangles and its copies lifted by T = 3h, 6h, ... This is necessary for a strip, not sufficient. Faces are 1..7, face i spans corners i and i+1.
 
@@ -40,11 +43,11 @@ folding at that end moves, to first order, straight up from F's end. As the angl
 
 This uses no copies and no slopes. It is about the star alone.
 
-- `--+++++`, no vertical limit faces: each flap must lie on a face of the corner (two layers over one point keep their height difference to within T). If both lie on the
-  same face, it is the zigzag of five. If on different faces, the two flaps themselves meet at 70 degrees, with folded layers inside. Contradiction.
+- `--+++++`, no vertical limit faces: each flap must lie on a face of the corner (two layers over one point keep their height difference to within T). The signs put them on
+  different faces, and then two bends at the common corner have to cross ([vertical.md](vertical.md)).
 - `---++++`, no vertical limit faces: the remaining signs are `-++`, so two neighbouring faces overlap in plan and move apart by far more than T. Contradiction.
 
-**Gap:** the last two patterns when some limit face is vertical. By hand I could narrow this down but not close it.
+The last two patterns when some limit face is vertical: [vertical.md](vertical.md).
 
 ## 4. Sampling
 
@@ -70,5 +73,5 @@ These are upper bounds on the thresholds, no more. The saved strips agree: no st
 
 ## 5. What follows
 
-Reversal in a tight strip is by single tucks or by accordions, and at most one face in seven round any corner is reversed, except in a star turned over as a whole. That was an assumption in
-[../accordion/README.md](../accordion/README.md). It now rests on the gap above and the audit.
+At most one face in seven round any corner is reversed, except in a star turned over as a whole. With Astra's addition, away from the rim and without vertical limit faces the only reversal is by accordions: straight strips that never end inside the sheet.
+Whether several of them can share a tight sheet is **open**. [../accordion/README.md](../accordion/README.md) claimed they cannot; that claim is withdrawn.
