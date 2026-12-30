@@ -141,7 +141,7 @@ struct Solver {
   // the pairs closer than r that involve a moved corner, added to out: moved parts go into the grid, everything looks them up
   void contactsMoved(double r, vector<Contact>& out, const vector<V3>& x, const vector<char>& mv) const {
     int ne = (int)D.E.size(), nt = (int)D.T.size(); V3 lo{1e9, 1e9, 1e9}, hi{-1e9, -1e9, -1e9}; auto cover = [&](const int* v, int m) { for (int j = 0; j < m; j++) { V3 p = x[v[j]]; lo = {std::min(lo.x, p.x), std::min(lo.y, p.y), std::min(lo.z, p.z)}; hi = {std::max(hi.x, p.x), std::max(hi.y, p.y), std::max(hi.z, p.z)}; } };
-    vector<int> me, mt; vector<char> fe(ne, 0); for (int e = 0; e < ne; e++) if (onE[e] && (mv[D.E[e][0]] | mv[D.E[e][1]])) { me.push_back(e); fe[e] = 1; cover(D.E[e].data(), 2); } for (int t = 0; t < nt; t++) if (onT[t] && (mv[D.T[t][0]] | mv[D.T[t][1]] | mv[D.T[t][2]])) { mt.push_back(t); cover(D.T[t].data(), 3); } if (me.empty() && mt.empty()) return;
+    vector<int> me, mt; vector<char> fe(ne, 0); for (int e = 0; e < ne; e++) if (onE[e] && (mv[D.E[e][0]] | mv[D.E[e][1]])) { me.push_back(e); fe[e] = 1; cover(D.E[e].data(), 2); } for (int t = 0; t < nt; t++) if (onT[t] && (mv[D.T[t][0]] | mv[D.T[t][1]] | mv[D.T[t][2]])) { mt.push_back(t); cover(D.T[t].data(), 3); } for (int v = 0; v < V; v++) if (mv[v] && on[v]) cover(&v, 1); if (hi.x < lo.x) return;
     double cell = std::max(0.42, r); lo = lo - V3{r, r, r}; hi = hi + V3{r, r, r}; double ic = 1 / cell; int nx = (int)((hi.x - lo.x) * ic) + 1, ny = (int)((hi.y - lo.y) * ic) + 1, nz = (int)((hi.z - lo.z) * ic) + 1; long nc = (long)nx * ny * nz;
     struct Bx { V3 a, b; int x0, x1, y0, y1, z0, z1; };
     auto box = [&](const int* v, int m, double q) { V3 l = x[v[0]], h = l; for (int j = 1; j < m; j++) { V3 p = x[v[j]]; l = {std::min(l.x, p.x), std::min(l.y, p.y), std::min(l.z, p.z)}; h = {std::max(h.x, p.x), std::max(h.y, p.y), std::max(h.z, p.z)}; } Bx b; b.a = l - V3{q, q, q}; b.b = h + V3{q, q, q}; auto cl = [](int i, int n) { return std::max(0, std::min(n - 1, i)); }; b.x0 = cl((int)((b.a.x - lo.x) * ic), nx); b.x1 = cl((int)((b.b.x - lo.x) * ic), nx); b.y0 = cl((int)((b.a.y - lo.y) * ic), ny); b.y1 = cl((int)((b.b.y - lo.y) * ic), ny); b.z0 = cl((int)((b.a.z - lo.z) * ic), nz); b.z1 = cl((int)((b.b.z - lo.z) * ic), nz); return b; };
@@ -149,7 +149,7 @@ struct Solver {
     auto fill = [&](const vector<int>& id, bool tri, double q, vector<int>& st, vector<int>& it, vector<Bx>& B) { B.resize(id.size()); st.assign(nc + 1, 0); auto each = [&](const Bx& b, auto f) { for (int i = b.x0; i <= b.x1; i++) for (int j = b.y0; j <= b.y1; j++) for (int l = b.z0; l <= b.z1; l++) f(((long)i * ny + j) * nz + l); };
       for (size_t i = 0; i < id.size(); i++) { B[i] = tri ? box(D.T[id[i]].data(), 3, q) : box(D.E[id[i]].data(), 2, q); each(B[i], [&](long q) { st[q + 1]++; }); } for (long q = 0; q < nc; q++) st[q + 1] += st[q]; it.resize(st[nc]); vector<int> pos(st.begin(), st.end() - 1); for (size_t i = 0; i < id.size(); i++) each(B[i], [&](long q) { it[pos[q]++] = (int)i; }); };
     vector<int> es, ei, ts, ti; vector<Bx> eb, tb; fill(me, false, r / 2, es, ei, eb); fill(mt, true, r, ts, ti, tb);
-    vector<int> vs_(nc + 1, 0), vi_; { vector<int> mc, mi; for (int v = 0; v < V; v++) if (mv[v]) { V3 p = x[v]; long q = ((long)((p.x - lo.x) * ic) * ny + (long)((p.y - lo.y) * ic)) * nz + (long)((p.z - lo.z) * ic); mc.push_back((int)q); mi.push_back(v); vs_[q + 1]++; } for (long q = 0; q < nc; q++) vs_[q + 1] += vs_[q]; vi_.resize(mi.size()); vector<int> pos(vs_.begin(), vs_.end() - 1); for (size_t i = 0; i < mi.size(); i++) vi_[pos[mc[i]]++] = mi[i]; }
+    vector<int> vs_(nc + 1, 0), vi_; { vector<int> mc, mi; for (int v = 0; v < V; v++) if (mv[v] && on[v]) { V3 p = x[v]; long q = ((long)((p.x - lo.x) * ic) * ny + (long)((p.y - lo.y) * ic)) * nz + (long)((p.z - lo.z) * ic); mc.push_back((int)q); mi.push_back(v); vs_[q + 1]++; } for (long q = 0; q < nc; q++) vs_[q + 1] += vs_[q]; vi_.resize(mi.size()); vector<int> pos(vs_.begin(), vs_.end() - 1); for (size_t i = 0; i < mi.size(); i++) vi_[pos[mc[i]]++] = mi[i]; }
     vector<vector<Contact>> loc(P);
 #pragma omp parallel
     {
@@ -398,7 +398,7 @@ struct Solver {
       edges(); double w = maxStrain(); if (w < 2e-15) break; std::fill(y.begin(), y.end(), 0.); for (int e = 0; e < ne; e++) r[e] = -c[e]; p = r; double rr = 0; for (double v : r) rr += v * v; double r0 = rr;
       for (int j = 0; j < 2000 && rr > 1e-20 * r0; j++) {
         std::fill(f.begin(), f.end(), V3{0, 0, 0}); for (int e = 0; e < ne; e++) { f[D.E[e][0]] = f[D.E[e][0]] + p[e] * u[e]; f[D.E[e][1]] = f[D.E[e][1]] - p[e] * u[e]; }
-        double pq = 0; for (int e = 0; e < ne; e++) { q[e] = dot(u[e], f[D.E[e][0]] - f[D.E[e][1]]); pq += p[e] * q[e]; } double a = rr / pq, n2 = 0;
+        double pq = 0; for (int e = 0; e < ne; e++) { q[e] = onE[e] ? dot(u[e], f[D.E[e][0]] - f[D.E[e][1]]) : 0; pq += p[e] * q[e]; } double a = rr / pq, n2 = 0;
         for (int e = 0; e < ne; e++) { y[e] += a * p[e]; r[e] -= a * q[e]; n2 += r[e] * r[e]; } double b = n2 / rr; rr = n2; for (int e = 0; e < ne; e++) p[e] = r[e] + b * p[e];
       }
       std::fill(f.begin(), f.end(), V3{0, 0, 0}); for (int e = 0; e < ne; e++) { f[D.E[e][0]] = f[D.E[e][0]] + y[e] * u[e]; f[D.E[e][1]] = f[D.E[e][1]] - y[e] * u[e]; } for (int v = 0; v < V; v++) x[v] = x[v] + f[v];
