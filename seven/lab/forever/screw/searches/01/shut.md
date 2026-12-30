@@ -2,6 +2,8 @@
 
 30 December 2026 · Draft for audit · [The 39 faces and the full-circle proof](fold.md) · [Replay](fold.py)
 
+**Subsequent result.** [Comparing six layers](stack.md) rules out the double fold itself. The reduction here is used by that proof.
+
 **Stronger two-copy conclusion.** Use the same hypotheses and labels as in [section 1](fold.md#1-the-patch-and-the-claims). Take any sequence of pairs of disjoint embedded copies converging to the same placement. In the limit
 $$
 W=B,\qquad U=Y.
@@ -80,4 +82,4 @@ Thus $(d,r)$ has the order of $(c,d)$. Across RW it passes to $(f,d)$ since $r\n
 
 The limiting link must be $b,c,d,f,d,f,y,b$. Across the triple sector the signs in oriented face order are $+,-,+$. The last sign follows from the path around the other side of the link. The ring still requires $y=F_\pm(f,b)$. The two-copy conclusion does not say that any such double fold can actually be approached by disjoint copies.
 
-The next test is to open those three nearly coincident triangles while keeping all their bars exact and matching the far end of the link. The force check at Y for a single new face cannot simply be transferred to the end of the triple sector. Even when $U$ and $Y$ converge to the same point, the two displacements may differ.
+The [next test](stack.md) tracks the order of these nearly coincident triangles across copies. The force check at Y for a single new face cannot simply be transferred to the end of the triple sector. Even when $U$ and $Y$ converge to the same point, the two displacements may differ.

@@ -144,7 +144,7 @@ def cover():
         print(lo, hi, dict(counts), sum(counts.values()), flush=True)
 
 
-if __name__ == '__main__':
+def replay():
     fold_input.check()
     phase.replay()
     port.replay()
@@ -155,3 +155,7 @@ if __name__ == '__main__':
     lean.skew()
     contact()
     cover()
+
+
+if __name__ == '__main__':
+    replay()

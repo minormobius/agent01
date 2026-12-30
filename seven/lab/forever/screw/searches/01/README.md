@@ -6,7 +6,11 @@
 
 [Fixed R · No joint closure of 1702 and 2161 on the tested 888 patch](incoming.md)
 
-[All folds on 888–1702 and the 39-face obstruction](fold.md) · [Latest result · Recurrence forces a double fold](shut.md)
+[All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
+
+**[Latest result · The 39-face patch cannot accumulate](stack.md)**
+
+In any injective unit sheet, this old D boundary shape occurs at most polynomially often in graph balls, even allowing arbitrary new folds. The last step compares six triangles that approach the same limiting triangle. It rules out recurrence of this local geometry. Other shapes remain open.
 
 **Result.** There are embedded exact unit patches of the triangular tiling with seven faces per vertex for which checking one edge at a time misses an obstruction. Even checking every complete wheel separately can miss one. Here are two examples and a classification of **every subset of their edge lengths**. These are local exclusions for specified shapes. The existence of an infinite injective unit sheet in three dimensions remains open.
 

@@ -8,6 +8,7 @@ from scipy.sparse import csr_matrix
 from phase import ORDER, G, W, HERE, setup
 from port import Port, tasks
 from shut import Hinge
+from stack import Across
 
 
 def solve(matrix, entries):
@@ -80,13 +81,10 @@ def search():
                             lambda mid, width: [(None, matrix)]))
         print(cot, len(proofs), flush=True)
     save('port.json', proofs)
-    hinge(p, t)
-
-
-def hinge(p, t):
-    matrix = Hinge(p, t)
-    proofs = list(cover(-1, 490*G//1000, 625*G//1000, lambda mid, width: [(None, matrix)]))
-    save('shut.json', proofs)
+    for cls, name in [(Hinge, 'shut.json'), (Across, 'stack.json')]:
+        matrix = cls(p, t)
+        proofs = list(cover(-1, 490*G//1000, 625*G//1000, lambda mid, width: [(None, matrix)]))
+        save(name, proofs)
 
 
 if __name__ == '__main__':
