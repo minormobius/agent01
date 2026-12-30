@@ -8,7 +8,7 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
-**[Every pair fits with at least 86 on a common eighth band](long_straight87.md)** · [Periods four and five](long_straight87.py)
+**[Every triple fits on the same eighth band, every pair with at least 86](long_straight87.md)** · [Periods four and five](long_straight87.py)
 
 **[Sharp fixed-band counts of 86 and 87](long_straight86.md)** · [Two local exclusions](long_straight86.py)
 

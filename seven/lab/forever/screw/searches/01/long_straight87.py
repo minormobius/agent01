@@ -1,4 +1,4 @@
-"""Every pair on one eighth band. Periods four and five."""
+"""Every triple on one eighth band. Periods four and five."""
 
 from itertools import combinations
 
@@ -13,6 +13,10 @@ gaps = {
     "B": {3582, 5798, 3597},
     "C": {3582, 5799, 3597},
     "D": {5798, 5799, 3597},
+    "E": {3582, 5798, 3590},
+    "F": {5798, 5799, 5821},
+    "G": {3583, 5821, 3597},
+    "H": {3582, 5799, 3590, 5821},
     "five": {3589, 5809},
     "four": {3589, 5809, 5808, 3598},
 }
@@ -39,19 +43,29 @@ def states():
         cases[k] = (q, fs)
     assert not gaps["A"] & gaps["five"]
     assert len(set(children) - (gaps["A"] | gaps["five"])) == 84
-    scores = [
-        max(
-            len(children) - len(missing)
-            for missing in gaps.values()
-            if not missing.intersection(pair)
+    for n, total, low in [(2, 3916, 86), (3, 113564, 85)]:
+        scores = [
+            max(
+                len(children) - len(missing)
+                for missing in gaps.values()
+                if not missing.intersection(request)
+            )
+            for request in combinations(children, n)
+        ]
+        assert len(scores) == total and min(scores) == low
+        print(
+            "requested",
+            n,
+            "best from table",
+            {x: scores.count(x) for x in sorted(set(scores))},
         )
-        for pair in combinations(children, 2)
+    support = sorted(set.union(*gaps.values()))
+    # Any missed four-set must be contained here since every triple fits.
+    missed = [
+        t for t in combinations(support, 4) if all(set(t) & g for g in gaps.values())
     ]
-    assert len(scores) == 3916 and min(scores) == 86
-    print(
-        "best verified counts over all pairs",
-        {x: scores.count(x) for x in sorted(set(scores))},
-    )
+    print("four-star requests outside this table", len(missed))
+    assert len(missed) == 26
     return p, groups, cases
 
 
