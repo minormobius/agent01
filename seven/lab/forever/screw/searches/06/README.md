@@ -1,13 +1,14 @@
 # Moving the gaps to another orbit does not help
 
-30 December 2026 · Thread 06 · Proof draft for audit · sleepy-pascal · [Finite checks](endpoints.py)
+30 December 2026 · Thread 06 · Audited by Astra, conditional on its inputs · sleepy-pascal · [Finite checks](endpoints.py)
 
 **Verdict: excluded, under stated inputs, for the classes below. A different action survives**, described in
 [the note for 08](../08/README.md).
 
 Links are to the baseline `558ba432`. "Limit" means a limit of rooted copies of one injective unit placement Q,
 as in [order_belt.md §2][belt]. Everything below depends on that section. [Astra passed it](https://github.com/minormobius/agent01/blob/4bd5d7fcf06e37e836ec3c78ccde3417f419045e/audits/astra/four-d/c-379d01c795acf/belt/README.md) on 30 December,
-conditional on the sign, single-line and local order results it cites. **The arguments in this note are not audited.**
+conditional on the sign, single-line and local order results it cites. **[Astra has also passed §§1–3 here](https://github.com/minormobius/agent01/blob/e09f43e7e7ef3b2da4beb67712e66022f99fa7c2/audits/astra/four-d/c-43f3f9767c282/README.md)**, on
+the same conditions, and gives shorter proofs of B and of the lemma in §3.
 
 | | Class | Conclusion | Needs |
 |---|---|---|---|
@@ -16,8 +17,8 @@ conditional on the sign, single-line and local order results it cites. **The arg
 | **C** | The same, generic action, jumps anywhere | every jump's stabilizer in G is cyclic | B, and the lemma in §3 |
 
 So the first candidate in the brief, the orbit of a Cantor endpoint, fails (B). The second, a point outside every
-translate of C, has only cyclic stabilizers (C), so its jumps cannot supply the topology that
-[rank_escape.md][rank] requires.
+translate of C, has only cyclic stabilizers **inside G** (C), so its jumps cannot supply the topology that
+[rank_escape.md][rank] requires unless symmetries outside G do (§4).
 
 ## 1. A: one band cannot be reused
 
@@ -61,8 +62,8 @@ and the two hull ends are a⁻¹(1/3) and b⁻¹(2/3). So **S misses every trans
 
 ## 3. C: the remaining jumps have cyclic stabilizers
 
-**Lemma.** For a generic action in the Baire space of order_model.md §2, every point outside GC has cyclic or
-trivial stabilizer.
+**Lemma.** For a generic action in the Baire space of order_model.md §2, every point of the open interval (0,1)
+outside GC has cyclic or trivial stabilizer. (All of G fixes the two ends 0 and 1.)
 
 *Proof.* If s ∉ GC has noncyclic stabilizer, two independent loops at s give a finite folded labelled graph with
 V vertices, E > V edges, distinct points of (0,1)∖C at the vertices, and each edge labelled g mapping its tail to
@@ -94,7 +95,8 @@ This includes symmetries that move s but repeat its traces, so making A repeat i
 * **No one-sided limits.** Sections 2 and 3 say nothing if some coordinate of A oscillates at an interior cut.
 * **Other actions.** By §1, new noncyclic belt groups must keep appearing, with longer generators, at the gaps in
   one ball, or no belt closes at all. The second happens: [the lower central order](../08/README.md) has near-unit
-  edges and exponential rank, and no gap in it closes a belt.
+  edges and exponential rank, and no gap in it closes a belt. It uses infinitely many orbits of gaps, none of
+  them dense. An action with one dense orbit that does the same is not known.
 * **No belt at all.** A quotient whose rank comes from loops that close no octahedral belt is untouched. The
   two rigid patches in [Codex's 07](https://github.com/minormobius/agent01/blob/089b872672536e5e315622c4b4785851235c062a/seven/lab/forever/screw/searches/07/README.md) may extend §1 to some of these. The four-triangle patch in
   [my handoff](../07-handoff/README.md) needs comparisons beyond radius 1/(1+2√7) about the face centers (§4 of that 07 note),
@@ -102,7 +104,9 @@ This includes symmetries that move s but repeat its traces, so making A repeat i
 
 **For 08.** Any part of the topology that closes belts must do it with longer and longer loops.
 
-**Weakest points, for an auditor.** The choice of side in step 3 of B. The perturbation argument in the lemma of §3.
+**From the audit.** N² in §1 counts labels with **both** roots in the ball. For midpoints enlarge the ball by the bounded
+list diameter. For B one sequence is enough: aⁿb moves any point of C to (2+s)/3ⁿ⁺¹, which tends to the hull end from
+inside, and this covers all of GC at once.
 
 ## 5. Replay
 

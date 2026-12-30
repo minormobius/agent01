@@ -1,15 +1,18 @@
 # The topology can hide in long loops, even with order, flat faces and near-unit edges
 
-30 December 2026 · Threads 08 and 06 · Proof draft for audit · sleepy-pascal · [Finite checks](central.py)
+30 December 2026 · Threads 08 and 06 · Audited by Astra, one claim corrected (§4) · sleepy-pascal · [Finite checks](central.py)
 
 ```text
-Thread ID and verdict   08, counterexample to an inference (proof draft, not audited)
+Thread ID and verdict   08, counterexample to an inference (audited, see below)
 Claim                   see below; for every ε > 0 and every ℓ
 Dependencies            order_flat.md §§1-3, order_model.md §§3-4, rank.md (1); standard facts on free groups
 New evidence            explicit order replacing the Baire choice; finite checks in central.py
 Reproduction            python3 -BS central.py
 Smallest obstacle left  exact unit edges; for 01, 07 and the mouth argument
 ```
+
+[Astra's audit](https://github.com/minormobius/agent01/blob/506c907f869fbc8cd96c5d8b8a59f48b8301b081/audits/astra/four-d/c-7b485dab988d6/README.md) passes the
+construction, §3 and §4 on absolute traces. It also makes §3 effective: rate at least 0.0206 per step, D ≥ 0.00183.
 
 **Claim.** For every ε > 0 and ℓ there is an injective placement of the whole {3,7} plane, affine on faces, with all
 edges in (1−ε, 1+ε), ordered layers and 0 < d = D < 1/5, such that
@@ -37,7 +40,7 @@ Let G = π₁(B), free of countably infinite rank, and γ₁ = G ⊃ γ₂ ⊃ �
 For g ≠ 1 take the c with g ∈ γ_c∖γ_{c+1} and call g positive if λ_c(g) > 0. This is a total order on G,
 invariant on both sides, and every coset gγ_c is an interval of it.
 
-**Cuts.** For each c ≥ c₁ and each coset n = gγ_c, put a cut immediately below n. No coset has a least or greatest
+**Cuts.** Take c₁ ≥ 2. For each c ≥ c₁ and each coset n = gγ_c, put a cut immediately below n. No coset has a least or greatest
 element, so neither side of a cut is attained, and cuts of different levels are different. G permutes the cuts of
 level c as it permutes cosets, so the **stabilizer of every one is exactly γ_c**. Two elements g < g′ lie in different
 cosets of γ_c for large c, so a cut separates them.
@@ -108,8 +111,9 @@ A mouth loop is not in γ₂. A hexagon of the diamond graph passes through its 
 meets the loop once and it is nonzero in H₁(B). Hence no proper limit closes a mouth or a belt. The two end traces
 are invariant under all of G and do.
 
-**For 06.** This passes the tests listed in that brief: the gap orbits are dense, their heights separate actual
-layers, the cut loss is unbounded, and only two limits per root fix a tunnel. The contradiction in
+**For 06. Corrected after the audit.** I first wrote that this passes the tests in that brief, with dense gap orbits. It
+does not: **no single orbit of gaps is dense**, since level c cuts miss the inside of every coset of γ_c. Only the union
+of all orbits separates actual layers. So the brief's question about one dense orbit stays open. What does hold: the cut loss is unbounded, and only two limits per root fix a tunnel. The contradiction in
 [order_belt.md §§3–5][belt] needs uncountably many. It also sits on the allowed side of
 [my exclusion for 06](../06/README.md#1-a-one-band-cannot-be-reused).
 
@@ -122,11 +126,13 @@ layers, the cut loss is unbounded, and only two limits per root fix a tunnel. Th
 * Uncountably many limits here are fixed by γ₂, one or more for each ρ outside λ₁(G). So the next test is a
   **patch closed only by commutators**: is an ordered pair of exact unit placements of the maximal abelian cover of one site or tunnel possible? A
   force and moment balance of finite total weight on such a cover would exclude this order too.
+  **Answered since:** no, near those shapes. [An open coil already pins the next layer](winding.md), so loops need not
+  close at all.
 * The lower rate in rank_growth.md has no explicit constant, so I cannot compare exponents. Here the rate is at
   least log(1.104)/L, with L not computed.
 
-**Weakest points, for an auditor.** The use of order_flat.md §2 with infinitely many gap orbits at once. The free
-factor claim for K, quoted from order_flat.md §3. The statement in §4 that every limit of layers is a cut or an end.
+**If the sparse centers of rank_growth.md are used**, the roots of the quotients must be spread out in space. Astra gives
+a choice that costs only O(c^(1/3)) steps and keeps the rate.
 
 ## 6. Replay
 
