@@ -278,6 +278,14 @@ At 113 and 115 triangles 14 orders still fit. From the 92-triangle stage on, the
 
 **Then all 124.** The next run finished the patch in these orders: `sheets/near_124.json`, one certified disk, every coordinate within 1.0 of the fold, gap 0.028, all 385 layer pairs in order. The only known locks in its order are the opened 15 a, b and c, once each. `sheets/near_90.json` (room 0.15, gap 0.00011) agrees with that order on every pair they share.
 
+Pulled in (`sheets/fold_124.json`), 0 of 385 layer pairs out of order at every step:
+
+| Gap | 0.0097 | 0.0047 | 0.0029 | 0.0015 | 0.00093 | 0.00059 | 0.00029 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Farthest corner | 0.527 | 0.378 | 0.311 | 0.265 | 0.247 | 0.231 | 0.217 |
+
+It is still falling, but slowly, and these numbers do not say whether it ends at zero. At a gap of about 0.0003 the distance grows with the size of the piece within this family: 31 triangles 0.058, 40 0.082, 50 0.086, 60 0.150, 92 0.193, 124 0.217. That growth is what to watch: a sheet that goes on for ever needs it to stay bounded, or a repeating step that does not care.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -332,6 +340,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow all 124 triangles in the 504 orders from the joined piece, within 0.4 to 0.6 of the fold, then pull in.
+1. Grow the 90 to 124 while staying within 0.15 to 0.4 of the fold, and pull `near_124` in further: does the distance go to zero?
+1. Find what repeats: compare the order of `near_124` with itself under the symmetries of the folded surface, and look for a larger patch that contains shifted copies of it.
 2. Patterns 9, 10 and 17: open them or prove they cannot open.
 3. Find the second-order rule at the corners 5, 696, 698 by hand. If it can be repeated wherever two special triangles meet, that is a candidate for the infinite construction.
