@@ -1,0 +1,29 @@
+$ python seven/lab/zero_duel.py run 3 1 315
+steps 3 seed 1 round 1: margin on all patches seen 657.9318; lowest attack -971.9015, finished attacks 0; 202 rows; 315 min left
+steps 3 seed 1 round 12: margin on all patches seen 31.4600; lowest attack -20.7538, finished attacks 2; 1979 rows; 310 min left
+steps 3 seed 1 round 22: margin on all patches seen 13.6217; lowest attack -13.0209, finished attacks 2; 3654 rows; 306 min left
+steps 3 seed 1 round 32: margin on all patches seen 8.6978; lowest attack -28.3155, finished attacks 4; 5446 rows; 302 min left
+steps 3 seed 1 round 42: margin on all patches seen 7.0548; lowest attack -1.1573, finished attacks 3; 7051 rows; 298 min left
+steps 3 seed 1 round 52: margin on all patches seen 5.8300; lowest attack -1.8288, finished attacks 3; 8588 rows; 293 min left
+steps 3 seed 1 round 62: margin on all patches seen 4.9311; lowest attack -3.3659, finished attacks 1; 10430 rows; 289 min left
+steps 3 seed 1 round 72: margin on all patches seen 4.4253; lowest attack -2.8589, finished attacks 0; 12172 rows; 285 min left
+steps 3 seed 1 round 82: margin on all patches seen 4.1405; lowest attack 0.7430, finished attacks 2; 13905 rows; 281 min left
+steps 3 seed 1 round 92: margin on all patches seen 3.1792; lowest attack -5.1684, finished attacks 2; 15728 rows; 276 min left
+steps 3 seed 1 round 103: margin on all patches seen 2.8217; lowest attack -1.6519, finished attacks 3; 17358 rows; 272 min left
+steps 3 seed 1 round 113: margin on all patches seen 2.6981; lowest attack 0.1734, finished attacks 1; 18881 rows; 268 min left
+steps 3 seed 1 round 124: margin on all patches seen 2.5342; lowest attack -2.5268, finished attacks 1; 20616 rows; 264 min left
+steps 3 seed 1 round 136: margin on all patches seen 2.2287; lowest attack 0.7539, finished attacks 3; 22174 rows; 259 min left
+steps 3 seed 1 round 147: margin on all patches seen 1.8815; lowest attack -2.4569, finished attacks 2; 23790 rows; 255 min left
+steps 3 seed 1 round 157: margin on all patches seen 1.5947; lowest attack -2.7381, finished attacks 3; 25311 rows; 251 min left
+steps 3 seed 1 round 168: margin on all patches seen 1.3263; lowest attack -2.0873, finished attacks 2; 26701 rows; 247 min left
+steps 3 seed 1 round 180: margin on all patches seen 1.0206; lowest attack -1.3230, finished attacks 1; 28332 rows; 243 min left
+steps 3 seed 1 round 195: margin on all patches seen 0.6499; lowest attack -0.1860, finished attacks 4; 29801 rows; 239 min left
+steps 3 seed 1 round 212: margin on all patches seen 0.4710; lowest attack 0.0260, finished attacks 4; 31193 rows; 234 min left
+steps 3 seed 1 round 227: margin on all patches seen 0.3961; lowest attack -0.2767, finished attacks 3; 32451 rows; 230 min left
+steps 3 seed 1 round 244: margin on all patches seen 0.3590; lowest attack -0.2903, finished attacks 3; 33838 rows; 226 min left
+steps 3 seed 1 round 260: margin on all patches seen 0.2518; lowest attack -0.9098, finished attacks 3; 35364 rows; 221 min left
+steps 3 seed 1 round 274: margin on all patches seen 0.1627; lowest attack -0.6315, finished attacks 3; 36713 rows; 217 min left
+steps 3 seed 1 round 292: margin on all patches seen 0.0941; lowest attack -0.3273, finished attacks 4; 38015 rows; 213 min left
+steps 3 seed 1 round 312: margin on all patches seen 0.0255; lowest attack -0.7423, finished attacks 4; 39234 rows; 209 min left
+steps 3 seed 1 round 316: margin on all patches seen 0.0045; lowest attack -0.1828, finished attacks 4; 39553 rows; 207 min left
+NO RULE: these terms cannot do it
