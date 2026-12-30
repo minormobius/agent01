@@ -1,0 +1,4 @@
+$ python seven/lab/zero_duel.py fair 3 2 318
+resuming at round 144 patches 12000
+steps 3 seed 2 round 145: margin on all patches seen 0.0032; lowest attack -0.2075, finished attacks 4; 12054 rows; 318 min left
+NO RULE: these terms cannot do it
