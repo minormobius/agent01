@@ -8,7 +8,7 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
-**[Any eight on a fixed eighth band, four different 88s](long_straight_requests.md)** · [Exact replay](long_straight_requests.py)
+**[Any nine on a fixed eighth band, four different 88s](long_straight_requests.md)** · [Exact replay](long_straight_requests.py)
 
 **[Two 88s, both last-tip obstructions and all but one triple on a fixed ninth band](long_straight88.md)** · [Exact replay](long_straight88.py)
 
