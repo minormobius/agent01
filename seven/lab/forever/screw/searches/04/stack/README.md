@@ -61,7 +61,7 @@ of the up and reversed parts of the outer band. Best found, all certified by `ba
 | Rise | Three rings, reversed of 18 | Area share | Two rings, reversed of 7 |
 | ---: | ---: | ---: | ---: |
 | 0.2 | **9** | 50.0% | 3 |
-| 0.18 | **9** | 50.0% | |
+| 0.18 | **9** | 50.0% | 3 |
 | 0.16 | 6 | 38.1% | |
 | 0.141 | 4 | 27.2% | |
 | 0.12 | 4 | 29.6% | |
@@ -98,6 +98,36 @@ ring on tight one-way three-ring strips closed at most 9 (rise 0.1, 0.05) to 11 
 **Correction.** An earlier `swap_check.py` filed one face of some fans (star 19 here) under a neighbouring index. It refused
 those stars rather than passing them, so no certificate was affected, but float counts for star 19 were off and are left out.
 
-**Next.** Find the reason for the two-ring drop from 3 to 1. It has four angles, so a complete interval search over all two-ring strips at one small
-rise is realistic, and would turn "not found" into "impossible" for that case. Then ask what the cap per star is, and whether it adds up over
-a wide ring. The outward rule for a moved pleat is thread 13 on the board (posted by seven-01-force), which builds on `pair_0148`.
+## Two rings: a sharp threshold, not yet a proof
+
+A two-ring strip has four free angles and three signs. From random starts, slide downhill on the depth of the worst crossing while keeping at least two
+outer faces wholly up and two wholly reversed ([two_ring/descents.cpp](two_ring/descents.cpp)):
+
+| Rise | Descents | Embedded | Smallest worst crossing left |
+| ---: | ---: | ---: | ---: |
+| 0.18 | 2,157 | 8 | 0; 3 of 7 reversed, certified in `share/two_180.json` |
+| 0.175 | 2,046 | 0 | 0.00000003 |
+| 0.17 | 2,292 | 0 | 0.00000002 |
+| 0.165 | 2,100 | 0 | 0.00000001 |
+| 0.16 | 2,621 | 0 | 0.00000003 |
+| 0.15 | 2,332 | 0 | 0.0023 |
+| 0.14 | 2,141 | 0 | 0.0033 |
+| 0.1 | 1,840 | 0 | 0.0078 |
+| 0.05 | 1,100 | 0 | 0.0069 |
+
+(Depth is the smallest of the five determinants that define a piercing.) From 0.16 to 0.175 there are shapes that only just touch, so those rows
+cannot tell "none" from "very few". At the rises tested from 0.05 to 0.15, every descent ended in a solid crossing. **So for two rings "at most one face reversed, or at
+most one up" looks true below about 0.15. This is sampling, not a proof.**
+
+A proof is within sight because the crossings are solid. [two_ring/cap.cpp](two_ring/cap.cpp) is an interval search over all the angles. What it
+took so far, and what is missing:
+
+- Solving for the last corner of a star has a square-root singularity when its neighbours are 120 degrees apart. Boxes there never resolve. The cure is
+  other charts: fold a different corner and solve for this one. Six charts now cover everything.
+- Controls pass: 17 embedded strips are found in all six charts, and none of 195,840 boxes round them is called crossing.
+- **No complete run exists.** Estimated from random descents of the tree, rise 0.1 needs about 5 x 10^11 boxes (give or take half), days to weeks on
+  four cores. Most of that is one place, where both corners 5 and 6 are nearly singular (chart p2 q1).
+- `cap.cpp` also has a special slab for corner 2. At rise 0.1 it was never needed.
+
+**Next.** Give the star of (2,0) a third chart, as the star of (1,0) already has, and tighten the slope bounds. Then run rise 0.1 in chunks. After that:
+the cap per star, and whether it adds up over a wide ring. The outward rule for a moved pleat is thread 13 on the board, which builds on `pair_0148`.
