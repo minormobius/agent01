@@ -153,6 +153,25 @@ budget (one core, nine minutes). The solver cuts and replants all the time, so t
 apart, 889 and 788 of the 6,909 corners of layer 8 are absent for onion, 815 and 726 for random, and the energy left is
 no lower (0.88, 0.85 against 0.75, 0.85). All four are jammed; none is a sheet of unit triangles.
 
+## A sheet that starts folded
+
+The `unfold` note on the magical-thompson branch pries real sheets off a folded surface, where up to 24 layers of triangles lie
+on each other ([`five.json`](https://github.com/minormobius/agent01/blob/3370bd0c5cca099cda03ee82f2ffd635d7bbda75/seven/lab/forever/screw/searches/04/stack/unfold/README.md), 5 layers, certified there). It is nothing like a rolled sheet:
+
+| sheet | layers | spacing | alignment of facing parts | density near the rim | free share | -ln |
+|---|---|---|---|---|---|---|
+| rolled | 5 | 1.40 | 0.37 | 0.52 | 0.460 | 0.92 |
+| folded (`five.json`) | 5 | 0.10 | 0.91 | 5.72 | 0.086 | 4.87 |
+| rolled, jammed | 8 | 0.61 | 0.34 | 4.96 | 0.027 | 4.73 |
+
+It is denser than the point where rolled sheets jam and is still an exact sheet. Parallel parts leave more room than the density
+alone would say, though the gain is modest (the line above gives 5.39 for that density, not 4.87).
+
+Growing it on with `roll --from` works (four seeds, 6 and then 7 layers, all eight sheets pass `check.py`), but the solver opens
+the folds at once: at 6 layers the spacing is 1.08 and the alignment 0.35, like any rolled sheet. The seven-layer sheets keep a free
+share of 0.104 to 0.116, a little over random. So this did not test folded growth to 7 layers. That needs a solver that plants each new star parallel
+to what is already there and does not push layers apart.
+
 ## What that says about ten layers
 
 A disk of n layers lies in a ball of radius n, so its density is at least area/volume: 3.1 for n = 8, 5.7 for 9, **10.9 for
