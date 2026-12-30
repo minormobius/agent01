@@ -1,0 +1,16 @@
+Owner program at dc11b07e6c96a0423b6c476e1264575e5b85391b
+2944 comparisons: total, invariant on both sides, cosets convex; level <= length through 4
+band: 72 vertices, 216 edges, 132 faces, cut 72, rank 13; all 24 mouth loops nonzero in homology
+radius 0 ball 1 next 47 deficit -59.00368
+radius 1 ball 47 next 1013 deficit -2097.17296
+Independent tests
+4096 distinct sparse base translations in successive shells
+12 distinct ordered direction differences, 6 sites, 216 edges, 132 faces, 72 exits
+vertex tree root 26, L=14, Lambda=2, nontrivial directed edges=134, tree radius=7
+all 72 trees reduce to rank 13 and detect 24 nonzero mouth classes
+margin=556227/6250, improved growth factor before crossing > 1118727/837500 (~1.33579343)
+rate >= log(factor)/L ~ 0.02068039 per step
+D >= log(factor)/(L log M + 2 Lambda log 2) ~ 0.00183200
+abelian radius 0, copies 1, added 38, internal exits 134, deficit -281273/6250
+abelian radius 1, copies 39, added 682, internal exits 4718, deficit -7794647/6250
+abelian radius 2, copies 721, added 7766, internal exits 78670, deficit -90647833/6250
