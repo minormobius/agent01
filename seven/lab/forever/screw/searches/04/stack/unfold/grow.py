@@ -1,6 +1,6 @@
 """Grow an open sheet, any order from a list, backing off when stuck.   grow.py ORDERS START_PATCH START_SHEET TAG SECONDS SEED"""
 import json,sys,subprocess,os,random,time,collections
-cand,ps,sh,tag,secs,sd=sys.argv[1:7];random.seed(int(sd));secs=float(secs);t0=time.time();F=sorted(json.load(open('ring_124.json'))['patch']);at={f:i for i,f in enumerate(F)};tri=json.load(open('ring_124_corners.json'));OL=[{tuple(p) for p in o} for o in json.load(open(cand))];S=[at[f] for f in json.load(open(ps))['patch']]
+cand,ps,sh,tag,secs,sd=sys.argv[1:7];random.seed(int(sd));secs=float(secs);t0=time.time();F=sorted(json.load(open(os.environ.get('RING','ring_124.json')))['patch']);at={f:i for i,f in enumerate(F)};tri=json.load(open(os.environ.get('TRI','ring_124_corners.json')));OL=[{tuple(p) for p in o} for o in json.load(open(cand))];S=[at[f] for f in json.load(open(ps))['patch']]
 E=collections.defaultdict(list)
 for i,t in enumerate(tri):
     for a,b in ((0,1),(1,2),(0,2)): E[frozenset((t[a],t[b]))].append(i)
@@ -12,7 +12,7 @@ def write(q,O):
     q=sorted(q);mp={i:n for n,i in enumerate(q)};json.dump({'patch':[F[i] for i in q]},open(f'gw_{tag}_p.json','w'));json.dump({'order':[[mp[a],mp[b]] for a,b in O if a in mp and b in mp]},open(f'gw_{tag}_o.json','w'))
 relaxed=0
 def test(q,prev,o,O,more={}):
-    write(q,O);r=subprocess.run(['timeout','200','python3','gstep.py','base_6_1.json','1','6','60',o,str(random.randrange(10**6))],env={**os.environ,'OMP_NUM_THREADS':'1','PREV':prev,'ORDER':f'gw_{tag}_o.json','PATCH':f'@gw_{tag}_p.json',**more},capture_output=True,text=True);g=[l for l in r.stdout.split('\n') if l.startswith('GROW')];return g[0] if g else 'GROW failed '+r.stderr[-200:]
+    write(q,O);r=subprocess.run(['timeout',os.environ.get('TLIM','200'),'python3','gstep.py','base_6_1.json','1',os.environ.get('RAD','6'),'60',o,str(random.randrange(10**6))],env={**os.environ,'OMP_NUM_THREADS':'1','PREV':prev,'ORDER':f'gw_{tag}_o.json','PATCH':f'@gw_{tag}_p.json',**more},capture_output=True,text=True);g=[l for l in r.stdout.split('\n') if l.startswith('GROW')];return g[0] if g else 'GROW failed '+r.stderr[-200:]
 core=set()
 on=lambda O,q:frozenset((a,b) for a,b in O if a in q and b in q)
 def connected(q):
@@ -22,7 +22,7 @@ def connected(q):
     return len(se)==len(q)
 D0=json.load(open(os.environ['ORDER0']));q0=sorted(S)
 cur=frozenset((q0[a],q0[b]) for a,b in D0['order']);bestn=0;n=0;K=5;bad=collections.Counter();stats=collections.Counter()
-while time.time()-t0<secs and len(S)<124 and not (time.time()-t0>float(os.environ.get('SLOW','1e9')) and bestn<int(os.environ.get('NEED','0'))):
+while time.time()-t0<secs and len(S)<len(F) and not (time.time()-t0>float(os.environ.get('SLOW','1e9')) and bestn<int(os.environ.get('NEED','0'))):
     ss=set(S);C=[O for O in OL if on(O,ss)==cur]
     if not C: print('no listed order fits the sheet');break
     fr=sorted({b for a in S for b in nb[a]}-ss,key=lambda b:(bad[b],-len(nb[b]&ss),random.random()));add=[fr[0]] if bad[fr[0]] else fr[:K]
