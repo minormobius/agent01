@@ -22,7 +22,7 @@ def run(exe,dest):
                 (window,[v,i,j]),
                 ([right,v,left],[i,j]),
                 ([right,v,left],[v]+both),
-                (window,window+both),
+                ([v,right,left],window+both),
                 (window,[v,rows[v][0][0]]),
             ]
             order,change = refits[mode]
