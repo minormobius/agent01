@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Joint refit to 52 sixth-ring fans and a sharp three-point bound](long_joint.md)** · [Replay](long_joint.py) · [Witness](long_joint.json)
+
+Five of the six isolated gaps in the 46-fan control now close together. The remaining one, 81, requires moving one of its center or two tips by more than .202531 from this record.
+
 **[46 of 89 sixth-ring fans together, with four forced changes](long_six.md)** · [Exact replay](long_six.py) · [Witness](long_six.json) · [Local exclusions](long_block.py) · [Refit search](long_search.py)
 
 Every screw step has 101 full stars. Closing types 69 and 81 requires moving an adjacent edge tip more than .109 and .121 respectively. At 56 and 82 both middle vertices force triangle crossings even after .001 perturbations of the retained coordinates. The sixth band remains incomplete.
