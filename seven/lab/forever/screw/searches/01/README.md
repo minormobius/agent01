@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A forbidden neighborhood on 43 vertices](long_straight_box43.md)** · [Coordinate boxes](long_straight_box43.json) · [Check](long_straight_box43.py)
+
 **[Three pairs forbid ring six on the common fifth disk · 137–144 simultaneous singles](long_straight_pair6.md)** · [Replay and repair bound](long_straight_paircost.py)
 
 **[137 joint singles · The forced near return at 305](long_straight_137joint.md)** · [Full replay](long_straight_force305.py)
