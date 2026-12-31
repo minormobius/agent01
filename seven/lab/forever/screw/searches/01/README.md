@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 86 long-chord patterns of a unit seven-star](long_straight_catalogue.md)** · [Exact verifier](long_straight_catalogue.py) · [Integer certificates](long_straight_catalogue.json)
+
 **[Complete classifications for seven long chords and for a common cap](long_straight_cap.md)** · [Exact replay](long_straight_cap.py)
 
 **[Eight or more long chords within two steps of every vertex](long_straight_forced.md)** · [Exact replay](long_straight_forced.py)

@@ -2,6 +2,8 @@
 
 31 December 2026 · [Verifier](long_straight_cap.py) · [Single-star sign rules](long_straight_words.md)
 
+**Follow-up.** The [complete catalogue](long_straight_catalogue.md) now resolves all remaining classes.
+
 **Theorem.** Exactly six patterns of seven long chords occur at an injective equilateral unit seven-star in space, up to cyclic shift and reversal. Independently of the count, if every neighbor is within distance one of some one of the neighbors, exactly five patterns are possible. A long chord has length strictly greater than one.
 
 The seven-long lists are

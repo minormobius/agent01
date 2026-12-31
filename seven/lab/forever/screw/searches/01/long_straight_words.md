@@ -2,6 +2,8 @@
 
 31 December 2026 · [Verifier](long_straight_words.py) · [86 exact examples](long_straight_words.json) · [Three sharp types](long_straight_types.md)
 
+**Follow-up.** The [complete catalogue](long_straight_catalogue.md) now resolves all remaining classes.
+
 **Local theorem.** A specified subset of the seven incident edges can be exactly the marked edges of an injective equilateral unit star in three dimensions **if and only if** it contains two positions separated by one or three sectors in the shorter direction. An edge is marked when its two opposite vertices are farther than one apart.
 
 Necessity is the [two-mark theorem](long_straight_six.md). For sufficiency there are 113 subsets to check, since the excluded sets are the empty set, the seven singletons and the seven pairs at separation two. The verifier constructs exact stars with all 113 mark sets after cyclic shifts and reversals. The guides are integer directions with a signed closing branch, using the same formulas and separation proof as for the six-chord theorem. There is consequently no stronger restriction solely on the set of marks at an isolated star.
