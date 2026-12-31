@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Strictly opposite tips within ten steps](long_straight_sides.md)** · [Exact replay](long_straight_sides.py) · [Why the flat exception is needed](long_straight_sides_check.py)
+
 **[A forced spread of fold angles](long_straight_spread.md)** · [Exact replay](long_straight_spread.py) · [Controls](long_straight_spread.json)
 
 **[Forced excess within four steps](long_straight_sector.md)** · [Sector replay](long_straight_sector.py) · [Radius-two and three controls](long_straight_sector.json) · [Exact strip checks](long_straight_sector_check.py)

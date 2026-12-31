@@ -63,4 +63,4 @@ Fix each possible root in turn and propagate. Whenever a domain shrinks, remove 
 
 After the [catalogue and angle checks](long_straight_balance.md#replay), run `python3 -BS long_straight_spread.py` here with Python 3.10 or later. The controls index the full sorted catalogue before filtering. A 29-center radius-two disk avoids a box forcing both folds, passing all 63 internal edges. An 85-center radius-three disk avoids a box forcing the adjacent pair, passing all 196 edges. Thus the first two radii are sharp for this discrete test. These controls carry no jointly realized angles. Optimality of ten is open.
 
-The next geometric question concerns the other side of the face. A wide edge may be exactly flat, so a sign supplied by perturbation alone cannot prove that two outside tips are strictly opposite.
+The [opposite-side argument](long_straight_sides.md) also forces strictly opposite tips within ten steps. Its flat control shows why a sign supplied by perturbation alone cannot establish that result.
