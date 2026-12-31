@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sev: the triangle ball</title>
+<meta name="description" content="202,888 equal triangles in one crumpled sheet, seven at every corner that made it. Watch it grow past the layer nobody has passed whole, walk on it as an ant, and follow water that leaves the first triangle and always comes back to it.">
+<meta name="theme-color" content="#0c0a0f">
+<meta property="og:title" content="sev: the triangle ball">
+<meta property="og:description" content="202,888 equal triangles, seven to a corner. Watch it grow, walk on it as an ant, follow the water.">
+<meta property="og:image" content="https://sev.mino.mobi/og.jpg">
+<meta property="og:url" content="https://sev.mino.mobi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 4 29 27H3z' fill='%23f0c25a'/></svg>">
+<style>
+:root { color-scheme: dark; --bg: #0c0a0f; --panel: #14111a; --fg: #ece6ee; --muted: #a199a8; --rule: #2d2735; --gold: #f2c65e; --teal: #5cbdc7; --left: #ff5470; --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, monospace; --serif: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: var(--serif); line-height: 1.5; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
+.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+.stage { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+canvas#gl { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+canvas#gl:active { cursor: grabbing; }
+.name { position: absolute; left: 0.9rem; top: calc(0.6rem + env(safe-area-inset-top)); pointer-events: none; }
+.name h1 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.1; }
+.name p { margin: 0.15rem 0 0; font: 0.7rem/1.45 var(--mono); color: var(--muted); max-width: 15.5rem; font-variant-numeric: tabular-nums; }
+.name { text-shadow: 0 0 6px #0c0a0f, 0 0 3px #0c0a0f, 0 1px 2px #0c0a0f; } .inside .name { background: #0c0a0fb8; border-radius: 8px; padding: 0.4rem 0.6rem; left: 0.5rem; } .inside .name p { color: #cfc7d4; max-width: 11.5rem; }
+.name b { color: var(--fg); font-weight: 600; } .name .left { color: var(--left); }
+.hint { position: absolute; left: 50%; bottom: 0.8rem; transform: translateX(-50%); font: 0.7rem var(--mono); color: var(--muted); pointer-events: none; transition: opacity 0.6s; text-align: center; text-shadow: 0 0 5px #0c0a0f, 0 0 2px #0c0a0f; width: max-content; max-width: 90%; }
+.hint.gone { opacity: 0; }
+.pin { position: absolute; left: 0; top: 0; pointer-events: none; font: 0.65rem var(--mono); color: var(--gold); white-space: nowrap; }
+.pin::before { content: ""; position: absolute; left: -6px; top: -6px; width: 10px; height: 10px; border: 2px solid var(--gold); border-radius: 50%; } .pin span { position: absolute; left: 10px; top: -0.65rem; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+#map { position: absolute; right: 0.7rem; top: calc(0.6rem + env(safe-area-inset-top)); width: 8.6rem; height: 8.6rem; border-radius: 50%; border: 1px solid var(--rule); background: #08060a; }
+.stick { position: absolute; left: 1.1rem; bottom: 1.1rem; width: 7rem; height: 7rem; border-radius: 50%; border: 1px solid #ffffff50; background: #0c0a0f66; touch-action: none; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 2.8rem; height: 2.8rem; margin: -1.4rem; border-radius: 50%; background: #ffffff38; border: 1px solid #ffffff60; }
+.load { position: absolute; inset: 0; display: grid; place-content: center; gap: 0.7rem; text-align: center; background: var(--bg); transition: opacity 0.5s; font: 0.75rem var(--mono); color: var(--muted); padding: 2rem; }
+.load.gone { opacity: 0; pointer-events: none; } .load i { display: block; width: 12rem; height: 2px; background: var(--rule); margin: auto; } .load i b { display: block; height: 100%; width: 0; background: var(--gold); }
+.panel { flex: 0 0 auto; background: var(--panel); border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); }
+nav { display: flex; border-bottom: 1px solid var(--rule); } nav button { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); font: 0.8rem var(--mono); min-height: 2.75rem; cursor: pointer; }
+nav button[aria-selected=true] { color: var(--gold); border-color: var(--gold); }
+.pane { padding: 0.7rem 0.9rem 0.9rem; max-width: 46rem; margin: auto; height: 13.6rem; overflow-y: auto; } .pane p { margin: 0 0 0.6rem; font-size: 0.93rem; } .pane a { color: var(--gold); }
+.row { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.55rem; }
+.act { font: 0.75rem var(--mono); color: var(--fg); background: #ffffff0a; border: 1px solid var(--rule); border-radius: 6px; min-height: 2.4rem; padding: 0 0.75rem; cursor: pointer; } .act[aria-pressed=true] { background: var(--gold); color: #1b1408; border-color: var(--gold); } .act:hover { border-color: var(--muted); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.knob { display: flex; align-items: center; gap: 0.6rem; font: 0.75rem var(--mono); color: var(--muted); flex: 1 1 13rem; } .knob input { flex: 1; min-width: 0; accent-color: var(--gold); height: 2rem; }
+.bars { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; height: 4.6rem; margin-bottom: 0.45rem; }
+.bars button { position: relative; border: 0; padding: 0; background: none; cursor: pointer; color: var(--muted); font: 0.6rem var(--mono); } .bars i { position: absolute; left: 0; right: 0; top: 0; bottom: 0.95rem; background: #ffffff10; border-radius: 2px; overflow: hidden; } .bars i b { position: absolute; inset: auto 0 0 0; background: var(--left); opacity: 0.75; } .bars span { position: absolute; left: 0; right: 0; bottom: 0; }
+.bars button.on i { background: #5cbdc75c; } .bars button.at span { color: var(--gold); font-weight: 700; }
+.pane .note { font: 0.72rem/1.5 var(--mono); color: var(--muted); margin: 0; }
+@media (min-width: 900px) and (min-height: 700px) { .pane { height: 10.5rem; } #map { width: 11rem; height: 11rem; } .name h1 { font-size: 1.6rem; } }
+@media (max-height: 560px) { .pane { height: 7rem; } #map { width: 6.5rem; height: 6.5rem; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <canvas id="gl" tabindex="0" aria-label="The triangle ball. Drag to turn it."></canvas>
+    <div class="name"><h1 id="title">the triangle ball</h1><p id="read" aria-live="off"></p></div>
+    <canvas id="map" hidden aria-label="Map of the ant's surroundings, unfolded"></canvas>
+    <div class="pin" id="pin" hidden><span>ant</span></div>
+    <div class="stick" id="stick" hidden aria-hidden="true"><i></i></div>
+    <div class="hint" id="hint"></div>
+    <div class="load" id="load"><span id="loadText">unpacking 202,888 triangles</span><i><b id="bar"></b></i></div>
+  </div>
+  <div class="panel">
+    <nav role="tablist"><button role="tab" data-tab="grow">grow</button><button role="tab" data-tab="ant">ant</button><button role="tab" data-tab="water">water</button><button role="tab" data-tab="about">about</button></nav>
+    <section class="pane" id="p-grow">
+      <div class="bars" id="bars"></div>
+      <div class="row"><button class="act" id="play">grow again</button><button class="act" id="left">only the left behind</button><label class="knob">cut <input type="range" id="cut" min="0" max="100" value="0" aria-label="Cut the ball open"></label></div>
+      <p class="note" id="growNote"></p>
+    </section>
+    <section class="pane" id="p-ant" hidden>
+      <div class="row"><button class="act" id="cruise">keep walking</button><button class="act" id="ride">follow the water</button><button class="act" id="home">walk home</button><button class="act" id="under">through the floor</button><button class="act" id="lost">drop me anywhere</button></div>
+      <p class="note" id="antNote">Drag to look round. The disc is the same ground with the folds taken out: all its triangles are equal, they only look smaller further off. At a red corner or a bright rim the sheet ends, and you can walk round onto its other face.</p>
+    </section>
+    <section class="pane" id="p-water" hidden>
+      <div class="row"><button class="act" data-water="both">out and back</button><button class="act" data-water="source">only out</button><button class="act" data-water="sink">only back</button><button class="act" id="board">ride it as the ant</button><label class="knob">cut <input type="range" id="cut2" min="0" max="100" value="35" aria-label="Cut the ball open"></label></div>
+      <p class="note" id="waterNote"></p>
+    </section>
+    <section class="pane" id="p-about" hidden>
+      <p>Take equal triangles and put seven round every corner. Six would lie flat; seven will not, so the sheet has to crumple. As far as we know, nobody has built more than seven whole layers of it in ordinary space without the sheet running into itself.</p>
+      <p>This ball gets past that by giving up. When a corner cannot get its seven triangles it stops for good (red), and the rest grows on. Nobody in the first seven layers was given up; from there on about two in three are, mostly those that ended up near the middle. The solver spent little effort on each corner. With hours of refilling, the first of those rings loses 19% instead of 52%.</p>
+      <p>What you see is one real object: 202,888 triangles, 20 layers, a single piece without holes, every edge exactly 1 and no triangle through another, checked with whole-number arithmetic. While it grew, older layers shifted by about a tenth of an edge; the replay here shows them where they ended up.</p>
+      <p>It says nothing about whether the whole sheet, with nobody left behind, can go on for ever. That is still open. The rest of the story: <a href="https://proofs.mino.mobi/seven/">seven around</a>, the <a href="https://rxiv.mino.mobi/minomobi.com/seven-triangles">paper</a>, the <a href="https://tangled.org/morphyxmino.bsky.social/seven-triangles">code</a>.</p>
+    </section>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

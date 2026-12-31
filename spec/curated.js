@@ -64,7 +64,7 @@ window.SPEC_CURATED = {
     atlas: 'science',
     eu: 'science',
     read: 'reading', rite: 'reading', chat: 'reading', tape: 'reading', judgment: 'reading', folio: 'reading',
-    math: 'math', 'ai-edu': 'math', ns: 'math', proofs: 'math', henderhead: 'math', four: 'math', ana: 'math', hyperball: 'games', ances: 'games', kata: 'games',
+    math: 'math', 'ai-edu': 'math', ns: 'math', proofs: 'math', sev: 'math', henderhead: 'math', four: 'math', ana: 'math', hyperball: 'games', ances: 'games', kata: 'games',
     cell: 'science', rxiv: 'science',
     gaze: 'science',
   },

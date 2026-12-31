@@ -1174,6 +1174,12 @@
           "note": "eight faces all touching on a genus-3 surface; the first past szilassi's seven, via overarching pairs"
         },
         {
+          "u": "sev.mino.mobi",
+          "action": "keep",
+          "group": "tilings and loops",
+          "note": "the triangle ball: 202,888 of them, seven to a corner; grow it, walk it as an ant, flood it"
+        },
+        {
           "u": "proofs.mino.mobi/seven",
           "action": "keep",
           "group": "tilings and loops",

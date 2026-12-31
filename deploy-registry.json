@@ -1022,6 +1022,21 @@
       "status": "ROUTE SURFACE (2026-10-03): plain route cell.mino.mobi/*, no custom-domain slot. deploy-cell.yml runs the stage 2 engine selftest, then scripts/route-dns.mjs, then fails unless the host serves."
     },
     {
+      "surface": "sev",
+      "dir": "sev",
+      "endpoint": "sev.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/cool-keller-k5vx7i",
+      "uses": [],
+      "provides": null,
+      "paths": [
+        "sev/**",
+        ".github/workflows/deploy-sev.yml"
+      ],
+      "note": "The triangle ball: 202,888 unit triangles, seven to a corner, grown to 20 layers by seven/roll/far.cpp with the corners that cannot close left behind. One WebGL2 page: watch it grow and cut it open, walk on it as an ant with the hyperbolic plane as its map, and a flow the first triangle drives out and takes back. Thin assets Worker (worker `sev`, plain route sev.mino.mobi/*), no build at deploy, no D1, no secrets; ball.bin.gz is baked by sev/build/bake.cpp and committed (full description: sev/CLAUDE.md)",
+      "status": "ROUTE SURFACE (new 2026-12-31), plain route { pattern: \"sev.mino.mobi/*\", zone_name: \"mino.mobi\" } like ns, no custom-domain slot. deploy-sev.yml runs scripts/route-dns.mjs, then fails unless the host serves the page and the committed ball. Owned by claude/cool-keller-k5vx7i."
+    },
+    {
       "surface": "proofs",
       "dir": "proofs",
       "endpoint": "proofs.mino.mobi",

@@ -1,0 +1,9 @@
+# Not part of the site. assets.directory is this dir, so without these lines
+# they would be served at the surface's public URL.
+CLAUDE.md
+wrangler.jsonc
+package.json
+package-lock.json
+node_modules
+sev.selftest.mjs
+build/

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sev",
+  "compatibility_date": "2026-02-20",
+  // The triangle ball: static files only. No build at deploy, no worker script, no bindings.
+  // .assetsignore keeps the notes, the test and the baking tool out of the upload.
+  "assets": {
+    "directory": "."
+  },
+  // A PLAIN ROUTE, not a custom domain: it costs none of the zone's 100 slots. A route makes no
+  // DNS, so deploy-sev.yml runs scripts/route-dns.mjs before wrangler deploy.
+  "routes": [
+    { "pattern": "sev.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}

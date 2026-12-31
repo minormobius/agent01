@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **125 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **126 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -137,6 +137,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `rxiv` | frontend | `rxiv` | [rxiv.mino.mobi](https://rxiv.mino.mobi) | `claude/hopeful-carson-z6wo62` | [`rxiv/CLAUDE.md`](../rxiv/CLAUDE.md) | Papers as AT Protocol records… |
 | `sci` | fullstack | `sci` | [sci.mino.mobi](https://sci.mino.mobi) | `claude/sci-surface-mri-research-ji1xf9` | [`sci/CLAUDE.md`](../sci/CLAUDE.md) | Scientific instruments taken apart, one page each, built around a solver you drive rather than an analogy that falls apart… |
 | `scores` | backend | `workers/scores` | [scores.mino.mobi](https://scores.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`workers/scores/CLAUDE.md`](../workers/scores/CLAUDE.md) | Shared multi-game leaderboard worker. One generic game_scores table (own D1: mino-scores-db) keyed by game slug; identity delegated to auth.mino.mobi bearer tokens… |
+| `sev` | frontend | `sev` | [sev.mino.mobi](https://sev.mino.mobi) | `claude/cool-keller-k5vx7i` | [`sev/CLAUDE.md`](../sev/CLAUDE.md) | The triangle ball: 202,888 equal triangles in one crumpled sheet, seven at every corner that made it. Seven layers are whole… |
 | `silk` | frontend | `silk` | [silk.mino.mobi](https://silk.mino.mobi) | `claude/spiderweb-physarium-agent-ta17v4` | [`silk/CLAUDE.md`](../silk/CLAUDE.md) | An agent that weaves orb webs with no plan and no map — it holds eight numbers about its own body and reads everything else off the silk it has already hung, which makes the half-built web its scaffol… |
 | `splice` | frontend | `splice` | [splice.mino.mobi](https://splice.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`splice/CLAUDE.md`](../splice/CLAUDE.md) | Molecular-biology workbench—restriction mapping, PCR, and cloning compiled to WASM and wrapped as a campaign puzzle game. |
 | `stride` | frontend | `stride` | [stride.mino.mobi](https://stride.mino.mobi) | `claude/stride-g1` | [`stride/CLAUDE.md`](../stride/CLAUDE.md) | Push a walking Unitree G1 sideways on a slippery floor. Change its gait by 20 milliseconds and see which steps keep it upright. Replay 42 simulations and export the measurements. |

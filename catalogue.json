@@ -7774,6 +7774,23 @@
       ]
     },
     {
+      "n": "sev",
+      "u": "https://sev.mino.mobi",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-31",
+      "b": "2026-12-31",
+      "p": "geometry",
+      "surface": "sev",
+      "d": "The triangle ball: 202,888 equal triangles in one crumpled sheet, seven at every corner that made it. Seven layers are whole; past that, the corners that cannot get their seven are left behind and the rest grows on, to twenty. Watch it grow and cut it open, walk on it as an ant with the unfolded hyperbolic plane as a map, and follow water that leaves the first triangle over one side and always, however far it strays, comes back through it.",
+      "tags": [
+        "webgl",
+        "math",
+        "3d"
+      ]
+    },
+    {
       "n": "seven",
       "u": "https://proofs.mino.mobi/seven/",
       "c": "data",
