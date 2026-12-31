@@ -120,7 +120,24 @@ This needs no law and no averages. What I know is K(n) = 1 for n ≤ 3, reached 
 
 **So it grows, as far as I can see.** These are upper bounds. A search ends where no small move helps, and it ends in many different places, so a gentler patch may exist. All starts were cut from the same few large sheets. The three best patches are saved (`gentle_4.npz`, `gentle_5.npz`, `gentle_6.npz`; check them with `gentle.py check`): exact edges, outward everywhere, no crossings.
 
-**A way to turn this into a proof.** The contest of section 4 fails because its mixtures use cliffs, which a repeating surface has only up to its own K. So play the contest again with patches whose steepest ratio is at most K. At four steps every ratio below K(4) is excluded outright, and the question is how far above it a law still exists. A law at power 0 for ratios up to K would exclude every repeating surface with a motion that gentle. Not tried yet.
+**A way to turn this into a proof.** The contest of section 4 fails because its mixtures use cliffs, which a repeating surface has only up to its own K. So play the contest again with patches whose steepest ratio is at most K. At four steps every ratio below K(4) is excluded outright, and the question is how far above it a law still exists. A law at power 0 for ratios up to K would exclude every repeating surface with a motion that gentle.
+
+**First results: the rules fail only on cliffs.** `zero_duel.py cap K 3 …` plays the contest at three steps without crossing, with every ratio at most K. After about 150 rounds the uncapped contest had dropped to 0.008. With a cap it slows down well above that:
+
+| Cap K | Margin over the rounds | Reading |
+| --- | --- | --- |
+| 1.5 | 203 → 22 (round 24) → 16.8 (72) → 15.4 (150) → 14.9 (184) | nearly level, attacks reach 13 to 15 |
+| 3 | 273 → 21 (round 21) → 14.0 (66) → 11.4 (115) → 10.6 (145) | still falling slowly, attacks reach 9 to 10 |
+
+These two caps prove little by themselves: the gentlest patch of five steps found has ratio 3.10, so motions this gentle already seem impossible at five steps. Larger caps matter more. The patches saved by all contests of three steps give a ceiling for each:
+
+| Cap K | up to 10³ | 10⁴ | 10⁵ | 10⁶ | 10⁸ | none |
+| --- | --- | --- | --- | --- | --- | --- |
+| Margin at most | 10.7 | 9.0 | 6.2 | 2.2 | 0.27 | 0 |
+
+The ceilings are not margins: few of these patches were made to attack under a cap. A round of twelve contests does that now, with caps from 10 to 10⁶ at three steps and from 10 to 10⁴ at four.
+
+**What it would mean.** If the margin is positive at every finite K, with a rule that may depend on K, then no repeating surface moves outwards at every corner, however steep its motion is. The averages are exact there, since the surface has finitely many corners up to repetition. Slow surfaces with bounded ratios would be out as well. An endless sheet whose ratios are unbounded would not. All of this is a numerical question so far, and a proof would still have to follow.
 
 ## 6. One rule for every power from 0.15 to 0.25
 

@@ -4,13 +4,15 @@
 # Duel: a linear programme picks the best rule for the patches seen (each |coefficient| <= 30); four attackers bend patches (outward.py's moves: exact edges, n.U >= .001, no
 # crossing at a corner) to break it; their patches are added. By default far parts may cross, and nearly all the patches that broke rules did: that is a weaker question. With `fair`
 # no two parts cross: moves keep GAP between parts that share no corner, a tenth of it one step apart, and a move that makes a crossing is refused. A margin that levels off above 0 is evidence, not a proof. A margin near 0 kills this list of terms.
+# With `cap` no edge may join speeds that differ by more than a factor K, as on a repeating surface, where only finitely many ratios occur; starts are saved patches under the cap and gentler versions of others.
+#   python3 zero_duel.py cap <K> <steps 3|4> <seed> <minutes>      no crossing, ratios at most K
 #   python3 zero_duel.py run|fair <steps 3|4> <seed> <minutes>     state in $SEVEN_DATA/zero/, resumes        python3 zero_duel.py test       derivatives and averages
 import glob, itertools, json, os, sys, time
 import numpy as np, scipy.sparse as sp
 from scipy.optimize import linprog
 import outward, side
 from outward import Patch, disk, programme, real, settle, RIM, load
-HERE = os.path.dirname(os.path.abspath(__file__)); CAP = 30.; GAP = .002
+HERE = os.path.dirname(os.path.abspath(__file__)); CAP = 30.; GAP = .002; KAP = np.inf   # KAP: log of the largest speed ratio along an edge
 
 def table(n):
     V, T, _ = disk(n); T = np.asarray(T); A = np.zeros((V, V)); opp = {}
@@ -55,9 +57,25 @@ class Duel(Patch):
             if less is not None: b[:q3 + m] -= less
             if getattr(self, 'part', False) and len(b) > q3 + m:           # parts that have come closer than they should must move apart again, or the attack freezes there
                 I, _, dist, _ = M.mesh.contacts(X, GAP + 2 * np.sqrt(3) * rho); want = GAP * np.where(side.near(M, I), side.NEAR, 1.); assert len(dist) == len(b) - q3 - m; b[q3 + m:] = np.where(dist < want, -np.minimum(want - dist, .05 * rho), dist - want)
+            L = np.log(np.linalg.norm(W, axis=1)); d = L[M.E[:, 0]] - L[M.E[:, 1]]; k = np.where(abs(d) > KAP - 4 * rho)[0]
+            if len(k):                                                     # no edge joins speeds further apart than the cap
+                u = W / np.linalg.norm(W, axis=1)[:, None]; e = M.E[k]; row = np.repeat(np.arange(len(k)), 3); col = lambda v: (o + 3 * v[:, None] + np.arange(3)).ravel()
+                G = sp.csr_matrix((np.r_[u[e[:, 0]].ravel(), -u[e[:, 1]].ravel()], (np.r_[row, row], np.r_[col(e[:, 0]), col(e[:, 1])])), shape=(len(k), 2 * o + 1)); room = .98 * KAP; A = sp.vstack([A, G, -G]).tocsr(); b = np.r_[b, np.maximum(room - d[k], 0), np.maximum(room + d[k], 0)]
             bd = bounds.copy(); bd[-1] = [0, 0]; return real(np.r_[np.nan_to_num(self.t.slope(X, W, self.w)), 0], A_ub=A, b_ub=b, A_eq=A_eq, b_eq=b_eq, bounds=bd, method=method, options=options)
         return solve
 
+def steep(M, W): L = np.log(np.linalg.norm(W, axis=1)); return abs(L[M.E[:, 0]] - L[M.E[:, 1]]).max()
+def soften(a):
+    import gentle as G
+    X, W, sec = a; p = G.Gentle(X, W / np.linalg.norm(W[0]), .25); p.part = False; rho = .1; j = p.J(p.X, p.W); end = time.time() + sec
+    try:
+        while time.time() < end and rho > 1e-4 and j > .95 * KAP:
+            y = p.move(.001, rho, j)
+            if y is None: rho /= 2; continue
+            p.X, V = y; p.W = V / np.linalg.norm(V[0]); j = p.J(p.X, p.W); rho = min(.2, rho * 1.4)
+    except Exception: pass
+    finally: side.linprog = real
+    return p.X, p.W, j
 def crosses(M, X): side.gap_of(M, X); return M.mesh.crossings(X)
 
 class Fair(Duel):
@@ -67,7 +85,7 @@ class Fair(Duel):
         M = self.M; one = np.ones(len(M.E)); nil = np.zeros(len(M.E)); less = None; t0 = self.rim(self.X, self.W); goal = min(1.3 * floor, M.margins(self.X, self.W).min() + min(.1 * floor, .1 * rho)); g0 = side.gap_of(M, self.X)
         for again in range(3):
             side.linprog = self.lp(floor, rho, less); y, _ = programme(M, self.X, self.W, one, nil, rho, 2 * floor, GAP); y = y and settle(M, *y, one, nil)
-            if y is None or not self.J(*y) < j - 1e-5: return None
+            if y is None or not self.J(*y) < j - 1e-5 or steep(M, y[1]) > KAP: return None
             m = M.margins(*y); t = self.rim(*y)
             if m.min() >= .5 * floor and all(M.turns(*y)): return y if side.gap_of(M, y[0]) >= .5 * min(GAP, g0) and not crosses(M, y[0]) else None
             miss = np.concatenate([np.maximum(0, goal - m), np.maximum(0, np.minimum(RIM, .5 * np.abs(t0)) - t)]); less = 1.3 * miss if less is None else less + 1.3 * miss
@@ -115,7 +133,7 @@ def fit(F, w):
 
 def run(n, seed, minutes, fair=False):
     from multiprocessing import Pool
-    rng = np.random.default_rng([seed, int(time.time())]); d = os.path.join(side.ROOT, 'zero'); os.makedirs(d, exist_ok=True); path = os.path.join(d, f'{"fair" if fair else "duel"}_{n}_{seed}.npz'); v = disk(n)[0]; t = Terms(n); S = []; w = None; it = 0; end = time.time() + 60 * minutes; per = {3: 25, 4: 150}[n]; last = 0
+    rng = np.random.default_rng([seed, int(time.time())]); d = os.path.join(side.ROOT, 'zero'); os.makedirs(d, exist_ok=True); path = os.path.join(d, f'{"fair" if fair else "duel"}_{n}_{seed}.npz' if KAP == np.inf else f'cap_{np.exp(KAP):.4g}_{n}_{seed}.npz'); v = disk(n)[0]; t = Terms(n); S = []; w = None; it = 0; end = time.time() + 60 * minutes; per = {3: 25, 4: 150}[n]; last = 0
     if os.path.exists(path): z = np.load(path); S = list(zip(z['X'], z['W'])); F = z['F'].astype(float); w = z['w']; it = int(z['it']); print('resuming at round', it, 'patches', len(F), flush=True)
     else:
         for f in sorted(glob.glob(os.path.join(HERE, 'sheets', 'outward_*.json')) + (glob.glob(os.path.join(HERE, 'sheets', 'side_*.json')) if fair else [])):   # side_* cross nowhere
@@ -124,6 +142,11 @@ def run(n, seed, minutes, fair=False):
                 N = next(k for k in range(1, 12) if disk(k)[0] == len(X))
                 if N >= n: P = pieces(X, W, N, n, int(rng.integers(7))); P = [P[i] for i in rng.permutation(len(P))[:120]]; S += [q for q in P if not crosses(Duel(*q, .25).M, q[0])]
             elif len(X) >= v: S.append((X[:v], W[:v]))
+        if KAP < np.inf:
+            S += [q for f in sorted(glob.glob(os.path.join(d, f'fair_{n}_*.npz')) + glob.glob(os.path.join(d, f'cap_*_{n}_*.npz'))) for z in [np.load(f)] for q in zip(z['X'], z['W'])]
+            k = np.array([steep(Duel(*q, .25).M, q[1]) for q in S]); ok = [S[i] for i in np.where(k <= KAP)[0]]; o = np.where(k > KAP)[0]; o = o[k[o].argsort()]; o = o[np.unique(np.linspace(0, len(o) - 1, 24).astype(int))] if len(o) else o
+            with Pool(4) as pool: S = ok + [q[:2] for q in pool.map(soften, [(*S[i], 40 if n == 3 else 150) for i in o], chunksize=1) if q[2] <= KAP]
+            assert S, 'no starting patch under the cap'
         print('starting patches', len(S), flush=True)
         assert S, 'no starting patch'
         F = np.array([t(X, W) for X, W in S])
@@ -148,4 +171,5 @@ def test():
         assert max(abs(np.linalg.norm(x[T[:, i]] - x[T[:, i - 1]], axis=1) - 1).max() for x, _ in P for i in range(3)) < 1e-9 and min(m.margins(*q).min() for m, q in zip(M, P)) > 0; print(n, 'steps:', len(P), 'pieces,', sum(not crosses(m, q[0]) for m, q in zip(M, P)), 'without crossing')
 
 if __name__ == '__main__':
+    if sys.argv[1] == 'cap': KAP = np.log(float(sys.argv.pop(2))); sys.argv[1] = 'fair'
     test() if sys.argv[1] == 'test' else run(int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), sys.argv[1] == 'fair')
