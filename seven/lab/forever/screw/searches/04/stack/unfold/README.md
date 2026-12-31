@@ -619,11 +619,46 @@ So 0.35 for the 28 is likely but less well supported than 0.26 for the 21.
 
 Nothing before came near this: 0.108 at 72 triangles with 9 finished corners was the best.
 
-**Place 8 has its own bad spot, though:** triangle 112 lies at the bottom of its pile. A 21-triangle piece around it opened 0 times in 1,095 with room 0.15, against 339 of 1,470 in the good order. How far out it has to lie is not known yet.
+**Place 8 has its own bad spot, though:** triangle 112 lies at the bottom of its pile. A 21-triangle piece around it opened 0 times in 1,095 with room 0.15, against 339 of 1,470 in the good order. The next section measures it.
 
 **Exact (three solvers, 396 triangles, only locks of the kinds that have been opened):** repeating orders exist that avoid any one of these spots, and any two except as follows. **None avoids all three of: triangle 19 at the bottom of its pile, triangle 112 at the bottom of its pile, and `knot_21`.** The same with `knot_28`. If a lock of a kind not yet opened is allowed, such orders exist. [spots.sh](spots.sh) shows this and the table's contrast.
 
 So every repeating order of this kind pays somewhere, and the choice is where to pay least. A fixed price at a repeating spot would not stop a construction. It does mean that a repeating sheet cannot be made by staying as close to the fold as one likes, if the prices are real.
+
+### 107 triangles in an order that repeats, 0.023 from the fold
+
+All distances at gap 0.001. Every sheet here is certified, in one piece, with Euler number 1.
+
+**The place 8 runs went on** to 99 triangles with 18 finished corners at 0.019 (`place_8_near_99`), then 110 with 19 at 0.023 (`place_8_near_110`). There they stopped. No lock was complete.
+
+**What stopped them is a pile of two fans**, 40 to 44 with 112, and 242 to 246, lying in one another. In the place 8 order:
+
+| Piece | Farthest corner |
+| --- | ---: |
+| 16 triangles, without 40, 43, 44, 112, 242 (`strip_16`) | 0.004 |
+| 28 triangles with lock 11 complete, without 40, 41, 112 (`lock_11_place_8_28`) | 0.100 |
+| 20 triangles with 40 to 44, 112, 243, 244 (`pile_place_8_20`) | 0.281 |
+
+The 0.281 is only what was reached, by one route. From scratch the same kind of piece did not open even with room 0.5, where a sheet is known, so that search cannot tell a price from a trap.
+
+**Another repeating order shuffles the fans differently** (lock 11 at place 19; 141 orders, `orders_396_repeating_141.json`, alike on all 124 triangles). Both knots lie in it exactly as in place 8. The pile goes on in half a minute:
+
+| Piece in the place 19 order | Finished corners | Farthest corner |
+| --- | ---: | ---: |
+| 22 triangles: both fans except 242 (`pile_22`) | 0 | **0.035** |
+| 107 triangles, without the pile's second fan (`repeating_107`) | 19 | **0.023** |
+
+**Both fit all 141 of the orders that repeat out to 1,969 triangles.** `repeating_107` is `place_8_near_110` without 66, 67 and 149. Three layer pairs at 67 and its neighbours are the only difference between the two orders on those 110 triangles.
+
+[pile.sh](pile.sh) builds the pile again, measures it and checks the orders.
+
+**What is still open on the 124:**
+
+- **242.** It never went on the pile: 0 of 5 runs, with room 0.3 to 0.8. It has to pass between 41 and 42. It does fit there when the rest of the pile is absent: 172 of 2,703 scratch orders opened with 41, 42 and 243.
+- **67**, with 66 and 149, did not go on `repeating_107` in 450 seconds with room 0.3. Starting without 288 and 289 as well, 289 did not go on either.
+- **The two pieces do not join yet.** The second fan did not go on the finished 107 with room 0.3 or 0.5. New runs start from the pile and grow outwards.
+
+None of these is shown to be impossible. No sheet of all 124 triangles exists in this order, and none of 396 in any order. A piece that fits a repeating order is not a repeating sheet.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -683,8 +718,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. What does the place 8 order pay at triangle 112? Find the smallest piece and its distance.
-1. Fill the 124 in the place 8 order, that pile included.
+1. In the place 19 order, get 242 onto the pile, or find the smallest piece that keeps it off.
+1. Join the pile to the 107 by growing out from the pile, then add 66, 67 and 149. That is the whole 124.
 1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
 1. Can the price of a knot be proved? 21 triangles may be few enough for an exact argument.
 1. From that, the whole 124.
