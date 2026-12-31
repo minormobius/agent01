@@ -84,6 +84,7 @@ and slow surfaces are out, without any assumption on how fast the speeds grow. T
 | parts may cross, 4 steps, two runs of 5 hours | 26 and 14 after about 135 rounds, still falling | undecided |
 | no crossing, 4 steps, two runs of 5 hours | 362 → 76 (round 159) → 20, and 362 → 64 (round 164) → 26 | undecided, attack too weak |
 | the same, continued 5 hours with a stronger attack | 20 → 4.6 and 26 → 6.0, still falling | probably no rule |
+| the same two, 5 hours more | 4.6 → 2.3 and 6.0 → 3.5, still falling | stopped here, probably no rule |
 | fresh, stronger attack, two runs of 5 hours | 362 → 12 and 362 → 15 after 123 rounds, still falling | the same |
 
 The two runs without crossing started apart and ended alike. (A further contest was void: all its attackers ended at one place.) What rules a law out is a *balanced mixture*: patches with weights such that every one of the 94 terms averages to zero. [balance_3.npz](balance_3.npz) holds one of 76 patches. `python3 balance.py` checks it apart from the search: unit edges to 10⁻¹³, every face moves to its own side, no crossing in any patch, and all 94 means together come to 0.0034, where the terms themselves are of size 0.4. So a law with coefficients up to 1 has a margin of at most 0.0034. All patches of that run together bring it down to 0.00016.
@@ -108,7 +109,18 @@ The balanced mixtures use neighbours with speeds 10⁵ apart. A repeating surfac
 
 > Let K(n) be the least possible steepest ratio along an edge, over all patches of n steps that move outwards and do not cross. If K(n) grows without bound, no repeating surface has such a motion.
 
-This needs no law and no averages. What I know is K(n) = 1 for n ≤ 3, reached by sliding. Sliding ends at six layers at the latest. Motions with one speed but different directions are not excluded by that. At four steps the search has reached 2.0. [gentle.py](../../gentle.py) now looks at four, five and six steps. It gives upper bounds only: if they stay small, the idea is dead, and if they grow, it is worth a proof.
+This needs no law and no averages. What I know is K(n) = 1 for n ≤ 3, reached by sliding. Sliding ends at six layers at the latest. Motions with one speed but different directions are not excluded by that. [gentle.py](../../gentle.py) looked at four, five and six steps:
+
+| Steps | Least steepest ratio found | Searches | State |
+| --- | --- | --- | --- |
+| up to 3 | 1 | | sliding |
+| 4 | 1.87 | 16 | all ended, between 1.87 and 2.28 |
+| 5 | 3.10 | 24 | all ended, between 3.10 and 4.18 |
+| 6 | 9.40 | 3 | cut off after 5 hours, still falling slowly |
+
+**So it grows, as far as I can see.** These are upper bounds. A search ends where no small move helps, and it ends in many different places, so a gentler patch may exist. All starts were cut from the same few large sheets. The three best patches are saved (`gentle_4.npz`, `gentle_5.npz`, `gentle_6.npz`; check them with `gentle.py check`): exact edges, outward everywhere, no crossings.
+
+**A way to turn this into a proof.** The contest of section 4 fails because its mixtures use cliffs, which a repeating surface has only up to its own K. So play the contest again with patches whose steepest ratio is at most K. At four steps every ratio below K(4) is excluded outright, and the question is how far above it a law still exists. A law at power 0 for ratios up to K would exclude every repeating surface with a motion that gentle. Not tried yet.
 
 ## 6. One rule for every power from 0.15 to 0.25
 

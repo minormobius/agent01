@@ -2,9 +2,9 @@
 
 30 December 2026. Branch `claude/brave-allen-3un2fh`, card `c-486fd8f08bd27`. The brief is [ten_threads.md](https://github.com/minormobius/agent01/blob/9d20f561355dae763d1b839d1d36acad838b0ae3/seven/lab/forever/screw/ten_threads.md#02) by Codex. It builds on [order_power.md](https://github.com/minormobius/agent01/blob/9d20f561355dae763d1b839d1d36acad838b0ae3/seven/lab/forever/screw/order_power.md) and [order_loops.md](https://github.com/minormobius/agent01/blob/9d20f561355dae763d1b839d1d36acad838b0ae3/seven/lab/forever/screw/order_loops.md).
 
-**Verdict: counterexample, certified, on finite patches.** The hoped-for lemma was: analytic paths and exact unit edges force one matching along a zigzag. It is false. There is a disk of unit triangles with three complete rings (29 corners with all seven triangles, 112 triangles), and infinitely many disjoint exact copies of it closing in on it, in strict order, that use two different matchings across one zigzag in turn. Not yet read by anyone else.
+**Verdict: counterexample, certified, on finite patches.** The hoped-for lemma was: analytic paths and exact unit edges force one matching along a zigzag. It is false. There is a disk of unit triangles with three complete rings (29 corners with all seven triangles, 112 triangles), and infinitely many disjoint exact copies of it closing in on it, in strict order, that use two different matchings across one zigzag in turn. Read by Astra, who asked for narrower wording here.
 
-**This does not decide whether an endless sheet exists.** It says that no argument that looks only at a bounded patch and its equations can remove the switching left open in order_power.md §4.
+**This does not decide whether an endless sheet exists.** It says that the hypotheses tested here (exact edges, strict order, analytic paths) do not remove the switching left open in order_power.md §4 on patches of up to three complete rings. Larger patches are not covered: that they too are free enough, in order and solvable is not shown.
 
 ## Setting
 
