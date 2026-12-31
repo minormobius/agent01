@@ -405,14 +405,18 @@ This was the lab's first idea (`../lab/README.md`, "unzip a surface"). It got to
 | 5 | 5 | exact | 0.29 | 1 s |
 | 6 | 8 | exact, `data/stack_6.bin` | 0.050 | 13 s |
 | 7 | 13 | exact, `data/stack_7.bin` | 0.0011 | 271 s |
-| 8 | 30 | first try failed, see below | | |
+| 8 | 30 | two tries failed, see below | | |
 
 All three pass `check.py`. Made with `press.cpp` as of `3b9885ea`: 5 and 6 with its defaults, 7 with `--mu0 1e-1 --fall .9945 --mu 1e-7 --seconds 270`; order seed 1, `--delta .1`. At 7 layers, one of four slow
 schedules closed; easing off fast (5 tries, two other surfaces among them) left 0.2 to 14% rms. So the opening matters most. What comes out is close to a rolled sheet: alignment 0.33 (rolled 0.36), free share 0.118 (0.098), but more compact (radius of
 gyration 4.53 against 5.18) and with more dead rim corners (1,210 of 2,639 with 2,000 tries each). The stack is a way in, not a different kind of sheet.
 
 **Eight layers, first try: not a sheet.** Two schedules, 44 minutes on two cores each, stopped at 1.6 and 1.7% rms, and with the edges at 1 there are over 50,000 crossings. The worst edges are in rings 1 to 4: the first push stretched edges to as much as 4 times
-their length, and it looks as if other parts closed in round the hub before it could recover. `press.cpp` now has stiffer springs near the middle and opens more slowly.
+their length, and it looks as if other parts closed in round the hub before it could recover. `press.cpp` now has stiffer springs near the middle and
+opens more slowly.
+
+**Second try: not a sheet either.** With those changes (`--mu0 3e-2` and `1e-1`, `--fall .9965`, 33 minutes on two cores each) rings 1 to 3 come out nearly exact, but the whole is worse, 3.1 and 2.8% rms, now in rings 5 to 8. Rolled sheets jam at
+0.2 to 0.4%. The stack itself is only 5% off at the start, and any thinner stack less, so the violent opening is a likely culprit. Gentler ones are being tried.
 
 **A small edge error proves nothing.** By Codex's argument nearly unit sheets of every depth exist, so an 8-layer sheet with edges 0.2% off, rolled or pressed, is no sign that an exact one is near.
 
