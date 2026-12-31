@@ -79,8 +79,16 @@ The numbers of distinct live right signatures along the three runs in order are
 
 All three runs end with zero choices. Removing either endpoint from each run leaves choices in this test. The verifier checks disjointness including the parents and tips, so changing one parent cannot repair two of these runs. The four-star lemma above uses fewer inputs than the final run.
 
+## Three changes suffice for all the shared tips
+
+**The lower bound is sharp for a partial fifth ring.** Keep rings zero through two and change exactly three of the 56 ring-three states, at **44, 70 and 78**. Refit 124 of the 147 ring-four states. All 147 ring-five sites with two parents can now be added simultaneously under the full pair relation, including the cap tests. This gives **379 centers and 840 internal edges**. The remaining 238 ring-five sites each have one parent and are omitted.
+
+For discovery, group slots by identical sets of compatible partners. Try changes to each parent that retain compatibility with its old inner and lateral neighbors. Filter these choices by propagation across its run and six extra sites at either end. With one change per run, start at a site having the fewest left-right signature pairs, fix one such pair and propagate around the ring. Require the final right signature to meet the original left signature, including their common tip. Trace back a successful turn, then recover individual states. The direct edge check is independent of this search procedure.
+
+The [witness](long_straight_refit.json) lists states at centers 0–231 followed by all two-parent sites in increasing order. The [verifier](long_straight_refit.py) checks exactly which inner states changed and every internal edge of this explicit partial disk. This proves sharpness only for these discrete tests.
+
 ## Replay and next question
 
 After the four input checks in the [replay instructions](long_straight_balance.md#replay), run `python3 -BS long_straight_surplus.py` from this directory with Python 3.10 or later. This checks the earlier angle bounds, both sets of joint exclusions, the six rounds, the controls and all three runs. Use assertions throughout.
 
-The next search can reject a proposed ring-three segment as soon as its ring-four signatures die under the tip test. Can one choose ring three so that these signatures propagate around a **closed** circuit and the intervening ring-five sites also fit? A positive answer would give a stronger finite control. A general obstruction would have to cover other incoming data as well. The full placement problem remains open.
+Run `python3 -BS long_straight_refit.py` for the partial fifth ring. The next search must fit the intervening sites between successive tips, potentially refitting the tips along with their parents. A general obstruction would have to cover other incoming data as well. The full placement problem remains open.

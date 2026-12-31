@@ -8,7 +8,7 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
-**[Excess within six steps and three disjoint obstructions to ring five](long_straight_surplus.md)** · [Exact replay](long_straight_surplus.py) · [Radius-four control](long_straight_four_control.json)
+**[Excess within six steps and three disjoint obstructions to ring five](long_straight_surplus.md)** · [Exact replay](long_straight_surplus.py) · [Radius-four control](long_straight_four_control.json) · [Sharp three-change refit with all 147 shared tips](long_straight_surplus.md#three-changes-suffice-for-all-the-shared-tips)
 
 **[Imbalance is forced within three steps](long_straight_balance3.md)** · [Exact replay](long_straight_balance3.py) · [Radius-two control](long_straight_balance3.json)
 
