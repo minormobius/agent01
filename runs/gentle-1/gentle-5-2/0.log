@@ -1,0 +1,13 @@
+$ python seven/lab/gentle.py run 5 2 318
+steps 5 seed 2: steepest ratio 7.229 66.099 81.144 86.423 11648.951 27820.106 33050.595 33050.595 | moves [84, 78, 83, 87] | 308 min left
+steps 5 seed 2: steepest ratio 4.296 15.559 18.203 20.306 11648.951 27820.106 33050.595 33050.595 | moves [72, 69, 76, 79] | 298 min left
+steps 5 seed 2: steepest ratio 4.178. 5.622 6.102 7.213 11648.951 27820.106 33050.595 33050.595 | moves [26, 62, 82, 70] | 288 min left
+steps 5 seed 2: steepest ratio 3.791 4.159 4.178. 4.207 99.025 27820.106 33050.595 33050.595 | moves [68, 59, 62, 85] | 278 min left
+steps 5 seed 2: steepest ratio 3.479 3.560 3.623 4.178. 17.193 27820.106 33050.595 33050.595 | moves [65, 66, 66, 74] | 267 min left
+steps 5 seed 2: steepest ratio 3.479. 3.480. 3.512. 4.040 4.178. 27820.106 33050.595 33050.595 | moves [1, 28, 50, 94] | 257 min left
+steps 5 seed 2: steepest ratio 3.314 3.479. 3.480. 3.512. 4.178. 77.245 109.768 129.916 | moves [66, 83, 90, 84] | 247 min left
+steps 5 seed 2: steepest ratio 3.102. 3.479. 3.480. 3.512. 4.178. 13.575 16.025 21.140 | moves [63, 81, 76, 76] | 237 min left
+steps 5 seed 2: steepest ratio 3.102. 3.479. 3.480. 3.512. 4.178. 4.881 5.524 6.180 | moves [76, 62, 93] | 227 min left
+steps 5 seed 2: steepest ratio 3.102. 3.479. 3.480. 3.512. 3.726 3.985 4.049 4.178. | moves [62, 107, 67] | 217 min left
+steps 5 seed 2: steepest ratio 3.102. 3.479. 3.480. 3.505. 3.512. 3.672. 3.899. 4.178. | moves [20, 93, 24] | 208 min left
+best 3.1021

@@ -1,0 +1,12 @@
+{
+ "group": "gentle-5-1",
+ "status": [
+  {
+   "cmd": "python seven/lab/gentle.py run 5 1 318",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 4177
+  }
+ ]
+}

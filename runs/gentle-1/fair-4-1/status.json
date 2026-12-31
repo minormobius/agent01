@@ -1,0 +1,12 @@
+{
+ "group": "fair-4-1",
+ "status": [
+  {
+   "cmd": "python seven/lab/zero_duel.py fair 4 1 318",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 18985
+  }
+ ]
+}

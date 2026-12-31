@@ -1,0 +1,32 @@
+$ python seven/lab/gentle.py run 6 1 318 3
+steps 6 seed 1: steepest ratio 6849.758 21492.562 104597031.816 | moves [23, 16, 13] | 308 min left
+steps 6 seed 1: steepest ratio 2284.834 10058.674 30582699.193 | moves [21, 13, 13] | 298 min left
+steps 6 seed 1: steepest ratio 1065.024 4450.590 10349670.554 | moves [14, 16, 16] | 287 min left
+steps 6 seed 1: steepest ratio 610.950 2051.900 3000185.653 | moves [14, 12, 19] | 277 min left
+steps 6 seed 1: steepest ratio 359.021 1208.559 1136273.548 | moves [12, 14, 16] | 267 min left
+steps 6 seed 1: steepest ratio 234.064 769.206 498593.631 | moves [15, 11, 14] | 257 min left
+steps 6 seed 1: steepest ratio 156.192 499.315 250285.179 | moves [15, 14, 11] | 246 min left
+steps 6 seed 1: steepest ratio 120.782 303.591 186515.712 | moves [15, 14, 5] | 233 min left
+steps 6 seed 1: steepest ratio 83.384 221.241 127161.710 | moves [14, 11, 10] | 223 min left
+steps 6 seed 1: steepest ratio 67.060 167.770 73817.309 | moves [12, 12, 18] | 213 min left
+steps 6 seed 1: steepest ratio 52.386 130.987 48192.739 | moves [14, 9, 11] | 202 min left
+steps 6 seed 1: steepest ratio 45.629 100.244 32618.630 | moves [8, 16, 10] | 191 min left
+steps 6 seed 1: steepest ratio 37.225 82.737 21795.689 | moves [11, 8, 10] | 181 min left
+steps 6 seed 1: steepest ratio 31.923 63.133 15656.055 | moves [9, 18, 10] | 170 min left
+steps 6 seed 1: steepest ratio 27.526 49.467 10857.298 | moves [9, 13, 10] | 159 min left
+steps 6 seed 1: steepest ratio 24.399 39.906 6887.718 | moves [8, 14, 11] | 149 min left
+steps 6 seed 1: steepest ratio 20.819 32.935 4630.749 | moves [12, 12, 10] | 138 min left
+steps 6 seed 1: steepest ratio 18.932 29.789 2929.479 | moves [9, 9, 16] | 128 min left
+steps 6 seed 1: steepest ratio 17.096 24.013 2223.206 | moves [9, 14, 10] | 118 min left
+steps 6 seed 1: steepest ratio 15.454 20.901 1453.741 | moves [14, 8, 15] | 107 min left
+steps 6 seed 1: steepest ratio 14.281 17.631 1134.788 | moves [11, 12, 9] | 97 min left
+steps 6 seed 1: steepest ratio 13.473 15.461 1117.867 | moves [11, 10, 3] | 87 min left
+steps 6 seed 1: steepest ratio 12.451 13.993 879.019 | moves [16, 10, 11] | 76 min left
+steps 6 seed 1: steepest ratio 11.730 12.830 659.756 | moves [12, 12, 16] | 66 min left
+steps 6 seed 1: steepest ratio 11.054 11.926 515.383 | moves [11, 10, 15] | 56 min left
+steps 6 seed 1: steepest ratio 10.374 11.288 433.241 | moves [16, 10, 10] | 45 min left
+steps 6 seed 1: steepest ratio 10.129 10.942 339.392 | moves [10, 11, 14] | 34 min left
+steps 6 seed 1: steepest ratio 9.903 10.415 286.044 | moves [11, 20, 11] | 24 min left
+steps 6 seed 1: steepest ratio 9.756 9.912 207.396 | moves [15, 14, 23] | 13 min left
+steps 6 seed 1: steepest ratio 9.401 9.754 179.717 | moves [3, 12, 17] | 2 min left
+best 9.4014

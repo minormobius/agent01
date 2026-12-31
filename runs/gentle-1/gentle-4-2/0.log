@@ -1,0 +1,4 @@
+$ python seven/lab/gentle.py run 4 2 318
+steps 4 seed 2: steepest ratio 1.889. 2.149. 2.161. 2.284. 195.820 195.820 7672.969 7672.969 | moves [159, 155, 200, 150] | 313 min left
+steps 4 seed 2: steepest ratio 1.871. 1.889. 1.968. 2.059. 2.070. 2.149. 2.161. 2.284. | moves [192, 149, 316, 294] | 306 min left
+best 1.8713
