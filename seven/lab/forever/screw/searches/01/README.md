@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[At least 86 bridge tips must move · Two sharp deletion bounds](long_straight_retain6.md)** · [Verifier](long_straight_retain6.py) · [Witnesses](long_straight_retain6.json)
+
 **[193 sixth-ring stars · All bridges retained](long_straight_193.md)** · [Full replay](long_straight_193.py) · [Chosen fans](long_straight_193.json)
 
 **[Exactly 57 single-vertex gaps · 4,718,592 maximum choices](long_straight_gaps6.md)** · [Verifier](long_straight_gaps6.py) · [All conflicts](long_straight_gaps6.json)
