@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Closing 168–170 from the other side of the disk](long_straight_145.md)** · [Restricted minimum and replay](long_straight_145.py) · [Three placements](long_straight_145.json)
+
 **[Four necessary changes and a distant repair at 29](long_straight_paths.md)** · [Two-angle replay](long_straight_paths.py) · [Certificates](long_straight_paths.json)
 
 **[142 fifth-ring stars with five gaps](long_straight_142.md)** · [Replay](long_straight_142.py) · [Joint and separate recipes](long_straight_142.json)
