@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Eight or more long chords within two steps of every vertex](long_straight_forced.md)** · [Exact replay](long_straight_forced.py)
+
 **[Thirteen is the sharp minimum across a marked edge](long_straight_thirteen.md)** · [Exact replay](long_straight_thirteen.py)
 
 **[All 113 possible marked subsets and the initial 37 joins](long_straight_words.md)** · [Exact replay](long_straight_words.py)
