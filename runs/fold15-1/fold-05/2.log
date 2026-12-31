@@ -1,0 +1,7 @@
+$ python seven/lab/fold_prove.py .15 .25 .01 22 48 318 fold15 fold15
+PASS: 6112445 costs against the bounds of four paths, 0 below the bound; mean gap 0.739 1.23 0.646 1.23, least 0.00043 0.00056 0.00043 0.00042
+100 boxes round 1183 corners: 0 bounds above the value, 0 corners lost, 45 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.411 0.743 0.951 1.512
+S 0.25 margin 0.01: 132665 boxes of the grid, 2817 in [0.458333,0.479167)
+CUT SHORT 0.45834203005680851
+  2 of 2817, 19080s, open 0
+END INCOMPLETE: 1 of 2817 grid boxes, visits 7549084, leaves 3774536, open 0, cut short 1, deepest 71, 19080s; complete below 0.45834203005680851

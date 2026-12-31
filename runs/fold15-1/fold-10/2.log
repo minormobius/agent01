@@ -1,0 +1,12 @@
+$ python seven/lab/fold_prove.py .15 .25 .01 42 48 318 fold15 fold15
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+PASS: 9253938 costs against the bounds of four paths, 0 below the bound; mean gap 0.734 1.22 0.646 1.22, least 0.0003 0.00056 0.00029 0.00019
+96 boxes round 1183 corners: 0 bounds above the value, 0 corners lost, 72 runs with two vertical rays | mean gap by width 1e-6 .004 .03 .12: 0.550 0.804 1.037 1.579
+S 0.25 margin 0.01: 132665 boxes of the grid, 2677 in [0.875,0.895833)
+  5 of 2677, 124s, open 0
+CUT SHORT 0.8751159113794158
+  10 of 2677, 19080s, open 0
+END INCOMPLETE: 9 of 2677 grid boxes, visits 3183145, leaves 1591571, open 0, cut short 1, deepest 73, 19080s; complete below 0.8751159113794158

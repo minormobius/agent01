@@ -1,0 +1,33 @@
+{
+ "group": "fold-00",
+ "status": [
+  {
+   "cmd": "python seven/lab/fold_prove.py .15 .25 .01 0 48 318 fold15 fold15",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19130
+  },
+  {
+   "cmd": "python seven/lab/fold_prove.py .15 .25 .01 1 48 318 fold15 fold15",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19133
+  },
+  {
+   "cmd": "python seven/lab/fold_prove.py .15 .25 .01 2 48 318 fold15 fold15",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 19137
+  },
+  {
+   "cmd": "python seven/lab/fold_prove.py .15 .25 .01 3 48 318 fold15 fold15",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 13311
+  }
+ ]
+}

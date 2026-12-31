@@ -1,0 +1,11 @@
+source and rule cd019902103d0dd1 accce5c326b34bc3 .15 .25 .01
+S 0.25 margin 0.01: 132665 boxes of the grid, 2766 in [0.270833,0.291667)
+  12 of 2766, 2286s, open 0
+  18 of 2766, 3135s, open 0
+  25 of 2766, 3408s, open 0
+  31 of 2766, 3497s, open 0
+  44 of 2766, 7663s, open 0
+  50 of 2766, 7739s, open 0
+CUT SHORT 0.27127665166908899
+  55 of 2766, 19080s, open 0
+END INCOMPLETE: 54 of 2766 grid boxes, visits 9618309, leaves 4809167, open 0, cut short 1, deepest 111, 19080s; complete below 0.27127665166908899
