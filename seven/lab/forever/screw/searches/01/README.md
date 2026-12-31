@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Six long chords at every center of a bi-infinite path](long_straight_chain6.md)** · [Exact replay](long_straight_chain6.py)
+
 **[At least six long chords in every seven-star, sharply](long_straight_six.md)** · [Small witness](long_straight_six.py)
 
 **[All 45 remaining gaps require motion](long_straight_fixed.md)** · [How the new inequality opened 15214](long_straight_lens.md)
