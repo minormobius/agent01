@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Forced excess within four steps](long_straight_sector.md)** · [Sector replay](long_straight_sector.py) · [Radius-two and three controls](long_straight_sector.json) · [Exact strip checks](long_straight_sector_check.py)
+
+**[Why edge 3–4 rules out the larger controls even with all angles free](long_straight_opposite.md)** · [Unsigned distance check](long_straight_opposite.py)
+
 **[Ten changes close ring six with rings zero through three fixed](long_straight_sixth.md)** · [Replay](long_straight_sixth.py) · [1,625-center assignment](long_straight_sixth.json)
 
 **[Four changes close the complete fifth ring](long_straight_five.md)** · [Replay](long_straight_five.py) · [617-center assignment](long_straight_five.json)

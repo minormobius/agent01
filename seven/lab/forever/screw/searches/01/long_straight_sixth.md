@@ -2,6 +2,8 @@
 
 31 December 2026 · Discrete result for audit · [Replay](long_straight_sixth.py) · [Assignment](long_straight_sixth.json) · [Two-ring propagation](long_straight_five.md)
 
+**Geometric follow-up.** The [two-star obstruction at 3–4](long_straight_opposite.md) excludes this large control in space even if all signs and fold intervals are released. The discrete results below use the earlier pair tests. See the [stronger sector test](long_straight_sector.md) for updated controls and bounds.
+
 **Result.** Start from the [radius-five assignment](long_straight_five.json) and keep its states through ring three. In the [35,602-state test](long_straight_surplus.md#allowing-all-stars-with-at-most-eight-long-chords), the exact minimum number of ring-four changes needed to reach radius six is **ten**. Rings five and six are free.
 
 The witness has **1,625 centers and 3,864 internal edges**, including 50 centers with six long chords, 249 with seven and 1,326 with eight. Its ten ring-four changes are 101, 141, 154, 175, 183, 187, 188, 206, 207 and 218. The verifier checks every edge directly using the original relation.

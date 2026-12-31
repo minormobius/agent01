@@ -2,6 +2,8 @@
 
 31 December 2026 · Computer-assisted proof draft for audit · [Verifier](long_straight_surplus.py) · [Additional certificates](long_straight_surplus.json) · [Radius-three control](long_straight_surplus_control.json) · [Radius-four control](long_straight_four_control.json)
 
+**Geometric follow-up.** The [two-star obstruction at 3–4](long_straight_opposite.md) excludes this large control in space even if all signs and fold intervals are released. The discrete results below use the earlier pair tests. See the [stronger sector test](long_straight_sector.md) for updated controls and bounds.
+
 **Theorem.** In any injective facewise affine unit placement of the simply connected {3,7} tiling in three dimensions, every ball of graph radius **six** contains a vertex with at least nine long chords or a vertex with **more selected than unselected marked ends**.
 
 Use the [previous definitions](long_straight_balance.md). Long chords join nonconsecutive neighbors farther apart than one. Mark an edge when its opposite chord is long. Label a marked end c if selected by the [sector test](long_straight_thirteen.md#1-which-triangles-to-compare), b otherwise. Label an unmarked end a. The positive divergence in the [radius-three theorem](long_straight_balance3.md) could be due solely to bb edges. Here we allow bb throughout and force the strict inequality #c > #b locally if all chord counts are low. No symmetry assumption is needed.

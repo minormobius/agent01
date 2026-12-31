@@ -2,6 +2,8 @@
 
 31 December 2026 · Discrete result for audit · [Exact verifier](long_straight_five.py) · [Assignment](long_straight_five.json) · [Earlier partial ring](long_straight_surplus.md)
 
+**Geometric follow-up.** The [two-star obstruction at 3–4](long_straight_opposite.md) excludes this large control in space even if all signs and fold intervals are released. The discrete results below use the earlier pair tests. See the [stronger sector test](long_straight_sector.md) for updated controls and bounds.
+
 **Result.** In the [35,602-state test](long_straight_surplus.md#allowing-all-stars-with-at-most-eight-long-chords), starting from the [radius-four control](long_straight_four_control.json), at least four ring-three states must change to admit a radius-five disk, even if all of ring four is free. Four suffice, keeping everything through ring two fixed. The new assignment has **617 centers and 1,463 internal edges**, all checked. It has 42 stars with six long chords, 115 with seven and 460 with eight.
 
 The constraints concern local comparisons, sign choices, intervals and collision tests. We have no simultaneous angles or injective placement for these labels.
