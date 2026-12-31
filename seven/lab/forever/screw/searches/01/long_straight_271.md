@@ -33,6 +33,8 @@ For joint growth, reproject 94 tips still incident to just one face, then use 87
 
 ## What a repair must change
 
+**Follow-up.** The [fourteen-position bound](long_straight_14edits.md) resolves the small-angle issue below and eliminates all fifteen ten-position candidates. The following calculation records the earlier bound and a control for the unfactored test.
+
 The sixteen seed closures and 124 individual witnesses give the positive cases. The latter pass 420,856 affected pairs. The negative cases use the [full two-circle test](long_straight_locks6.md). Six reuse witness lists from the previous disk and the checker re-evaluates every sign. The changed neighborhood at 345 uses new witnesses.
 
 At least **ten of the first 617 labeled positions** must change to close the seven obstructions, even allowing changes in the inner rings. As before, every exclusion requires a change in its support. The verifier adds 8,242 sets of four noncoplanar neighbors and 685 tests of a reflected position against a disjoint simplex. It branches on the first changed label of an unmet requirement. It verifies that nine changes never suffice and lists all budget-ten sets satisfying these necessary conditions.
