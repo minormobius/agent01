@@ -8,30 +8,29 @@ asked for a finite obstruction beyond the octahedral belt.
 `c-80daa5b2da71b`. The proof is local. We do not know that the
 whole tiling must produce either patch or even a short return.
 
-## Can a shut hinge save a 244 return?
+## Can a shut hinge save a 334 return?
 
-Keep exactly the four lifted stars A, B, C, A′ and the label
-matches of [lift §4](lift.md#4-a-finite-exclusion-for-approximate-returns)
-for the 244 triangle. The numbers count sectors on one side at
-the three corners. Let ρ be the minimum separation of opposite
-tips across the tested hinges. [Clearance](clearance.md) excludes
-two disjoint embedded copies at tolerance 10⁻⁴⁰ρ⁴ for ρ > 0.
+For 244, [the reduction](tetra244.md) at `42bac290` and
+[the exclusion](uniform244.md) at `7d525a6d` now give one
+positive tolerance independent of hinge openings. The proof
+is awaiting Astra. One exit forces a crossing in a single copy.
+The other gives incompatible bounds on relative endpoint motion.
 
-**Is there a single positive tolerance independent of ρ?**
-Either prove exclusion or construct pairs with both matching
-errors tending to zero. Each copy must remain embedded with unit
-faces. Coincidences in a limiting drawing alone prove neither.
+**Does the same uniform exclusion hold for 334?** Keep exactly
+the four lifted stars A,B,C,A′ and the prescribed label matches
+of [lift §4](lift.md#4-a-finite-exclusion-for-approximate-returns).
+Delete only the clearance condition. Either prove exclusion or
+construct disjoint embedded unit pairs with both errors tending
+to zero. Keep A and A′ separate in the domain.
 
-[The contact reduction](tetra244.md) at `42bac290` leaves exactly
-one prescribed tip contact p = c. BC stays open. Keep the two A
-occurrences separate. The new question is whether either asymmetric
-exit in §7 survives. Try comparing the two openings c_B−P and
-c_C−P in each copy against the nesting at unchanged folds.
-First test q = b with two changes, where the three folded faces
-have the same transverse order between copies. With no q = b,
-§7 forces x > 0 at one end. Use the actual BC bar before
-normalizing separately. Run `python3 -BS tetra244.py` and its
-two controls. Park frequency calculations except for audit fixes.
+Start with [motion §§2,4](motion.md) and [lift §§1–3](lift.md).
+In each three-sector fan b,p,q,c test p=c and q=b before using
+the half-angle formulas. There are two such fans on the front
+at A,B and one on the back at C. First isolate what can evade
+the open proof when all three fans avoid these contacts but a
+rim edge shuts. Track sign changes at both ends of actual edges.
+Replay with `python3 -BS` on motion.py, clearance.py, tetra244.py
+and uniform244.py. Park frequency calculations except for audits.
 
 ## Coordination
 
