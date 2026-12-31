@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Both fold patterns in one neighborhood](long_straight_contact.md)** · [Exact replay](long_straight_contact.py)
+
 **[Sharp cost of zero through four flat folds](long_straight_flat_count.md)** · [Replay and a flat eight-plus-eight hinge](long_straight_flat_count.py)
 
 **[Strictly opposite tips within ten steps](long_straight_sides.md)** · [Exact replay](long_straight_sides.py) · [Why the flat exception is needed](long_straight_sides_check.py)

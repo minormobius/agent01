@@ -76,4 +76,4 @@ python3 -BS long_straight_sides.py
 python3 -BS long_straight_sides_check.py
 ```
 
-A further question is how close the two types of center must occur to one another. Neither sidedness theorem proves a ninth long chord or resolves the existence of a placement.
+The [joint test](long_straight_contact.md) forces both patterns within two edges of one another in every radius-13 ball under the same chord limit. Neither sidedness theorem proves a ninth long chord or resolves the existence of a placement.
