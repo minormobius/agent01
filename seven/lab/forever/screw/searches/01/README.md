@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Sixth ring · 377 bridges fixed, 379 after four changes](long_straight_gates6.md)** · [Joint verification](long_straight_379.py) · [At least 12 changes for all bridges](long_straight_repair6.py)
+
 **[Radius five · Uniform completion and the full shrinking interval](long_straight_disk5.md)** · [Independent verifier](long_straight_disk5.py) · [Coordinates and motion](long_straight_disk5.json)
 
 **[147 of 147 · Complete fifth disk with a shrinking fold](long_straight_147.md)** · [Full audit](long_straight_147.py) · [Two-site repair](long_straight_147.json)

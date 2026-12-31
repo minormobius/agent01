@@ -33,7 +33,7 @@ def valid(case, f, e):
     assert tuple(sorted((i, j))) in e and tuple(sorted((a, b, c))) in f
 
 
-def blocked(p, edge, cases, ranges=None):
+def blocked(p, edge, cases, ranges=None, *, tip=TIP):
     t, u, v = edge
     rows = [terms(*case) for case in cases]
     keys = sorted({key for row in rows for key, _ in row})
@@ -43,7 +43,7 @@ def blocked(p, edge, cases, ranges=None):
     coeff = {}
     for key in keys:
         i, j, k, l = key
-        if l == TIP:
+        if l == tip:
             A = volume(p[i], p[j], p[k], p[v]) if v not in key else rat(0)
             B = rat(2)*intersect([
                 dot(cross(sub(p[y], p[x]), sub(p[z], p[x])), r)
@@ -107,9 +107,10 @@ def pin(p, f, e, i, proof):
     return set(proof) | set(links)
 
 
-def open_edge(p, f, t, u, guide):
+def open_edge(p, f, t, u, guide, *, tip=TIP):
+    assert len(p) == tip
     w = p + [choose([p[t], p[u]], guide, 10**6)]
-    new = {t, u, TIP}
+    new = {t, u, tip}
     count = 0
     for old in f:
         common = sorted(new.intersection(old))
