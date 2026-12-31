@@ -114,13 +114,13 @@ def cancel(X, sp):
     return max([w]+[abs(far(P, V, 0, k)+far(P, V, k, 0)).max() for k in range(8, 29)])
 
 if __name__ == '__main__':
-    d = np.load(os.path.join(H, 'tworing.npz')); X = d['hard']; sp = .05          # sp: the power used inside one of the twelve numbers of a star
+    d = np.load(os.path.join(H, 'tworing.npz')); X = d['hard']; sp = .05          # sp: the power used inside one of the twelve numbers of a star (0.0125 for the rule at 0.025)
     cr = np.array([crossings(x[:87].reshape(29, 3)) > 0 for x in X]); w = max(faults(x) for x in X); assert w < 1e-6
     print('%d hard patches, %d of them cross themselves; worst fault %.0e; payments cancel across edges and across two steps to %.0e' % (len(X), cr.sum(), w, max(cancel(x, sp) for x in X)))
     R = {float(k[5:]): d[k] for k in d.files if k.startswith('rule_')}; assert max(abs(c).max() for c in R.values()) <= 20+1e-9
     print('lowest score of the rules fitted at ' + ' and '.join('%g' % r for r in R))
-    for e in (.03, .04, .05, .06, .075, .1, .15, .2, .25):
-        Y = np.array([score(x, e, sp) for x in X]); lo = {r: (Y@c).min() for r, c in R.items()}
+    for e in (.02, .025, .03, .04, .05, .06, .075, .1, .15, .2, .25):
+        Y = {q: np.array([score(x, e, q) for x in X]) for q in (sp, .0125)}; lo = {r: (Y[.0125 if r == .025 else sp]@c).min() for r, c in R.items()}
         assert all(v > 0 for r, v in lo.items() if e >= r); print('   at exponent %-6g' % e + ''.join('%9.2f' % v for v in lo.values()))
     for nm in sorted(k for k in d.files if k.startswith('bal_one')):
         w, X = d[nm][:, 0], d[nm][:, 1:]; s = float(nm[8:]); Y = np.array([score(x, s, s)[:112] for x in X])
