@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 242 signed classes, including nine that force ties and flat folds](long_straight_signed.md)** · [Signed replay](long_straight_signed.py) · [Forced ties](long_straight_flat.py)
+
 **[All 86 long-chord patterns of a unit seven-star](long_straight_catalogue.md)** · [Exact verifier](long_straight_catalogue.py) · [Integer certificates](long_straight_catalogue.json)
 
 **[Complete classifications for seven long chords and for a common cap](long_straight_cap.md)** · [Exact replay](long_straight_cap.py)
