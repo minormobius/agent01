@@ -5,7 +5,7 @@ from long_straight_19 import collision
 from check import I, Q, add, cross, dot, rat, scale, sub
 
 
-def section(p, h, r, side, sign):
+def section(p, h, r, side, sign, first_sign=-1):
     # The origin for all ray arithmetic is center 344.
     u, a, b, v = [sub(p[i], p[344]) for i in (568, 176, 177, 407)]
     one, half = rat(1), rat(1, 2)
@@ -13,7 +13,8 @@ def section(p, h, r, side, sign):
     x = h*r
     y = c + rat(side)*h*(one-r)
     # E = (A-a)/x and F = (B-B(c))/h with removable factors cancelled.
-    numer = sub(scale(sub(a, scale(u, half)), -x), cross(u, a))
+    assert first_sign in (-1, 1)
+    numer = add(scale(sub(a, scale(u, half)), -x), scale(cross(u, a), rat(first_sign)))
     E = scale(numer, rat(2)*(one+x*x).inv())
     numer = add(scale(sub(b, scale(v, half)), -(y+c)), scale(cross(v, b), one-y*c))
     F = scale(numer, rat(2*side)*(one-r)*((one+y*y)*(one+c*c)).inv())
@@ -74,14 +75,14 @@ def cover(p, left, right, rows, *, test, depth_limit):
     return ordinary + sum(counts), empty
 
 
-def rescaled(p, rows, xmax, ymin, ymax, limit):
+def rescaled(p, rows, xmax, ymin, ymax, limit, *, first_sign=-1):
     c = rat(1, 2).root()
     unit = Q//1000
     H = limit*unit
     assert xmax*unit + max(c.hi-ymin*unit, ymax*unit-c.lo) <= H
 
     def visit(side, h, r, depth):
-        if all(blocked(section(p, h, r, side, s), rows) for s in (1, -1)):
+        if all(blocked(section(p, h, r, side, s, first_sign), rows) for s in (1, -1)):
             return 1
         assert depth < 20
         if (h.hi-h.lo)*Q > H*(r.hi-r.lo):

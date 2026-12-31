@@ -1,0 +1,114 @@
+"""The last four supports fail even with a continuous turn at old 569."""
+
+from itertools import combinations, product
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+from long_straight_pairfour import (narrow, repair_pair, cost, verify, together, start,
+                                    complete, repair, read, tests, scope, trial)
+from long_straight_cost6 import requirements, exclude_small
+from long_straight_gates import blocked
+from long_straight_paths import complement, ray
+from long_straight_swing import adjacent
+from check import Q, add
+
+
+def native(p, cases, crossings, prior, jobs):
+    # Enclose the Python intervals on a coarser binary grid.
+    lines = []
+    for v in p:
+        row = []
+        for x in v:
+            lo, hi = (x.lo << 40)//Q, -((-x.hi << 40)//Q)
+            assert lo*Q <= x.lo << 40 <= x.hi << 40 <= hi*Q
+            row.extend((lo, hi))
+        lines.append(row)
+    for group in (cases, crossings):
+        lines.append([len(group)])
+        lines.extend(group)
+    lines.extend([prior, [len(jobs)]])
+    for h, l, r in jobs:
+        lines.extend((h, l, r))
+    data = "".join(" ".join(map(str, line)) + "\n" for line in lines)
+    source = Path(__file__).with_suffix(".cpp")
+    with TemporaryDirectory() as tmp:
+        binary = Path(tmp)/"turn"
+        subprocess.run(["g++", "-O3", "-std=c++20", source, "-o", binary], check=True)
+        result = subprocess.run([binary], input=data, check=True, text=True, stdout=subprocess.PIPE)
+    counts = tuple(map(int, result.stdout.split()))
+    print("jobs, visits, empty, bridge contacts, both roots excluded", counts)
+    assert counts == (18, 120778, 2, 674, 59722)
+
+
+def turn(p, f):
+    assert (len(p), len(f)) == (617, 847)
+    (edge, first, keep), old, more = read("turn569")
+    assert edge == [176, 345, 569] and tuple(edge) in f
+    assert keep == [[1, -1, 0, 79], [1, 1, 0, 4]]
+    # Use reference 569 as angle origin only. Relabel its trial position
+    # to 617 to keep it distinct from all fixed labels in the filter.
+    pool = [s for s in f if 569 not in s and 568 not in s] + [(176, 345, 617)]
+    tests(pool, first)
+    print("old 569 angle filter", blocked(p, edge, first, complement(keep), tip=617))
+    unit = Q//1000
+    assert 1000*unit == Q
+    far = (1, -1, 26*unit, 79*unit)
+    used = adjacent(p, f, edge, far, [568, 344, old])
+    used.update(set(edge[:2]).union(*first) - {617})
+
+    # Neither old 568 nor any face containing it enters the rest.
+    a, (left, right, cases) = read("pair6")[:2]
+    assert a[1][0] == [291, 385, 106] and not scope(a) & {568, 569}
+    assert left[0] == [345, 566, 175] and right[0] == [345, 569, 176]
+    prior = [-1, -1, 322, 372]  # projected at 291 in verify()
+    used.update(scope(a))
+    assert all(569 not in row for row in left[1])
+    # Left filter is unchanged from the proof at 345. Repeat the right
+    # filter over the entire turn using these outward interval bands.
+    keep_right = [[-1, -1, 0, 60], [-1, 1, 0, 150], [1, 1, 0, 110]]
+    rows = right[1] + [r for r in more if r not in right[1]]
+    tests(f+[(345, 569, 617)], rows)
+    bands = [-26, -23, -19, -15, -11, -4, 0, 4]
+    for lo, hi in zip(bands, bands[1:]):
+        w = p.copy()
+        w[569] = add(p[176], ray(p, edge, (1, 1, lo*unit, hi*unit)))
+        print("345 right filter", lo, hi, blocked(w, right[0], rows, complement(keep_right), tip=617))
+
+    trial(f, 345, 566, 569, 617, cases)
+    x, y = (291, 385, 620), (345, 569, 618)
+    crossings = [(*e, *t) for s, t in ((x, y), (y, x)) for e in combinations(s, 2)]
+    tests(f+[x, y], crossings)
+    ids = scope((left, [right[0], rows, keep_right], cases))
+    assert 568 not in ids
+    used.update(ids - {569})
+    assert not used & {568, 569} and used <= set(range(617))
+    jobs = list(product([[1, -1, 0, 26], [1, 1, 0, 4]], left[2], keep_right))
+    native(p, cases, crossings, prior, jobs)
+    return used
+
+
+def certify(q, g, *, details=False):
+    p, f = q[:617], g[:847]
+    scopes = verify(q, g)
+    repair_pair(q, g, scopes)
+    implications, extra, last = narrow(q, g, cost(q, g, scopes))
+    used = turn(p, f)
+    assert all(used.isdisjoint(s) for s in last)
+    rules = requirements(p, f, {"reflections": read("paircost")+read("fivepins")})
+    for i, group in implications:
+        rules[i].append(group)
+    required = scopes + extra + [used]
+    print("exclude four changes", exclude_small(required, rules, 4))
+    found = []
+    n = exclude_small(required, rules, 5, supports=found)
+    print("five changes, nodes and distinct candidates", n, len(set(found)))
+    assert len(found) == len(set(found)) == 8
+    print("candidates", sorted(found))
+    return (found, required, rules) if details else found
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O")
+    certify(*together(*complete(*repair(*start()))))
