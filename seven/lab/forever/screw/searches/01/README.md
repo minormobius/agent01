@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[147 of 147 · Complete fifth disk with a shrinking fold](long_straight_147.md)** · [Full audit](long_straight_147.py) · [Two-site repair](long_straight_147.json)
+
 **[Why 28 fails for all four angles](long_straight_chord.md)** · [Chord bound](long_straight_chord.py) · [Exact witnesses](long_straight_chord.json)
 
 **[146 of 147 · Only center 28 remains](long_straight_146.md)** · [Full audit](long_straight_146.py) · [Closing 27](long_straight_146.json)
