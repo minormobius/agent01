@@ -18,7 +18,7 @@ Every line is a necessary change. Where a row lists alternatives, retaining the 
 | 241 | 345 |
 | 247 | 246 |
 | 291 | 345 |
-| 291 | 292 or 305 |
+| 291 | 305 |
 | 311 | 344 |
 | 334 | 326, 331, 333 or 337 |
 | 338 | 315, 332, 339, 340 or 341 |
@@ -26,7 +26,7 @@ Every line is a necessary change. Where a row lists alternatives, retaining the 
 | 366 | 367 |
 | 375 | 376 |
 
-After removing the repeated requirement at 345, all twelve groups are disjoint. Even a repair attaining the lower bound must pick one fan from each group. There are only **40** such sets. This count concerns the listed requirements alone. It gives no sufficiency claim. In particular, releasing 345 alone cannot admit 291. The second proof survives the removal of 345.
+After removing the repeated requirement at 345, all twelve groups are disjoint. Even a repair attaining the lower bound must pick one fan from each group. There are only **20** such sets. This count concerns the listed requirements alone. It gives no sufficiency claim. In particular, releasing 345 alone cannot admit 291. The second proof survives even if 345 and 292 are both removed. It uses only the fifth disk and the selected 305 fan.
 
 ## Verification
 
@@ -54,4 +54,4 @@ The verifier reruns both filters on 22 closed subintervals of this chart. The re
 
 After the [prerequisites](long_straight_disk5.md), run `python3 -BS long_straight_stuck6.py`. This rebuilds the 136-fan placement with all 385 bridges before dropping faces for the exclusions.
 
-The next small coupled test is to refit 345 with either 292 or 305, restore both released fans and close 241 and 291. The separate impossibility test is to project every feasible 344 completion onto its 344–407 angle and intersect that projection with the angles allowing 311. The interval above is only a part of that test. Even a complete exclusion on this fifth disk would leave open the infinite problem with the inner disk free.
+The next small coupled test is to refit 345 with either 305, restore both released fans and close 241 and 291. The separate impossibility test is to project every feasible 344 completion onto its 344–407 angle and intersect that projection with the angles allowing 311. The interval above is only a part of that test. Even a complete exclusion on this fifth disk would leave open the infinite problem with the inner disk free.
