@@ -11,7 +11,7 @@ Nothing here proves anything about the endless sheet. Finite sheets only. Not se
 
 ```bash
 F="-O3 -march=native -ffast-math -fopenmp -std=c++17"
-for p in roll measure selftest freedom nextlayer outward; do g++ $F -o $p $p.cpp; done
+for p in roll measure selftest freedom nextlayer outward press; do g++ $F -o $p $p.cpp; done
 ./roll --to 7 --seed 3 --threads 4 --dt .02 --mu 3e-6 --margin .7 --skin .15 --hub .1 --level 1e-4 --settle 60 --out o3   # ~11 s on 4 cores
 ./selftest o3/sheet_7.bin          # 8 checks: contact search, held corners, no tunnelling, unit edges
 python3 -I check.py o3/sheet_7.bin # an independent check, sharing no code with the solver; takes patches too
@@ -31,6 +31,9 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `roll.cpp` | growth: a new layer is planted full size by dynamic programming along the rim, strained stars are cut and planted again, the springs are stiffened as the strain falls |
 | `local.hpp` | local Monte Carlo: take out one star or branch, plant it elsewhere, relax only its surroundings, keep it if the energy is lower. Many at once, one a thread |
 | `nextlayer.cpp` | with the sheet held still: at how many rim corners is there no way to complete the star without a crossing |
+| `stack.py`, `press.cpp` | no growing: all layers at once as a stack over a repeating surface, then the edges pressed back to 1 |
+| `data/stack_6.bin`, `data/stack_7.bin` | exact sheets of 6 and 7 layers made that way |
+| `seam.py`, `dock.py` | how short a cut through the middle is, and what happens when halves of two different sheets are put together |
 | `measure.cpp`, `ensemble.sh`, `ensemble.py` | many sheets and their measurements |
 | `freedom.cpp` | the room left: how much of its range can a rim star swing through |
 | `check.py` | the independent check |
@@ -366,7 +369,8 @@ if the misfit is less. From the first sheet of the table:
 back up to 15, and with the edges at 1 it crosses itself 384 times. So the last column is what counts, and `turns.py` now goes by it. What is left sits mostly in the springs of
 rings 3 and 4, in one knot around corners 39, 67 and 113.
 
-**Six layers were not reached, and this route was stopped here.** The last run gains 0.25 in half an hour, all of it from repairs in rings 5 and 6 and from bending on; 110 cuts in rings 2 to 4 closed again and none
+**Six layers were not reached, and this route was stopped here.** (The lab already had six: `sheets/side_6.json` and `side_6b.json` on the brave-allen branch, made by `side.py`, which grows a sheet and its
+velocities together. Both pass `check.py`, and `certify.py` gives least outward cosines of 0.055 and 0.019. `side_6c.json` passes `check.py`; its certificate stops at a length rate of 5e-17, short of the bound used here. I had missed them.) The last run gains 0.25 in half an hour, all of it from repairs in rings 5 and 6 and from bending on; 110 cuts in rings 2 to 4 closed again and none
 was better. The final sheet does not survive either: with the springs stiffened slowly its misfit goes to 9.8 (7.7 with a wider barrier), and with its edges at 1 it crosses itself 460 (326) times. No motion was
 found for its first 4, 5 or 6 layers. This is one sheet from one start; at five layers 2 starts of 18 worked, so other starts may do better, at about an hour and a half of four cores each. It does
 not say that rolled sheets of six layers that can move do not exist.
@@ -388,7 +392,47 @@ position in 20,000. A faster solver does not change that; the time per sheet is 
 that are **not typical**: parts stacked in parallel over long distances, which random growth never finds. This is an
 extrapolation from finite sheets of one procedure, not a bound: it does not say that such disks do not exist.
 
+## Without growing: stack, then press
+
+Growing adds layers from the middle outwards and jams at layer 8. This does not grow. The endless tiling lies on a repeating surface in many copies; `../lab/unzip.py` puts the copies in an order that agrees everywhere.
+`stack.py` lifts each corner off the surface a little by its place in that order. That is the whole sheet at once: every triangle there, nothing crossing, edges up to 16% off (5% rms). It is the finite form
+of Codex's nearly unit endless sheet (`THREE.md` on the seven-three-codex branch, section 2). `press.cpp` then lets the contacts push hard, which opens the stack, eases them off, and the edges go back to 1.
+
+This was the lab's first idea (`../lab/README.md`, "unzip a surface"). It got to 4 layers and jammed at 5 with linear programmes. With the barrier solver, over the lab's `plain` surface:
+
+| layers | copies on one place, at most | result | closest parts | one core |
+|---|---|---|---|---|
+| 5 | 5 | exact | 0.29 | 1 s |
+| 6 | 8 | exact, `data/stack_6.bin` | 0.050 | 13 s |
+| 7 | 13 | exact, `data/stack_7.bin` | 0.0011 | 271 s |
+| 8 | 30 | first try failed, see below | | |
+
+All three pass `check.py`. Made with `press.cpp` as of `3b9885ea`: 5 and 6 with its defaults, 7 with `--mu0 1e-1 --fall .9945 --mu 1e-7 --seconds 270`; order seed 1, `--delta .1`. At 7 layers, one of four slow
+schedules closed; easing off fast (5 tries, two other surfaces among them) left 0.2 to 14% rms. So the opening matters most. What comes out is close to a rolled sheet: alignment 0.33 (rolled 0.36), free share 0.118 (0.098), but more compact (radius of
+gyration 4.53 against 5.18) and with more dead rim corners (1,210 of 2,639 with 2,000 tries each). The stack is a way in, not a different kind of sheet.
+
+**Eight layers, first try: not a sheet.** Two schedules, 44 minutes on two cores each, stopped at 1.6 and 1.7% rms, and with the edges at 1 there are over 50,000 crossings. The worst edges are in rings 1 to 4: the first push stretched edges to as much as 4 times
+their length, and it looks as if other parts closed in round the hub before it could recover. `press.cpp` now has stiffer springs near the middle and opens more slowly.
+
+**A small edge error proves nothing.** By Codex's argument nearly unit sheets of every depth exist, so an 8-layer sheet with edges 0.2% off, rolled or pressed, is no sign that an exact one is near.
+
+## Could it be built from several seeds?
+
+In this tiling the seams are short. A line through the middle cuts the disk in two along 2n edges (`seam.py`): 16 at 8 layers, for halves of 6,615 and 8,820 triangles. A flat round sheet of the same size would need about 100.
+There is no misfit in the tiling either, as every piece can know its address in it. `dock.py` puts halves of two independently rolled sheets together, turned to fit as well as they can:
+
+| layers | pairs | seam off by (rms, median) | places where one half runs through the other, median | pairs that do not touch |
+|---|---|---|---|---|
+| 3 | 60 | 0.28 | 4 | 45% |
+| 4 | 60 | 0.40 | 54 | 10% |
+| 5 | 60 | 0.49 | 249 | 2% |
+| 6 | 16 | 0.64 | 1,412 | 0% (least 194) |
+
+So it is not the boundaries that stop it. Each half has grown into the room the other one needs. The stack is the way round that: every piece starts at once, and the surface below tells each where to lie.
+
 ## Next
 
-Nothing is open that somebody asked for. Movable sheets are answered for 3, 4 and 5 layers, the folded sheet cannot take a sixth layer with its folds held, and rolled sheets jam at layer 8.
+Eight layers from the stack, with the new `press.cpp`. Then other surfaces and other orders of the copies: at most 13 lie on one place at 7 layers over `plain`, 23 over `mixed`, 41 over `icosa`.
+
+Of the older questions nothing is open that somebody asked for. Movable sheets are answered for 3, 4 and 5 layers, the folded sheet cannot take a sixth layer with its folds held, and rolled sheets jam at layer 8.
 If somebody needs it: six movable layers from many starts with `turns.py`, on GitHub runners.
