@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Eleven blocked singles · At least twelve existing fans must change](long_straight_stuck6.md)** · [Full check](long_straight_stuck6.py)
+
 **[136 of 147 single gaps together · Sharp fixed-tip bounds](long_straight_compat6.md)** · [Joint check](long_straight_compat6.py) · [Root check](long_straight_roots6.py)
 
 **[All 147 individually open on the same disk · 514 complete stars](long_straight_all147.md)** · [Full replay](long_straight_282.py) · [Last exclusion at 312](long_straight_312cost.py)
