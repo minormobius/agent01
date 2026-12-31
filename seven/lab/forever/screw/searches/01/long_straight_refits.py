@@ -33,7 +33,7 @@ def run():
         assert g == endpoint(k) and state[3] == boundary
         states.append(state)
     spacing(states)
-    assert len(state[2]) == 185 and len(state[3]) == 234
+    assert len(state[2]) == 188 and len(state[3]) == 234
     print(len(state[2]), "full stars with every edge retained")
     print("remaining", sorted(set(req[11]) - state[2]))
 

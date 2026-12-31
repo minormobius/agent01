@@ -8,7 +8,11 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
-**[185 simultaneous stars and the two late triples together](long_straight_refits.md)** · [Exact replay](long_straight_refits.py)
+**[At least six long chords in every seven-star, sharply](long_straight_six.md)** · [Small witness](long_straight_six.py)
+
+**[All 45 remaining gaps require motion](long_straight_fixed.md)** · [How the new inequality opened 15214](long_straight_lens.md)
+
+**[188 simultaneous stars and the two late triples together](long_straight_refits.md)** · [Exact replay](long_straight_refits.py)
 
 **[All 231 triples with all 89 earlier stars](long_straight_all3.md)** · [Exact replay](long_straight_all3.py)
 
