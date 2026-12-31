@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Any finite number of comparison orbits forces a ninth long chord](long_straight_balance.md)** · [Radius-five proof and outward flow](long_straight_balance.md#consequences-for-the-whole-tiling) · [Replay](long_straight_balance.py) · [Certificates](long_straight_balance.json)
+
 **[Ten vertex orbits force nine long chords](long_straight_quotients.md)** · [Local bounds and radius-four controls](long_straight_thresholds.py) · [Quotient replay](long_straight_quotients.py)
 
 **[Six short distances exclude the radius-three control at 43–13](long_straight_caps.md)** · [Exact replay](long_straight_caps.py)
