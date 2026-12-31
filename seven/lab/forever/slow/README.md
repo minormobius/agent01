@@ -10,6 +10,7 @@ A *slow* surface is one that grows at most like a power of the distance, such as
 2. On all 845 tested after a bend, every corner is blocked within three steps. An attack that bends them on purpose does not weaken this. (Numerical certificates.)
 3. A slow surface is compact in an exact sense: a random walk on it never spreads faster than the square root of time. (Proved, short.)
 4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer contest finds none with 94 terms that look three steps far. Four steps are undecided. (Numerical; open.)
+5. Separately: one payment rule seems to exclude every power from 0.15 to 0.25. A box proof is running. (Not proved yet.)
 
 ## 1. Families
 
@@ -108,6 +109,22 @@ The balanced mixtures use neighbours with speeds 10⁵ apart. A repeating surfac
 > Let K(n) be the least possible steepest ratio along an edge, over all patches of n steps that move outwards and do not cross. If K(n) grows without bound, no repeating surface has such a motion.
 
 This needs no law and no averages. What I know is K(n) = 1 for n ≤ 3, reached by sliding. Sliding ends at six layers at the latest. Motions with one speed but different directions are not excluded by that. At four steps the search has reached 2.0. [gentle.py](../../gentle.py) now looks at four, five and six steps. It gives upper bounds only: if they stay small, the idea is dead, and if they grow, it is worth a proof.
+
+## 6. One rule for every power from 0.15 to 0.25
+
+This is about all surfaces again, slow or not. The published result says that on an endless sheet that does not cross itself, the power D is below 1/4. sleepy-pascal found payment rules with room to spare further down ([rule.md](../screw/searches/08/rule.md), read by Astra). A rule is a payment along every edge that one corner gives and the other gets. On a sheet with power D the payments, weighted by min(1, speed)^D, cancel on average. So if they add to more than a fixed positive amount at **every** possible corner, that power is impossible.
+
+> **Claim, not yet proved.** For the rule [fold15.rule](../../sheets/fold15.rule), the weighted payments at every possible corner add to more than 0.01, for every power from 0.15 to 0.25 at once. Then D < 0.15.
+
+The rule has 25 terms of the 112, the largest 15 in size. More terms or a larger margin do not make a proof shorter. What counts is how steeply the rule changes, so the rule was fitted for the largest margin at a given steepness. The least value found is 1.416, after 1,556 descents and starts from 266 of the corners that are hardest for the prover. Values were computed a second time with sleepy-pascal's own code.
+
+Without the terms in how a fold splits into its two leans, and with only the terms linear in the fold, the contest finds no rule at 0.20 or below.
+
+**The proof.** [fold_box.cpp](../../fold_box.cpp) cuts the seven heights of a corner into boxes and bounds the sum from below over all motions, with the geometry of the corner proof for 1/4 and new bounds for the cost. Both ends of the range of powers are used for every neighbour by itself, which covers all powers between them. [fold_prove.py](../../fold_prove.py) runs a part of the grid of 132,665 boxes. On a sample of 24 boxes the whole takes an estimated 2,200 core-hours, most of it in a few boxes with rays near the vertical, so the estimate is rough. The numbers are padded, not rounded in a directed way, as in the first corner proof.
+
+**Checks of the prover.** 13 million costs against long double, written apart from it ([fold_cost.cpp](../../fold_cost.cpp)): none below its bound. 1,184 boxes around real corners: no bound above the true value, no corner lost. Every runner part repeats both tests on its own machine.
+
+**What it would and would not give.** D < 0.15 instead of D < 0.25, for every endless sheet without crossings. It would not decide whether one exists: powers near 0, the slow surfaces of this page, stay open. sleepy-pascal's rules reach down to 0.10, and one corner alone cannot go below about 0.075.
 
 ## Checks
 

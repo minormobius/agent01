@@ -502,6 +502,7 @@ Floating point: not yet an exact certificate like those in Codex's frames.
 - **`corner_geom.cpp`** (stress test of the prover's angle bounds against 113-bit arithmetic; `corner_prove.py` runs it first on every machine).
 - **`corner_cost.cpp`** (stress test of the prover's cost bounds, table and direct, against the rule in long double; also run first on every machine).
 - **`corner_pool.py`** (runs the corner proof as one shared list of boxes, dealt out anew each round; takes over from `corner_prove.py`).
+- **`fold_box.cpp`**, **`fold_cost.cpp`** and **`fold_prove.py`** (the same for a payment rule at every power from 0.15 to 0.25, forever/slow/README.md, section 6; the rule is `sheets/fold15.rule`): `python3 fold_prove.py .15 .25 .01 0 48 318 fold15 fold15` proves one part in 48.
 - **`corner_box.cpp`** and **`corner_prove.py`** (the box prover for the corner inequality, OUTWARD.md, "A box proof for the corner"; the rule is `sheets/corner_box.rule`): `python3 corner_prove.py 0.25 0.005 0 4000 1 sheets/corner_box.rule corner` proves one part in 4000.
 - **`face_grow.py`** (one triangle with the growth term: not enough), **`walk.py`** (a corner as a walk of seven steps, `python3 walk.py sheets/corner_rules.npz check`) and **`toll.py`** (no toll closes the walk).
 - **`box_size.py`** estimates how many boxes a proof of the `line` rule would take (`python3 box_size.py sheets/corner_rules.npz 1 60`).

@@ -1,54 +1,114 @@
 {
- "run": "gentle-1",
- "why": "Two questions. How gentle can an outward motion be: the least possible steepest speed ratio along an edge, at four, five and six steps (seven/lab/gentle.py). And the four-step contest for a law at power 0, continued from zero-4, where the margin was still falling. See seven/lab/forever/slow/README.md, sections 4 and 5.",
+ "run": "fold15-1",
+ "why": "Box proof that one payment rule stays positive at every possible corner for every power from 0.15 to 0.25, which would give D < 0.15. 48 parts of the grid; about 2,200 core-hours expected, so several rounds, each going on from the saved state. See seven/lab/forever/slow/README.md, section 6.",
  "minutes": 340,
  "groups": [
   {
-   "name": "gentle-4-1",
+   "name": "fold-00",
    "cmds": [
-    "python seven/lab/gentle.py run 4 1 318"
+    "python seven/lab/fold_prove.py .15 .25 .01 0 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 1 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 2 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 3 48 318 fold15 fold15"
    ]
   },
   {
-   "name": "gentle-4-2",
+   "name": "fold-01",
    "cmds": [
-    "python seven/lab/gentle.py run 4 2 318"
+    "python seven/lab/fold_prove.py .15 .25 .01 4 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 5 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 6 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 7 48 318 fold15 fold15"
    ]
   },
   {
-   "name": "gentle-5-1",
+   "name": "fold-02",
    "cmds": [
-    "python seven/lab/gentle.py run 5 1 318"
+    "python seven/lab/fold_prove.py .15 .25 .01 8 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 9 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 10 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 11 48 318 fold15 fold15"
    ]
   },
   {
-   "name": "gentle-5-2",
+   "name": "fold-03",
    "cmds": [
-    "python seven/lab/gentle.py run 5 2 318"
+    "python seven/lab/fold_prove.py .15 .25 .01 12 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 13 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 14 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 15 48 318 fold15 fold15"
    ]
   },
   {
-   "name": "gentle-5-3",
+   "name": "fold-04",
    "cmds": [
-    "python seven/lab/gentle.py run 5 3 318"
+    "python seven/lab/fold_prove.py .15 .25 .01 16 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 17 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 18 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 19 48 318 fold15 fold15"
    ]
   },
   {
-   "name": "gentle-6-1",
+   "name": "fold-05",
    "cmds": [
-    "python seven/lab/gentle.py run 6 1 318 3"
+    "python seven/lab/fold_prove.py .15 .25 .01 20 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 21 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 22 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 23 48 318 fold15 fold15"
    ]
   },
   {
-   "name": "fair-4-1",
+   "name": "fold-06",
    "cmds": [
-    "python seven/lab/zero_duel.py fair 4 1 318"
+    "python seven/lab/fold_prove.py .15 .25 .01 24 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 25 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 26 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 27 48 318 fold15 fold15"
    ]
   },
   {
-   "name": "fair-4-2",
+   "name": "fold-07",
    "cmds": [
-    "python seven/lab/zero_duel.py fair 4 2 318"
+    "python seven/lab/fold_prove.py .15 .25 .01 28 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 29 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 30 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 31 48 318 fold15 fold15"
+   ]
+  },
+  {
+   "name": "fold-08",
+   "cmds": [
+    "python seven/lab/fold_prove.py .15 .25 .01 32 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 33 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 34 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 35 48 318 fold15 fold15"
+   ]
+  },
+  {
+   "name": "fold-09",
+   "cmds": [
+    "python seven/lab/fold_prove.py .15 .25 .01 36 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 37 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 38 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 39 48 318 fold15 fold15"
+   ]
+  },
+  {
+   "name": "fold-10",
+   "cmds": [
+    "python seven/lab/fold_prove.py .15 .25 .01 40 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 41 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 42 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 43 48 318 fold15 fold15"
+   ]
+  },
+  {
+   "name": "fold-11",
+   "cmds": [
+    "python seven/lab/fold_prove.py .15 .25 .01 44 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 45 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 46 48 318 fold15 fold15",
+    "python seven/lab/fold_prove.py .15 .25 .01 47 48 318 fold15 fold15"
    ]
   }
  ]
