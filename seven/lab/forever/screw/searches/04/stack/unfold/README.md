@@ -471,7 +471,7 @@ Growing from it, with a pull after every 12 triangles or so ([breathe.sh](breath
 | 85 to 87 | 0.307 | 0.291 | 0.333 | 0.309 |
 | 90 to 97 | 0.308 | 0.307 | 0.322 | 0.299 at 92, **0.292 at 97** |
 
-**From 64 to 97 triangles the distance does not rise in three of the four runs, and in the fourth it rose and came back part of the way.** The route before this one, without the core, climbed from 0.31 at 77 triangles to 0.43 at 103. `hard_core_97` is certified, one disk, 16 layers at its highest.
+**From 64 to 97 triangles the distance hardly moves: runs 1 and 2 end less than 0.02 higher than they were at 64, run 4 ends level, and run 3 rose to 0.37 and came back to 0.32.** The route before this one, without the core, climbed from 0.31 at 77 triangles to 0.43 at 103. `hard_core_97` is certified, one disk, 16 layers at its highest.
 
 **Two warnings.** The gap shrank as the runs went on (about 0.001 at 64, 0.0003 to 0.0006 at 90 to 97), and a smaller gap lets a sheet come closer, so some of the levelness is that. And these sheets have only 7 to 10 finished corners, fewer than the 12 to 16 of the older ones at the same size: they are longer and thinner. Level at a fixed gap, with more finished corners, is still to be shown.
 
