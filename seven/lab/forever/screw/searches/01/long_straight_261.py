@@ -8,14 +8,13 @@ from long_straight_unlock6 import complete, repair, start, unlock, identify6, ch
 from long_straight_193 import place, choose
 
 
-def grow(p, f):
-    assert (len(p), len(f)) == (1014, 1256)
-    data = json.loads(Path(__file__).with_suffix(".json").read_text())
+def extend(p, f, data, sizes):
+    rotated, single, double = sizes
     turns = dict(data["turns"])
     rows = data["fans"]
-    assert len(turns) == len(data["turns"]) == 76
+    assert len(turns) == len(data["turns"]) == rotated
     assert set(turns) <= set(range(617, 1002))
-    assert len(rows) == 249 and sum(not r for t, s, r in rows) == 87
+    assert len(rows) == single+double and sum(not r for t, s, r in rows) == single
     assert all(len(r) == 3 and all(isinstance(x, int) for x in r)
                for r in list(turns.values()) + [r for t, s, r in rows if r])
     used = Counter(i for t in f for i in t)
@@ -26,13 +25,19 @@ def grow(p, f):
         if i in turns:
             q[i] = choose([q[a], q[b]], turns[i], 10**9)
     q, g = place(q, f, rows)
-    assert (len(q), len(g)) == (1425, 1916)
+    assert len(q) == len(p)+single+2*double and len(g) == len(f)+2*single+3*double
     counts = identify6(q, g)
     done = {i for i, n in counts.items() if n == 7}
     assert done == {i for i, n in used.items() if n == 7} | {t for t, s, r in rows}
-    assert len(done) == 493
+    assert len(done) == sum(v == 7 for v in used.values())+len(rows)
     check_pairs(q, g, set(turns) | set(range(len(p), len(q))))
     return q, g
+
+
+def grow(p, f):
+    assert (len(p), len(f)) == (1014, 1256)
+    data = json.loads(Path(__file__).with_suffix(".json").read_text())
+    return extend(p, f, data, (76, 87, 162))
 
 
 if __name__ == "__main__":

@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[271 sixth-ring stars · Only seven one-vertex obstructions](long_straight_271.md)** · [Full check](long_straight_271.py) · [140 individually possible](long_straight_140.py)
+
 **[All 147 free-angle tests on two disks · 24 exclusions fall to 12](long_straight_free6.md)** · [Comparison](long_straight_compare6.py) · [The corner at 344](long_straight_corner344.py)
 
 **[261 sixth-ring stars · 493 complete stars in total](long_straight_261.md)** · [Full replay](long_straight_261.py) · [Choices](long_straight_261.json)

@@ -36,7 +36,7 @@ def bits(sites):
     return sum(1 << i for i in sites)
 
 
-def exclude_small(scopes, rules, budget, forced=()):
+def exclude_small(scopes, rules, budget, forced=(), *, supports=None):
     # All clauses are positive requirements, some conditional on a mark.
     # A bit denotes a label of the fifth disk.
     required = sorted(map(bits, scopes), key=int.bit_count)
@@ -66,6 +66,12 @@ def exclude_small(scopes, rules, budget, forced=()):
                     available -= 1
                     if available < 0:
                         return
+        if best is None and supports is not None:
+            # A smaller support would also permit arbitrary supersets.
+            # Only collect solutions when the budget is known minimal.
+            assert len(marked) == budget
+            supports.append(tuple(sorted(marked)))
+            return
         assert best is not None, marked
         # Branch on the first marked bit of an unmet clause. All earlier
         # choices from this row are unmarked in the later branches.

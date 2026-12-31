@@ -29,11 +29,11 @@ def solve(p, active, equations, errors):
     return {i: limits[3*k:3*k+3] for k, i in enumerate(sorted(active))}
 
 
-def unlock(q, f):
+def refit(q, f, data, expected, sizes):
     assert (len(q), len(f)) == (1002, 1232)
-    data = json.loads(Path(__file__).with_suffix(".json").read_text())
+    variables, equations, inputs, moved = sizes
     centers = data["centers"]
-    assert sorted(centers) == [233, 236, 245, 252, 279, 287, 292, 315, 321, 325, 334, 375]
+    assert sorted(centers) == expected
     links = structure(f)
     g = f.copy()
     for j, t in enumerate(centers, len(q)):
@@ -42,12 +42,12 @@ def unlock(q, f):
         g.extend([(t, a, j), (t, b, j)])
     p = [None]*(len(q)+len(centers))
     active = set(data["active"])
-    assert set(range(1002, 1014)) <= active <= set(range(232, 1014))
-    assert len(active) == 143
+    assert set(range(1002, len(p))) <= active <= set(range(232, len(p)))
+    assert len(active) == variables
     es = edges([tuple(sorted(t)) for t in g])
     eq = {e for e in es if not active.isdisjoint(e)}
     anchors = set().union(*eq) - active
-    assert len(eq) == 326 and len(anchors) == 67 and max(anchors) < 617
+    assert len(eq) == equations and len(anchors) == inputs and max(anchors) < 617
     for i, xyz in data["sites"]:
         assert 0 <= i < len(p) and p[i] is None and len(xyz) == 3
         assert all(isinstance(x, int) for x in xyz)
@@ -60,12 +60,18 @@ def unlock(q, f):
     for i, limits in bounds.items():
         w[i] = [I(x.lo-e, x.hi+e) for x, e in zip(p[i], limits)]
     old = {i for i in active if i < 617}
-    assert len(old) == 53
+    assert len(old) == moved
     assert all(norm2(sub(w[i], q[i])).lo > 0 for i in old)
     counts = identify6(w, g)
     assert {i for i in counts if counts[i] == 7} == set(range(232)) | set(centers)
     check_pairs(w, g, active)
     return w, g
+
+
+def unlock(q, f):
+    data = json.loads(Path(__file__).with_suffix(".json").read_text())
+    expected = [233, 236, 245, 252, 279, 287, 292, 315, 321, 325, 334, 375]
+    return refit(q, f, data, expected, (143, 326, 67, 53))
 
 
 if __name__ == "__main__":
