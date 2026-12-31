@@ -405,7 +405,7 @@ This was the lab's first idea (`../lab/README.md`, "unzip a surface"). It got to
 | 5 | 5 | exact | 0.29 | 1 s |
 | 6 | 8 | exact, `data/stack_6.bin` | 0.050 | 13 s |
 | 7 | 13 | exact, `data/stack_7.bin` | 0.0011 | 271 s |
-| 8 | 30 | two tries failed, see below | | |
+| 8 | 30 | eight tries failed, see below | | |
 
 All three pass `check.py`. Made with `press.cpp` as of `3b9885ea`: 5 and 6 with its defaults, 7 with `--mu0 1e-1 --fall .9945 --mu 1e-7 --seconds 270`; order seed 1, `--delta .1`. At 7 layers, one of four slow
 schedules closed; easing off fast (5 tries, two other surfaces among them) left 0.2 to 14% rms. So the opening matters most. What comes out is close to a rolled sheet: alignment 0.33 (rolled 0.36), free share 0.118 (0.098), but more compact (radius of
@@ -416,7 +416,23 @@ their length, and it looks as if other parts closed in round the hub before it c
 opens more slowly.
 
 **Second try: not a sheet either.** With those changes (`--mu0 3e-2` and `1e-1`, `--fall .9965`, 33 minutes on two cores each) rings 1 to 3 come out nearly exact, but the whole is worse, 3.1 and 2.8% rms, now in rings 5 to 8. Rolled sheets jam at
-0.2 to 0.4%. The stack itself is only 5% off at the start, and any thinner stack less, so the violent opening is a likely culprit. Gentler ones are being tried.
+0.2 to 0.4%. The stack itself is only 5% off at the start, and any thinner stack less, so the violent opening was a likely culprit.
+
+**Gentler openings do not rescue it.** All eight tries at eight layers, none a sheet (`size` is the radius of gyration; the stack starts at 4.17, rolled jammed sheets have 5.4 to 5.7):
+
+| opening | hub | cores, minutes | rms edge error | size | crossings with edges at 1 |
+|---|---|---|---|---|---|
+| `--mu0 1e-1` | no | 2, 44 | 1.7% | 5.4 | 53,462 |
+| `--mu0 1` | no | 2, 44 | 1.6% | 5.4 | 51,518 |
+| `--mu0 3e-2` | yes | 2, 33 | 3.1% | 5.1 | 144,858 |
+| `--mu0 1e-1` | yes | 2, 33 | 2.8% | 5.2 | 193,545 |
+| `--mu0 5e-3` | yes | 1, 27 | 2.8% | 4.8 | 67,969 |
+| `--mu0 3e-3`, order seed 2 | yes | 1, 27 | 2.2% | 4.8 | 67,814 |
+| `--mu0 1e-3` | yes | 1, 27 | 1.7% | 4.6 | 71,594 |
+| `--mu0 3e-3 --reach .12` | yes | 1, 27 | 1.2% | 4.5 | 81,356 |
+
+With the hub springs, the gentler the opening, the smaller the error and the smaller the sheet. That is the thin stack again, which is nearly right for free, and not progress. The four single-core runs were cut off while still falling slowly.
+So growing and pressing both reach 7, and at 8 growing gets nearer (0.2 to 0.4% at full size). Pressing loses the one thing the stack had, its parallel layers: at 7 layers the alignment is back to that of a rolled sheet.
 
 **A small edge error proves nothing.** By Codex's argument nearly unit sheets of every depth exist, so an 8-layer sheet with edges 0.2% off, rolled or pressed, is no sign that an exact one is near.
 
@@ -436,7 +452,8 @@ So it is not the boundaries that stop it. Each half has grown into the room the 
 
 ## Next
 
-Eight layers from the stack, with the new `press.cpp`. Then other surfaces and other orders of the copies: at most 13 lie on one place at 7 layers over `plain`, 23 over `mixed`, 41 over `icosa`.
+A solver that goes deeper would have to keep the layers parallel while the edges become exact. That needs a surface on which layers can pile up exactly. On the face-centred cubic lattice there is none to first order (brave-allen, `forever/pressure/lattice.md`);
+the magical-thompson thread looks at second order, and brave-allen's `forever/holes` has an exact endless pile on a piece with two holes. A roomier surface on the lattice would help little: 8 layers use 1,173 places of `plain`, and no more than 2,057 lie within 8 steps.
 
 Of the older questions nothing is open that somebody asked for. Movable sheets are answered for 3, 4 and 5 layers, the folded sheet cannot take a sixth layer with its folds held, and rolled sheets jam at layer 8.
 If somebody needs it: six movable layers from many starts with `turns.py`, on GitHub runners.
