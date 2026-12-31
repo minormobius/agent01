@@ -683,6 +683,31 @@ That weakens two earlier statements. The price 0.26 of `knot_21` in the place 14
 
 **Still open on the 124:** all of it on one sheet. The parts now exist separately in one order: the pile, the knots with most of the pile, and 107 triangles around them. 66, 67 and 149 are not on any of these.
 
+### All the hard triangles but one on one sheet
+
+19 triangles have held things up so far: 40 to 44, 66 to 68, 112, 149, 242 to 246 and 288 to 291. Each of these sheets is in the place 19 order, certified, in one piece, with Euler number 1, and fits all 141 orders that repeat to 1,969. Distances at gap 0.001.
+
+| Sheet | Triangles | Finished corners | Hard triangles missing | Farthest corner |
+| --- | ---: | ---: | --- | ---: |
+| `with_67_22` | 22 | 0 | 11 of them | 0.040 |
+| `middle_47` | 47 | 6 | 242, 245, 246 | 0.353 |
+| `middle_47_with_242` | 47 | 5 | 41, 42, 43, 44 | 0.431 |
+| `middle_76` | 76 | 12 | 242, 288 | 0.843, not pulled in |
+| **`middle_83`** | **83** | 12 | **242** | 0.349 |
+| `repeating_108` | 108 | 18 | 66, 242 to 246, 289 | 0.023 |
+
+**66, 67 and 149 go on in 5 seconds** on a small piece with room 0.8, at a cost of only 0.040. They complete another crossing (290 under 67 under 289 under 68), so 67 goes last of those four. On 74 and 107 triangles the same step failed in 500 seconds: a swap takes minutes there, and only a few are tried. ([middle.sh](middle.sh))
+
+So the working method is: **do each crossing on a small piece, join the crossings, then grow outward.** `middle_83` was made that way: first the 67 group, then the knots, then the pile, then the surroundings.
+
+**What is still missing is one sheet with 242 and 41 to 44 and the rest of the middle.** Each part of that exists: 242 with 41 to 44 (`pile_28`), 242 with the 67 group and most of the knots (`middle_47_with_242`), and everything but 242 (`middle_83`). What failed so far:
+
+- From `pile_28`: the way to the 67 group is shut at 68, 113 and 200. 3 runs.
+- From a 25-triangle part of the pile with 242 and 42: shut at 18 and 113. 1 run.
+- 242 onto a 44-triangle sheet with the 67 group, knots and pile, with 41 to 44 off. 1 run.
+
+Runs that fail are not evidence that it cannot be done; see the correction above.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -741,7 +766,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. In the place 19 order, grow outward from `pile_28` through the knots to the whole 124, with 66, 67 and 149. Lay each crossing's second pair last.
+1. In the place 19 order, put 41 to 44 onto `middle_47_with_242`, or 242 onto `middle_83`. Then grow outward to the whole 124.
 1. Try the crossing recipe on `knot_21` in the place 14 order: does its 0.26 fall?
 1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
 1. Can the price of a knot be proved? 21 triangles may be few enough for an exact argument.
