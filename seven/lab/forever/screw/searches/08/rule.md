@@ -71,6 +71,8 @@ frozen and attacked again from fresh random stars, with speed ratios from about 
 cancel, to 10⁻¹¹. So 1/10 is near the end of this family, not of the method. OUTWARD.md gives 0.017 at 0.1 and 0.0005 at 0.05 for its own 126 terms
 (another scale), which fits.
 
+**Later:** payments that also read the neighbours' stars seem to go on to 0.05, numerically ([tworing.md](tworing.md)).
+
 So one star inequality, with one rule, would give D < 1/10. It has to be proved at each exponent of the range, by steps as
 in [Paper 11][p11].
 

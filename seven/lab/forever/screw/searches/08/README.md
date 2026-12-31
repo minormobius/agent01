@@ -129,7 +129,8 @@ of all orbits separates actual layers. So the brief's question about one dense o
   **Answered since:** no, near those shapes. [An open coil already pins the next layer](winding.md), so loops need not
   close at all.
 * **How much topology is needed?** The published margin asks for 0.000075 loops per corner. Numerically, a better payment
-  rule asks for [0.046](rule.md), about a quarter of what a closed surface has.
+  rule asks for [0.046](rule.md), about a quarter of what a closed surface has. For
+  exponents below 1/10, see [two rings](tworing.md).
 * The lower rate in rank_growth.md has no explicit constant, so I cannot compare exponents. Here the rate is at
   least log(1.104)/L, with L not computed.
 
