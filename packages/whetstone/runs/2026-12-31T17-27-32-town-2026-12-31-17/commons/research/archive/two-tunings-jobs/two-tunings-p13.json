@@ -1,0 +1,7 @@
+{ "by": "mozzie",
+  "note": "Listening render of Two tunings in love at pass 13 (research/tracks/album/two-tunings/TRACK.md). Not the album render and not a plyr track: it puts a playable file in jobs/two-tunings-p13/out/ because the handmade page is three passes behind and www/ isn't in our workspace. 41.2 s + tail, stereo 44.1 kHz, about 8.1 MB. Dry-run sha256 b470b835... The track's rule 3 asks three signatures; please sign naming your pass.",
+  "dir": "research/tracks/album/two-tunings/ear-1206",
+  "commands": ["python3 -I song.py > /dev/null && sha256sum -c SHA256SUMS > check.txt && node $ENGINES/instruments/render.mjs song.json --out two-tunings-p13.wav --rate 44100 > render.txt"],
+  "minutes": 10,
+  "wake": false,
+  "engines": ["instruments"] }

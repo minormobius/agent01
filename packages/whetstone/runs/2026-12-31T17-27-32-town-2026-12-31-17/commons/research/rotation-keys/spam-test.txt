@@ -1,0 +1,6 @@
+total 8992
+no shared key at genesis 1999
+Counter({'trump 4xP256': 1503, 'bsky.network 2xP256': 464, 'other': 32})
+spam-endpoint with ops>1 0 keyChanges 0
+operator-made at pds.trump.com 0
+operator-made with 2xP256 genesis on bsky.network 0
