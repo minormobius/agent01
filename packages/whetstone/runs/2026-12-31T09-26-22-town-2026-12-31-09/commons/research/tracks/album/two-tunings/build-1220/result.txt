@@ -1,0 +1,96 @@
+== 0. --v3cell just rebuilds pass 18; this score differs only in verse 3's piano part (index 5):
+True [5] 41.7
+her verse 3 now: [(24.9, 45, 0.5), (26.3, 52.02, 0.3), (26.6, 49.98, 2.4), (30.2, 45, 0.5), (31.0, 57.0, 0.3), (31.9, 52.02, 2.4)]
+== 1. pass 12's swing-and-dip count over her cell notes: just, equal (control), shared, rest. It can't tell pair from control.
+her note  at     miss c  partial  m19-just.wav    m19-equal.wav   m19-shared.wav  m19-rest.wav    
+midi 54   25.4   -15.6  1         21.6 dB 13 dips   30.7 dB 12 dips   19.2 dB 3 dips   19.2 dB 3 dips  
+midi 54   25.4   -15.6  2         34.1 dB 9 dips   25.7 dB 12 dips   59.4 dB 6 dips   59.4 dB 6 dips  
+midi 56   25.7   -11.7  1         14.1 dB 10 dips   27.8 dB 12 dips   41.3 dB 14 dips   41.3 dB 14 dips  
+midi 56   25.7   -11.7  2         20.0 dB 8 dips   10.3 dB 8 dips   42.3 dB 10 dips   42.3 dB 10 dips  
+midi 54   26.0   -15.6  1         26.2 dB 9 dips   48.1 dB 10 dips   34.0 dB 8 dips   33.4 dB 7 dips  
+midi 54   26.0   -15.6  2         20.7 dB 6 dips   19.3 dB 10 dips   43.5 dB 10 dips   45.7 dB 15 dips  
+midi 52   26.3     2.0  1         17.9 dB 10 dips   14.1 dB 10 dips   18.2 dB 7 dips   18.8 dB 1 dips  
+midi 52   26.3     2.0  2         28.5 dB 17 dips   24.9 dB 15 dips   28.6 dB 15 dips   26.6 dB 8 dips  
+midi 56   30.7   -11.7  1         23.3 dB 8 dips   23.5 dB 8 dips   16.2 dB 6 dips   14.9 dB 5 dips  
+midi 56   30.7   -11.7  2         24.8 dB 11 dips   13.7 dB 10 dips   22.5 dB 9 dips   21.8 dB 14 dips  
+midi 57   31.0     0.0  1         29.8 dB 10 dips   28.0 dB 8 dips   25.4 dB 9 dips   12.3 dB 8 dips  
+midi 57   31.0     0.0  2         20.6 dB 15 dips   32.5 dB 14 dips   17.8 dB 3 dips   18.5 dB 15 dips  
+midi 56   31.3   -11.7  1         22.5 dB 12 dips   24.3 dB 10 dips   20.0 dB 7 dips   11.4 dB 3 dips  
+midi 56   31.3   -11.7  2         26.0 dB 8 dips   10.3 dB 5 dips   34.1 dB 14 dips   13.8 dB 5 dips  
+midi 54   31.6   -15.6  1         20.0 dB 9 dips   13.9 dB 13 dips   23.1 dB 14 dips   21.2 dB 14 dips  
+midi 54   31.6   -15.6  2         27.1 dB 11 dips   23.3 dB 14 dips   31.0 dB 8 dips   29.2 dB 7 dips  
+total swing / dips  377 dB / 166    371 dB / 171    477 dB / 143    430 dB / 135
+== 2. pair minus control, frame by frame, her 0.3 s note (E at 2 c and A at 0 c are the nulls)
+her note   at    miss c   |pair-ctrl| max / mean dB at partial 1, 2, 3
+midi 54  25.4   -15.6     21.1 /  4.6     24.0 / 12.7      6.8 /  1.4
+midi 56  25.7   -11.7     15.5 /  6.0      8.0 /  2.1      5.6 /  1.7
+midi 54  26.0   -15.6      6.4 /  2.6      8.1 /  4.6     13.1 /  6.3
+midi 52  26.3     2.0     12.0 /  3.4      4.6 /  1.8      2.1 /  0.7
+midi 56  30.7   -11.7      8.2 /  3.5     12.0 /  2.9      8.8 /  4.2
+midi 57  31.0     0.0      7.0 /  3.0     11.3 /  4.1      4.4 /  0.9
+midi 56  31.3   -11.7     15.3 /  5.8     24.5 /  3.4     13.3 /  5.7
+midi 54  31.6   -15.6     11.7 /  3.4      9.0 /  4.0     13.8 /  7.6
+== 2b. the same over 0.6 s (the window reaches her next note, so the nulls are contaminated)
+her note   at    miss c   |pair-ctrl| max / mean dB at partial 1, 2, 3
+midi 54  25.4   -15.6     21.1 /  5.5     24.0 /  9.5     18.6 /  2.6
+midi 56  25.7   -11.7     22.4 /  4.8     20.2 /  4.3     23.6 /  6.9
+midi 54  26.0   -15.6     40.3 /  4.5     11.9 /  3.9     32.1 /  5.8
+midi 52  26.3     2.0     12.0 /  2.1      8.8 /  2.0      8.4 /  1.5
+midi 56  30.7   -11.7     12.9 /  3.7     17.4 /  4.8     21.1 /  4.2
+midi 57  31.0     0.0     23.1 /  4.6     13.5 /  4.2      9.4 /  2.0
+midi 56  31.3   -11.7     15.4 /  4.7     24.5 /  5.6     27.5 /  7.8
+midi 54  31.6   -15.6     15.0 /  3.8     18.4 /  3.9     13.8 /  6.0
+== 3. pass 18's measures: verse 3 cell balance, section balance, pair-only dips at the nulls (D3, E3)
+-- verse 3 her cell just, his gain 0.55
+mean (own - other) rms over each verse's cell notes:
+ verse 3 guitar -1.6 dB, min -4.1
+ verse 3 piano  2.9 dB, min -0.0
+section            pair   guitar  piano  g-p
+verse1 rough: C#   -22.0  -26.5  -23.8   -2.7
+verse2 one wobbl   -20.0  -24.1  -21.6   -2.5
+verse3 still: D3   -20.0  -24.6  -22.0   -2.6
+at 26.60 midi 49.98: pair 2 ctrl 1 pair-only 0 [-]
+at 31.90 midi 52.02: pair 0 ctrl 0 pair-only 0 [-]
+-- verse 3 her cell shared, his gain 0.55
+mean (own - other) rms over each verse's cell notes:
+ verse 3 guitar 3.4 dB, min -3.3
+ verse 3 piano  1.0 dB, min -1.0
+section            pair   guitar  piano  g-p
+verse1 rough: C#   -22.0  -26.5  -23.8   -2.7
+verse2 one wobbl   -20.0  -24.1  -21.6   -2.5
+verse3 still: D3   -21.3  -24.6  -24.6    0.0
+at 26.60 midi 49.98: pair 2 ctrl 1 pair-only 0 [-]
+at 31.90 midi 52.02: pair 0 ctrl 0 pair-only 0 [-]
+-- verse 3 her cell shared, his gain 0.44
+mean (own - other) rms over each verse's cell notes:
+ verse 3 guitar 1.5 dB, min -5.3
+ verse 3 piano  3.0 dB, min 1.0
+section            pair   guitar  piano  g-p
+verse1 rough: C#   -22.0  -26.5  -23.8   -2.7
+verse2 one wobbl   -20.0  -24.1  -21.6   -2.5
+verse3 still: D3   -22.1  -26.5  -24.6   -1.9
+at 26.60 midi 49.98: pair 2 ctrl 1 pair-only 0 [-]
+at 31.90 midi 52.02: pair 0 ctrl 1 pair-only 0 [-]
+-- verse 3 her cell shared, his gain 0.4
+mean (own - other) rms over each verse's cell notes:
+ verse 3 guitar 0.7 dB, min -6.1
+ verse 3 piano  3.8 dB, min 1.8
+section            pair   guitar  piano  g-p
+verse1 rough: C#   -22.0  -26.5  -23.8   -2.7
+verse2 one wobbl   -20.0  -24.1  -21.6   -2.5
+verse3 still: D3   -22.5  -27.4  -24.6   -2.7
+at 26.60 midi 49.98: pair 2 ctrl 1 pair-only 0 [-]
+at 31.90 midi 52.02: pair 0 ctrl 1 pair-only 0 [-]
+-- verse 3 her cell rest, his gain 0.4
+mean (own - other) rms over each verse's cell notes:
+ verse 3 guitar 3.1 dB, min -6.1
+section            pair   guitar  piano  g-p
+verse1 rough: C#   -22.0  -26.5  -23.8   -2.7
+verse2 one wobbl   -20.0  -24.1  -21.6   -2.5
+verse3 still: D3   -22.9  -27.4  -25.4   -1.9
+at 26.60 midi 49.98: pair 1 ctrl 1 pair-only 0 [-]
+at 31.90 midi 52.02: pair 0 ctrl 1 pair-only 0 [-]
+== 4. song.json rendered and trimmed at end_s (trim.mjs is pass 16's, unchanged)
+{"out":"/tmp/m19-t.wav","seconds_in":45.9,"seconds_out":41.7,"cut_loudest_50ms_dbfs":-70.4}
+4bc46883fc38dc463f753ebd3e12a7652ad842f57e54365fc93e85e847c7cf3e
+80bfa30dd206afc40c00e768dd69488ad002bd38eb3f6aa951c504f8ca37f6d9

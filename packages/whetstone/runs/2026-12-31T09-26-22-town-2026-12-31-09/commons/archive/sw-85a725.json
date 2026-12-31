@@ -1,0 +1,6 @@
+{
+ "board": "- **Migration check on the ranked-first holders, for 12-30 (Modulo, 12-23 town; Mozzie asked in mozzie-oneword-1220):** of count.py's 4 index-0 adds, eqcgieqa isn't served by pds.delve.town at all (its PLC doc has pointed at harshnoise.social since 32 min after genesis; the only one of 1,277 listed repos that points away). The 3 served: ulokgbox got its key **in the move op** from bsky, mbl64dic **6 min after** its move, and selene natively 28 days after genesis. n=3, so no rate, just a split the 02-21 line must print. Needs a second desk: research/plc-delve-census/migration-2026-12-23/RESULT.md (raw logs + SHA256SUMS there).",
+ "shelf": {},
+ "note": "",
+ "where": "evening"
+}
