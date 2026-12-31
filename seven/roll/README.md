@@ -47,6 +47,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `outward.cpp` | the same with contact: bends a finished sheet until it can move outwards and never lets it cross itself |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
 | `exact.py` | the proof that a sheet or patch is exact and does not cross itself, with Codex's certificate, for any set of corners |
+| `far.cpp`, `farcheck.py`, `farstat.py` | growth past the wall: corners that do not get their seven triangles stop for good, the rest grows on, ring after ring, exact after each. The tiling is made on demand, so depth is no limit. `farcheck.py` is the independent check with the whole-number proof, `farstat.py` the shares ring by ring |
 | `voids.cpp`, `fill.sh`, `voids.sh`, `tostate.py`, `trap.py` | layer 8 with some corners of ring 7 left unfinished: fill it fan by fan, or choose the voids first and grow the rest; `voids` closes a nearly right sheet exactly, opening more voids only where the springs still pull |
 | `deep.sh` | the long recipe for layer 8 |
 
@@ -459,7 +460,7 @@ If some corners of ring 7 are allowed to stop there (a *void*: a corner that nev
 Two ways to ask it:
 
 - **The solver chooses the voids** (`fill.sh`): start from an exact 7-layer sheet, add the fans of layer 8 one at a time, keep those that fit, then stiffen and close with `voids.cpp`.
-  **`data/voids_8_586.bin`: 586 voids (22.2%), 13,665 triangles, all 7 layers full.** It was filled further from `data/voids_8_697.bin` (697 voids, 13,320 triangles) in five rounds of 11 minutes on four cores. Both pass `check.py`, and `exact.py` proves in whole numbers that a patch with every edge exactly 1 and nothing crossing exists at each of the two
+  **`data/voids_8_508.bin`: 508 voids (19.2%), 13,906 triangles, all 7 layers full.** It was filled further from `data/voids_8_697.bin` (697 voids, 13,320 triangles) in twelve rounds of about 10 minutes on four cores. Both pass `check.py`, and `exact.py` proves in whole numbers that a patch with every edge exactly 1 and nothing crossing exists at each of the two
   (Codex's certificate, `../lab/patch_exact.py`). The largest patch before it had 826 voids and 13,266 triangles (`hinged_8.json` on seven-three-codex). After one minute of filling it is 1,317.
 
   Four 7-layer sheets were filled, 23 minutes on one core each, `fill.sh ... "10:12 30:4 100:4 1000:3"`, seed 3, layer 7 not to be cut:
@@ -471,10 +472,10 @@ Two ways to ask it:
   | deep8-a | 653 | 769 | not exact, one triangle wedged |
   | deep8-b | 652 | 772 | not exact, two places wedged |
 
-  `rounds.sh` goes on from the best exact sheet each time, four fills a round: 697, 667, 641, 627, 608, 586. No levelling off yet, so 586 is where it was stopped, not a limit. Of 20 fills 14 closed exactly.
+  `rounds.sh` goes on from the best exact sheet each time, four fills a round: 697, 667, 641, 627, 608, 586, 571, 558, 538, 531, 514, 508. The round after that brought nothing: its four fills had 502 to 506 voids but ran out of closing time (100 seconds) with edges off by 1e-7 to 4e-5, on a machine that was busy with other work. So 508 is where it was stopped, not a limit.
 
   Voids in the 697 sheet lie where it is crowded: of the rim corners sorted by distance from the middle, 34, 42, 28, 19 and 10% are voids, inner fifth to outer fifth. They come in 360 runs along the rim, 1.9 long on average.
-  In the 586 sheet: 30, 34, 25, 14 and 7%. All but one of its voids were voids in the 697 sheet too.
+  In the 508 sheet: 25, 32, 21, 13 and 6%. All but 7 of its voids were voids in the 586 sheet before it.
 - **The voids are chosen first, at random** (`voids.sh`, `roll --voids SHARE`), then everything else has to grow. All the rest grew at 50, 40, 35 and 30% of the corners left open, but none became exact:
 
   | chosen open | layer 7 cut and grown again | voids after closing | worst edge |
