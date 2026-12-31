@@ -732,6 +732,32 @@ So in these sheets the two clusters get in each other's way: with the ring 200 t
 
 **A pool search now does this by itself** ([climb.sh](climb.sh)): it takes a few triangles off a good sheet, lays them again in another order, and keeps what improves. It found `middle_50`. It has not found all 51 in 1 hour 40 minutes on 3 to 4 cores. That is not evidence against it.
 
+### The middle closes, 242 included
+
+**The two clusters do fit together.** In the last section the fans and the ring 200 to 204, 288 to 292 kept each other open. They are now both closed on one sheet. Place 19 order, certified, in one piece, Euler number 1, all fitting the 141 orders that repeat to 1,969:
+
+| Sheet | Triangles | Finished corners | Missing of the 51 in the middle | Farthest corner |
+| --- | ---: | ---: | --- | ---: |
+| `middle_46_corners` | 46 | 7 | 66, 67, 149, 245, 246 | not pulled in |
+| `middle_48_closed` | 48 | 7 | 149, 245, 246 | not pulled in |
+| `middle_49_fans` | 49 | 5 | 112, 289 | not pulled in |
+| `middle_49_closed` | 49 | 7 | 245, 246 | 0.463 at gap 0.0007 |
+| **`middle_81_with_242`** | **81** | **13** | **245, 246** | 0.523 |
+
+(At gap 0.001 unless stated.) `middle_81_with_242` was grown outward from `middle_48_closed` in five rounds and picked up 149 on the way. Its lock at place 19 lacks only 155.
+
+**245 and 246 are a flap on the rim of this piece:** 245 hangs on 244 and 246 on 245. They clash with 112. With 245 and 246 off, 112 goes on in 5 seconds; with 112 off, 245 goes on in 4. All of them together lie on one sheet of 28 (`pile_28`) but not yet with the knots.
+
+**Steps that worked, in order:**
+
+1. From a 46-triangle sheet with 242 and 42, take 245, 246 and 288 to 292 off. 41 goes on, and the corner 113, 114, 200 to 204 stays closed.
+1. Close the second corner (202, 203, 288 to 292) with 66, 67 and 149 off: 291, 290, then 289.
+1. Lay 67 after lifting 289 and 290, then 66. Growing outward adds 149.
+
+**What to lift.** The triangles to take off are the ones in the same *pile* as the stuck one, not its neighbours in the tiling. 112 went on in 3 seconds after 242 to 246 were all lifted; with 41 to 44 and 242 lifted it did not. The pool search now works this way ([climb.py](climb.py), [climb.sh](climb.sh)).
+
+**Not done:** 245 and 246 with the rest, and the whole 124. The best sheet by count is still `repeating_116`, without 242.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -790,8 +816,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. In the place 19 order, find all 51 of `plan_middle_51` on one sheet: close the ring 200 to 204, 288 to 292 on `middle_43_fan`. Then grow outward to the whole 124.
-1. Can `repeating_116` take 157, which completes its lock?
+1. In the place 19 order, put 245 and 246 onto `middle_49_closed`, and grow `middle_81_with_242` outward to the whole 124.
+1. Complete a lock in this order: 155 onto `middle_81_with_242`, or 157 onto `repeating_116`.
 1. Try the crossing recipe on `knot_21` in the place 14 order: does its 0.26 fall?
 1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
 1. Can the price of a knot be proved? 21 triangles may be few enough for an exact argument.
