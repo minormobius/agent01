@@ -46,6 +46,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `steer.py` | how far a sheet is from being able to move outwards, and a prototype that steers it there (no contact yet) |
 | `outward.cpp` | the same with contact: bends a finished sheet until it can move outwards and never lets it cross itself |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
+| `exact.py` | the proof that a sheet or patch is exact and does not cross itself, with Codex's certificate, for any set of corners |
 | `voids.cpp`, `fill.sh`, `voids.sh`, `tostate.py`, `trap.py` | layer 8 with some corners of ring 7 left unfinished: fill it fan by fan, or choose the voids first and grow the rest; `voids` closes a nearly right sheet exactly, opening more voids only where the springs still pull |
 | `deep.sh` | the long recipe for layer 8 |
 
@@ -458,9 +459,19 @@ If some corners of ring 7 are allowed to stop there (a *void*: a corner that nev
 Two ways to ask it:
 
 - **The solver chooses the voids** (`fill.sh`): start from an exact 7-layer sheet, add the fans of layer 8 one at a time, keep those that fit, then stiffen and close with `voids.cpp`.
-  `data/voids_8_1317.bin` is the first result, a minute of filling on one core: 1,317 voids, 11,211 triangles, passes `check.py`.
-  Longer fills (22 minutes at stiffness 10, then 11 minutes of stiffening) reach about 700 voids before closing. Closing took them to 766 and 780 without making them exact: a few triangles of layer 7 stay wedged
-  (the first sheet: two triangles, everything else right), and these fills had also lost 3 and 9 corners of layer 7, since `roll` was still allowed a few moves there. `fill.sh` now forbids those; runs with that are under way.
+  **`data/voids_8_697.bin`: 697 voids (26.4%), 13,320 triangles, all 7 layers full.** It passes `check.py`, and `exact.py` proves in whole numbers that a patch with every edge exactly 1 and nothing crossing lies within 1e-30 of it
+  (Codex's certificate, `../lab/patch_exact.py`). The largest patch before it had 826 voids and 13,266 triangles (`hinged_8.json` on seven-three-codex). `data/voids_8_1317.bin` is an earlier one, after a minute of filling.
+
+  Four 7-layer sheets were filled, 23 minutes on one core each, `fill.sh ... "10:12 30:4 100:4 1000:3"`, seed 3, layer 7 not to be cut:
+
+  | sheet of 7 | voids before closing | after | |
+  |---|---|---|---|
+  | deep8-d | 610 | 697 | exact |
+  | deep8-e | 637 | 690 | not a sheet: 2 crossings |
+  | deep8-a | 653 | 769 | not exact, one triangle wedged |
+  | deep8-b | 652 | 772 | not exact, two places wedged |
+
+  Voids in the 697 sheet lie where it is crowded: of the rim corners sorted by distance from the middle, 34, 42, 28, 19 and 10% are voids, inner fifth to outer fifth. They come in 360 runs along the rim, 1.9 long on average.
 - **The voids are chosen first, at random** (`voids.sh`, `roll --voids SHARE`), then everything else has to grow. All the rest grew at 50, 40, 35 and 30% of the corners left open, but none became exact:
 
   | chosen open | layer 7 cut and grown again | voids after closing | worst edge |
@@ -470,7 +481,7 @@ Two ways to ask it:
   | 35% | yes | 979 | 3.9e-4 |
   | 30% | no | 923 | 5.2e-4 |
 
-What is left in all of them is the same thing: single triangles between rings 5 and 7 wedged against others of rings 4 to 7, with nothing of layer 8 near, so no void frees them (`trap.py` lists them). It happens whether or not layer 7 is cut
+What is left in all that did not close is the same thing: single triangles between rings 5 and 7 wedged against others of rings 4 to 7, with nothing of layer 8 near, so no void frees them (`trap.py` lists them). It happens whether or not layer 7 is cut
 on the way. A likely cause is that the sheet is grown with edges a few per cent off, which lets a corner slip past an edge it could not pass at full length. Not tested.
 
 Opening voids in a jammed 8-layer sheet does not work: at 2,085 voids its worst edge was still 0.5% off, held by the same kind of crease.
