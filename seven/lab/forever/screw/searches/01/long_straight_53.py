@@ -75,10 +75,11 @@ def extend(p, f, centers, steps):
     return q, g
 
 
-def controls():
+def controls(digits=8):
+    assert isinstance(digits, int) and 8 <= digits <= 80
     steps = json.loads(Path(__file__).with_suffix(".json").read_text())
     data, base, fans, q, sample, h, f = initial()
-    for disk in (sample, pad(q, Q//10**8)):
+    for disk in (sample, pad(q, Q//10**digits)):
         w, g = positive(disk, f, base, fans)
         v, a = repair(w, g, data["nine"])
         z, b = extend(v, a, [203, 114, 184, 187, 35, 157], steps)

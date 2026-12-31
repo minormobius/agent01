@@ -9,7 +9,7 @@ from long_straight_disk4 import build, disk, edges, faces, identify, norm2, Q, r
 from long_straight_double import add_fans, controls
 
 
-def topology(p, f):
+def topology(p, f, size=(548, 742)):
     _, h, _ = build(rat(0))
     names = identify(h)
     target = set(faces(dict(enumerate(disk(5)[:232]))))
@@ -32,10 +32,10 @@ def topology(p, f):
     assert set(names) == set(range(len(p))) and len(set(names.values())) == len(p)
     print("identified vertices, faces, missing vertices, missing faces",
           len(names), len(seen), 617-len(names), len(target-seen))
-    assert len(names) == 548 and len(seen) == 742
+    assert (len(names), len(seen)) == size
 
 
-def direct(p, f):
+def direct(p, f, count=274911):
     for i, j in edges(f):
         z = norm2(sub(p[i], p[j]))
         assert z.lo <= Q <= z.hi and (z.hi-z.lo)*10**25 < Q
@@ -50,7 +50,7 @@ def direct(p, f):
             assert separate([grid[i] for i in left], [grid[i] for i in right]), (u, v)
             tests += 1
     print("direct final pairs, partitions", pairs, tests)
-    assert pairs == 274911
+    assert pairs == count
 
 
 def verify():
