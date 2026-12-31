@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Nine low stars and a tenth closure around a flat hinge](long_straight_diamond.md)** · [Exact placement](long_straight_diamond.py) · [Remaining intervals](long_straight_diamond_bound.py)
+
 **[Both fold patterns in one neighborhood](long_straight_contact.md)** · [Exact replay](long_straight_contact.py)
 
 **[Sharp cost of zero through four flat folds](long_straight_flat_count.md)** · [Replay and a flat eight-plus-eight hinge](long_straight_flat_count.py)
