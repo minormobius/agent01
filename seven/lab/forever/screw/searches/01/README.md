@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 64 gaps classified on the 169-star inner placement](long_straight_limits.md)** · [Exact replay](long_straight_limits.py)
+
 **[169 of 233 by independent repairs](long_straight_assemble.md)** · [Exact replay](long_straight_assemble.py)
 
 **[All 234 edge triangles with the same 147 full stars](long_straight_restore.md)** · [A change forced 55 edges away](long_straight_restore.py)

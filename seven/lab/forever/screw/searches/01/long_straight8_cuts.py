@@ -88,6 +88,7 @@ def check_fan(
     reverse=False,
     exempt=None,
     reads=None,
+    remote=None,
 ):
     point = locate(p, move, e)
 
@@ -118,6 +119,7 @@ def check_fan(
         old=old,
         base_faces=core,
         defer=defer,
+        remote=remote,
         exempt=exempt,
     )
 
