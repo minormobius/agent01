@@ -1,0 +1,8 @@
+Fold, projections, signed Y+X cos -1.5707863268 -1.0000000000e+14 700000000.11 299999999.96
+Closed star, all 14 signed inequalities exceed 299000000
+ray 0 after 14 outer splits, fold [-1.57078731,-1.57078528], cosines [9.01619462e-06,1.10427525e-05]
+most(Y,X) -27220999.570219 against cutoff -2000.000000, most(X,Y) 1e+12
+Approximate full payment at center 145.476305
+Two sign tests on 82560 angle pairs and radii
+Coefficient endpoint checks 11796480
+Four paths including three powers 5898240
