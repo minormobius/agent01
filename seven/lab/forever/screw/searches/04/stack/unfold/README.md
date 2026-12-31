@@ -561,6 +561,32 @@ So **a sheet can hold the right order and still be wound the wrong way**, and pu
 
 **Grown again from the good ring**, the first round reached 64 triangles with 9 finished corners at **0.108** (gap 0.001). It is without 290 and 291, so neither lock is complete, and it is not yet comparable with the tables.
 
+### Both clusters at 0.11, and the knot that costs 0.26
+
+Grown from the good ring, the same 74 triangles as before came on like this, all measured at gap 0.001:
+
+| Sheet | Triangles | Finished corners | Complete locks | Off, of the 74 | Farthest corner |
+| --- | ---: | ---: | --- | --- | ---: |
+| `clusters_near_72` | 72 | 9 | none | 290, 291 | **0.108** |
+| `locks_near_62` | 62 | 8 | 11 and 16 | 289, 295 and the first cluster | 0.209 in the run, 0.229 measured again |
+| `lock_11_near_51` | 51 | 6 | 11 | 1 (its plan has 52) | 0.226 |
+| all 74, from the good ring | 74 | 10 | 11 and 16 | none | 0.397 |
+
+**So the two hard clusters cost only about 0.11. The rest comes with the locks.** The first two rows share most of their triangles, but 290 and 291 did not go onto the 72 in two runs of about 50 minutes, and 289 did not go onto the 62 within 0.35 of the fold.
+
+The last run jumped from 0.21 to 0.38 when 289, 244 and 295 went on. Without 289 it falls back to 0.24; without 244 or 295 it does not. So 289 closes a knot this time.
+
+**The knot has 21 triangles** (`knot_21`): 0, 1, 2, 9, 10, 11, 18, 19, 41, 42, 68, 114, 115, 116, 203, 204, 288 to 292.
+
+- It lies at 0.261 at gap 0.001 and 0.256 at 0.0005.
+- Without 288 it lies at 0.22, without 68 at 0.08, without 288 and 289 at 0.03.
+- **From scratch, 5,433 orders of growing with room 0.1, 0.2 and 0.3 opened nothing.** With room 0.5, 1 of 1,620 opened, and that one lies farther out, at 0.451 (`knot_21_far`).
+- [knot.sh](knot.sh) repeats the measurements and a short search.
+
+The 41-triangle ring gave way to the same kind of test at once. This one did not. So **about 0.26 looks like the real price of the knot**. That is evidence from searching, not a proof. Every sheet that holds all 21 in this order would then lie at least that far out, the whole 124 included. The low sheets above all lack one of the 21: `hard_core_97` has no 288, `cluster_20_96` and `both_clusters_116` have no 1. `both_clusters_74`, `both_clusters_115` and `both_locks_103` have all of them.
+
+A fixed price for one local knot is not a climb. What still needs explaining is the step from 0.26 to 0.40 when the rest of the 74 goes on.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -619,7 +645,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. From `ring_41_near`: put on 290 and 291, both locks and both clusters. How far out at gap 0.001? If it jumps, look for another trapped ring with the same test.
+1. Grow outward from `knot_21` with little room to the 74. Does it stay near 0.26, or go to 0.40 again?
+1. Can the price of the knot be proved? 21 triangles may be few enough for an exact argument.
 1. From that, the whole 124.
 1. Then 396.
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
