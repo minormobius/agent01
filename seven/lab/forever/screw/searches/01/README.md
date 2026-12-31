@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All three pairs, all 385 bridges and 136 simultaneous single fans](long_straight_sixrim.md)** · [Refit](long_straight_sixrim.py) · [Transfer](long_straight_sixtransfer.py)
+
 **[All six stars fit with twelve changes](long_straight_sixjoint.md)** · [Construction](long_straight_sixjoint.py)
 
 **[Four changes suffice for either fifth star](long_straight_fiveofsix.md)** · [Construction](long_straight_fiveofsix.py) · [108 six-site candidates](long_straight_pairsix.md#from-202-to-108-sets-of-six)
