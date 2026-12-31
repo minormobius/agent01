@@ -93,3 +93,9 @@ For the implementation, take the same traversal direction d at both ends in cons
 ## Scope
 
 The result forces at least five vertex orbits for a repeating comparison pattern with at most eight long chords everywhere. A pattern with nine or more somewhere, an unrestricted number of orbits, or no symmetry at all remains possible under this test. The next target is the same cap and shared-angle tests on unrestricted neighborhoods, where the finite balance count cannot be assumed.
+
+## Control without symmetry
+
+The [radius-three data](long_straight_control.json) give a discrete assignment on 85 centers. Run `python3 -BS long_straight_control.py` to [check it](long_straight_control.py). Two centers have six long chords, five have seven, and 78 have eight. All 196 internal edges agree on signs and on the interval of t, with intervals (0,1], (1,2], (2,4], (4,∞] including flat at infinity. At consecutive equal signs the three-step chord is long precisely for a product above four. We check the necessary bin-index sum of at least three for long and at most three for short, numbering intervals from zero. We also check both the marked-edge sector prohibition and the unmarked cap prohibition with a common traversal direction.
+
+This is a control for those particular tests. A signed list has an isolated example, but that example need not have the supplied intervals. The control checks neither simultaneous local angle realizability nor any full set of coordinates. The next experiment is to use the integer frame inequalities to eliminate infeasible angle combinations, propagate the surviving bounds on shared edges, and test for intersections between neighboring stars. In particular, look for forced comparisons around faces without assuming any slot symmetry.
