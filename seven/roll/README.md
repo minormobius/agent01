@@ -487,6 +487,8 @@ Two ways to ask it:
 
 What is left in all that did not close is the same thing: single triangles between rings 5 and 7 wedged against others of rings 4 to 7, with nothing of layer 8 near, so no void frees them (`trap.py` lists them). It happens whether or not layer 7 is cut
 on the way. A likely cause is that the sheet is grown with edges a few per cent off, which lets a corner slip past an edge it could not pass at full length. Not tested.
+Another suspect is cleared: in `local.hpp` the check that a corner stays inside the area watched for collisions stands behind a `//` and never runs. With it switched on, the same fill (deep8-e, stiffness 10, 9 minutes of one core) turned down 864 of 25,465 moves and ended with 1,579 fans missing instead of 1,408; neither
+sheet crossed itself. `far.cpp` has the check, and its harder run still met three wedges. So it is left as it was.
 
 Opening voids in a jammed 8-layer sheet does not work: at 2,085 voids its worst edge was still 0.5% off, held by the same kind of crease.
 
@@ -517,6 +519,16 @@ One run from deep8-e's 7-layer sheet, 0.08 processor seconds per corner on every
 - **That fixes the share.** A closed corner brings 3.13 new ones. If ring r+1 is to be ((r+1)/r)² times ring r, a share of 1 - ((r+1)/r)²/3.13 has to stop: the last column, whose only fitted number is 3.13. It tends to **1 - 1/3.13 = .68**.
 - **So the share says little about the solver in the long run.** Whatever fills space to a bounded density has to stop about two corners in three. A closed corner brings 2.62 new ones on average in a full disk and 3 or 4 when it stands alone, so the share ends between .62 and .75. A better solver packs more into the ball and moves the first rings. Ring 7 goes from .52 here to .19 with hours of refilling.
   Triangles have no thickness, so nothing proves that the density is bounded. It did not rise in this run.
+- **Checked with two more runs**, share stopped by ring:
+
+  | ring | 7 | 8 | 9 | 10 | 11 | 12 | triangles in a unit of volume |
+  |---|---|---|---|---|---|---|---|
+  | the run above (0.08 s a corner) | .516 | .658 | .615 | .614 | .619 | .628 | 10.7 |
+  | from deep8-a's sheet, 0.08 s | .552 | .622 | .629 | .614 | .624 | .616 | 10.7 |
+  | five times the effort, 0.4 s | .421 | .606 | .621 | .617 | .616 | - | 12.3 |
+
+  More effort saves corners on rings 7 and 8 and packs 15% more into the same ball, but from ring 9 on the share is the same. (Density: mean of the four shells from radius 5 to 9. All three pass `farcheck.py` as far as shown. The harder run went on through ring 12, but closing that ring
+  cut out a fifth of the sheet, from the first ring on, to free one wedged triangle, so ring 12 is left out here. The sheet from deep8-a has one corner of ring 6 open.)
 - **Growth moves to the outside.** Of the fifth of a ring nearest to the middle, 94% stop; of the outermost fifth about 25%, the same from ring 9 to 19.
 
 These are finite sheets with corners given up on purpose. They say nothing about a sheet that goes on for ever with seven at every corner, and nothing about whether 8 full layers exist.
