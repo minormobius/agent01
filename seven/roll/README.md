@@ -459,7 +459,7 @@ If some corners of ring 7 are allowed to stop there (a *void*: a corner that nev
 Two ways to ask it:
 
 - **The solver chooses the voids** (`fill.sh`): start from an exact 7-layer sheet, add the fans of layer 8 one at a time, keep those that fit, then stiffen and close with `voids.cpp`.
-  **`data/voids_8_667.bin`: 667 voids (25.3%), 13,412 triangles, all 7 layers full.** It was filled further from `data/voids_8_697.bin` (697 voids, 13,320 triangles) in 11 minutes. Both pass `check.py`, and `exact.py` proves in whole numbers that a patch with every edge exactly 1 and nothing crossing exists at each of the two
+  **`data/voids_8_586.bin`: 586 voids (22.2%), 13,665 triangles, all 7 layers full.** It was filled further from `data/voids_8_697.bin` (697 voids, 13,320 triangles) in five rounds of 11 minutes on four cores. Both pass `check.py`, and `exact.py` proves in whole numbers that a patch with every edge exactly 1 and nothing crossing exists at each of the two
   (Codex's certificate, `../lab/patch_exact.py`). The largest patch before it had 826 voids and 13,266 triangles (`hinged_8.json` on seven-three-codex). After one minute of filling it is 1,317.
 
   Four 7-layer sheets were filled, 23 minutes on one core each, `fill.sh ... "10:12 30:4 100:4 1000:3"`, seed 3, layer 7 not to be cut:
@@ -471,9 +471,10 @@ Two ways to ask it:
   | deep8-a | 653 | 769 | not exact, one triangle wedged |
   | deep8-b | 652 | 772 | not exact, two places wedged |
 
-  Going on from the exact 697 with four settings: 667 and 681, exact; two others closed onto crossings. `rounds.sh` repeats this from the best exact sheet each time.
+  `rounds.sh` goes on from the best exact sheet each time, four fills a round: 697, 667, 641, 627, 608, 586. No levelling off yet, so 586 is where it was stopped, not a limit. Of 20 fills 14 closed exactly.
 
   Voids in the 697 sheet lie where it is crowded: of the rim corners sorted by distance from the middle, 34, 42, 28, 19 and 10% are voids, inner fifth to outer fifth. They come in 360 runs along the rim, 1.9 long on average.
+  In the 586 sheet: 30, 34, 25, 14 and 7%. All but one of its voids were voids in the 697 sheet too.
 - **The voids are chosen first, at random** (`voids.sh`, `roll --voids SHARE`), then everything else has to grow. All the rest grew at 50, 40, 35 and 30% of the corners left open, but none became exact:
 
   | chosen open | layer 7 cut and grown again | voids after closing | worst edge |
