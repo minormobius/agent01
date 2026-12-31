@@ -7805,6 +7805,40 @@
         "math",
         "index"
       ]
+    },
+    {
+      "n": "dilophosaurus",
+      "u": "https://jurassic.mino.mobi/dilophosaurus/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-31",
+      "b": "2026-12-31",
+      "p": "jurassic",
+      "surface": "jurassic",
+      "d": "Everything published about Dilophosaurus, from 124 sources that each say how much of them was read. Five skeletons you can compare bone by bone, the eight injured arm bones of the first one, a crest you can add keratin to, arms that stop where the real joints stopped, a trackway that gives you a speed and then the reasons not to believe it, and seventy years of family trees.",
+      "tags": [
+        "svg",
+        "webgl2",
+        "bibliography"
+      ]
+    },
+    {
+      "n": "be a dilophosaurus",
+      "u": "https://jurassic.mino.mobi/dilophosaurus/play/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2026-12-31",
+      "b": "2026-12-31",
+      "p": "dilophosaurus",
+      "surface": "jurassic",
+      "d": "Pilot a Dilophosaurus through eight years on a Kayenta riverbank in about eleven minutes. Hunt, fish, face down rivals with your crest, and mind your arms: the eight injuries you can pick up are the eight on the real skeleton. Where and how you die decides which museum specimen you become. A hand-written WebGL2 engine, with sculpted animals and feet that do not slide.",
+      "tags": [
+        "webgl2",
+        "webaudio",
+        "game"
+      ]
     }
   ],
   "notListed": [

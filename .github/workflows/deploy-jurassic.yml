@@ -17,7 +17,7 @@ name: Deploy Jurassic
 on:
   push:
     branches:
-      - 'claude/jurassic-forest-sounds-iym7ya'
+      - 'claude/focused-euler-jb7e1v'
     paths:
       - 'jurassic/**'
       - '.github/workflows/deploy-jurassic.yml'
@@ -39,6 +39,11 @@ jobs:
       # roster or from ISO 9613, ship nothing.
       - name: Gate on the surface selftest
         run: node test/soundscape.selftest.mjs
+
+      # /dilophosaurus/: citations land, the page is baked, the game's endings and
+      # injuries match the museum records, the animal measures what we say.
+      - name: Gate on the Dilophosaurus selftest
+        run: node test/dilophosaurus.selftest.mjs
 
       - name: Install wrangler
         run: npm install wrangler

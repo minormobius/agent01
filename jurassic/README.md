@@ -63,3 +63,9 @@ cp target/wasm32-unknown-unknown/release/jurassic_engine.wasm ../engine/jurassic
 ```
 
 `?plot=<n>` is a permalink: the same number grows the same forest anywhere.
+
+## Also here
+
+[`dilophosaurus/`](dilophosaurus/) is a sourced page about *Dilophosaurus
+wetherilli*, with a game in which you live as one:
+[jurassic.mino.mobi/dilophosaurus/](https://jurassic.mino.mobi/dilophosaurus/).

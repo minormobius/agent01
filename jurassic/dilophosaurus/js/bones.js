@@ -1,0 +1,37 @@
+// What is known about each bone. Keys are skeleton.js ids without the side
+// letter. Everything is from Marsh & Rowe (2020) unless `src` says otherwise.
+
+const MR = ['marshrowe2020'];
+export const BONES_INFO = {
+  crest: { n: 'Crest', t: 'Two thin blades, one each side, made by the nasal and lacrimal bones together. They rise at about 80° from the skull roof and stand tallest above the eighth upper tooth. Only UCMP 77270 keeps enough to show the shape. In life they were almost certainly covered in keratin, and may have been a good deal taller.', src: MR },
+  nasal: { n: 'Nasal', t: 'Forms the top of the snout and the front part of the crest. Air spaces from the snout run up into it.', src: ['marshrowe2020', 'brown2021'] },
+  lacrimal: { n: 'Lacrimal', t: 'The bar in front of the eye. It makes the back of the crest and ends in a finger-like prong pointing backward, one of the features that defines the species.', src: MR },
+  premaxilla: { n: 'Premaxilla', t: 'The tip of the snout, with four teeth. The gap behind it was long read as a weak, flexible joint. In fact the two bones lock together, and Marsh and Rowe call the joint strong and immobile.', src: MR },
+  maxilla: { n: 'Maxilla', t: 'The main tooth-bearing bone of the upper jaw. The paratype has 12 teeth in it, UCMP 77270 has 14 sockets. The teeth curve backward and are serrated front and back. The large opening behind held an air sac.', src: MR },
+  jugal: { n: 'Cheekbones', t: 'The jugal and quadratojugal, a strut under the eye. The first skeleton has this whole side of the skull, badly crushed, crest included. Nobody recognised the crest for what it was until the 1964 skull showed them.', src: ['marshrowe2020', 'brown2021'] },
+  temporal: { n: 'Postorbital and squamosal', t: 'They frame the openings behind the eye where the jaw-closing muscles sat.', src: MR },
+  quadrate: { n: 'Quadrate', t: 'The bone the lower jaw hinges on.', src: MR },
+  braincase: { n: 'Braincase', t: 'Known in detail from the small TMM 47006-1, which was CT-scanned. Both inner ears survive, down to the semicircular canals that kept its balance. The outside is riddled with air pockets, far more than in the Chinese Sinosaurus.', src: MR },
+  dentary: { n: 'Dentary', t: 'The front of the lower jaw: 17 tooth sockets in the paratype, 16 in UCMP 77270. It narrows behind a small “chin” at the sixth tooth.', src: MR },
+  postdentary: { n: 'Rear of the lower jaw', t: 'A pyramid-shaped bump on the surangular gave the jaw muscles a stronger hold, and the window in the side of the jaw is unusually small. Both are diagnostic, and both suggest a harder bite than the old picture allowed.', src: ['marshrowe2020', 'brown2021'] },
+  neck: { n: 'Neck', t: 'Long, and hollowed by air sacs. The spines on top are stepped, with a raised cap that looks like a cross from above, one of the features that defines the species. By their shape 14 vertebrae count as neck, where ten is the primitive number. One of UCMP 77270’s neck ribs was broken in life and healed.', src: MR },
+  trunk: { n: 'Back', t: 'With the neck, 24 vertebrae in front of the hips. TMM 47006-1 keeps all but the first. Extra bony struts under the side processes mark out the middle of the back.', src: MR },
+  sacrum: { n: 'Sacrum', t: 'Four vertebrae joined to the hips. In UCMP 77270 they are fused to the hip bones, a sign of maturity. In the others they are not.', src: MR },
+  tail: { n: 'Tail', t: 'The holotype has 38 tail vertebrae in place. Welles thought there were 44 in life. That makes the tail roughly half the animal’s length.', src: ['marshrowe2020', 'welles1984'] },
+  chevrons: { n: 'Chevrons', t: 'Small Y-shaped bones slung under the tail to shelter its blood vessels. The first dozen or so are preserved in the holotype. Those muscles alongside pulled the thigh back at every step.', src: ['marshrowe2020'] },
+  ribs: { n: 'Ribs', t: 'Mostly fragments. The chest ribs lack the air pockets seen in later theropods.', src: MR },
+  gastralia: { n: 'Belly ribs', t: 'A basket of thin bones in the belly wall. Three blocks survive with the holotype, out of order.', src: MR },
+  scapula: { n: 'Shoulder blade and coracoid', t: 'Fused into one piece in UCMP 77270, still separate in the holotype. The holotype’s left blade was broken and healed. No wishbone has been found, though close relatives had one.', src: ['marshrowe2020', 'senterjuengst2016'] },
+  humerus: { n: 'Upper arm', t: 'Could swing back until it nearly lined up with the shoulder blade, but not forward past straight down. The whole arc is about 85°. The holotype’s right one is twisted about 35° out of true.', src: ['sentersullivan2019', 'senterjuengst2016'] },
+  ulna: { n: 'Ulna', t: 'The elbow moved through only about 48° and never straightened. The left one in the holotype has an infected puncture.', src: ['sentersullivan2019', 'senterjuengst2016'] },
+  radius: { n: 'Radius', t: 'It could not roll around the ulna, so the palms always faced inward. The holotype’s left radius healed crooked, and the right one carries three tumours.', src: ['sentersullivan2019', 'senterjuengst2016'] },
+  hand: { n: 'Hand', t: 'Four digits: three that work, with curved claws, and a fourth shrunk to a peg. The thumb has the biggest claw, and it could swing through a right angle. The fingers bent backward a long way, which helps when you grab something large.', src: ['marshrowe2020', 'sentersullivan2019'] },
+  ilium: { n: 'Ilium', t: 'The big hip blade. The leg muscles anchored on it covered about 380 cm² a side in one reconstruction.', src: ['marshrowe2020', 'snively2019'] },
+  pubis: { n: 'Pubis', t: 'Points down and forward. Complete only in TMM 43646-1.', src: MR },
+  ischium: { n: 'Ischium', t: 'Points down and back. A theropod sitting in Utah mud left the print of the pad over the ends of these two bones.', src: ['marshrowe2020', 'milner2009'] },
+  femur: { n: 'Thigh', t: 'About as long as the shin. Thigh, shin and long foot bones together come to 1412 mm.', src: ['marshrowe2020', 'dececchi2020'] },
+  tibia: { n: 'Shin', t: 'TMM 43646-1 has a small rounded bone lying at this knee. If it is a kneecap, it is the oldest known on the line to birds.', src: MR },
+  fibula: { n: 'Fibula', t: 'The slim outer bone of the shin.', src: MR },
+  meta: { n: 'Ankle and long foot bones', t: 'The heel never touches the ground in walking. The small first toe hangs well up the side.', src: MR },
+  foot: { n: 'Toes', t: 'Three toes on the ground, the middle one longest: the same plan as Eubrontes footprints. A survey of 60 foot bones found no stress fractures.', src: ['marshrowe2020', 'lockley2026', 'rothschild2001'] },
+};

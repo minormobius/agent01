@@ -16,7 +16,7 @@ name: Build jurassic engine (wasm)
 on:
   push:
     branches:
-      - 'claude/jurassic-forest-sounds-iym7ya'
+      - 'claude/focused-euler-jb7e1v'
     paths:
       - 'jurassic/engine-rs/**'
       - '.github/workflows/build-jurassic-wasm.yml'

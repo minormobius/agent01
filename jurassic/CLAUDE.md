@@ -8,6 +8,11 @@ A Middle Jurassic forest floor you can walk around in, in the dark, by ear. The
 nine ensiferans of Gu et al. 2026 sing; you move a listener among them and the
 sound changes because the physics says it should.
 
+The surface has a second half, [`dilophosaurus/`](dilophosaurus/): a sourced page
+about one animal, and a game in which you are it. The two share nothing but the
+host. Everything from "The one thing to understand" to "Working on it" is about
+the forest; the other half has its own section below.
+
 ## Facts
 
 | | |
@@ -16,7 +21,7 @@ sound changes because the physics says it should.
 | Dir | `jurassic/` |
 | Endpoint | `jurassic.mino.mobi` |
 | Type | frontend (pure static; all computation client-side) |
-| Owning branch | `claude/jurassic-forest-sounds-iym7ya` |
+| Owning branch | `claude/focused-euler-jb7e1v` |
 | Deploy | [`.github/workflows/deploy-jurassic.yml`](../.github/workflows/deploy-jurassic.yml) |
 | Engine build | [`.github/workflows/build-jurassic-wasm.yml`](../.github/workflows/build-jurassic-wasm.yml) |
 | Uses | — |
@@ -152,7 +157,8 @@ be wrong.
 ```bash
 cd jurassic/engine-rs && cargo test --release     # the acoustics: ISO table, A. musicus, aliasing
 node jurassic/test/soundscape.selftest.mjs        # the COMMITTED artifact + the roster + the ecology
-node scripts/preflight.mjs                        # runs the selftest as part of the sweep
+node jurassic/test/dilophosaurus.selftest.mjs     # the other half: citations, bake, endings, anatomy
+node scripts/preflight.mjs                        # runs the selftests as part of the sweep
 ```
 
 After **any** change under `engine-rs/`, rebuild and commit the artifact:
@@ -173,9 +179,48 @@ source precisely to catch that.
 To change the acoustics of a species, edit `js/fauna.js` and nothing else. To
 change how stridulation works, edit `engine-rs/src/synth.rs` and rebuild.
 
+## `dilophosaurus/`: the page and the game
+
+`/dilophosaurus/` is prose, seven interactive figures and a bibliography.
+`/dilophosaurus/play/` is the game. No build step on the server, no libraries.
+
+**`index.html` is baked. Do not edit it.** Edit `tools/page.html` (the words,
+with citations written `[[key]]` or `[[key;key]]`) or the data modules, then:
+
+```bash
+node jurassic/dilophosaurus/tools/bake.mjs        # page.html + js/*.js → index.html
+node jurassic/test/dilophosaurus.selftest.mjs
+```
+
+| file | holds |
+|---|---|
+| `js/sources.js` | the bibliography. `read` says how much of each source was read (`full`, `part`, `abstract`, `via`) and the page prints it. Never promote one without reading it |
+| `js/specimens.js` | the five skeletons and two other fates, with the bones each keeps (Marsh & Rowe 2020). These are also the game's endings |
+| `js/notes.js` | the 26 field notes, and `INJURY`, the eight injured bones (Senter & Juengst 2016) |
+| `js/bones.js`, `js/skeleton.js`, `js/arms.js`, `js/figures.js` | what each bone is, and the drawings as SVG strings. No DOM, so the bake can print them |
+| `js/page.js` | enhancement only. The page reads without it |
+| `engine/` | WebGL2 renderer, world, rig, simulation and sound, all written here. `stage.js` puts a `Sim` on a canvas; the game and the page's hero both use it |
+| `engine/animals.bin.gz` | the seven sculpted animals, built by `tools/sculpt.mjs` and committed. `--check` compares it with its recipe |
+| `js/outlines.js` | silhouettes, from `tools/outlines.mjs`; re-run it after `sculpt.mjs` |
+
+Things to keep:
+
+- **A claim needs a source, and a number says what kind it is** (measured,
+  modelled, argued). Colour, skin, eyes and the keratin on the crest are ours,
+  and the page says so.
+- **No quarry coordinates.** General areas only. The bones belong to the Navajo
+  Nation; UCMP and TMM hold them in trust.
+- **Figures** are cropped from CC BY or public-domain papers and credited in
+  their captions. Figure 66 of Marsh & Rowe and figure 5 of Milner et al. are
+  artists' work used by permission and are not ours to reuse.
+- **Feet do not slide.** The toe is pinned where it lands and the leg is solved
+  back from it. The selftest measures it at five speeds.
+- `?still` keeps the page's hero a photograph; `?touch` forces the touch layout
+  in the game; `?keep` lets a test read the canvas back.
+
 ## Deploying
 
-Pushes to `claude/jurassic-forest-sounds-iym7ya` that touch `jurassic/**`
+Pushes to `claude/focused-euler-jb7e1v` that touch `jurassic/**`
 trigger [`deploy-jurassic.yml`](../.github/workflows/deploy-jurassic.yml).
 **`main` does not deploy this or anything else** — see ../CLAUDE.md. The sandbox
 cannot reach Cloudflare, so push to the branch rather than running `wrangler

@@ -2,6 +2,7 @@
 # harness, or node bookkeeping. (README.md stays; index.html links to it.)
 engine-rs/
 test/
+dilophosaurus/tools/
 node_modules/
 package.json
 package-lock.json
