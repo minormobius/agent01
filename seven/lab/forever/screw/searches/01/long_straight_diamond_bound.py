@@ -1,4 +1,4 @@
-"""Bound the low-chord parameter set at center 5 with the nine-star patch frozen."""
+"""Classify all injective completions at center 5 with the nine-star patch frozen."""
 
 from collections import Counter
 from long_straight_diamond import patch
@@ -20,6 +20,40 @@ def collision(p, i, j, a, b, c):
 
     return same(det(a,b,c,i), -det(a,b,c,j)) and same(
         det(i,j,a,b), det(i,j,b,c), det(i,j,c,a))
+
+
+def pinch(a, b, c, x, y):
+    """Exclude link order x,y,a,b,c on both sides of y = b, including equality."""
+    def det(r, s, t):
+        return dot(r, cross(s, t))
+
+    # y-b is parallel to w on the circle z.a = 1/2. Its coefficient
+    # has the sign of det(a,b,y). Keep the zero case in the proof.
+    w = cross(a, add(b, y))
+    return all(z.lo > 0 for z in (
+        rat(1, 2) + dot(b, y),
+        -det(a, b, c), -det(w, b, c), det(c, y, a),
+        -det(x, a, b), -det(b, x, w), det(a, x, y),
+    ))
+
+
+def pattern(p):
+    """Every chord comparison and every determinant sign except slot 4."""
+    short = {(0, 3), (0, 4), (4, 6)}
+    for i in range(7):
+        for step in (2, 3):
+            j = (i + step) % 7
+            ds = norm2(sub(p[i], p[j]))
+            if tuple(sorted((i, j))) in short:
+                if ds.hi >= Q:
+                    return False
+            elif ds.lo <= Q:
+                return False
+        if i != 4:
+            z = dot(p[i-1], cross(p[i], p[(i+1) % 7]))
+            if (z.lo <= 0 if i in (0, 3) else z.hi >= 0):
+                return False
+    return True
 
 
 def verify():
@@ -50,11 +84,10 @@ def verify():
                               (two + two*q).inv())
                 for m, z in enumerate(TESTS):
                     if collision(p, *z):
-                        hist[m] += 1
+                        hist["pierce", m] += 1
                         return
-                if sum(norm2(sub(p[i], p[ring[(j+s) % 7]])).lo > Q
-                       for j, i in enumerate(ring) for s in (2, 3)) >= 11:
-                    hist[-1] += 1
+                if pinch(p[30], p[4], p[7], p[33], p[34]):
+                    hist["pinch"] += 1
                     return
                 if depth >= 8:
                     for i in range(7):
@@ -63,12 +96,12 @@ def verify():
                             z = [dot(b,cross(c,e)), -dot(a,cross(c,e)),
                                  -dot(e,cross(a,b)), dot(c,cross(a,b))]
                             if all(x.lo > 0 for x in z) or all(x.hi < 0 for x in z):
-                                hist[99]+=1
+                                hist["arcs"] += 1
                                 return
-        if depth == 38:
-            print("open", chart, sign, lo, hi)
-            hist["open", chart, sign] += 1
-            return
+                if sign == 1 and pattern([p[i] for i in ring]):
+                    hist["pattern"] += 1
+                    return
+        assert depth < 38, ("unresolved", chart, sign, lo, hi)
         m = (lo+hi)//2
         visit(lo, m, chart, sign, depth+1)
         visit(m, hi, chart, sign, depth+1)

@@ -42,10 +42,10 @@ def patch():
     return p, links
 
 
-def verify(close):
+def verify(close, guide=(6, 1, 2)):
     p, links = patch()
     if close:
-        grow(p, links, 5, [30, 4, 7, 6, 24], [(6, 1, 2)], 1)
+        grow(p, links, 5, [30, 4, 7, 6, 24], [guide], 1)
     g = disk(4)
     ids = {7: 0, 0: 1, 1: 2}
     for t, row in links.items():
@@ -65,6 +65,10 @@ def verify(close):
         v = [sub(p[j], p[t]) for j in row]
         L = test_star(v)
         h = [fold_sign(v, i) for i in range(7)]
+        if t == 5:
+            assert set(L) == {(i, j) for i, j in combinations(range(7), 2)
+                               if j-i not in (1, 6)} - {(0, 3), (0, 4), (4, 6)}
+            assert h == [1, -1, -1, 1, 1 if guide == (6, 1, 2) else -1, -1, -1]
         print(t, L, h)
         assert len(L) == (11 if t == 5 else 7 if t in (3, 4) else 8)
         assert [i for i, s in enumerate(h) if not s] == ([1] if t in (7, 1) else [])
@@ -93,3 +97,4 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O")
     verify(False)
     verify(True)
+    verify(True, (2, 0, 2))
