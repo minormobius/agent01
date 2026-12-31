@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[An exponential lower bound on motion and a sharp 101-site repair](moving_support.md)** · [All 854 transitions](moving_support.py) · [Exact minimum](long_straight_support.py)
+
 **[A complete fourth ring and a local extension criterion](long_straight_transfer.md)** · [Exact disk](long_straight_disk4.py) · [Uniform checks](long_straight_transfer.py)
 
 **[Fourth ring · 52 individual closures and 49 together](long_straight_frontier.md)** · [One blocked star](long_straight_69.py) · [Two one-vertex repairs](long_straight_frontier.py) · [Joint replay](long_straight_frontier_joint.py)
