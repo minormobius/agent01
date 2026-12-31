@@ -1,8 +1,8 @@
 """Replays the numbers in tworing.md with numpy alone. Floating point: evidence, not a proof.
 
-tworing.npz holds the two rules, the hardest patches met and the balanced mixtures. A patch is a corner 0, its neighbours
+tworing.npz holds the rule, the hardest patches met and the balanced mixtures. A patch is a corner 0, its neighbours
 1..7 and the 21 corners two steps away: 29 positions, then 29 velocities. The payments of one star come from rule_check.py.
-The search code (tworing_search.py) uses jax and its own formulas; nothing is imported from it."""
+The search code (tworing_search/) uses jax and its own formulas; nothing is imported from it."""
 import json, os
 from itertools import combinations
 import numpy as np
@@ -95,16 +95,14 @@ def cancel(X, sp):
     return max([w]+[abs(far(P, V, 0, k)+far(P, V, k, 0)).max() for k in range(8, 29)])
 
 if __name__ == '__main__':
-    d = np.load(os.path.join(H, 'tworing.npz'))
-    for s in ('0.075', '0.05'):
-        X, c = d['hard_'+s], d['rule_'+s]; sp = float(s)
-        assert max(faults(x) for x in X) < 1e-6 and not any(crossings(x[:87].reshape(29, 3)) for x in X) and abs(c).max() <= 20+1e-9
-        print('%s: payments cancel across edges and across two steps to %.0e' % (s, max(cancel(x, sp) for x in X)))
-        for e in d['works_'+s]:
-            lo = min(score(x, e, sp)@c for x in X); assert lo > 0
-            print('   rule for %s, %d hard patches without crossing, at exponent %-5g lowest score %.2f' % (s, len(X), e, lo))
-    for nm, n in (('one_0.075', 112), ('one_0.05', 112)):
-        w, X = d['bal_'+nm][:, 0], d['bal_'+nm][:, 1:]; s = float(nm[4:]); Y = np.array([score(x, s, s)[:n] for x in X])
-        cr = np.array([crossings(x[:87].reshape(29, 3)) > 0 for x in X]); assert w.min() > 0 and abs(w.sum()-1) < 1e-9 and max(faults(x) for x in X) < 1e-6
+    d = np.load(os.path.join(H, 'tworing.npz')); X, c = d['hard'], d['rule']; sp = .05          # sp: the power used inside one of the twelve numbers of a star
+    cr = np.array([crossings(x[:87].reshape(29, 3)) > 0 for x in X]); w = max(faults(x) for x in X); assert w < 1e-6 and abs(c).max() <= 20+1e-9
+    print('%d hard patches, %d of them cross themselves; worst fault %.0e; payments cancel across edges and across two steps to %.0e' % (len(X), cr.sum(), w, max(cancel(x, sp) for x in X)))
+    for e in d['works']:
+        lo = min(score(x, e, sp)@c for x in X); assert lo > 0; print('   the rule at exponent %-6g lowest score %.2f' % (e, lo))
+    print('   the rule at exponent 0.03   lowest score %.2f (it fails there)' % min(score(x, .03, sp)@c for x in X))
+    for nm in sorted(k for k in d.files if k.startswith('bal_one')):
+        w, X = d[nm][:, 0], d[nm][:, 1:]; s = float(nm[8:]); Y = np.array([score(x, s, s)[:112] for x in X])
+        assert w.min() > 0 and abs(w.sum()-1) < 1e-9 and max(faults(x) for x in X) < 1e-6 and not any(crossings(x[:87].reshape(29, 3)) for x in X)
         res = abs(w@Y).max(); assert res < 1e-5
-        assert not cr.any(); print('%g: %d patches without crossing balance in the %d one-star terms, residual %.0e against %.1f' % (s, len(X), n, res, (w@abs(Y)).max()))
+        print('%g: %d patches without crossing balance in the 112 one-star terms, residual %.0e against %.1f' % (s, len(X), res, (w@abs(Y)).max()))

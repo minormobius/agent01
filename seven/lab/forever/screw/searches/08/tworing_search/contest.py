@@ -1,8 +1,8 @@
 """The contest behind tworing.md. Needs numpy, scipy and jax. Floating point.
-    SPHI=0.05 python3 contest.py EXPONENT SECONDS PROCESSES TAG      TAG starting with f: patches may not cross themselves
-A linear program picks coefficients (at most 20), attackers bend exact patches of 29 corners against it. One pool of patches, two
-programs: 112 one-star terms, and those plus 216 two-ring terms. State in contest_TAG.pkl; the same TAG continues.
-The reported runs used an earlier acceptance test, scaled to the fastest corner; strict.py replaces it here."""
+    SPHI=0.05 python3 contest.py EXPONENT SECONDS PROCESSES TAG
+A linear program picks coefficients (at most 20) for all 328 terms. Attackers bend exact patches of 29 corners against it, in four ways: crossing
+allowed or not, from hard patches or after a walk with random goals. State in contest_TAG.pkl; the same TAG continues.
+The reported run started from 84,158 patches of earlier contests; this file starts from the hard ones in tworing.npz."""
 import sys,time,os,pickle,glob
 S0=float(sys.argv[1]); LIM=float(sys.argv[2]); NP=int(sys.argv[3]); tag=sys.argv[4]; KEEP=(LIM,NP,tag); sys.argv=['x',str(S0),'0','1','x']
 import lq; from lq import *; import two; from two import NB,N,un as un2,info,ej,ge as ge2,ij,gi as gi2,tj,feas,rnd
@@ -39,12 +39,15 @@ def terms(x,s=S0):
     return J.concatenate(f)
 T1=jax.jit(terms); TB=jax.jit(jax.vmap(terms)); HV=jax.jit(jax.value_and_grad(lambda x,c:terms(x)@c)); NA=112
 from strict import strict
+NBN=np.array(NB)
+def offpole(x):                 # an exact pole needs the half split, which the jax formulas do not do; come near it instead
+    P=x[:87].reshape(29,3); V=x[87:].reshape(29,3); d=V[:8]/np.linalg.norm(V[:8],axis=1)[:,None]; return (1-abs(np.einsum('vik,vk->vi',P[NBN]-P[:8][:,None],d))).min()>1e-9
 def ok(x):
-    with np.errstate(all='ignore'): return bool(np.isfinite(x).all() and np.linalg.norm(x[87:].reshape(29,3),axis=1).min()>1e-12 and strict(np.asarray(x)[None])[0].max()<1e-6)
+    with np.errstate(all='ignore'): return bool(np.isfinite(x).all() and np.linalg.norm(x[87:].reshape(29,3),axis=1).min()>1e-12 and strict(np.asarray(x)[None])[0].max()<1e-6 and offpole(np.asarray(x)))
 def attack(a):
     seed,cs,X,stars,T=a; rng=np.random.default_rng(seed); t0=time.time(); out=[]; k=0
     while time.time()-t0<T:
-        c=cs[rng.integers(len(cs))]; q=rng.random(); k+=1
+        c=cs[rng.integers(len(cs))]; q=rng.random() if not os.environ.get('WARM') else .9; k+=1
         if q<.35 and len(stars): x=rnd(rng,stars[rng.integers(len(stars))],rng.uniform(.1,.6))
         elif q<.6 or not len(X): x=rnd(rng,None,rng.uniform(.2,.6)); x[3*N:]*=np.repeat(np.exp(rng.normal(0,rng.uniform(.1,2.),N)),3)
         else:
@@ -102,6 +105,24 @@ def mixed(a):
             _,o=attackf((int(rng.integers(1<<31)),cs,[x],[],1.5)); out+=o
     finally: os.environ.pop('WARM',None)
     return k,out
+def wanderc(a):
+    """as the wander half of mixed, but patches may cross"""
+    seed,cs,X,stars,T=a; rng=np.random.default_rng(seed); t0=time.time(); out=[]; k=0; os.environ['WARM']='1'; sc=np.percentile(abs(np.array(TB(X))),90,axis=0)+1e-6
+    try:
+        while time.time()-t0<T:
+            x=X[rng.integers(len(X))]; k+=1
+            for _ in range(rng.integers(1,4)):
+                c=rng.normal(0,1,len(sc))/sc*(rng.random(len(sc))<.1); _,o=attack((int(rng.integers(1<<31)),[c],[x],[],.6)); out+=o[-1:]
+                if o: x=o[-1][2]
+            _,o=attack((int(rng.integers(1<<31)),cs,[x],[],1.5)); out+=o
+    finally: os.environ.pop('WARM',None)
+    return k,out
+def fairwander(a): return mixed((a[0]//4*4,)+tuple(a[1:]))
+def fairnear(a): return attackf(a)
+def crossnear(a): return attack(a)
+KIND=[crossnear,wanderc,fairwander,fairnear]
+def anyattack(a):
+    i,b=a; k,o=KIND[i%4](b); return k,[(float(HV(q[2],b[1][0])[0]),i%4,q[2]) for q in o]
 def lpfit(Y,c,cap):
     nf=Y.shape[1]; act=np.argsort(Y@c)[:1200] if c is not None else np.arange(min(len(Y),1500))
     for _ in range(25):
@@ -111,18 +132,14 @@ def lpfit(Y,c,cap):
         act=np.union1d(act[v[act]<mu+4],bad)
     return c,mu
 if __name__=='__main__':
-    fn=f'contest_{tag}.pkl'; T=time.time(); pool=get_context('spawn').Pool(NP); st=pickle.load(open(fn,'rb')) if os.path.exists(fn) else None
-    import json; bal=[np.array(e['stars']) for e in RJ['balanced']]; stars=np.concatenate(bal)
-    PT=(lambda z:np.concatenate([z['hard_0.075'],z['hard_0.05'],z['bal_one_0.075'][:,1:]]))(np.load(os.path.join(HERE,'..','tworing.npz')))   # my runs started from 781 patches of the four large sheets
-    X=st['X'] if st else np.array([p for p in PT if ok(p)]); Y=np.array(TB(X)); cA=st['cA'] if st else None; cB=st['cB'] if st else None; k=0
-    print(tag,'s',S0,'terms',Y.shape[1],'start patches',len(X),flush=True)
+    fn=f'contest_{tag}.pkl'; T=time.time(); pool=get_context('spawn').Pool(NP); st=pickle.load(open(fn,'rb')) if os.path.exists(fn) else None; X=st['X'] if st else np.array([x for x in np.load(os.path.join(HERE,'..','tworing.npz'))['hard'] if ok(x)]); cB=st['cB'] if st else None; k=0
+    Y=np.concatenate([np.array(TB(X[i:i+4000])) for i in range(0,len(X),4000)]); print(tag,'s',S0,'phi',SP,'start patches',len(X),flush=True)
+    stars=np.concatenate([np.array(e['stars']) for e in RJ['balanced']])
     while time.time()-T<LIM:
-        k+=1; cA,mA=lpfit(Y[:,:NA],cA,50. if FAIR else 2.); cB,mB=lpfit(Y,cB,1e4 if not FAIR else 300.)
-        cs=[np.r_[cA,np.zeros(Y.shape[1]-NA)],cB]; cs=cs if mA>1e-4 else [cB]
-        near=np.r_[X[np.random.default_rng(k).choice(len(X),100)],X[np.argsort(Y@cB)[:150]],X[np.argsort(Y[:,:NA]@cA)[:100]],X[-150:]]
-        W=pool.map(mixed if FAIR else attack,[(int(time.time()*10)*4+i,cs,near,stars,60.) for i in range(NP)]); n=sum(w[0] for w in W); W=[o for w in W for o in w[1]]
-        new=np.array([w[2] for w in W]); yn=np.array(TB(new)) if len(new) else np.zeros((0,Y.shape[1]))
-        print(tag,'round',k,'%ds'%(time.time()-T),'patches',len(X),'attacks',n,'kept',len(new),'| one-star terms: margin %.4f worst %.3f | with two-ring terms: margin %.4f worst %.3f'%(mA,(yn[:,:NA]@cA).min(initial=99),mB,(yn@cB).min(initial=99)),flush=True)
-        if len(new): X=np.r_[X,new]; Y=np.r_[Y,yn]
-        pickle.dump(dict(X=X,cA=cA,mA=mA,cB=cB,mB=mB,s=S0),open(fn,'wb'))
+        k+=1; cB,mB=lpfit(Y,cB,1e4); r=np.random.default_rng([k,int(time.time())]); near=np.r_[X[r.choice(len(X),150)],X[np.argsort(Y@cB)[:200]],X[-150:]]; far=X[r.choice(len(X),600)]
+        pickle.dump(dict(X=X,cB=cB,mB=mB,s=S0),open(fn,'wb'))
         if mB<1e-6: print('balanced'); break
+        W=pool.map(anyattack,[(i,(int(r.integers(1<<31)),[cB],far if i%4 in(1,2) else near,stars,60.)) for i in range(NP)],chunksize=1); n=[w[0] for w in W]; W=[o for w in W for o in w[1]]
+        new=np.array([w[2] for w in W]); kd=np.array([w[1] for w in W]); yn=np.array(TB(new)); v=yn@cB
+        print(tag,'round',k,'%ds'%(time.time()-T),'patches',len(X),'margin %.3f'%mB,'kept',len(new),'lowest by kind',*['%s %.1f'%(m,v[kd==j].min(initial=99)) for j,m in enumerate(('cross','cross-wander','wander','near'))],flush=True)
+        X=np.r_[X,new]; Y=np.r_[Y,yn]
