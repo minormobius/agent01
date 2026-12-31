@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 147 next edges and four independent obstructions](long_straight_gates.md)** · [Circle replay](long_straight_gates.py) · [Guides and obstructions](long_straight_gates.json)
+
 **[An exponential lower bound on motion and a sharp 101-site repair](moving_support.md)** · [All 854 transitions](moving_support.py) · [Exact minimum](long_straight_support.py)
 
 **[A complete fourth ring and a local extension criterion](long_straight_transfer.md)** · [Exact disk](long_straight_disk4.py) · [Uniform checks](long_straight_transfer.py)
