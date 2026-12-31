@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Refitting two stars and a six-vertex obstruction](long_straight_hinge_pair.md)** · [Exact replay](long_straight_hinge_pair.py)
+
 **[The complete interval of motion at the tenth star](long_straight_motion.md)** · [Endpoint and separation proof](long_straight_motion.py)
 
 **[Nine low stars force exactly eleven long chords at the tenth closure](long_straight_diamond.md)** · [Exact placement](long_straight_diamond.py) · [Full two-branch proof](long_straight_diamond_bound.py)

@@ -46,6 +46,17 @@ def verify(close, guide=(6, 1, 2)):
     p, links = patch()
     if close:
         grow(p, links, 5, [30, 4, 7, 6, 24], [guide], 1)
+    result = audit(p, links, 11)
+    if close:
+        L, h = result[5]
+        assert set(L) == {(i, j) for i, j in combinations(range(7), 2)
+                           if j-i not in (1, 6)} - {(0, 3), (0, 4), (4, 6)}
+        assert h == [1, -1, -1, 1, 1 if guide == (6, 1, 2) else -1, -1, -1]
+
+
+def audit(p, links, last):
+    close = 5 in links
+    result = {}
     g = disk(4)
     ids = {7: 0, 0: 1, 1: 2}
     for t, row in links.items():
@@ -65,12 +76,9 @@ def verify(close, guide=(6, 1, 2)):
         v = [sub(p[j], p[t]) for j in row]
         L = test_star(v)
         h = [fold_sign(v, i) for i in range(7)]
-        if t == 5:
-            assert set(L) == {(i, j) for i, j in combinations(range(7), 2)
-                               if j-i not in (1, 6)} - {(0, 3), (0, 4), (4, 6)}
-            assert h == [1, -1, -1, 1, 1 if guide == (6, 1, 2) else -1, -1, -1]
+        result[t] = (L, h)
         print(t, L, h)
-        assert len(L) == (11 if t == 5 else 7 if t in (3, 4) else 8)
+        assert len(L) == (last if t == 5 else 7 if t in (3, 4) else 8)
         assert [i for i, s in enumerate(h) if not s] == ([1] if t in (7, 1) else [])
         for i, j in enumerate(row):
             faces.add(tuple(sorted((t, j, row[i-1]))))
@@ -90,6 +98,7 @@ def verify(close, guide=(6, 1, 2)):
         n += 1
     print("vertices, faces, pairs", len(p), len(faces), n)
     assert (len(p), len(faces), n) == ((35, 43, 903) if close else (33, 40, 780))
+    return result
 
 
 if __name__ == "__main__":
