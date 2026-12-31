@@ -46,6 +46,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `steer.py` | how far a sheet is from being able to move outwards, and a prototype that steers it there (no contact yet) |
 | `outward.cpp` | the same with contact: bends a finished sheet until it can move outwards and never lets it cross itself |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
+| `voids.cpp`, `fill.sh`, `voids.sh`, `tostate.py` | layer 8 with some corners of ring 7 left unfinished: fill it fan by fan, or choose the voids first and grow the rest; `voids` closes a nearly right sheet exactly, opening more voids only where the springs still pull |
 | `deep.sh` | the long recipe for layer 8 |
 
 ## Speed
@@ -449,6 +450,19 @@ There is no misfit in the tiling either, as every piece can know its address in 
 | 6 | 16 | 0.64 | 1,412 | 0% (least 194) |
 
 So it is not the boundaries that stop it. Each half has grown into the room the other one needs. The stack is the way round that: every piece starts at once, and the surface below tells each where to lie.
+
+## Layer 8 with voids
+
+If some corners of ring 7 are allowed to stop there (a *void*: a corner that never gets its seven triangles), how many are needed before the rest of layer 8 is an exact sheet? Ring 7 has 2,639 corners.
+
+Two ways to ask it:
+
+- **The solver chooses the voids** (`fill.sh`): start from an exact 7-layer sheet, add the fans of layer 8 one at a time, keep those that fit, then stiffen and close with `voids.cpp`.
+  `data/voids_8_1317.bin` is the first result, a minute of filling on one core: 1,317 voids, 11,211 triangles, passes `check.py`.
+- **The voids are chosen first, at random** (`voids.sh`, `roll --voids SHARE`), then everything else has to grow. With 50% and with 35% of the corners left open all the rest grew, but the sheets did not become exact:
+  a few creases in rings 5 to 7 had closed on an edge (worst edge 1.3e-4 and 3.9e-4 off). They come from the stars of layer 7 that this procedure cuts and grows again. Filling does not touch layer 7.
+
+Opening voids in a jammed 8-layer sheet does not work: at 2,085 voids its worst edge was still 0.5% off, held by the same kind of crease.
 
 ## Next
 
