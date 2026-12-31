@@ -540,6 +540,27 @@ None of the eight went onto the 64 in a five-minute run. So the cluster was buil
 
 **What is not settled.** The low sheets leave off part of the first hard cluster: `cluster_20_96` lacks 242, 243, 245, 246 and 263 to 265, and triangles 1, 159 and 174. The 106 has some of those and lies at 0.347; the 116 has all of them and lacks the second cluster. **No sheet yet holds both clusters complete, and every sheet that comes near to it lies farther out.** That may be a real cost of having both, or the route again. It is the next thing to test. Triangle 1 is a third small knot: it came off when 290 went on, and went back on in one run only.
 
+### Both clusters in one piece, and a trapped ring
+
+**Both hard clusters are complete in one certified piece**: `both_clusters_74`, every planned triangle on, both locks. It grew to `both_clusters_115`. The sheets `both_clusters_89` and `both_clusters_116` hold both clusters but not triangle 1.
+
+| Sheet | Triangles | Finished corners | Triangle 1 | Gap 0.003 | 0.002 | 0.001 |
+| --- | ---: | ---: | --- | ---: | ---: | ---: |
+| a run without 1 | 73 | 9 | off | 0.347 | 0.322 | 0.292 |
+| `both_clusters_74` | 74 | 10 | on | 0.409 | 0.402 | 0.396 |
+| `both_clusters_116` | 116 | 16 | off | 0.432 | 0.403 | 0.371 |
+| `both_clusters_115` | 115 | 16 | on | 0.426 | 0.418 | 0.411 |
+
+With triangle 1 the distance jumps to 0.4 and then hardly moves from 74 to 115 triangles. All 210 good orders agree on every pair in the 74, so another order from the list would not help. So the 0.4 was traced.
+
+**A ring of 41 triangles holds it there.** Taking triangles away while the distance stayed above 0.38 left `ring_41_trapped`: 41 triangles, 7 layers, no complete lock, 0.379. Without triangle 159 the same sheet falls to 0.03. Without 20 and 21 it falls to 0.03 too. So the last triangle that closes the ring costs 0.35.
+
+**That is a trap and not an obstruction.** With 159 put back near the fold, or 20 and 21 put back near the fold, the same 41 triangles in the same order lie at **0.086** at gap 0.001, from both starts. From scratch within 0.25 of the fold one order in 155 opened as well. The two positions seem not to be joined by a path the pull can find. [ring.sh](ring.sh) shows all of this in about five minutes.
+
+So **a sheet can hold the right order and still be wound the wrong way**, and pulling in cannot mend that. The test that finds it is: take triangles away until one more makes the sheet fall in, then put that one back near the fold. Every distance in the tables above may contain such a trap, the 0.4 of `both_clusters_115` almost certainly does.
+
+**Grown again from the good ring**, the first round reached 64 triangles with 9 finished corners at **0.108** (gap 0.001). It is without 290 and 291, so neither lock is complete, and it is not yet comparable with the tables.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -598,7 +619,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Both clusters in one small piece: 1, 159, 174, 242 to 246 and 263 to 265 onto `cluster_20_60`, or from scratch. How far out is it at gap 0.001?
+1. From `ring_41_near`: put on 290 and 291, both locks and both clusters. How far out at gap 0.001? If it jumps, look for another trapped ring with the same test.
 1. From that, the whole 124.
 1. Then 396.
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?

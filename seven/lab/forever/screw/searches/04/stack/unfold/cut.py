@@ -1,23 +1,16 @@
-"""Order fixed: strip triangles while at least K corner pairs stay locked, judged exactly by lockset.py.   cut.py BASE CENTRE SECONDS OUT SEED   env FIX (with a start motion), PATCH, K, LOCKS=output of lockset.py for the whole patch, STEP=first chunk"""
-import os,sys,json,time,io,contextlib,numpy as np
-base,cen,secs,out,seed=sys.argv[1],sys.argv[2],float(sys.argv[3]),sys.argv[4],int(sys.argv[5]);t0=time.time();src=open('lockset.py').read();rg=np.random.default_rng(seed);K=int(os.environ.get('K','10'))
-full=sorted(json.load(open(os.environ['PATCH'][1:]))['patch']);D=json.load(open(os.environ['FIX']));os.environ['IDLE']='4';Z_=json.load(open(os.environ['LOCKS']));LK=[tuple(p) for p in Z_['locked']];MV=[dict(zip(Z_['ids'],map(np.array,u))) for u in Z_['moves']]
-def test(keep,zero=3):
-    keep=sorted(keep);k={full.index(f):n for n,f in enumerate(keep)};json.dump({'patch':keep},open('_p'+out,'w'))
-    json.dump({'P':[],'order':[[k[a],k[b]] for a,b in D['order'] if a in k and b in k]},open('_o'+out,'w'))
-    s2=src.replace("left=set(ps);z0=0;t=0;bad=0;mov=[]\n","left={tuple(sorted((ix[a],ix[b]))) for a,b in LK if a in ix and b in ix}&set(ps);z0=0;t=0;bad=0;mov=[np.array([M_[int(v)] for v in used]) for M_ in MV]\n").replace("uu=(np.array(Dm['P'])-w).ravel();uu=uu/max(abs(uu).max(),1e-9)*20","uu=np.zeros(n3)").replace("uu=(np.array(Dm['P'])-w).ravel();uu=uu/abs(uu).max()*20","uu=np.zeros(n3)");os.environ.update(PATCH='@_p'+out,FIX='_o'+out,ZERO=str(zero),FAST='8');sys.argv=['x',base,cen,'6','40','_x'+out,str(int(rg.integers(1e6)))]
-    ns={'KEEPK':K,'LK':LK,'MV':MV,'__name__':'x'}
-    with contextlib.redirect_stdout(io.StringIO()): exec(s2,ns)
-    return ns['L_'] if len(ns['L_'])>=K and ns['z0']>=zero else False
-r=test(full);print('whole patch locked',len(r) if r else 0,f'{time.time()-t0:.0f}s',flush=True)
-keep=list(full);step=int(os.environ.get('STEP','24'));n=0
-while step>=1:
-    ex=list(keep);rg.shuffle(ex);ch=False
-    for i in range(0,len(ex),step):
-        if time.time()-t0>secs: break
-        c=[f for f in keep if f not in set(ex[i:i+step])];n+=1
-        if len(c)>3 and test(c): keep=c;ch=True
-    print(f'{time.time()-t0:.0f}s chunks of {step}: {len(keep)} triangles left, tests {n}',flush=True);json.dump({'patch':[int(f) for f in keep],'done':step},open(out,'w'))
-    if time.time()-t0>secs: break
-    step=step//2 if step>1 else (1 if ch else 0)
-r=test(keep,8);print('final',len(keep),'triangles, locked',len(r) if r else 0,r)
+"""Restrict a saved sheet to some of its triangles (places in the 396 list).   cut.py NAME OUT keep|drop 1,2,3    run in this folder
+Reads sheets/NAME.json, patches/NAME.json, patches/NAME_order.json; writes OUT.json, OUT_patch.json, OUT_order.json here-relative or anywhere."""
+import sys, json
+name, out, how, lst = sys.argv[1:5]; L = set(map(int, lst.split(',')))
+F = sorted(json.load(open('patches/ring_396.json'))['patch']); tri = json.load(open('patches/ring_396_corners.json')); at = {f: i for i, f in enumerate(F)}
+q0 = sorted(at[f] for f in json.load(open(f'patches/{name}.json'))['patch']); o = [(q0[a], q0[b]) for a, b in json.load(open(f'patches/{name}_order.json'))['order']]
+q = [i for i in q0 if (i in L) == (how == 'keep')]; r = {i: k for k, i in enumerate(q)}; D = json.load(open(f'sheets/{name}.json'))
+used0 = sorted({v for i in q0 for v in tri[i]}); used = sorted({v for i in q for v in tri[i]}); ix = {v: k for k, v in enumerate(used0)}; m = {v: k for k, v in enumerate(used)}
+assert D['T'] == [[ix[v] for v in tri[i]] for i in q0], 'corner numbering'
+D.update(P=[D['P'][ix[v]] for v in used], fold=[D['fold'][ix[v]] for v in used], T=[[m[v] for v in tri[i]] for i in q], ids=used, planes=[])
+json.dump(D, open(out + '.json', 'w')); json.dump({'patch': [F[i] for i in q]}, open(out + '_patch.json', 'w')); json.dump({'order': [[r[a], r[b]] for a, b in o if a in r and b in r]}, open(out + '_order.json', 'w'))
+s = {q[0]}; st = [q[0]]
+for x in st:
+    for y in q:
+        if y not in s and len(set(tri[x]) & set(tri[y])) == 2: s.add(y); st.append(y)
+print(name, len(q0), '->', len(q), 'triangles, in one piece', len(s) == len(q))
