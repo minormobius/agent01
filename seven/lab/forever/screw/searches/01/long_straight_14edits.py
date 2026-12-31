@@ -10,8 +10,9 @@ from long_straight_disk4 import ball
 from long_straight_disk5 import reference
 
 
-def augment(p, f, scopes, rules):
-    records = json.loads(Path(__file__).with_suffix(".json").read_text())
+def augment(p, f, scopes, rules, *, records=None):
+    if records is None:
+        records = json.loads(Path(__file__).with_suffix(".json").read_text())
     es = edges(f)
     required = list(scopes.values())
     for site, d in records:

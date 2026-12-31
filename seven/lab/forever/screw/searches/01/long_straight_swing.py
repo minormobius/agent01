@@ -89,7 +89,7 @@ def swings(p, f):
     return [swing(p, f, d) for d in data]
 
 
-def bound(required, rules):
+def enumerate_sets(required, rules, budget):
     from long_straight_14edits import reduced, ball, reference, exclude_small
     _, h = reference()
     fixed = set()
@@ -101,15 +101,20 @@ def bound(required, rules):
         # If a smaller solution is found, exclude_small asserts instead of
         # recording it. In the last layer no forced label is needed.
         if radius < 5:
-            count = sum(exclude_small(sets, pins, 16, [i], supports=supports)
+            count = sum(exclude_small(sets, pins, budget, [i], supports=supports)
                         for i in sorted(layer))
         else:
             assert fixed == set(range(232))
-            count = exclude_small(sets, pins, 16, supports=supports)
+            count = exclude_small(sets, pins, budget, supports=supports)
         found.append(set(supports))
         print("first layer, nodes, distinct sets", radius, count, len(found[-1]))
         fixed.update(layer)
     assert fixed == set(range(617))
+    return found
+
+
+def bound(required, rules):
+    found = enumerate_sets(required, rules, 16)
     assert list(map(len, found)) == [0, 0, 0, 0, 474, 7584]
     assert all(set(x).intersection(range(232)) == {205} for x in found[4])
     assert set.intersection(*map(set, found[4])) == {205, 311, 312, 532, 533}
