@@ -22,7 +22,7 @@ def paired(w, rows):
     return bool(collision(rows, signs))
 
 
-def exclude(p, f, data):
+def exclude(p, f, data, *, cover=joint):
     assert (len(p), len(f)) == (617, 847)
     left, right, cases = data
     t, i, a = left[0]
@@ -45,7 +45,7 @@ def exclude(p, f, data):
     for case in cases:
         valid(case, pool, es)
         scope.update(case)
-    ends = joint(p, left, right, [terms(*c) for c in cases], test=paired, depth_limit=36)
+    ends = cover(p, left, right, [terms(*c) for c in cases], test=paired, depth_limit=36)
     print("excluded, first charts, joint and empty", t, stats, ends)
     return t, scope - {617, 618, 619}
 
