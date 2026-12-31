@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Two moving ends · Sixteen old positions must change](long_straight_swing.md)** · [Full replay](long_straight_swing.py)
+
 **[Fourteen old positions must change · Two pairs forced at fourteen](long_straight_14edits.md)** · [Full replay](long_straight_14edits.py)
 
 **[271 sixth-ring stars · Only seven one-vertex obstructions](long_straight_271.md)** · [Full check](long_straight_271.py) · [140 individually possible](long_straight_140.py)

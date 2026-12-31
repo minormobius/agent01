@@ -32,6 +32,8 @@ Each set contains **(532,533) and (564,565)** plus one pair from each of these f
 
 The verifier checks equality with the entire Cartesian product. These are necessary conditions. Feasibility at fourteen would require the actual geometry. For instance 533 can turn around 205–312 but 532 must remain unit distance from 205, 311 and the moving 533. This gives a one-parameter test before checking the new fan at 312.
 
+The [three-angle follow-up](long_straight_swing.md) excludes all 630 sets and raises the lower bound to sixteen.
+
 ## Replay
 
 After the [fifth-disk prerequisites](long_straight_disk5.md), run `python3 -BS long_straight_14edits.py` here without optimization. This includes the original 140 positive and seven negative individual decisions, the 528 step and the new lower bound. Simultaneous growth has a [separate replay](long_straight_271.py). The estimate concerns repairs of this particular family. It gives no universal obstruction to growing a different disk.
