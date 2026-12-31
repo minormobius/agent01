@@ -6,7 +6,7 @@
 
 Fix a member of the [common fifth-disk family](long_straight_all147.md), 0 < k ≤ 10⁻⁶. Compare labeled positions in a common coordinate frame. Every injective unit placement of the fifth disk and the six full stars **235, 236, 291, 311, 344, 345** differs from the reference at **at least six of the 617 old vertices**. All inner layers may move and all new positions are free. The same bound follows for a full sixth disk. It holds after any rigid alignment since the argument applies to every placement in the reference frame.
 
-For **235 and 236 alone** exactly two changes are necessary and sufficient. The other four centers pose a different problem. We do not know if six changes suffice for all six stars, or if a disk that passes this test can keep growing.
+For **235 and 236 alone** exactly two changes are necessary and sufficient. [Twelve changes suffice for all six](long_straight_sixjoint.md). Whether six suffice remains open.
 
 ## A sharp repair
 

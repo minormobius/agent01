@@ -13,7 +13,7 @@ On each [common fifth disk](long_straight_all147.md), 0 < k ≤ 10⁻⁶, the fo
 | 235, 236, 291, 345 | 4 |
 | The preceding four and 311 | 4 |
 | The same four and 344 | 4 |
-| All six | At least 6 |
+| All six | [6 to 12](long_straight_sixjoint.md) |
 
 **The two five-star placements agree on the entire four-star patch.** The last two stars cannot coexist on that repaired fifth disk, even after discarding the other four fans. Indeed the original 311/344 exclusion avoids every changed old label. The six-star lower bound also allows starting over and changing a completely different set of old labels.
 
