@@ -29,7 +29,9 @@ def section(p, h, r, side, sign):
     changes = {617: (176, E)}
     C = add(X, b)
     d = dot(cross(A, B), C)
-    if d.hi < 0 or d.lo > 0:
+    # Only rescale the positive branch with certified positive denominator.
+    # On the other branch use the direct enclosure even if d excludes zero.
+    if sign == 1 and d.lo > 0:
         # Solve the three scalar-product equations for (X-b)/h.
         H = scale(add(scale(cross(B, C), -r*dot(E, b)),
                       scale(cross(C, A), -dot(F, b))), d.inv())
@@ -67,9 +69,16 @@ def cover(p, left, right, rows, *, test, depth_limit):
     assert right[2] == [[-1, -1, 249, 1000], [1, 1, 685, 1000]]
     rest = right[:2] + [[[-1, -1, 249, 1000], [1, 1, 745, 1000]]]
     ordinary, empty = joint(p, left, rest, rows, test=test, depth_limit=depth_limit)
+    counts = rescaled(p, rows, 32, 685, 745, 70)
+    print("344 ordinary, empty, rescaled on each side", ordinary, empty, counts)
+    return ordinary + sum(counts), empty
+
+
+def rescaled(p, rows, xmax, ymin, ymax, limit):
     c = rat(1, 2).root()
-    H = 70*(Q//1000)
-    assert 32*(Q//1000) + max(c.hi-685*(Q//1000), 745*(Q//1000)-c.lo) <= H
+    unit = Q//1000
+    H = limit*unit
+    assert xmax*unit + max(c.hi-ymin*unit, ymax*unit-c.lo) <= H
 
     def visit(side, h, r, depth):
         if all(blocked(section(p, h, r, side, s), rows) for s in (1, -1)):
@@ -83,6 +92,4 @@ def cover(p, left, right, rows, *, test, depth_limit):
         return (visit(side, h, I(r.lo, m), depth+1)
                 + visit(side, h, I(m, r.hi), depth+1))
 
-    counts = [visit(side, I(0, H), I(0, Q), 0) for side in (-1, 1)]
-    print("344 ordinary, empty, rescaled on each side", ordinary, empty, counts)
-    return ordinary + sum(counts), empty
+    return [visit(side, I(0, H), I(0, Q), 0) for side in (-1, 1)]

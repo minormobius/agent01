@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Three pairs forbid ring six on the common fifth disk · 137–144 simultaneous singles](long_straight_pair6.md)** · [Replay and repair bound](long_straight_paircost.py)
+
 **[137 joint singles · The forced near return at 305](long_straight_137joint.md)** · [Full replay](long_straight_force305.py)
 
 **[Eleven blocked singles · At least twelve existing fans must change](long_straight_stuck6.md)** · [Full check](long_straight_stuck6.py) · [Exchanging two fans](long_straight_stuck6.md#a-sharp-exchange-at-241-and-291)
