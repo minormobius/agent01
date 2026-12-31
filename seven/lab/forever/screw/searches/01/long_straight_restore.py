@@ -84,14 +84,20 @@ def spacing(versions, gap=8):
     for m in range(1, gap + 1):
         pairs(old[0], old[m])
     upper = [boxes(p, fs, gap) for p, fs, *_ in versions]
+    # Apply the same strict vertical rejection as pairs() to an entire
+    # family at once. Keep every box touching a limiting horizontal plane.
+    floor = min((x[4] for group in upper for x in group), default=0)
     for p, fs, *_ in versions:
         b = boxes(p, fs, 0)
         for i, x in enumerate(b):
             pairs([x], b[:i])
         for y in old.values():
             pairs(b, y)
-        for y in upper:
-            pairs(b, y)
+        high = [x for x in b if x[5] >= floor]
+        if high:
+            ceiling = max(x[5] for x in high)
+            for y in upper:
+                pairs(high, [x for x in y if x[4] <= ceiling])
     print(len(versions) ** 2, "ordered products at offset", gap, flush=True)
 
 

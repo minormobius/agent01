@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[229 of 231 consecutive triples](long_straight_triples.md)** · [Exact replay](long_straight_triples.py)
+
 **[Every adjacent pair can close together](long_straight_neighbors.md)** · [Exact replay](long_straight_neighbors.py)
 
 **[All 233 individually with eight bands fixed](long_straight_options.md)** · [Exact replay](long_straight_options.py)
