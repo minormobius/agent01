@@ -479,6 +479,8 @@ Growing from it, with a pull after every 12 triangles or so ([breathe.sh](breath
 
 ### At one gap the distance climbs
 
+**Superseded in part, 05:00 on 31 December.** Sheets with 13 finished corners have since been found at 0.29 to 0.30, well under the 0.365 at 12 in this table. So most of the climb from 9 to 13 finished corners came from the routes taken. See "116 triangles, and a lower route".
+
 [samegap.sh](samegap.sh) opens a sheet up to a gap of 0.004 or so and then pulls it in to 0.003, 0.002 and 0.001, so that every sheet is measured the same way.
 
 | Sheet | Triangles | Finished corners | Farthest corner at gap 0.003 | 0.002 | 0.001 |
@@ -514,6 +516,29 @@ These three were off in every run. They lie with 19, at the two ends of its pile
 - Grown on, it joined the rest of the hard core: `core_joined_58`, then `core_joined_64`, which holds both locks with 19, 28, 40, 67, 89, 112, 149, 158, 197, 241 to 246, 263 to 265 and 289 to 291. One of its 65 planned triangles, 93, is off, and it has 3 finished corners. Still to be tried on it: 20, 21, 49, 66 and 288, which were also missing from every long run.
 
 When a triangle fails on a small piece, the next things to try are therefore: pull in, swap, then build the clash from scratch.
+
+### 116 triangles, and a lower route
+
+**116 of the 124 are on in one certified piece** (`core_joined_116`, 13 finished corners, both locks, 0.368 at gap 0.001). It was grown from `core_joined_64`. The eight that are off form one cluster: 6, 7, 20, 21, 93, 199, 200 and 288.
+
+None of the eight would go onto the 64. So the cluster was built first again:
+
+- Onto the 32 triangles of `pile_19_32`, 6, 7, 20, 21, 66, 199, 200 and 288 all went on, but then 4, 27, 28 and 93 did not.
+- From scratch, a 29-triangle piece with all of those except 199 opened (1 of 38): `cluster_20_29`. Pulled in, it lies only 0.023 from the fold at gap 0.002.
+- From there: 42, 44, 60, 78, 96 triangles (`cluster_20_42` and so on), each pulled in before growing further. From 60 up the sheets hold both locks as well.
+
+| Sheet | Triangles | Finished corners | Gap 0.003 | 0.002 | 0.001 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `cluster_20_78` | 78 | 8 | 0.321 | 0.289 | **0.265** |
+| another run | 89 | 13 | 0.338 | 0.311 | 0.291 |
+| `cluster_20_96` | 96 | 13 | 0.347 | 0.315 | **0.296** |
+| `cluster_20_106` | 106 | 14 | 0.391 | 0.367 | 0.347 |
+| `cluster_20_111` | 111 | 15 | 0.426 | 0.427 | 0.422 |
+| `core_joined_116` | 116 | 13 | 0.409 | 0.391 | 0.368 |
+
+**What this changes.** The 78 with 8 finished corners lies as close as `hard_core_52` did with one. At 13 finished corners the distance is under 0.30, where the older route had 0.365 at 12. So finished corners alone do not explain the distance.
+
+**What is not settled.** The low sheets leave off part of the first hard cluster: `cluster_20_96` lacks 242, 243, 245, 246 and 263 to 265, and triangles 1, 159 and 174. The 106 has some of those and lies at 0.347; the 116 has all of them and lacks the second cluster. **No sheet yet holds both clusters complete, and every sheet that comes near to it lies farther out.** That may be a real cost of having both, or the route again. It is the next thing to test. Triangle 1 is a third small knot: it came off when 290 went on, and went back on in one run only.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -573,8 +598,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Fill the 124 from `core_joined_64`. If it opens, how far out is it at gap 0.001?
-1. Is the climb with finished corners real? Try to beat each row of the table from another start, above all 12 and 16 finished corners from the hard core.
+1. Both clusters in one small piece: 1, 159, 174, 242 to 246 and 263 to 265 onto `cluster_20_60`, or from scratch. How far out is it at gap 0.001?
+1. From that, the whole 124.
 1. Then 396.
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
 1. Close the 23 triangles of the 124 it leaves open.
