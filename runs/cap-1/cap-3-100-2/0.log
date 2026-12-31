@@ -1,0 +1,18 @@
+$ python seven/lab/zero_duel.py cap 100 3 2 318
+starting patches 57
+steps 3 seed 2 round 1: margin on all patches seen 62.3406; lowest attack -167.0688, finished attacks 0; 169 rows; 315 min left
+steps 3 seed 2 round 11: margin on all patches seen 13.9541; lowest attack -33.3807, finished attacks 0; 1293 rows; 311 min left
+steps 3 seed 2 round 21: margin on all patches seen 6.3498; lowest attack -28.0514, finished attacks 1; 2530 rows; 306 min left
+steps 3 seed 2 round 31: margin on all patches seen 3.7500; lowest attack -7.9082, finished attacks 0; 3656 rows; 302 min left
+steps 3 seed 2 round 41: margin on all patches seen 2.4478; lowest attack -4.3363, finished attacks 1; 4822 rows; 298 min left
+steps 3 seed 2 round 51: margin on all patches seen 1.6139; lowest attack -6.1523, finished attacks 1; 6043 rows; 294 min left
+steps 3 seed 2 round 61: margin on all patches seen 0.8883; lowest attack -1.0365, finished attacks 0; 7258 rows; 289 min left
+steps 3 seed 2 round 71: margin on all patches seen 0.6590; lowest attack -2.7115, finished attacks 0; 8511 rows; 285 min left
+steps 3 seed 2 round 81: margin on all patches seen 0.5487; lowest attack -0.7401, finished attacks 0; 9702 rows; 281 min left
+steps 3 seed 2 round 91: margin on all patches seen 0.4299; lowest attack -0.1256, finished attacks 2; 10956 rows; 276 min left
+steps 3 seed 2 round 101: margin on all patches seen 0.3350; lowest attack -3.5842, finished attacks 0; 12139 rows; 272 min left
+steps 3 seed 2 round 111: margin on all patches seen 0.2524; lowest attack -1.1823, finished attacks 0; 13427 rows; 268 min left
+steps 3 seed 2 round 121: margin on all patches seen 0.1501; lowest attack -0.9703, finished attacks 0; 14533 rows; 263 min left
+steps 3 seed 2 round 131: margin on all patches seen 0.0409; lowest attack -0.5848, finished attacks 1; 15654 rows; 259 min left
+steps 3 seed 2 round 136: margin on all patches seen 0.0041; lowest attack -0.5130, finished attacks 0; 16229 rows; 257 min left
+NO RULE: these terms cannot do it

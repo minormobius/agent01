@@ -1,0 +1,12 @@
+{
+ "group": "cap-3-1000-1",
+ "status": [
+  {
+   "cmd": "python seven/lab/zero_duel.py cap 1000 3 1 318",
+   "code": 0,
+   "signal": null,
+   "cut": false,
+   "seconds": 1851
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+$ python seven/lab/zero_duel.py cap 1000 3 1 318
+starting patches 166
+steps 3 seed 1 round 1: margin on all patches seen 27.1230; lowest attack -67.7766, finished attacks 2; 371 rows; 316 min left
+steps 3 seed 1 round 11: margin on all patches seen 9.7618; lowest attack -39.4655, finished attacks 0; 2463 rows; 312 min left
+steps 3 seed 1 round 21: margin on all patches seen 2.5250; lowest attack -12.3657, finished attacks 0; 4660 rows; 308 min left
+steps 3 seed 1 round 31: margin on all patches seen 1.0073; lowest attack -5.3636, finished attacks 1; 6791 rows; 303 min left
+steps 3 seed 1 round 41: margin on all patches seen 0.5461; lowest attack -2.3177, finished attacks 1; 8900 rows; 299 min left
+steps 3 seed 1 round 51: margin on all patches seen 0.3579; lowest attack -1.2820, finished attacks 0; 11089 rows; 295 min left
+steps 3 seed 1 round 61: margin on all patches seen 0.1295; lowest attack -1.4221, finished attacks 0; 13016 rows; 291 min left
+steps 3 seed 1 round 70: margin on all patches seen -0.0000; lowest attack -0.0000, finished attacks 4; 14443 rows; 287 min left
+NO RULE: these terms cannot do it
