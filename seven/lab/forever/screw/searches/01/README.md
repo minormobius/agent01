@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[193 sixth-ring stars · All bridges retained](long_straight_193.md)** · [Full replay](long_straight_193.py) · [Chosen fans](long_straight_193.json)
+
 **[Exactly 57 single-vertex gaps · 4,718,592 maximum choices](long_straight_gaps6.md)** · [Verifier](long_straight_gaps6.py) · [All conflicts](long_straight_gaps6.json)
 
 **[All 385 sixth-ring bridges · Uniform repair with 30 changes](long_straight_385.md)** · [Replay](long_straight_385.py) · [Data](long_straight_385.json)
