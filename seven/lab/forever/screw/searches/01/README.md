@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Radius four around every center of both infinite paths](long_straight_cover.md)** · [Exact replay](long_straight_cover.py) · [Growth search](long_straight_cover_search.py)
+
 **[Six long chords at every center of a bi-infinite path](long_straight_chain6.md)** · [Exact replay](long_straight_chain6.py)
 
 **[At least six long chords in every seven-star, sharply](long_straight_six.md)** · [Small witness](long_straight_six.py)
