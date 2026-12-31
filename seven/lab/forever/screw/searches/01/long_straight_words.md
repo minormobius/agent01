@@ -6,7 +6,7 @@
 
 Necessity is the [two-mark theorem](long_straight_six.md). For sufficiency there are 113 subsets to check, since the excluded sets are the empty set, the seven singletons and the seven pairs at separation two. The verifier constructs exact stars with all 113 mark sets after cyclic shifts and reversals. The guides are integer directions with a signed closing branch, using the same formulas and separation proof as for the six-chord theorem. There is consequently no stronger restriction solely on the set of marks at an isolated star.
 
-**Interaction.** For a marked edge with the minimum six long chords at each end, the tests below exclude 19 of 56 combinations up to symmetry. The 37 survivors have not been proved possible. An [exact mixed example](long_straight_types.md) achieves six at one end and seven at the other.
+**Interaction.** For a marked edge with the minimum six long chords at each end, the tests below exclude 19 of 56 combinations up to symmetry. The subsequent [sector proof](long_straight_thirteen.md) excludes all 37 survivors. An [exact mixed example](long_straight_types.md) achieves six at one end and seven at the other.
 
 ## Finer classification by all fourteen chords
 
@@ -56,4 +56,4 @@ For the test at A record whether 2 and 6 lie on the same side of the plane throu
 python3 -BS long_straight_words.py
 ```
 
-Use Python 3.10 or later with assertions enabled. Only the standard library is needed. The unresolved patterns and pairs are explicit targets for further work. None of these local tests exclude an entire tiling.
+Use Python 3.10 or later with assertions enabled. Only the standard library is needed. The unresolved single-star patterns are explicit targets for further work. None of these local tests exclude an entire tiling.

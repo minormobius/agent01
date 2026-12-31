@@ -8,7 +8,9 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
-**[All 113 possible marked subsets and the 37 remaining joins](long_straight_words.md)** · [Exact replay](long_straight_words.py)
+**[Thirteen is the sharp minimum across a marked edge](long_straight_thirteen.md)** · [Exact replay](long_straight_thirteen.py)
+
+**[All 113 possible marked subsets and the initial 37 joins](long_straight_words.md)** · [Exact replay](long_straight_words.py)
 
 **[The three sharp patterns and a mixed marked edge](long_straight_types.md)** · [Exact replay](long_straight_types.py)
 

@@ -71,4 +71,4 @@ There is a marked edge with **six** long chords at one endpoint and **seven** at
 python3 -BS long_straight_types.py
 ```
 
-**Open.** Can a marked edge have six long chords at both ends? The [infinite sharp paths](long_straight_cover.md) use unmarked path edges. The mixed example makes 13 the strongest possible lower bound for the sum if 12 can be excluded.
+**Follow-up.** The [sector proof](long_straight_thirteen.md) rules out six at both endpoints of a marked edge. This makes the sum thirteen sharp.
