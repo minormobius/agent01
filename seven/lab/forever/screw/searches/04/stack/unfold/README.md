@@ -708,6 +708,30 @@ So the working method is: **do each crossing on a small piece, join the crossing
 
 Runs that fail are not evidence that it cannot be done; see the correction above.
 
+### 116 of the 124 in a repeating order
+
+**`repeating_116` has 116 triangles and 18 finished corners, 0.364 from the fold at gap 0.001.** It is certified, in one piece, with Euler number 1, and fits all 141 orders in the place 19 list that repeat to 1,969. It was grown from `middle_47` by widening, growing and pulling in, 13 rounds. Of the hard triangles only 242 is missing. The other seven missing ones hang on the same tail: 157, 173, 237, 239, 240, 241, 328. The lock at place 19 lacks only 157.
+
+116 triangles were reached before in the place 14 order (0.371, without triangle 1).
+
+**What stands between this and the whole 124 is a middle piece of 51 triangles** (`plan_middle_51`): both fans, both knots and the 67 group, all at once. Four sheets come close, and each misses something different:
+
+| Sheet | Triangles of the 51 | Missing |
+| --- | ---: | --- |
+| `middle_50` | 50 | 242 |
+| `middle_49_with_242` | 49 | 41, 116 |
+| `middle_48_with_41` | 48 | 42, 43, 44 |
+| `middle_43_fan`, from `middle_37_fan`: 40 to 43, 112 and 242 together | 43 | 44, 202, 203, 288 to 292 |
+
+**How the last ones were found.** When a triangle would not go on, groups of other triangles were taken off until it did:
+
+- 42 would not go onto 47 triangles in 1,200 seconds. With 115 and 116 off it went on in 5 seconds; without 69, 70, 156 and 157 it still did not. Then 115, 43 and 44 went back on in 6 more.
+- 41 then had no place. The edge it has to close was 0.50 long, and 242 passes through the gap. Pulling the sheet in made it 0.10, so that sheet is wound wrong there. With 200 to 204 and 288 to 292 off, 41 goes on.
+
+So in these sheets the two clusters get in each other's way: with the ring 200 to 204, 288 to 292 closed, the fans do not close, and with the fans closed the ring has not closed yet.
+
+**A pool search now does this by itself** ([climb.sh](climb.sh)): it takes a few triangles off a good sheet, lays them again in another order, and keeps what improves. It found `middle_50`. It has not found all 51 in 1 hour 40 minutes on 3 to 4 cores. That is not evidence against it.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -766,7 +790,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. In the place 19 order, put 41 to 44 onto `middle_47_with_242`, or 242 onto `middle_83`. Then grow outward to the whole 124.
+1. In the place 19 order, find all 51 of `plan_middle_51` on one sheet: close the ring 200 to 204, 288 to 292 on `middle_43_fan`. Then grow outward to the whole 124.
+1. Can `repeating_116` take 157, which completes its lock?
 1. Try the crossing recipe on `knot_21` in the place 14 order: does its 0.26 fall?
 1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
 1. Can the price of a knot be proved? 21 triangles may be few enough for an exact argument.
