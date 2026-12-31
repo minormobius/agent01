@@ -14,6 +14,7 @@ from long_straight_restore import (
     spacing,
 )
 from collections import Counter
+from long_straight_more import build
 
 groups = json.loads((here / "long_straight_options.json").read_text())
 
@@ -30,7 +31,12 @@ def run():
     seeds = {name: guides | erase for name, guides in [("169", old), ("A", other)]}
     empty = {k: realize(changes(base)) for k, base in seeds.items()}
     assert all(not u[2] and not u[3] for u in empty.values())
-    states = [anchor, *empty.values()]
+    # Also permit the larger simultaneous placement at neighboring heights.
+    more = build()
+    assert all(more[i] == old[i] for i in old if levels[i] <= 8)
+    large = realize(changes(more))
+    assert anchor[2] < large[2] and len(large[2]) == 178
+    states = [anchor, large, *empty.values()]
     rescued = {}
     for name, patches in groups:
         for v, patch in patches.items():
@@ -45,14 +51,14 @@ def run():
             rescued[t] = first
         version, _ = stage(empty[name], seeds[name], patches)
         states.append(version)
-    assert Counter(rescued.values()) == {11: 31, 10: 12, 9: 20}
-    assert set(req[11]) - set(rescued) - anchor[2] == {9397}
-    assert len(groups) == 13
+    assert Counter(rescued.values()) == {11: 31, 10: 12, 9: 21}
+    assert set(req[11]) == set(rescued) | anchor[2]
+    assert len(req[11]) == 233
     assert set(map(int, next(b["15179"] for k, b in groups if "15179" in b))) - set(
         fans[15179]
     ) == {9379}
     print("guide changes by first band", Counter(rescued.values()), flush=True)
-    print("uncovered", sorted(set(req[11]) - set(rescued) - anchor[2]), flush=True)
+    print("covered per group", [len(p) for name, p in groups], flush=True)
     spacing(states, gap=8)
     print(
         "covered",
@@ -61,7 +67,7 @@ def run():
         len(req[11]),
         "in",
         len(groups) + 1,
-        "placements",
+        "placements, plus the 178 alternative",
     )
 
 
