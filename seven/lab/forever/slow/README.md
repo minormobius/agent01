@@ -9,7 +9,7 @@ A *slow* surface is one that grows at most like a power of the distance, such as
 1. Slow surfaces are not rigid specimens on lattices. They come in continuous families. (Numerical.)
 2. On all 845 tested after a bend, every corner is blocked within three steps. An attack that bends them on purpose does not weaken this. (Numerical certificates.)
 3. A slow surface is compact in an exact sense: a random walk on it never spreads faster than the square root of time. (Proved, short.)
-4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer contest finds none with 94 terms that look three steps far. Four steps are undecided. (Numerical; open.)
+4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer contest finds none with 94 terms that look three steps far. Four steps are undecided. If neighbours' speeds may differ by at most a factor of 10, the same terms at four steps do seem to give a law, at three steps hardly (section 5). (Numerical; open.)
 5. Separately: one payment rule seems to exclude every power from 0.15 to 0.25. A box proof was tried and stopped: it is far too expensive. (Numerical only, not proved.)
 
 ## 1. Families
@@ -122,22 +122,28 @@ This needs no law and no averages. What I know is K(n) = 1 for n ≤ 3, reached 
 
 **A way to turn this into a proof.** The contest of section 4 fails because its mixtures use cliffs, which a repeating surface has only up to its own K. So play the contest again with patches whose steepest ratio is at most K. At four steps every ratio below K(4) is excluded outright, and the question is how far above it a law still exists. A law at power 0 for ratios up to K would exclude every repeating surface with a motion that gentle.
 
-**First results: the rules fail only on cliffs.** `zero_duel.py cap K 3 …` plays the contest at three steps without crossing, with every ratio at most K. After about 150 rounds the uncapped contest had dropped to 0.008. With a cap it slows down well above that:
+**Played on 31 December: the cap helps, and more steps help more.** `zero_duel.py cap K n …` plays the contest without crossing, with every ratio at most K. One round of twelve contests, up to 5 hours each on 4 cores (`runs/cap-1` on the branch seven-data), and two shorter ones at K = 1.5 and 3:
 
-| Cap K | Margin over the rounds | Reading |
+| Cap K | Three steps | Four steps, 119 rounds |
 | --- | --- | --- |
-| 1.5 | 203 → 22 (round 24) → 16.8 (72) → 15.4 (150) → 14.9 (184) | nearly level, attacks reach 13 to 15 |
-| 3 | 273 → 21 (round 21) → 14.0 (66) → 11.4 (115) → 10.6 (145) | still falling slowly, attacks reach 9 to 10 |
+| 1.5 | 14.9 after 184 rounds, nearly level | |
+| 3 | 10.6 after 145 rounds, still falling slowly | |
+| 10 | 0.20 and 0.21 after about 1,055 rounds, still falling slowly | **55, nearly level**, the last attacks reached 50 to 62, once 42 |
+| 30 | **no rule**, 318 rounds | |
+| 100 | **no rule**, twice, 105 and 136 rounds | 13.7, falling ever more slowly |
+| 10³ | **no rule**, 70 rounds | |
+| 10⁴ | **no rule**, twice, 81 and 83 rounds | 6.2, falling steadily |
+| 10⁶ | **no rule**, 24 rounds | |
+| none | no rule (section 4) | probably no rule (section 4) |
 
-These two caps prove little by themselves: the gentlest patch of five steps found has ratio 3.10, so motions this gentle already seem impossible at five steps. Larger caps matter more. The patches saved by all contests of three steps give a ceiling for each:
+"No rule" means that some mixture of the patches found has margin below 0.01, with coefficients up to 30.
 
-| Cap K | up to 10³ | 10⁴ | 10⁵ | 10⁶ | 10⁸ | none |
-| --- | --- | --- | --- | --- | --- | --- |
-| Margin at most | 10.7 | 9.0 | 6.2 | 2.2 | 0.27 | 0 |
+- *Three steps.* The rules do not fail only on huge cliffs, as I first thought from the patches of the older contests. A factor of 30 between neighbours is enough. At 10 hardly anything is left.
+- *Four steps.* A factor of 10 costs little. At the same round (61) the margin at K = 10 was 60, against 2.4 and 2.7 at three steps. At 100 a rule still fits everything found. Few of the attacks at four steps came to an end, except at K = 10, so the values at 100 and 10⁴ are ceilings and will drop further.
 
-The ceilings are not margins: few of these patches were made to attack under a cap. A round of twelve contests does that now, with caps from 10 to 10⁶ at three steps and from 10 to 10⁴ at four.
+**What it would mean.** Call κ(n) the largest cap at which rules with n steps still work. By these numbers κ(3) is below 30 and perhaps below 10, and κ(4) is above 10, perhaps above 100. A rule at a cap K excludes every repeating surface on which every corner moves outwards and neighbours differ by at most a factor K. The averages are exact there, since the surface has finitely many corners up to repetition. If κ(n) grew without bound, no repeating surface would have such a motion at all. Two values of n do not show that. Slow surfaces with bounded ratios would be out as well, surfaces with unbounded ratios would not.
 
-**What it would mean.** If the margin is positive at every finite K, with a rule that may depend on K, then no repeating surface moves outwards at every corner, however steep its motion is. The averages are exact there, since the surface has finitely many corners up to repetition. Slow surfaces with bounded ratios would be out as well. An endless sheet whose ratios are unbounded would not. All of this is a numerical question so far, and a proof would still have to follow.
+**Not a proof, and no way to one yet.** A patch of four steps has far too many degrees of freedom for a proof by boxes, which already failed on one corner (section 6). Without a better idea for a proof more rounds would only sharpen these numbers, so I stop here.
 
 ## 6. One rule for every power from 0.15 to 0.25
 
