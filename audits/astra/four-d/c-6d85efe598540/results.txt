@@ -1,0 +1,59 @@
+profile07 at 46db157fb0d8fad8af5d76c1989cbde5a1523e1f
+      1 5 cells
+      1 10 cells
+      1 first in (-395085685646504, -395085685646503) / 1000000000000000
+      1 shift in (3459583162, 3459583163) / 10000000000
+      1 first jump in (276412955306, 276412955307) / 10000000000
+      1 exception in (95627360602, 95627360603) / 10000000000
+      1 15 cells
+      1 a1 in (10611744948, 10611744949) / 10000000000
+      1 a2 in (24888701863, 24888701864) / 10000000000
+      1 M1 in (34786324317, 34786324318) / 10000000000
+      1 M2 in (115656720410, 115656720411) / 10000000000
+      1 mean in (1519106726, 1519106727) / 10000000000
+      1 switch in (621266990, 621266991) / 10000000000
+      1 gain in (135152384952, 135152384953) / 10000000000
+      1 relative in (889683276171, 889683276172) / 10000000000
+      1 20 cells
+      1 second in (-389831143897646, -389831143897645) / 1000000000000000
+      1 second jump in (-126254810, -126254808) / 100000
+      1 25 cells
+      1 30 cells
+      1 35 cells
+      1 35 active cells. All signs and both changes checked.
+schedule07 at 46db157fb0d8fad8af5d76c1989cbde5a1523e1f
+      1 8178 cyclic schedules with piecewise affine maps
+      1 low slope in (698874294012, 698874294013) / 10000000000
+      1 high slope in (1639134188483, 1639134188484) / 10000000000
+      1 two in five in (94454527617, 94454527618) / 100000000
+      1 two in five width in (1082022659278, 1082022659279) / 100000
+even07 at 25f3def27d7e7fbeda1989e0915ad3ba91472dd6
+      1 cyclic words 2036 up to rotation 251 2/5 39/28
+      1 cyclic words 2036 up to rotation 251 2/5 17/16
+      1 cyclic words 2036 up to rotation 251 2/5 8525504050573/8499522404500
+      1 cyclic words 2036 up to rotation 251 2/5 7145/25404
+      1 one low, exact formula through k=19 and at k=90,91,92
+      1 one high on both sides of the floor threshold through k=19
+      1 d R / a at the limiting switch in (5351788920, 5351788922) / 10000000000
+Independent checks
+Switch 1 -.395085685646504 -.395085685646503 residuals scaled by 1e16 (-21, -20) (254, 255)
+Switch 2 -.389831143897646 -.389831143897645 residuals scaled by 1e16 (497, 498) (-722, -721)
+At -.392 a1,a2,M1,M2,mean,switch,gain,relative in 1e-11
+(106117449482, 106117449483) (248887018639, 248887018640) (347863243176, 347863243177) (1156567204107, 1156567204108) (15191067267, 15191067268) (6212669907, 6212669908) (1351523849522, 1351523849523) (8896832761712, 8896832761713)
+Two in five loss and width in 1e-7 (9445452761, 9445452762) (108202265927819, 108202265927820)
+dR/a at bracket endpoint -.395085685646504 (53517889206, 53517889207)
+dR/a at bracket endpoint -.395085685646503 (53517889206, 53517889207)
+Active cells 31 possible zero counts [1, 1]
+one 31 period LPs, full vs reduced within 2e-8
+two 31 period LPs, full vs reduced within 2e-8
+Expanding sample at Q=.003, r -0.3954470242087
+expanding 31 period LPs, full vs reduced within 2e-8
+M=3 K=2, 50 necklaces, 2/5 height 39/28, {'cap': 0, 'identity': 4, 'strict': 13}, 175 return segments
+M=11/20 K=2, 50 necklaces, 2/5 height 17/16, {'cap': 17, 'identity': 0, 'strict': 0}, 0 return segments
+One low (k>=3) and one high, k=1..26 and 60,61,62,92. All exact caps tight or return bounds tight.
+Root 1 (-3950856856465039250, -3950856856465039249) derivative (27497279431685, 27497279431686)
+First jump, switch spacing, exceptional excess in 1e-11 (2764129553061, 2764129553062) (34595831623, 34595831624) (956273606020, 956273606021)
+dR/a at the first root (53517889206, 53517889207)
+Root 2 (-3898311438976455921, -3898311438976455920) derivative (-121877179931744, -121877179931743)
+Second jump coefficient in 1e-8 (-126254809034, -126254809033)
+Unit-slope burst LP, 51 lengths/weights, error < 1e-8
