@@ -51,7 +51,7 @@ The verifier closes all four charts in 54 leaves. The six individual tests accou
 
 Change only vertices 72 and 73 in the link at 18. Project (−587,1544,−767)/1000 on the circle for 18 and 71, then use the positive intersection for 18,72,19. Project (−839,581,−277)/1000 for 19 and 20 to add 91. The same parameter interval works. Center 18 keeps ten long chords. All 7,260 pairs of 121 faces pass, with 8,173 partitions. This proves that a failure with an entire boundary frozen can disappear after changing two adjacent tips.
 
-The next question is whether 19 and 20 can both be completed after such a refit. The single new triangle leaves gaps at both centers. An iteration would additionally have to control which later closures can be made without disrupting earlier separation.
+The [four-ray exclusion and two-vertex refit](long_straight_19.md) settle the next question. Closing 19 requires going back to the ten original stars. An iteration would additionally have to control which later closures can be made without disrupting earlier separation.
 
 ```sh
 python3 -BS long_straight_slit.py

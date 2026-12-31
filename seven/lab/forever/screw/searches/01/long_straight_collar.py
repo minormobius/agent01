@@ -81,12 +81,12 @@ def collar(k):
     return p, links, r
 
 
-def cover():
+def cover(build=collar):
     # Four equal closed subintervals, with a common radius 1/m.
     m = 8*LIMIT
     assert Q % m == 0
     radius = I(-Q//m, Q//m)
-    parts = [collar(Jet(rat(i, m), rat(1), radius)) for i in (1, 3, 5, 7)]
+    parts = [build(Jet(rat(i, m), rat(1), radius)) for i in (1, 3, 5, 7)]
 
     def hull(*values):
         return I(min(x.lo for x in values), max(x.hi for x in values))
