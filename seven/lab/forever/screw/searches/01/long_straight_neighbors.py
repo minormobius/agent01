@@ -52,7 +52,7 @@ def build_group(name, block, templates, runs, width):
     return placed
 
 
-def verify_runs(width, choices, base_count):
+def verify_runs(width, choices, base_count, extra=()):
     assert levels.index(9) == 2584
     runs = intervals(width)
 
@@ -78,7 +78,7 @@ def verify_runs(width, choices, base_count):
         states.append(version)
     missing = set(runs) - covered
     print("missing", sorted(missing), flush=True)
-    spacing(states)
+    spacing([*states, *extra])
     print(len(covered), "of", len(runs), "runs of", width, "in", len(states), "states")
     return missing
 
