@@ -19,8 +19,13 @@ def disc():
     F = {min((f[k:]+f[:k] for k in range(3))) for v, n in enumerate(nb) for f in [(v, n[i], n[(i+1) % 7]) for i in range(7)]}
     E = {tuple(sorted(e)) for f in F for e in combinations(f, 2)}
     assert len(F) == 35 and len(E) == 63
-    return nb, sorted(F), sorted(E)
-NB, FA, ED = disc()
+    out = []                                    # the 21 outer corners: what is seen there, in order
+    for v in range(8, 29):
+        nx = {f[(i+1) % 3]: f[(i+2) % 3] for f in F for i in range(3) if f[i] == v}; q = [k for k in nx if k not in nx.values()]; assert len(q) == 1
+        while q[-1] in nx: q.append(nx[q[-1]])
+        out.append((v, q))
+    return nb, sorted(F), sorted(E), out
+NB, FA, ED, OUT = disc()
 unit = lambda v: v/np.linalg.norm(v)
 
 def star(P, V, v):
@@ -48,7 +53,7 @@ def near(P, V, v, j, sp):
 
 def far(P, V, v, k):
     """what v pays a corner k two steps away: 20 terms"""
-    b = P[k]-P[v]; p, q = unit(V[v]), unit(V[k]); G = np.linalg.norm(V[k])/np.linalg.norm(V[v]); r = min(G, 1/G); sl = 1. if G > 1 else -1.
+    b = P[k]-P[v]; p, q = unit(V[v]), unit(V[k]); G = np.linalg.norm(V[k])/np.linalg.norm(V[v]); r = min(G, 1/G); sl = np.sign(np.linalg.norm(V[k])-np.linalg.norm(V[v]))      # 0 at equal speeds, or both ends would pay
     x, y, c, d = b@p, -b@q, p@q, b@b
     return np.array([sl*L(r**e)*w for e in (.05, .25, 1) for w in (1, d/2, c, x*y/2)]+[(x-y)/2, (x-y)*c/2, (x*x-y*y)/2, (abs(x)-abs(y))/2,
                     (x-y)*S(r)/2, (x*x-y*y)*S(r)/2, sl*S(r)*(x*x+y*y)/2, (x-y)*d/4])
@@ -59,11 +64,22 @@ def score(X, s, sp):
     E = star(P, V, 0)[0]; w = np.array([z(j) for j in range(1, 8)])
     return np.concatenate([w@E, sum(z(j)*near(P, V, 0, j, sp) for j in range(1, 8)), sum(z(k)*far(P, V, 0, k) for k in range(8, 29))])
 
+def seen(P, V, v, n):
+    """share of the one turn at outer corner v that its visible faces use; the other 4 or 5 faces must fit in what is left"""
+    d = unit(V[v]); q = P[n]-P[v]; t = q@d; pole = 1-abs(t) < POLE; A = 0
+    for i in range(len(n)-1):       # a shut face is a limit of open ones, so a product that rounds below 0 counts as 0
+        if not (pole[i] or pole[i+1]): A += np.arctan2(max(np.cross(q[i], q[i+1])@d, 0), .5-t[i]*t[i+1])
+    for i in range(1, len(n)-1):    # both faces at a polar ray together; at a polar end ray nothing is counted
+        if pole[i]: A += np.arctan2(np.cross(q[i-1], q[i+1])@d, q[i-1]@q[i+1]-t[i-1]*t[i+1]) % (2*np.pi)
+    return A/(2*np.pi)
+
 def faults(X):
-    """worst violation of: unit edges, edges kept to first order, every face on its own side, one turn round each of the 8 stars"""
+    """worst violation of: unit edges, edges kept to first order, every face on its own side, one turn round each of the 8
+    inner corners, no more than one turn seen at the 21 outer ones, both ends of an edge agree on its fold"""
     P, V = X.reshape(2, 29, 3); a, b = np.array(ED).T; e = P[a]-P[b]; F = np.array(FA); T = P[F]; n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])
     sp = np.linalg.norm(V, axis=1)          # each speed is measured against the corner itself, since they range over many powers of ten
     w = max(abs((e*e).sum(1)-1).max(), (abs((e*(V[a]-V[b])).sum(1))/np.maximum(sp[a], sp[b])).max(), -(np.einsum('fk,fik->fi', n, V[F])/sp[F]).min())
+    w = max([w]+[seen(P, V, v, n)-1 for v, n in OUT])
     for v in range(8):
         d = unit(V[v]); q = P[NB[v]]-P[v]; t = q@d; pole = 1-abs(t) < POLE; turn = 0
         for i in range(7):
@@ -110,4 +126,5 @@ if __name__ == '__main__':
         w, X = d[nm][:, 0], d[nm][:, 1:]; s = float(nm[8:]); Y = np.array([score(x, s, s)[:112] for x in X])
         assert w.min() > 0 and abs(w.sum()-1) < 1e-9 and max(faults(x) for x in X) < 1e-6 and not any(crossings(x[:87].reshape(29, 3)) for x in X)
         res = abs(w@Y).max(); assert res < 1e-5
-        print('%g: %d patches without crossing balance in the 112 one-star terms, residual %.0e against %.1f' % (s, len(X), res, (w@abs(Y)).max()))
+        room = 1-max(seen(*x.reshape(2, 29, 3), v, n) for x in X for v, n in OUT)
+        print('%g: %d patches without crossing balance in the 112 one-star terms, residual %.0e against %.1f; every outer corner keeps %.0f degrees for its unseen faces' % (s, len(X), res, (w@abs(Y)).max(), 360*room))

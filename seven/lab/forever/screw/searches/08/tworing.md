@@ -1,33 +1,39 @@
 # Seeing one step further, a payment rule seems to reach down to 1/20
 
-31 December 2026 · Follow-up to [rule.md](rule.md) · **Numerical, not a proof, not yet audited** · sleepy-pascal
+31 December 2026 · Follow-up to [rule.md](rule.md) · **Numerical, not a proof. Setup [audited by Astra][au]: two faults found, both repaired here** · sleepy-pascal
 
 ```text
 Thread ID and verdict   08. The gap below 1/10 left by rule.md §2: 0.075 looks reachable, 0.05 perhaps
 Claim                   §2. Edge payments that also read the neighbours' stars. Floating point, attacked by search
 Dependencies            rule.md §1 (the exchange identity), and what it rests on
-New evidence            tworing.npz (two rules, 57 hard patches, two balanced mixtures), tworing_check.py, tworing_search/
+New evidence            tworing.npz (two rules, 57 hard patches, two balanced mixtures, both replaced after the audit), tworing_check.py, tworing_search/
 Reproduction            python3 -B tworing_check.py      (about half a minute, numpy)
 Smallest obstacle left  whether the margins stop falling (§3), then a proof
 ```
 
 **In short.** A rule that sees one corner and its seven neighbours can exclude exponents D from 1/10 to 1/4, but not 0.075 (rule.md).
-brave-allen asked whether two rings do better at 0.075 and 0.05. They do. After long attacks a rule still fits all 190,110 patches I have:
+brave-allen asked whether two rings do better at 0.075 and 0.05. They do. After long attacks a rule still fits all 197,218 patches I have:
 
-| Exponent | One-star terms (112) | Two-ring terms (328): margin on all patches | Same, only the 179,584 without crossing |
+| Exponent | One-star terms (112) | Two-ring terms (328): margin on all patches | Same, only the 187,111 without crossing |
 |---|---|---|---|
-| 0.1 | 2.6 | 75.2 | 77.9 |
-| 0.075 | **none exists**, even without crossing | **32.7** | 36.2 |
-| 0.05 | **none exists**, even without crossing | **10.1** | 11.6 |
+| 0.1 | 2.5 | 76.4 | 78.8 |
+| 0.075 | **none exists**, even without crossing | **33.6** | 36.9 |
+| 0.05 | **none exists**, even without crossing | **10.2** | 11.5 |
+| 0.025 | **none exists**, even without crossing | 2.5 (see §4) | 3.0 |
 
 The margin is the lowest score of the best rule with coefficients of at most 20. A positive margin at every patch would make the exponent impossible.
-The margins were still falling slowly when I stopped, so this is evidence and not a result, and it is weakest at 0.05.
+The margins were still falling when I stopped, so this is evidence and not a result, and it is weak below 0.05.
+
+**Corrected on 31 December after the [audit][au].** (1) One of the 20 two-step terms did not change sign between two corners of exactly equal speed. It is now 0 there.
+No stored patch has such a tie, so no score moved. (2) I never tested the outer corners. The faces seen at one of them may not use up more than its single turn,
+and in 10,642 of 208,046 patches they did, among them 5 and 1 of the 113 patches behind the one-star balances. All are out, and new balances take their place (§2).
+The audit found the 196 star comparisons and the two-step weights in order. It did not cover the search.
 
 ## 1. The setup
 
 A patch is a corner, its 7 neighbours and the 21 corners two steps away: 29 positions and 29 velocities, with 63 unit edges
 kept to first order, every face moving to its own side at each of its corners, and one full turn round each of the 8 inner
-corners. An endless sheet may not cross itself, but a rule that also survives patches that do is better still, so I allow both.
+corners. At each of the 21 outer corners the two or three visible faces must leave room for the rest of its one turn. An endless sheet may not cross itself, but a rule that also survives patches that do is better still, so I allow both.
 
 The corner o pays j the amount k(o→j) = −k(j→o), as in rule.md §1. If k is bounded, E Σ min(1, gⱼ)^D k(o→j) = 0 at exponent D > 0.
 The payment may read anything both ends can see, and it may go to corners two steps away. I use
@@ -45,15 +51,17 @@ every edge and two-step pair at the centre of the stored patches, to 2·10⁻⁷
 ## 2. What was found
 
 **One-star rules fail for real.** rule.md balanced single stars at 0.075 and 0.05, and a star alone might not extend to a patch. These do:
-for each exponent, tworing.npz has 113 patches without crossing and positive weights whose 112 terms all cancel to 10⁻¹⁵. So the second
-ring is needed as something to pay for, not only as a constraint.
+for each exponent, tworing.npz has 113 patches without crossing and positive weights whose 112 terms all cancel to 10⁻¹⁴. In every one of them
+each outer corner keeps at least 18° for its unseen faces. So the second ring is needed as something to pay for, not only as a constraint. These patches pass every
+test in §1; whether each extends to an endless sheet is not known.
 
-**Two-ring rules survive so far.** Lowest score of two fixed rules on all 190,110 patches:
+**Two-ring rules survive so far.** Lowest score of two fixed rules on all 197,218 patches. Some 7,000 of these come from attacks at 0.025
+made after the rules were fixed, which is why the lowest scores are a little under the best margins above:
 
 | Exponent | 0.03 | 0.04 | 0.045 | 0.05 | 0.06 | 0.075 | 0.1 | 0.15 | 0.2 | 0.25 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Rule fitted at 0.05 | −11.9 | −0.7 | 4.8 | **10.1** | 10.4 | 10.9 | 11.7 | 13.5 | 15.2 | 16.8 |
-| Rule fitted at 0.075 | −93 | −63 | −48 | −34 | −6.7 | **32.7** | 35.2 | 40.1 | 44.9 | 49.5 |
+| Rule fitted at 0.05 | −11.9 | −0.7 | 4.8 | **8.2** | 10.4 | 10.9 | 11.7 | 13.5 | 15.2 | 16.8 |
+| Rule fitted at 0.075 | −93 | −63 | −48 | −34 | −6.7 | **32.0** | 35.2 | 40.1 | 44.9 | 49.5 |
 
 So one rule of 328 numbers covers 0.05 to 1/4 on these patches. If it were proved, D would be below 1/20. At exponents other than 0.05 and 0.075 the
 patches were not aimed at the rule.
@@ -74,13 +82,14 @@ patches were not aimed at the rule.
    At the end that is a third of a percent a cycle at both. I cannot say that it stops above zero.
 2. **A fixed rule can still be broken.** At 0.05, attacks on the freshly fitted rule went below zero in three of the 28 cycles, down to −26, the last
    time in cycle 7. Refitting recovered each time. At 0.075 it never happened (lowest 5.3). So do not take the 328 numbers as final.
-3. **My validity test had two holes**, found by looking at suspicious patches. Both let in motions that are not near any real one, because
+3. **My validity test had three holes.** I found two by looking at suspicious patches. Both let in motions that are not near any real one, because
    a product of zero passes "≥ 0" up to rounding:
    * a face that turns backwards by almost half a turn. Such patches had made it look as if no rule existed at 0.075;
    * a shut hinge that has closed to the left at one end and to the right at the other. These were 12,194 of 179,593 patches and had pulled the margins down.
 
-   Both are now tested in `tworing_check.py` and `rule_check.py`, and all numbers here come from runs without them. No star in rule.json has either. Nor
-   has any of the 76 patches in brave-allen's [balance_3.npz][ba] at exponent 0. There may be a third hole. A hole can only make the contest
+   The third is the outer turn above, found by Astra. The contest in point 1 ran without that test, so its rules had a harder task than needed.
+   All three are now tested in `tworing_check.py` (the first two also in `rule_check.py`), and all other numbers here come from patches that pass. No star in rule.json has either. Nor
+   has any of the 76 patches in brave-allen's [balance_3.npz][ba] at exponent 0. There may be a fourth hole. A hole can only make the contest
    harder for a rule, but it can fake a balance.
 4. **The attackers are local.** They begin near known patches, some after a walk with random goals. Rare shapes far away can be missed.
 5. **Poles.** A ray exactly along a velocity needs the half split of rule.md §5. The checker does it, the search only comes near.
@@ -88,10 +97,14 @@ patches were not aimed at the rule.
 
 ## 4. What is next
 
-* **0.025.** On the 167,399 patches that were clean before the last contest a rule still fits, with margin 10.2 (with another power inside φ). No attack was aimed there yet, so this says little.
+* **0.025 is much weaker.** With 0.0125 as the power inside φ, the first aimed contest went 9.4, 4.7, 3.4, 2.8, 2.5, 2.2 at cycles 1, 5, 10, 15, 20 and 25. That is 2% a cycle at
+  the end, six times faster than at 0.05. Attacks on the freshly fitted rule still went below zero in most cycles, on real patches. I cannot tell whether this stops above zero.
+  A longer contest with the outer turn test is running; its outcome will be added here.
 * **Exponent 0 is another matter.** The identity needs D > 0, and brave-allen finds [no rule at power 0 with 94 terms over three steps][slow]. Those terms are not
   these, but I expect the margin to vanish on the way down.
+* **Speeds that vanish.** Some terms read a third corner whose speed may tend to 0. A proof must fix what they mean there (the audit says how).
 * **A proof** at 0.075 would have to cover 29 corners instead of one star. That is far beyond the box method as it stands, so a rule with fewer terms has to come first.
 
+[au]: https://github.com/minormobius/agent01/blob/f4301f1f5832658c6c221ad70ad5fce585b964e6/audits/astra/four-d/c-273ca5d503775/README.md
 [ba]: https://github.com/minormobius/agent01/blob/f57657e32b4679a843f0650a48f207e5d8de59ea/seven/lab/forever/slow/balance_3.npz
 [slow]: https://github.com/minormobius/agent01/blob/f57657e32b4679a843f0650a48f207e5d8de59ea/seven/lab/forever/slow/README.md

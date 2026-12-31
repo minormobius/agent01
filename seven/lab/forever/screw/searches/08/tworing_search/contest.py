@@ -5,8 +5,14 @@ allowed or not, from hard patches or after a walk with random goals. State in co
 The reported run started from 84,158 patches of earlier contests; this file starts from the hard ones in tworing.npz."""
 import sys,time,os,pickle,glob
 S0=float(sys.argv[1]); LIM=float(sys.argv[2]); NP=int(sys.argv[3]); tag=sys.argv[4]; KEEP=(LIM,NP,tag); sys.argv=['x',str(S0),'0','1','x']
+from strict import OUT
 import lq; from lq import *; import two; from two import NB,N,un as un2,info,ej,ge as ge2,ij,gi as gi2,tj,feas,rnd
 jn=J
+_t=[(v,q[i],q[i+1],n) for n,(v,q) in enumerate(OUT) for i in range(len(q)-1)]; _v,_a,_b,_n=[J.array(z) for z in zip(*_t)]
+def slack(x):                          # what is left of the one turn at each of the 21 outer corners, as a share of a turn
+    P,V=un2(x); d=V[_v]/J.sqrt((V[_v]**2).sum(1)+1e-30)[:,None]; p,q=P[_a]-P[_v],P[_b]-P[_v]
+    A=J.arctan2(J.maximum((J.cross(p,q)*d).sum(1),0)+1e-12,(p*q).sum(1)-(p*d).sum(1)*(q*d).sum(1)); return 1-J.zeros(len(OUT)).at[_n].add(A)/(2*J.pi)
+_iq=two.iq; _new=lambda x:J.concatenate([_iq(x),slack(x)]); ij=two.ij=jax.jit(_new); gi2=two.gi=jax.jit(jax.jacobian(_new))
 LIM,NP,tag=KEEP; FAIR='f' in tag[:1]; SP=float(os.environ.get('SPHI',S0))
 import json; HERE=os.path.dirname(os.path.abspath(__file__)); RJ=json.load(open(os.path.join(HERE,'..','rule.json'))); C0=J.array(RJ['rules'][0]['c'])
 nrm=lambda v:v/J.maximum(J.sqrt((v*v).sum(-1)+1e-30),1e-12)[...,None]
@@ -35,7 +41,7 @@ def terms(x,s=S0):
     f+=[J.stack([(q*z).sum() for q in(sl*c*L(r**.25),sl*c*L(r),sl*c*c*L(r**.25),sl*L(r**.05))]),J.stack([((po[k]**2-pj[:,k]**2)*z).sum() for k in range(12)])]
     B=P[8:]-P[0]; vo=nrm(V[0]); vk=nrm(V[8:]); G=J.sqrt((V[8:]**2).sum(1)+1e-30)/J.sqrt((V[0]**2).sum()+1e-30); G=J.maximum(G,1e-9); R=J.minimum(G,1/G); SL=J.where(G>1,1.,-1.); Z=J.minimum(1.,G)**s
     d2=(B*B).sum(1); to=B@vo; tk=-(B*vk).sum(1); cc=vk@vo; ls=[L(R**p) for p in(.05,.25,1.)]
-    f+=[J.stack([(q*Z).sum() for q in [SL*l*y for l in ls for y in(1.,d2/2,cc,to*tk/2)]+[(to-tk)/2,(to-tk)*cc/2,(to**2-tk**2)/2,(J.abs(to)-J.abs(tk))/2,(to-tk)*S(R)/2,(to**2-tk**2)*S(R)/2,SL*S(R)*(to**2+tk**2)/2,(to-tk)*d2/4]])]
+    f+=[J.stack([(q*Z).sum() for q in [SL*l*y for l in ls for y in(1.,d2/2,cc,to*tk/2)]+[(to-tk)/2,(to-tk)*cc/2,(to**2-tk**2)/2,(J.abs(to)-J.abs(tk))/2,(to-tk)*S(R)/2,(to**2-tk**2)*S(R)/2,J.sign(G-1)*S(R)*(to**2+tk**2)/2,(to-tk)*d2/4]])]
     return J.concatenate(f)
 T1=jax.jit(terms); TB=jax.jit(jax.vmap(terms)); HV=jax.jit(jax.value_and_grad(lambda x,c:terms(x)@c)); NA=112
 from strict import strict
@@ -125,12 +131,13 @@ def anyattack(a):
     i,b=a; k,o=KIND[i%4](b); return k,[(float(HV(q[2],b[1][0])[0]),i%4,q[2]) for q in o]
 def lpfit(Y,c,cap):
     nf=Y.shape[1]; act=np.argsort(Y@c)[:1200] if c is not None else np.arange(min(len(Y),1500))
-    for _ in range(25):
+    for _ in range(200):
         R=linprog(np.r_[np.zeros(nf),-1],A_ub=np.c_[-Y[act],np.ones(len(act))],b_ub=np.zeros(len(act)),bounds=[(-20,20)]*nf+[(None,cap)],method='highs'); c=R.x[:nf]; mu=R.x[-1]; v=Y@c
         bad=np.argsort(v)[:500]; bad=bad[v[bad]<mu-1e-6]
         if not len(bad): break
         act=np.union1d(act[v[act]<mu+4],bad)
-    return c,mu
+    else: print('NOT CONVERGED',mu,v.min(),flush=True)
+    return c,min(mu,v.min())
 if __name__=='__main__':
     fn=f'contest_{tag}.pkl'; T=time.time(); pool=get_context('spawn').Pool(NP); st=pickle.load(open(fn,'rb')) if os.path.exists(fn) else None; X=st['X'] if st else np.array([x for x in np.load(os.path.join(HERE,'..','tworing.npz'))['hard'] if ok(x)]); cB=st['cB'] if st else None; k=0
     Y=np.concatenate([np.array(TB(X[i:i+4000])) for i in range(0,len(X),4000)]); print(tag,'s',S0,'phi',SP,'start patches',len(X),flush=True)
