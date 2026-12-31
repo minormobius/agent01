@@ -521,7 +521,7 @@ When a triangle fails on a small piece, the next things to try are therefore: pu
 
 **116 of the 124 are on in one certified piece** (`core_joined_116`, 13 finished corners, both locks, 0.368 at gap 0.001). It was grown from `core_joined_64`. The eight that are off form one cluster: 6, 7, 20, 21, 93, 199, 200 and 288.
 
-None of the eight would go onto the 64. So the cluster was built first again:
+None of the eight went onto the 64 in a five-minute run. So the cluster was built first again:
 
 - Onto the 32 triangles of `pile_19_32`, 6, 7, 20, 21, 66, 199, 200 and 288 all went on, but then 4, 27, 28 and 93 did not.
 - From scratch, a 29-triangle piece with all of those except 199 opened (1 of 38): `cluster_20_29`. Pulled in, it lies only 0.023 from the fold at gap 0.002.
