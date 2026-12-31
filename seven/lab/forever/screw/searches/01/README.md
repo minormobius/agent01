@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 231 triples with all 89 earlier stars](long_straight_all3.md)** · [Exact replay](long_straight_all3.py)
+
 **[Every triple with at least 88 of 89 earlier stars, and repair bounds](long_straight_backfill.md)** · [Exact replay](long_straight_backfill.py)
 
 **[229 of 231 consecutive triples](long_straight_triples.md)** · [Exact replay](long_straight_triples.py)
