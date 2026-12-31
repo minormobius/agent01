@@ -45,4 +45,4 @@ python3 -BS long_straight_diamond.py
 python3 -BS long_straight_hinge_pair.py
 ```
 
-This leaves a one-chord gap in the best possible maximum for the fixed first eight stars. The six-vertex test is conditional. A general growth argument would need to force such configurations repeatedly or arrange to avoid them.
+The [nine-plus-nine construction](long_straight_slit.md) closes the one-chord gap in the best possible maximum for the fixed first eight stars. The six-vertex test is conditional. A general growth argument would need to force such configurations repeatedly or arrange to avoid them.

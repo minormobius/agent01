@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Sharp nine plus nine and an arbitrarily narrow fold with four full stars](long_straight_slit.md)** · [13-star family replay](long_straight_slit.py)
+
 **[Refitting two stars and a six-vertex obstruction](long_straight_hinge_pair.md)** · [Exact replay](long_straight_hinge_pair.py)
 
 **[The complete interval of motion at the tenth star](long_straight_motion.md)** · [Endpoint and separation proof](long_straight_motion.py)

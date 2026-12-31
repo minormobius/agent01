@@ -54,7 +54,8 @@ def verify(close, guide=(6, 1, 2)):
         assert h == [1, -1, -1, 1, 1 if guide == (6, 1, 2) else -1, -1, -1]
 
 
-def audit(p, links, last):
+def audit(p, links, last, extra=None):
+    counts = {3: 7, 4: 7, 5: last, **(extra or {})}
     close = 5 in links
     result = {}
     g = disk(4)
@@ -78,7 +79,7 @@ def audit(p, links, last):
         h = [fold_sign(v, i) for i in range(7)]
         result[t] = (L, h)
         print(t, L, h)
-        assert len(L) == (last if t == 5 else 7 if t in (3, 4) else 8)
+        assert len(L) == counts.get(t, 8)
         assert [i for i, s in enumerate(h) if not s] == ([1] if t in (7, 1) else [])
         for i, j in enumerate(row):
             faces.add(tuple(sorted((t, j, row[i-1]))))
@@ -97,7 +98,8 @@ def audit(p, links, last):
                             [grid[v] for v in set(g) - (set(common) - drop)]), (f, g)
         n += 1
     print("vertices, faces, pairs", len(p), len(faces), n)
-    assert (len(p), len(faces), n) == ((35, 43, 903) if close else (33, 40, 780))
+    size = (35, 43, 903) if close else (33, 40, 780)
+    assert (len(p), len(faces), n) == ((44, 55, 1485) if 34 in links else size)
     return result
 
 
