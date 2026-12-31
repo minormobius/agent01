@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[All 147 individually open on the same disk · 514 complete stars](long_straight_all147.md)** · [Full replay](long_straight_282.py) · [Last exclusion at 312](long_straight_312cost.py)
+
 **[508 complete stars · Five remaining single-gap obstructions](long_straight_276.md)** · [Full check](long_straight_276.py) · [Twelve-position bound](long_straight_five6.py)
 
 **[Two moving ends · Sixteen old positions must change](long_straight_swing.md)** · [Full replay](long_straight_swing.py)

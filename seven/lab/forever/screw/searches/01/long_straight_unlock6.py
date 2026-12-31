@@ -29,7 +29,7 @@ def solve(p, active, equations, errors):
     return {i: limits[3*k:3*k+3] for k, i in enumerate(sorted(active))}
 
 
-def refit(q, f, data, expected, sizes):
+def refit(q, f, data, expected, sizes, *, inner=(), auxiliary=()):
     assert (len(q), len(f)) == (1002, 1232)
     variables, equations, inputs, moved = sizes
     centers = data["centers"]
@@ -42,7 +42,8 @@ def refit(q, f, data, expected, sizes):
         g.extend([(t, a, j), (t, b, j)])
     p = [None]*(len(q)+len(centers))
     active = set(data["active"])
-    assert set(range(1002, len(p))) <= active <= set(range(232, len(p)))
+    assert set(range(1002, len(p))) <= active <= set(range(len(p)))
+    assert active.intersection(range(232)) == set(inner)
     assert len(active) == variables
     es = edges([tuple(sorted(t)) for t in g])
     eq = {e for e in es if not active.isdisjoint(e)}
@@ -60,8 +61,8 @@ def refit(q, f, data, expected, sizes):
     for i, limits in bounds.items():
         w[i] = [I(x.lo-e, x.hi+e) for x, e in zip(p[i], limits)]
     old = {i for i in active if i < 617}
-    assert len(old) == moved
-    assert all(norm2(sub(w[i], q[i])).lo > 0 for i in old)
+    assert set(auxiliary) <= old and len(old - set(auxiliary)) == moved
+    assert all(norm2(sub(w[i], q[i])).lo > 0 for i in old - set(auxiliary))
     counts = identify6(w, g)
     assert {i for i in counts if counts[i] == 7} == set(range(232)) | set(centers)
     check_pairs(w, g, active)
