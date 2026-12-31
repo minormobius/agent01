@@ -654,11 +654,34 @@ The 0.281 is only what was reached, by one route. From scratch the same kind of 
 
 **What is still open on the 124:**
 
-- **242.** It never went on the pile: 0 of 5 runs, with room 0.3 to 0.8. It has to pass between 41 and 42. It does fit there when the rest of the pile is absent: 172 of 2,703 scratch orders opened with 41, 42 and 243.
+- **242** (settled in the next section)**.** It never went on the pile: 0 of 5 runs, with room 0.3 to 0.8. It has to pass between 41 and 42. It does fit there when the rest of the pile is absent: 172 of 2,703 scratch orders opened with 41, 42 and 243.
 - **67**, with 66 and 149, did not go on `repeating_107` in 450 seconds with room 0.3. Starting without 288 and 289 as well, 289 did not go on either.
 - **The two pieces do not join yet.** The second fan did not go on the finished 107 with room 0.3 or 0.5. New runs start from the pile and grow outwards.
 
 None of these is shown to be impossible. No sheet of all 124 triangles exists in this order, and none of 396 in any order. A piece that fits a repeating order is not a repeating sheet.
+
+### The whole pile opens, 242 included
+
+This settles the first open point above. All in the place 19 order; every sheet is certified, in one piece, with Euler number 1, and fits all 141 orders that repeat to 1,969.
+
+| Sheet | Triangles | Finished corners | Farthest corner, gap 0.001 |
+| --- | ---: | ---: | ---: |
+| Both fans complete, 40 to 44 with 112 and 242 to 246 (`pile_28_near`) | 28 | 2 | **0.165** |
+| Both hard clusters: the pile without 242, and both knots (`both_clusters_47`) | 47 | 7 | 0.308 |
+| Most of both, with 242 but without 41 to 44 (`both_clusters_44_with_242`) | 44 | 5 | 0.431 |
+| Grown out from part of the pile (`repeating_94`) | 94 | 15 | 0.109 |
+
+**What kept 242 off was a crossing.** Two pairs of triangles, each joined along an edge, lie interleaved: 112 under 243 under 40 under 242, where 112 joins 40 and 243 joins 242. With all four present the first attempts failed; without 112, 242 or 243 it was easy. It looked like a new lock that sits in every place 19 order.
+
+**It is not a lock. The laying order decides.** With 112, 40 and 243 laid first and 242 last, it goes on in 2 to 7 seconds, on 18, 20 and 43 triangles. Laying 112, or 40 and 112, last had failed. The next crossing (242 between 41 and 42) opens the same way: 42 from its far side, 41 last, 43 and 44 after that, with room 0.8 to 1.0. ([crossed.sh](crossed.sh) lays the first crossing again and certifies the sheets.)
+
+**A correction to how evidence is weighed here.** The mirror case, 245 under 112 under 244 under 40 (`crossing_other_19`), has a known sheet at 0.117. On those same 19 triangles, growing from scratch opened 0 of 3,249 orders with room 0.3 to 0.8, and adding 112 last failed in 3 of 3 runs. So a zero from scratch can be wrong even when the room is large enough, and even when the same triangles open easily in another order.
+
+That weakens two earlier statements. The price 0.26 of `knot_21` in the place 14 order rests partly on such zeros, so it is a best value found and **not** well tested. The same holds for the price of triangle 112 in place 8. The exact statements about orders are not affected.
+
+**Exact, for the record** (three solvers, 396 triangles, opened lock kinds only): repeating orders that avoid the crossing exist. If they also avoid 19 low and both knots, only one shuffle of the two fans is left, the place 8 one, and that has the same kind of crossing one hinge further on (112 under 246 under 40 under 245).
+
+**Still open on the 124:** all of it on one sheet. The parts now exist separately in one order: the pile, the knots with most of the pile, and 107 triangles around them. 66, 67 and 149 are not on any of these.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -718,8 +741,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. In the place 19 order, get 242 onto the pile, or find the smallest piece that keeps it off.
-1. Join the pile to the 107 by growing out from the pile, then add 66, 67 and 149. That is the whole 124.
+1. In the place 19 order, grow outward from `pile_28` through the knots to the whole 124, with 66, 67 and 149. Lay each crossing's second pair last.
+1. Try the crossing recipe on `knot_21` in the place 14 order: does its 0.26 fall?
 1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
 1. Can the price of a knot be proved? 21 triangles may be few enough for an exact argument.
 1. From that, the whole 124.
