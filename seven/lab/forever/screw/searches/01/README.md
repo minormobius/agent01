@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Six short distances exclude the radius-three control at 43–13](long_straight_caps.md)** · [Exact replay](long_straight_caps.py)
+
 **[Four vertex orbits force nine long chords, even when angles vary](long_straight_orbits.md)** · [Exact replay](long_straight_orbits.py) · [Integer certificates](long_straight_orbits.json)
 
 **[All 242 signed classes, including nine that force ties and flat folds](long_straight_signed.md)** · [Signed replay](long_straight_signed.py) · [Forced ties](long_straight_flat.py)
