@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Escaping twelve obstructions together](long_straight_unlock6.md)** · [Joint verification](long_straight_unlock6.py) · [Coordinates](long_straight_unlock6.json)
+
 **[Seventeen stars force at least 19 fifth-disk changes](long_straight_locks6.md)** · [Two-angle exclusions](long_straight_locks6.py) · [Change bound](long_straight_cost6.py)
 
 **[At least 86 bridge tips must move · Two sharp deletion bounds](long_straight_retain6.md)** · [Verifier](long_straight_retain6.py) · [Witnesses](long_straight_retain6.json)

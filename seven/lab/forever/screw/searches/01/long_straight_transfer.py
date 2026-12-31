@@ -43,7 +43,7 @@ def candidate(rows, columns):
 
 
 def verify_inverse(p, h, frozen, *, equations=None, varying=None, bound=33, gain_bound=11,
-                   row_bounds=None):
+                   row_bounds=None, input_errors=None):
     """Half-squared edge lengths. All matrix inequalities use integer bounds."""
     free = sorted(set(range(len(p))) - frozen)
     old = sorted(frozen)
@@ -79,6 +79,13 @@ def verify_inverse(p, h, frozen, *, equations=None, varying=None, bound=33, gain
         for j, x in row.items():
             v = [u+x*w for u, w in zip(v, B[j])]
         err = max(err, sum(map(abs, v)) + len(row)*beta)
+    if input_errors is not None:
+        assert row_bounds is not None and varying is None
+        assert set(input_errors) <= frozen
+        radii = [d for j in old for d in input_errors.get(j, (0, 0, 0))]
+        assert len(radii) == 3*len(old)
+        assert all(isinstance(d, int) and d >= 0 for d in radii)
+        worst = max(radii)
     for row in B:
         v = [0]*(len(old)*3)
         for x, k in zip(row, K):
@@ -87,6 +94,11 @@ def verify_inverse(p, h, frozen, *, equations=None, varying=None, bound=33, gain
         bound_bk = sum(map(abs, v)) + 3*beta
         gain = max(gain, bound_bk)
         if row_bounds is not None:
+            if input_errors is not None:
+                # Weight each column of the rounded product by the
+                # corresponding anchor error. K has at most three
+                # entries per equation with rounding error <= 1/P.
+                bound_bk = sum(abs(x)*d for x, d in zip(v, radii)) + 3*beta*worst
             row_bounds.append((sum(map(abs, row)), bound_bk))
     assert all(sum(map(abs, k.values())) + len(k) <= 2*P for k in K)
     print("fixed, rows, columns, B, BK, residual",
