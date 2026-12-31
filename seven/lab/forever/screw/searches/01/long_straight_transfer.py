@@ -42,7 +42,7 @@ def candidate(rows, columns):
     return [[round(x*P) for x in v] for v in zip(*result)]
 
 
-def verify_inverse(p, h, frozen, *, equations=None, varying=None, bound=33):
+def verify_inverse(p, h, frozen, *, equations=None, varying=None, bound=33, gain_bound=11):
     """Half-squared edge lengths. All matrix inequalities use integer bounds."""
     free = sorted(set(range(len(p))) - frozen)
     old = sorted(frozen)
@@ -87,7 +87,7 @@ def verify_inverse(p, h, frozen, *, equations=None, varying=None, bound=33):
     assert all(sum(map(abs, k.values())) + len(k) <= 2*P for k in K)
     print("fixed, rows, columns, B, BK, residual",
           len(old), n, len(B), beta/P, gain/(P*P), err/(P*P))
-    assert beta < bound*P and gain < 11*P*P and err*10**6 < P*P
+    assert beta < bound*P and gain < gain_bound*P*P and err*10**6 < P*P
     return n
 
 
