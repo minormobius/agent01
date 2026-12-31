@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Excess within six steps and three disjoint obstructions to ring five](long_straight_surplus.md)** · [Exact replay](long_straight_surplus.py) · [Radius-four control](long_straight_four_control.json)
+
 **[Imbalance is forced within three steps](long_straight_balance3.md)** · [Exact replay](long_straight_balance3.py) · [Radius-two control](long_straight_balance3.json)
 
 **[Any finite number of comparison orbits forces a ninth long chord](long_straight_balance.md)** · [Radius-five proof and outward flow](long_straight_balance.md#consequences-for-the-whole-tiling) · [Replay](long_straight_balance.py) · [Certificates](long_straight_balance.json)

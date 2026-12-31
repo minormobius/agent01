@@ -90,7 +90,7 @@ def expand(C):
     return sorted(states)
 
 
-def prepare(states, caps=True):
+def prepare(states, caps=True, allow_bb=False):
     index = {w: i for i, w in enumerate(states)}
     turn = [[index[(*spin(L, h, i), D[i:] + D[:i])] for i in V] for L, h, D in states]
 
@@ -104,10 +104,12 @@ def prepare(states, caps=True):
             tuple(long_arc(L, h, 0, d) for d in (-1, 1)),
         )
 
+    letters_allowed = ("aa", "bc", "cb", "bb") if allow_bb else ("aa", "bc", "cb")
+
     def fits(x, y):
         w, s, (a, b), p, r = x
         v, t, (c, d), q, z = y
-        if w + v not in ("aa", "bc", "cb") or s != t or b <= c or d <= a:
+        if w + v not in letters_allowed or s != t or b <= c or d <= a:
             return False
         if caps:
             if any(i + j >= 3 for i, j in zip(p, q)):
