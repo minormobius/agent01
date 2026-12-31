@@ -1,7 +1,6 @@
-> **Draft, wrong in places, being redone (31 December, 06:20 UTC). Do not use the text or tables below.** My validity test let in patches where a face
-> turns backwards by almost half a turn. Without them, one rule seems to work at 0.05 even when patches may cross. But long attacks still break each
-> single rule, and a last contest is testing whether refitting ends anywhere. tworing.npz and tworing_check.py are already new: they hold the present rule, and for
-> 0.05 and 0.075 a mixture of patches that rules out one-star payments. [rule.md](rule.md) is not affected: its stars pass the stricter test.
+> **Draft, wrong in places, being redone (31 December, 10:50 UTC). Do not use the text or tables below.** My validity test had two holes: faces that
+> turn backwards by almost half a turn, and shut hinges whose two ends disagree on the side they closed on. Both are fixed in the checkers here and the
+> search is running again on clean patches. tworing.npz and tworing_check.py are current. [rule.md](rule.md) is not affected: all its stars pass both tests.
 
 # With two rings and no crossing, a payment rule reaches down to 1/20
 

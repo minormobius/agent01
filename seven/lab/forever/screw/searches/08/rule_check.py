@@ -65,7 +65,8 @@ def star(x, s, rich):
         if 1-max(abs(t), abs(tn)) > POLE: bad = max(bad, -A/np.pi)      # near half a turn backwards the product alone is almost 0
         bad = max(bad, abs(b[i]@b[i]-1), abs(b[i]@n-.5), abs(V[i]@b[i]-t), abs((V[(i+1) % 7]-V[i])@(n-b[i])),
                   -(N@U), -(N@V[i]), -(N@V[(i+1) % 7]))
-        f, _ = edge(b[i], n, p, U, V[i], rich)
+        f, m = edge(b[i], n, p, U, V[i], rich)
+        if 1-max(abs(t), abs(V[i]@b[i])/np.linalg.norm(V[i])) > POLE: bad = max(bad, abs(m)/1e3)      # both ends must see the same fold: +pi and -pi at a shut hinge cannot meet
         tot = tot + min(1., np.linalg.norm(V[i]))**s*f
     return tot, max(bad, abs(turn/(2*np.pi)-1))
 

@@ -71,6 +71,9 @@ def faults(X):
             if pole[i]: turn += np.arctan2(np.cross(r, u)@d, r@u-(r@d)*(u@d)) % (2*np.pi)       # both faces at a polar ray together
             elif not pole[k]: A = np.arctan2(np.cross(q[i], u)@d, .5-t[i]*t[k]); turn += A; w = max(w, -A/np.pi)    # no face may turn backwards; near half a turn its product alone is almost 0
         w = max(w, abs(turn/(2*np.pi)-1))
+        for i in range(7):          # both ends must see the same fold: at a shut hinge +pi and -pi pass every test above, but cannot meet
+            r, u, e = q[i-1], q[(i+1) % 7], unit(V[NB[v][i]])
+            if not pole[i] and 1-abs(q[i]@e) >= POLE: w = max(w, 1e-3*abs(sum(leans(q[i], u, r, d)[1:])-sum(leans(-q[i], r-q[i], u-q[i], e)[1:])))
     return w
 
 def crossings(P):
@@ -95,12 +98,14 @@ def cancel(X, sp):
     return max([w]+[abs(far(P, V, 0, k)+far(P, V, k, 0)).max() for k in range(8, 29)])
 
 if __name__ == '__main__':
-    d = np.load(os.path.join(H, 'tworing.npz')); X, c = d['hard'], d['rule']; sp = .05          # sp: the power used inside one of the twelve numbers of a star
-    cr = np.array([crossings(x[:87].reshape(29, 3)) > 0 for x in X]); w = max(faults(x) for x in X); assert w < 1e-6 and abs(c).max() <= 20+1e-9
+    d = np.load(os.path.join(H, 'tworing.npz')); X = d['hard']; sp = .05          # sp: the power used inside one of the twelve numbers of a star
+    cr = np.array([crossings(x[:87].reshape(29, 3)) > 0 for x in X]); w = max(faults(x) for x in X); assert w < 1e-6
     print('%d hard patches, %d of them cross themselves; worst fault %.0e; payments cancel across edges and across two steps to %.0e' % (len(X), cr.sum(), w, max(cancel(x, sp) for x in X)))
-    for e in d['works']:
-        lo = min(score(x, e, sp)@c for x in X); assert lo > 0; print('   the rule at exponent %-6g lowest score %.2f' % (e, lo))
-    print('   the rule at exponent 0.03   lowest score %.2f (it fails there)' % min(score(x, .03, sp)@c for x in X))
+    R = {float(k[5:]): d[k] for k in d.files if k.startswith('rule_')}; assert max(abs(c).max() for c in R.values()) <= 20+1e-9
+    print('lowest score of the rules fitted at ' + ' and '.join('%g' % r for r in R))
+    for e in (.03, .04, .05, .06, .075, .1, .15, .2, .25):
+        Y = np.array([score(x, e, sp) for x in X]); lo = {r: (Y@c).min() for r, c in R.items()}
+        assert all(v > 0 for r, v in lo.items() if e >= r); print('   at exponent %-6g' % e + ''.join('%9.2f' % v for v in lo.values()))
     for nm in sorted(k for k in d.files if k.startswith('bal_one')):
         w, X = d[nm][:, 0], d[nm][:, 1:]; s = float(nm[8:]); Y = np.array([score(x, s, s)[:112] for x in X])
         assert w.min() > 0 and abs(w.sum()-1) < 1e-9 and max(faults(x) for x in X) < 1e-6 and not any(crossings(x[:87].reshape(29, 3)) for x in X)
