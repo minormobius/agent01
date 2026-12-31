@@ -56,7 +56,7 @@ def pierces(p, rows):
     return False
 
 
-def joint(p, left, right, rows):
+def joint(p, left, right, rows, *, test=pierces, depth_limit=32):
     t = left[0][0]
     leaves = empty = 0
 
@@ -75,12 +75,12 @@ def joint(p, left, right, rows):
             for sign in (1, -1):
                 z = add(add(a, b), scale(cross(a, b), rat(sign)*k))
                 x = add(p[t], scale(z, (rat(2)*(rat(1)+q)).inv()))
-                if not pierces(base + [x], rows):
+                if not test(base + [x], rows):
                     break
             else:
                 leaves += 1
                 return
-        assert depth < 32, (t, l, r)
+        assert depth < depth_limit, (t, l, r)
         first = l[3]-l[2] >= r[3]-r[2]
         d, s, x, y = l if first else r
         m = (x+y)//2
