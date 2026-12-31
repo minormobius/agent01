@@ -415,6 +415,8 @@ The place 8 family got triangle 19 on and then failed at triangle 112, 14 times 
 
 All certified, each one disk.
 
+**Correction, 01:00 on 31 December.** Triangle 112 is meant to lie above 243 and 244, but none of these sheets, nor any other near the fold, held 112 together with 243. So "everything on" was too much to say. The pair was tested an hour later and passed: see "The whole hard core".
+
 **What this does not show.** The good sheets do not hold a complete lock yet. The triangles round lock 11 at place 14 (68 to 70, 155 to 157, 240) are still missing. That lock opens by itself as a joined piece, but the two have not been put together. (23:30: they have now, on a small piece. See the next section.) Two trouble spots are known; there may be more further out. "Lies under both groups" is a pattern seen at two places, not a proved rule.
 
 ### Lock 11 and both trouble spots in one piece
@@ -449,6 +451,29 @@ All hold lock 11 at place 14 and lock 16 at place 1 complete, and triangles 19, 
 **The distance does rise with size here, 0.22 to 0.28 to 0.35, and then not from 91 to 99.** The gaps differ, and four sheets, three of them grown from one another, cannot say whether it stays bounded. This is now the question to measure.
 
 Two changes to the grower made the difference. [swap.py](swap.py) first looks at every open edge quickly and only then works on a stubborn one: 22 triangles in five and a half minutes instead of about one a minute. And growing with room 0.65, then pulling in, then growing again, keeps slack in the sheet. `bash both.sh` shows triangle 158 going on and six more triangles after it, in about four minutes.
+
+### The whole hard core in one piece, and a distance that stays level
+
+At 105 triangles every run was missing the same cluster: 173, 174, 242 to 246, 325, 328, 343, and mostly 263 to 265. Triangles 40 to 44 lie in the middle of a pile there, with 242 to 246 at the bottom and 263 to 265 at the top. So this cluster was built first, on a small piece.
+
+- 243 and 244 went on under 112 in 11 seconds, and 263 to 265 in 17 seconds on another piece.
+- Together they stalled at 50 of 52 triangles for six minutes. **After pulling the 50 in, the last two, 245 and 246, went on in 7 seconds**, in both runs. Pulling in is now the first thing to try when a triangle fails.
+- `hard_core_52`: 52 triangles, both locks, triangles 19, 40 to 42, 89, 112, 158, 242 to 246, 263 to 265, 289 to 291.
+
+Growing from it, with a pull after every 12 triangles or so ([breathe.sh](breathe.sh)), four runs. Farthest corner after the pull at gap 0.001 or a little less:
+
+| Triangles | Run 1 | Run 2 | Run 3 | Run 4 |
+| ---: | --- | --- | --- | --- |
+| 52 | 0.270 | | | |
+| 63 to 64 | 0.292 | 0.290 | 0.299 | 0.289 |
+| 70 to 76 | 0.283 | 0.303 | 0.292 | 0.304 |
+| 79 to 84 | 0.304 | 0.298 | 0.329, 0.373 | |
+| 85 to 87 | 0.307 | 0.291 | 0.333 | 0.309 |
+| 90 to 97 | 0.308 | 0.307 | 0.322 | 0.299 at 92, **0.292 at 97** |
+
+**From 64 to 97 triangles the distance does not rise in three of the four runs, and in the fourth it rose and came back part of the way.** The route before this one, without the core, climbed from 0.31 at 77 triangles to 0.43 at 103. `hard_core_97` is certified, one disk, 16 layers at its highest.
+
+**Two warnings.** The gap shrank as the runs went on (about 0.001 at 64, 0.0003 to 0.0006 at 90 to 97), and a smaller gap lets a sheet come closer, so some of the levelness is that. And these sheets have only 7 to 10 finished corners, fewer than the 12 to 16 of the older ones at the same size: they are longer and thinner. Level at a fixed gap, with more finished corners, is still to be shown.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -508,8 +533,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Fill the 124 from `both_locks_99`: grow with room 0.65, pull in, grow again. Then go on to 396 the same way.
-1. Note the pulled-in distance at one fixed gap at every size: does it stay bounded?
+1. Fill the 124 from `hard_core_97` with `breathe.sh`. Then go on to 396 the same way.
+1. Pull every size in to exactly the same gap, 0.001: is the distance still level, and at the same number of finished corners?
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
 1. Close the 23 triangles of the 124 it leaves open.
 1. Look for new locks in the repeating orders of 396 triangles.
