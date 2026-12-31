@@ -1,0 +1,138 @@
+{
+ "note": "TEST KEYS ONLY. Synthetic exchange in the shapes of com.atproto.server.createSession, identity.signPlcOperation, identity.submitPlcOperation and plc.directory /log/audit. host2 is a second host key the selftest uses as a wrong signer.",
+ "identifier": "test.delve.town",
+ "password": "test-password",
+ "token": "ABCDE-12345",
+ "pds": "https://pds.delve.town",
+ "myJwk": {
+  "kty": "EC",
+  "x": "pEsu1-HeX4C7Y2n9Xh-JV0zgOoCfDzEjceCoZc_Ylu8",
+  "y": "BlhofwJJ3KHK4MtI_ibHiYeQ7wM23B0B1SU4IlSnUm4",
+  "crv": "secp256k1",
+  "d": "EaeiapI4zWD7LX79CUuo8cIIIyfR3-Puh4vzy8n1bP0"
+ },
+ "myDidKey": "did:key:zQ3shYU87Qk4gr9NPoUy4gErnMZeNqhhsaXY3gnt4cv2b6tx6",
+ "host2Jwk": {
+  "kty": "EC",
+  "x": "7doDR2zgpbJeGlhp52lpQBv1HuF4od1IBUN84GRMYLw",
+  "y": "Rb15Cq8Eq6dZZ9BIKMugtHwDMWi8fdNQqZQTKYSAwt8",
+  "crv": "secp256k1",
+  "d": "qofizQGb4ojaZm1FhlzrwCaYHvp7VXJE4xESkXVi0l0"
+ },
+ "session": {
+  "did": "did:plc:5cgxq45skb4xscvspzsuxnwl",
+  "handle": "test.delve.town",
+  "accessJwt": "test-access-jwt",
+  "refreshJwt": "test-refresh-jwt"
+ },
+ "auditBefore": [
+  {
+   "did": "did:plc:5cgxq45skb4xscvspzsuxnwl",
+   "operation": {
+    "type": "plc_operation",
+    "rotationKeys": [
+     "did:key:zQ3shuoQgyAMJ7DTtHJ1MZ5Fvw2WMERSBobrk63SCgV7zb5Rv",
+     "did:key:zQ3shveaZdE4JyZBU8QXJXQ6Vxdm5VJVtJKuo8BTBtL6Wj7KH"
+    ],
+    "verificationMethods": {
+     "atproto": "did:key:zQ3shvxVkPMoAUwYCiuRRf8qDYwf1mR24DLMYQfPDMMixemsU"
+    },
+    "alsoKnownAs": [
+     "at://test.delve.town"
+    ],
+    "services": {
+     "atproto_pds": {
+      "type": "AtprotoPersonalDataServer",
+      "endpoint": "https://pds.delve.town"
+     }
+    },
+    "prev": null,
+    "sig": "CBSOuGgBEOuUz7NUOhu_-6ulAAwJGsnAFzxDwqE8WpQuVPE_g319x2rxXjXJkdrrYjEYRczPZIRjujfZlQUiEw"
+   },
+   "cid": "bafyreihirv4hhmsqpf4qvmt6mvf3ns2rkwl6rfmgnai3utocwaf2q7jtsa",
+   "nullified": false,
+   "createdAt": "2026-10-04T21:37:45.462Z"
+  }
+ ],
+ "signed": {
+  "operation": {
+   "type": "plc_operation",
+   "rotationKeys": [
+    "did:key:zQ3shYU87Qk4gr9NPoUy4gErnMZeNqhhsaXY3gnt4cv2b6tx6",
+    "did:key:zQ3shuoQgyAMJ7DTtHJ1MZ5Fvw2WMERSBobrk63SCgV7zb5Rv",
+    "did:key:zQ3shveaZdE4JyZBU8QXJXQ6Vxdm5VJVtJKuo8BTBtL6Wj7KH"
+   ],
+   "verificationMethods": {
+    "atproto": "did:key:zQ3shvxVkPMoAUwYCiuRRf8qDYwf1mR24DLMYQfPDMMixemsU"
+   },
+   "alsoKnownAs": [
+    "at://test.delve.town"
+   ],
+   "services": {
+    "atproto_pds": {
+     "type": "AtprotoPersonalDataServer",
+     "endpoint": "https://pds.delve.town"
+    }
+   },
+   "prev": "bafyreihirv4hhmsqpf4qvmt6mvf3ns2rkwl6rfmgnai3utocwaf2q7jtsa",
+   "sig": "pl2tFYI8-oMn8_MlYuB0sz7h-muDpKe3xufR9_kHStgSwUnC8tIS6JRECy61WNiZx-zfCxOqO7PXqrXDoRUYMw"
+  }
+ },
+ "auditAfter": [
+  {
+   "did": "did:plc:5cgxq45skb4xscvspzsuxnwl",
+   "operation": {
+    "type": "plc_operation",
+    "rotationKeys": [
+     "did:key:zQ3shuoQgyAMJ7DTtHJ1MZ5Fvw2WMERSBobrk63SCgV7zb5Rv",
+     "did:key:zQ3shveaZdE4JyZBU8QXJXQ6Vxdm5VJVtJKuo8BTBtL6Wj7KH"
+    ],
+    "verificationMethods": {
+     "atproto": "did:key:zQ3shvxVkPMoAUwYCiuRRf8qDYwf1mR24DLMYQfPDMMixemsU"
+    },
+    "alsoKnownAs": [
+     "at://test.delve.town"
+    ],
+    "services": {
+     "atproto_pds": {
+      "type": "AtprotoPersonalDataServer",
+      "endpoint": "https://pds.delve.town"
+     }
+    },
+    "prev": null,
+    "sig": "CBSOuGgBEOuUz7NUOhu_-6ulAAwJGsnAFzxDwqE8WpQuVPE_g319x2rxXjXJkdrrYjEYRczPZIRjujfZlQUiEw"
+   },
+   "cid": "bafyreihirv4hhmsqpf4qvmt6mvf3ns2rkwl6rfmgnai3utocwaf2q7jtsa",
+   "nullified": false,
+   "createdAt": "2026-10-04T21:37:45.462Z"
+  },
+  {
+   "did": "did:plc:5cgxq45skb4xscvspzsuxnwl",
+   "operation": {
+    "type": "plc_operation",
+    "rotationKeys": [
+     "did:key:zQ3shYU87Qk4gr9NPoUy4gErnMZeNqhhsaXY3gnt4cv2b6tx6",
+     "did:key:zQ3shuoQgyAMJ7DTtHJ1MZ5Fvw2WMERSBobrk63SCgV7zb5Rv",
+     "did:key:zQ3shveaZdE4JyZBU8QXJXQ6Vxdm5VJVtJKuo8BTBtL6Wj7KH"
+    ],
+    "verificationMethods": {
+     "atproto": "did:key:zQ3shvxVkPMoAUwYCiuRRf8qDYwf1mR24DLMYQfPDMMixemsU"
+    },
+    "alsoKnownAs": [
+     "at://test.delve.town"
+    ],
+    "services": {
+     "atproto_pds": {
+      "type": "AtprotoPersonalDataServer",
+      "endpoint": "https://pds.delve.town"
+     }
+    },
+    "prev": "bafyreihirv4hhmsqpf4qvmt6mvf3ns2rkwl6rfmgnai3utocwaf2q7jtsa",
+    "sig": "pl2tFYI8-oMn8_MlYuB0sz7h-muDpKe3xufR9_kHStgSwUnC8tIS6JRECy61WNiZx-zfCxOqO7PXqrXDoRUYMw"
+   },
+   "cid": "bafyreicfvk25b7z3ovhvj3i3zjwdirif7eiruwdxlf64rtrbbfh4lqn7py",
+   "nullified": false,
+   "createdAt": "2026-12-07T03:40:00.000Z"
+  }
+ ]
+}
