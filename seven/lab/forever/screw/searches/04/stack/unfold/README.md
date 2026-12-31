@@ -587,6 +587,44 @@ The 41-triangle ring gave way to the same kind of test at once. This one did not
 
 A fixed price for one local knot is not a climb. What still needs explaining is the step from 0.26 to 0.40 when the rest of the 74 goes on.
 
+### A second knot, and why another order may be cheaper
+
+**The good order pays twice.** Growing outward from `knot_21` with room 0.35 to 0.39, the distance stayed level: 0.286 at 49 triangles, 0.289 at 61 (`knot_grown_61`), then 155, 157, 158 and 159 would not go on. When 157 and the ring around it go on first, the sheets come out at 0.35 to 0.36. The smallest piece found that holds them there has **28 triangles** (`knot_28`), at 0.346.
+
+Is that a trap? What was tried:
+
+- Three routes end at the same height: 0.346, 0.355 and (with 159 as well) 0.362.
+- Start 1 has 26 of the 28, at 0.27. The last two did not go on in 400 seconds with room 0.33 and did in 67 seconds with room 0.45. That is a fair test.
+- Starts 2 and 3 have 27 and 26 of the 28, at 0.06 and 0.01, and 290 never went on. But it did not go on with room 0.45 or 0.6 either, so they say nothing.
+- From scratch, nothing opened with room 0.15 to 0.33 in 1,787 orders, but nothing opened with 0.5 either, where a sheet is known. That says nothing either.
+
+So 0.35 for the 28 is likely but less well supported than 0.26 for the 21.
+
+**Both knots belong to this order and not to the fold.** In the family with lock 11 at place 8 the same triangles lie almost flat:
+
+| Piece | Good order (lock 11 at 14) | From scratch, room 0.15 | Place 8 | From scratch, room 0.15 |
+| --- | ---: | --- | ---: | --- |
+| 21 triangles | 0.261 | 0 of 198 | **0.005** | 799 of 1,443 |
+| 28 triangles | 0.346 | 0 of 639 | **0.007** | 24 of 487 |
+
+(Distances at gap 0.001; 0.346 at 0.0007.) The place 8 column is also the control: this search does find what is there.
+
+**Grown on in the place 8 order**, with no lock complete yet:
+
+| Triangles | Finished corners | Farthest corner, gap 0.001 |
+| ---: | ---: | ---: |
+| 40 | 5 or 6 | 0.010 |
+| 52 (`place_8_near_52`) | 9 | 0.011 |
+| 64 (`place_8_near_64`) | 12 | **0.014** |
+
+Nothing before came near this: 0.108 at 72 triangles with 9 finished corners was the best.
+
+**Place 8 has its own bad spot, though:** triangle 112 lies at the bottom of its pile. A 21-triangle piece around it opened 0 times in 1,095 with room 0.15, against 339 of 1,470 in the good order. How far out it has to lie is not known yet.
+
+**Exact (three solvers, 396 triangles, only locks of the kinds that have been opened):** repeating orders exist that avoid any one of these spots, and any two except as follows. **None avoids all three of: triangle 19 at the bottom of its pile, triangle 112 at the bottom of its pile, and `knot_21`.** The same with `knot_28`. If a lock of a kind not yet opened is allowed, such orders exist. [spots.sh](spots.sh) shows this and the table's contrast.
+
+So every repeating order of this kind pays somewhere, and the choice is where to pay least. A fixed price at a repeating spot would not stop a construction. It does mean that a repeating sheet cannot be made by staying as close to the fold as one likes, if the prices are real.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -645,8 +683,10 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow outward from `knot_21` with little room to the 74. Does it stay near 0.26, or go to 0.40 again?
-1. Can the price of the knot be proved? 21 triangles may be few enough for an exact argument.
+1. What does the place 8 order pay at triangle 112? Find the smallest piece and its distance.
+1. Fill the 124 in the place 8 order, that pile included.
+1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
+1. Can the price of a knot be proved? 21 triangles may be few enough for an exact argument.
 1. From that, the whole 124.
 1. Then 396.
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
