@@ -452,7 +452,9 @@ All hold lock 11 at place 14 and lock 16 at place 1 complete, and triangles 19, 
 
 Two changes to the grower made the difference. [swap.py](swap.py) first looks at every open edge quickly and only then works on a stubborn one: 22 triangles in five and a half minutes instead of about one a minute. And growing with room 0.65, then pulling in, then growing again, keeps slack in the sheet. `bash both.sh` shows triangle 158 going on and six more triangles after it, in about four minutes.
 
-### The whole hard core in one piece, and a distance that stays level
+### The whole hard core in one piece, and a distance that seemed to stay level
+
+**Correction, 03:20 on 31 December: it does not stay level.** The gaps in the table below shrank as the sheets grew, and that hid a rise. At one gap the distance climbs: see "At one gap the distance climbs".
 
 At 105 triangles every run was missing the same cluster: 173, 174, 242 to 246, 325, 328, 343, and mostly 263 to 265. Triangles 40 to 44 lie in the middle of a pile there, with 242 to 246 at the bottom and 263 to 265 at the top. So this cluster was built first, on a small piece.
 
@@ -474,6 +476,44 @@ Growing from it, with a pull after every 12 triangles or so ([breathe.sh](breath
 **From 64 to 97 triangles the distance hardly moves: runs 1 and 2 end less than 0.02 higher than they were at 64, run 4 ends level, and run 3 rose to 0.37 and came back to 0.32.** The route before this one, without the core, climbed from 0.31 at 77 triangles to 0.43 at 103. `hard_core_97` is certified, one disk, 16 layers at its highest.
 
 **Two warnings.** The gap shrank as the runs went on (about 0.001 at 64, 0.0003 to 0.0006 at 90 to 97), and a smaller gap lets a sheet come closer, so some of the levelness is that. And these sheets have only 7 to 10 finished corners, fewer than the 12 to 16 of the older ones at the same size: they are longer and thinner. Level at a fixed gap, with more finished corners, is still to be shown.
+
+### At one gap the distance climbs
+
+[samegap.sh](samegap.sh) opens a sheet up to a gap of 0.004 or so and then pulls it in to 0.003, 0.002 and 0.001, so that every sheet is measured the same way.
+
+| Sheet | Triangles | Finished corners | Farthest corner at gap 0.003 | 0.002 | 0.001 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `hard_core_52` | 52 | 1 | 0.307 | 0.291 | 0.270 |
+| `core_joined_58` | 58 | 3 | 0.317 | 0.298 | 0.277 |
+| run 1 | 64 | 4 | 0.332 | 0.315 | 0.292 |
+| run 4 | 87 | 7 | 0.344 | 0.329 | 0.313 |
+| `hard_core_97` | 97 | 7 | 0.349 | 0.327 | 0.305 |
+| run 2 | 83 | 8 | 0.353 | 0.334 | 0.317 |
+| run 4 | 100 | 8 | 0.353 | 0.332 | 0.309 |
+| `hard_core_90` | 90 | 9 | 0.370 | 0.351 | 0.329 |
+| `both_locks_99` | 99 | 12 | 0.390 | 0.378 | 0.365 |
+| `both_locks_103` | 103 | 16 | 0.480 | 0.447 | 0.447 |
+
+**The distance follows the number of finished corners, not the number of triangles**: 87 to 100 triangles with 7 or 8 finished corners lie lower than 90 with 9. The last two rows come from an older route, so they are not a clean comparison. (`core_joined_58` was not opened first; the rest were.)
+
+**How much of the climb is real?** All these numbers are upper limits, and the pull gets stuck.
+
+- `both_locks_103` and the 100 share an 83-triangle piece with 7 finished corners, in the same order. Cut down to it and pulled in again, the first stops at 0.323 (gap 0.0007) and the second at 0.284 (gap 0.0008). So the older route is partly stuck.
+- Cutting the 103 down also took it from 0.447 to 0.323, so its other 20 triangles and 9 finished corners do cost something, at least from there.
+- On the 46 corners that all ten sheets share, the average distance stays between 0.22 and 0.24 for every sheet grown from the hard core, 52 to 100 triangles. It is 0.28 and 0.35 for the two older ones. The rise in the hard-core sheets is therefore mostly in the newer triangles.
+
+**So whether the distance stays bounded is open, and the present numbers lean towards a climb.** The whole 124 has 20 finished corners.
+
+### The last hard spot: 28, 67 and 149
+
+These three were off in every run. They lie with 19, at the two ends of its pile: 28 at the top, 67 and 149 at the bottom.
+
+- 28 goes on by a swap, lifting 26, 89, 90 and 289 for a moment.
+- 67 did not go on by growing, even onto 30 triangles. The smallest piece found that 67 could not join had 20 triangles besides it. **The same 21 triangles built from scratch opened at once**, 3 times out of 94. Another case of the grower being stuck, not the sheet being shut.
+- From scratch with 40, 112 and 289 as well, 23 triangles opened (8 of 662), and that piece grew to 32 in 21 seconds: `pile_19_32`, the lock with 19, 40, 67, 112, 149 and 289. ([pile19.sh](pile19.sh))
+- Grown on, it joined the rest of the hard core: `core_joined_58`, then `core_joined_64`, which holds both locks with 19, 28, 40, 67, 89, 112, 149, 158, 197, 241 to 246, 263 to 265 and 289 to 291. One of its 65 planned triangles, 93, is off, and it has 3 finished corners. Still to be tried on it: 20, 21, 49, 66 and 288, which were also missing from every long run.
+
+When a triangle fails on a small piece, the next things to try are therefore: pull in, swap, then build the clash from scratch.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -533,8 +573,9 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Fill the 124 from `hard_core_97` with `breathe.sh`. Then go on to 396 the same way.
-1. Pull every size in to exactly the same gap, 0.001: is the distance still level, and at the same number of finished corners?
+1. Fill the 124 from `core_joined_64`. If it opens, how far out is it at gap 0.001?
+1. Is the climb with finished corners real? Try to beat each row of the table from another start, above all 12 and 16 finished corners from the hard core.
+1. Then 396.
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
 1. Close the 23 triangles of the 124 it leaves open.
 1. Look for new locks in the repeating orders of 396 triangles.
