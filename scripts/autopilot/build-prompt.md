@@ -33,10 +33,10 @@ _Regenerated 2026-12-31 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2026-12-31, 100 members / 249 posts):
+**Neighborhood spark** (bisk 2026-12-31, 100 members / 267 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: midjourney, llms, idk
-- Top post: "" — @thebadcode.com
+- Distinctive words: llms, stancil, llm
+- Top post: "it’s official, DSA, EC and Diffie-Hellman are compromised by novel AI findings www.nsa.gov/Press-Room/P..." — @timkellogg.me
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
