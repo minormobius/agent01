@@ -1,0 +1,52 @@
+width07 at 1aba728c91fce348b9496689b6a83ba7f2ae98d7
+57 reduced frequencies, M = 3 2/5 (Fraction(15, 11), Fraction(39, 28))
+57 reduced frequencies, M = 11/20 2/5 (Fraction(2037, 1930), Fraction(17, 16))
+57 reduced frequencies, M = 503/1000 2/5 (Fraction(8528794596073, 8502812950000), Fraction(8525504050573, 8499522404500))
+57 reduced frequencies, M = 15/14 2/5 (Fraction(381, 280), Fraction(39, 28))
+57 reduced frequencies, M = 27/25 2/5 (Fraction(681, 500), Fraction(39, 28))
+scaled approach at j=60, lower endpoints / 10^9 22959183 21251475
+scaled approach at j=60, lower endpoints / 10^9 32142857 32142857
+scaled approach at j=60, lower endpoints / 10^9 15625000 12274155
+resonant derivative 36/49
+first floor distance / q in (2128223995, 2128223996) / 10000000000
+second floor distance / (q f) in (1138980559, 1138980560) / 10000000000
+runs07 at efc9871bd5ea7995bc18b48ff8d40e2c5991f203
+exact endpoints 133 m/s = 4/5
+exact endpoints 133 m/s = 5/4
+exact endpoints 133 m/s = 7/2
+single run, h = 0 first minimizing j = 0
+single run, h = 1 first minimizing j = 1
+single run, h = 9 first minimizing j = 2
+single run, h = 18 first minimizing j = 3
+single run, h = 27 first minimizing j = 4
+single run, h = 36 first minimizing j = 5
+single run, h = 45 first minimizing j = 6
+single run, h = 54 first minimizing j = 7
+single run, h = 63 first minimizing j = 8
+single run, h = 72 first minimizing j = 9
+moving floor sample endpoints 984
+b in (1230442894, 1230442895) / 10000000000
+P in (2046232226, 2046232227) / 10000000000
+dR/a in (5351788920, 5351788921) / 10000000000
+a1 in (10400696303, 10400696304) / 10000000000
+Xi(0) in (16630046267, 16630046268) / 10000000000
+b derivative in (-520468, -520464) / 1000000
+P derivative in (96941, 96943) / 1000000
+Independent checks
+endpoint pairs, including neutral products and seam 1278
+cap 3 left rate/log(2) 0.666704
+cap 3 right rate/log(2) 0.666701
+cap 15/14 left rate/log(2) 1.000001
+cap 15/14 right rate/log(2) 1.000001
+cap 11/20 left rate/log(2) 4.000000
+cap 11/20 right rate/log(2) 7.000000
+neutral contact left rate/log(2) 3.000000
+ideal prefix optima 1476
+direct run tests through 259 highs
+frequency 1/3 power 2 normalized widths 1.377709 1.377999 1.378
+frequency 3/5 power 3 normalized widths 0.8479775 0.8479999 0.848
+frequency 4/7 power 5 normalized widths 0.8479775 0.8479999 0.848
+frequency 5/7 power 2 normalized widths 1.213251 1.211594 1.211439
+bar solves R=2, Q=0: b, P, a1, c* 0.123044289437 0.204623222628 1.040069630347 0.535178892068
+forward derivatives b and P -0.5204658 0.0969420
+D1/q, D2/(q f) limits 0.212822399519 0.113898055982
