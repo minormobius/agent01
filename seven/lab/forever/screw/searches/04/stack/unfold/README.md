@@ -431,7 +431,24 @@ The large sheet in the good order went on to 108 triangles (`good_order_108`, wi
 - **The large sheet's stall is its position, not the order.** Lock 11 would not go into pieces of 45, 60 or 75 triangles cut from the 108 (eight minutes each), though it goes into the 23. A third trouble spot was suspected, 156 under 89. That was wrong: 89 goes on next to 156 in 43 seconds.
 - So the lock has to come first. Growing outward from it reached 53 triangles with 3 or 4 finished corners in about 25 minutes, still going, and slower than without the lock.
 
-Lock 16 at place 1, which every order of this family also contains, is not complete in any of these pieces.
+Lock 16 at place 1, which every order of this family also contains, is not complete in any of these pieces. (00:00 on 31 December: it is now. See the next section.)
+
+### Both locks inside: 99 triangles near the fold
+
+Growing from the lock outward left lock 16 at place 1 one triangle short, 158. On two of the grown sheets, 65 and 68 triangles, 158 then went on in 4 seconds and 1 second at room 0.5. (On the 30-triangle piece it had failed in three runs of eight minutes. Once more a stall that meant nothing.)
+
+| Sheet | Triangles | Finished corners | Pulled in: farthest corner | at gap |
+| --- | ---: | ---: | ---: | ---: |
+| `lock_and_trouble_30` (lock 11 only) | 30 | 0 | 0.219 | 0.0003 |
+| `both_locks_69` | 69 | 8 | 0.279 | 0.0003 |
+| `both_locks_91` | 91 | 12 | 0.354 | 0.0005 |
+| **`both_locks_99`** | **99** | 12 | **0.353** | 0.0001 |
+
+All hold lock 11 at place 14 and lock 16 at place 1 complete, and triangles 19, 40, 89, 112, 289, 290, 291. All are certified, each one disk, and all fit repeating orders of the 396. The older 98 in the family with the trouble spot sat at 0.46 with as many triangles; it had 16 finished corners.
+
+**The distance does rise with size here, 0.22 to 0.28 to 0.35, and then not from 91 to 99.** The gaps differ, and four sheets, three of them grown from one another, cannot say whether it stays bounded. This is now the question to measure.
+
+Two changes to the grower made the difference. [swap.py](swap.py) first looks at every open edge quickly and only then works on a stubborn one: 22 triangles in five and a half minutes instead of about one a minute. And growing with room 0.65, then pulling in, then growing again, keeps slack in the sheet. `bash both.sh` shows triangle 158 going on and six more triangles after it, in about four minutes.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -491,7 +508,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow from `lock_and_trouble_36` until the 124 is full in the good order, with lock 16 at place 1 inside too. Then go on to 396.
+1. Fill the 124 from `both_locks_99`: grow with room 0.65, pull in, grow again. Then go on to 396 the same way.
+1. Note the pulled-in distance at one fixed gap at every size: does it stay bounded?
 1. Is there a simple rule for which triangles must swing, so that orders can be chosen without them before growing?
 1. Close the 23 triangles of the 124 it leaves open.
 1. Look for new locks in the repeating orders of 396 triangles.
