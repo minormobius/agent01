@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A shrinking fold through ring three and a blocked fourth-ring edge reopened](long_straight_collar.md)** · [31-star replay](long_straight_collar.py) · [Circle exclusion and refit](long_straight_collar_stop.py)
+
 **[Sharp nine plus nine and an arbitrarily narrow fold with four full stars](long_straight_slit.md)** · [13-star family replay](long_straight_slit.py)
 
 **[Refitting two stars and a six-vertex obstruction](long_straight_hinge_pair.md)** · [Exact replay](long_straight_hinge_pair.py)

@@ -112,7 +112,7 @@ def patterns(p, links, control):
 def verify():
     # Independent snapped-grid audit of a single nondegenerate member.
     p, links, _ = family(rat(1, LIMIT))
-    control = audit(p, links, 9, COSTS)
+    control = audit(p, links, 9, COSTS, (44, 55, 1485))
     p, rows, r = family(I(0, Q//LIMIT))
     assert rows == links
     patterns(p, rows, control)

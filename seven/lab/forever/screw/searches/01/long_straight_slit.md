@@ -52,4 +52,4 @@ python3 -BS long_straight_hinge_pair.py
 python3 -BS long_straight_slit.py
 ```
 
-This closes the local minimax question. The next geometric test is to complete a collar around all four stars while retaining a positive range of k down to zero. Shrinking the fold in a fixed finite patch alone gives no injective limit.
+This closes the local minimax question. The [full collar and third ring](long_straight_collar.md) retain this parameter range. Shrinking the fold in a fixed finite patch alone gives no injective limit.

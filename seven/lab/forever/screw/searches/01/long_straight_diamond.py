@@ -54,10 +54,7 @@ def verify(close, guide=(6, 1, 2)):
         assert h == [1, -1, -1, 1, 1 if guide == (6, 1, 2) else -1, -1, -1]
 
 
-def audit(p, links, last, extra=None):
-    counts = {3: 7, 4: 7, 5: last, **(extra or {})}
-    close = 5 in links
-    result = {}
+def identify(links):
     g = disk(4)
     ids = {7: 0, 0: 1, 1: 2}
     for t, row in links.items():
@@ -69,6 +66,14 @@ def audit(p, links, last, extra=None):
                     options.append(m)
         assert len(options) == 1
         ids.update(options[0])
+    return g, ids
+
+
+def audit(p, links, last, extra=None, size=None):
+    counts = {3: 7, 4: 7, 5: last, **(extra or {})}
+    close = 5 in links
+    result = {}
+    _, ids = identify(links)
     assert len(set(ids.values())) == len(ids) == len(p)
     if close:
         assert set(range(8)) <= {ids[t] for t in links}
@@ -98,8 +103,9 @@ def audit(p, links, last, extra=None):
                             [grid[v] for v in set(g) - (set(common) - drop)]), (f, g)
         n += 1
     print("vertices, faces, pairs", len(p), len(faces), n)
-    size = (35, 43, 903) if close else (33, 40, 780)
-    assert (len(p), len(faces), n) == ((44, 55, 1485) if 34 in links else size)
+    if size is None:
+        size = (35, 43, 903) if close else (33, 40, 780)
+    assert (len(p), len(faces), n) == size
     return result
 
 
