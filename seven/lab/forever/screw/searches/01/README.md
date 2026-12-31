@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Twenty fixed positions force 292](long_straight_mirror292.md)** · [Exclusion check](long_straight_mirror292.py) · 92 candidate sets for six changes when 292 must also close
+
 **[All three pairs, all 385 bridges and 136 simultaneous single fans](long_straight_sixrim.md)** · [Refit](long_straight_sixrim.py) · [Transfer](long_straight_sixtransfer.py)
 
 **[All six stars fit with twelve changes](long_straight_sixjoint.md)** · [Construction](long_straight_sixjoint.py)
@@ -251,6 +253,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[Twenty fixed positions force 292](long_straight_mirror292.md)** · [Exclusion check](long_straight_mirror292.py) · 92 candidate sets for six changes when 292 must also close
 
 **[All three pairs fit, but the triple fails across seven screw steps](long_triple.md)** · [Replay](long_triple.py) · [Search](long_triple_search.py)
 

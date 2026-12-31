@@ -27,3 +27,5 @@ The new six fans here are 232, 310, 313, 343, 346 and 347. Together with the six
 The open singles are **233, 234, 241, 247, 292, 334, 338, 354, 366, 375 and 378**. Relative to the former 137 the gains are 235, 311 and 345. The losses are 233, 241, 292 and 378. This exchange shows the three pair obstructions can be moved while retaining a full set of bridge triangles. It leaves the multi-vertex gaps open.
 
 After the [disk prerequisites](long_straight_disk5.md), run `python3 -BS long_straight_sixrim.py` for the bridge-only filling after the six stars and `python3 -BS long_straight_sixtransfer.py` for the 136-fan result. They are two separate continuations of the same repair.
+
+**Limit.** The [twenty-position obstruction at 292](long_straight_mirror292.md) rules out completing ring six from this repaired fifth disk, even if the whole added layer is discarded. The repair gives a simultaneous finite construction and identifies a change of old positions that a growing construction must avoid or compensate for.
