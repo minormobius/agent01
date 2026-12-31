@@ -8,6 +8,10 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Ten changes close ring six with rings zero through three fixed](long_straight_sixth.md)** · [Replay](long_straight_sixth.py) · [1,625-center assignment](long_straight_sixth.json)
+
+**[Four changes close the complete fifth ring](long_straight_five.md)** · [Replay](long_straight_five.py) · [617-center assignment](long_straight_five.json)
+
 **[Excess within six steps and three disjoint obstructions to ring five](long_straight_surplus.md)** · [Exact replay](long_straight_surplus.py) · [Radius-four control](long_straight_four_control.json) · [Sharp three-change refit with all 147 shared tips](long_straight_surplus.md#three-changes-suffice-for-all-the-shared-tips)
 
 **[Imbalance is forced within three steps](long_straight_balance3.md)** · [Exact replay](long_straight_balance3.py) · [Radius-two control](long_straight_balance3.json)
