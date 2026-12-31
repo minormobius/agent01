@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Ten vertex orbits force nine long chords](long_straight_quotients.md)** · [Local bounds and radius-four controls](long_straight_thresholds.py) · [Quotient replay](long_straight_quotients.py)
+
 **[Six short distances exclude the radius-three control at 43–13](long_straight_caps.md)** · [Exact replay](long_straight_caps.py)
 
 **[Four vertex orbits force nine long chords, even when angles vary](long_straight_orbits.md)** · [Exact replay](long_straight_orbits.py) · [Integer certificates](long_straight_orbits.json)

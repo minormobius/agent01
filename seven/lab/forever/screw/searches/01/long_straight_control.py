@@ -6,10 +6,10 @@ import json
 from long_straight_orbits import V, edge, marks, examples, read, key, letters, long_arc
 
 
-def disk():
+def disk(radius=3):
     t = [list(range(1, 8))] + [[0] for i in V]
     front = list(range(1, 8))
-    for _ in range(3):
+    for _ in range(radius):
         start = len(t)
         new = []
         for i, v in enumerate(front):
