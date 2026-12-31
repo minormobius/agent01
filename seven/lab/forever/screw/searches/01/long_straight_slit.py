@@ -61,7 +61,7 @@ def separated(differences):
     return False
 
 
-def separation(p, links, r):
+def separation(p, links, r, first_new=0):
     faces = sorted({tuple(sorted((t, j, row[i-1])))
                     for t, row in links.items() for i, j in enumerate(row)})
 
@@ -74,6 +74,8 @@ def separation(p, links, r):
 
     checks = special = pairs = 0
     for f, g in combinations(faces, 2):
+        if max(f[-1], g[-1]) < first_new:
+            continue
         common = sorted(set(f) & set(g))
         for mask in range(1 << len(common)):
             drop = {v for i, v in enumerate(common) if mask >> i & 1}

@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Fourth ring · 52 individual closures and 49 together](long_straight_frontier.md)** · [One blocked star](long_straight_69.py) · [Two one-vertex repairs](long_straight_frontier.py) · [Joint replay](long_straight_frontier_joint.py)
+
 **[Exactly two old vertices must move to close 19](long_straight_19.md)** · [Four-ray exclusion](long_straight_19.py) · [33-star refit](long_straight_19_refit.py)
 
 **[A shrinking fold through ring three and a blocked fourth-ring edge reopened](long_straight_collar.md)** · [31-star replay](long_straight_collar.py) · [Circle exclusion and refit](long_straight_collar_stop.py)
