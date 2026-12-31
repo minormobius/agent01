@@ -86,7 +86,7 @@ def repair(w, f, tape):
     return q, g
 
 
-def verify():
+def initial():
     here = Path(__file__)
     data = json.loads(here.with_suffix(".json").read_text())
     base = json.loads(here.with_name("long_straight_sprout.json").read_text())
@@ -95,6 +95,11 @@ def verify():
     f = faces(h)
     q = refit(p, f, base["changes"])
     sample = refit(build(rat(1, 10**6))[0], f, base["changes"])
+    return data, base, fans, q, sample, h, f
+
+
+def verify():
+    data, base, fans, q, sample, h, f = initial()
     sites = exclusion(q, sample, h, f, fans)
     for disk in (sample, pad(q, Q//10**8)):
         w, g = positive(disk, f, base, fans)
