@@ -33,7 +33,7 @@ def valid(case, f, e):
     assert tuple(sorted((i, j))) in e and tuple(sorted((a, b, c))) in f
 
 
-def blocked(p, edge, cases):
+def blocked(p, edge, cases, ranges=None):
     t, u, v = edge
     rows = [terms(*case) for case in cases]
     keys = sorted({key for row in rows for key, _ in row})
@@ -78,8 +78,10 @@ def blocked(p, edge, cases):
         j, k = visit(chart, side, mid, H, depth+1)
         return n+j, m+k
 
-    results = [visit(chart, side, rat(0), rat(1), 0)
-               for chart in (1, -1) for side in (1, -1)]
+    if ranges is None:
+        ranges = [(d, s, 0, 1000) for d in (1, -1) for s in (1, -1)]
+    results = [visit(chart, side, rat(a, 1000), rat(b, 1000), 0)
+               for chart, side, a, b in ranges]
     return tuple(map(sum, zip(*results)))
 
 

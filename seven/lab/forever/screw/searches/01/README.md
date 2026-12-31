@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[45 fifth-ring closures and a two-angle obstruction at 159](long_straight_fans.md)** · [Uniform checks](long_straight_fans.py) · [Choices](long_straight_fans.json)
+
 **[A 19-vertex repair, 147 simultaneous bridges and 25 more stars](long_straight_sprout.md)** · [Coupled replay](long_straight_sprout.py) · [56 one-point gaps](long_straight_gaps.py)
 
 **[All 147 next edges and four independent obstructions](long_straight_gates.md)** · [Circle replay](long_straight_gates.py) · [Guides and obstructions](long_straight_gates.json)
