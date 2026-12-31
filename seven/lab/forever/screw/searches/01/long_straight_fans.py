@@ -38,7 +38,7 @@ def positive(p, f, base, data):
     shared = {i for i, d in degree.items() if d == 3}
     assert len(shared) == 56 and set(choices) <= shared
     used = set()
-    for t in shared:
+    for t in sorted(shared):
         a, b = [v[-1] for v in g[len(f):len(f)+147] if t in v]
         d = norm2(sub(w[a], w[b]))
         assert d.lo > 0 and d.hi < 3*Q
@@ -67,6 +67,7 @@ def positive(p, f, base, data):
             count += 1
     print("new pairs, partitions, remaining", pairs, count, sorted(shared - choices.keys()))
     assert pairs == 63245
+    return w, g
 
 
 LEFT = (160, 159, 58)
@@ -141,6 +142,7 @@ def exclusion(p, sample, h, f, data):
     m = Q//1000
     leaves = [both(w, s, 925*m, Q, 855*m, 895*m) for s in (1, -1)]
     print("joint leaves, old sites", leaves, sorted(sites))
+    return sites
 
 
 def verify():
