@@ -490,6 +490,37 @@ on the way. A likely cause is that the sheet is grown with edges a few per cent 
 
 Opening voids in a jammed 8-layer sheet does not work: at 2,085 voids its worst edge was still 0.5% off, held by the same kind of crease.
 
+## Past layer 8: corners stop, the rest grows on
+
+`far.cpp` goes on from there. Every corner of a ring either gets its seven triangles or stops for good; the next ring grows on whatever closed. After each ring the whole sheet is made exact again. The question is what share of each ring stops.
+
+One run from deep8-e's 7-layer sheet, 0.08 processor seconds per corner on every ring (1.8 hours on 4 cores), up to 20 layers of triangles, 202,888 of them. `data/far_20.bin.xz` is the last sheet, `python3 -I farstat.py data/far_20.bin.xz` makes this table. `farcheck.py` passes on it: one piece, no holes, every edge exact, 20.6 billion pairs of triangles proved apart.
+
+
+| ring | corners there | stopped | share | inner fifth | outer fifth | a ball would give |
+|---|---|---|---|---|---|---|
+| 7 | 2,639 | 1,362 | .516 | .65 | .25 | |
+| 8 | 3,928 | 2,585 | .658 | .82 | .38 | |
+| 9 | 4,286 | 2,634 | .615 | .89 | .26 | .606 |
+| 10 | 5,164 | 3,171 | .614 | .93 | .21 | .614 |
+| 11 | 6,226 | 3,856 | .619 | .94 | .25 | .620 |
+| 12 | 7,463 | 4,690 | .628 | .94 | .25 | .625 |
+| 13 | 8,711 | 5,434 | .624 | .95 | .24 | .630 |
+| 14 | 10,269 | 6,385 | .622 | .94 | .25 | .633 |
+| 15 | 12,137 | 7,629 | .629 | .94 | .23 | .637 |
+| 16 | 14,058 | 8,884 | .632 | .95 | .25 | .640 |
+| 17 | 16,192 | 10,376 | .641 | .94 | .24 | .642 |
+| 18 | 18,240 | 11,675 | .640 | .95 | .26 | .644 |
+| 19 | 20,565 | 13,283 | .646 | .94 | .26 | .646 |
+
+- **The sheet fills a ball evenly.** From shell to shell there are 9.9 to 10.7 triangles in a unit of volume from radius 6 to 16, and the radius grows by 0.8 to 0.9 a ring. The ring grows like the surface of that ball: ring size goes as r^2.2 here, against 2.618^r for a full disk.
+- **That fixes the share.** A closed corner brings 3.13 new ones. If ring r+1 is to be ((r+1)/r)² times ring r, a share of 1 - ((r+1)/r)²/3.13 has to stop: the last column, whose only fitted number is 3.13. It tends to **1 - 1/3.13 = .68**.
+- **So the share says little about the solver in the long run.** Whatever fills space to a bounded density has to stop about two corners in three. A closed corner brings 2.62 new ones on average in a full disk and 3 or 4 when it stands alone, so the share ends between .62 and .75. A better solver packs more into the ball and moves the first rings. Ring 7 goes from .52 here to .19 with hours of refilling.
+  Triangles have no thickness, so nothing proves that the density is bounded. It did not rise in this run.
+- **Growth moves to the outside.** Of the fifth of a ring nearest to the middle, 94% stop; of the outermost fifth about 25%, the same from ring 9 to 19.
+
+These are finite sheets with corners given up on purpose. They say nothing about a sheet that goes on for ever with seven at every corner, and nothing about whether 8 full layers exist.
+
 ## Next
 
 A solver that goes deeper would have to keep the layers parallel while the edges become exact. That needs a surface on which layers can pile up exactly. On the face-centred cubic lattice there is none to first order (brave-allen, `forever/pressure/lattice.md`);

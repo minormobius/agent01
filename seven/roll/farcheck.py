@@ -3,7 +3,7 @@
 # parents is child 0 of the right one). Tested: every triangle is one of the tiling and every triangle of the tiling with its three corners there is there; every edge
 # has one or two triangles; one piece without holes (Euler number 1); edge lengths; then, unless --quick, the whole-number proof of exact.py: a sheet
 # with every edge exactly 1 and nothing crossing lies within 1e-30 of the numbers of the file once these have been improved to 100 digits.
-import os, sys, struct
+import os, sys, struct, lzma
 from collections import Counter, defaultdict
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lab'))
@@ -26,7 +26,7 @@ def star(a):                                                                # th
     return up + [left(a)] + [norm(a, j) for j in range(kids(a))] + [right(a)] + more
 
 def read(path):
-    b = open(path, 'rb').read(); magic, V, F, ring = struct.unpack_from('<4i', b); assert magic == 0x31524146
+    b = (lzma.open if path.endswith('.xz') else open)(path, 'rb').read(); magic, V, F, ring = struct.unpack_from('<4i', b); assert magic == 0x31524146
     rec = np.frombuffer(b, np.dtype([('ring', '<i4'), ('a', 'S32'), ('x', '<f8', 3)]), V, 16); T = np.frombuffer(b, '<i4', 3 * F, 16 + V * rec.dtype.itemsize).reshape(-1, 3)
     return ring, rec['ring'], [tuple(ch - 48 for ch in a) for a in rec['a']], rec['x'], T
 
