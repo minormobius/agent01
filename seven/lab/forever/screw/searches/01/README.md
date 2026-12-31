@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[232 of 233 individually with eight bands fixed](long_straight_options.md)** · [Exact replay](long_straight_options.py)
+
 **[178 of 233, including three formerly excluded stars](long_straight_more.md)** · [Exact replay](long_straight_more.py)
 
 **[All 64 gaps classified on the 169-star inner placement](long_straight_limits.md)** · [Exact replay](long_straight_limits.py)

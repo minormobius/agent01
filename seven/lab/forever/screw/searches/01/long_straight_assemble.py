@@ -39,8 +39,11 @@ def stage(before, guides, patches):
             owner[i] = v
             guides[i] = x
     after = realize(changes(guides))
-    assert before[2] | set(patches) == after[2] and after[3] == boundary
+    assert before[2] | set(patches) == after[2]
+    assert after[3] == before[3] | (set(owner) & boundary)
     for i in sorted(guides):
+        if guides[i] is None:
+            continue
         seen = {owner[t] for t, m in rows[i] if t in owner}
         if i in owner:
             seen.add(owner[i])
