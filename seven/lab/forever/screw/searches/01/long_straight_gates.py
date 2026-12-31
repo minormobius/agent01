@@ -150,6 +150,7 @@ def verify():
         for i in sorted(scope):
             enlarged.update(pin(p, f, e, i, pins[i]))
             used.add(i)
+        assert 124 not in enlarged
         assert all(not s & enlarged for s in scopes)
         scopes.append(enlarged)
         print("blocked, leaves, paired, sites, enlarged", t, u, leaves, paired, len(scope), len(enlarged))

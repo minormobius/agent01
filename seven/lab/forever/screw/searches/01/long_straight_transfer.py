@@ -42,15 +42,16 @@ def candidate(rows, columns):
     return [[round(x*P) for x in v] for v in zip(*result)]
 
 
-
-def verify_inverse(p, h, frozen):
+def verify_inverse(p, h, frozen, *, equations=None, varying=None, bound=33):
     """Half-squared edge lengths. All matrix inequalities use integer bounds."""
     free = sorted(set(range(len(p))) - frozen)
     old = sorted(frozen)
     a = {j: 3*i for i, j in enumerate(free)}
     b = {j: 3*i for i, j in enumerate(old)}
     J, K = [], []
-    for u, v in sorted(edges(faces(h)), reverse=True):
+    if equations is None:
+        equations = edges(faces(h))
+    for u, v in sorted(equations, reverse=True):
         if u in frozen and v in frozen:
             continue
         j, k = {}, {}
@@ -59,7 +60,8 @@ def verify_inverse(p, h, frozen):
             assert (t-1)*Q <= z.lo*P <= z.hi*P <= (t+1)*Q
             for vertex, val in ((u, t), (v, -t)):
                 if vertex in frozen:
-                    k[b[vertex]+d] = val
+                    if varying is None or vertex in varying:
+                        k[b[vertex]+d] = val
                 else:
                     j[a[vertex]+d] = val
         J.append(j)
@@ -85,7 +87,7 @@ def verify_inverse(p, h, frozen):
     assert all(sum(map(abs, k.values())) + len(k) <= 2*P for k in K)
     print("fixed, rows, columns, B, BK, residual",
           len(old), n, len(B), beta/P, gain/(P*P), err/(P*P))
-    assert beta < 33*P and gain < 11*P*P and err*10**6 < P*P
+    assert beta < bound*P and gain < 11*P*P and err*10**6 < P*P
     return n
 
 
