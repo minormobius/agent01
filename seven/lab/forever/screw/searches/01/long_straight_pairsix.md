@@ -61,3 +61,13 @@ Both proofs also avoid every first-group label. Thus no five-site set works.
 Run `python3 -BS long_straight_pairsix.py` here after the [disk prerequisites](long_straight_disk5.md), with assertions enabled and g++ supporting C++20 and signed 128-bit integers. The executable is built in a temporary directory. The final enumeration adds [further reflection tests](long_straight_sixpins.json) at budget six. Its surviving sets are necessary candidates only. In particular, none of these finite comparisons implies that a general infinite sheet must contain this geometry.
 
 At budget five the final exclusion takes 11,106 nodes. At budget six the 21 extra reflection implications leave **202** distinct sets in 13,210 nodes. For a placement at that budget each label in its set really has to move. Marking a gratuitous label could only enlarge a smaller feasible set, which has already been ruled out.
+
+## From 202 to 108 sets of six
+
+[Further elimination and candidate list](long_straight_after6.py) · [Sharp constructions below six](long_straight_fiveofsix.md)
+
+Four more conditional reflection tests reduce 202 to 178, 154, 133 and 129. At 244/393 and 250/395 both roots for the second label give old intersections. At 313/534 and 342/408 the reflected first label makes the second impossible by the dot-product test. In each case the changed first label, together with agreement at all proof anchors and witnesses outside the two labels, suffices for exclusion.
+
+The 311/344 proof remains valid while omitting **464, 465, 566 and 567 simultaneously**. At 344 this takes 621 and 73 ordinary collision rectangles plus 59 and 65 rescaled leaves. The resulting 34-site requirement leaves **108** sets. Run `python3 -BS long_straight_after6.py` to print the sets after all prerequisites. A candidate is a necessary pattern of changes, with no assertion of feasibility.
+
+A useful next target is the third pair of changed old sites in the family containing 292, 385, 552 and 553. Those four alone attain both five-star objectives. The possibilities still to test in that family are (530,531), (532,533), (534,535) and (568,569). Each is a pair of adjacent outer sites with two fixed neighbors per site. Move one around its remaining edge and test both positions of the other. The former 569 calculation cannot simply be reused here since the projection at 291 was proved before moving 385.
