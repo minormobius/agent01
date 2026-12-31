@@ -25,7 +25,7 @@ Two patterns are considered equivalent under rotation and reversal of the labele
 | 14 | 1 | 0 |
 | Total | 86 | 29 |
 
-The only seven-long class left is **02 03 04 13 15 25 35**. It has marks at 1,2,4. The program prints all undecided patterns.
+The [cap proof](long_straight_cap.md) subsequently excludes seven of the 29 undecided classes, leaving 22. The only seven-long class left by the tests here is **02 03 04 13 15 25 35**. It has marks at 1,2,4. The program prints all undecided patterns.
 
 ## Why the sign constraints are necessary
 
