@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[261 sixth-ring stars · 493 complete stars in total](long_straight_261.md)** · [Full replay](long_straight_261.py) · [Choices](long_straight_261.json)
+
 **[Escaping twelve obstructions together](long_straight_unlock6.md)** · [Joint verification](long_straight_unlock6.py) · [Coordinates](long_straight_unlock6.json)
 
 **[Seventeen stars force at least 19 fifth-disk changes](long_straight_locks6.md)** · [Two-angle exclusions](long_straight_locks6.py) · [Change bound](long_straight_cost6.py)
