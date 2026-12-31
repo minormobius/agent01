@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[146 of 147 · Only center 28 remains](long_straight_146.md)** · [Full audit](long_straight_146.py) · [Closing 27](long_straight_146.json)
+
 **[Closing 168–170 from the other side of the disk](long_straight_145.md)** · [Restricted minimum and replay](long_straight_145.py) · [Three placements](long_straight_145.json)
 
 **[Four necessary changes and a distant repair at 29](long_straight_paths.md)** · [Two-angle replay](long_straight_paths.py) · [Certificates](long_straight_paths.json)
