@@ -1,7 +1,7 @@
 #!/bin/bash
 # Choose the corners of ring n-1 that are to stay unfinished first, then grow the rest of layer n in full:
 #   ./voids.sh SHEET_(n-1).bin LAYERS SHARE MINUTES OUT [THREADS] [random|even|FILE] [SEED] [ROLL] [VOIDS]
-# The three stages of deep.sh, but stars further in than layer n are never cut (ESC=8 allows it, as in deep.sh; that left creases closed on something), then
+# The three stages of deep.sh, but stars further in than layer n are never cut (ESC=8 allows it, as in deep.sh), then
 # voids.cpp closes it, opening a few more voids if it must: OUT/closed.bin.
 set -u; from=$1; n=$2; q=$3; minutes=$4; out=$5; th=${6:-1}; how=${7:-random}; seed=${8:-1}; roll=${9:-./roll}; voids=${10:-./voids}; mkdir -p "$out"; end=$(( $(date +%s) + minutes * 60 ))
 case $how in random) V="--voids $q --voidseed $seed";; even) V="--voids $q --voideven";; *) V="--voidfile $how";; esac

@@ -46,7 +46,7 @@ A sheet file is two int32 (layers, corners) and the corner positions as doubles,
 | `steer.py` | how far a sheet is from being able to move outwards, and a prototype that steers it there (no contact yet) |
 | `outward.cpp` | the same with contact: bends a finished sheet until it can move outwards and never lets it cross itself |
 | `tojson.py` | a sheet in the lab's JSON form (`P`, `T`), for `../lab/verify.py` and the tools under `../lab/forever/` |
-| `voids.cpp`, `fill.sh`, `voids.sh`, `tostate.py` | layer 8 with some corners of ring 7 left unfinished: fill it fan by fan, or choose the voids first and grow the rest; `voids` closes a nearly right sheet exactly, opening more voids only where the springs still pull |
+| `voids.cpp`, `fill.sh`, `voids.sh`, `tostate.py`, `trap.py` | layer 8 with some corners of ring 7 left unfinished: fill it fan by fan, or choose the voids first and grow the rest; `voids` closes a nearly right sheet exactly, opening more voids only where the springs still pull |
 | `deep.sh` | the long recipe for layer 8 |
 
 ## Speed
@@ -459,8 +459,19 @@ Two ways to ask it:
 
 - **The solver chooses the voids** (`fill.sh`): start from an exact 7-layer sheet, add the fans of layer 8 one at a time, keep those that fit, then stiffen and close with `voids.cpp`.
   `data/voids_8_1317.bin` is the first result, a minute of filling on one core: 1,317 voids, 11,211 triangles, passes `check.py`.
-- **The voids are chosen first, at random** (`voids.sh`, `roll --voids SHARE`), then everything else has to grow. With 50% and with 35% of the corners left open all the rest grew, but the sheets did not become exact:
-  a few creases in rings 5 to 7 had closed on an edge (worst edge 1.3e-4 and 3.9e-4 off). They come from the stars of layer 7 that this procedure cuts and grows again. Filling does not touch layer 7.
+  Longer fills (22 minutes at stiffness 10, then 11 minutes of stiffening) reach about 700 voids before closing. Closing took them to 766 and 780 without making them exact: a few triangles of layer 7 stay wedged
+  (the first sheet: two triangles, everything else right), and these fills had also lost 3 and 9 corners of layer 7, since `roll` was still allowed a few moves there. `fill.sh` now forbids those; runs with that are under way.
+- **The voids are chosen first, at random** (`voids.sh`, `roll --voids SHARE`), then everything else has to grow. All the rest grew at 50, 40, 35 and 30% of the corners left open, but none became exact:
+
+  | chosen open | layer 7 cut and grown again | voids after closing | worst edge |
+  |---|---|---|---|
+  | 50% | yes | 1,359 | 1.3e-4 |
+  | 40% | no | 1,194 | 3.9e-4 |
+  | 35% | yes | 979 | 3.9e-4 |
+  | 30% | no | 923 | 5.2e-4 |
+
+What is left in all of them is the same thing: single triangles between rings 5 and 7 wedged against others of rings 4 to 7, with nothing of layer 8 near, so no void frees them (`trap.py` lists them). It happens whether or not layer 7 is cut
+on the way. A likely cause is that the sheet is grown with edges a few per cent off, which lets a corner slip past an edge it could not pass at full length. Not tested.
 
 Opening voids in a jammed 8-layer sheet does not work: at 2,085 voids its worst edge was still 0.5% off, held by the same kind of crease.
 
