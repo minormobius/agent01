@@ -60,6 +60,19 @@ Now [123] and [134] are negative while [235] is positive. Consider the line 15.
 
 Projection preserves the triangular regions. The cap contradictions follow from strict convexity, including a point in the interior of an edge. This rules out the second case and proves the lower bound.
 
+## At least two incident edges must open past the same threshold
+
+Mark an edge of a triangulated surface when the vertices opposite that edge in its two incident triangles are farther than one apart. This condition agrees at the two endpoints. Equivalently the angle between the two half-planes of the faces at the edge is greater than arccos(1/3), since their opposite vertices are each √3/2 from the edge midpoint. At a star, yᵢ is long exactly when the edge to neighbor i+1 is marked.
+
+**Every complete seven-star has two marked edges separated by one or three sectors in the shorter direction.** In particular at least two edges are marked. Both separations are attainable with degree exactly two along an [infinite path of full stars](long_straight_chain6.md).
+
+Suppose there is no such pair. All marked pairs would have separation two. There are at most two marks since the step-two graph on seven positions is a cycle without triangles. Rotate the labels so only y₀ and y₂ can be long. Now y₁, y₃, y₄, y₅, y₆ are short. The three-entry test forces x₃, x₄, x₅ long.
+
+* If x₁ is long, points 1,4,5 all lie in the common caps about 3,6, which are farther than one apart. Their mutual distances are at least one. This contradicts Fact 1.
+* If x₁ is short, x₀ must be long because x₀,y₁,x₁ are consecutive. Points 0,3,4 now lie in the common caps about 1,5, which are farther than one apart. Their mutual distances are again at least one.
+
+The second contradiction also uses Fact 1. Thus in any hypothetical placement of the whole tiling the subgraph of marked edges has minimum degree at least two. It contains either a finite cycle or a doubly infinite simple path, since in a forest a path can be extended in both directions without returning to a visited vertex. This conclusion alone permits both alternatives.
+
 ## A six-chord example
 
 Start with p₀ = (1,0,0) and p₁ = (1/2,√3/2,0). For each successive guide in

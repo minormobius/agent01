@@ -2,7 +2,7 @@
 
 31 December 2026 · [Exact verifier](long_straight_chain6.py) · [The local lower bound](long_straight_six.md)
 
-**Theorem.** The union of the closed vertex stars along a certain two-sided infinite path in the simply connected {3,7} tiling has an injective facewise-affine unit placement in three dimensions in which every path center has exactly six long chords. Both examples have two long chords of cyclic separation two. The two corresponding pairs start three places apart in case A and one place apart in case B. Thus even arbitrarily long strings of adjacent full stars need not improve the lower bound of six at any path center.
+**Theorem.** The union of the closed vertex stars along a certain two-sided infinite path in the simply connected {3,7} tiling has an injective facewise-affine unit placement in three dimensions in which every path center has exactly six long chords. Both examples have two long chords of cyclic separation two. Thus each center has the minimum of two marked edges. These edges start three places apart in case A and one place apart in case B. Neither marked edge lies on the center path in these two examples. Thus even arbitrarily long strings of adjacent full stars need not improve the lower bound of six at any path center.
 
 ## Which strip is being placed
 

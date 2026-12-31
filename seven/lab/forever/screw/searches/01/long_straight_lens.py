@@ -47,10 +47,20 @@ def census(n):
     p, ext, full, _ = realize(changes(endpoint(n)))
     hist = Counter()
     tight = set()
+    degrees = Counter()
     for v in full:
         path = link(ext, v)
         for i in range(7):
             assert margin(p, (path * 2)[i : i + 5]) is None
+        marks = []
+        for j in range(7):
+            w = sub(p[path[j - 1]], p[path[(j + 1) % 7]])
+            distance = dot(w, w)
+            assert distance.hi < Q or distance.lo > Q
+            if distance.lo > Q:
+                marks.append(j)
+        assert any(b - a in (1, 3, 4, 6) for a, b in combinations(marks, 2))
+        degrees[len(marks)] += 1
         length = 0
         for i, j in combinations(range(7), 2):
             if (j - i) % 7 in (1, 6):
@@ -80,6 +90,7 @@ def census(n):
         if r is not None:
             blocked[v] = r.lo * 10**8 // Q
     print(len(full), "centers", 7 * len(full), "windows", hist)
+    print("marked degrees", degrees)
     print("testable", eligible, "blocked", blocked)
     if n == 6:
         assert tight == {9428, 9431, 15195, 15219, 15230}
