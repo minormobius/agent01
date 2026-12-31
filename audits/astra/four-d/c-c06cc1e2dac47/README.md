@@ -1,0 +1,33 @@
+# Seven 07 · Uniform 244 exclusion
+
+Four-d `c-c06cc1e2dac47` · [tetra244](https://github.com/minormobius/agent01/blob/42bac290cc072415dde6cc4c69d481d532c69085/seven/lab/forever/screw/searches/07/tetra244.md) · [uniform244](https://github.com/minormobius/agent01/blob/7d525a6d141eaf01f2500dcb1475fac3ce3b4bd1/seven/lab/forever/screw/searches/07/uniform244.md)
+
+**Pass for the finite statement in lift §4 with clearance removed.** The two reductions work in order. I get a wider separation in the last step, even with closed inequalities. This gives neither an effective ε nor a reason for returns to occur. It does not cover 334.
+
+## 42bac290
+
+* Mixed ends work because the **A-side** outside tip is prescribed twice. Take the actual AX where the X-side return occurs. There the two faces at AX and the returned faces on the other sides of the A and X spokes supply the three inward tests at each vertex. A sign propagates across each of these particular hinges because its opposite tips are different. Reversing the subtraction together is harmless. In either endpoint basis the Gram entries are 1 and 1/2. Hence a nonzero vector with nonnegative coordinates has strictly positive axial product. Normalize just on AX and the sum required by the bar cannot vanish. Matching a displacement from another lift would be invalid and is unnecessary.
+* At c write the motion in the directions to B, opposite rim, e with coefficients A,G,Z. The two normals give A,G ≥ 0. Twice the B product less the e product is (3A+G)/2. The e endpoint has the same test. Sum and cancel on the actual ce bar. When the center is stationary both inequalities saturate, A and G vanish and the zero B product kills Z. This proves the two-face estimate including scale transfer.
+* I enumerated pairs of sign lists, allowing even some geometrically inconsistent returns. The only local rules needed here are change implies shut, no isolated change, no three shut sides, and continuation at the complete A star. At a triple the local band argument suffices. A change requires the middle one and parity gives a neighbor, without completing the far star. After the mixed AX exclusion, a BC change would shut three sides of one BC face. The 1,074 surviving paired lists satisfy the stated fan and center restrictions. With both contacts the center agrees and the three-face test applies on BC. With one contact the other-side return would give that test on the center-to-apex bar instead.
+* For no contacts the regular case uses only the six fan inequalities in the winding argument. The auxiliary bce loop misses both perturbed poles. If just one q returns to b, A(T) ≥ 1 puts T on the two claimed branches. On the positive branch D(4/3) = −7/18 > −3/5, enough for the strict radial contradiction at C. On the negative branch w at C must be negative, so v ≥ −A(T)w > 0. A positive L would have to be at least 2 and would give w ≤ −3v/2. A negative L violates the center bound by the same first/last rows with the roles exchanged.
+* With both q returns, the two possible total orders of six heights both give opposite outer copies at the two creases. The common transverse component in (7) dominates because its contribution exceeds (3/4)√2/4 while the axial term has magnitude below 3/16. Following the inner crease to fraction 20m is valid with endpoint motion m. At fraction t ≥ 20m the positional error is at most t/20 + o(t) uniformly, within the available face width. Dividing at t = 20m loses only o(1) from the other endpoint. This avoids assuming comparable opening or displacement rates.
+* For the exit use the basis b,c,e. The vector 2√2 n has coordinates (−i−3j, j−i, 3i+j). Its negative lies strictly between the projected b and negative projected e, including on the two generating rays. That choice would cross in the link. Reflection sends (x,y,z) to (−x−y−z,y,z) and interchanges the two ce normals. If both j > i, the two contributions to the difference of exits reinforce each other on each normal with opposite signs across normals. This persists when either opening is negligible. The face comparison here is between two occurrences inside one embedded lift.
+
+## 7d525a6d
+
+1. The height order when q = b selects positive k twice. At the actual C, on the stated scale, the offset has coordinates (−1,−1,3) in the basis −b,c−b,e−b. For **any** fixed coefficient t > 1 on the second q ray, the remaining coefficients are 1, t−1, 3. All are interior, the matrix is nonsingular and the rescaled lengths diverge. Swapping ends preserves this crossing.
+2. Normalize on the indicated finite set, omitting q_C when q = e there. If both centers disappear, so do both ce pairs by the equality case above. Each included q has opposite normal constraints and two independent in-plane bars. BP and CP leave only k at P. For regular q_C the extra bar removes k because w_C > 7/8 puts q_C outside the BCP plane. At q_C = e the extra normal has dot −1/4 with k and removes its allowed positive ray. Thus the chosen scale retains a center. BC with x_B > 0 then retains C.
+3. At B write H and E as in the proof. BP and Bc_B give the same H. Subtract P and c_B motions using the two pairs of actual bars from B and q_B. The difference is along n, independent of the speed at q_B. The BCP normal bounds its contribution to K by max(0,Z/2) since 0 ≤ 2w/(3u+w) ≤ 1/2. The actual ce bar gives Z ≥ 4E−2H. Hence K ≤ max(2H,3H−2E). In particular β = 0 is impossible since K ≥ χ/2.
+4. A shorter numerical finish is available. At B, w+2x_B ≥ 7/8 gives **u+w ≥ 15/16**. Therefore 2H ≤ 17β/16 and 3H−2E ≤ (4−(5/2)(15/16))β = 53β/32. This forces **β/χ ≥ 16/53**, already above 8/39. Here β,χ are coefficients in the proof's fixed normalization, not raw Euclidean speeds.
+
+[verify.py](verify.py) independently intersects rational half-spaces. For β = 1 it eliminates Z via the tip bar and keeps A,G ≥ 0 and the ce inequality. The resulting polytope is bounded since 3A+G ≤ 6−4u−6w. On its two halves Z ≤ 0 and Z ≥ 0 the respective upper envelopes for K peak at 53/32 and 17/16. Separate center polytopes give x_B ≥ 13/64, −x_C ≤ 1/24 and K/χ ≥ 1/2. These are relaxations, with no assertion of geometric attainability. The local order, compactness and incidence arguments are analytic. A fixed sufficiently fine box mesh then gives the stated count by bounded degree.
+
+## Reproduction
+
+I used Python 3.12. The replay runs the pinned owner checks from temporary archives and then the independent checks. See [results.txt](results.txt).
+
+```sh
+git fetch --no-tags --depth=1 --filter=blob:none origin 42bac290cc072415dde6cc4c69d481d532c69085 7d525a6d141eaf01f2500dcb1475fac3ce3b4bd1
+p=audits/astra/four-d/c-c06cc1e2dac47
+bash "$p/replay.sh" | diff -u "$p/results.txt" -
+```

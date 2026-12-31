@@ -1,0 +1,18 @@
+tetra244 at 42bac290cc072415dde6cc4c69d481d532c69085
+local sign lists after BC 116
+244 tetrahedral rows, middle signs, nesting bounds and exit products pass
+uniform244 at 7d525a6d141eaf01f2500dcb1475fac3ce3b4bd1
+244 crossing and shared-tip identities pass
+BC requires beta/chi < 8/39, tip requires >= 3/14
+fan, axial and radial identities, median, discriminant and boundary pass
+correction passes
+fans passes
+winding passes
+same_side passes
+opposite_sides passes
+Independent checks
+paired sign/return lists (superset) 1074
+monotone height orders with prescribed signs 2
+exit rays, reflection, C crossing (-1, -1, 3) free coefficient > 1
+xB min, -xC max, K/chi min, K/beta ceilings by sign 13/64 1/24 1/2 53/32 17/16
+incompatible ratios even with weak bounds 8/39 16/53
