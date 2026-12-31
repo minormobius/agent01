@@ -1,0 +1,30 @@
+tworing_check at e0b7a80312b6c11028b112c7c52ec959046240b7
+57 hard patches, 23 of them cross themselves; worst fault 8e-07; payments cancel across edges and across two steps to 2e-07
+lowest score of the rules fitted at 0.05 and 0.075
+   at exponent 0.03     -11.87   -92.77
+   at exponent 0.04      -0.66   -62.94
+   at exponent 0.05      10.08   -34.27
+   at exponent 0.06      10.41    -6.68
+   at exponent 0.075     10.93    32.74
+   at exponent 0.1       11.73    35.23
+   at exponent 0.15      13.47    40.10
+   at exponent 0.2       15.16    44.85
+   at exponent 0.25      16.83    49.51
+0.05: 113 patches without crossing balance in the 112 one-star terms, residual 3e-16 against 5.3
+0.075: 113 patches without crossing balance in the 112 one-star terms, residual 9e-16 against 5.1
+Independent checks
+Faces, bars, outer sites, two-step paths 35 63 21 28
+hard 57 scanned, strict three-face obstructions 0
+bal_one_0.05 2 8 [9, 1, 7, 28] 374.705175 deg, weight 0.0036427314, faults 3.82e-11, crossings 0
+bal_one_0.05 54 23 [24, 6, 5, 22] 360.486630 deg, weight 0.1103363840, faults 3.33e-13, crossings 0
+max residual before and after deletion and renormalization 3e-16 1.1882744
+bal_one_0.05 113 scanned, strict three-face obstructions 2
+bal_one_0.075 10 14 [15, 3, 2, 13] 360.679779 deg, weight 0.0401273267, faults 7.53e-09, crossings 0
+max residual before and after deletion and renormalization 8e-16 0.1885393
+bal_one_0.075 113 scanned, strict three-face obstructions 1
+Exact contraction, radius 1e-8, right inverse norm <64, residual <2e-12, defect <1e-8
+Seed fault 1.59e-11, crossings 0, eight positive turns of one revolution
+Only far[18] fails, sum -0.314485239583
+rule_0.05 coefficient -0.005888783, paired score error +0.001851935
+rule_0.075 coefficient 0.083079750, paired score error -0.026127355
+All 196 star comparisons at the seven edges of the seed reverse within 2e-7
