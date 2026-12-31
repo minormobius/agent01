@@ -1,6 +1,6 @@
 # A proof, in whole numbers, that a sheet or patch exists with every edge exactly 1 and nothing crossing: python3 -I exact.py FILE.bin...
 # The proof is Codex's (../lab/patch_exact.py, THREE.md on claude/seven-three-codex): Newton steps with 100 digits and a bound on a right inverse give an exact
-# solution within 1e-30 of the numbers, and a separating plane is found for every pair of triangles whose boxes meet. That file wants every flap of the eighth layer
+# solution within 1e-30 of the improved numbers, and a separating plane is found for every pair of triangles whose boxes meet. That file wants every flap of the eighth layer
 # to be there; here any set of corners is allowed, so only its count of faces is replaced: the triangles are those of disk(n) whose corners are all present.
 import os, sys
 from collections import Counter

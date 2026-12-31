@@ -459,7 +459,7 @@ If some corners of ring 7 are allowed to stop there (a *void*: a corner that nev
 Two ways to ask it:
 
 - **The solver chooses the voids** (`fill.sh`): start from an exact 7-layer sheet, add the fans of layer 8 one at a time, keep those that fit, then stiffen and close with `voids.cpp`.
-  **`data/voids_8_697.bin`: 697 voids (26.4%), 13,320 triangles, all 7 layers full.** It passes `check.py`, and `exact.py` proves in whole numbers that a patch with every edge exactly 1 and nothing crossing lies within 1e-30 of it
+  **`data/voids_8_697.bin`: 697 voids (26.4%), 13,320 triangles, all 7 layers full.** It passes `check.py`, and `exact.py` proves in whole numbers that a patch with every edge exactly 1 and nothing crossing exists there
   (Codex's certificate, `../lab/patch_exact.py`). The largest patch before it had 826 voids and 13,266 triangles (`hinged_8.json` on seven-three-codex). `data/voids_8_1317.bin` is an earlier one, after a minute of filling.
 
   Four 7-layer sheets were filled, 23 minutes on one core each, `fill.sh ... "10:12 30:4 100:4 1000:3"`, seed 3, layer 7 not to be cut:
