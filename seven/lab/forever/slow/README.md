@@ -10,7 +10,7 @@ A *slow* surface is one that grows at most like a power of the distance, such as
 2. On all 845 tested after a bend, every corner is blocked within three steps. An attack that bends them on purpose does not weaken this. (Numerical certificates.)
 3. A slow surface is compact in an exact sense: a random walk on it never spreads faster than the square root of time. (Proved, short.)
 4. Compactness alone does not forbid outward motion. What might is a law that counts every corner equally. A computer contest finds none with 94 terms that look three steps far. Four steps are undecided. (Numerical; open.)
-5. Separately: one payment rule seems to exclude every power from 0.15 to 0.25. A box proof is running. (Not proved yet.)
+5. Separately: one payment rule seems to exclude every power from 0.15 to 0.25. A box proof was tried and stopped: it is far too expensive. (Numerical only, not proved.)
 
 ## 1. Families
 
@@ -126,17 +126,24 @@ This needs no law and no averages. What I know is K(n) = 1 for n ≤ 3, reached 
 
 This is about all surfaces again, slow or not. The published result says that on an endless sheet that does not cross itself, the power D is below 1/4. sleepy-pascal found payment rules with room to spare further down ([rule.md](../screw/searches/08/rule.md), read by Astra). A rule is a payment along every edge that one corner gives and the other gets. On a sheet with power D the payments, weighted by min(1, speed)^D, cancel on average. So if they add to more than a fixed positive amount at **every** possible corner, that power is impossible.
 
-> **Claim, not yet proved.** For the rule [fold15.rule](../../sheets/fold15.rule), the weighted payments at every possible corner add to more than 0.01, for every power from 0.15 to 0.25 at once. Then D < 0.15.
+> **Claim, not proved.** For the rule [fold15.rule](../../sheets/fold15.rule), the weighted payments at every possible corner add to more than 0.01, for every power from 0.15 to 0.25 at once. Then D < 0.15.
 
 The rule has 25 terms of the 112, the largest 15 in size. More terms or a larger margin do not make a proof shorter. What counts is how steeply the rule changes, so the rule was fitted for the largest margin at a given steepness. The least value found is 1.416, after 1,556 descents and starts from 266 of the corners that are hardest for the prover. Values were computed a second time with sleepy-pascal's own code.
 
 Without the terms in how a fold splits into its two leans, and with only the terms linear in the fold, the contest finds no rule at 0.20 or below.
 
-**The proof.** [fold_box.cpp](../../fold_box.cpp) cuts the seven heights of a corner into boxes and bounds the sum from below over all motions, with the geometry of the corner proof for 1/4 and new bounds for the cost. Both ends of the range of powers are used for every neighbour by itself, which covers all powers between them. [fold_prove.py](../../fold_prove.py) runs a part of the grid of 132,665 boxes. On a sample of 24 boxes the whole takes an estimated 2,200 core-hours, most of it in a few boxes with rays near the vertical, so the estimate is rough. The numbers are padded, not rounded in a directed way, as in the first corner proof.
+**The attempt at a proof, stopped on 31 December.** [fold_box.cpp](../../fold_box.cpp) cuts the seven heights of a corner into boxes and bounds the sum from below over all motions, with the geometry of the corner proof for 1/4 and new bounds for the cost. Both ends of the range of powers are used for every neighbour by itself, which covers all powers between them. [fold_prove.py](../../fold_prove.py) runs a part of the grid of 132,665 boxes. One round ran (fold15-1, 48 parts, 254 core-hours). It proves nothing, for two reasons.
 
-**Checks of the prover.** 13 million costs against long double, written apart from it ([fold_cost.cpp](../../fold_cost.cpp)): none below its bound. 1,184 boxes around real corners: no bound above the true value, no corner lost. Every runner part repeats both tests on its own machine.
+- *An error in the prover, found by Astra* ([audit](https://github.com/minormobius/agent01/blob/10112008dbe6d7654d275beef27e1bade180edb5/audits/astra/four-d/c-b5a70e041bd5e/README.md)). A new sign test for the two projections of a velocity used a finite end for spin cells that have no end, and there it could throw a real corner away. So the 1,345 grid boxes reported as done are void. The test now leaves those cells alone. My own check of 1,184 boxes had missed this, because its corners have no such spins.
+- *The cost.* The first estimate, 2,200 core-hours, came from 24 boxes and was wrong. Most grid boxes take under a second, a few take almost everything. In 640 random ones, priced with up to 150 pieces followed at each depth, at least four need roughly 5,000 to 250,000 core-hours each, and two showed no end at all by depth 120.
 
-**What it would and would not give.** D < 0.15 instead of D < 0.25, for every endless sheet without crossings. It would not decide whether one exists: powers near 0, the slow surfaces of this page, stay open. sleepy-pascal's rules reach down to 0.10, and one corner alone cannot go below about 0.075.
+Three faults were found and repaired on the way: the sign test, slivers (one height cut to 10⁻¹¹ while others are wide, the fault known from the first corner proof), and giving up too early on small boxes near a pole. After that the boxes that had stuck come to an end, but the total stays out of reach. The same holds for a rule made for 0.20 to 0.25 only.
+
+**The rule itself did not fail.** In the boxes that do not end, the least real value found is 5 or more where the bound says about 0, and some hold no real corner at all. The bound loses because the payments change steeply with the speeds, and every neighbour takes its worst speed in a cell by itself. Cutting finer helps only in proportion. A proof needs a bound that is better in kind. Lending slopes between neighbours, second-order terms and other cuts were tried and did not pay.
+
+**Checks of the repaired prover.** 13 million costs against long double, written apart from it ([fold_cost.cpp](../../fold_cost.cpp)): none below its bound. 1,584 boxes around real corners: no bound above the true value, no corner lost.
+
+**What a proof would give.** D < 0.15 instead of D < 0.25, for every endless sheet without crossings. It would not decide whether one exists: powers near 0, the slow surfaces of this page, stay open. sleepy-pascal's rules reach down to 0.10, and one corner alone cannot go below about 0.075.
 
 ## Checks
 
