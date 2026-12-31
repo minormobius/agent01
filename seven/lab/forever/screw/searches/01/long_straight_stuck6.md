@@ -55,3 +55,15 @@ The verifier reruns both filters on 22 closed subintervals of this chart. The re
 After the [prerequisites](long_straight_disk5.md), run `python3 -BS long_straight_stuck6.py`. This rebuilds the 136-fan placement with all 385 bridges before dropping faces for the exclusions.
 
 The next small coupled test is to refit 345 with either 305, restore both released fans and close 241 and 291. The separate impossibility test is to project every feasible 344 completion onto its 344–407 angle and intersect that projection with the angles allowing 311. The interval above is only a part of that test. Even a complete exclusion on this fifth disk would leave open the infinite problem with the inner disk free.
+
+## A sharp exchange at 241 and 291
+
+[Exchange checker](long_straight_switch6.py) · [Guides](long_straight_switch6.json)
+
+**Two releases are necessary and sufficient to complete 241 and 291** if the released fans can be left open. Necessity follows from the two independent obstructions at 291. For sufficiency, remove 305 and 345, keep the remaining 134 fans unchanged, and construct 241 and 291. All 385 bridge triangles are present, with freedom to reposition the tips of the outgoing and incoming fans. This is a trade of two sites for two sites. It gives another patch of 136 singles.
+
+There is also a placement containing **241, 291 and 305 together**. Release 292, 305 and 345, keep the other 133 fans unchanged, then close 241, 291 and a repositioned 305. The simultaneous presence of 291 and 305 is a useful control. The exclusion at 291 depends on the particular geometry of the previous 305.
+
+Run `python3 -BS long_straight_switch6.py` here. In each exchange, return the released bridge tips to the common seed before applying the stored guides. All retained final vertices are copied with consecutive new labels. The checker reidentifies the faces and checks all pairs involving any released tip, newly projected tip or new final vertex. The unchanged pairs inherit separation from the 136-fan construction. The first exchange checks 17,970 affected pairs with 344 overlapping boxes, the second 23,928 with 425. Both patches have 368 complete stars.
+
+The next gain would be to keep 241, 291, 292 and 305 simultaneously with the same 133 other fans, leaving 345 open. The two exchanges show why testing 292 and 305 separately misses this constraint.
