@@ -9,6 +9,17 @@ from long_straight_paths import complement
 from long_straight_fiveofsix import root
 
 
+def old_cases():
+    far = [(56, 58, 126, 240, 600), (126, 600, 45, 80, 81),
+           (600, 601, 45, 80, 81), (600, 601, 126, 127, 241)]
+    near = [(49, 60, 126, 600, 601), (240, 600, 30, 44, 45),
+            (240, 600, 30, 45, 46), (291, 385, 126, 600, 601),
+            (600, 601, 45, 79, 80), (600, 601, 106, 291, 385)]
+    hits = near + [(600, 601, 291, 385, 617), (126, 600, 291, 385, 617),
+                   (291, 617, 126, 600, 601), (385, 617, 126, 600, 601)]
+    return far, near, hits
+
+
 def close_extra(p, f, turn, bridge):
     # 601 is an old site. Its reference is only the origin of a circle
     # parameter. Relabel the actual site as 617 for the first filter.
@@ -25,11 +36,8 @@ def close_extra(p, f, turn, bridge):
     for side, end in [(-1, 67), (1, 106)]:
         clash(p, f, (bridge, arc), (edge, (1, side, 0, end)))
 
-    far = [(56, 58, 126, 240, 600), (126, 600, 45, 80, 81),
-           (600, 601, 45, 80, 81), (600, 601, 126, 127, 241)]
-    near = [(49, 60, 126, 600, 601), (240, 600, 30, 44, 45),
-            (240, 600, 30, 45, 46), (291, 385, 126, 600, 601),
-            (600, 601, 45, 79, 80), (600, 601, 106, 291, 385)]
+    assert 240 not in used
+    far, near, hits = old_cases()
     unit = Q//1000
     assert unit*1000 == Q
     for d, s, l, h in [(-1, -1, 371, 418), (-1, 1, 195, 1000),
@@ -39,8 +47,6 @@ def close_extra(p, f, turn, bridge):
 
     # On the remaining arc use both triangles of the old turn and the
     # trial bridge at once. Test both possible positions of 600.
-    hits = near + [(600, 601, 291, 385, 617), (126, 600, 291, 385, 617),
-                   (291, 617, 126, 600, 601), (385, 617, 126, 600, 601)]
     rows = tests(f+[(291, 385, 617)], hits)
     used.update(set().union(*hits)-{600, 601, 617})
     for l, h in [(418, 434), (434, 450)]:
@@ -53,7 +59,7 @@ def close_extra(p, f, turn, bridge):
     return used
 
 
-def broad(p, f):
+def broad(p, f, *, details=False):
     assert len(p) == 617 and len(f) == 847
     a, b = read("skip532")
     right, turn, extra = read("turn601")
@@ -71,7 +77,9 @@ def broad(p, f):
     rows = trial(f, 291, 551, 385, 617, extra)
     reject(p, left, right, rows, left[2], [right[2][1], [1, -1, 49, 83]])
     used = scope([left, right, cases+extra])
+    assert 240 not in used
     used |= close_extra(p, f, turn, right[0])
+    forced = used.copy()
     x = right[0], (-1, -1, 322, 372)
 
     left, right, cases = b
@@ -84,19 +92,22 @@ def broad(p, f):
     reject(p, left, right, rows, left[2], right[2][2:])
     for s, h in ((-1, 24), (1, 52)):
         clash(p, f, x, (right[0], (-1, s, 0, h)))
+    assert 240 not in scope([left, right, cases])
     used |= scope([left, right, cases])
     assert used.isdisjoint({434, 435, 532, 533, 600, 601})
     print("required change among", len(used), sorted(used))
-    return used
+    return (used, forced) if details else used
 
 
-def update(q, g, found):
-    used = broad(q[:617], g[:847])
+def update(q, g, found, *, details=False):
+    used, forced = broad(q[:617], g[:847], details=True)
     fixed = guard(q, g)
     remain = [s for s in found if not used.isdisjoint(s)]
     seven = [s for s in remain if 292 not in s or not fixed.isdisjoint(s)]
     print("six centers and seven centers", len(remain), len(seven))
     assert (len(found), len(remain), len(seven)) == (108, 84, 68)
+    if details:
+        return remain, seven, used, forced
     return remain, seven
 
 

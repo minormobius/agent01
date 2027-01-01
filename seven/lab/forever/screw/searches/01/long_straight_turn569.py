@@ -41,7 +41,7 @@ def native(p, cases, crossings, prior, jobs):
     assert counts == (18, 120778, 2, 674, 59722)
 
 
-def turn(p, f):
+def turn(p, f, *, projection=None):
     assert (len(p), len(f)) == (617, 847)
     (edge, first, keep), old, more = read("turn569")
     assert edge == [176, 345, 569] and tuple(edge) in f
@@ -62,7 +62,15 @@ def turn(p, f):
     assert a[1][0] == [291, 385, 106] and not scope(a) & {568, 569}
     assert left[0] == [345, 566, 175] and right[0] == [345, 569, 176]
     prior = [-1, -1, 322, 372]  # projected at 291 in verify()
-    used.update(scope(a))
+    if projection is None:
+        used.update(scope(a))
+    else:
+        # The caller supplies a separate proof of the same arc at
+        # 291–385. Recheck the fixed left bridge and omit 434 throughout.
+        used.update(projection)
+        cases = [r for r in cases if 434 not in r]
+        tests(f+[(345, 566, 617)], left[1])
+        blocked(p, left[0], left[1], complement(left[2]), tip=617)
     assert all(569 not in row for row in left[1])
     # Left filter is unchanged from the proof at 345. Repeat the right
     # filter over the entire turn using these outward interval bands.

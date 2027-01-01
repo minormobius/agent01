@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Four pairs × fourteen quartets for seven centers](long_straight_turn240.md)** · [Replay and product check](long_straight_56.py)
+
 **[291 and 345 still clash after releasing six positions](long_straight_turn601.md)** · [Check](long_straight_turn601.py) · 84 six-center candidates and 68 with 292
 
 **[Twenty fixed positions force 292](long_straight_mirror292.md)** · [Exclusion check](long_straight_mirror292.py) · 92 candidate sets for six changes when 292 must also close
@@ -255,6 +257,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[Four pairs × fourteen quartets for seven centers](long_straight_turn240.md)** · [Replay and product check](long_straight_56.py)
 
 **[291 and 345 still clash after releasing six positions](long_straight_turn601.md)** · [Check](long_straight_turn601.py) · 84 six-center candidates and 68 with 292
 
