@@ -6,7 +6,7 @@ Cache cache;
 vector<Case> oldrows,newrows;
 vector<Arc> circle;
 int outer,inner,leaves,limit,by378;
-bool high,other,wing;
+bool high,other,wing,coupled;
 vector<Case> cross378;
 vector<Arc> rightCircle;
 
@@ -46,9 +46,12 @@ int root(int i,int t,V a,V b,int sign){
     p[i]=p[t]+(a+b+a.cross(b)*(k*sign))*(half*(B(1)+q).inv());
     return 1;
 }
+#include "long_straight_barrier427.hpp"
+
 bool test(Arc x,Arc y,int depth){
     assert(++inner<12000000);if(inner>limit)return false;
     V a=tip(617,{233,386,109},x),b=tip(618,{233,553,110},y);
+    if(coupled && x.h-x.l<S/64 && barrier(x))return true;
     for(int s:{1,-1}){
         int z=root(619,233,a,b,s);
         if(z<0)return true;
@@ -75,7 +78,7 @@ int cheap=0;
 void cut(int i,Edge e,Arc x,const vector<Case>& rows,vector<Arc>& keep,int depth){
     ++cheap;
     tip(i,e,x);
-    if(cache.hit(rows))return;
+    if(cache.hit(rows)||(coupled&&i==617&&barrier(x)))return;
     if(depth==0){keep.push_back(x);return;}
     cut(i,e,child(x,false),rows,keep,depth-1);
     cut(i,e,child(x,true),rows,keep,depth-1);
@@ -174,9 +177,42 @@ void visit(Arc x,int depth=0){
     visit(child(x,true),depth+1);
 }
 
+
+// Joint chart. Construct the two turns directly. Any placement satisfying
+// the unit edge and the retained sign passes all three necessary tests.
+int cuts;
+void joint(Arc x,Arc y,int depth=0){
+    assert(++outer<50000);
+    wingTurn=y;
+    assert(x.d==-1&&y.d==-1);
+    V U=p[233]-p[109],E=p[115]-p[109];
+    p[386]=refine(p[109]+Edge{109,233,110}.ray(y),p[109],p[233],p[110],opposite(y));
+    p[234]=refine(p[109]+Edge{109,115,78}.ray(x),p[109],p[115],p[78],opposite(x));
+    V A=p[234]-p[109],C=p[386]-p[109];
+    B lhs=(A-U).dot(E-C);
+    if((A-U).cross(U).dot(C).sign()==1||
+       (lhs-((U-E).mag()-B(1))*half).sign()||(lhs-half+U.dot(E)).sign()){
+        ++cuts;++leaves;return;
+    }
+    int z=root(590,115,p[234]-p[115],p[591]-p[115],1);
+    if(z<0){++leaves;return;}
+    if(z==1&&max(x.h-x.l,y.h-y.l)<S/250){
+        p[590]=refine(p[590],p[115],p[234],p[591],B(1));
+        limit=inner+(depth<13?1500:depth<17?3500:depth<21?6000:20000);
+        if(sweep(depth<12?18:28)){++leaves;return;}
+    }
+    assert(depth<26);
+    if(x.h-x.l>2*(y.h-y.l)){
+        joint(child(x,false),y,depth+1);joint(child(x,true),y,depth+1);
+    }else{
+        joint(x,child(y,false),depth+1);joint(x,child(y,true),depth+1);
+    }
+}
+
 int main(int argc,char** argv){
     wing=argc==2&&string(argv[1])=="--wing";
-    other=wing||(argc==2&&string(argv[1])=="--234");
+    coupled=argc==2&&string(argv[1])=="--joint";
+    other=coupled||wing||(argc==2&&string(argv[1])=="--234");
     high=other||(argc==2&&string(argv[1])=="--upper");
     assert(argc==1||high);
     int prec;cin>>prec;assert(cin&&prec==bits);
@@ -202,6 +238,29 @@ int main(int argc,char** argv){
         rightCircle={{-1,40*S/1000,(149*S+999)/1000},
                      {1,0,(47*S+999)/1000},
                      {1,218*S/1000,(649*S+999)/1000}};
+        if(coupled){
+            for(auto [l,r]:{pair{265800,320000},pair{320000,364000},
+                            pair{364000,390000},pair{390000,400300}}){
+                outer=inner=leaves=by378=cheap=cuts=barrierCuts=0;
+                joint({-1,-(r*S+999999)/1000000,-l*S/1000000},
+                      {-1,289*S/1000,(430*S+999)/1000});
+                assert(2*leaves-outer==1);
+                cout<<"negative wing "<<l<<" "<<r<<" leaves "<<leaves
+                    <<" unit or sign "<<cuts<<" fan visits "<<inner
+                    <<" bridge cuts "<<by378<<" barrier cuts "<<barrierCuts<<endl;
+            }
+            // On the positive chart the centers 386 and 115 stay apart.
+            // Reconstruct 234 from them instead, retaining both signs.
+            coupled=false;
+            wing=true;
+            domain={-1,-(4003*S+9999)/10000,-2658*S/10000};
+            outer=inner=leaves=by378=cheap=0;
+            visit(Arc{1,0,(49*S+999)/1000});
+            assert(2*leaves-outer==1);
+            cout<<"positive wing leaves "<<leaves<<" fan visits "<<inner
+                <<" bridge cuts "<<by378<<endl;
+            return 0;
+        }
         if(wing){
             for(Arc part:{Arc{-1,-(4003*S+9999)/10000,-3996*S/10000},
                           Arc{-1,-(3994*S+9999)/10000,-3950*S/10000},
