@@ -117,6 +117,7 @@ def verify(patch, bits, chain=False):
         fixed = cover(p, f, mask, bits, exe)
     displacement(p, f, fixed, (420,), 90)
     displacement(p, f, fixed, (326, 420), 18)
+    return fixed
 
 
 if __name__ == '__main__':

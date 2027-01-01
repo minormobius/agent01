@@ -36,7 +36,7 @@ CONTROLS = {
 }
 
 
-def project(p, f, mask, key, bands, bits, exe):
+def project(p, f, mask, key, bands, bits, exe, *, bridge=False):
     k, j, o, t, v, u, l, b = key
     assert set(key) <= mask and len(set(key)) == 8
     moved = {k, j, l}
@@ -52,8 +52,19 @@ def project(p, f, mask, key, bands, bits, exe):
     for h, rows in zip([anchor, anchor+left, anchor+right, anchor+left+right], groups, strict=True):
         tri.tests(h, rows)
     w = [a if i in mask-moved else p[o] for i, a in enumerate(p)]
-    tri.run([exe], [[bits, *key]]+crossing.coordinates(w, bits), groups+[bands])
-    if k in CONTROLS:
+    cmd = [exe]
+    if bridge:
+        assert k in (325, 326) and j == 420 and o == 219
+        assert {334, 560, 186} <= mask-moved
+        assert (186, 334, 560) in old and (219, 326, 420) in anchor+left
+        tip = [(334, 560, 617)]
+        rows = crossing.between(tip, [(219, 326, 420)])
+        assert len(rows) == 6
+        tri.tests(anchor+left+tip, rows)
+        cmd.append('--bridge')
+        groups.append(rows)
+    tri.run(cmd, [[bits, *key]]+crossing.coordinates(w, bits), groups+[bands])
+    if not bridge and k in CONTROLS:
         d, s, r, x, boxes = CONTROLS[k]
         assert any((d, s, r) == row[:3] and row[3] <= x <= row[4] for row in bands)
         q = p.copy()
