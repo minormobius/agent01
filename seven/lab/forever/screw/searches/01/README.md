@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[The whole turn at 311 is impossible · two triples remain](long_straight_squeeze311.md)** · [Replay](long_straight_squeeze311.py)
+
 **[Four compatible bridges and two incompatible stars](long_straight_last311.md)** · [Replay](long_straight_last311.py)
 
 **[Three surviving turn intervals and two simultaneous motions](long_straight_threeangles.md)** · [Replay](long_straight_threeangles.py)
@@ -299,6 +301,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[The whole turn at 311 is impossible · two triples remain](long_straight_squeeze311.md)** · [Replay](long_straight_squeeze311.py)
 
 **[Four compatible bridges and two incompatible stars](long_straight_last311.md)** · [Replay](long_straight_last311.py)
 
