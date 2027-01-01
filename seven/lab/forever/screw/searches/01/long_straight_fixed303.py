@@ -83,10 +83,10 @@ def verify(base, data, bits, exe):
     controls(q, h, bits, exe)
 
 
-def controls(q, h, bits, exe, *options):
+def controls(q, h, bits, exe, *options, centers=(409, 463)):
     # Keep both bridge tips but remove a successfully filled double.
     # No full cover may pass here. Probe against nearby old triangles.
-    for t in (409, 463):
+    for t in centers:
         assert sum(i == t for i, _, _ in h[1522:]) == 3
         (a, c), (b, _) = sorted((k, i+j-t) for i, j, k in h[847:1232] if t in (i, j))
         fan = [(t, a, 1500), (t, 1500, 1501), (t, b, 1501)]
