@@ -15,17 +15,17 @@ HERE = Path(__file__)
 ALT = {429: (187, 334, 186, 333, 188, 523, 522)}
 
 
-def direction(base, bits, mesh, exe):
+def direction(base, bits, mesh, exe, *, region=R):
     q, h = base
     old = h[:847]
-    core = [f for f in old if set(f) <= R-{523}]
+    core = [f for f in old if set(f) <= region-{523}]
     assert {(186, 187, 334), (187, 188, 333), (187, 333, 429), (187, 334, 429)} <= set(core)
-    windows = turns.windows(base, 429, bits, mesh, axes=ALT)
+    windows = turns.windows(base, 429, bits, mesh, axes=ALT, region=region)
     turns.control(q, 429, windows, axes=ALT)
     for d, _, _, a, b in windows:
         assert d == 1 and (-3 <= a < b <= 0 or 2048 <= a < b <= 4096)
 
-    angles = turns.windows(base, 333, bits, mesh)
+    angles = turns.windows(base, 333, bits, mesh, region=region)
     turns.control(q, 333, angles)
     for d, _, sign, lo, hi in angles:
         assert d == -1 and -1964 <= lo < hi <= -1399
@@ -37,7 +37,7 @@ def direction(base, bits, mesh, exe):
     p[333] = add(p[187], circle(sub(p[188], p[187]), sub(p[89], p[187]), -1, t, -1))
     p[523] = five.roots(p, 188, 333, 522)[1]
     row = (84, 190, 188, 333, 523)
-    allowed = [f for f in old if set(f) <= R-{429}]
+    allowed = [f for f in old if set(f) <= region-{429}]
     assert five.pierces(p, tri.tests(allowed, [row]))
 
     rows = crossing.between([f for f in core if 429 in f or 333 in f], core)
