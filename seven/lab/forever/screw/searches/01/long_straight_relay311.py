@@ -14,7 +14,8 @@ DATA = json.loads(Path(__file__).with_suffix('.json').read_text())
 GAINS = [{396, 464, 498, 516, 536, 537, 564, 611}, {462, 464, 498, 513, 564, 611}]
 
 
-def grow(index, base, *, full=False, pair_only=False):
+def refit(base, rows, target, *, reflected=()):
+    """Apply one simultaneous refit and check every pair it can affect."""
     q, h = base
     p, g = q.copy(), h.copy()
     bridges = {k: (a, b) for a, b, k in h[847:1232]}
@@ -22,9 +23,12 @@ def grow(index, base, *, full=False, pair_only=False):
     singles = {t: k for t, _, k in h[1232:1522]}
     doubles = {t for t, _, _ in h[1522:]}
     affected, rebuilt, added = set(), set(), set()
-    target = {536, 537} if pair_only else GAINS[index]
-    blocks = DATA['growth'][index]
-    rows = [row for block in blocks if block[-1][1] in target for row in block]
+    if reflected:
+        es = tri.edges(h[:847])
+        for i in reflected:
+            anchors = sorted({j for e in es if i in e for j in e}-{i})
+            assert len(anchors) == 3 and set(reflected).isdisjoint(anchors)
+            p = tri.reflected(p, i, anchors, es)
 
     # Evaluate every bridge before any fan. Both sides see the same tip.
     for kind, *r in rows:
@@ -35,6 +39,8 @@ def grow(index, base, *, full=False, pair_only=False):
             p[u] = five.point(p, t, j, c, d, x)
             affected.add(u)
     changed_tips = affected.copy()
+    assert {u for u, e in bridges.items() if set(reflected).intersection(e)} <= changed_tips
+    affected.update(reflected)
     for kind, *r in rows:
         if kind == 'B':
             continue
@@ -79,6 +85,14 @@ def grow(index, base, *, full=False, pair_only=False):
           'tips', len(changed_tips), 'singles', len(rebuilt & singles.keys()),
           'doubles', len(rebuilt & doubles))
     checked = tri.check_pairs(p, g, affected)
+    return p, g, checked, old_changes
+
+
+def grow(index, base, *, full=False, pair_only=False):
+    target = {536, 537} if pair_only else GAINS[index]
+    blocks = DATA['growth'][index]
+    rows = [row for block in blocks if block[-1][1] in target for row in block]
+    p, g, checked, old_changes = refit(base, rows, target)
     if pair_only:
         assert index == 0 and checked == (31896, 356) and len(old_changes) == 7
     else:
