@@ -184,12 +184,17 @@ def boundary(q, g, five, new):
     return new, extra
 
 
-def check(q, g, *, candidates=False):
+def clauses(q, g):
     pair, scopes = initial(q, g)
     scopes += [force531(q, g, omit543=True), force532(q, g), force_both(q, g, omit405=True),
                force344(q, g), conflict568(q, g, constrain345, omit405=True),
                force346(q, g, omit535=True)]
     scopes.append(force567(q, g))
+    return pair, scopes
+
+
+def check(q, g, *, candidates=False):
+    pair, scopes = clauses(q, g)
     r = rules(q[:617], g[:847])
     lower(scopes, pair, r)
     if candidates:
