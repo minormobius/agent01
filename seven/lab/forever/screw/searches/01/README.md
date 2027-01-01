@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[291 and 345 force a change among 56 labels even with 311, 533 and 566 free](long_straight_cofit.md)** · [Replay](long_straight_cofit.py)
+
 **[Three more old positions must change on either repair keeping 292](long_straight_turn566.md)** · [Replay](long_straight_turn566.py)
 
 **[Close 292 without moving it · reduce two further changes to 566 and 567](long_straight_keep292.md)** · [Replay](long_straight_keep292.py) · [Pairs](long_straight_next292.py)
@@ -311,6 +313,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[291 and 345 force a change among 56 labels even with 311, 533 and 566 free](long_straight_cofit.md)** · [Replay](long_straight_cofit.py)
 
 **[Three more old positions must change on either repair keeping 292](long_straight_turn566.md)** · [Replay](long_straight_turn566.py)
 

@@ -27,12 +27,16 @@ def single_filters(f, record):
     return l[1], [[618 if v == 617 else v for v in row] for row in r[1]]
 
 
-def native(binary, base, mode, jobs, early, joint=()):
-    assert jobs and early and bool(joint) == (mode in (4, 5, 8))
+def native(binary, base, mode, jobs, early, joint=(), *, crossings=(), prior=None):
+    assert jobs and early and bool(joint) == (mode in (4, 5, 8, 10))
+    assert (mode == 10) == bool(crossings) == (prior is not None)
     lines = [[mode]] + base
     if joint:
         lines += [[len(joint)], *joint]
-    lines += [[len(early)], *early, [len(jobs)]]
+    lines += [[len(early)], *early]
+    if crossings:
+        lines += [[len(crossings)], *crossings, prior]
+    lines.append([len(jobs)])
     for job in jobs:
         lines.extend(job)
     data = "".join(" ".join(map(str, row))+"\n" for row in lines)
