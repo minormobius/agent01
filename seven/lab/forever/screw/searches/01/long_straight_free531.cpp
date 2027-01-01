@@ -6,6 +6,7 @@
 // Modes 4 and 5 use the near 566 turn at 291 and 345 respectively.
 // Modes 6 and 7 check their individual bridge filters without using
 // the second bridge or any assumption about the last root.
+// Modes 8 and 9 are modes 5 and 7 with the negative root at 567.
 #include "long_straight_angles.hpp"
 
 vector<Case> joint, early;
@@ -13,6 +14,7 @@ Cache cache;
 V base;
 long long visits=0, emptyBoxes=0, hits=0, both=0;
 int mode;
+bool negative567;
 bool closesBox(Arc h,Arc l,Arc r){
     Edge left,right;
     if(mode==3){
@@ -34,7 +36,7 @@ bool closesBox(Arc h,Arc l,Arc r){
         B k=((B(2)+B(4)*t)*(B(1)-t).inv()).root();
         // The Python proof supplies the root sign in this anchor order.
         V normal=x.cross(y)*k;
-        p[solved]=p[axis.t]+(x+y+(mode>=4?normal:normal*B(-1)))*(half*(B(1)+t).inv());
+        p[solved]=p[axis.t]+(x+y+(mode>=4&&!negative567?normal:normal*B(-1)))*(half*(B(1)+t).inv());
         if(mode==5||mode==7){
             left={345,566,175};
             right={345,569,176};
@@ -78,7 +80,9 @@ void visit(Arc h,Arc l,Arc r,int depth=0){
     }
 }
 int main(){
-    cin>>mode;assert(cin&&(mode>=0&&mode<=7));
+    cin>>mode;assert(cin&&(mode>=0&&mode<=9));
+    negative567 = mode>=8;
+    if(negative567) mode = mode==8 ? 5 : 7;
     for(int j=0;j<617;j++)for(B*b:{&p[j].x,&p[j].y,&p[j].z}){
         Z lo,hi;cin>>lo>>hi;assert(cin);*b=B(lo,hi);
     }

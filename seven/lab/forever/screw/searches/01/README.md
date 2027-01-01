@@ -8,7 +8,9 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
-**[Close 292 without moving it · only 566 and 567 can be the next pair](long_straight_keep292.md)** · [Replay](long_straight_keep292.py) · [Pairs](long_straight_next292.py)
+**[Three more old positions must change on either repair keeping 292](long_straight_turn566.md)** · [Replay](long_straight_turn566.py)
+
+**[Close 292 without moving it · reduce two further changes to 566 and 567](long_straight_keep292.md)** · [Replay](long_straight_keep292.py) · [Pairs](long_straight_next292.py)
 
 **[Sharp repair costs with all 385 bridges · four, six and eight changes](long_straight_optimal.md)** · [Replay](long_straight_optimal.py)
 
@@ -310,7 +312,9 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
 
-**[Close 292 without moving it · only 566 and 567 can be the next pair](long_straight_keep292.md)** · [Replay](long_straight_keep292.py) · [Pairs](long_straight_next292.py)
+**[Three more old positions must change on either repair keeping 292](long_straight_turn566.md)** · [Replay](long_straight_turn566.py)
+
+**[Close 292 without moving it · reduce two further changes to 566 and 567](long_straight_keep292.md)** · [Replay](long_straight_keep292.py) · [Pairs](long_straight_next292.py)
 
 **[Sharp repair costs with all 385 bridges · four, six and eight changes](long_straight_optimal.md)** · [Replay](long_straight_optimal.py)
 

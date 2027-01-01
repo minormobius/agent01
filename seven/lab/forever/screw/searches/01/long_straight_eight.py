@@ -28,7 +28,7 @@ def single_filters(f, record):
 
 
 def native(binary, base, mode, jobs, early, joint=()):
-    assert jobs and early and bool(joint) == (mode in (4, 5))
+    assert jobs and early and bool(joint) == (mode in (4, 5, 8))
     lines = [[mode]] + base
     if joint:
         lines += [[len(joint)], *joint]
@@ -69,9 +69,16 @@ def pair(p, f, rows, binary, fine):
     assert {175, 345, 346, 566, 567}.isdisjoint(free)
     assert free.intersection({205, 532, 533}) == {532}
     assert [r["triple"] for r in rows if 532 in r["triple"]] == [[311, 531, 532]]
+    extra532(p, f, a[1][0])
+    narrow_pair(p, f, a, b, binary, fine)
+
+
+def narrow_pair(p, f, a, b, binary, fine):
+    # With the positive 567 root and h in [-11,101], this forces
+    # the (-,-) [443,520] arc. Its exclusion is a separate hypothesis
+    # in pair() and does not transfer to a different 532 or 533.
     a[1][2] = [[-1, -1, 300, 426], [-1, -1, 443, 520], [1, -1, 0, 49]]
     assert b[1][2] == [[-1, -1, 0, 25], [-1, 1, 0, 140], [1, 1, 0, 17]]
-    extra532(p, f, a[1][0])
     base = coordinates(p, 44 if fine else 40)
     turns = [[1, -1, 0, 11], [1, 1, 0, 101]]
     dummy = [[1, 1, 0, 1]]
