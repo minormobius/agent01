@@ -1,10 +1,11 @@
 """Does a saved sheet really lie in the order on file?   python3 true_order.py NAME...
 For every listed pair (both triangles fold onto the same face) the two real triangles are projected along the face normal. Where the shadows overlap, the heights are compared at up to 66 points.
-'against' = the pair overlaps and lies the other way round; 'mixed' = both ways (the normal is no guide, the triangles are steep); 'apart' = the shadows do not overlap, so the pair has no order of its own. Shares nothing with the builder."""
+'against' = the pair overlaps and lies the other way round; 'mixed' = both ways (the normal is no guide, the triangles are steep); 'apart' = the shadows do not overlap, so the pair has no order of its own. Shares nothing with the builder.
+'face not in REF' = NOT JUDGED. "0 against" is only a result for the whole sheet when that count is 0; otherwise run full_order.py too, which judges every pair."""
 import json,sys,numpy as np
 F=sorted(json.load(open('patches/ring_396.json'))['patch']);at={f:i for i,f in enumerate(F)}
 W=np.array([[i,j,10-i-j] for i in range(11) for j in range(11-i)])/10.
-REF=('good_order_121','both_clusters_116','core_joined_116','both_clusters_115','repeating_107','place_8_near_110')
+REF=('good_order_121','both_clusters_116','core_joined_116','both_clusters_115','repeating_107','place_8_near_110','held_268','wide_280','ring_292','swap_304','loose_306','swap_309','pulled_309')
 def look(n,ref=None):
     D=json.load(open(f'sheets/{n}.json'));P=np.array(D['P'],float);B=np.array(D['fold'],float);T=D['T'];q=sorted(json.load(open(f'patches/{n}.json'))['patch']);O=json.load(open(f'patches/{n}_order.json'))['order']
     key=lambda t:tuple(sorted(tuple(np.round(B[v],3)) for v in t));nm={};r={'as filed':[],'against':[],'mixed':[],'apart':[]}

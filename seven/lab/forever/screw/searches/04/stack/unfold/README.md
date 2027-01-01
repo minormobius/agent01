@@ -1075,40 +1075,44 @@ Until now a triangle was only accepted if no layer pair was against the order at
 
 (Triangles / finished corners of 106, best sheet so far.) N4 laid 10 triangles before one got stuck; the others were stuck 2 or 3 times by then. Among them were 50 and 299, which had failed every time before.
 
-**The first sheet it made has no pair against the order all the same; the second has two.** We did not ask for that. Pairs that are wrong for a moment, as at 299, came right again later. So the order was a fair aim and too strict a rule for every single step. This is one run. Two more, started from the sheets below, had 317 triangles and 79 corners and 312 and 78 after about 25 minutes ; the 317 (`loose_317`) is a valid sheet with two pairs against the order (triangle 96 against 15 and 25).
+**The first sheet it made has no pair against the order all the same; the second has six** (corrected from two, see the next section). We did not ask for either. So the sheets made this way are valid, but each has to be checked for the order. This is one run. Two more, started from the sheets below, had 317 triangles and 79 corners and 312 and 78 after about 25 minutes ; the 317 (`loose_317`) is a valid sheet with six pairs against the order (96 against 15 and 25; 50 against 252 and 298; 252 against 298 and 299).
 
 | Sheet | Triangles | Finished corners, of 106 | Smallest gap | Farthest corner | As filed / against / slid apart / no reference |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `loose_306` | 306 | 78 | 0.0017 | 1.894 (45 of 230 beyond 1) | 581 / 0 / 319 / 134 |
-| `swap_309` (order kept, E1) | 309 | 78 | 0.0061 | 1.872 (55 of 233 beyond 1) | 580 / 0 / 323 / 136 |
-| `loose_317` | 317 | 79 | 0.0018 | 1.873 | 577 / **2** / 348 / 152 |
+| `loose_306` | 306 | 78 | 0.0017 | 1.894 (45 of 230 beyond 1) | 715 / 0 / 319 / 0 |
+| `swap_309` (order kept, E1) | 309 | 78 | 0.0061 | 1.872 (55 of 233 beyond 1) | 716 / 0 / 323 / 0 |
+| `loose_317` | 317 | 79 | 0.0018 | 1.873 | 725 / **6** / 348 / 0 |
 
 (All certified, one piece, Euler number 1, plain check passed.) Note that "0 against" says less than it did: 319 pairs have slid apart and have no order at all.
 
-### 333 triangles and 83 corners, and pulled back, the order returns
+### 333 triangles and 83 corners, and pulling back restores much of the order
+
+**Corrected (1 January, 23:00).** This section and the board first said that the 333 and `pulled_309b` have no pair against the order, and the section above that `loose_317` has two. Wrong: they have **3, 2 and 6**. Our check cannot judge pairs on faces it has no reference for (167 pairs in the 333), and we read "0 against" past that column. [full_order.py](full_order.py) judges every pair. Run on the 152 sheets that had an order on file, it finds pairs against the order in these three and in `pile_28_near` and `strip_16`, both withdrawn before; in the other 147 there are none. With more reference sheets [true_order.py](true_order.py) finds the same pairs on its own, except three it still cannot judge.
 
 **Letting the order slip pays over a longer time.** After an hour N4 was level with the best search that kept the order. After two hours:
 
 | Search from `ring_292` | After 2 hours |
 | --- | --- |
-| order kept, E1 | 314 triangles, 78 corners |
+| order kept, E1 (`swap_314`) | 314 triangles, 78 corners, 0 against, 352 slid apart |
 | order kept, E2, E3 | stopped at 69 minutes, 76 corners each |
-| **order may slip, N4** | **333 triangles, 83 corners** |
+| **order may slip, N4** (`loose_333`) | **333 triangles, 83 corners**, 3 against, 418 slid apart |
+
+**So the best sheet that follows the order is still the 314 with 78 corners.** The 333 counts for the bare question whether the tiling embeds, not for the repeating pattern.
 
 Most of it came in the last half hour (320 to 333, 78 to 83). One run; two others that started from the 306 and the 309 had 322 / 79 and 328 / 80 after an hour and a half.
 
-**Pulled back, the order returns.** The worry was that these sheets drift from the fold and the layers slide apart until the repeating order means nothing. [pullback.sh](pullback.sh) eases every corner towards its folded place in short pieces, keeps the gaps open and makes the list of watched pairs anew each time:
+**Pulled back, much of the order returns.** The worry was that these sheets drift from the fold and the layers slide apart until the repeating order means nothing. [pullback.sh](pullback.sh) eases every corner towards its folded place in short pieces, keeps the gaps open and makes the list of watched pairs anew each time:
 
-| Sheet | Mean distance | Beyond 1 | As filed / against / slid apart / no reference | Smallest gap |
+| Sheet | Mean distance | Beyond 1 | As filed / against / slid apart (all pairs) | Smallest gap |
 | --- | ---: | ---: | --- | ---: |
-| `swap_309` before | 0.72 | 55 of 233 | 580 / 0 / 323 / 136 | 0.0061 |
-| `pulled_309`, one piece | 0.60 | 35 | 610 / 0 / 269 / 160 | 0.0037 |
-| **`pulled_309b`, several** | **0.47** | **20** | **640 / 0 / 206 / 193** | 0.0008 |
-| `loose_333`, not pulled back | 0.79 | 73 of 252 | 578 / 0 / 418 / 167 | 0.024 |
+| `swap_309` before | 0.72 | 55 of 233 | 716 / 0 / 323 | 0.0061 |
+| `pulled_309`, one piece | 0.60 | 35 | 770 / 0 / 269 | 0.0037 |
+| **`pulled_309b`, several** | **0.47** | **20** | **831 / 2 / 206** | 0.0008 |
+| `loose_333`, not pulled back | 0.79 | 73 of 252 | 742 / 3 / 418 | 0.024 |
 
-(All certified, one piece, Euler number 1, plain check passed.) On the way some pairs were against the order, and they came right again. So much of the drift is slack and can be taken back, at the price of smaller gaps. What is left: 206 pairs still apart, the farthest corner still at 1.71, and the steps get smaller, so it will not reach the distance of the small sheets this way.
+(All certified, one piece, Euler number 1, plain check passed.) The first piece kept the order exactly. Going further was refused each time the order had to be kept, and went on once it could slip: two pairs (53 and 296, 61 and 81) are against it at the end. In the 333 the three are 252 and 299, 76 and 104, 77 and 103. So much of the drift is slack and can be taken back, at the price of smaller gaps and, here, two pairs. What is left: 206 pairs still apart, the farthest corner still at 1.71, and the steps get smaller, so it will not reach the distance of the small sheets this way.
 
-**What is not shown.** The 333 has not been pulled back yet. One of the 20 corners of the 124 is open in it, where triangle 289 was taken off by a swap; the one attempt to lay it again failed. And this is all about a finite patch of three to four rings: that the order can be restored in it says nothing about going on for ever.
+**What is not shown.** The 333 has not been pulled back yet. One of the 20 corners of the 124 is open in it, where triangle 289 was taken off by a swap; the one attempt to lay it again failed. And this is all about a finite patch of three to four rings: that much of the order can be restored in it says nothing about going on for ever.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
