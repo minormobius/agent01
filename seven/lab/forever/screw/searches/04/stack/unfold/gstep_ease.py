@@ -1,4 +1,4 @@
-"""gstep.py with easing (HOME_, DRAW) and the slot nearest the fold first. One growth step: lay new triangles on an open sheet and raise the gaps again.   gstep.py BASE CENTRE RADIUS SECONDS OUT SEED    env PATCH, ORDER, PREV=open sheet {P,ids,planes}, RH=how far corners may be from the fold, GOAL=gap to stop at, NEAR=watch triangles this close
+"""gstep.py with easing (HOME_, DRAW), every open slot tried, the one nearest the fold first; a new corner may start SLACK outside the room. One growth step: lay new triangles on an open sheet and raise the gaps again.   gstep.py BASE CENTRE RADIUS SECONDS OUT SEED    env PATCH, ORDER, PREV=open sheet {P,ids,planes}, RH=how far corners may be from the fold, GOAL=gap to stop at, NEAR=watch triangles this close
 
 The planes that separate layers are carried over from the sheet; new pairs get the plane they really have, or one turned along with their triangles. Triangles far apart in the fold are watched too once they come near."""
 S0=open("near_ease.py").read();CUT0=S0.index("np_=len(PR_)");exec(S0[:CUT0])
@@ -161,9 +161,8 @@ for tr in range(int(os.environ.get('TRY','2'))):
     X=ALT[tr%len(ALT)] if os.environ.get('SPIN') else X
     x=newton(X+(rnd.normal(size=X.shape)*.01*(tr//len(ALT) if os.environ.get('SPIN') else tr))*(1 if FRZ is None else (~FRZ).reshape(m,3)))
     if not np.isfinite(x).all(): continue
-    if FRZ is not None and RH<abs(x-P0).max()<RH+.01: RH=abs(x-P0).max()+1e-6      # a hair outside the room is rounding, not a fault
-    if abs(x-P0).max()>RH and FRZ is not None: wr=-1;continue
-    if abs(x-P0).max()>RH: x=newton(P0+(X-P0)*.95*RH/abs(X-P0).max())
+    if abs(x-P0).max()>RH+float(os.environ.get('SLACK','.35')) and FRZ is not None: wr=-1;continue
+    if abs(x-P0).max()>RH and FRZ is None: x=newton(P0+(X-P0)*.95*RH/abs(X-P0).max())
     N,nn=start(x)
     if os.environ.get('DRAW') or os.environ.get('HOME_'):
         ix_={int(z):k for k,z in enumerate(used)};ia,ib=(ix_[int(z)] for z in os.environ['DRAW'].split(',')) if os.environ.get('DRAW') else (None,None);hm=[ix_[int(z)] for z in os.environ.get('HOME_','').split(',') if z and int(z) in ix_];x0=x.copy();lg=[]

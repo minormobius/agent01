@@ -917,6 +917,25 @@ About 40 minutes each. Gaps 0.0006 to 0.0018. All certified, one piece, Euler nu
 
 **Freezing too early was the obstacle, not the order.** With the 20 corners of the 124 frozen, corner 34 failed every time; with only the centre held it shut in 40 seconds. Its ring was frozen while fans beside it stood open. Freezing after the twelve are shut is better but still worse than not freezing: in the same 18 minutes the three free runs shut 6, 6 and 7 corners with 1 or 2 failures each, the frozen one 5 with 7 failures. So "growing with the inside frozen" above is true for laying triangles and not yet for closing rings. **How much the inside must give when a ring closes is now the question:** in `closed_136` the old corners moved by up to 0.20, in `closed_155` by up to 0.43. For a sheet that goes on for ever these moves must die away with depth.
 
+### Shutting a corner moves only its neighbourhood, and what that would give
+
+**Measured.** In ten closings on sheets of 155 to 203 triangles, no corner more than 5 steps along edges from the shut one moved at all: 35 to 81 corners moved, the rest by exactly 0. The sheets reach up to 11 steps from the shut corner. The reach is set by the program, which lets only a neighbourhood move; the finding is that this is enough.
+
+**Why it matters: a fixed reach would give a sheet for ever.** Suppose there is a number R and a family of sheets, holding at least one with an unfinished corner, such that in every sheet of the family the next corner can be shut by moving only corners within R steps of it, and the result is again in the family. Number the corners outwards from a centre and shut them in turn. A corner moves only while one of the finitely many corners within R steps is being shut. After that it never moves again. So every corner has a final place. Any finite piece of the tiling has reached its final shape after finitely many closings, and that shape is part of an embedded sheet with unit edges. Two triangles that met in the limit would already meet in such a piece. **So the whole tiling would be embedded with unit edges.** The moves need not become small, the shape need not repeat, and the distance from the fold need not be bounded.
+
+**What is missing is the supposition itself:** that the next corner can *always* be shut with one fixed reach. Ten closings, or a thousand, do not prove that. Gaps must shrink as the sheet grows, because there are exponentially many triangles, so nothing measured at gap 0.001 settles it. It is now one local statement, and that is the thing to prove or break.
+
+**Three more faults of mine, each of which had looked like a wall:** only the two nearest slots were tried; a new corner just outside the room was thrown away untried; and when another layer lay across the last gap, the whole corner was undone. Now every slot is tried, a new corner may start outside and is eased in, and a different triangle of the fan may go last. Eight of eight triangles that had "failed" went on.
+
+**Four workers on one sheet** ([ring_pool.py](ring_pool.py), `bash ring_pool.sh`): distant closings are merged, and every new sheet must pass the plain check and the true order check.
+
+| Sheet | Triangles | Finished corners, of 106 | Pairs slid apart | Farthest corner |
+| --- | ---: | ---: | ---: | ---: |
+| `closed_136` | 136 | 32 | 40 | 0.750 |
+| **`ring_206`** | **206** | **53** | 57 | **0.901** |
+
+(Room 0.9. Certified, one piece, Euler number 1, no pair against the order, 44 outer pairs without a reference.) The ring is not shut: 53 corners are left. The last three tries on this sheet, at corners 14, 94 and 192, failed.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -975,8 +994,9 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (86 corners; 74 were left after `closed_136`), then the sheet is the 396.
-1. When a ring shuts, how far does each older ring move? Does it die away inwards?
+1. Shut the whole ring round the 124 (53 corners left in `ring_206`); then the sheet is the 396.
+1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
+1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?
 1. Farthest corner against size from several starts that do not come from one another.
 1. Pull `good_order_123` in by other routes: is 0.55 a price or a trap? The 51 round the hole needs only 0.35.
 1. Try arrangement B of `core_32`: no list of ours uses it, and it can avoid both knots.

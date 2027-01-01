@@ -59,7 +59,7 @@ def climb(x,N,rho,its=30,goal=None,pin=None):
         if len(Qk): U_.append(rows_(Qk,Qv,np.ones(len(Qk)),False));be.append(-((Na[Qk]*x[Qv]).sum(1)-ca[Qk]))
         if pin is not None: U_.append(csr_matrix(np.r_[pin[0].ravel(),np.zeros(nq-n3)][None]));be.append(np.array([pin[1]-(pin[0]*(x-P0)).sum()]))
         TT_=csr_matrix((np.r_[np.ones(na),-np.ones(na)],(np.r_[z,z],np.r_[np.full(na,nq-1),n3+4*na+z])),shape=(na,nq))
-        lo=np.r_[np.maximum(-dl,(P0-rho-x).ravel()),np.tile([-3*dl]*3+[-1.],na)];hi=np.r_[np.minimum(dl,(P0+rho-x).ravel()),np.tile([3*dl]*3+[1.],na)];lo=np.minimum(lo,hi)
+        rm_=np.maximum(rho,abs(x-P0));lo=np.r_[np.maximum(-dl,(P0-rm_-x).ravel()),np.tile([-3*dl]*3+[-1.],na)];hi=np.r_[np.minimum(dl,(P0+rm_-x).ravel()),np.tile([3*dl]*3+[1.],na)];lo=np.minimum(lo,hi)
         if FRZ is not None: lo[:n3][FRZ]=0;hi[:n3][FRZ]=0
         cost=np.zeros(nq);cost[-1]=-KT;cost[n3+4*na:-1]=-1/np_
         r=linprog(cost,A_ub=vstack([-rows_(Rk,Rv,Rs,True),TT_]).tocsr(),b_ub=np.r_[Rs*((Na[Rk]*x[Rv]).sum(1)-ca[Rk]),np.zeros(na)],A_eq=vstack(U_).tocsr(),b_eq=np.concatenate(be),bounds=np.c_[np.r_[lo,np.full(na+1,-1.)],np.r_[hi,np.full(na,cap),1.]],method=os.environ.get('LP','highs'))
@@ -102,7 +102,7 @@ def draw(x,N,rho,A_,B_,tau,its=60,pin=None,stop=1.01,home=(),kd=1.):
         if len(Qk): U_.append(rows_(Qk,Qv,np.ones(len(Qk)),False));be.append(-((Na[Qk]*x[Qv]).sum(1)-ca[Qk]))
         if pin is not None: U_.append(csr_matrix(np.r_[pin[0].ravel(),np.zeros(nq-n3)][None]));be.append(np.array([pin[1]-(pin[0]*(x-P0)).sum()]))
         TT_=csr_matrix((np.r_[np.ones(na),-np.ones(na)],(np.r_[z,z],np.r_[np.full(na,nq-1),n3+4*na+z])),shape=(na,nq))
-        lo=np.r_[np.maximum(-dl,(P0-rho-x).ravel()),np.tile([-3*dl]*3+[-1.],na)];hi=np.r_[np.minimum(dl,(P0+rho-x).ravel()),np.tile([3*dl]*3+[1.],na)];lo=np.minimum(lo,hi)
+        rm_=np.maximum(rho,abs(x-P0));lo=np.r_[np.maximum(-dl,(P0-rm_-x).ravel()),np.tile([-3*dl]*3+[-1.],na)];hi=np.r_[np.minimum(dl,(P0+rm_-x).ravel()),np.tile([3*dl]*3+[1.],na)];lo=np.minimum(lo,hi)
         if FRZ is not None: lo[:n3][FRZ]=0;hi[:n3][FRZ]=0
         cost=np.zeros(nq);cost[n3+4*na:-1]=-.3/np_;
         if A_ is not None: l_=np.linalg.norm(x[A_]-x[B_]);u=kd*(x[A_]-x[B_])/l_*np.clip((l_-1)/.03,-1,1);cost[3*A_:3*A_+3]+=u;cost[3*B_:3*B_+3]-=u

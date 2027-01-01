@@ -1,8 +1,8 @@
 """Shut corners one at a time.   close_corners.py START PLAN TAG SECONDS SEED     (files k_NAME.json sheet, k_NAMEp.json patch, k_NAMEo.json order; see close_corners.sh)
 
 For the corner with least left to do: lay a missing triangle in the open slot nearest the fold, open the sheet up and ease that corner's fan towards its folded shape, go on;
-before the last triangle bring the two open ends 1 apart in small steps (gstep_ease.py, draw() in near_ease.py); then lay it. If that fails, undo, lift a few triangles nearby next time.
-env RH=room, GOAL=gap, HOLD0=corners that may not move, ONLY=corners to shut, or RING=patch whose corners to shut, ELOC=how many steps around the corner may move while easing"""
+before the last triangle bring the two open ends 1 apart in small steps (gstep_ease.py, draw() in near_ease.py); then lay it. If another layer blocks it, take off a different triangle of the fan, lay the blocked one first and let that one be the last. If that fails too, undo, and lift a few triangles nearby next time.
+env RH=room, GOAL=gap, HOLD0=corners that may not move, ONLY=corners to shut, or RING=patch whose corners to shut, ELOC=how many steps around the corner may move while easing, ONE=one corner and stop"""
 from disks import *
 import subprocess,os,sys,random,time,collections,shutil
 ids=lambda n:{at[f] for f in json.load(open(f'k_{n}p.json'))['patch']}
@@ -15,9 +15,9 @@ for a,c in O: prs[a].add(c);prs[c].add(a)
 n=0
 def test(S,sh,new=None):
     if len(S)>45 and new is not None:      # corners close to the new triangle first, then everything
-        o=test1(S,sh,'2',25,{'LOCAL':'4','NEWT':','.join(map(str,tri[new]))})
+        o=test1(S,sh,'16',75,{'LOCAL':'4','NEWT':','.join(map(str,tri[new]))})
         if o: return o
-        return test1(S,sh,'3',40,{'LOCAL':'30','NEWT':','.join(map(str,tri[new]))})
+        return test1(S,sh,'4',60,{'LOCAL':'12','NEWT':','.join(map(str,tri[new]))})
     return None
 def test1(S,sh,try_='3',tl=40,ex={}):
     global n;n+=1;q=sorted(S);r={i:k for k,i in enumerate(q)};t=f'sw_{tag}';out=f'{t}_{n%40}.json'
@@ -56,7 +56,7 @@ def ease(X,h,v,ends=None,rds=2,tl=100):
     g=subprocess.run(['timeout',str(tl),'python3','gstep_ease.py','base_6_1.json','1','7',str(tl),t+'.json','1'],env=e,capture_output=True,text=True).stdout
     return (t+'.json' if 'OPEN' in g and os.path.exists(t+'.json') else None),next((l[:150] for l in g.splitlines() if 'DREW' in l),'')
 # close corners one at a time: take the unfinished corner with the fewest missing triangles that touches a finished one, lay its gap shut, else undo and try the next
-deep0=fin(S);RING={int(z) for z in os.environ['ONLY'].split(',')} if os.environ.get('ONLY') else {v for i in ids(os.environ['RING']) for v in tri[i]} if os.environ.get('RING') else None;full=collections.Counter(v for t in tri for v in t);fail=collections.Counter();print(len(S),'triangles',len(deep0),'finished corners',flush=True)
+deep0=fin(S);RING={int(z) for z in os.environ['ONLY'].split(',')} if os.environ.get('ONLY') else {v for i in ids(os.environ['RING']) for v in tri[i]} if os.environ.get('RING') else None;full=collections.Counter(v for t in tri for v in t);fail=collections.Counter({int(z):int(os.environ.get('FAIL0','0')) for z in os.environ.get('ONLY','').split(',') if z and int(os.environ.get('FAIL0','0'))});print(len(S),'triangles',len(deep0),'finished corners',flush=True)
 def star(v): return STA[v]
 while time.time()-t0<secs:
     c=collections.Counter(v for i in S for v in tri[i]);F=fin(S)
@@ -72,7 +72,7 @@ while time.time()-t0<secs:
             if len(R)<k and disk(X-R-{j}): R.add(j)
         X-=R
     else: R=set()
-    need=(set(star(v))-X)|{j for j in R if v not in tri[j]};ok=True;miss=0
+    need=(set(star(v))-X)|{j for j in R if v not in tri[j]};ok=True;miss=0;wide_=False
     while need and ok and time.time()-t0<secs:
         at_=[x for x in need if any(j in X for j in nb(x)) and disk(X|{x})];at_.sort(key=lambda x:(v not in tri[x],random.random()));ok=False
         for x in at_:
@@ -90,7 +90,38 @@ while time.time()-t0<secs:
                     if o2: shutil.copy(o2,cur)
                 break
             if v in tri[x] and len([z for z in star(v) if z not in X])==1: break
+        if not ok and not wide_ and need and len([z for z in star(v) if z not in X])>1:
+            o2,_=ease(X,h,v,None,4,150);wide_=True
+            if o2: shutil.copy(o2,cur);h=cur;ok=True;continue
         if not ok and need and all(v not in tri[j] for j in need): ok=True;break      # the corner is shut; a lifted triangle may stay off
+    # blocked at the last triangle: let another triangle of the fan be the last one
+    lastx=[z for z in star(v) if z not in X]
+    if len(lastx)==1 and not need-set(lastx):
+        x=lastx[0];done_=set()
+        for turn in range(int(os.environ.get('TURNS','4'))):
+            if time.time()-t0>secs: break
+            C_=[j for j in star(v) if j in X and j not in done_ and not (set(tri[j])-{v})&({0}) and disk(X-{j}) and any(k_ in X-{j} for k_ in nb(x))]
+            C_=[j for j in C_ if len([k_ for k_ in nb(j) if k_ in X])==1] or C_      # an end of the fan
+            if not C_: break
+            y=random.choice(C_);done_.add(y);X1=X-{y};h1=f'sw_{tag}_t.json';D_=json.load(open(h));q_=sorted(X);k_=[i for i,f in enumerate(q_) if f!=y];us=sorted({v_ for i in k_ for v_ in D_['T'][i]});m_={v_:i for i,v_ in enumerate(us)}
+            json.dump({'P':[D_['P'][i] for i in us],'ids':[D_['ids'][i] for i in us],'T':[[m_[v_] for v_ in D_['T'][i]] for i in k_],'fold':[D_['fold'][i] for i in us],'planes':D_.get('planes',[]),'t':D_.get('t',0)},open(h1,'w'))
+            g1=ok1=False
+            for z,la in ((x,False),(y,True)):
+                if la:
+                    a_,b_=[w for w in tri[z] if w!=v];P_=rd_(h1)
+                    if a_ in P_ and b_ in P_ and abs(np.linalg.norm(P_[a_]-P_[b_])-1)>.05:
+                        o2,_=ease(X1,h1,v,(a_,b_),8,240)
+                        if o2: shutil.copy(o2,h1)
+                o=test(X1|{z},h1,z);ok1=bool(o)
+                if not o: break
+                X1=X1|{z};shutil.copy(o,h1)
+                if not la:
+                    o2,_=ease(X1,h1,v)
+                    if o2: shutil.copy(o2,h1)
+            print(f'   {v}: turn {turn+1}, {x} on first and {y} last: {"shut" if ok1 else ("blocked at the last" if x in X1 else "blocked at once")}',flush=True)
+            if ok1: X=X1;shutil.copy(h1,cur);h=cur;break
+            if x in X1: X=X1;shutil.copy(h1,cur);h=cur;x=y      # go on from here
     shut=all(z in X for z in star(v))
-    if shut and len(fin(X))>len(F) : S=X;keep(S,h);fail=collections.Counter({a:b*.6 for a,b in fail.items()});print(f'{time.time()-t0:.0f}s closed {v}: {len(S)} triangles, {len(fin(S))} finished, start corners kept {deep0<=fin(S)}'+(f' (off: {sorted(need)})' if need else ''),flush=True)
+    if shut and len(fin(X))>len(F) : S=X;keep(S,h);fail=collections.Counter({a:b*.6 for a,b in fail.items()});print(f'{time.time()-t0:.0f}s closed {v}: {len(S)} triangles, {len(fin(S))} finished, far {max(abs(p_-f_).max() for p_,f_ in zip(*(np.array(json.load(open(sh))[k_]) for k_ in ("P","fold")))):.3f}'+(f' (off: {sorted(need)})' if need else ''),flush=True)
+    elif os.environ.get('ONE'): print('gave up',flush=True);break
     else: fail[v]+=1;sh=f'sw_{tag}_cur.json';print(f'{time.time()-t0:.0f}s {v} not shut, {len([z for z in star(v) if z not in X])} left (lifted {len(R)})',flush=True)
