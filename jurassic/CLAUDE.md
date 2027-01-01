@@ -215,6 +215,15 @@ Things to keep:
   artists' work used by permission and are not ours to reuse.
 - **Feet do not slide.** The toe is pinned where it lands and the leg is solved
   back from it. The selftest measures it at five speeds.
+- **Phones.** `play/stick.js` is the thumbstick, `css/play.css` places it: it has a home
+  (bottom left, inside the safe area), follows a thumb that lands elsewhere on the left,
+  trails a thumb that passes the rim, and always returns home. `shape()` is the whole feel:
+  dead zone, analogue walk inside the dashed ring, run past it. Every way a touch can end
+  (lift, cancel, lost capture, blur, pause, rotation) must let go of it, via `drop()` or
+  `stick.reset()`. Controls follow the last input used, so touch and keys both work on a hybrid.
+  The HUD has one layout upright and one sideways; smell labels are kept in the space between
+  (`clear()` in `play.js`). Check real multi-touch with CDP `Input.dispatchTouchEvent`
+  (its `touchEnd` lists the fingers that *lifted*), not synthetic `PointerEvent`s.
 - `?still` keeps the page's hero a photograph; `?touch` forces the touch layout
   in the game; `?keep` lets a test read the canvas back.
 

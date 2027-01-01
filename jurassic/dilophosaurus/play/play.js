@@ -12,10 +12,14 @@ import { SPECIMENS, SPEC } from '../js/specimens.js';
 import { shortCite } from '../js/sources.js';
 import { skeletonSVG } from '../js/skeleton.js';
 import { armsSVG } from '../js/arms.js';
+import { Stick } from './stick.js';
 
 const $ = (s, r = document) => r.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-const hud = $('#hud'), canvas = $('#view'), touchy = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch');
+const hud = $('#hud'), canvas = $('#view'); let touchy = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch');
 document.body.classList.toggle('touch', touchy);
+/** Whatever was used last decides which controls are on screen: tablets have keyboards, laptops have touchscreens. */
+const use = (touch) => { if (touchy === touch) return; touchy = touch; document.body.classList.toggle('touch', touch); boxes = null; };
+addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') use(true); }, true);
 const NAME = { scutellosaurus: 'Scutellosaurus', syntarsus: '“Syntarsus”', sarahsaurus: 'Sarahsaurus', kayentatherium: 'Kayentatherium', dilophosaurus: 'Dilophosaurus', carrion: 'something dead', fish: 'fish' };
 const KEY = (k, t) => (touchy ? `<b>${t}</b>` : `<kbd>${k}</kbd>`);
 
@@ -24,30 +28,39 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem('dilophosa
 const drawer = store.get('drawer'), known = store.get('notes');
 
 // ---------------------------------------------------------------------- input
-const keys = new Set(), held = { bite: 0, clutch: 0, display: 0, rest: 0, scent: 0 }, stick = { x: 0, y: 0, id: null };
+const keys = new Set(), held = { bite: 0, clutch: 0, display: 0, rest: 0, scent: 0 }, stick = new Stick($('#stick')), pads = [...document.querySelectorAll('.pad')];
+/** Everything let go at once. */
+function drop() { keys.clear(); for (const k in held) held[k] = 0; pads.forEach((b) => b.classList.remove('on')); stick.reset(); drag = null; }
 const MAP = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run', Space: 'bite', KeyE: 'clutch', KeyQ: 'display', KeyR: 'rest', KeyF: 'scent' };
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (mode === 'play') { const k = MAP[e.code]; if (k && !(e.target.closest && e.target.closest('button') && e.code === 'Space' && e.target.matches(':focus-visible'))) { keys.add(k); e.preventDefault(); return; } if (e.code === 'KeyP' || e.code === 'Escape') { e.preventDefault(); return pause(); } if (e.code === 'KeyN') return book(); if (e.code === 'KeyM') return mute(); }
+  if (mode === 'play') { const k = MAP[e.code]; if (k && !(e.target.closest && e.target.closest('button') && e.code === 'Space' && e.target.matches(':focus-visible'))) { use(false); keys.add(k); e.preventDefault(); return; } if (e.code === 'KeyP' || e.code === 'Escape') { e.preventDefault(); return pause(); } if (e.code === 'KeyN') return book(); if (e.code === 'KeyM') return mute(); }
   else if (e.code === 'Escape' && mode === 'pause') { $('#book').hidden ? resume() : shut(); }
 });
 addEventListener('keyup', (e) => { const k = MAP[e.code]; if (k) keys.delete(k); });
-addEventListener('blur', () => { keys.clear(); for (const k in held) held[k] = 0; if (mode === 'play') pause(); });
+addEventListener('blur', () => { drop(); if (mode === 'play') pause(); });
+addEventListener('resize', () => { stick.reset(); drag = null; boxes = null; });
 document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play') pause(); });
-let drag = null;
+let drag = null, boxes = null;
+const hold = (e, t) => { try { t.setPointerCapture(e.pointerId); } catch { /* already lifted */ } };
 canvas.addEventListener('pointerdown', (e) => {
-  if (mode !== 'play') return; if (e.pointerType === 'mouse' && e.button === 0 && !touchy) { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); return; }
-  if (e.clientX < innerWidth * 0.46 && stick.id === null) { stick.id = e.pointerId; stick.ox = e.clientX; stick.oy = e.clientY; const s = $('#stick'); s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.style.bottom = 'auto'; s.classList.add('on'); canvas.setPointerCapture(e.pointerId); }
-  else if (!drag) { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); }
+  if (mode !== 'play' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  if (e.pointerType !== 'mouse' && stick.wants(e.clientX, e.clientY)) { stick.down(e.pointerId, e.clientX, e.clientY); hold(e, canvas); }
+  else if (!drag) { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; hold(e, canvas); }
 });
 canvas.addEventListener('pointermove', (e) => {
-  if (e.pointerId === stick.id) { let x = (e.clientX - stick.ox) / 58, y = (e.clientY - stick.oy) / 58; const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; } stick.x = x; stick.y = y; stick.run = m > 0.92; $('#stick i').style.transform = `translate(${x * 46}px,${y * 46}px)`; $('#stick').classList.toggle('run', stick.run); }
-  else if (drag && e.pointerId === drag.id) { stage.look((e.clientX - drag.x) * 0.0052, (e.clientY - drag.y) * 0.004); drag.x = e.clientX; drag.y = e.clientY; }
+  if (stick.move(e.pointerId, e.clientX, e.clientY)) return;
+  if (drag && e.pointerId === drag.id) { stage.look((e.clientX - drag.x) * 0.0052, (e.clientY - drag.y) * 0.004); drag.x = e.clientX; drag.y = e.clientY; }
 });
-const lift = (e) => { if (e.pointerId === stick.id) { stick.id = null; stick.x = stick.y = 0; stick.run = false; $('#stick i').style.transform = ''; $('#stick').classList.remove('on', 'run'); } if (drag && e.pointerId === drag.id) drag = null; };
-canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
-canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-for (const b of document.querySelectorAll('.pad')) { const k = b.dataset.k, off = () => { if (k !== 'scent') held[k] = 0; b.classList.toggle('on', !!held[k]); }; b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.setPointerCapture(e.pointerId); held[k] = k === 'scent' ? !held[k] : 1; b.classList.toggle('on', !!held[k]); }); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); }
+const lift = (e) => { stick.up(e.pointerId); if (drag && e.pointerId === drag.id) drag = null; };
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(t, lift);
+for (const b of pads) {
+  const k = b.dataset.k, off = () => { if (k !== 'scent') held[k] = 0; b.classList.toggle('on', !!held[k]); };
+  b.addEventListener('pointerdown', (e) => { e.preventDefault(); hold(e, b); held[k] = k === 'scent' ? !held[k] : 1; b.classList.toggle('on', !!held[k]); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, off);
+}
+// No magnifier, no long-press menu, no page zoom under two thumbs.
+for (const t of [canvas, ...pads]) { t.addEventListener('contextmenu', (e) => e.preventDefault()); t.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false }); }
+document.addEventListener('gesturestart', (e) => { if (mode === 'play') e.preventDefault(); });
 let tapBite = 0; const pad = { a: 0 };
 function read() {
   let x = (keys.has('right') ? 1 : 0) - (keys.has('left') ? 1 : 0) + stick.x, y = (keys.has('down') ? 1 : 0) - (keys.has('up') ? 1 : 0) + stick.y, run = keys.has('run') || stick.run;
@@ -75,10 +88,10 @@ function live(seed) {
   sim = new Sim(stage.W, seed ?? (Math.random() * 1e9 | 0)); stage.attach(sim); stage.on.step = (b, surf, v, x, z) => { if (mode === 'title') return; const [n, q] = b.player ? [1, 0] : hear(x, z); sound.step(surf, v, b.mass, n, q); };
 }
 function begin() {
-  live(); mode = 'play'; taught = {}; found = []; acc = 0; keys.clear(); shown = ''; cards.innerHTML = ''; queue.length = 0; $('#title').hidden = true; $('#end').hidden = true; hud.hidden = false; sound.start(); sound.pause(false);
+  live(); mode = 'play'; taught = {}; found = []; acc = 0; drop(); boxes = null; shown = ''; cards.innerHTML = ''; queue.length = 0; $('#title').hidden = true; $('#end').hidden = true; hud.hidden = false; sound.start(); sound.pause(false);
   beds(); chart(); count(); canvas.focus({ preventScroll: true }); say('You are about a year old and weigh ' + Math.round(sim.p.mass) + ' kg. Nobody is looking after you.', 6);
 }
-function pause() { if (mode !== 'play') return; mode = 'pause'; sound.pause(true); keys.clear(); $('#p-paused').textContent = `Year ${Math.min(sim.year, YEARS)} of ${YEARS}. ${Math.round(sim.p.mass)} kg. ${sim.injuryCount ? sim.injuryCount + (sim.injuryCount > 1 ? ' bad bones.' : ' bad bone.') : 'Nothing broken yet.'}`; $('#paused').hidden = false; $('#paused .go').focus(); }
+function pause() { if (mode !== 'play') return; mode = 'pause'; sound.pause(true); drop(); $('#p-paused').textContent = `Year ${Math.min(sim.year, YEARS)} of ${YEARS}. ${Math.round(sim.p.mass)} kg. ${sim.injuryCount ? sim.injuryCount + (sim.injuryCount > 1 ? ' bad bones.' : ' bad bone.') : 'Nothing broken yet.'}`; $('#paused').hidden = false; $('#paused .go').focus(); }
 function resume() { mode = 'play'; $('#paused').hidden = true; sound.pause(false); last = performance.now(); canvas.focus({ preventScroll: true }); }
 function mute() { sound.mute(!sound.muted); store.set('set', { mute: sound.muted }); label(); } const label = () => { const b = $('#b-sound'); b.textContent = sound.muted ? 'Sound off' : 'Sound on'; b.setAttribute('aria-pressed', String(!sound.muted)); $('[data-do=sound]').textContent = sound.muted ? 'Turn sound on' : 'Turn sound off'; };
 
@@ -145,10 +158,10 @@ function advise(I) {
   if (sim.phase === 'last') return [`Your last walk. Where you lie down decides what is found. ${KEY('R', 'Rest')} to lie down.<br>${Math.ceil(sim.lastT)} seconds.`];
   if (G) return [I.clutch ? 'Hold on.' : `Hold ${KEY('E', 'Hold')} to pull it in against your chest. ${KEY('Space', 'Bite')} to bite down.`, { v: G.hold }];
   if (sim.duel) { const w = sim.duel.b.wanderer; return [w ? `Hold ${KEY('Q', 'Crest')} and face it. Gently.` : p.display > 0.4 ? 'Keep facing it.' : `It is showing you its crest. Hold ${KEY('Q', 'Crest')} to show yours, or walk away.`, w ? { v: sim.duel.score } : { v: sim.duel.score, duel: true }]; }
-  if (!taught.move || taught.move < 1.2) return [touchy ? 'Left thumb to walk.' : `${KEY('W')}${KEY('A')}${KEY('S')}${KEY('D')} to walk. Drag to look around.`];
+  if (!taught.move || taught.move < 1.2) return [touchy ? 'Push the stick to walk.' : `${KEY('W')}${KEY('A')}${KEY('S')}${KEY('D')} to walk. Drag to look around.`];
   if (!taught.scent) return [`You can smell something small. ${KEY('F', 'Smell')}`];
   const food = near((b) => b.dead && b.meat > 0, 3.6); if (food && sim.energy < 92) return [`${KEY('Space', 'Bite')} to eat.`];
-  if (!taught.eat) { const s = near((b) => b.alive && b.kind === 'scutellosaurus', 60); return [s && s[0] < 26 ? `Run it down: ${touchy ? 'push the stick far' : KEY('Shift')}. Bite when your jaws reach it: ${KEY('Space', 'Bite')}` : 'Walk toward the Scutellosaurus. Slowly: they hear you coming.']; }
+  if (!taught.eat) { const s = near((b) => b.alive && b.kind === 'scutellosaurus', 60); return [s && s[0] < 26 ? `Run it down: ${touchy ? 'push the stick past the dashed ring' : KEY('Shift')}. Bite when your jaws reach it: ${KEY('Space', 'Bite')}` : 'Walk toward the Scutellosaurus. Slowly: they hear you coming.']; }
   const [mx, mz] = sim.mouth(); if (W.depth(p.x, p.z) > 0.08 && !sim.eaten.fish) { const h = sim.shoals.find((q) => q.n > 0 && Math.hypot(q.x - mx, q.z - mz) < 3.4); if (h) return [p.v > 2.4 ? 'Slower. You are frightening the fish.' : `Fish under your nose. ${KEY('Space', 'Bite')}`]; }
   if (sim.energy < 25) return ['You need to eat.'];
   if (sim.winded) return ['Out of breath. Walk for a bit.'];
@@ -157,16 +170,27 @@ function advise(I) {
 }
 // ---- smells: labels pinned to the world, or to the edge of the screen
 const sc = $('#scents'), tags = {}; let scT = 0, scList = [];
+/** Dangers first, then the nearest: if there is no room, the far and harmless go unlabelled. */
+const threat = (s) => (s.k === 'dilophosaurus' ? !(s.b && s.b.wanderer) : s.k === 'sarahsaurus' && sim.p.s < 0.85) ? 1 : 0;
 /** Keep a label off the instruments. */
-const clear = (x, y, w, W, H) => { if (touchy) { if (x < 180 && y < 170) x = 180; if (x + w > W - 130 && y < 210) x = W - 130 - w; if (y > H - 60 && x < 200) y = H - 60; return [x, y]; } if (x < 270 && y > H - 340) x = 270; if (x + w > W - 200 && y > H - 210) x = W - 200 - w; if (x + w > W - 350 && y < 300 && cards.childElementCount) x = W - 350 - w; return [x, y]; };
+const clear = (x, y, w, W, H) => {
+  if (!touchy) { if (x < 270 && y > H - 340) x = 270; if (x + w > W - 200 && y > H - 210) x = W - 200 - w; if (x + w > W - 350 && y < 300 && cards.childElementCount) x = W - 350 - w; return [x, y]; }
+  // on a phone they get the part of the screen that no thumb or gauge is using
+  if (!boxes) { const r = (q) => $(q).getBoundingClientRect(), c = cards.firstElementChild, top = Math.max(r('#chart').bottom, c ? c.offsetTop + cards.offsetTop + hud.offsetTop + c.offsetHeight : 0) + 8, foot = Math.min(r('#prompt').top, H - 24) - 32; boxes = W > H ? [Math.max(r('#stick').right, r('#column').right) + 8, top, r('.pad[data-k=clutch]').left - 8, foot] : [8, top, W - 8, Math.min(foot, r('.pad[data-k=scent]').top - 34)]; }
+  x = clamp(x, boxes[0], Math.max(boxes[0], boxes[2] - w)); y = clamp(y, boxes[1], Math.max(boxes[1], boxes[3]));
+  return [x, y];
+};
 function scents(on) {
   if (!on) { if (scList.length || sc.childElementCount) { sc.innerHTML = ''; for (const k in tags) delete tags[k]; scList = []; } scT = 0; return; }
-  if ((scT -= 1 / 60) < 0) { scT = 0.4; scList = sim.scent(); } const W = innerWidth, Hh = innerHeight, live = new Set(), put = [];
+  if ((scT -= 1 / 60) < 0) { scT = 0.4; boxes = null; scList = sim.scent().sort((a, b) => threat(b) - threat(a) || a.d - b.d); } const W = innerWidth, Hh = innerHeight, live = new Set(), put = [];
   for (const s of scList) {
     live.add(s.k); let t = tags[s.k]; if (!t) { t = tags[s.k] = el('div', 'scent ' + (s.k === 'dilophosaurus' ? (s.b.wanderer ? 'food' : 'threat') : s.k === 'sarahsaurus' && sim.p.s < 0.85 ? 'threat' : s.k === 'carrion' ? 'meat' : 'food'), '<svg viewBox="-10 -10 20 20"><path d="M9 0L-6 7L-2 0L-6 -7Z" fill="currentColor"/></svg><span></span><small></small>'); t.children[1].textContent = NAME[s.k]; sc.append(t); }
     const x = s.b ? s.b.x : s.x, z = s.b ? s.b.z : s.z, d = Math.hypot(x - sim.p.x, z - sim.p.z), q = stage.project(x, stage.W.height(x, z) + (s.b ? 1.7 * s.b.s : 0.4), z); t.children[2].textContent = Math.round(d) + ' m';
     const w = t.offsetWidth, m = 14; let px = q.x, py = q.y, a = 90; if (!q.front || px < m || px > W - m || py < 60 || py > Hh - 40) { const e = wrapPi(Math.atan2(-(z - sim.p.z), x - sim.p.x) - stage.cam.yaw), sx = -Math.sin(e), sy = -Math.cos(e), k = Math.min((W / 2 - 90) / Math.abs(sx || 1e-3), (Hh / 2 - 90) / Math.abs(sy || 1e-3)); px = W / 2 + sx * k; py = Hh / 2 + sy * k; a = Math.atan2(sy, sx) * 57.3; }
-    t.firstChild.style.transform = `rotate(${a}deg)`; [px, py] = clear(clamp(px - w / 2, 10, W - w - 10), clamp(py - 12, 64, Hh - 44), w, W, Hh); for (let i = 0; i < 4; i++) { const o = put.find((r) => px < r[0] + r[2] + 6 && px + w + 6 > r[0] && Math.abs(py - r[1]) < 30); if (!o) break; py = o[1] + (o[1] > Hh / 2 ? -31 : 31); } put.push([px, py, w]); t.style.transform = `translate(${px}px,${py}px)`;
+    t.firstChild.style.transform = `rotate(${a}deg)`; [px, py] = clear(clamp(px - w / 2, 10, W - w - 10), clamp(py - 12, 64, Hh - 44), w, W, Hh); { // the nearest free row, above or below
+      const lo = touchy && boxes ? boxes[1] : 64, hi = touchy && boxes ? Math.max(lo, boxes[3]) : Hh - 44, hit = (y) => put.some((r) => px < r[0] + r[2] + 6 && px + w + 6 > r[0] && Math.abs(y - r[1]) < 30), y0 = py;
+      for (let i = 0; i < 20 && hit(py); i++) { const y = y0 + (i & 1 ? -1 : 1) * ((i >> 1) + 1) * 31; if (y >= lo && y <= hi && !hit(y)) py = y; }
+      if (hit(py)) { t.style.visibility = 'hidden'; continue; } t.style.visibility = ''; } put.push([px, py, w]); t.style.transform = `translate(${px}px,${py}px)`;
   }
   for (const k in tags) if (!live.has(k)) { tags[k].remove(); delete tags[k]; }
 }
@@ -189,10 +213,16 @@ function drawerHTML(got) { if (!got) return ''; return `<div style="font-weight:
 
 // ---------------------------------------------------------------- notebook
 let from = 'play';
-function book() { from = mode; if (mode === 'play') { mode = 'pause'; sound.pause(true); keys.clear(); } const n = Object.keys(known).filter((k) => NOTE[k]).length; $('#p-book').textContent = n ? `${n} of ${NOTES.length} found, over all your lives. Each one is a published finding, with its source.` : 'None yet. They turn up when things happen to you.'; $('#notes').innerHTML = [...NOTES].sort((a, b) => !!known[b.id] - !!known[a.id]).map((q) => (known[q.id] ? `<li><h3>${q.t}</h3><p>${q.b}</p><div class="by">${cite(q.src)}</div></li>` : `<li class="shut"><h3>${q.t}</h3></li>`)).join(''); $('#book').hidden = false; $('#book').scrollTop = 0; $('#book .go').focus(); }
+function book() { from = mode; if (mode === 'play') { mode = 'pause'; sound.pause(true); drop(); } const n = Object.keys(known).filter((k) => NOTE[k]).length; $('#p-book').textContent = n ? `${n} of ${NOTES.length} found, over all your lives. Each one is a published finding, with its source.` : 'None yet. They turn up when things happen to you.'; $('#notes').innerHTML = [...NOTES].sort((a, b) => !!known[b.id] - !!known[a.id]).map((q) => (known[q.id] ? `<li><h3>${q.t}</h3><p>${q.b}</p><div class="by">${cite(q.src)}</div></li>` : `<li class="shut"><h3>${q.t}</h3></li>`)).join(''); $('#book').hidden = false; $('#book').scrollTop = 0; $('#book .go').focus(); }
 function shut() { $('#book').hidden = true; if (from === 'play') resume(); }
 
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'resume') resume(); else if (d === 'notes') book(); else if (d === 'shut') shut(); else if (d === 'sound') mute(); else if (d === 'restart') { $('#paused').hidden = true; begin(); } else if (d === 'again') begin(); else if (d === 'copy') { const t = $('#endin').dataset.line + ' https://jurassic.mino.mobi/dilophosaurus/play/'; navigator.clipboard?.writeText(t).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Could not copy'; }); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do; if (d === 'resume') resume(); else if (d === 'notes') book(); else if (d === 'shut') shut(); else if (d === 'sound') mute(); else if (d === 'full') full(); else if (d === 'reload') location.reload(); else if (d === 'restart') { $('#paused').hidden = true; begin(); } else if (d === 'again') begin(); else if (d === 'copy') { const t = $('#endin').dataset.line + ' https://jurassic.mino.mobi/dilophosaurus/play/'; navigator.clipboard?.writeText(t).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Could not copy'; }); } });
+const fulls = [...document.querySelectorAll('[data-do=full]')], root = document.documentElement;
+fulls.forEach((b) => { b.hidden = !(touchy && document.fullscreenEnabled && root.requestFullscreen); });
+async function full() { try { if (document.fullscreenElement) await document.exitFullscreen(); else { await root.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation?.lock?.('landscape'); } } catch { /* some phones allow the first and not the second */ } }
+document.addEventListener('fullscreenchange', () => fulls.forEach((b) => { b.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; }));
+// Phones take the graphics memory back from pages left in the background.
+canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (mode === 'play') pause(); mode = 'pause'; $('#paused').hidden = false; $('#p-paused').textContent = 'This device took its graphics memory back while the game was away. That life is lost, but your museum drawer and field notes are safe.'; const b = $('#paused .go'); b.textContent = 'Load again'; b.dataset.do = 'reload'; });
 $('#b-go').onclick = begin; $('#b-pause').onclick = pause; $('#b-notes').onclick = book; $('#b-sound').onclick = mute; label();
 $('#drawer').innerHTML = drawerHTML(SPECIMENS.filter((q) => drawer[q.id]).length);
 

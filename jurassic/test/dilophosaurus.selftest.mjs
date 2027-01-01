@@ -73,6 +73,17 @@ console.log('— the animal —');
   ck(worst < 0.03 && few > 150, `planted feet stay put: ${line.join(', ')}`);
 }
 
+console.log('— the thumbstick —');
+{
+  const { shape, RADIUS, DEAD, WALK } = await import('../dilophosaurus/play/stick.js'), L = (s) => Math.hypot(s.x, s.y), up = (m, was) => shape(0, -m * RADIUS, was);
+  ck(L(up(DEAD * 0.9)) === 0 && L(up(DEAD * 1.1)) > 0.2, 'a resting thumb does nothing, a small push does something');
+  let mono = true, kind = '', flips = 0; for (const run of [false, true]) { let was = 0; for (let m = DEAD + 0.005; m < 2; m += 0.005) { const s = up(m); if (s.run !== run) continue; if (L(s) < was - 1e-9 || L(s) > 1 + 1e-9) mono = false; was = L(s); } }
+  for (let m = 0; m < 1.5; m += 0.01) { const k = up(m).run ? 'run' : 'walk'; if (kind && k !== kind) flips++; kind = k; }
+  ck(mono && flips === 1 && up(3).run && near(L(up(3)), 1, 1e-9), 'pushing harder never slows you, and walking becomes running exactly once');
+  ck(!up(WALK - 0.02).run && up(WALK - 0.02, true).run, 'a thumb trembling on the ring does not flicker between the two');
+  let off = 0; for (let a = 0; a < 6.28; a += 0.1) { const s = shape(Math.cos(a) * 45, Math.sin(a) * 45); off = Math.max(off, Math.abs(Math.sin(Math.atan2(s.y, s.x) - a))); } ck(off < 1e-9, 'it goes where the thumb points');
+}
+
 console.log('— the models match their recipe —');
 try { console.log('  ✓ ' + execFileSync(process.execPath, [at('tools/sculpt.mjs'), '--check'], { encoding: 'utf8' }).trim().split('\n').pop()); } catch (e) { failures++; console.error('  ✗ ' + String(e.stdout || e.message).trim()); }
 
