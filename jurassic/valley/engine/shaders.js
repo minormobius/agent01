@@ -84,7 +84,7 @@ void main(){
   if(vM==2){ col=lit(alb,n,w,1.,260.,.9,.0)+alb*.10; O=vec4(film(air(col,w)),1.); return; }
   float f=uDetail,near=exp(-dist*.16);
   if(uShell>0.&&vM!=5) discard;
-  if(vM==9){ O=vec4(film(uSkyH*2.4+uSunC*.12),1.); return; }
+  if(vM==9){ O=vec4(film(uSkyH*1.12),1.); return; }
   if(vM==8){ vec3 q=vO; float a=vn3(q*5.),b2=vn3(q*19.),c2=vn3(q*61.); vec3 e=mix(vec3(.190,.108,.066),vec3(.285,.150,.088),smoothstep(.35,.65,a)); e=mix(e,vec3(.40,.33,.25),smoothstep(.80,.86,vn3(q*23.+3.))*.8); e*=.62+.5*b2+.25*c2; n=normalize(n+(vec3(b2,c2,vn3(q*31.+9.))-.5)*.7); float root=smoothstep(.035,.0,abs(fract(q.x*2.3+.4*sin(q.y*9.+q.z*3.))-.5))*smoothstep(.25,.55,q.y)*step(.5,vn3(q*2.1)); e=mix(e,vec3(.36,.27,.17),root*.7);
     vec3 way=vec3(-1.5,1.05,-.25)-q; float l=length(way),s2=shadow(w); vec3 day=(uSkyH*2.2+uSunC*.10)*max(dot(n,way/l)*.6+.4,0.)/(1.+l*l*1.1); col=e*(day+uBounce*(.55+.45*n.y)*mix(.55,1.,s2)*(.45+.55*vC.a)); O=vec4(film(col),1.); return; }
   if(vM==5||vM==6){ vec3 q=vO.zxy*.8+vO*.6; q=q/max(uFur*.105,.0009)+1.4*vec3(vn3(vO*90.),vn3(vO*90.+7.),vn3(vO*90.+19.)); float s=vn3(vec3(vO.x*60.,vO.y*150.,vO.z*150.)/max(f,.2)); if(uShell>0.){ vec3 i=floor(q); float r=h31(i+3.); vec3 jo=vec3(h31(i+11.),h31(i+23.),h31(i+37.))-.5; float l=length(fract(q)-.5-jo*.45); if(r<uShell*1.02-.02||l>.66*(1.-uShell*.72)) discard; alb*=mix(.40,1.30,uShell)*(.72+.56*r); ao=mix(.55,1.,uShell); } else alb*=uFur>0.?.42:.70+.55*s;

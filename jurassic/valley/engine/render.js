@@ -18,7 +18,8 @@ function finish(gl, p, name) {
 /** What the sky is doing. day: 0…1, sunrise at 0, sunset at .62, the rest is night. dry 0…1, rain 0…1, ash 0…1. */
 export function light(day, dry, rain, ash, o = {}) {
   const SET = .62, sun = day < SET, u = sun ? day / SET : (day - SET) / (1 - SET), arc = Math.sin(u * Math.PI), el = sun ? .10 + 1.02 * arc : .16 + .78 * arc, az = lerp(-.25, Math.PI + .25, u), low = smooth(.55, .0, arc), dusk = sun ? low : 0, night = sun ? 0 : smooth(0, .09, u) * smooth(1, .91, u), twi = sun ? 0 : 1 - night;
-  o.sun = norm([Math.cos(az) * Math.cos(el), Math.sin(el), .34 * Math.cos(el) + .22]); o.night = night;
+  o.sun = norm([Math.cos(az) * Math.cos(el), Math.sin(el), -(.34 * Math.cos(el) + .22)]); // south of the tropics it crosses the north
+  o.night = night;
   const clear = [[3.75, 3.35, 2.75], [3.7, 1.95, .92]], grey = Math.max(rain, ash * .8), moon = [.34, .44, .62];
   let sc = mix3(clear[0], clear[1], Math.pow(dusk, 1.5)); sc = mix3(sc, [.9, .92, .95], grey * .82); sc = mul(sc, sun ? smooth(-.02, .12, arc) * .9 + .1 : 0); const ms = mul(mix3(moon, [.10, .12, .16], grey * .8), sun ? 0 : smooth(.0, .18, arc)); o.sunC = sun ? sc : ms;
   let z = mix3([.115, .245, .50], [.20, .20, .36], dusk), h = mix3(mix3([.50, .58, .64], [.66, .57, .44], dry * .75), [.95, .50, .26], Math.pow(dusk, 1.3)); z = mix3(z, [.27, .31, .35], rain * .85); h = mix3(h, [.44, .48, .50], rain * .85); z = mix3(z, [.24, .225, .21], ash * .8); h = mix3(h, [.42, .385, .35], ash * .8);

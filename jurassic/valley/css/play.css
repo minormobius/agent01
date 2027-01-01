@@ -85,3 +85,5 @@ kbd { font: inherit; font-weight: 800; background: var(--clay); color: var(--ink
 @media (orientation: portrait) and (max-width: 520px) { #census { width: 132px; } #census button { padding: 4px 7px 2px; column-gap: 4px; } #census b { font-size: 12.5px; letter-spacing: -.01em; } #census i { font-size: 15px; } #census svg { width: 54px; height: 13px; } }
 @media (orientation: landscape) and (max-height: 500px) { #chart h2 { font-size: 20px; } #chart header p { font-size: 14px; margin: 0; } #chart header div { display: flex; gap: 14px; align-items: baseline; } #census { width: 168px; } #chart .in { gap: 8px 12px; } #chart .go { min-height: 44px; } }
 .alt.sure { color: var(--iron-2); } .mine { font-weight: 650; margin: 0 0 12px; } .goon { margin: 0 0 14px; }
+/* somebody who has been here before gets the animal instead of the introduction */
+@media (max-width: 760px) { #title.back .lede { display: none; } #title.back #goon { margin-top: 10px; } }

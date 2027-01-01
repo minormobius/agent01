@@ -48,7 +48,7 @@ export const NOTES = [
   { id: 'scavenge', life: 'both', t: 'Already dead', tag: 'ours', src: ['hollocher2005'], b: 'Few hunters walk past free meat. There is no fossil of any of them doing this here, only droppings with bone in them.' },
   { id: 'smell', life: 'both', t: 'A nose for it', tag: 'inferred', src: ['vonbaczko2023', 'trotteyn2016'], b: 'Casts of the inside of the skull show a keen nose in Saurosuchus, and in a small cousin of Proterochampsa. Assume that everything here can smell you.' },
   { id: 'herd', life: 'both', t: 'Together', tag: 'found', src: ['colombi2025'], b: 'In 2025 came the first evidence that Hyperodapedon gathered in groups. Until then, herds of them were a guess.' },
-  { id: 'eat.beetle', life: 'cyn', t: 'Beetles', tag: 'found', src: ['sagasti2024', 'qvarnstrom2019'], b: 'Nobody has found a beetle here, only the tunnels they chewed in Rhexoxylon. In Poland, droppings of about this age are packed with beetle parts.' },
+  { id: 'eat.beetle', life: 'cyn', t: 'Beetles', tag: 'found', src: ['martinez2012', 'sagasti2024', 'qvarnstrom2019'], b: 'These rocks have insects in them, and tunnels that beetles chewed in Rhexoxylon. In Poland, droppings of about this age are packed with beetle parts.' },
   { id: 'eat.grub', life: 'cyn', t: 'Something under the soil', tag: 'ours', src: ['sagasti2024'], b: 'The tunnels in the wood were made by something like a longhorn beetle’s grub. Grubs in the ground are our addition.' },
   { id: 'eat.amphibian', life: 'cyn', t: 'Stranded', tag: 'found', src: ['marsicano1999', 'martinez2012'], b: 'Flat-headed amphibians lived in these rivers, and they are rare as fossils: Pelorocephalus is known from a handful of bones. Finding young ones in drying mud is our idea.' },
 

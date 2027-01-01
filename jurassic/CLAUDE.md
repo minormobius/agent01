@@ -4,13 +4,14 @@
      the script will not overwrite it. Repo-wide rules live in ../CLAUDE.md;
      the index of all surfaces is ../docs/SURFACES.md. -->
 
-Four things on one host, sharing nothing but fonts and links:
+Five things on one host, sharing nothing but fonts and links:
 
 | path | what | its section below |
 |---|---|---|
 | `/` | **the fossil map**: every dinosaur, pterosaur and sea reptile on record, on a globe whose continents move. The front door; everything else is a place on it | The map |
 | [`/dilophosaurus/`](dilophosaurus/) | a sourced page about one animal, and a game in which you are it | `dilophosaurus/` |
 | [`/kansas/`](kansas/) | the Kansas sea: a page you dive through, from Pteranodon to the sea floor, and a game with two lives in it | `kansas/` |
+| [`/valley/`](valley/) | the Valley of the Moon: a page that is one year long, and a game in a 12 × 5 km valley that is saved on the device and remembers every life lived in it | `valley/` |
 | [`/forest/`](forest/) | a Middle Jurassic forest floor walked by ear: the nine ensiferans of Gu et al. 2026 sing and you move among them. It was `/` until 2027-01-01, so `/?plot=7` still redirects there | The forest |
 
 New deep dives (a kart race, a fight) get their own directory and a `live`
@@ -202,6 +203,7 @@ node jurassic/test/soundscape.selftest.mjs        # the COMMITTED artifact + the
 node jurassic/test/atlas.selftest.mjs             # the map: catalogue, plates, places, coarse locations
 node jurassic/test/dilophosaurus.selftest.mjs     # the page and the game: citations, bake, endings, anatomy
 node jurassic/test/kansas.selftest.mjs            # the same for the Kansas sea, plus two bots that live whole lives
+node jurassic/test/valley.selftest.mjs            # the same for the Valley of the Moon, plus the valley itself: size, water, memory
 node scripts/preflight.mjs                        # runs the selftests as part of the sweep
 ```
 
@@ -314,6 +316,55 @@ Things to keep:
   one.** No Tylosaurus has an outline. Ours is borrowed and the page says so.
 - Without WebGL 2, with reduced motion, or with `?still`, the page is plain colour and two
   pictures, and loses nothing else. `?life=tylo|ptera` starts the game at once.
+
+## `valley/`: the page and the game
+
+Ischigualasto, Argentina, 231 million years ago. The real basin was about 120 × 50 km; ours is a
+tenth of that each way, closed by hills and a lake, with the animals, trees and rivers at full size.
+`/valley/play/` is the game: Herrerasaurus by day or Chiniquodon by night, in **one valley that both
+lives share and that is never reset** (bones, burrows, nests, herds and the year are saved on the
+device). `/valley/` is the page: scrolling it takes one year, with the same live valley behind the words.
+No build on the server, no libraries. It borrows fonts and the sound engine from `dilophosaurus/`, and the
+sculpting tool from `kansas/`.
+
+**`index.html` is baked. Do not edit it.** Edit `tools/page.html` or the data modules, then:
+
+```bash
+node jurassic/valley/tools/bake.mjs          # page.html + js/*.js → index.html
+node jurassic/valley/tools/bots.mjs 4        # two patient players live whole lives; tuning shows here
+node jurassic/test/valley.selftest.mjs
+```
+
+| file | holds |
+|---|---|
+| `js/sources.js`, `js/notes.js`, `js/fossils.js` | the bibliography (with `read`, as above), the 52 field notes, the 13 endings and `fate()`, which turns a death into one of them |
+| `js/words.js`, `js/figures.js`, `js/seasons.js`, `js/chart.js`, `js/skeleton.js` | the words, the drawings, the year and the map. Only `chart.js` needs a canvas |
+| `js/vale.js` | the valley behind the page: scroll position to day of the year, which animal, where on the screen |
+| `engine/land.js` | **the ground is a function**, `heightAt(x, z)`: no map file. Rivers, pools, fans and hills are all in it, and so is `table(y)`, the height of the river through the year |
+| `engine/world.js` | what lasts: the clock, herds, bones, burrows, nests, `save()` |
+| `engine/sim.js` | one life in that world. No DOM and seeded, so the bots and the selftest run it |
+| `engine/anatomy.js`, `tools/sculpt.mjs` | skeletons and sculpture → `engine/animals.bin.gz` (committed; `sculpt.mjs --check`). Re-run `tools/outlines.mjs` after it |
+| `engine/stage.js`, `render.js`, `shaders.js`, `terrain.js`, `flora.js`, `rig.js` | a `Sim` on a canvas |
+| `play/` | the shell: input, cards, labels, map, endings |
+
+Things to keep:
+
+- **A year is 600 seconds and everything hangs off `World.y`.** Rain, river, colour of the ground,
+  where herds go, when eggs are laid. Add a season effect there, not in the renderer.
+- **Do not change the numbers in `land.js` lightly.** Saves hold positions, not ground, so a new
+  river would run over somebody's old burrow. If the land must change, raise `v` in `World.save()`
+  and refuse older saves.
+- **The sun crosses the north.** It is the southern hemisphere.
+- **The count of fossils is Martínez et al. 2012's**, and it is a count of what was preserved and
+  collected, not of who lived there. The page says so. So are the herds in the game our model.
+- **Colour, fur, nests, family life and the numbers of young are ours**, and the page says so in "Ours".
+  Fur on Chiniquodon is a guess with evidence on both sides; both sides are on the page.
+- **Each `.gap` carries the animal of the section after it** (`data-y` year, `data-d` day, `data-who`).
+  On a phone the gap is the only place an animal is seen whole. Year and day never run backwards
+  down the page; the selftest checks it.
+- **Popups, thumbstick and labels** follow the Dilophosaurus rules.
+- `?still` or reduced motion gives two pictures and no live valley. `?life=herrerasaurus|chiniquodon`
+  starts the game at once.
 
 ## Deploying
 

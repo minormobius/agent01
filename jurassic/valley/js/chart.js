@@ -32,7 +32,7 @@ export function chart(canvas, w, o = {}) {
   // rivers: the bed as a pale line, and water lying in it as far as it reaches today
   c.lineCap = c.lineJoin = 'round'; for (const wet of [0, 1]) for (const L of LINES) for (let i = 1; i < L.pts.length; i++) { const a = L.pts[i - 1], b = L.pts[i], on = w.water - Math.min(a.bed, b.bed) > .06; if (wet && !on) continue; if (L.kind === 'spur' && !wet && i % 2) continue; const A = P(a.x, a.z), B = P(b.x, b.z); c.strokeStyle = wet ? '#4f8299' : 'rgba(226, 216, 190, .8)'; c.lineWidth = Math.max(wet ? 1.3 : 1.1, (b.w * 2 + (wet ? 0 : 8)) * m); c.beginPath(); c.moveTo(...A); c.lineTo(...B); c.stroke(); }
   const dot = (x, z, r, f, s = '#151b26') => { const [a, b] = P(x, z); c.beginPath(); c.arc(a, b, r, 0, 7); c.fillStyle = f; c.fill(); c.lineWidth = 1.4; c.strokeStyle = s; c.stroke(); };
-  if (o.show) for (const b of w.bands) if (b.k === o.show && b.n > 0) dot(b.x, b.z, 2.2 + Math.sqrt(b.n) * 1.5, o.tone || '#f3dd8a');
+  if (o.show) for (const b of w.bands) if (b.k === o.show && b.n > 0) dot(b.x, b.z, (2.2 + Math.sqrt(b.n) * 1.5) * clamp(Math.max(cw, ch) / 480, .66, 1), o.tone || '#f3dd8a');
   // what your family has left behind
   for (const b of w.bones) if (b.who) { const [x, y] = P(b.x, b.z); c.strokeStyle = '#151b26'; c.lineWidth = 4.2; const X = () => { c.beginPath(); c.moveTo(x - 4, y - 4); c.lineTo(x + 4, y + 4); c.moveTo(x + 4, y - 4); c.lineTo(x - 4, y + 4); c.stroke(); }; X(); c.strokeStyle = '#fff'; c.lineWidth = 2; X(); }
   for (const h of w.holes) if (h.own) { const [x, y] = P(h.x, h.z); c.beginPath(); c.arc(x, y + 2, 4.6, Math.PI, 0); c.closePath(); c.fillStyle = '#151b26'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = '#e6e8e1'; c.stroke(); }

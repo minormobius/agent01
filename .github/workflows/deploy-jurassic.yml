@@ -56,6 +56,11 @@ jobs:
       - name: Gate on the Kansas sea selftest
         run: node test/kansas.selftest.mjs
 
+      # /valley/: the same for the Valley of the Moon, and the valley itself: its size,
+      # its water through the year, and that it remembers what was done in it.
+      - name: Gate on the Valley of the Moon selftest
+        run: node test/valley.selftest.mjs
+
       - name: Install wrangler
         run: npm install wrangler
       - name: Deploy worker + assets

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Valley of the Moon: a year among the first dinosaurs</title>
+<meta name="description" content="Ischigualasto, Argentina, 231 million years ago. Scroll through a year in the valley, meet Herrerasaurus, Chiniquodon and everyone they lived with, check {{count}} sources, and then live there.">
+<meta property="og:title" content="The Valley of the Moon">
+<meta property="og:description" content="A year among the first dinosaurs, {{count}} sources, and a game where the valley remembers you.">
+<meta property="og:image" content="https://jurassic.mino.mobi/valley/img/og.jpg">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151b26">
+<link rel="canonical" href="https://jurassic.mino.mobi/valley/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../dilophosaurus/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../dilophosaurus/fonts/stix-two.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/page.css">
+<script>if (self.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData && !/[?&]still/.test(location.search)) document.documentElement.classList.add('alive');</script>
+</head>
+<body>
+<a class="skip" href="#place">Skip to the text</a>
+<div id="back" aria-hidden="true"><canvas id="live"></canvas><div id="wash"></div></div>
+<nav id="rail" aria-label="Contents"><ol>{{rail}}</ol></nav>
+<p id="gauge" aria-hidden="true"></p>
+
+<div class="day">
+<header id="hero" class="gap" data-y=".17" data-d=".12" data-who="herrerasaurus">
+  <p class="up"><a href="../#ischigualasto">The fossil map</a></p>
+  <div class="say">
+    <h1>The Valley of the Moon</h1>
+    <p>Argentina, 231 million years ago. Dinosaurs are new here, and most of them are small. The animal to be afraid of is a cousin of the crocodile.</p>
+    <p class="do"><a class="go" href="play/?life=herrerasaurus">Hunt as Herrerasaurus</a><a class="go" href="play/?life=chiniquodon">Hide as Chiniquodon</a></p>
+    <p class="hint"><a href="#place">Or scroll down, and a year goes by</a></p>
+  </div>
+</header>
+
+<section id="place" data-rail="Before it was a desert" data-y=".20" data-d=".16" data-who="herrerasaurus">
+<h2>Before it was a desert</h2>
+<p>Ischigualasto is a dry, bare place in the north-west of Argentina. Its ground is clay that began as volcanic ash, and it sets so hard that plants cannot root in it. The white hills that leaves gave the place its other name, Valle de la Luna, the Valley of the Moon [[unesco2000]].</p>
+<p>Inside those hills is a river valley. The continent was stretching, and a strip of it about 120 km long and 50 wide sank between faults [[shipman2004]]. A lake filled it first [[mancuso2012]]. Then rivers took over, winding down a plain of low green plants with few trees [[shipman2004;colombi2017]]. None of the green was grass. Grass had not evolved yet.</p>
+<p>Volcanoes dropped ash on it again and again, and crystals in the ash keep time. The lowest layers come out at 231.4 million years, the highest at 225.9 [[martinez2011]]. Dates from further north run from 230.2 to 221.4 [[desojo2020]].</p>
+<figure id="placefig">
+<div class="stage">{{place}}</div>
+<figcaption>Ours is a tenth as long and a tenth as wide as the real thing. The animals, the trees and the rivers in it are full size.</figcaption>
+</figure>
+</section>
+
+<div class="gap"></div>
+
+<section id="year" data-rail="One year" data-y=".30" data-d=".24" data-who="herrerasaurus">
+<h2>Wet months, dry months</h2>
+<p>It rained in one part of the year and hardly at all in the rest. The old soils are full of clay that swelled when it was wet and cracked when it dried, over and over [[tabor2006;colombi2017]]. Their chemistry says how much fell, somewhere between 721 and 1,343 mm in a year, and that the average temperature was between 9 and 17.5 °C [[mancuso2022]].</p>
+<p>Some of the river beds held water for only part of the year [[shipman2004]]. In a drought that would have brought everyone to the same few pools, and it would have been hardest on animals that were still growing [[rogers2024]].</p>
+<figure id="yearfig" class="wide">
+<div class="sheet"><canvas id="chart" role="img" aria-label="A map of the valley on the chosen day, with the rivers as full as they are then and a dot for every group of animals"></canvas>
+<div class="turn">
+<div class="stage">{{yearsvg}}</div>
+<input id="when" type="range" min="0" max="1000" value="240" aria-label="Turn the year">
+<p id="whenout" aria-live="polite">{{yearsay}}</p>
+<p class="lab" id="wholab">Who to look for</p>
+<div class="pick" role="group" aria-labelledby="wholab">{{yearpick}}</div>
+</div></div>
+<figcaption>Drag along the year. This is the valley from the game, as it stands on that day. The rocks tell us that the seasons were there. How far the river fell and where the herds went are our model.</figcaption>
+</figure>
+</section>
+
+<div class="gap"></div>
+
+<section id="herrerasaurus" data-rail="Herrerasaurus" data-y=".40" data-d=".34" data-who="herrerasaurus">
+<h2>Herrerasaurus</h2>
+<p>Victorino Herrera, who kept goats here, was the first to notice its bones. Osvaldo Reig named the animal after him in 1963 [[reig1963]]. For a long time the best of it was the back half of a skeleton. Then a whole skull and skeleton came out of the ground, and they showed an agile hunter on two legs [[serenonovas1992]].</p>
+<p>It is the third commonest animal in these rocks, after two plant-eaters, and by far the commonest hunter [[martinez2012]]. Most dinosaurs here would not have reached your hip. This one was about four metres long.</p>
+
+<h3>What were those hands for?</h3>
+<p>Grasping and raking [[serenonovas1992]]. The arm is less than half as long as the leg. Three clawed fingers close against one another, and two more are stubs [[sereno1994]].</p>
+
+<h3>What did it eat?</h3>
+<p>Nobody has found one with its dinner inside it. Its teeth sort with meat-eaters every time they are tested [[ballell2022]]. The commonest meal walking about was Hyperodapedon [[martinez2012]]. And there are droppings in these rocks from something that could digest bone [[hollocher2005]]. Its lower jaw has a sliding joint halfway along [[serenonovas1994]], which would have let it give a little round something that was struggling.</p>
+
+<h3>Who bit it in the face?</h3>
+<p>Another Herrerasaurus, most likely. The best skull there is has three pits in it with swollen bone round them [[serenonovas1994;molnar2001]]. In 2025 somebody checked all the skulls in the family, and nearly half had been hurt like that [[garcia2025]].</p>
+
+<h3>What is it, exactly?</h3>
+<p>That depends on who you ask. It has been placed at the root of the line that leads to birds, just outside that line, and outside the dinosaurs altogether [[alcobermartinez2010]]. Experts kept disagreeing because they chose different features to compare [[sereno2007]].</p>
+<p>Its bones show that it grew fast and did not stop for the seasons. Fast growth is part of what set later dinosaurs apart. But some of their neighbours here did it too [[rogers2024]].</p>
+</section>
+
+<div class="gap" data-y=".46" data-d=".40" data-who="saurosuchus"></div>
+
+<section id="saurosuchus" data-rail="What hunted the hunter" data-y=".50" data-d=".43" data-who="saurosuchus">
+<h2>What hunted the hunter</h2>
+<p>Saurosuchus was five to eight metres long, perhaps more [[fawcett2023]]. It walked on four legs, and it came from the crocodile side of the family, which did most of the hunting in the days before large dinosaurs [[vonbaczko2023]].</p>
+<p>It had a surprisingly soft bite. Worked out from a young one’s skull, it was between 1,015 and 1,885 newtons, about the same as a gharial’s today. So it probably ate the flesh and left the bones [[fawcett2023]].</p>
+<p>A cast of its brain shows poor eyes, poor balance and a very good nose, one that could follow something for a long way [[vonbaczko2023]]. In the game that is what you have to work with. It will find you, and it cannot turn.</p>
+</section>
+
+<section id="neighbours" data-rail="Everyone else" data-y=".57" data-d=".50" data-who="herrerasaurus">
+<div class="window gap" id="turn"><p>Drag to walk round it</p></div>
+<div class="card"><h2>Everyone else</h2>
+<p>All at one scale. Tap somebody to meet them.</p>
+<div class="chips">{{cast}}</div>
+<div id="nsay" aria-live="polite">{{nsay}}</div>
+<noscript>{{nall}}</noscript>
+</div>
+</section>
+</div>
+
+<div class="gap" data-y=".62" data-d=".58" data-who="chiniquodon"></div>
+
+<div class="night">
+<section id="chiniquodon" data-rail="Chiniquodon" data-y=".66" data-d=".625" data-who="chiniquodon">
+<h2>Chiniquodon</h2>
+<p>After dark, a smaller animal comes out. Chiniquodon was a meat-eater about the size of a small dog, and it is on your side of the family. Mammals came from animals close to this one [[abdala2002;gaetano2026]].</p>
+<p>Fewer than one fossil in a hundred here is a Chiniquodon [[martinez2012]]. Small bones are easily lost, so there were surely more of them than that.</p>
+
+<h3>Did it have fur?</h3>
+<p>Nobody has found any. The evidence comes from the side. In its group a hole in the top of the skull closes up, and in mice the gene that does that also builds fur and milk glands [[benoit2016]]. Against that, a study of inner ears puts properly warm blood in animals a little closer to mammals than this one [[araujo2022]], and another says the same of whiskers that could move [[miyamae2024]]. The fur on ours is a fair guess and no more.</p>
+
+<h3>Born, or hatched?</h3>
+<p>In 2026 a line was found in the bones of a close relative that marks the day its life outside began. It weighed 1.7 kg that day, and 12 when it died. Of animals alive now, only mammals like us have young so big for their size. Birds, crocodiles, lizards and the egg-laying mammals all start out much smaller. So the authors think it was born, and that our side of the family was doing this some ninety million years earlier than anyone had it [[gaetano2026]].</p>
+<figure id="birthfig">
+<div class="ctl"><label for="kg">Let it grow</label><input id="kg" type="range" min="168" max="1199" value="168"><output id="kgout" for="kg">{{birthsay}}</output></div>
+<div class="stage">{{birth}}</div>
+<figcaption>Chiniquodon theotonicus, a slightly older sister species. The two weights are from the bones. The outline is ours, and it is the grown shape made smaller. A real baby would have had a bigger head.</figcaption>
+</figure>
+
+<h3>Who dug the burrows?</h3>
+<p>There are burrows in the old soils here: tunnels about ten centimetres across, with rooms off them, under a couple of square metres of ground. Of everything that lived here, only the small cynodonts fit [[colombi2012burrow]]. No skeleton has been found in one. In South Africa there are older burrows with the owners still at home. One is asleep beside an injured amphibian that had crept in [[fernandez2013]]. Others lie with their young [[jasinoski2017]].</p>
+</section>
+
+<div class="gap tall" data-y=".76" data-d=".70" data-who="den"></div>
+<div data-y=".82" data-d=".76" data-who="den"></div>
+
+</div>
+<div class="dry">
+<section id="pools" data-rail="The last water" data-y=".92" data-d="1.27" data-who="herrerasaurus">
+<h2>The last of the water</h2>
+<p>By the end of the year the river is a string of pools. Some beds of bone here look like many animals dying at around the same time, and drought is the first suspect [[rogers2024]].</p>
+<p>Then the rain comes back. The river climbs out of its bed and lays fresh mud over the plain, and over whatever was lying there. Of every hundred fossils in these rocks, 88 were in flood plain mud [[colombi2012taph]].</p>
+</section>
+<div class="gap tall"></div>
+</div>
+
+<main id="clay">
+<section id="count" data-rail="A hundred fossils">
+<h2>A hundred fossils</h2>
+<p>In 2012 a team from San Juan counted 848 of them and wrote down which layer each came from [[martinez2012]]. It is the nearest thing there is to a census of the place. Here is what every hundred look like.</p>
+<figure id="countfig" class="wide">
+<div class="pick" role="group" aria-label="Which rocks">{{countpick}}</div>
+<div class="two"><div class="stage">{{census}}</div><div id="countsay" aria-live="polite">{{countsay}}</div></div>
+<figcaption>Numbers are fossils out of a hundred [[martinez2012]]. Those with a star are drawn as their nearest look-alike. A dot is an empty place.</figcaption>
+</figure>
+<p>The dinosaurs did not win here. In the younger rocks they vanish from the count, along with nearly everyone else. They turn up again in the red rocks above, more kinds of them, and some of them big [[martinez2012]].</p>
+<p>What happened in between is not settled. The people who did the counting blame the weather, first wetter and then dry again [[martinez2012]]. Another team read the same soils and found no clear link between the climate and who lived here [[mancuso2022]].</p>
+</section>
+
+<section id="bones" data-rail="What is left">
+<h2>What is left</h2>
+<p>These are also the ways the game can end. However you die in the valley, you become one of them.</p>
+<figure id="bonefig" class="wide">
+<p class="lab">Herrerasaurus and its kin</p><div class="pick" role="group" aria-label="Herrerasaurus and its kin">{{pickherr}}</div>
+<p class="lab">Chiniquodon and its kin</p><div class="pick" role="group" aria-label="Chiniquodon and its kin">{{pickcyn}}</div>
+<div class="stage">{{bones}}</div>
+<div id="bonesay" aria-live="polite">{{bonesay}}</div>
+<figcaption>Bones we know survive are solid. The rest are outlines. Where the source does not list every bone, the ones we are unsure of are paler. Relatives are drawn on the animal from this valley.</figcaption>
+</figure>
+</section>
+
+<section id="ours" data-rail="What we made up">
+<h2>What we made up</h2>
+<p>A game has to decide everything. The rocks did not decide these, so we did.</p>
+<ul class="plain">
+<li><b>Every colour, and every sound.</b> No skin, feather or fur has been found here, and nobody knows what any of them sounded like.</li>
+<li><b>Nests, eggs and babies.</b> No dinosaur nest or egg is known from these rocks. Three eggs in a mound, a parent that waits, two young in a burrow: ours.</li>
+<li><b>Families.</b> Two cousins of Chiniquodon were found lying with their young [[jasinoski2017]], though perhaps the young had only crept in [[benoit2019]]. For Herrerasaurus there is nothing either way.</li>
+<li><b>How often they drank, and what they did at night.</b> Living after dark is a good guess for small cynodonts [[bolton2025]], and no more than that.</li>
+<li><b>Who chased whom.</b> We know the teeth and the numbers. No fossil here catches anybody in the act.</li>
+<li><b>The pace.</b> In the game a year takes ten minutes, and young animals grow up inside one. The real ones needed longer.</li>
+</ul>
+</section>
+
+<section id="people" data-rail="The people who dug">
+<h2>The people who dug</h2>
+<ol class="years">
+<li><b>1929</b> Fossil footprints turn up at a coal mine at Ischigualasto. Friedrich von Huene, a German palaeontologist, describes them [[unesco2000]].</li>
+<li><b>1943</b> Ángel Cabrera, in La Plata, names the first animal from these rocks. It is Exaeretodon, from a skull that Joaquín Frenguelli had sent him [[cabrera1943;unesco2000]].</li>
+<li><b>1958</b> Alfred Romer arrives from Harvard with an Argentine team. He wrote later: “Every vertebrate paleontologist dreams of finding, someday, a virgin territory strewn with fossil skulls and skeletons. Almost never does this dream come true. To our amazement and delight, it did come true for us at Ischigualasto.” [[unesco2000]]</li>
+<li><b>1963</b> Osvaldo Reig names Herrerasaurus [[reig1963]]. He had already named Saurosuchus and Proterochampsa [[reig1959]].</li>
+<li><b>After</b> So many fossils leave San Juan that the province makes a law to keep them, and then a museum to put them in [[alcober2022]].</li>
+<li><b>1993</b> Paul Sereno and colleagues name Eoraptor, the “dawn plunderer” [[sereno1993]]. Twenty years on they decide that it was no hunter, but an early cousin of the long-necked giants [[sereno2013]].</li>
+<li><b>1996</b> Ricardo Martínez and Catherine Forster name our cynodont. They call it Probelesodon [[martinezforster1996]], and six years later it is moved to Chiniquodon [[abdala2002]].</li>
+<li><b>2000</b> The two parks that hold these rocks become a World Heritage Site, 275,000 hectares of it. More than half had never been properly searched [[unesco2000]].</li>
+</ol>
+<p class="do"><a class="go" href="play/">Go and live there</a></p>
+</section>
+
+<section id="sources" data-rail="Sources">
+<h2>{{count}} sources</h2>
+<p>{{readcounts}} Each entry says which. Tap any name in the text to see its source without losing your place.</p>
+<form class="filter" id="filter" hidden onsubmit="return false"><input type="search" id="q" placeholder="Search the sources" aria-label="Search the sources"><select id="topic" aria-label="Subject"><option value="">Every subject</option>{{topics}}</select><label class="tick"><input type="checkbox" id="oa"> Free to read</label><span id="nshown" aria-live="polite"></span></form>
+<ol id="bib">
+{{bib}}
+</ol>
+</section>
+
+<footer><p><a href="../">The fossil map</a><a href="../dilophosaurus/">Dilophosaurus</a><a href="../kansas/">The Kansas sea</a><a href="../forest/">The forest at night</a><a href="https://mino.mobi/">mino.mobi</a></p></footer>
+</main>
+<script type="module" src="js/page.js"></script>
+</body>
+</html>
