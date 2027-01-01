@@ -55,11 +55,12 @@ export function kind(e) {
   return a === 'tow' ? 'one way' : a === 'back+tow' ? 'there and back' : 'mixed';
 }
 
-export function evidence() {
+// skip: leave one find-spot's tablets out (explore.mjs)
+export function evidence(skip = null) {
   const R = unzip('rows.gz'), P = JSON.parse(fs.readFileSync(U + 'sites.json')).sites; let s = 0; const p = R.p.map((d) => (s += d));
   const n = KEYS.length, pair = {}, spot = {}, tablets = new Array(n).fill(0), legs = []; let naming = 0;
   for (let f = 0, i = 0; i < p.length; f++) for (const t of unzip(`text/${String(f).padStart(3, '0')}.gz`)) {
-    const id = i++, where = SPOT[P[R.site[id]]?.n]; if (where) (spot[where] ||= { tablets: 0, names: {} }).tablets++;
+    const id = i++, where = SPOT[P[R.site[id]]?.n]; if (skip && where === skip) continue; if (where) (spot[where] ||= { tablets: 0, names: {} }).tablets++;
     if (!/\{ki\}|tum-ma|da-gan|gar-sza/.test(t)) continue;
     const items = parse(t), set = [...named(items)].sort((a, b) => KEYS.indexOf(a) - KEYS.indexOf(b)); if (set.length) naming++;
     for (const k of set) { tablets[KEYS.indexOf(k)]++; if (where) spot[where].names[k] = (spot[where].names[k] || 0) + 1; }

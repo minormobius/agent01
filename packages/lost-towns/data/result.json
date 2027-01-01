@@ -1,0 +1,524 @@
+{
+ "rows": [
+  {
+   "town": "Umma",
+   "tablets": 2885,
+   "middle": 55.72,
+   "company": 29.224,
+   "ABC": 10.944,
+   "guess": [
+    45.87,
+    31.765
+   ],
+   "inside": false,
+   "area": 243,
+   "info": {
+    "speed": 7.829,
+    "spread": 1.104,
+    "routes": 3,
+    "knownRoutes": 3,
+    "companySlope": 0.698,
+    "archiveSlope": 0.922
+   },
+   "A": 32.756,
+   "B": 10.473,
+   "C": 9.805
+  },
+  {
+   "town": "Nippur",
+   "tablets": 2081,
+   "middle": 28.483,
+   "company": 72.36,
+   "ABC": 32.853,
+   "guess": [
+    45.2,
+    31.832
+   ],
+   "inside": false,
+   "area": 162,
+   "info": {
+    "speed": 12.152,
+    "spread": 0.717,
+    "routes": 3,
+    "knownRoutes": 3,
+    "companySlope": 0.823,
+    "archiveSlope": 1.478
+   },
+   "A": 18.644,
+   "B": 37.855,
+   "C": 31.905
+  },
+  {
+   "town": "Ur",
+   "tablets": 1370,
+   "middle": 134.562,
+   "company": 101.599,
+   "ABC": 13.631,
+   "guess": [
+    45.963,
+    30.947
+   ],
+   "inside": true,
+   "area": 6156,
+   "info": {
+    "speed": 7.658,
+    "spread": 0.25,
+    "routes": 2,
+    "knownRoutes": 4,
+    "companySlope": 0.764,
+    "archiveSlope": 1.292
+   },
+   "A": 161.21,
+   "B": 23.03,
+   "C": 71.134
+  },
+  {
+   "town": "Uruk",
+   "tablets": 641,
+   "middle": 78.315,
+   "company": 45.347,
+   "ABC": 68.708,
+   "guess": [
+    45.75,
+    31.935
+   ],
+   "inside": false,
+   "area": 26433,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.778,
+    "archiveSlope": 1.161
+   },
+   "A": null,
+   "B": 74.455,
+   "C": 83.525
+  },
+  {
+   "town": "Girsu",
+   "tablets": 949,
+   "middle": 86.358,
+   "company": 48.204,
+   "ABC": 38.955,
+   "guess": [
+    46.534,
+    31.383
+   ],
+   "inside": false,
+   "area": 234,
+   "info": {
+    "speed": 10.042,
+    "spread": 0.435,
+    "routes": 1,
+    "knownRoutes": 5,
+    "companySlope": 0.778,
+    "archiveSlope": 0.852
+   },
+   "A": 74.482,
+   "B": 48.996,
+   "C": 37.711
+  },
+  {
+   "town": "Adab",
+   "tablets": 167,
+   "middle": 16.539,
+   "company": 15.587,
+   "ABC": 68.768,
+   "guess": [
+    45.033,
+    32.313
+   ],
+   "inside": false,
+   "area": 27027,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.793,
+    "archiveSlope": 1.201
+   },
+   "A": null,
+   "B": 85.509,
+   "C": 86.061
+  },
+  {
+   "town": "Zabalam",
+   "tablets": 263,
+   "middle": 49.44,
+   "company": 8.661,
+   "ABC": 8.086,
+   "guess": [
+    45.885,
+    31.672
+   ],
+   "inside": true,
+   "area": 315,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.691,
+    "archiveSlope": 0.831
+   },
+   "A": null,
+   "B": 8.008,
+   "C": 3.976
+  },
+  {
+   "town": "Lagash",
+   "tablets": 203,
+   "middle": 114.669,
+   "company": 28.995,
+   "ABC": 8.359,
+   "guess": [
+    46.491,
+    31.386
+   ],
+   "inside": true,
+   "area": 450,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.665,
+    "archiveSlope": 0.912
+   },
+   "A": null,
+   "B": 10.793,
+   "C": 9.284
+  },
+  {
+   "town": "Nigin",
+   "tablets": 256,
+   "middle": 124.164,
+   "company": 47.965,
+   "ABC": 18.226,
+   "guess": [
+    46.339,
+    31.475
+   ],
+   "inside": false,
+   "area": 288,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.614,
+    "archiveSlope": 0.89
+   },
+   "A": null,
+   "B": 11.623,
+   "C": 31.238
+  },
+  {
+   "town": "Eridu",
+   "tablets": 64,
+   "middle": 145.146,
+   "company": 61.561,
+   "ABC": 13.231,
+   "guess": [
+    45.871,
+    30.871
+   ],
+   "inside": true,
+   "area": 15174,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.751,
+    "archiveSlope": 1.277
+   },
+   "A": null,
+   "B": 9.848,
+   "C": 163.084
+  },
+  {
+   "town": "Isin",
+   "tablets": 47,
+   "middle": 21.839,
+   "company": 20.893,
+   "ABC": 36.519,
+   "guess": [
+    45.242,
+    32.213
+   ],
+   "inside": true,
+   "area": 12015,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.769,
+    "archiveSlope": 1.003
+   },
+   "A": null,
+   "B": 32.195,
+   "C": 45.897
+  },
+  {
+   "town": "PuzrishDagan",
+   "tablets": 198,
+   "middle": 19.001,
+   "company": 28.229,
+   "ABC": 73.892,
+   "guess": [
+    44.639,
+    31.693
+   ],
+   "inside": false,
+   "area": 6489,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.787,
+    "archiveSlope": 1.275
+   },
+   "A": null,
+   "B": 7.771,
+   "C": 85.265
+  },
+  {
+   "town": "Tummal",
+   "tablets": 470,
+   "middle": 5.268,
+   "company": 45.311,
+   "ABC": 48.928,
+   "guess": [
+    45.909,
+    31.878
+   ],
+   "inside": false,
+   "area": 10116,
+   "info": {
+    "speed": 11.047,
+    "spread": 0.326,
+    "routes": 2,
+    "knownRoutes": 4,
+    "companySlope": 0.837,
+    "archiveSlope": 1.279
+   },
+   "A": 0.997,
+   "B": 77.235,
+   "C": 41.113
+  },
+  {
+   "town": "Shuruppak",
+   "tablets": 140,
+   "middle": 24.069,
+   "company": 30.259,
+   "ABC": 99.645,
+   "guess": [
+    44.705,
+    32.355
+   ],
+   "inside": false,
+   "area": 11655,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.792,
+    "archiveSlope": 1.099
+   },
+   "A": null,
+   "B": 101.666,
+   "C": 73.349
+  },
+  {
+   "town": "Kish",
+   "tablets": 43,
+   "middle": 107.978,
+   "company": 92.934,
+   "ABC": 30.735,
+   "guess": [
+    44.892,
+    32.657
+   ],
+   "inside": true,
+   "area": 20826,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.787,
+    "archiveSlope": 1.083
+   },
+   "A": null,
+   "B": 38.302,
+   "C": 57.261
+  },
+  {
+   "town": "Babylon",
+   "tablets": 86,
+   "middle": 121.074,
+   "company": 120.998,
+   "ABC": 81.62,
+   "guess": [
+    45.095,
+    32.071
+   ],
+   "inside": false,
+   "area": 36621,
+   "info": {
+    "speed": 7.829,
+    "spread": 0.369,
+    "routes": 1,
+    "knownRoutes": 5,
+    "companySlope": 0.822,
+    "archiveSlope": 1.171
+   },
+   "A": 215.774,
+   "B": 63.717,
+   "C": 120.543
+  },
+  {
+   "town": "Sippar",
+   "tablets": 40,
+   "middle": 173.242,
+   "company": 165.75,
+   "ABC": 99.316,
+   "guess": [
+    44.996,
+    32.426
+   ],
+   "inside": true,
+   "area": 35271,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.787,
+    "archiveSlope": 1.124
+   },
+   "A": null,
+   "B": 100.114,
+   "C": 143.976
+  },
+  {
+   "town": "Kutha",
+   "tablets": 97,
+   "middle": 123.764,
+   "company": 115.343,
+   "ABC": 44.902,
+   "guess": [
+    44.601,
+    32.356
+   ],
+   "inside": true,
+   "area": 9675,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.768,
+    "archiveSlope": 1.138
+   },
+   "A": null,
+   "B": 45.174,
+   "C": 94.841
+  },
+  {
+   "town": "Eshnunna",
+   "tablets": 52,
+   "middle": 189.239,
+   "company": 186.856,
+   "ABC": 112.309,
+   "guess": [
+    44.689,
+    32.472
+   ],
+   "inside": true,
+   "area": 26982,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.762,
+    "archiveSlope": 1.099
+   },
+   "A": null,
+   "B": 107.822,
+   "C": 160.57
+  },
+  {
+   "town": "Marad",
+   "tablets": 90,
+   "middle": 68.12,
+   "company": 55.827,
+   "ABC": 68.112,
+   "guess": [
+    44.806,
+    32.706
+   ],
+   "inside": true,
+   "area": 16317,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.753,
+    "archiveSlope": 1.064
+   },
+   "A": null,
+   "B": 74.889,
+   "C": 46.439
+  },
+  {
+   "town": "Der",
+   "tablets": 247,
+   "middle": 140.98,
+   "company": 162.116,
+   "ABC": 145.708,
+   "guess": [
+    45.12,
+    32.008
+   ],
+   "inside": false,
+   "area": 35955,
+   "info": {
+    "speed": 8.867,
+    "spread": 0.359,
+    "routes": 0,
+    "knownRoutes": 6,
+    "companySlope": 0.768,
+    "archiveSlope": 1.082
+   },
+   "A": null,
+   "B": 185.105,
+   "C": 111.338
+  }
+ ],
+ "medians": {
+  "ABC": 44.902,
+  "A": 53.619,
+  "B": 45.174,
+  "C": 71.134,
+  "middle": 86.358,
+  "company": 48.204
+ },
+ "covered": 10,
+ "of": 21,
+ "pass": {
+  "beatsRivals": false,
+  "within40km": false,
+  "regionHolds": false
+ },
+ "passed": false
+}

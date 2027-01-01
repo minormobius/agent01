@@ -1,0 +1,1 @@
+{ "name": "lost-towns", "private": true, "type": "module", "scripts": { "test": "node lost-towns.selftest.mjs" } }
