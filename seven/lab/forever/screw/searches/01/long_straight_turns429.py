@@ -26,12 +26,12 @@ AXES = {
 }
 
 
-def windows(base, t, bits, exe):
+def windows(base, t, bits, exe, *, axes=AXES):
     q, h = base
-    i, j, c, a, k, b, l = AXES[t]
+    i, j, c, a, k, b, l = axes[t]
     es = tri.edges(h[:847])
     moving = {a, t, b or 558}
-    assert moving <= R and set(AXES[t])-{0} <= R
+    assert moving <= R and set(axes[t])-{0} <= R
     assert moving.isdisjoint({i, j, c, k, l})
     if not b:
         q = tri.reflected(q, 558, [183, 337, 559], es)
@@ -47,7 +47,7 @@ def windows(base, t, bits, exe):
               [r for r in contacts if a in r and b not in r]]
     if b:
         groups.append([r for r in contacts if b in r])
-    lines = [[bits, t, *AXES[t]]]+crossing.coordinates(q[:617], bits)
+    lines = [[bits, t, *axes[t]]]+crossing.coordinates(q[:617], bits)
     for group in groups:
         tri.tests(core, group)
         lines.extend([[len(group)], *group])
@@ -64,9 +64,9 @@ def windows(base, t, bits, exe):
     return [[*key, *pair] for key, ranges in sorted(out.items()) for pair in ranges]
 
 
-def control(q, t, found):
+def control(q, t, found, *, axes=AXES):
     """Invert the turn and signs at the unchanged reference positions."""
-    i, j, c, a, k, b, l = AXES[t]
+    i, j, c, a, k, b, l = axes[t]
     u, v, w = (sub(q[z], q[i]) for z in (j, c, t))
     cos = dot(v, w)-rat(1, 4)
     assert cos.lo > 0 or cos.hi < 0
