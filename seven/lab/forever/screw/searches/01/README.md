@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[139 of 147 single fans with all seven targets and all bridges](long_straight_ninetransfer.md)** · [Replay](long_straight_ninetransfer.py)
+
 **[All seven selected stars together with nine old changes and all 385 bridges](long_straight_nine.md)** · [Replay](long_straight_nine.py)
 
 **[291 and 345 force a change among 56 labels even with 311, 533 and 566 free](long_straight_cofit.md)** · [Replay](long_straight_cofit.py)
@@ -315,6 +317,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[139 of 147 single fans with all seven targets and all bridges](long_straight_ninetransfer.md)** · [Replay](long_straight_ninetransfer.py)
 
 **[All seven selected stars together with nine old changes and all 385 bridges](long_straight_nine.md)** · [Replay](long_straight_nine.py)
 
