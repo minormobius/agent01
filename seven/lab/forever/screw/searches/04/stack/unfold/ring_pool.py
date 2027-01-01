@@ -1,7 +1,8 @@
 """Four workers shut different corners of one sheet.   ring_pool.py START PLAN TAG ROOM SECONDS SEED    (k_ files as in close_corners.py)
 
 Shutting a corner moves only corners within a few steps of it, so a result that started from an older sheet is merged when the corners it moved are untouched since. Every new sheet must pass check_plain.py and true_order.py.
-After EVERY corners shut, or five failures, the whole sheet is opened wide again (openall.sh): the local moves slowly use up the gaps elsewhere."""
+After EVERY corners shut, or five failures, the whole sheet is opened wide again (openall.sh): the local moves slowly use up the gaps elsewhere.
+HOLD0 lists corners that never move, in a closing or an opening. With RATCHET=k every corner at least k steps from the rim joins them after each good opening."""
 import sys,os,subprocess,random,time,collections,shutil,json
 from disks import *
 ids=lambda n:{at[f] for f in json.load(open(f'k_{n}p.json'))['patch']}
@@ -30,14 +31,31 @@ def polish(P,X):
         if abs(g).max()<1e-15: break
         J=csr_matrix((np.c_[w,-w].ravel(),(np.repeat(np.arange(k),6),np.c_[3*E[:,[0]]+[0,1,2],3*E[:,[1]]+[0,1,2]].ravel())),shape=(k,3*len(us)));x=x+(J.T@splu((J@J.T+1e-13*identity(k)).tocsc()).solve(g)).reshape(-1,3)
     return {v:x[i] for v,i in m.items()}
+def deep(n,k):      # corners at least k steps from the rim
+    S=ids(n);ne=collections.defaultdict(set)
+    for i in S:
+        for a in tri[i]: ne[a]|=set(tri[i])
+    c=collections.Counter(v for i in S for v in tri[i]);d={v:0 for v in c if c[v]<7};q=list(d)
+    for v in q:
+        for w in ne[v]:
+            if w not in d: d[w]=d[v]+1;q.append(w)
+    return {v for v in d if d[v]>=k}
+HELD={int(z) for z in os.environ.get('HOLD0','0').split(',')};P00=None
+def ratchet(n,more=True):      # freeze for good everything that is now deep; check that what was frozen has not moved
+    global HELD,P00
+    P,_,_=rd(n)
+    if P00: m=max(abs(P[v]-P00[v]).max() for v in P00);assert m==0,('a frozen corner moved',m)
+    if more and os.environ.get('RATCHET'): HELD|=deep(n,int(os.environ['RATCHET']))
+    P00={v:P[v] for v in HELD};os.environ['HOLD0']=','.join(map(str,sorted(HELD)));say('frozen for good:',len(HELD),'corners')
 say=lambda *a: print(f'{time.time()-t0:.0f}s',*a,flush=True)
+ratchet(tag)
 while time.time()-t0<float(secs):
     S=ids(tag);F,c=fin(S);C=[v for v in c if c[v]<7 and full[v]==7 and v in RING and v not in run]
     if not C and not run: say('ring shut');break
     drain=since>=int(os.environ.get('EVERY','4')) or nf>=5
     if drain and not run:
         o=subprocess.run(['bash','openall.sh',tag,f'{tag}_w',str(float(room)+.005)],capture_output=True,text=True).stdout.strip()
-        if os.path.exists(f'k_{tag}_w.json') and good(f'{tag}_w'): ver+=1;cp(f'{tag}_w',tag);cp(tag,f'{tag}_v{ver}');say('opened wide',o)
+        if os.path.exists(f'k_{tag}_w.json') and good(f'{tag}_w'): ver+=1;cp(f'{tag}_w',tag);cp(tag,f'{tag}_v{ver}');say('opened wide',o);ratchet(tag,float(o.split()[-1])>=5e-3)
         else: say('opening failed',o)
         since=nf=0;drain=False
     while len(run)<W and C and not drain:

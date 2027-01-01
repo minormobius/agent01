@@ -1,4 +1,10 @@
 #!/bin/bash
-# openall.sh IN OUT ROOM : open the whole sheet wide, two step sizes at once, first to finish wins
-rm -f k_$2.json; for d in .005 .01; do (STRICT=1 TRY=1 ITS=200 GOAL=1e-2 RH=$3 DL=$d WATCH=1 CAP=.5 PREV=k_$1.json ORDER=k_${1}o.json PATCH=@k_${1}p.json OMP_NUM_THREADS=1 EACH=${OPENSECS:-420} timeout 700 python3 gstep_ease.py base_6_1.json 1 7 600 k_${2}_$d.json 1 > op_${2}_$d.txt 2>&1) & done; wait -n; [ -f k_${2}_.005.json ] || [ -f k_${2}_.01.json ] || wait
-for d in .005 .01; do [ -f k_${2}_$d.json ] && mv k_${2}_$d.json k_$2.json && grep GROW op_${2}_$d.txt | sed -E 's/.*margin/margin/' | cut -c1-60; done; for p in $(pgrep -f "k_${2}_\.0"); do kill $p; done 2>/dev/null; rm -f k_${2}_.0*.json; for x in p o; do cp k_$1$x.json k_$2$x.json; done; true
+# openall.sh IN OUT ROOM : open everything but the corners in $HOLD0 (0: the centre only), which stay exactly where they are. Repeated on its own result: one run can get stuck with its old planes, a fresh start rebuilds them
+rm -f k_$2.json; R=$(python3 -c "
+from disks import *
+import collections,json
+c=collections.Counter(v for f in json.load(open('k_$1p.json'))['patch'] for v in tri[at[f]]);print(','.join(str(v) for v in c if c[v]<7))")
+in=k_$1.json; log=; for k in 1 2 3 4; do rm -f k_$2_$k.json
+g=$(STRICT=1 TRY=1 ITS=200 GOAL=1e-2 RH=$3 DL=.005 WATCH=1 CAP=.5 LOCAL=40 NEWT=$R HOLD=$HOLD0 PREV=$in ORDER=k_${1}o.json PATCH=@k_${1}p.json OMP_NUM_THREADS=1 EACH=420 timeout 600 python3 gstep_ease.py base_6_1.json 1 7 500 k_$2_$k.json 1 2>&1 | grep GROW | sed -E 's/.*margin ([^ ]*) .*moved ([^ ]*) .*/\1/')
+[ -f k_$2_$k.json ] || break; cp k_$2_$k.json k_$2.json; in=k_$2.json; log="$log $g"; python3 -c "import sys;sys.exit(0 if float('$g')>=9.9e-3 else 1)" && break; done
+rm -f k_$2_[1-4].json; echo "gaps:$log"; for x in p o; do cp k_$1$x.json k_$2$x.json; done; true
