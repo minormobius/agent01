@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Three old changes are necessary and sufficient for 233 alone](long_straight_threechanges.md)** · [Replay](long_straight_threechanges.py) · [Native checker](long_straight_threechanges.cpp)
+
 **[Four fans excluded on 47 old sites, including the disconnected branch](long_straight_crossing.md)** · [Replay](long_straight_crossing.py) · [Native checker](long_straight_crossing.cpp)
 
 **[Four fans exclude the entire reference branch at 427](long_straight_fourfans.md)** · [Replay](long_straight_fourfans.py) · [Native checker](long_straight_fourfans.cpp)
