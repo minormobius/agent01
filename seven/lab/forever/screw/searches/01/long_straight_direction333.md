@@ -11,7 +11,7 @@ Consider the triple **333, 429, 523** under the hypotheses of the five-triple re
 * Place 523 on the **negative** sphere branch at 188, 333 and 522, in that order.
 * The two old turns satisfy the quadratic below. They cannot be chosen independently.
 
-The unchanged reference pair passes these restrictions. A further test of the new fan is needed to decide the triple.
+The unchanged reference pair passes these restrictions. The [subsequent five-turn cover](long_straight_five333.md) excludes the new fan over the remaining range.
 
 ## Old coordinates
 

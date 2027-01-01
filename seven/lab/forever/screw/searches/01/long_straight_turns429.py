@@ -26,7 +26,7 @@ AXES = {
 }
 
 
-def windows(base, t, bits, exe, *, axes=AXES):
+def windows(base, t, bits, exe, *, axes=AXES, region=R, bridges=()):
     q, h = base
     i, j, c, a, k, b, l = axes[t]
     es = tri.edges(h[:847])
@@ -36,7 +36,7 @@ def windows(base, t, bits, exe, *, axes=AXES):
     if not b:
         q = tri.reflected(q, 558, [183, 337, 559], es)
         assert moving.isdisjoint({183, 337, 559})
-    core = [f for f in h[:847] if set(f) <= R]
+    core = [f for f in h[:847] if set(f) <= region]
     assert tuple(sorted((i, j, c))) in core and tuple(sorted((i, j, t))) in core
     for site, centers in [(a, (i, t, k)), (b, (k, a, l) if t in {429, 522} else (j, t, l))]:
         if site:
@@ -51,6 +51,14 @@ def windows(base, t, bits, exe, *, axes=AXES):
     for group in groups:
         tri.tests(core, group)
         lines.extend([[len(group)], *group])
+    lines.append([len(bridges)])
+    for u, v, w in bridges:
+        assert tuple(sorted((u, v, w))) in core
+        assert {u, v} in [set(f[:2]) for f in h[847:1232]]
+        tip = [tuple(sorted((u, v, 617)))]
+        hits = crossing.between(tip, core)
+        tri.tests(core+tip, hits)
+        lines.extend([[u, v, w], [len(hits)], *hits])
     request = ''.join(' '.join(map(str, row))+'\n' for row in lines)
     result = subprocess.run([exe], input=request, text=True, check=True, stdout=subprocess.PIPE)
     out = defaultdict(list)

@@ -1,4 +1,4 @@
-# Five simultaneous turns through 333
+# Three changes at 429 force 558 to move
 
 1 January 2027 · Interval cover for independent audit
 
@@ -6,7 +6,18 @@
 
 ## Claim and scope
 
-Consider the candidate triple **333, 429, 523** in the five-triple reduction. The result applies to both families for every 0 < k ≤ 10⁻⁶. Use s as in the old direction proof. On **1600/2048 ≤ s ≤ 1964/2048**, even allowing both bridge tips and all other new vertices to move, there is no injective unit fan at 429. This is a partial cover. The smaller s range is under test.
+Consider the candidate triple **333, 429, 523** in the five-triple reduction. The result applies to both families for every 0 < k ≤ 10⁻⁶. Use s as in the old direction proof. Over the **entire necessary interval 1399/2048 ≤ s ≤ 1964/2048**, even allowing both bridge tips and all other new vertices to move, there is no injective unit fan at 429.
+
+Consequently on the [314 and 305 sheets](long_straight_refit314.md), adding 429 with 333, 334 and 337 still complete takes at least three changes among the 617 old labels. **Every three-change repair must move 558.** The only candidate sets left are
+
+* 337, 428, 558
+* 520, 521, 558
+* 522, 523, 558
+* 558, 560, 561
+
+If 558 stays fixed, at least four old changes are required. In the last three rows the three unchanged neighbors force the reflection of 558 through 183, 337, 559. Only the first row changes any of those anchors. No row is known to work. These claims count unequal labelled positions after any rigid alignment.
+
+Equivalently for the five-change combined problem on the earlier 311 and 302 inputs, 439 and one of 452 or 484 must move along with one of these four triples. This follows because all fixed old coordinates used here avoid the two other repair supports. The argument does not constrain arbitrary starting sheets or imply a new bound for a complete disk with more changes outside this region.
 
 ## How to combine the turns
 
@@ -29,8 +40,20 @@ The old equations couple s and w throughout. Splitting w before the new turns an
 
 Use Python with assertions enabled and a C++20 compiler. A job for index i covers the **closed** s interval [i,i+1]/2048. The command uses half-open bounds on indices and gives each process a fresh copy of the same proof input.
 
-    python3 -BSu long_straight_five333.py --lo 1600 --hi 1964 --workers 3
+    python3 -BSu long_straight_five333.py --workers 3
 
-The 40-bit cover used 13,456,150 product visits in 364 jobs. A fresh reconstruction of the two families reproduced the exact input bytes. As a higher-precision check, indices 1961 through 1963 passed with 30,328 visits at 44 bits using the extra flag `--fine`. Both precisions passed the complete old direction proof.
+A fresh reconstruction of both families reproduced the exact 40-bit input bytes. All 565 jobs closed. The [per-index counts](long_straight_five333.json) are regression checks. The verifier recomputes each cover. The count omits the preliminary tip screens and old boxes discarded before entering the five-turn recursion.
 
-Check for a running `proof333` or `long_straight_five333.py` process before continuing. The initial run is descending through all indices down to 1399. Its scratch log is `/tmp/codex-swift/turn-r66UOMXm/after311/longfan.log`.
+| First index | Past last | Jobs | Product visits |
+|---|---|---:|---:|
+| 1399 | 1410 | 11 | 4,619,880 |
+| 1410 | 1500 | 90 | 6,420,606 |
+| 1500 | 1600 | 100 | 8,853,054 |
+| 1600 | 1700 | 100 | 8,055,094 |
+| 1700 | 1800 | 100 | 3,573,942 |
+| 1800 | 1964 | 164 | 1,827,114 |
+| 1399 | 1964 | 565 | 33,349,690 |
+
+Both precisions passed the complete old direction proof. The full fan run used 40 fractional bits. Indices 1401, 1410, 1746, 1747 and 1961–1963 gave identical counts at 44 bits using `--fine --lo i --hi j` for the desired half-open range. Four 40-bit log entries interleaved during the parallel run. The counts for 1746, 1747, 1961 and 1962 come from clean individual reruns.
+
+See the [additional restrictions on 560 and 523](long_straight_extra560.md). For a construction, first test the 337 motion. It alone can move the center of the old three-star obstruction and change the axis of 558 simultaneously. For the other cases the reflected 558 reinstates the obstruction on unchanged geometry, so the remaining pair must affect a contact that matters.

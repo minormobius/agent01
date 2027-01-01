@@ -2,6 +2,8 @@
 
 1 January 2027 · Necessary conditions for audit
 
+**Update.** The [five-turn calculation](long_straight_five333.md) rules out 333, 429, 523. Every remaining triple contains 558. See also [tighter ranges for 560 and 523](long_straight_extra560.md).
+
 [Three-change lower bound](long_straight_three429.md) · [Classification](long_straight_choices429.py) · [Extra pins](long_straight_choices429.json) · [Old turns](long_straight_turns429.py) · [Ranges](long_straight_turns429.json) · [Two further exclusions](long_straight_cancel429.py)
 
 Take either of the [314 and 305 sheets](long_straight_refit314.md), at any 0 < k ≤ 10⁻⁶. Fix a rigid alignment. To add 429 while keeping 333, 334 and 337, allow all sixth-ring positions to be rebuilt. If just three of the old 617 labels change, their set must be one of the following five. Each has only **one continuous old parameter** left. None has yet been shown to work.

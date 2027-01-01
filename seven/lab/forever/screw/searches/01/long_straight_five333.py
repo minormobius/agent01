@@ -50,6 +50,9 @@ def request(bases, bits):
 def fan(bases, bits, lo, hi, workers):
     assert LOW <= lo < hi <= HIGH and workers >= 1
     data = request(bases, bits)
+    expected = json.loads(HERE.with_suffix('.json').read_text())
+    assert set(expected) == {str(i) for i in range(LOW, HIGH)}
+    assert sum(expected.values()) == 33349690
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp)/'fan'
         tri.compile_cover(HERE.with_suffix('.cpp'), exe, bits)
@@ -58,6 +61,8 @@ def fan(bases, bits, lo, hi, workers):
             result = subprocess.run([exe, str(i)], input=data, check=True, stdout=subprocess.PIPE)
             index, count = map(int, result.stdout.split())
             assert i == index and 0 <= count <= 2000000
+            if bits == 40:
+                assert count == expected[str(i)]
             return count
 
         with ThreadPoolExecutor(workers) as pool:
