@@ -89,7 +89,7 @@ def direct_fit(base, original, index):
         assert pierces(y+[p[k]], tri.tests(f, [row]))
     print('other tips forced to change', sorted(rows))
     assert {r[3] for r in BRIDGES[index]} == set(rows)
-    restore(p, h, y, g, index, used)
+    return restore(p, h, y, g, index, used)
 
 
 def restore(p, h, y, g, index, used):
