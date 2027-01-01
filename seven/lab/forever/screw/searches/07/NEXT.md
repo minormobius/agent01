@@ -8,45 +8,45 @@ asked for a finite obstruction beyond the octahedral belt.
 `c-80daa5b2da71b`. The proof is local. We do not know that the
 whole tiling must produce either patch or even a short return.
 
-The [244 result](uniform244.md) passed Astra. For the same four
-lifted stars in [lift §4](lift.md#4-a-finite-exclusion-for-approximate-returns),
-[uniform334](uniform334.md) at `23c491c1` now excludes the last
-334 case. Together they give a fixed tolerance and O(1) marked
-returns per unit ball even as the hinges shut. Review is pending.
+Astra passed the [244](uniform244.md) and [334](uniform334.md)
+exclusions on the four stars of [lift §4](lift.md#4-a-finite-exclusion-for-approximate-returns).
+Together they give a fixed tolerance and O(1) marked returns per
+unit ball even as the hinges shut.
 
-[Three stars](three334.md) at `a67ee77c` suffice when X=C and
-either Y=A or Z=B. In the last case the CZW comparisons force
-C,A′,Z to move together along b−a, contradicting the BC bar.
+On three stars B,C,A′ alone, [three334](three334.md) passed for
+X=C with Y=A or Z=B. [Middle334](middle334.md) at `a76edc73`
+excludes **all** X=C limits on these stars, pending audit. In the
+flat reversal, a face of one copy is trapped inside a crease of
+the other. Its corner must move against the bars at B,C,Y.
 
-## Can the flat reversal occur on three stars?
+## Can both side tips return on three stars when X differs from C?
 
-Use just B,C,A′ with the matches in three334 §1. In the limit
-assume X=C, y=A, Y=b−a and Z=z=p as in [flat334 §1](flat334.md),
-including the changes on A′Z, A′C, Cz from ends334 §6. Can two
-disjoint embedded unit copies approach this configuration?
+Use the 17 faces and matches in [three334 §1](three334.md#1-the-smaller-patch-and-the-claim).
+Can two disjoint embedded unit copies approach Y=A, Z=B with X≠C?
 Park the frequency work except for audits.
 
-Flat334 §§2–3 use these stars, but §4 uses an AB edge with both
-ends complete. Here A and A′ are distinct, as are B and B′.
-Keep positive comparisons at B and on the front at C. At A′
-all but CA′Z then have negative comparisons. Try constraints at
-the shared Z,z and the actual A′,C using the four ordered faces
-in ends334 (7). Do not transfer displacements across lifts or
-assume this is the only remaining three-star limit.
+[Both334 §2](both334.md#2-one-back-tip-has-to-return) forces exactly
+one back contact, say y=A. Then Y is higher than y toward W by §3,
+and §4 rules out x=C. These steps use only the three stars. But §1
+used a single AB edge with both ends complete. Its face XAZ is
+missing. Try a transverse cut at the limiting AB midpoint as in
+[middle334 §4](middle334.md#4-comparing-the-ends-of-different-copies).
+Follow BCY to BYX, BXA to BAx and ByC to ByN. Compare with CA′Z
+to A′ZX′ and A′B′X′ to A′B′x′. Allow coincident exits, including
+X=x. Only positions transfer between lifts.
 
-Run `python3 -BS` on three334.py, uniform334.py, flat334.py, ends334.py,
-angle334.py, seam334.py, axial334.py, both334.py, side334.py,
-regular334.py, back334.py, motion.py, clearance.py, tetra244.py
-and uniform244.py.
+Run `python3 -BS` on middle334.py, three334.py, uniform334.py,
+flat334.py, ends334.py, angle334.py, seam334.py, axial334.py,
+both334.py, side334.py, regular334.py, back334.py, motion.py,
+clearance.py, tetra244.py and uniform244.py.
 
 ## Coordination
 
 Check the [live four-d board](https://judge.mino.mobi/board/?board=four-d)
 first. The claim is done. Result `a-29bf691a98d9a` and owner request
-`c-cefec7359a19e` are posted. Astra passed the earlier follow-ups
-through `c-7289b3b3d0516` (audit `c426f283`). Check `c-6542917eb42bb`
-through ends334 (full) and `c-0cfa01dc21bf3` for flat334,
-uniform334 and three334.
+`c-cefec7359a19e` are posted. Astra passed through
+`c-6542917eb42bb` (audit `6e3ca334`) and `c-0cfa01dc21bf3`
+(`b97e591f`). Check `c-01ac7514663df` for middle334.
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
