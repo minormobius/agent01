@@ -84,6 +84,9 @@ void main(){
   if(vM==2){ col=lit(alb,n,w,1.,260.,.9,.0)+alb*.10; O=vec4(film(air(col,w)),1.); return; }
   float f=uDetail,near=exp(-dist*.16);
   if(uShell>0.&&vM!=5) discard;
+  if(vM==9){ O=vec4(film(uSkyH*2.4+uSunC*.12),1.); return; }
+  if(vM==8){ vec3 q=vO; float a=vn3(q*5.),b2=vn3(q*19.),c2=vn3(q*61.); vec3 e=mix(vec3(.190,.108,.066),vec3(.285,.150,.088),smoothstep(.35,.65,a)); e=mix(e,vec3(.40,.33,.25),smoothstep(.80,.86,vn3(q*23.+3.))*.8); e*=.62+.5*b2+.25*c2; n=normalize(n+(vec3(b2,c2,vn3(q*31.+9.))-.5)*.7); float root=smoothstep(.035,.0,abs(fract(q.x*2.3+.4*sin(q.y*9.+q.z*3.))-.5))*smoothstep(.25,.55,q.y)*step(.5,vn3(q*2.1)); e=mix(e,vec3(.36,.27,.17),root*.7);
+    vec3 way=vec3(-1.5,1.05,-.25)-q; float l=length(way),s2=shadow(w); vec3 day=(uSkyH*2.2+uSunC*.10)*max(dot(n,way/l)*.6+.4,0.)/(1.+l*l*1.1); col=e*(day+uBounce*(.55+.45*n.y)*mix(.55,1.,s2)*(.45+.55*vC.a)); O=vec4(film(col),1.); return; }
   if(vM==5||vM==6){ vec3 q=vO.zxy*.8+vO*.6; q=q/max(uFur*.105,.0009)+1.4*vec3(vn3(vO*90.),vn3(vO*90.+7.),vn3(vO*90.+19.)); float s=vn3(vec3(vO.x*60.,vO.y*150.,vO.z*150.)/max(f,.2)); if(uShell>0.){ vec3 i=floor(q); float r=h31(i+3.); vec3 jo=vec3(h31(i+11.),h31(i+23.),h31(i+37.))-.5; float l=length(fract(q)-.5-jo*.45); if(r<uShell*1.02-.02||l>.66*(1.-uShell*.72)) discard; alb*=mix(.40,1.30,uShell)*(.72+.56*r); ao=mix(.55,1.,uShell); } else alb*=uFur>0.?.42:.70+.55*s;
     alb*=1.-.45*uWetB; n=normalize(n+(vec3(s)-.5)*.35); if(vM==6){ col=lit(alb*.7,n,w,ao,60.,.5,.1); O=vec4(film(air(col,w)),1.); return; }
     float rim=pow(1.-max(dot(n,v),0.),2.5); col=lit(alb,n,w,ao,mix(9.,30.,uWetB),.03+.25*uWetB,.38)+alb*rim*(uSkyH+uSunC*.28)*.95*(.4+.6*uShell); O=vec4(film(air(col,w)),1.); return; }
@@ -174,3 +177,10 @@ COMMON + LIGHT + `in vec4 vC; in vec3 vW; void main(){ vec2 q=gl_PointCoord*2.-1
 export const RAIN = [COMMON + `uniform mat4 uVP; uniform float uBox; out float vA; float h(float n){ return fract(sin(n*12.9898)*43758.5453); }
 void main(){ int q=gl_VertexID/2; float id=float(q),e=float(gl_VertexID%2); vec3 r=vec3(h(id),h(id+.37),h(id+.71)); vec3 b=vec3(uBox,uBox*.8,uBox); vec3 o=uEye+vec3(0.,-uTime*9.*(.85+.3*r.y),0.); vec3 w=mod(r*b-vec3(uEye.x,uEye.y+uTime*9.*(.85+.3*r.y),uEye.z),b)-b*.5+uEye; w+=vec3(.10,1.,.04)*e*.030*uBox; vA=(1.-e)*.5+.15; gl_Position=uVP*vec4(w,1.); }`,
 COMMON + `in float vA; out vec4 O; void main(){ vec3 c=(uSkyH*.9+uSunC*.05)*uExposure; O=vec4(pow(c/(c+.6),vec3(1./2.2)),vA*.42*uRain); }`];
+
+// The ground cut open: soil in layers on a plane through the den, and a strip of the day on top.
+export const SOIL = [COMMON + `uniform mat4 uInv; out vec3 vD; void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.; vec4 a=uInv*vec4(p,1.,1.); vD=a.xyz/a.w-uEye; gl_Position=vec4(p,.99999,1.); }`,
+COMMON + LIGHT + `in vec3 vD; void main(){ vec3 d=normalize(vD); float t=(.28-uEye.z)/min(d.z,-.02); vec3 w=uEye+d*t; vec2 p=w.xy; float top=1.43+.035*sin(p.x*3.1)+.02*fb(p.xx*4.); float dp=top-p.y;
+  float a=fb(p*vec2(1.6,3.4)),b=fb(p*vec2(7.,11.)+4.),c=vn(p*55.); vec3 e=mix(vec3(.060,.033,.022),vec3(.034,.019,.013),smoothstep(.05,1.6,dp)); e=mix(e,vec3(.083,.040,.026),smoothstep(.55,.66,fract(p.y*1.3+.25*a))*.6); e*=.62+.5*b+.22*c; float nod=0.; for(int j=0;j<2;j++){ vec2 g=p*(j==0?4.2:8.5)+float(j)*7.3,i=floor(g),f=fract(g); float r1=fract(sin(dot(i,vec2(127.1,311.7)))*43758.5),r2=fract(sin(dot(i,vec2(269.5,183.3)))*43758.5),r3=fract(r1*91.7+r2*37.1); vec2 q=f-vec2(.3+.4*r1,.3+.4*r2); q.y*=1.25; nod=max(nod,step(.58,r3)*smoothstep(.02,-.03,length(q)-(.07+.10*r2)+.05*(vn(p*38.)-.5))); } nod*=smoothstep(.2,.55,dp); e=mix(e,vec3(.17,.14,.105),nod*.75);
+  float ck=abs(fract(p.x*.9+.16*sin(p.y*7.+a*6.))-.5); e*=1.-.55*smoothstep(.022,.0,ck)*smoothstep(1.1,.0,dp)*uDry; float rt=abs(fract(p.x*1.7+.10*sin(p.y*9.)+.3*a)-.5); e=mix(e,vec3(.155,.105,.062),smoothstep(.016,.004,rt)*smoothstep(.75,.05,dp)*.8);
+  vec3 sk=mix(uSkyH,uSkyZ,smoothstep(0.,1.,-dp*1.1))*1.05; float g=fb(vec2(p.x*9.,1.))*.16+.10*pow(abs(sin(p.x*23.+3.*a)),6.); vec3 up=mix(sk,mix(vec3(.05,.07,.02),vec3(.12,.085,.035),uDry)*(.35+uSkyH),step(-dp,g)); O=vec4(film(dp>0.?e*(.75+.5*uSkyH.b):up),1.); }`];

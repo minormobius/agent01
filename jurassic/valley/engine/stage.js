@@ -1,0 +1,76 @@
+// Puts a Sim on a canvas: a rig for every animal near enough to see, the follow
+// camera, tracks, dust, splashes and weather, and the den when you are underground.
+// The game and the page both use it.
+import { Renderer, light, solid } from './render.js';
+import { Rig } from './rig.js';
+import { ANIMALS } from './anatomy.js';
+import { ground } from './land.js';
+import { TAU, clamp, lerp, smooth, damp, wrapPi, hash2 } from './maths.js';
+import { KINDS } from './world.js';
+
+const DETAIL = { chiniquodon: .35, eoraptor: .35, trialestes: .45, saurosuchus: 1.7, ischigualastia: 1.6, hyperodapedon: .7, exaeretodon: .9, aetosauroides: .8, proterochampsa: .7, herrerasaurus: 1 };
+const SEE = { chiniquodon: 90, eoraptor: 110, trialestes: 140, proterochampsa: 110, hyperodapedon: 190, aetosauroides: 190, exaeretodon: 200, herrerasaurus: 230, saurosuchus: 260, ischigualastia: 260 };
+const PRINT = { herrerasaurus: 0, eoraptor: 0, chiniquodon: 2 };
+/** Everybody's own shade. */
+const tint = (b) => { const h = b.hue ?? .5, k = .86 + .28 * h, w = (b.seed ?? .5) - .5; return [k * (1 + .07 * w), k, k * (1 - .09 * w), 0]; };
+
+export class Stage {
+  static async open(canvas, { url, small = false, keep = false, maxDpr, progress } = {}) {
+    const S = new Stage(); S.canvas = canvas; S.small = small; S.R = new Renderer(canvas, { keep, maxDpr: maxDpr ?? (small ? 1.5 : 1.75), density: small ? .72 : 1, shadow: small ? 1024 : 2048, split: small ? .85 : 1.0, shells: small ? 8 : 11 }); S.R.addAnimals(await Renderer.animals(url)); S.progress = progress;
+    S.rigs = new Map(); S.time = 0; S.env = {}; S.lag = 0; S.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; S.cam = { yaw: 0, pitch: .2, zoom: 1, at: null, eye: [0, 5, 0], shake: 0, idle: 9, fov: .86 }; S.ease = { rain: 0, ash: 0, flow: .5, dry: 0 }; S.solids = new Map(); return S;
+  }
+  attach(sim, settle = true) { this.rigs.clear(); this.sim = sim; sim.flora = this.R.F; this.R.prN = this.R.prHead = 0; this.R.puffs = []; this.den = null; const C = this.cam, w = sim.w; C.yaw = sim.p.yaw + .5; C.at = null; C.pitch = .2; this.ease = { rain: w.rain, ash: w.ash, flow: w.flow, dry: w.dry }; this.R.last.x = 1e9; return settle ? this.R.settle([sim.p.x, ground(sim.p.x, sim.p.z) + 3, sim.p.z], this.progress) : null; }
+  look(dx, dy) { const c = this.cam; c.yaw = wrapPi(c.yaw - dx); c.pitch = clamp(c.pitch + dy, -.10, 1.25); c.idle = 0; }
+  kick(a) { if (!this.calm) this.cam.shake = Math.max(this.cam.shake, a); }
+  _rig(b) { let r = this.rigs.get(b.id); if (!r) { r = new Rig(b.kind, b.s); this.rigs.set(b.id, r); r.gait.onPlant = (f, v) => this._step(b, f, v); } return r; }
+  _step(b, f, v) {
+    const S = this.sim, p = S.p, x = f.p[0], z = f.p[2], h = ground(x, z), up = h - S.w.water, you = b === p, d = you ? 0 : Math.hypot(b.x - p.x, b.z - p.z); if (d > 40) return; const A = ANIMALS[b.kind], sz = A.hip * b.s * (A.rig === 'biped' ? .26 : .20), c = Math.cos(f.yaw), s = -Math.sin(f.yaw); if (up < -.02) { if (sz > .04) this.R.ripple(x, z, clamp(sz * 4, .2, 1)); if (v > 3 * Math.sqrt(b.s)) this.drops(x, z, 4, sz * 2.5); this.on?.step?.(b, 'water', v, d); return; }
+    const soft = smooth(1.0, .2, up) * .8 + .22 * S.w.dry + .3 * this.ease.rain; if (soft > .12) this.R.print(x + c * sz * .5, z + s * sz * .5, f.yaw, sz * 1.25, clamp(soft), PRINT[b.kind] ?? (A.hip < .4 ? 2 : 1)); if (v > 2.6 * Math.sqrt(b.s) && this.ease.dry > .3 && !this.calm) this.dust(x, h, z, 2, sz * 2.4, .16 * this.ease.dry); this.on?.step?.(b, up < .5 ? 'mud' : 'earth', v, d);
+  }
+  // ---- small things in the air
+  dust(x, y, z, n, s, a = .25, c = [.44, .32, .23]) { for (let i = 0; i < n; i++) { const t = Math.random() * TAU, q = Math.random() * s * 1.4; this.R.puff([x + Math.cos(t) * q * .3, y + .04 * s, z + Math.sin(t) * q * .3], [Math.cos(t) * q, .25 * s + Math.random() * .4 * s, Math.sin(t) * q], s * (.5 + Math.random() * .6), c, .8 + Math.random() * .9, a, 1.9); } }
+  clods(x, y, z, n, s, c = [.24, .15, .10]) { for (let i = 0; i < n; i++) { const t = Math.random() * TAU, q = (.4 + Math.random()) * s * 2.2; this.R.puff([x, y + .05, z], [Math.cos(t) * q, (1.2 + Math.random() * 2) * Math.sqrt(s), Math.sin(t) * q], s * (.10 + .12 * Math.random()), c, .6 + Math.random() * .3, .95, .1, 9); } }
+  drops(x, z, n, s) { const y = this.sim.w.water; for (let i = 0; i < n; i++) { const t = Math.random() * TAU, q = (.3 + Math.random()) * s * 2; this.R.puff([x, y, z], [Math.cos(t) * q, (1 + Math.random() * 2) * Math.sqrt(s), Math.sin(t) * q], .05 + .05 * s, [.80, .82, .78], .6, .7, .3, 9); } this.R.ripple(x, z, clamp(.4 + s)); }
+  see(e) {
+    const p = this.sim.p, y = (x, z) => ground(x, z), M = this.sim.mouth, s = p.s * (this.sim.life === 'chiniquodon' ? .3 : 1); if (e.type === 'bite') { const h = y(e.x, e.z) + .5 * s; this.dust(e.x, h, e.z, 5, .5 * s, .4, [.42, .10, .07]); this.clods(e.x, h, e.z, 6, .5 * s, [.35, .07, .05]); this.kick(.12); } else if (e.type === 'clash') { this.dust(e.x, y(e.x, e.z) + .4, e.z, 4, .9, .35); this.clods(e.x, y(e.x, e.z) + .5, e.z, 5, .6, [.35, .08, .05]); }
+    else if (e.type === 'dies') this.dust(e.x, y(e.x, e.z), e.z, 12, clamp(Math.cbrt(e.kg) * .22, .15, 2), .4); else if (e.type === 'eat') this.clods(e.x, y(e.x, e.z) + .1 * s, e.z, 3, .35 * s, e.meat ? [.38, .08, .06] : [.3, .2, .1]); else if (e.type === 'sip') this.drops(e.x, e.z, 3, .25 * s); else if (e.type === 'dirt') { this.clods(e.x, y(e.x, e.z), e.z, 5, .35); this.dust(e.x, y(e.x, e.z), e.z, 1, .3, .3); }
+    else if (e.type === 'bitten') { this.kick(.55); this.clods(p.x, y(p.x, p.z) + .5 * s, p.z, 8, .5 * s, [.38, .07, .05]); } else if (e.type === 'dug' || e.type === 'laid') this.dust(p.x, y(p.x, p.z), p.z, 9, .6 * Math.max(s, .5), .4); else if (e.type === 'snap') void M;
+  }
+
+  frame(dt, { mode = 'follow', aside = [0, 0], day = null, dry = null, swing = .05, zoom = 1, pitch: tip = null, ms } = {}) {
+    const S = this.sim, R = this.R, p = S.p, C = this.cam, w = S.w, cyn = S.life === 'chiniquodon', W = this.canvas.clientWidth || 1, H = this.canvas.clientHeight || 1, tall = clamp(H / W - .7, 0, 1.5), E = this.ease; this.time += dt; C.idle += dt; C.shake = Math.max(0, C.shake - dt * 1.5); E.rain = damp(E.rain, w.rain, .25, dt); E.ash = damp(E.ash, w.ash, .5, dt); E.flow = damp(E.flow, w.flow, .5, dt); E.dry = dry ?? w.dry;
+    const env = light(day ?? w.day, E.dry, E.rain, E.ash, this.env); env.time = this.time; env.water = w.water; env.flow = E.flow; if (cyn && env.night) env.exposure *= 1 + .45 * env.night;
+    if (p.in && mode === 'follow') return this._den(dt, env, tall); this.den = null;
+    // ---- who is where
+    const beasts = [], L = ANIMALS[p.kind].L * p.s, hip = ANIMALS[p.kind].hip * p.s, eye0 = C.eye; for (const b of [p, ...S.beasts]) {
+      if (b.gone || b.in) { this.rigs.delete(b.id); continue; } const d = Math.hypot(b.x - eye0[0], b.z - eye0[2]); if (b !== p && d > SEE[b.kind] * (this.small ? .8 : 1)) { this.rigs.delete(b.id); continue; }
+      const r = this._rig(b); r.setScale(b.s, b.young); if (b === p && S.phase === 'over') b.neck = damp(b.neck, 0, 3, dt); r.pose(b, dt, ground); if (b === p) this.rig = r; const A = ANIMALS[b.kind], near = d < 14, k = b.kind; beasts.push({ mesh: (k === 'chiniquodon' && d > 9 || k === 'herrerasaurus' && d > 26) ? k + 'Lo' : k, skin: r.skin, pos: [b.x, ground(b.x, b.z) + A.hip * b.s * .7, b.z], radius: A.L * b.s * .75, detail: DETAIL[k], tint: b.you ? [1, 1, 1, 0] : tint(b), fur: k === 'chiniquodon' ? .011 * b.s * lerp(1, 1.5, b.young) : 0, coat: this.small || b !== p ? 'chiniquodonLo' : 'chiniquodon', shells: k === 'chiniquodon' ? (near ? smooth(14, 4, d) * .7 + .3 : 0) : 0, flush: clamp((b.sore || 0) * .25 + (b.display || 0) * .8), mud: .3, wet: b.wet });
+    } if (this.rigs.size > S.beasts.length + 8) { const live = new Set([p.id, ...S.beasts.map((b) => b.id)]); for (const k of this.rigs.keys()) if (!live.has(k)) this.rigs.delete(k); }
+    this._things(beasts, eye0);
+    // ---- camera
+    const dead = S.phase === 'over', f = [Math.cos(p.yaw), -Math.sin(p.yaw)], gy = Math.max(ground(p.x, p.z), w.water - hip * .9), want = [p.x + f[0] * L * .14, gy + (dead ? .5 : cyn ? 1.35 : 1.25) * hip, p.z + f[1] * L * .14]; if (!C.at) C.at = want.slice(); C.at = C.at.map((q, i) => damp(q, want[i], i === 1 ? 7 : 14, dt));
+    let D = ((cyn ? 1.75 : 1.28) * L + (cyn ? .55 : 1.5) + p.v * (cyn ? .05 : .11)) * (1 + .34 * tall) * zoom; if (mode === 'orbit') { C.yaw = wrapPi(C.yaw + dt * swing); if (tip != null) C.pitch = damp(C.pitch, tip, 2, dt); } else if (dead) { C.yaw = wrapPi(C.yaw + dt * .09); C.zoom = damp(C.zoom, 1.45, .5, dt); C.pitch = damp(C.pitch, .5, .6, dt); } else { C.zoom = damp(C.zoom, 1, 2, dt); if (C.idle > 1.1 && p.v > .25) { const e = wrapPi(p.yaw - C.yaw); if (Math.abs(e) < 2.5) C.yaw = wrapPi(C.yaw + e * (1 - Math.exp(-dt * clamp(p.v * (cyn ? .55 : .24), .25, 1.6)))); C.pitch = damp(C.pitch, cyn ? .17 : .20, .7, dt); } } D *= C.zoom;
+    const cp = Math.cos(C.pitch), eye = [C.at[0] - Math.cos(C.yaw) * cp * D, C.at[1] + Math.sin(C.pitch) * D, C.at[2] + Math.sin(C.yaw) * cp * D], floor = Math.max(ground(eye[0], eye[2]), w.water) + (cyn ? .16 : .45), at = C.at.slice(); if (eye[1] < floor) eye[1] = floor; C.eye = eye; C.fov = damp(C.fov, (.86 + .16 * tall) * (p.running ? 1.10 : 1), 3, dt);
+    const q = Math.tan(C.fov / 2) * D, rt = [Math.sin(C.yaw), Math.cos(C.yaw)], mx = -aside[0] * q * W / H, my = -aside[1] * q, e2 = [eye[0] + rt[0] * mx, eye[1] + my, eye[2] + rt[1] * mx]; at[0] += rt[0] * mx; at[2] += rt[1] * mx; at[1] += my; if (e2[1] < floor) { at[1] += floor - e2[1]; e2[1] = floor; } if (C.shake > 0) for (let i = 0; i < 3; i++) at[i] += Math.sin(this.time * (37 + i * 11)) * C.shake * C.shake * L * .06;
+    // ---- weather
+    if (E.ash > .05 && w.ashing && !this.calm) for (let i = 0; i < 3; i++) if (Math.random() < dt * 40) { const a = Math.random() * TAU, r = (cyn ? 5 : 11) * Math.sqrt(Math.random()); R.puff([e2[0] + Math.cos(a) * r, e2[1] + (cyn ? 1.5 : 4), e2[2] + Math.sin(a) * r], [.3, -1.1, .2], cyn ? .022 : .05, [.55, .54, .53], 3.2, .9, 0); }
+    if (E.rain > .3 && w.water > ground(p.x + 3, p.z)) { if (Math.random() < dt * 12) { const a = Math.random() * TAU, r = Math.random() * D * 2; R.ripple(p.x + Math.cos(a) * r, p.z + Math.sin(a) * r, .25); } }
+    if (p.swim && p.v > .3 && Math.random() < dt * 5) R.ripple(p.x, p.z, .6);
+    R.draw({ eye: e2, at, fov: C.fov, near: cyn ? .05 : .16, shadowR: cyn ? 15 : 46, focus: [p.x, gy, p.z], small: cyn ? .62 : 1 }, env, beasts, dt, { ms: ms ?? (this.small ? 2.6 : 3.5) });
+  }
+  /** Bones, burrows, nests, eggs and small food. */
+  _things(out, eye) {
+    const S = this.sim, w = S.w, put = (key, mesh, x, z, yaw, s, far, dy = 0, o) => { const d = Math.hypot(x - eye[0], z - eye[2]); if (d > far) return; let q = this.solids.get(key); if (!q || q.s !== s || q.x !== x || q.dy !== dy) { q = { s, x, dy, y: ground(x, z) + dy }; q.skin = solid(x, q.y, z, yaw, s, undefined, Math.atan((ground(x + .3 * Math.cos(yaw), z - .3 * Math.sin(yaw)) - ground(x - .3 * Math.cos(yaw), z + .3 * Math.sin(yaw))) / .6)); this.solids.set(key, q); } out.push({ mesh, skin: q.skin, pos: [x, q.y, z], radius: s, detail: .4, mud: 0, ...o }); }; if (this.solids.size > 500) this.solids.clear();
+    w.bones.forEach((b, i) => { const L = ANIMALS[b.k]?.L || 1, age = w.year - b.yr; put('b' + i + b.yr + b.x, 'bones', b.x, b.z, b.yaw || 0, clamp(L * b.s * .62, .25, 3.6), 70, -.012 * Math.min(age, 8) * L * b.s, { tint: b.who ? [1.1, 1.08, 1.02, 0] : [.9, .88, .84, 0] }); }); w.holes.forEach((h) => put('h' + h.x + h.z, 'burrow', h.x, h.z, h.x * 7, .62, 60, -.01, { tint: [.9, .78, .7, 0] })); w.nests.forEach((n) => put('n' + n.x, 'nest', n.x, n.z, 0, 1, 70)); const N = S.nest; if (N && N.t > 0) for (let i = 0; i < N.n; i++) put('e' + N.x + i, 'egg', N.x + Math.cos(i * 2.4) * .2 * Math.sqrt(i), N.z + Math.sin(i * 2.4) * .2 * Math.sqrt(i), i * 1.7, .17, 40, .02);
+    for (const b of S.bits) { if (b.k === 'grub' && !b.smelt) { const d = Math.hypot(b.x - S.p.x, b.z - S.p.z); if (d > 1.8) continue; } const live = b.k === 'beetle', t = this.time, a = live ? b.yaw + .5 * Math.sin(t * .7 + b.yaw) : b.yaw; put('k' + b.id, b.k, b.x + (live ? .0 : 0), b.z, a, (b.k === 'beetle' ? .050 : b.k === 'grub' ? .085 : .52) * b.s, b.k === 'lungfish' ? 26 : 13, b.k === 'grub' ? -.004 : 0); }
+  }
+  _den(dt, env, tall) {
+    const S = this.sim, p = S.p; if (!this.den) { this.den = new Map(); this.denT = 0; } this.denT += dt; const fam = [p, ...S.kin.filter((k) => k.in === p.in), ...(S.mate?.in === p.in ? [S.mate] : [])], beasts = [], flat = () => .015; fam.forEach((b, i) => { let r = this.den.get(b.id); const a = i * 2.1 + .5, R = i ? .30 + .05 * (i % 2) : 0, x = (b === p ? .10 : .10 + Math.cos(a) * R * 1.3), z = (b === p ? -.05 : -.02 + Math.sin(a) * R * .8), yaw = b === p ? 2.6 : a + 1.9 + b.seed; if (!r) { r = { rig: new Rig(b.kind, b.s), st: { x: x - Math.cos(yaw) * .30 * b.s, z: z + Math.sin(yaw) * .30 * b.s, yaw, v: 0, yawRate: 0, neck: -.3, look: 0, jaw: 0, rest: 0, curl: 0 } }; this.den.set(b.id, r); } const st = r.st; r.rig.setScale(b.s, b.young); const up = b === p ? 0 : Math.max(0, Math.sin(this.time * .35 + b.seed * 20) - .8) * 4; st.rest = damp(st.rest, 1, 3, dt); st.curl = damp(st.curl, 1 - .4 * up, 2.4, dt); st.neck = damp(st.neck, -.35 + up, 2, dt); st.look = .5 * up * Math.sin(this.time * 1.3); r.rig.pose(st, dt, flat); beasts.push({ mesh: b.s > .6 && !this.small ? 'chiniquodon' : 'chiniquodonLo', coat: 'chiniquodonLo', skin: r.rig.skin, pos: [x, .1, z], radius: .6, detail: .35, tint: b === p ? [1, 1, 1, 0] : tint(b), fur: .011 * b.s * lerp(1, 1.5, b.young), shells: 1, wet: b.wet || 0 }); });
+    const t = this.time * .12, ar = (this.canvas.clientWidth || 1) / (this.canvas.clientHeight || 1), D = Math.max(2.75, 1.10 / (.32 * ar)), z = smooth(.4, 4.5, this.denT), low = smooth(3, 6, D), eye = [lerp(-.5, -.16, z) + .2 * Math.sin(t), lerp(.98, .72, z) + .12 * D * low, lerp(D * 1.3, D, z)], at = [lerp(-.6, -.22, z), lerp(.66, .38, z) + .10 * low, -.1]; env.outH = env.skyH; env.outZ = env.skyZ; env.sun = [-.35, .86, .38]; env.sunC = [.55, .40, .26]; env.bounce = [.62, .47, .35]; const Z = env.skyZ; env.skyZ = [.10, .07, .05]; env.fog = 0; env.exposure = .95; env.ash = env.rain = 0; void Z; this.R.den({ eye, at, fov: .62 }, env, beasts, dt); this.cam.at = null; this.cam.yaw = damp(this.cam.yaw, p.yaw, 1, dt);
+  }
+  /** Keep the picture moving: give up sharpness before smoothness. */
+  tune(ms) { this.lag = damp(this.lag || ms, ms, 1.2, .016); this.tick = (this.tick || 0) + 1; if (this.tick % 50) return; const R = this.R; if (this.lag > 25 && R.scale > .5) R.scale = Math.max(.5, R.scale * .86); else if (this.lag > 27 && R.dens > .5) { R.dens *= .9; R.last.x = 1e9; } else if (this.lag < 17.5 && R.scale < 1 && this.tick % 300 === 0) R.scale = Math.min(1, R.scale * 1.07); }
+  project(p) { const m = this.R.vp, x = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], y = m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return { x: (x / w * .5 + .5) * this.canvas.clientWidth, y: (.5 - y / w * .5) * this.canvas.clientHeight, front: w > 0, d: w }; }
+  dispose() { this.R.dispose(); }
+}
+export { KINDS, hash2 };

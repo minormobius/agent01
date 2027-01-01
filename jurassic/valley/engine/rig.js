@@ -190,7 +190,7 @@ export class Rig {
     for (let i = 0; i < nf; i++) {
       const f = g.feet[i], front = i > 1, sd = f.side > 0 ? 'R' : 'L', names = front ? ['arm', 'fore', 'hand', 'fing'] : ['thigh', 'shin', 'meta', 'toes'], C = front ? J.arm : J.leg;
       const l1 = (front ? this.L.ar : this.L.th) * S, l2 = (front ? this.L.fo : this.L.sh) * S, l3 = (front ? this.L.ha : this.L.mt) * S, back = front ? this.handBack : this.metaBack;
-      const h = this._child(names[0] + sd, I3), H = this.P[h], fy = f.yaw, fx = [Math.cos(fy), 0, -Math.sin(fy)];
+      const h = this._child(names[0] + sd, I3); let H = this.P[h]; const fy = f.yaw, fx = [Math.cos(fy), 0, -Math.sin(fy)];
       const ph1 = (g.phase + f.off) % 1, st1 = g.moving && f.planted ? ph1 / g.duty : 0.4;
       // toe-off: the metatarsus rolls up and forward over planted toes
       const roll1 = g.moving ? (f.planted ? lerp(0.16, -0.62, Math.pow(st1, 1.6)) * lerp(0.6, 1, run) : lerp(-0.62, 0.35, smooth(0, 0.6, f.u)) + 0.5 * Math.sin(Math.PI * f.u) * run) : (f.step > 0 ? 0.3 * Math.sin(Math.PI * f.u) : 0);
@@ -200,7 +200,8 @@ export class Rig {
       if (rest && !quad) { T[0] += fx[0] * rest * 0.20 * hipH; T[2] += fx[2] * rest * 0.20 * hipH; }
       const ank = (a) => add(T, add(mul(fx, -Math.sin(a) * l3), [0, Math.cos(a) * l3, 0]));
       let A = ank(th);
-      for (let n = 0; n < 6 && dist(H, A) > (l1 + l2) * 0.985; n++) { th -= 0.16; A = ank(th); }      // reach by standing up on the toes
+      for (let n = 0; n < 28 && dist(H, A) > (l1 + l2) * 0.985; n++) { th -= 0.035; A = ank(th); }      // reach by standing up on the toes
+      if (quad) { const q = dist(H, A) - (l1 + l2) * .985; if (q > 0) { const s2 = Math.min(q + .002, (l1 + l2) * .22), d = norm(sub(A, H)); this.P[h] = H = add(H, mul(d, s2)); } }   // the last of the reach comes from the shoulder blade sliding
       const rSide = rot(front ? chestR : pelvR, [0, 0, 1]);
       const fwd = rot(front ? chestR : pelvR, [1, 0, 0]), pole = front ? add(mul(fwd, -1), mul(rSide, f.side * (quad ? 0.9 : 0.2))) : add(fwd, mul(rSide, f.side * (quad ? 0.8 : 0.13)));
       const { K, A: A2 } = this._limb(H, A, l1, l2, pole), bs = [0, 0, 1];

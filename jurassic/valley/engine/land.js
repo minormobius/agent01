@@ -95,3 +95,5 @@ export function findPools() {
 }
 /** The height of the water table through a year, 0 = the first rain. It jumps when the rains come and drains for months. */
 export const table = (y) => { y -= Math.floor(y); return y < .06 ? lerp(LOW, HIGH - .25, smooth(0, .06, y)) : y < .30 ? lerp(HIGH - .25, HIGH, smooth(.06, .2, y)) : y < .97 ? lerp(HIGH, LOW, Math.pow((y - .30) / .67, .82)) : LOW; };
+/** Points along every channel, 50 m apart, with the height of the bed: where there is water when the table stands above it. */
+export function reaches() { const P = [], walk = (at, from, to) => { for (let s = from; s <= to; s += 50) { const [x, z] = at(s), c = channel(x, z, {}); if (Math.abs(x) < W2 && z > EDGE.north && z < EDGE.south) P.push({ x, z, bed: c.bed, w: c.w }); } }; walk((z) => [mainX(z), z], -5700, 4700); SIDE.forEach((c) => walk((z) => [mainX(z) + c.x(z), z], c.a + 60, c.b - 60)); return P; }
