@@ -52,7 +52,7 @@ def kernel(exe, mode, p, rows, early, jobs, fine):
     result = subprocess.run([exe], input=data, text=True, stdout=subprocess.PIPE, check=True)
     counts = tuple(map(int, result.stdout.split()))
     print("task", mode, "jobs, visits, empty, early, both", counts)
-    if mode == 3:
+    if mode in (3, 4):
         return counts
     expected = [(12, 184942, 95, 17634, 74748), (45, 236779, 24, 7632, 110756),
                 (2, 7532, 0, 3767, 0)]
