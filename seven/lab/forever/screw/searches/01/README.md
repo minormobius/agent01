@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A sixth disk requires at least eight old changes](long_straight_eight.md)** · [Replay](long_straight_eight.py) · [Contacts](long_straight_eight.json)
+
 **[Both large turns excluded · a seven-change sixth disk must move 567 by less than 0.205](long_straight_small567.md)** · [291](long_straight_far291.py) · [Full check](long_straight_far345.py)
 
 **[A seven-change sixth disk moves 567 by less than 0.279 or more than 0.984](long_straight_gap567.md)** · [Checker and four controls](long_straight_gap567.py)
@@ -293,6 +295,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[A sixth disk requires at least eight old changes](long_straight_eight.md)** · [Replay](long_straight_eight.py) · [Contacts](long_straight_eight.json)
 
 **[Both large turns excluded · a seven-change sixth disk must move 567 by less than 0.205](long_straight_small567.md)** · [291](long_straight_far291.py) · [Full check](long_straight_far345.py)
 

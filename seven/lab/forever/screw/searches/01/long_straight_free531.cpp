@@ -3,6 +3,9 @@
 // the remaining arc against the other bridge and both last roots at 311.
 // Mode 2 uses the far 566 turn and checks both roots at 291.
 // Mode 3 uses the independent turn of 569 and checks both roots at 345.
+// Modes 4 and 5 use the near 566 turn at 291 and 345 respectively.
+// Modes 6 and 7 check their individual bridge filters without using
+// the second bridge or any assumption about the last root.
 #include "long_straight_angles.hpp"
 
 vector<Case> joint, early;
@@ -18,8 +21,9 @@ bool closesBox(Arc h,Arc l,Arc r){
         left={345,566,175};
         right={345,569,176};
     }else{
-        const Edge axis=mode==2?Edge{175,345,566}:Edge{204,311,531};
-        const int anchor=mode==2?346:310, solved=mode==2?567:530;
+        bool old566=mode==2||mode>=4;
+        const Edge axis=old566?Edge{175,345,566}:Edge{204,311,531};
+        const int anchor=old566?346:310, solved=old566?567:530;
         p[axis.j]=base;
         V y=axis.ray(h),x=p[anchor]-p[axis.t];
         p[axis.j]=p[axis.t]+y;
@@ -28,14 +32,23 @@ bool closesBox(Arc h,Arc l,Arc r){
         if(Big(2)*t.h<-S){++emptyBoxes;return true;}
         if(t.h>=S||Big(2)*t.l<=-S)return false;
         B k=((B(2)+B(4)*t)*(B(1)-t).inv()).root();
-        // The Python proof removes the positive root in this anchor order.
-        p[solved]=p[axis.t]+(x+y-x.cross(y)*k)*(half*(B(1)+t).inv());
-        left=mode==2?Edge{291,551,105}:Edge{311,531,204};
-        right=mode==2?Edge{291,385,106}:mode==0?Edge{344,407,177}:Edge{311,532,205};
+        // The Python proof supplies the root sign in this anchor order.
+        V normal=x.cross(y)*k;
+        p[solved]=p[axis.t]+(x+y+(mode>=4?normal:normal*B(-1)))*(half*(B(1)+t).inv());
+        if(mode==5||mode==7){
+            left={345,566,175};
+            right={345,569,176};
+        }else if(old566){
+            left={291,551,105};
+            right={291,385,106};
+        }else{
+            left={311,531,204};
+            right=mode==0?Edge{344,407,177}:Edge{311,532,205};
+        }
     }
     V a=tip(617,left,l),b=tip(618,right,r);
     if(cache.hit(early)){++hits;return true;}
-    if(mode==0)return false;
+    if(mode==0||mode>=6)return false;
     B q=meet(a.dot(b),(a+b).mag()*half-B(1));
     q=meet(q,B(1)-(a-b).mag()*half);
     if(Big(2)*q.h<-S){++emptyBoxes;return true;}
@@ -65,12 +78,12 @@ void visit(Arc h,Arc l,Arc r,int depth=0){
     }
 }
 int main(){
-    cin>>mode;assert(cin&&(mode>=0&&mode<=3));
+    cin>>mode;assert(cin&&(mode>=0&&mode<=7));
     for(int j=0;j<617;j++)for(B*b:{&p[j].x,&p[j].y,&p[j].z}){
         Z lo,hi;cin>>lo>>hi;assert(cin);*b=B(lo,hi);
     }
-    base=p[mode==3?569:mode==2?566:531];
-    if(mode)read_rows(joint);
+    base=p[mode==3?569:(mode==2||mode>=4)?566:531];
+    if(mode&&mode<6)read_rows(joint);
     read_rows(early);
     cache.setup();
     int n;cin>>n;assert(cin&&n>0);
