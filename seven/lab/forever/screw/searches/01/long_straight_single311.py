@@ -60,6 +60,45 @@ def solve(index, base, items, bits, exe):
     print('one-change candidates only', left)
 
 
+def attain(base, items):
+    # The original three no-change proofs already have disjoint supports.
+    q, h = base
+    old = h[:847]
+    es = tri.edges(old)
+    scopes = {z[0][0]: free.support(z) for z in items if z[0][0] in LEFT}
+    assert scopes.keys() == LEFT.keys()
+    assert all(a.isdisjoint(b) for a, b in combinations(scopes.values(), 2))
+    for changed in [(439,), (558,), (452,), (484,), (439, 558, 452), (439, 558, 484)]:
+        p, g = q[:617], old.copy()
+        for i in changed:
+            anchors = sorted({j for e in es if i in e for j in e}-{i})
+            assert set(changed).isdisjoint(anchors)
+            p = tri.reflected(p, i, anchors, es)
+            assert five.norm2(five.sub(p[i], q[i])).lo > 0
+
+        done = set()
+        for i in changed:
+            t, j, k, c, d, a, e, b, f, x, sign = DATA['attain'][str(i)]
+            assert i in LEFT[t] and t not in done and sign in (-1, 1)
+            assert {r for r in old if t in r} == {tuple(sorted((t, u, c))) for u in (j, k)}
+            done.add(t)
+            r = len(p)
+            p.append(five.point(p, t, j, c, d, a))
+            p.append(five.point(p, t, k, c, e, b))
+            p.append(five.point(p, t, r, j, f, x))
+            p.append(five.roots(p, t, r+2, r+1)[sign])
+            fan = [(t, j, r), (t, k, r+1), (t, r, r+2), (t, r+2, r+3), (t, r+1, r+3)]
+            g.extend(tuple(sorted(face)) for face in fan)
+
+        assert len(changed) == 1 or done == set(LEFT)
+        counts = tri.identify6(p, g)
+        assert {i for i, n in counts.items() if n == 7} == set(range(232)) | done
+        tested = tri.check_pairs(p, g, set(changed) | set(range(617, len(p))))
+        if len(changed) == 3:
+            assert tested == (17871, 515 if changed[-1] == 452 else 396)
+        print('attained', sorted(done), 'by reflecting', changed)
+
+
 def verify(bases, bits):
     free.verify(bases, bits)
     data = json.loads(free.HERE.with_suffix('.json').read_text())
@@ -67,7 +106,9 @@ def verify(bases, bits):
         exe = Path(tmp)/'cover'
         tri.compile_cover(free.HERE.with_suffix('.cpp'), exe, bits)
         for i, base in enumerate(bases):
-            solve(i, base, data['common']+data['extra'][i], bits, exe)
+            items = data['common']+data['extra'][i]
+            solve(i, base, items, bits, exe)
+            attain(base, items)
 
 
 if __name__ == '__main__':

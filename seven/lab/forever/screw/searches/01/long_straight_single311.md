@@ -8,7 +8,7 @@ Allow the entire sixth ring to be rebuilt. Starting from either of the two fifth
 
     387 413 445 504 524 525 532 533 568 569 571 596
 
-On the first add 593. Among the centers excluded with the old labels fixed, the only remaining one-change possibilities on either family are listed below. Each reflection by itself gives a valid new fifth disk. The checker confirms nonzero displacement and separation of all 1691 affected face pairs for each flip on each disk. Attaching the desired fan is still open.
+On the first add 593. Among the centers excluded with the old labels fixed, the only remaining one-change possibilities on either family are listed below. Each reflection by itself gives a valid new fifth disk. The checker confirms nonzero displacement and separation of all 1691 affected face pairs for each flip on each disk. **Every listed choice attains its target. The exact minimum for 383, 429 and 484 together is three old moves on each disk.** Both choices at 484 work simultaneously with the other two fans. These constructions start from the bare fifth disk. They do not retain the previously placed sixth ring.
 
 | Desired star | Only possible old label to change | Fixed anchors of that label |
 |---|---:|---|
@@ -35,4 +35,17 @@ At the following five center and label pairs, try the required reflection and re
 
 At 387 use a new witness list because reflecting 479 changes the available bridge angles. The other four use the original lists. All five covers close on both disks. The remaining candidates give exactly the first table. The per-center costs may overlap and should not be summed. For the combined requirements the weighted proof gives 13 and 11 old changes.
 
-Run `python3 -BSu long_straight_single311.py --fine` with assertions enabled and a C++20 compiler. Omit `--fine` for the 40-bit turn grid. The next constructive test is to search for a full fan at 429 with both tips free after the certified flip at 558. A flip at 558 alone is already excluded for 525. For a joint repair, test 429 and 525 together before restoring other sixth-ring fans.
+## Matching constructions
+
+For the three targets 383, 429 and 484, the original free-tip exclusions use pairwise disjoint old label sets. Each set must contain a moved label even if all other positions change. This proves a lower bound of three. The following choices attain it on both families.
+
+Reflect 439 and 558 and either 452 or 484 through the indicated planes. None of the anchors are being moved. Each reflection maintains every incident old edge. For each target the `attain` row is keyed by its moved label and gives `[t,j,k,c,d,a,e,b,f,x,s]`. Use the [turn parameterization](long_straight_free311.md) with signed hundred-millionths for a,b,x. All positions refer to the post-reflection coordinates.
+
+1. Construct tip A by turning from c around t–j on chart d at a.
+2. Construct tip B by turning from c around t–k on chart e at b.
+3. Construct X by turning from j around t–A on chart f at x.
+4. Take sphere root s about t,X,B to get Y. Add the two bridges and the three faces tAX, tXY, tBY.
+
+The replay builds each individual fan with just its one reflection, then both joint choices. It checks the rooted subcomplex, all unit edges and all changed or new face pairs. Each joint result has 629 vertices, 1490 edges, 862 faces and 235 full stars. The 17871 affected pairs have 515 overlapping boxes for the choice at 452 or 396 for the choice at 484. All pass. The unchanged pairs inherit the old separation proof.
+
+Run `python3 -BSu long_straight_single311.py --fine` with assertions enabled and a C++20 compiler. Omit `--fine` for the 40-bit turn grid. A next question is how many earlier fans survive these three changes after rebuilding the affected bridges. In particular 429 accepts the flip at 558 while 525 already needs a second old move. Try a joint 429 and 525 repair before restoring the rest of the sixth ring.
