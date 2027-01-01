@@ -898,6 +898,25 @@ About 40 minutes each. Gaps 0.0006 to 0.0018. All certified, one piece, Euler nu
 
 (First tries seemed to stall at once. That was a fault of mine: a sheet lying at 0.90000 counted as outside a room of 0.9, so nothing was tried.)
 
+### How to shut a corner, and when not to freeze
+
+**Why the last triangle would not go on.** The fan of six at a stuck corner had been laid wherever there was room and stood almost flat open: its two ends were 1.5 to 2.0 apart, and the last triangle needs them 1 apart. The builder forced the triangle on in one jump, through other layers.
+
+**The cure** ([close_corners.py](close_corners.py), [near_ease.py](near_ease.py)): take the open slot nearest the fold; after each triangle open the sheet up and ease that fan towards its folded shape; before the last one draw the two ends together in small steps with every gap kept open.
+
+**It closes what nothing else closed.** In the 124, twelve corners lack only their last triangle (6, 11, 16, 32, 34, 53, 68, 95, 97, 153, 155, 191). Corner 34 had failed in every one of some 30 tries on sheets grown from it. Now **all twelve shut one after the other in under 6 minutes, without one failure**, in two runs (room 0.75 and 1.0). `bash close_corners.sh` does it again.
+
+| Sheet | Triangles | Finished corners | Pairs slid apart | Farthest corner |
+| --- | ---: | ---: | ---: | ---: |
+| `closed_136` | 136 | 32 | 40 | **0.750** |
+| `closed_155` | 155 | 39 | 81 | 1.057 |
+| `frozen_165`, the 20 corners of the 124 never moved | 165 | 41 | 65 | 1.160 |
+| `frozen_256`, grown from `frozen_245` | 256 | 56 | 105 | 0.958 |
+
+(Gaps as grown. All certified, one piece, Euler number 1, checked with the plain check, no pair against the order; 7 to 91 outer pairs have no reference yet.)
+
+**Freezing too early was the obstacle, not the order.** With the 20 corners of the 124 frozen, corner 34 failed every time; with only the centre held it shut in 40 seconds. Its ring was frozen while fans beside it stood open. Freezing after the twelve are shut is better but still worse than not freezing: in the same 18 minutes the three free runs shut 6, 6 and 7 corners with 1 or 2 failures each, the frozen one 5 with 7 failures. So "growing with the inside frozen" above is true for laying triangles and not yet for closing rings. **How much the inside must give when a ring closes is now the question:** in `closed_136` the old corners moved by up to 0.20, in `closed_155` by up to 0.43. For a sheet that goes on for ever these moves must die away with depth.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -956,8 +975,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Close corners first: finish one corner before starting the next, going round the rim, instead of laying whatever fits. Then lift and relay the two or three triangles at a corner with 6.
-1. A whole new ring on the 124 (all its rim corners finished) with the 20 inner corners frozen.
+1. Shut the whole ring round the 124 (86 corners; 74 were left after `closed_136`), then the sheet is the 396.
+1. When a ring shuts, how far does each older ring move? Does it die away inwards?
 1. Farthest corner against size from several starts that do not come from one another.
 1. Pull `good_order_123` in by other routes: is 0.55 a price or a trap? The 51 round the hole needs only 0.35.
 1. Try arrangement B of `core_32`: no list of ours uses it, and it can avoid both knots.
