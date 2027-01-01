@@ -1,0 +1,13 @@
+/* Shared by the page and the game. The colours are the place's own: grey-green
+   ash clay, the red cliff behind it, and the night sky it is named for. */
+@font-face { font-family: Overpass; src: url(../../dilophosaurus/fonts/overpass.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url(../../dilophosaurus/fonts/stix-two.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url(../../dilophosaurus/fonts/stix-two-italic.woff2) format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+:root {
+  --sans: Overpass, 'Highway Gothic', 'Segoe UI', system-ui, sans-serif;
+  --serif: 'STIX Two Text', 'Times New Roman', Times, serif;
+  --ink: #151b26; --dusk: #27324a; --clay: #e6e8e1; --clay-2: #cdd3c6; --fern: #55703f; --fern-2: #b6cf94;
+  --iron: #ad3f28; --iron-2: #ff9d82; --moon: #f3dd8a; --moon-2: #7a5c12; --water: #2f7390; --water-2: #9fd3e6;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }

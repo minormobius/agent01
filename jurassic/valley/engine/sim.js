@@ -25,6 +25,13 @@ export class Sim {
     const at = o.x != null ? o : this._start(), L = LIVES[life]; this.p = this._beast(life, at.x, at.z, o.s ?? L.start, { id: 0, yaw: at.yaw ?? this.r() * TAU, food: .72, water: .8, wind: 1, hp: 1, you: true, cover: 0 });
     this.w.line[life] = Math.max(this.w.line[life] || 0, this.gen); if (life === 'chiniquodon') { const h = o.hole || this._digAt(at.x, at.z, true); this.hole = h; } this._near(true);
   }
+  // ------------------------------------------------- put away, and taken out again
+  save() { const p = this.p, R = (v) => Math.round(v * 1000) / 1000, h = this.hole, N = this.nest; return { life: this.life, gen: this.gen, x: R(p.x), z: R(p.z), yaw: R(p.yaw), s: R(p.s), food: R(p.food), water: R(p.water), hp: R(p.hp), born: R(this.born), raised: this.raised, kills: this.kills, ate: R(this.ate), walked: R(this.walked), lostKin: this.lostKin, seen: [...this.seen], hole: h ? { x: R(h.x), z: R(h.z) } : null, mate: !!this.mate, due: R(this.due), nest: N ? { ...N } : null, kin: this.kin.map((k) => ({ s: R(k.s), fed: R(k.fed), k: k.k, in: !!k.in })), over: this.phase !== 'life' }; }
+  /** The life that was saved, in the world that was saved with it. A dead one with young comes back as one of the young. */
+  static load(world, o, x = {}) {
+    const hole = o.hole && world.holes.find((h) => Math.hypot(h.x - o.hole.x, h.z - o.hole.z) < 1.5), S = new Sim(o.life, { world, seed: x.seed ?? (world.seed + Math.floor(world.t)), s: o.s, x: o.x, z: o.z, yaw: o.yaw, gen: o.gen, hole: hole || undefined, seen: o.seen, flora: x.flora, calm: 14 }), p = S.p; for (const k of ['food', 'water', 'hp']) p[k] = o[k]; for (const k of ['born', 'raised', 'kills', 'ate', 'walked', 'lostKin', 'due']) S[k] = o[k] ?? S[k]; if (S.due === -1) S.dueT = 60; if (o.nest) S.nest = { ...o.nest };
+    for (const k of o.kin || []) S.beasts.push(S._beast(o.life, p.x + (S.r() - .5) * 2, p.z + (S.r() - .5) * 2, k.s, { role: 'kid', state: 'follow', fed: k.fed, k: k.k, in: k.in && S.hole || null })); if (o.mate) { S.mate = S._beast(o.life, p.x + 2, p.z + 1, 1, { role: 'mate', state: 'follow' }); S.beasts.push(S.mate); } if (o.over) { S.phase = 'over'; return S.heir(); } return S;
+  }
   _say(type, o) { this.events.push({ type, ...o }); } drain() { const e = this.events; this.events = []; return e; }
   _note(id) { if (this.seen.has(id)) return; this.seen.add(id); this._say('note', { id }); }
   /** A good place to begin: green, dry, water close, company a little way off and nothing big. */
