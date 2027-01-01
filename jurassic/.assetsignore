@@ -4,6 +4,7 @@ engine-rs/
 test/
 dilophosaurus/tools/
 kansas/tools/
+valley/tools/
 tools/
 node_modules/
 package.json
