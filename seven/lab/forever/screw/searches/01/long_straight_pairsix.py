@@ -6,12 +6,7 @@ from long_straight_turn569 import certify, exclude_small
 from long_straight_repair6 import edges, implies
 
 
-def projections(p, f):
-    # First omit 345 and its two outer neighbors. Both signs of the
-    # small turn at 344 now need the rescaled calculation.
-    a, b = read("skip345")
-    assert a[0][0][0] == 311
-    x = project(p, f, a)
+def force344(p, f, b):
     left, right, cases = b
     assert left[0] == [344, 568, 176] and right[0] == [344, 407, 177]
     assert left[2] == [[-1, 1, 820, 905], [1, -1, 0, 24], [1, 1, 0, 22]]
@@ -23,7 +18,16 @@ def projections(p, f):
     rest = [[-1, -1, 340, 1000], [1, -1, 0, 90]]
     reject(p, left, right, rows, left[2][:1], rest+[[1, 1, 638, 1000]])
     reject(p, left, right, rows, left[2][1:], rest+[[1, 1, 638, 680], [1, 1, 740, 1000]])
-    clash(p, f, x, (right[0], (-1, -1, 166, 340)))
+    return right[0], (-1, -1, 166, 340)
+
+
+def projections(p, f):
+    # First omit 345 and its two outer neighbors. Both signs of the
+    # small turn at 344 now need the rescaled calculation.
+    a, b = read("skip345")
+    assert a[0][0][0] == 311
+    x = project(p, f, a)
+    clash(p, f, x, force344(p, f, b))
     first = scope(a) | scope(b)
     assert first.isdisjoint({345, 566, 569})
 
