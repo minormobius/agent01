@@ -1,0 +1,10 @@
+[
+  {"triple": [311, 531, 532], "pair": [292, 385], "angles": 1, "with292": false},
+  {"triple": [343, 407, 465], "pair": [292, 385], "angles": 1, "with292": false},
+  {"triple": [344, 407, 568], "pair": [292, 385], "angles": 1, "with292": false},
+  {"triple": [311, 531, 532], "pair": [566, 567], "angles": 2, "with292": true},
+  {"triple": [343, 407, 465], "pair": [566, 567], "angles": 2, "with292": true},
+  {"triple": [344, 407, 568], "pair": [566, 567], "angles": 2, "with292": true},
+  {"triple": [346, 405, 567], "pair": [532, 533], "angles": 2, "with292": true},
+  {"triple": [346, 405, 567], "pair": [568, 569], "angles": 2, "with292": true}
+]

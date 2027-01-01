@@ -8,15 +8,21 @@ from long_straight_turn568 import (reduce568, reduce567, reduce588, reduce590,
 from long_straight_pair6 import reject, paired
 
 
-def project532(p, f):
+def project532(p, f, *, free345=False):
     (edge, cases, keep), witnesses, left = read("turn532")
     assert edge == [205, 311, 532] and tuple(edge) in f and Q % 1000 == 0
     assert keep == [[1, -1, 0, 28], [1, -1, 421, 489], [1, 1, 0, 268]]
+    if free345:
+        cases = [r for r in cases if 345 not in r]
+        keep[-1][-1] = 1000
     pool = [r for r in f if {532, 533}.isdisjoint(r)] + [(205, 311, 617)]
     tests(pool, cases)
     print("old 532 filter", blocked(p, edge, cases, complement(keep), tip=617))
     used = set(edge[:2]).union(*cases) - {617}
-    for s, lo, hi in [(-1, 421, 489), (1, 26, 268)]:
+    ranges = [(-1, 421, 489), (1, 26, 268)]
+    if free345:
+        ranges.append((1, 268, 1000))
+    for s, lo, hi in ranges:
         used |= adjacent(p, f, edge, (1, s, lo*(Q//1000), hi*(Q//1000)),
                          [533, 312, witnesses], test=paired)
 
@@ -34,7 +40,7 @@ def project532(p, f):
         for arc in new[2]:
             reject(w, left, new, rows, left[2][1:2], [arc])
     used |= scope([left, right, joint]) - {532}
-    assert len(used) == 27 and used.isdisjoint({532, 533, 552, 553, 566, 567, 568, 569})
+    assert len(used) == 27-int(free345) and used.isdisjoint({532, 533, 552, 553, 566, 567, 568, 569})
     return used, [(left[0], tuple(r)) for r in left[2][::2]]
 
 

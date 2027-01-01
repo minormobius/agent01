@@ -8,8 +8,7 @@ from long_straight_paths import complement, ray
 from check import Q, add
 
 
-def projection(q, g):
-    p, f = q[:617], g[:847]
+def constrain534(p, f):
     assert (len(p), len(f)) == (617, 847) and Q % 1000 == 0
     unit = Q//1000
     (edge, cases, keep), arcs, first, second = read("turn534")
@@ -23,6 +22,14 @@ def projection(q, g):
     assert [box for box, _ in arcs] == keep[:3]+[keep[4], [1, 1, 50, 1000]]
     for (d, s, l, h), rows in arcs:
         used.update(adjacent(p, f, edge, (d, s, l*unit, h*unit), [535, 314, rows]))
+
+    return used, edge, first, second
+
+
+def projection(q, g):
+    p, f = q[:617], g[:847]
+    used, edge, first, second = constrain534(p, f)
+    unit = Q//1000
 
     def enclose(l, h):
         w = p.copy()
