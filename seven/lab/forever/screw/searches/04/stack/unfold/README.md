@@ -1069,11 +1069,13 @@ Until now a triangle was only accepted if no layer pair was against the order at
 | order kept, E2 | 295 / 76 | 301 / 76 | 302 / 76 |
 | order kept, E3 | 293 / 76 | 304 / 76 | 311 / 76 |
 | order kept, E4 | 297 / 76 | 301 / 76 | stopped at 39 min |
-| **order may slip, N4** | **300 / 76** | **306 / 78** | (30 min so far) |
+| **order may slip, N4** | 300 / 76 | 306 / 78 | 310 / 78 |
+
+**A quicker start, and not much more.** After 30 minutes N4 was ahead of all four; after 60 it is level with the best of the others. In the hour it laid 27 triangles and was stuck 9 times, E1 laid 23 and was stuck 11 times.
 
 (Triangles / finished corners of 106, best sheet so far.) N4 laid 10 triangles before one got stuck; the others were stuck 2 or 3 times by then. Among them were 50 and 299, which had failed every time before.
 
-**The sheet it made has no pair against the order all the same.** We did not ask for that. Pairs that are wrong for a moment, as at 299, came right again later. So the order was a fair aim and too strict a rule for every single step. This is one run, and two more are under way; in another sheet pairs may stay wrong.
+**The sheet it made has no pair against the order all the same.** We did not ask for that. Pairs that are wrong for a moment, as at 299, came right again later. So the order was a fair aim and too strict a rule for every single step. This is one run. Two more, started from the sheets below, had 317 triangles and 79 corners and 312 and 78 after about 25 minutes (not checked here); in another sheet pairs may stay wrong.
 
 | Sheet | Triangles | Finished corners, of 106 | Smallest gap | Farthest corner | As filed / against / slid apart / no reference |
 | --- | ---: | ---: | ---: | ---: | --- |
