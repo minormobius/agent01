@@ -58,7 +58,37 @@ def construct(base, patch, f):
     edits = {i for i in range(617) if p[i] is not old[i]}
     assert len(edits) == 12 and all(norm2(sub(p[i], old[i])).lo > 0 for i in edits)
     stalled(p, faces)
+    blocked_band(old, p, f)
     return p, faces
+
+
+def blocked_band(old, p, f):
+    # All witnesses apart from moving edge 112--478 are fixed old data.
+    # The circle of the proposed bridge on 378--387 is completely free.
+    from long_straight_gates import blocked
+    from long_straight_paths import add, ray, Q
+    from long_straight_force305 import tests
+    rows = [[70, 111, 378, 387, 617], [110, 553, 378, 387, 617],
+            [112, 478, 378, 387, 617], [232, 552, 378, 387, 617],
+            [387, 617, 109, 110, 233], [387, 617, 110, 111, 232],
+            [387, 617, 110, 233, 553]]
+    assert (112, 377, 478) in f and (111, 378, 387) in f
+    tests(f + [(378, 387, 617)], rows)
+    assert Q % 1000 == 0
+    assert all(p[j] is old[j] for j in (112, 377))
+    assert BLOCKS[1][0] == (478, 112, 377, -1, 71003000, 479, 378, -1)
+    for d, cuts in [
+            (-1, [698, 699, 700, 701, 702, 704, 707, 711, 716, 720, 725, 735,
+                  744, 754, 773, 792, 811, 830, 849, 886, 924, 962, 1000]),
+            (1, [-1000, -965, -930, -860, -790, -755, -738, -729, -720])]:
+        counts = []
+        for a, b in zip(cuts, cuts[1:]):
+            assert -1000 <= a < b <= 1000
+            w = p[:617]
+            arc = (d, 1, a*(Q//1000), b*(Q//1000))
+            w[478] = add(old[112], ray(old, (112, 377, 478), arc))
+            counts.append(blocked(w, (378, 387, 111), rows, tip=617))
+        print('478 band, leaves, paired', d, cuts[0], cuts[-1], *map(sum, zip(*counts)))
 
 
 def stalled(p, f):

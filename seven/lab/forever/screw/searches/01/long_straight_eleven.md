@@ -2,6 +2,8 @@
 
 1 January 2027 · Computer-assisted proof draft for independent audit
 
+**Update** · [The restoration proof](long_straight_twelve.md) excludes eleven and proves the ten-star minimum is twelve. The following is the intermediate bound.
+
 [Combined replay](long_straight_eleven.py) · [Constructive controls](long_straight_ten.py) · [375/376](long_straight_free375.py) · [354/355](long_straight_free354.py) · [Four-angle cover](long_straight_free354.cpp)
 
 Fix any [common fifth disk](long_straight_all147.md), 0 < k ≤ 10⁻⁶. Count how many of its 617 labeled old vertices must change after any rigid alignment to realize the indicated full stars in an injective unit placement. All sixth-ring vertices may be chosen afresh. Require the faces in those stars and the old disk. Other bridges are optional.

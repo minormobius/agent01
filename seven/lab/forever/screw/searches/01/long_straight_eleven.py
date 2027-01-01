@@ -52,6 +52,7 @@ def lower(old, f, new, pair, turn, larger=None):
     assert len(larger) == 12 and len(previous) == 120
     assert previous & six == {24, 62, 90, 126, 127, 130, 170}
     local(small+larger, r, previous | six, 10)
+    return small+larger, r, previous, six
 
 
 def verify(fine, short):
@@ -67,7 +68,7 @@ def verify(fine, short):
         lower(old, f, new, scope(x) | scope(y), turn)
     else:
         pair, larger = clauses(*base)
-        lower(old, f, new, pair, turn, larger)
+        return (base, *lower(old, f, new, pair, turn, larger))
 
 
 if __name__ == '__main__':
