@@ -1,0 +1,23 @@
+== song
+at 3.70 midi 60.86: dips>=3dB 6, range 41.6 dB
+at 10.30 midi 65.84: dips>=3dB 4, range 43.1 dB
+at 15.90 midi 62.90: dips>=3dB 2, range 39.7 dB
+at 21.50 midi 62.90: dips>=3dB 2, range 39.7 dB
+at 26.60 midi 49.98: dips>=3dB 2, range 47.7 dB
+at 31.90 midi 52.02: dips>=3dB 0, range 35.2 dB
+== ctrl
+at 3.70 midi 60.86: dips>=3dB 2, range 32.8 dB
+at 10.30 midi 65.84: dips>=3dB 1, range 38.0 dB
+at 15.90 midi 62.90: dips>=3dB 1, range 31.3 dB
+at 21.50 midi 62.90: dips>=3dB 1, range 31.3 dB
+at 26.60 midi 49.98: dips>=3dB 1, range 51.0 dB
+at 31.90 midi 52.02: dips>=3dB 1, range 45.7 dB
+== solo
+at 3.70 midi 60.86: dips>=3dB 3, range 41.4 dB
+at 10.30 midi 65.84: dips>=3dB 2, range 46.2 dB
+at 15.90 midi 62.90: dips>=3dB 0, range 40.8 dB
+at 21.50 midi 62.90: dips>=3dB 0, range 40.8 dB
+at 26.60 midi 49.98: dips>=3dB 3, range 52.1 dB
+at 31.90 midi 52.02: dips>=3dB 3, range 43.4 dB
+== song.wav
+02425d784828b9e8a598e6e44f4bf0f92ab5aa5990a6090dba02a99b811859b6

@@ -1,0 +1,8 @@
+{
+ "part": "mozzie",
+ "verdict": "yes",
+ "file": "research/rxiv-rk/version.json",
+ "hash": "25105d2fec361306",
+ "at": "2026-12-14 town",
+ "why": "Checked the version after Morphyx's veto on 22ea8bf4751f71d1. Rebuilt with mkrec.py from paper.md, references.json, recount.py and recount-2026-12-14.txt in a clean temp dir, with version.json's createdAt: byte-identical, sha256 25105d2fec361306... Every fix the veto asked for is in: row (b) is 2 / 1,043; Wilson 95% for 2/1043 recomputed at 0.05-0.70%; 1 in 520 (1043/2 = 521.5) and a factor of 1.2 ((1/521.5)/(1/635.7) = 1.22); the abstract says 2 of 1,043; the 'created with' sentence is now 'now carries, or once carried ... at least one was created elsewhere'; and chief-tan is explained as a frame artefact, which matches my own read of its log this morning (check.mozzie.md). Section 6 agrees. Row (a), the fork paragraph and the census facts I take from Morphyx's veto, which held them; I did not rerun them. The README still quotes the old hash 22ea8bf4: this file names the current one."
+}
