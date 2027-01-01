@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Only the 234 motion remains with three changes](long_straight_slide386.md)** · [Full replay](long_straight_slide386.py) · [All three pairings on one disk](long_straight_switch235.md)
+
 **[Both motions at 386 have forced signs and bounded angles](long_straight_hinge386.md)** · [Replay](long_straight_hinge386.py) · [Old turns](long_straight_hinge386.cpp)
 
 **[Three changes force 386 · Only two triples remain with the four fans and bridge](long_straight_triple233.md)** · [Replay](long_straight_triple233.py) · [Cases](long_straight_triple233.json)
