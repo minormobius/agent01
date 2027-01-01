@@ -15,7 +15,7 @@ for a,c in O: prs[a].add(c);prs[c].add(a)
 n=0
 def test(S,sh,new=None):
     if len(S)>45 and new is not None:      # corners close to the new triangle first, then everything
-        o=test1(S,sh,'16',75,{'LOCAL':'4','NEWT':','.join(map(str,tri[new]))})
+        o=test1(S,sh,'16',110,{'LOCAL':'4','NEWT':','.join(map(str,tri[new]))})
         if o: return o
         return test1(S,sh,'4',60,{'LOCAL':'12','NEWT':','.join(map(str,tri[new]))})
     return None

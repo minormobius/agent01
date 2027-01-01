@@ -34,16 +34,18 @@ def newton(x):
         if abs(g).max()<1e-15: break
         J=csr_matrix((np.c_[w,-w].ravel(),(np.repeat(np.arange(ne),6),np.c_[3*E[:,[0]]+[0,1,2],3*E[:,[1]]+[0,1,2]].ravel())),shape=(ne,n3));x=x+(J.T@splu((J@J.T).tocsc()+1e-13*csr_matrix(np.eye(ne)).tocsc()).solve(g)).reshape(m,3)
     return x
-FRZ=None;FRP=None
+FRZ=None;FRP=None;NEWP=None
 def climb(x,N,rho,its=30,goal=None,pin=None):
     "sequential linear programmes for: worst margin (weighted) + average margin up to a cap; only pairs that one step could bring under the cap are in the programme"
     c=np.zeros(np_);cap=float(os.environ.get('CAP','1'))*.3*rho/3;KT=float(os.environ.get('KT','3'));full=not os.environ.get('WATCH')
     for k,(a,b,sh,_) in enumerate(PR_): va=N[k]@x[T[a]].T;vb=N[k]@x[T[b]].T;c[k]=(va.min()+vb.max())/2 if not sh else N[k]@x[next(iter(sh))]
     dl=float(os.environ.get('DL','.1667'))*rho
     def per(x,N,c):
-        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);return p,(abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
+        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);p=p if FRP is None else np.where(FRP,9.,p);return p,(abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
     def merit(p,e): t=p.min()-e.max();return t,KT*t+np.minimum(p,cap).mean()
-    p,e=per(x,N,c);t,cur=merit(p,e);small=0;t0=time.time();lim=float(os.environ.get('EACH','999'))
+    p,e=per(x,N,c);t,cur=merit(p,e);small=0;p00=p.copy();TARG=(lambda g:np.where(NEWP,g,np.minimum(g,.97*p00))) if NEWP is not None else None      # a pair that was tight before need only stay as it was
+    if os.environ.get('WHY'): k=int(p.argmin());print('WHY start',t,'tight pair',[int(v) for v in np.argsort(p)[:3]],'moving corners',[[int(~FRZ[3*v]) if FRZ is not None else 1 for v in T[q]] for q in PR_[k][:2]],flush=True)
+    t0=time.time();lim=float(os.environ.get('EACH','999'))
     for it in range(its):
         if time.time()-t0>lim: break
         need=np.zeros(np_,bool);need[p<cap+6*dl]=True;need[qk[e>1e-9]] = True
@@ -73,9 +75,14 @@ def climb(x,N,rho,its=30,goal=None,pin=None):
             small=small+1 if new-cur<1e-3*abs(cur) else 0;x,N,c,cur,t,p,e=x2,N2,c2,new,t2,p2,e2;dl=min(dl*1.6,rho/3)
             if small>=4: break
         else: dl*=.35
+        if os.environ.get('WHY') and it%5==0: k=int(p.argmin());print(f'WHY step {it} {t:.1e} old {p[~NEWP].min():.1e} new {p[NEWP].min():.1e} dl {dl:.1e} {time.time()-t0:.0f}s',[[int(~FRZ[3*v]) for v in T[q]] for q in PR_[k][:2]],flush=True)
         if os.environ.get('LOG'): print(f'   {time.time()-T0:.0f}s step {it} worst {t:.2e} watched {na} trust {dl:.1e}',flush=True)
+        if NEWP is not None:
+            th=(th+[t]) if it else [t]
+            if t<0 and it>=10 and t<.88*th[max(0,len(th)-7)]: break      # jammed: the overlap hardly shrinks any more
+            if t>0 and goal is not None and p[NEWP].min()>goal and len(th)>3 and t<1.05*th[-4] and e.max()<1e-9: break      # the new one is clear, the rest no longer opens
         if dl<1e-7*rho: break
-        if goal is not None and t>goal: break
+        if goal is not None and (t>goal or (TARG is not None and (p>=TARG(goal)).all() and e.max()<1e-9)): break
     return t,x,N,c
 def draw(x,N,rho,A_,B_,tau,its=60,pin=None,stop=1.01,home=(),kd=1.):
     "draw corners A_ and B_ together until they are 1 apart, every margin kept above tau"
@@ -84,7 +91,7 @@ def draw(x,N,rho,A_,B_,tau,its=60,pin=None,stop=1.01,home=(),kd=1.):
     for k,(a,b,sh,_) in enumerate(PR_): va=N[k]@x[T[a]].T;vb=N[k]@x[T[b]].T;c[k]=(va.min()+vb.max())/2 if not sh else N[k]@x[next(iter(sh))]
     dl=float(os.environ.get('DL','.1667'))*rho
     def per(x,N,c):
-        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);return p,(abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
+        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);p=p if FRP is None else np.where(FRP,9.,p);return p,(abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
     def merit(p,e): t=p.min()-e.max();return t,KT*t+np.minimum(p,cap).mean()
     p,e=per(x,N,c);t,_=merit(p,e);tau=min(tau,.9*t);cur=-gap(x);small=0;t0=time.time();lim=float(os.environ.get('EACH','999'))
     for it in range(its):

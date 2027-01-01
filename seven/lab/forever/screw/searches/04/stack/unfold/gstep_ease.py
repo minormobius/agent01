@@ -146,6 +146,8 @@ def realised(x):      # height of a against b along the face normal, only where 
         if s: o[a,b]=True if all(s) else False if not any(s) else None
     return o
 NW_={int(v) for v,_ in LAID} if False else {int(z) for z in os.environ.get('NEWT','').split(',') if z}
+if os.environ.get('SPIN') and os.environ.get('NEWT'):
+    nt_={int(z) for z in os.environ['NEWT'].split(',')};NEWP=np.array([any({int(used[v]) for v in T[q]}==nt_ for q in (a,b)) for a,b,_,_ in PR_])
 best=None
 wrg=lambda Y:sum((lit(a,b) in mo)!=v for (a,b),v in realised(Y).items())
 if os.environ.get('SPIN'):

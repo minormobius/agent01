@@ -1,6 +1,7 @@
 """Four workers shut different corners of one sheet.   ring_pool.py START PLAN TAG ROOM SECONDS SEED    (k_ files as in close_corners.py)
 
-Shutting a corner moves only corners within a few steps of it, so a result that started from an older sheet is merged when the corners it moved are untouched since. Every new sheet must pass check_plain.py and true_order.py."""
+Shutting a corner moves only corners within a few steps of it, so a result that started from an older sheet is merged when the corners it moved are untouched since. Every new sheet must pass check_plain.py and true_order.py.
+After EVERY corners shut, or five failures, the whole sheet is opened wide again (openall.sh): the local moves slowly use up the gaps elsewhere."""
 import sys,os,subprocess,random,time,collections,shutil,json
 from disks import *
 ids=lambda n:{at[f] for f in json.load(open(f'k_{n}p.json'))['patch']}
@@ -11,7 +12,7 @@ for i,t in enumerate(tri):
 def rd(n): D=json.load(open(f'k_{n}.json'));return {v:np.array(p) for v,p in zip(D['ids'],D['P'])},{v:np.array(p) for v,p in zip(D['ids'],D['fold'])},D
 def cp(a,b):
     for x in ('','p','o'): shutil.copy(f'k_{a}{x}.json',f'k_{b}{x}.json')
-cp(st,tag);fail=collections.Counter();run={};ver=0;k=0;cp(tag,f'{tag}_v0')
+cp(st,tag);fail=collections.Counter();since=0;nf=0;run={};ver=0;k=0;cp(tag,f'{tag}_v0')
 def fin(X): c=collections.Counter(v for i in X for v in tri[i]);return {v for v in c if c[v]==7},c
 def good(n):
     shutil.copy(f'k_{n}.json',f'sheets/{n}.json');shutil.copy(f'k_{n}p.json',f'patches/{n}.json');shutil.copy(f'k_{n}o.json',f'patches/{n}_order.json')
@@ -33,7 +34,13 @@ say=lambda *a: print(f'{time.time()-t0:.0f}s',*a,flush=True)
 while time.time()-t0<float(secs):
     S=ids(tag);F,c=fin(S);C=[v for v in c if c[v]<7 and full[v]==7 and v in RING and v not in run]
     if not C and not run: say('ring shut');break
-    while len(run)<W and C:
+    drain=since>=int(os.environ.get('EVERY','4')) or nf>=5
+    if drain and not run:
+        o=subprocess.run(['bash','openall.sh',tag,f'{tag}_w',str(float(room)+.005)],capture_output=True,text=True).stdout.strip()
+        if os.path.exists(f'k_{tag}_w.json') and good(f'{tag}_w'): ver+=1;cp(f'{tag}_w',tag);cp(tag,f'{tag}_v{ver}');say('opened wide',o)
+        else: say('opening failed',o)
+        since=nf=0;drain=False
+    while len(run)<W and C and not drain:
         nb_={v:len({w for i in STAR[v] for w in tri[i]}&F) for v in C};v=min(C,key=lambda v:1.5*fail[v]+.7*(7-c[v])-.5*nb_[v]+random.random()*1.5);C.remove(v);k+=1
         e={**os.environ,'ONE':'1','ONLY':str(v),'FAIL0':str(max(0,round(fail[v]))),'RH':room};tg=f'{tag}w{k%40}';[os.path.exists(f'k_{tg}{x}.json') and os.remove(f'k_{tg}{x}.json') for x in ('','p','o')]
         run[v]=(subprocess.Popen(['python3','close_corners.py',f'{tag}_v{ver}',pl,tg,os.environ.get('ONESECS','900'),str(random.randrange(10**6))],env=e,stdout=open(f'cn_{tg}.txt','w'),stderr=subprocess.STDOUT),tg,ver,time.time())
@@ -41,7 +48,7 @@ while time.time()-t0<float(secs):
     for v,(p,tg,v0,tt) in list(run.items()):
         if p.poll() is None: continue
         del run[v]
-        if not os.path.exists(f'k_{tg}.json') or not STAR[v]<=ids(tg): fail[v]+=1;say(f'{v} not shut ({time.time()-tt:.0f}s)');continue
+        if not os.path.exists(f'k_{tg}.json') or not STAR[v]<=ids(tg): fail[v]+=1;nf+=1;say(f'{v} not shut ({time.time()-tt:.0f}s)');continue
         if v0==ver: cp(tg,f'{tag}_t');how='direct'
         else:
             A,_,DA=rd(f'{tag}_v{v0}');B,F_,DB=rd(tg);N,F2,DN=rd(tag);mv={w for w in A if w not in B or abs(A[w]-B[w]).max()>1e-12}|{w for w in B if w not in A};m2={w for w in A if w not in N or abs(A[w]-N[w]).max()>1e-12}|{w for w in N if w not in A}
@@ -53,5 +60,5 @@ while time.time()-t0<float(secs):
             E_=max(abs(np.linalg.norm(P[tri[i][a]]-P[tri[i][b]])-1) for i in X for a,b in ((0,1),(1,2),(0,2)))
             if E_>1e-12 or not disk(X): say(f'{v} merge has bad edges {E_:.1e}');fail[v]=max(0,fail[v]-.5);continue
         if not good(f'{tag}_t'): say(f'{v} {how}: fails the check');fail[v]+=.5;continue
-        ver+=1;cp(f'{tag}_t',tag);cp(tag,f'{tag}_v{ver}');P,G,_=rd(tag);S=ids(tag);fail=collections.Counter({a:b*.7 for a,b in fail.items()});say(f'SHUT {v} {how}: {len(S)} triangles, {len(fin(S)[0])} finished, far {max(abs(P[w]-G[w]).max() for w in P):.3f} ({time.time()-tt:.0f}s)')
+        since+=1;ver+=1;cp(f'{tag}_t',tag);cp(tag,f'{tag}_v{ver}');P,G,_=rd(tag);S=ids(tag);fail=collections.Counter({a:b*.7 for a,b in fail.items()});say(f'SHUT {v} {how}: {len(S)} triangles, {len(fin(S)[0])} finished, far {max(abs(P[w]-G[w]).max() for w in P):.3f} ({time.time()-tt:.0f}s)')
 for p,*_ in run.values(): p.terminate()
