@@ -14,7 +14,8 @@ from long_straight_paths import ray, add, pierces, Q, complement, blocked
 EXTRA = json.loads(Path(__file__).with_suffix('.json').read_text())
 
 
-def independent378(p, f):
+def independent378(p, f, endpoint=930):
+    assert 888 < endpoint <= 1000
     # Recheck the earlier projection without either of the 236 tips.
     l, r = EXTRA['arcs378']
     assert [l[0], r[0]] == [[378, 387, 111], [378, 479, 112]]
@@ -53,9 +54,9 @@ def independent378(p, f):
     def collision(w, local):
         return paired(w, local) or covered(w, 550*(Q//1000), 573*(Q//1000))
 
-    middle = r[:2]+[[[-1, 1, 888, 930]]]
+    middle = r[:2]+[[[-1, 1, 888, endpoint]]]
     print('378 with bridge', joint(p, l, middle, rows, test=collision, depth_limit=32))
-    return free, [[-1, 1, 930, 1000], free[1]]
+    return free, [[-1, 1, endpoint, 1000], free[1]]
 
 
 def verify(patch, fine=False):
