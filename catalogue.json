@@ -2003,8 +2003,25 @@
       "c": "data",
       "k": 1,
       "a": "hot",
+      "t": "2027-01-01",
+      "b": "2026-08-27",
+      "surface": "jurassic",
+      "d": "Every dinosaur, pterosaur and sea reptile in the Paleobiology Database on one globe: 26,503 finds, 2,056 kinds, 7,615 papers. Drag the clock and the continents move, with each fossil riding its own plate back to where it was buried, over a sea painted in the colour geologists print for that age. Look up any animal, tap the ground to see what is nearest and where that spot used to be, or start with fourteen places that have a story, from Mary Anning’s beach to a mountain near the South Pole. Two of them you can walk into. Locations are rounded on purpose.",
+      "tags": [
+        "webgl2",
+        "map",
+        "plate-tectonics"
+      ]
+    },
+    {
+      "n": "jurassic forest",
+      "u": "https://jurassic.mino.mobi/forest/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
       "t": "2026-08-27",
       "b": "2026-08-27",
+      "p": "jurassic",
       "surface": "jurassic",
       "d": "A Middle Jurassic forest floor in the dark, walked by ear. The nine ensiferans of Gu et al. 2026 sing, and the sound changes as you move because the physics says it should — ISO 9613 atmospheric absorption and dense-foliage scattering over spherical spreading, inverted by bisection to draw each singer’s audible radius on the map. The synthesiser is the animal: a bandlimited impulse train at the tooth-strike rate driving a two-pole resonator at the mirror-cell frequency, so syllable length is not a parameter but falls out of teeth × spacing / strike rate. The file is a shape rather than a number — the published inter-tooth spacing curves are the paper’s actual argument, so Archaboilus warbles and Allaboilus clicks-then-bursts on their own. The Rust kernel holds no palaeontology and the palaeontology holds no physics; every value carries a provenance tag rendered beside it, and the selftest fails if a carrier stops claiming published. The pitch is theirs; the rhythm is ours, and the page says so.",
       "tags": [

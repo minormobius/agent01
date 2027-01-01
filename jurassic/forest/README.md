@@ -59,7 +59,7 @@ Rebuild the engine after touching `engine-rs/`:
 ```bash
 cd engine-rs
 cargo build --target wasm32-unknown-unknown --release
-cp target/wasm32-unknown-unknown/release/jurassic_engine.wasm ../engine/jurassic.wasm
+cp target/wasm32-unknown-unknown/release/jurassic_engine.wasm ../forest/engine/jurassic.wasm
 ```
 
 `?plot=<n>` is a permalink: the same number grows the same forest anywhere.

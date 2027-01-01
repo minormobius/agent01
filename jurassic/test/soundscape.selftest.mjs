@@ -4,7 +4,7 @@
 // than the Rust source. The crate has its own `cargo test` (see
 // engine-rs/src/tests.rs) and that is where the acoustics are proved; this file
 // exists to catch the failure that one cannot — a stale or mis-built
-// jurassic.wasm shipping alongside a green crate. If the artifact in engine/
+// jurassic.wasm shipping alongside a green crate. If the artifact in forest/engine/
 // does not reproduce ISO 9613-2 Table 2, the site is lying and this goes red.
 //
 // It also gates the half of the surface that is data: the roster's provenance
@@ -13,14 +13,14 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { SPECIES, EARS, MAMMAL_LOCALISATION_Q, threshold } from '../js/fauna.js';
-import { buildPlot } from '../js/scene.js';
+import { SPECIES, EARS, MAMMAL_LOCALISATION_Q, threshold } from '../forest/js/fauna.js';
+import { buildPlot } from '../forest/js/scene.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 let failures = 0;
 const ck = (c, m) => { if (c) console.log(`  ✓ ${m}`); else { failures++; console.error(`  ✗ ${m}`); } };
 
-const bytes = readFileSync(join(HERE, '..', 'engine', 'jurassic.wasm'));
+const bytes = readFileSync(join(HERE, '..', 'forest', 'engine', 'jurassic.wasm'));
 const { instance } = await WebAssembly.instantiate(bytes, {});
 const ex = instance.exports;
 

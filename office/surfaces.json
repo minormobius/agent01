@@ -1400,6 +1400,15 @@
    "parent": null
   },
   {
+   "id": "jurassic forest",
+   "name": "jurassic forest",
+   "url": "https://jurassic.mino.mobi/forest/",
+   "cat": "data",
+   "commits": 2,
+   "age": "hot",
+   "parent": "jurassic"
+  },
+  {
    "id": "perp",
    "name": "perp",
    "url": "https://fin.mino.mobi/perp/",

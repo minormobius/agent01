@@ -1,8 +1,9 @@
 # Keep the deployed bundle to the website itself — not the Rust crate, the test
-# harness, or node bookkeeping. (README.md stays; index.html links to it.)
+# harness, or node bookkeeping. (forest/README.md stays; the forest page links to it.)
 engine-rs/
 test/
 dilophosaurus/tools/
+tools/
 node_modules/
 package.json
 package-lock.json

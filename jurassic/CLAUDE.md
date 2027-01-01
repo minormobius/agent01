@@ -4,14 +4,16 @@
      the script will not overwrite it. Repo-wide rules live in ../CLAUDE.md;
      the index of all surfaces is ../docs/SURFACES.md. -->
 
-A Middle Jurassic forest floor you can walk around in, in the dark, by ear. The
-nine ensiferans of Gu et al. 2026 sing; you move a listener among them and the
-sound changes because the physics says it should.
+Three things on one host, sharing nothing but fonts and links:
 
-The surface has a second half, [`dilophosaurus/`](dilophosaurus/): a sourced page
-about one animal, and a game in which you are it. The two share nothing but the
-host. Everything from "The one thing to understand" to "Working on it" is about
-the forest; the other half has its own section below.
+| path | what | its section below |
+|---|---|---|
+| `/` | **the fossil map**: every dinosaur, pterosaur and sea reptile on record, on a globe whose continents move. The front door; everything else is a place on it | The map |
+| [`/dilophosaurus/`](dilophosaurus/) | a sourced page about one animal, and a game in which you are it | `dilophosaurus/` |
+| [`/forest/`](forest/) | a Middle Jurassic forest floor walked by ear: the nine ensiferans of Gu et al. 2026 sing and you move among them. It was `/` until 2027-01-01, so `/?plot=7` still redirects there | The forest |
+
+New deep dives (a flyer, a swimmer, a kart race) get their own directory and a `live`
+entry in `atlas/js/sites.js`; the map is how people find them.
 
 ## Facts
 
@@ -30,15 +32,54 @@ the forest; the other half has its own section below.
 Machine-readable entry: [`deploy-registry.json`](../deploy-registry.json) →
 `surfaces[]` where `surface == "jurassic"`.
 
-## The one thing to understand before changing anything
+## The map
 
-**The Rust kernel contains no palaeontology, and `js/fauna.js` contains no
+`index.html` + `atlas/`. No build on the server and no libraries.
+
+| file | holds |
+|---|---|
+| `atlas/data/finds.json`, `earth.json` | **generated** by `tools/atlas.mjs`: the Paleobiology Database gathered into places, and today's coastlines cut up by plate with each plate's turn every 5 million years |
+| `atlas/js/sites.js` | the fourteen places with a story. Hand-written; `tell` rests on the `refs` under it |
+| `atlas/js/silhouettes.js` | **generated** by `tools/silhouettes.mjs` from PhyloPic (public domain and CC BY only, credited on the page) |
+| `atlas/js/data.js`, `time.js` | unpacking, counting, plate turns; stages and their colours. No DOM, so the selftest runs them |
+| `atlas/js/globe.js` | the WebGL2 globe: camera, drawing, picking |
+| `atlas/js/app.js` | the page: clock, pins, panels, search, hands |
+
+```bash
+npm i --prefix <cache> mapshaper earcut
+NODE_USE_ENV_PROXY=1 node jurassic/tools/atlas.mjs --cache <cache>   # refetches whatever the cache lacks
+node jurassic/tools/silhouettes.mjs
+node jurassic/test/atlas.selftest.mjs
+```
+
+Things to keep:
+
+- **Locations are coarse on purpose**: a tenth of a degree, half a degree on and around the
+  Navajo Nation. `atlas.mjs` rounds before anything is written and the selftest checks it.
+  Do not sharpen them, and do not put a quarry in the text.
+- **The outlines are today's coasts carried along**, not ancient shorelines, and the page
+  says so. So is the fact that a blank is often just a place nobody has dug.
+- **Everything that moves rides a plate.** A find, a site, a tapped spot and a continent's
+  name each hold a plate number and a position today; `spin(E.q(plate), v)` puts it where
+  it was. The four known answers in the selftest came from GPlates separately.
+- **When an animal lived** is the span of its well-dated finds without the odd one out at
+  either end (`data.js`). Raw, one doubtful bone makes Stegosaurus fifty million years longer.
+- **A panel never covers what it is about.** `fit()` gives the globe the space the panel
+  leaves, and the globe slides there: a sheet below on an upright phone, a column beside it on
+  a phone lying down and on a desktop. A tap on the sea puts it away.
+- **The sea is the colour of the age** (ICS colours, calmed a little), so dots carry a paper
+  ring and group colours are only ever used for groups. The five named groups were checked for
+  colour blindness, every pair; recheck all pairs if you change one.
+
+## The forest: the one thing to understand before changing anything
+
+**The Rust kernel contains no palaeontology, and `forest/js/fauna.js` contains no
 physics.** That line is the design.
 
 - `engine-rs/` knows about resonators, files, impulse trains and air. It has
   never heard of an insect. Every voice is pushed in at runtime by `add_voice`
   plus `set_voice_file` and `set_voice_stroke`.
-- `js/fauna.js` is the palaeontology: the nine taxa, their carrier frequencies,
+- `forest/js/fauna.js` is the palaeontology: the nine taxa, their carrier frequencies,
   quality factors, tooth counts and file shapes, plus four audiograms. Every
   value carries a `from` tag and the page renders it beside the number.
 
@@ -113,7 +154,7 @@ Three layers, in the order sound travels:
    panning plus an interaural delay, gains ramped across each block so walking
    does not zip, and a `tanh` knee on the bus.
 
-`js/engine.js` runs **two instances of the same module**: one in the
+`forest/js/engine.js` runs **two instances of the same module**: one in the
 AudioWorklet that renders, one on the main thread that answers the map's
 questions. Every mutation goes to both from one place. Do not let the map do its
 own propagation arithmetic — a second implementation is a second thing that can
@@ -157,7 +198,8 @@ be wrong.
 ```bash
 cd jurassic/engine-rs && cargo test --release     # the acoustics: ISO table, A. musicus, aliasing
 node jurassic/test/soundscape.selftest.mjs        # the COMMITTED artifact + the roster + the ecology
-node jurassic/test/dilophosaurus.selftest.mjs     # the other half: citations, bake, endings, anatomy
+node jurassic/test/atlas.selftest.mjs             # the map: catalogue, plates, places, coarse locations
+node jurassic/test/dilophosaurus.selftest.mjs     # the page and the game: citations, bake, endings, anatomy
 node scripts/preflight.mjs                        # runs the selftests as part of the sweep
 ```
 
@@ -167,16 +209,16 @@ After **any** change under `engine-rs/`, rebuild and commit the artifact:
 cd jurassic/engine-rs
 cargo test --release
 cargo build --target wasm32-unknown-unknown --release
-cp target/wasm32-unknown-unknown/release/jurassic_engine.wasm ../engine/jurassic.wasm
+cp target/wasm32-unknown-unknown/release/jurassic_engine.wasm ../forest/engine/jurassic.wasm
 node ../test/soundscape.selftest.mjs
 ```
 
 CI does this too (`build-jurassic-wasm.yml`), but the site has **no JS
-fallback** — the module *is* the audio — so a stale `engine/jurassic.wasm` is a
+fallback** — the module *is* the audio — so a stale `forest/engine/jurassic.wasm` is a
 broken site, not a degraded one. The selftest gates the artifact rather than the
 source precisely to catch that.
 
-To change the acoustics of a species, edit `js/fauna.js` and nothing else. To
+To change the acoustics of a species, edit `forest/js/fauna.js` and nothing else. To
 change how stridulation works, edit `engine-rs/src/synth.rs` and rebuild.
 
 ## `dilophosaurus/`: the page and the game
@@ -250,7 +292,7 @@ domain)` in its log has not shipped, whatever colour it went**
 
 ## Attribution
 
-Gu, J.-J., Montealegre-Z, F., Jonsson, T., Woodrow, C., Celiker, E., Islam,
+The forest: Gu, J.-J., Montealegre-Z, F., Jonsson, T., Woodrow, C., Celiker, E., Islam,
 M. N., Linde, J. B., Sarria-S, F. A., Shi, F., Song, H., Robert, D. & Ren, D.
 (2026) *Reconstruction of an extinct soundscape reveals ultrasonic
 communication in the Jurassic*, **PNAS 123(36):e2615107123**. Open access,
@@ -260,6 +302,10 @@ counts and file profiles are used here with attribution on the page itself.
 Also: Gu, Engel & Ren (2012) *PNAS* **109**:3868, on *Archaboilus musicus* —
 the precedent this assemblage extends.
 
-This site is not a reproduction of the paper's figures and does not claim to be
+The map: Paleobiology Database (CC BY 4.0), Merdith et al. 2021 by way of the GPlates Web
+Service, International Commission on Stratigraphy by way of Macrostrat (CC BY 4.0), and
+PhyloPic's artists, all credited under "How it is made".
+
+The forest is not a reproduction of the paper's figures and does not claim to be
 one; it is an instrument built to think with, and it labels every number by
 where it came from.

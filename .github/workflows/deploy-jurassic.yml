@@ -1,7 +1,8 @@
 name: Deploy Jurassic
 
-# Static site + committed Rust/WASM audio kernel → Cloudflare Worker (assets
-# binding) at jurassic.mino.mobi. Every sample and every metre of propagation is
+# The fossil map (/), the Dilophosaurus page and game (/dilophosaurus/) and the
+# Daohugou forest (/forest/), static, → Cloudflare Worker (assets binding) at
+# jurassic.mino.mobi. In the forest every sample and every metre of propagation is
 # computed client-side, so there are no secrets beyond the shared Cloudflare
 # credentials. The wasm artifact is built and committed by
 # build-jurassic-wasm.yml; this workflow just ships what is in the repo.
@@ -40,6 +41,11 @@ jobs:
       - name: Gate on the surface selftest
         run: node test/soundscape.selftest.mjs
 
+      # The map at /: the catalogue adds up, the continents are where the plate model
+      # puts them, every place has sources, and no location is sharper than promised.
+      - name: Gate on the fossil map selftest
+        run: node test/atlas.selftest.mjs
+
       # /dilophosaurus/: citations land, the page is baked, the game's endings and
       # injuries match the museum records, the animal measures what we say.
       - name: Gate on the Dilophosaurus selftest
@@ -57,7 +63,7 @@ jobs:
         continue-on-error: true
         run: |
           for attempt in 1 2 3 4 5 6 7 8; do
-            if curl -fsS https://jurassic.mino.mobi/ | grep -qi 'Jurassic'; then
+            if curl -fsS https://jurassic.mino.mobi/ | grep -qi 'Where the dinosaurs are'; then
               echo "✓ jurassic is live"; exit 0
             fi
             echo "  attempt $attempt: not yet, sleeping…"; sleep 10
@@ -67,8 +73,8 @@ jobs:
       - name: Verify the engine is served with the right type
         continue-on-error: true
         run: |
-          ct=$(curl -fsSI https://jurassic.mino.mobi/engine/jurassic.wasm | tr -d '\r' | awk 'tolower($1)=="content-type:"{print $2}')
-          echo "engine/jurassic.wasm → ${ct:-<none>}"
+          ct=$(curl -fsSI https://jurassic.mino.mobi/forest/engine/jurassic.wasm | tr -d '\r' | awk 'tolower($1)=="content-type:"{print $2}')
+          echo "forest/engine/jurassic.wasm → ${ct:-<none>}"
           case "$ct" in
             application/wasm*) echo "✓ served as application/wasm" ;;
             *) echo "⚠️ not application/wasm — WebAssembly.instantiateStreaming would reject it. The loader uses arrayBuffer() so the site still works, but this is worth knowing." ;;
