@@ -70,6 +70,22 @@ W_=np.array([[i,j,6-i-j] for i in range(7) for j in range(7-i)])/6.;Q_=np.einsum
 for a,b in FAR:
     if np.linalg.norm(cen[a]-cen[b])<1.2+NEAR and dist(Q_[a],Q_[b])<NEAR: PR_.append((a,b,set(T[a])&set(T[b]),'far'))
 exec(S0[CUT0:S0.index("if os.environ.get('PULL'): pull(")])
+_W=np.array([[i,j,10-i-j] for i in range(11) for j in range(11-i)])/10.
+def realised(x):
+    """Order of the layers over each base face in the real sheet: a pair is compared along the face normal only where the two shadows overlap. No overlap, no order; both ways at once counts as wrong (None)."""
+    o={}
+    for bf,ks in fib.items():
+        nn=norm[bf]
+        for a,b in itertools.combinations(ks,2):
+            A,B=(x[[ix[cor[k][c]] for c in bf]] for k in (a,b));s=[]
+            for X_,Y_,g in ((A,B,1),(B,A,-1)):
+                m=np.cross(Y_[1]-Y_[0],Y_[2]-Y_[0]);den=nn@m
+                if abs(den)<1e-9: continue
+                p=_W@X_;h=((Y_[0]-p)@m)/den;z=p+h[:,None]*nn;ins=abs(h)>1e-12
+                for i in range(3): ins&=(np.cross(Y_[(i+1)%3]-Y_[i],z-Y_[i])@m)>-1e-12
+                s+=list((h[ins]<0)==(g==1))
+            if s: o[a,b]=True if all(s) else False if not any(s) else None
+    return o
 oo=[lit(*p) for p in map(tuple,json.load(open(os.environ['ORDER']))['order'])];assert SV.solve(assumptions=oo);mo=set(SV.get_model())
 OLD={(tuple(a),tuple(b)):np.array(n) for a,b,n in D.get('planes',[])}
 def frame(Y,t): e=Y[t[1]]-Y[t[0]];e=e/np.linalg.norm(e);n=np.cross(e,Y[t[2]]-Y[t[0]]);n=n/np.linalg.norm(n);return np.c_[e,np.cross(n,e),n]
