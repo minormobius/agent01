@@ -3,6 +3,7 @@
 engine-rs/
 test/
 dilophosaurus/tools/
+kansas/tools/
 tools/
 node_modules/
 package.json

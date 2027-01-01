@@ -2006,7 +2006,7 @@
       "t": "2027-01-01",
       "b": "2026-08-27",
       "surface": "jurassic",
-      "d": "Every dinosaur, pterosaur and sea reptile in the Paleobiology Database on one globe: 26,503 finds, 2,056 kinds, 7,615 papers. Drag the clock and the continents move, with each fossil riding its own plate back to where it was buried, over a sea painted in the colour geologists print for that age. Look up any animal, tap the ground to see what is nearest and where that spot used to be, or start with fourteen places that have a story, from Mary Anning’s beach to a mountain near the South Pole. Two of them you can walk into. Locations are rounded on purpose.",
+      "d": "Every dinosaur, pterosaur and sea reptile in the Paleobiology Database on one globe: 26,503 finds, 2,056 kinds, 7,615 papers. Drag the clock and the continents move, with each fossil riding its own plate back to where it was buried, over a sea painted in the colour geologists print for that age. Look up any animal, tap the ground to see what is nearest and where that spot used to be, or start with fourteen places that have a story, from Mary Anning’s beach to a mountain near the South Pole. Three of them you can go into. Locations are rounded on purpose.",
       "tags": [
         "webgl2",
         "map",
@@ -7851,6 +7851,40 @@
       "p": "dilophosaurus",
       "surface": "jurassic",
       "d": "Pilot a Dilophosaurus through eight years on a Kayenta riverbank in about eleven minutes. Hunt, fish, face down rivals with your crest, and mind your arms: the eight injuries you can pick up are the eight on the real skeleton. Where and how you die decides which museum specimen you become. A hand-written WebGL2 engine, with sculpted animals and feet that do not slide.",
+      "tags": [
+        "webgl2",
+        "webaudio",
+        "game"
+      ]
+    },
+    {
+      "n": "the kansas sea",
+      "u": "https://jurassic.mino.mobi/kansas/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2027-01-01",
+      "b": "2027-01-01",
+      "p": "jurassic",
+      "surface": "jurassic",
+      "d": "Kansas was under water 85 million years ago, and this page is a dive through it. Scroll from Pteranodon over the waves to Tylosaurus, then down to the dark floor and out into the chalk, with the sea alive behind the words. A food web where every arrow is a real fossil, a mosasaur you can grow from newborn to giant, nine animals to call up and turn around, and 91 sources that each say how much of them was read.",
+      "tags": [
+        "webgl2",
+        "svg",
+        "bibliography"
+      ]
+    },
+    {
+      "n": "live in the kansas sea",
+      "u": "https://jurassic.mino.mobi/kansas/play/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2027-01-01",
+      "b": "2027-01-01",
+      "p": "the kansas sea",
+      "surface": "jurassic",
+      "d": "Two lives in one Cretaceous sea. As Pteranodon, circle up under the clouds and drop on the shoals, and mind what is under you while you float. As Tylosaurus, start two metres long with everything bigger than you, and grow until nothing is. Have young and carry on as one of them, for as long as you can. However you die, you become a real fossil in a real museum drawer, or nobody finds you.",
       "tags": [
         "webgl2",
         "webaudio",

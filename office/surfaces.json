@@ -4883,6 +4883,24 @@
    "parent": "dilophosaurus"
   },
   {
+   "id": "the kansas sea",
+   "name": "the kansas sea",
+   "url": "https://jurassic.mino.mobi/kansas/",
+   "cat": "data",
+   "commits": 2,
+   "age": "hot",
+   "parent": "jurassic"
+  },
+  {
+   "id": "live in the kansas sea",
+   "name": "live in the kansas sea",
+   "url": "https://jurassic.mino.mobi/kansas/play/",
+   "cat": "games",
+   "commits": 2,
+   "age": "hot",
+   "parent": "the kansas sea"
+  },
+  {
    "id": "poll/evaluation.html",
    "name": "evaluation",
    "url": "https://poll.mino.mobi/evaluation.html",

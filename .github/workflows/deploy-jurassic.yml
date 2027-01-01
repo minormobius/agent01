@@ -51,6 +51,11 @@ jobs:
       - name: Gate on the Dilophosaurus selftest
         run: node test/dilophosaurus.selftest.mjs
 
+      # /kansas/: the same for the Kansas sea, and both animals can live a life,
+      # grow up and hand it on.
+      - name: Gate on the Kansas sea selftest
+        run: node test/kansas.selftest.mjs
+
       - name: Install wrangler
         run: npm install wrangler
       - name: Deploy worker + assets

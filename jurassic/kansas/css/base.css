@@ -1,0 +1,13 @@
+/* Shared by the page and the game. The colours are the Smoky Hill chalk's own:
+   cream and ochre beds, iron red, and the sea that laid them down. */
+@font-face { font-family: Overpass; src: url(../../dilophosaurus/fonts/overpass.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url(../../dilophosaurus/fonts/stix-two.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url(../../dilophosaurus/fonts/stix-two-italic.woff2) format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+:root {
+  --sans: Overpass, 'Highway Gothic', 'Segoe UI', system-ui, sans-serif;
+  --serif: 'STIX Two Text', 'Times New Roman', Times, serif;
+  --ink: #062a35; --deep: #0a3f4c; --sea: #0d6b78; --shoal: #7cc4c0; --foam: #e3f1ec;
+  --chalk: #f6efdd; --chalk-2: #e9dcbd; --ochre: #d8952f; --ochre-2: #8a5a12; --red: #c8442a; --red-2: #ff8a6b;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }

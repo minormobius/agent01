@@ -4,15 +4,16 @@
      the script will not overwrite it. Repo-wide rules live in ../CLAUDE.md;
      the index of all surfaces is ../docs/SURFACES.md. -->
 
-Three things on one host, sharing nothing but fonts and links:
+Four things on one host, sharing nothing but fonts and links:
 
 | path | what | its section below |
 |---|---|---|
 | `/` | **the fossil map**: every dinosaur, pterosaur and sea reptile on record, on a globe whose continents move. The front door; everything else is a place on it | The map |
 | [`/dilophosaurus/`](dilophosaurus/) | a sourced page about one animal, and a game in which you are it | `dilophosaurus/` |
+| [`/kansas/`](kansas/) | the Kansas sea: a page you dive through, from Pteranodon to the sea floor, and a game with two lives in it | `kansas/` |
 | [`/forest/`](forest/) | a Middle Jurassic forest floor walked by ear: the nine ensiferans of Gu et al. 2026 sing and you move among them. It was `/` until 2027-01-01, so `/?plot=7` still redirects there | The forest |
 
-New deep dives (a flyer, a swimmer, a kart race) get their own directory and a `live`
+New deep dives (a kart race, a fight) get their own directory and a `live`
 entry in `atlas/js/sites.js`; the map is how people find them.
 
 ## Facts
@@ -200,6 +201,7 @@ cd jurassic/engine-rs && cargo test --release     # the acoustics: ISO table, A.
 node jurassic/test/soundscape.selftest.mjs        # the COMMITTED artifact + the roster + the ecology
 node jurassic/test/atlas.selftest.mjs             # the map: catalogue, plates, places, coarse locations
 node jurassic/test/dilophosaurus.selftest.mjs     # the page and the game: citations, bake, endings, anatomy
+node jurassic/test/kansas.selftest.mjs            # the same for the Kansas sea, plus two bots that live whole lives
 node scripts/preflight.mjs                        # runs the selftests as part of the sweep
 ```
 
@@ -273,6 +275,45 @@ Things to keep:
   finger, so `play.js` sends one: anything tappable during play must work with a thumb on the stick.
 - `?still` keeps the page's hero a photograph; `?touch` forces the touch layout
   in the game; `?keep` lets a test read the canvas back.
+
+## `kansas/`: the page and the game
+
+`/kansas/` is one world with two lives in it. `/kansas/play/` is the game: fly as Pteranodon or
+swim as Tylosaurus, endlessly, carrying on as your own young. `/kansas/` is the page, and it is a
+dive: the same live sea sits behind the text and scrolling takes the animal down through it.
+No build on the server, no libraries. It borrows only fonts from `dilophosaurus/`.
+
+**`index.html` is baked. Do not edit it.** Edit `tools/page.html` or the data modules, then:
+
+```bash
+node jurassic/kansas/tools/bake.mjs          # page.html + js/*.js → index.html
+node jurassic/kansas/tools/bots.mjs 4        # two patient players live whole lives; tuning shows here
+node jurassic/test/kansas.selftest.mjs
+```
+
+| file | holds |
+|---|---|
+| `js/sources.js`, `js/notes.js`, `js/fossils.js`, `js/neighbours.js` | the bibliography (with `read`, as above), the 41 field notes, the 13 endings and `MEALS` (the food web: every arrow is a fossil), the nine animals you can call up |
+| `js/skeleton.js`, `js/figures.js`, `js/words.js` | the drawings as SVG strings, and the words that go with them. No DOM |
+| `js/dive.js` | the sea behind the page: scroll to depth, which animal, where on the screen it goes |
+| `engine/bodies.js`, `tools/clay.mjs`, `tools/sculpt.mjs` | skeletons and sculpture → `engine/animals.bin.gz` (committed; `sculpt.mjs --check`). Re-run `tools/outlines.mjs` after it |
+| `engine/sim.js` | both lives and everyone else. No DOM and seeded, so the bots and the selftest run it |
+| `engine/sea.js` | the swell, the floor and the thermals, once in JS and once as GLSL from the same numbers |
+| `engine/stage.js`, `render.js`, `shaders.js`, `rig.js` | a `Sim` on a canvas |
+| `play/` | the shell: input, cards, labels, endings. `stick.js` steers, it does not walk |
+
+Things to keep:
+
+- **Each scene is seen from one side of the surface.** The camera never sits half in the water;
+  it crosses with a wash of foam (`stage.on.cross`).
+- **The page's text sits on a scrim, not in boxes,** and the scrim lifts where there is a `.gap`.
+  The animal goes to the clearest gap on the screen. Keep a gap between sections or nobody sees it.
+- **Popups** follow the Dilophosaurus rules: over the top of the screen on a phone, never over the
+  animal, closed by a tap, also with a thumb on the stick. News waits while a note is open.
+- **The 2010 Platecarpus implied a tail fluke from its bones; the 2013 mosasaur from Jordan showed
+  one.** No Tylosaurus has an outline. Ours is borrowed and the page says so.
+- Without WebGL 2, with reduced motion, or with `?still`, the page is plain colour and two
+  pictures, and loses nothing else. `?life=tylo|ptera` starts the game at once.
 
 ## Deploying
 
