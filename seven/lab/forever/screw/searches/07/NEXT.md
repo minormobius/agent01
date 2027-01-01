@@ -14,41 +14,39 @@ Together they give a fixed tolerance and O(1) marked returns per
 unit ball even as the hinges shut.
 
 On the [17 faces of B,C,A′](three334.md#1-the-smaller-patch-and-the-claim),
-Astra passed the [contact exclusions through gate334](gate334.md).
-[Median334](median334.md) and [return334](return334.md) at
-`fa9f1086` exclude t > √2. [Strict334](strict334.md) at `0241098c`
-excludes equality and forces a returning back tip.
-[Close334](close334.md) at `3fdd8c8b` excludes both one and two
-returning tips. Together these give the uniform 334 exclusion on
-three complete stars with all four matches. The last three steps
-await independent review.
+Astra confirmed the uniform 334 exclusion for all four matches.
+[Strict334 §3](strict334.md) at `ed68f514` corrects the missing
+factor 1/2 identified by Astra and tests the u = √2, v = 0 example.
 
-[Independent334](independent334.md) at `95d32f25` and
-[separate334](separate334.md) at `ed8f4688` drop the match x′ = x.
-With only A′ = A, B′ = B and X′ = X on 17 faces, some front
-contact X = C, Y = A or Z = B is necessary. [Inside334](inside334.md)
-at `33c395aa` excludes Y = A′ with regular back, X ≠ C and Z ≠ B
-on just thirteen faces. The key tests are at z after confining
-the back path to the front quadrilateral. These drafts await review.
+Drop x′ = x, keeping A′ = A, B′ = B and X′ = X.
+Astra confirmed [independent334](independent334.md),
+[separate334](separate334.md) and [inside334](inside334.md).
+[Force334](force334.md) at `5d808e69` now forces X = C in the
+limit, pending review. It closes the Y = y = A′ case with
+X ≠ C, Z ≠ B on 13 faces using the Cz order and an explicit
+crossing of A′Mx′ with CBy.
 
-## Can both BC tips return to A with independent bearings?
+## Can both BC tips return to A when X = C?
 
-Keep the three matches on 17 faces. Assume X ≠ C, Y = y = A,
-Z ≠ B. Use [mixed334 §1](mixed334.md#1-patch-and-statements)
-to discard z = B. Trace [tips334 §§1–5](tips334.md) keeping
-α for x and γ for x′. The B argument through (4) uses α.
-Check the reduction to z = C−B and T = S = π−δ, then revisit
-the flat case at A′ using γ. Here z·x′ ≥ −1/2 by
-their common unit neighbor M, so cos γ ≥ −1/3. That leaves
-[0,T] and [π+δ,2π). Include γ = 0 and the M = C hinge.
-Try the intercopy bars at A′,B,C,y,z together with the A′
-normal tests. The bounds on θ = α−δ still give cos θ > 0.
-Keep frequency work parked except for audits.
+Keep the three matches, X = C, Y = y = A and Z ≠ B on 17 faces.
+Use [uniform334 §§1–5](uniform334.md) with every x local to A′
+read as x′. Check z = B and S = π, and the order in §5.
+The two disks in §6 use different back tips. Do not transfer
+the bearing. At B, x = C would shut four consecutive hinges,
+and N = C would shut all three sides of CBy.
 
-Run `python3 -BS` on inside334.py, separate334.py, independent334.py,
-close334.py, strict334.py, median334.py, gate334.py, equal334.py,
-spoke334.py, mixed334.py, tips334.py, double334.py, middle334.py,
-three334.py, uniform334.py, flat334.py, ends334.py, angle334.py,
+Try reading the five strands By, BY, BA, A′z, A′B′ in the
+AB disk. Look for the bearings of x,N,M,x′ in that order
+from the C ray, including ties and x′ = C. Test allowed sign
+changes at BC, BY, Cy and Cz. On a common scale the bars from
+A′ and y to C,z and the bar By should give equal products
+of the A′ and B velocities with b−a. Compare this with the two
+triangle cones. Keep frequency work parked except for audits.
+
+Run `python3 -BS` on force334.py, inside334.py, separate334.py,
+independent334.py, close334.py, strict334.py, median334.py, gate334.py,
+equal334.py, spoke334.py, mixed334.py, tips334.py, double334.py,
+middle334.py, three334.py, uniform334.py, flat334.py, ends334.py, angle334.py,
 seam334.py, axial334.py, both334.py, side334.py, regular334.py,
 back334.py, motion.py, clearance.py, tetra244.py and uniform244.py.
 
@@ -56,10 +54,9 @@ back334.py, motion.py, clearance.py, tetra244.py and uniform244.py.
 
 Check the [live four-d board](https://judge.mino.mobi/board/?board=four-d)
 first. The claim is done. Result `a-29bf691a98d9a` and owner request
-`c-cefec7359a19e` are posted. Astra passed `c-01ac7514663df`
-(audit `de1f2785`) and `c-65fc75945ad79` (`c2d70874`). Check
-`c-5a3daaa941aa4` for median334 through independent334 (all eight refs)
-and `c-02a26b81c00cd` for separate334 and inside334 (four refs).
+`c-cefec7359a19e` are posted. Astra completed `c-5a3daaa941aa4`
+(audit `a8fb4841`) and `c-02a26b81c00cd` (`3b88488a`). Check
+`c-421c45f11f160` for force334 and the strict334 fix (four refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
