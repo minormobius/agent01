@@ -856,6 +856,27 @@ If locks that never opened are allowed, there are eight: these and the same four
 
 **Pairs that slide apart are the thing to watch.** A pair with no overlap has no order any more, so a sheet with many of them only loosely follows the repeating order. They grow in number with the room.
 
+### 162 triangles at 0.80, and the shape does not repeat
+
+Grown from `near_fold_124` with the same order on the 396. All certified, in one piece, Euler number 1, both locks complete, checked again with [check_plain.py](check_plain.py), and no pair against the order.
+
+| Sheet | Triangles | Finished corners | Pairs slid apart | Farthest corner |
+| --- | ---: | ---: | ---: | ---: |
+| `near_fold_124` | 124 | 20 | 23 | 0.542 |
+| a run with room 0.64 | 126 | 22 | 31 | 0.613 |
+| `near_fold_139`, pulled in | 139 | 27 | 50 | 0.717 |
+| **`near_fold_162`** | **162** | **35** | 61 | **0.796** |
+| `near_fold_168`, gap 0.005 | 168 | 40 | 55 | 0.930 |
+| `near_fold_174`, as grown, gap 0.011 | 174 | 40 | 68 | 0.999 |
+
+The first four are at gap 0.001. The last two were not pulled in all the way, so they are not comparable. The 162 lies closer than the 140 and the 151 above, so those were only bad sheets, not a law of growth.
+
+**The typical corner does not move out as the sheet grows:** the middle corner is at 0.47, 0.46, 0.50, 0.51 for the first four. **The farthest one does**, from 0.54 to 0.80. It is mostly a corner of the old 124, not a new one, and the same few corners lead in several sheets (52, 69, 148, 189, 416). These sheets come from one another, so that is weak evidence. The runs with room 0.64 and 0.75 stopped at 126 and 139. Runs from the 162 with room 0.84 and 0.9, the second in another order of the 396, added nothing in 15 minutes. None of that shows a limit.
+
+**Do places that the symmetry carries into each other look alike? Hardly.** The symmetries of a repeating order only shift the folded picture, so the turn of each triangle away from its folded position can be compared directly ([alike.py](alike.py), states in `patches/states_396.json`). Two triangles in the same state differ by 26.9 degrees in the 124 and 28.7 in the 162. Triangles that merely face the same way in the fold differ by 26.8 and 31.2. Shuffling the states among those gives a median as low in 41% of trials for the 124 and in 1% for the 162 and the 174. So there is at most a faint likeness in the larger sheets, and no shape to copy from one place to the next.
+
+**Nor can there be an exact one.** Were the real sheet carried into itself by the same shifts, all those symmetries would be translations. Translations commute, so some symmetry other than the identity would fix every corner, which an embedded sheet cannot have. (Proposition 4 of [paper 1](../../../../../../../papers/p1/text.md) is the general form.) **So a sheet that keeps to this fold for ever must keep the order and change its shape without end.** If its distance stays bounded it must also have gaps that shrink to nothing, because exponentially many triangles then lie in a space that grows like a cube. Repeating one good piece is therefore not a route. What could work is a rule that lays the next ring into ever thinner gaps, or a proof that sheets of every size stay within one fixed distance.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -914,8 +935,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Grow `near_fold_124` with as little room as it will take (0.64, 0.7, 0.75) and compare at equal size: does the least room level off?
-1. Which triangles swing out, and do the same ones swing at places the symmetry of the order carries into each other?
+1. Can the inner part stay still while new rings go on? Fix the 124 (or its inner corners) as it lies in `near_fold_162` and grow only outside it. A construction ring by ring needs that.
+1. Farthest corner against size from several starts that do not come from one another.
 1. Pull `good_order_123` in by other routes: is 0.55 a price or a trap? The 51 round the hole needs only 0.35.
 1. Try arrangement B of `core_32`: no list of ours uses it, and it can avoid both knots.
 1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
