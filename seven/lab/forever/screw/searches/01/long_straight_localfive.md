@@ -30,8 +30,8 @@ The [attained set](long_straight_fivebridges.md) has two connected components, 4
 | Turn at 232 | 45 | 74 |
 | [Chain through 232](long_straight_chain232.md) | 49 | 73 |
 | [Chain through 235](long_straight_wings.md) | 53 | 72 |
-| [Two pairs](long_straight_pairarms.md) | 54 | 71 |
-| [Reflection at 479 with 233 or 234](long_straight_flip479.md) | 66 each | 69 then 68 |
+| [Two pairs](long_straight_pairarms.py) | 54 | 71 |
+| [Reflection at 479 with 233 or 234](long_straight_flip479.py) | 66 each | 69 then 68 |
 
 Run with assertions. Add `--fine --chain` to include the earlier exclusions and the minimum witness.
 
