@@ -59,7 +59,7 @@ On each sheet the first nine are singles. With the fifth disk and the new bridge
 
 Allow the tips to change but keep the fifth disk. For each single at least one tip in the union of its two incident tips and the bridge tips in its witnesses must change. The verifier selects disjoint sets proving **at least six and eight bridge changes** respectively to recover all nine. If the 38 patch tips stay fixed this becomes **at least seven and eight**. These costs are measured from the new placements. Do not add them to the earlier cost of eight from the reference sheets.
 
-The next test is forced on both sides. With the patch fixed, 313 must change 696, 329 must change 850 and 343 must change 957. Start with the entire free circle at 696 against fixed 833, then refit 311 with that same 696. A new choice of the 28-star patch remains possible if these tests fail. Neither a full sixth disk nor an induction to arbitrary depth follows.
+These disjoint groups alone suggest moving 696, 850 and 957. The [full-circle tests](long_straight_break656.md) now show that keeping the whole patch fixed prevents 313 and 329. See that note for a 29-star local construction changing one patch tip and the next dense obstruction. Neither a full sixth disk nor an induction to arbitrary depth follows.
 
 Run from this directory with assertions enabled.
 
