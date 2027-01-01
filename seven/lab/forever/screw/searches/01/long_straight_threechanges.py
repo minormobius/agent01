@@ -77,30 +77,45 @@ def classify(p, f):
                 mirrors += 1
     assert not hits and remain == {(552, 553), (588, 589), (590, 591)}
     print('empty pairs, old crossings, surviving pairs', empty, mirrors, sorted(remain))
-    return remain
+    return remain, scopes, rules, pairs
 
 
-def moving_pairs(p, f, remaining, bits):
+def moving_pairs(p, f, remaining, bits, jobs=None):
+    """A job uses one turning vertex and one or two reconstructed wings."""
+    if jobs is None:
+        jobs = [(p, row) for row in DATA['turns']]
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp)/'turn'
         options = ['-DSEVEN_FINE_GRID', '-ftrapv'] if bits == 44 else []
         subprocess.run(['g++', '-O3', '-std=c++20', *options,
                         Path(__file__).with_suffix('.cpp'), '-o', exe], check=True)
-        for key, first, a, b, old, new in DATA['turns']:
-            k, j, o, t, v, u = key
-            remaining.remove(tuple(sorted((k, j))))
-            assert len(set(key)) == 6 and first[0] == [o, t, v]
+        for base, (key, first, a, b, old, new) in jobs:
+            assert len(key) in (6, 8) and len(set(key)) == len(key)
+            assert all(0 <= i < 617 for i in key)
+            k, j, o, t, v, u = key[:6]
+            movers = {k, j}
+            triangles = [(o, t, k), (o, k, j), (o, j, u)]
+            if len(key) == 8:
+                l, endpoint = key[6:]
+                movers.add(l)
+                triangles.extend([(t, k, l), (t, endpoint, l)])
+            else:
+                key = key+[-1, -1]
+            remaining.remove(tuple(sorted(movers)))
+            assert first[0] == [o, t, v]
             assert a[0] == [233, 386, 109] and b[0] == [233, 553, 110]
-            h = [r for r in f if {k, j}.isdisjoint(r)]
-            expected = [tuple(sorted(r)) for r in [(o, t, k), (o, k, j), (o, j, u)]]
+            h = [r for r in f if movers.isdisjoint(r)]
+            expected = [tuple(sorted(r)) for r in triangles]
             assert set(f)-set(h) == set(expected)
             assert tuple(sorted((o, t, v))) in h and tuple(sorted((o, u))) in edges(h)
+            if len(movers) == 3:
+                assert tuple(sorted((t, endpoint))) in edges(h)
             assert {(109, 110, 233), (109, 233, 386), (110, 233, 553)} <= set(f)
-            # Remove the two old coordinates even in the native input.
-            w = p.copy()
-            w[k] = w[j] = p[0]
+            w = base.copy()
+            for i in movers:
+                w[i] = p[0]
             for edge, cases, ranges in (first, a, b):
-                if {k, j}.intersection(edge):
+                if movers.intersection(edge):
                     # The second bridge at 233 can be based on a moving
                     # endpoint. In that case we give it the entire circle.
                     assert not cases and not complement(ranges)
@@ -120,11 +135,13 @@ def moving_pairs(p, f, remaining, bits):
 
 def verify(patch, bits):
     p, f = retained(*patch, [])
-    moving_pairs(p, f, classify(p, f), bits)
+    remaining, scopes, rules, pairs = classify(p, f)
+    moving_pairs(p, f, remaining, bits)
     witness, _ = control(patch, *ARC['controls'][-1], {233, 236, 375, 376, 378})
     for i in (375, 427, 579):
         assert norm2(sub(witness[i], p[i])).lo > 0
     print('minimum for 233 alone', 3)
+    return scopes, rules, pairs
 
 
 if __name__ == '__main__':

@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Three changes force 386 · Only two triples remain with the four fans and bridge](long_straight_triple233.md)** · [Replay](long_straight_triple233.py) · [Cases](long_straight_triple233.json)
+
 **[Three old changes are necessary and sufficient for 233 alone](long_straight_threechanges.md)** · [Replay](long_straight_threechanges.py) · [Native checker](long_straight_threechanges.cpp)
 
 **[Four fans excluded on 47 old sites, including the disconnected branch](long_straight_crossing.md)** · [Replay](long_straight_crossing.py) · [Native checker](long_straight_crossing.cpp)
