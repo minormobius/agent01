@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A seven-change sixth disk must move 566 or 567 · 12 choices, 9 with 292](long_straight_free531.md)** · [Checker](long_straight_free531.py) · [Integer cover](long_straight_free531.cpp)
+
 **[Reusing the 291 projection with moving 569 · 13 choices, 10 with 292](long_straight_partners569.md)** · [Table](long_straight_remaining13.json) · [Checker](long_straight_partners569.py)
 
 **[Three fixed sets exclude fourteen more patterns · 24 choices, 21 with 292](long_straight_remaining24.md)** · [Table](long_straight_remaining24.json) · [Checker](long_straight_turn312.py)
@@ -285,6 +287,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[A seven-change sixth disk must move 566 or 567 · 12 choices, 9 with 292](long_straight_free531.md)** · [Checker](long_straight_free531.py) · [Integer cover](long_straight_free531.cpp)
 
 **[Reusing the 291 projection with moving 569 · 13 choices, 10 with 292](long_straight_partners569.md)** · [Table](long_straight_remaining13.json) · [Checker](long_straight_partners569.py)
 
