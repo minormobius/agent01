@@ -31,6 +31,7 @@ Files ending `.gz` are gzip **as content**, opened in the page with `Decompressi
 - `rows.gz` one entry per text, columns. `text/NNN.gz` 128 texts each. `names.gz` designations and museum numbers.
 - `lexicon.gz` every spelling with its gloss; `post/NN.gz` which texts each is on (varint deltas).
 - `sites.json`, `years.json` (year names), `finds.json` (stories), `signs.json` (reading to sign).
+- `recheck.json` hand-recorded: how many leads were compared with CDLI's current text, and which it has corrected.
 - `sums.gz` the leads; `words.json` counts by year; `stats.json` every headline number the pages quote.
 - `slope.webp`, `height.webp`, `land.json` the ground. Slopes are baked, the light is not.
 
@@ -40,7 +41,7 @@ carries its references; don't add a claim without one.
 Rebuild (sources in the head of each tool):
 
 ```bash
-node ur/tools/build-texts.mjs --corpus <mtaac clone>/ur3_corpus_data --sites <cigs>.csv
+node ur/tools/build-texts.mjs --corpus <mtaac clone>/ur3_corpus_data --sites <cigs index>.csv
 node ur/tools/build-signs.mjs --osl <oracc/osl clone>/00lib/osl.asl
 node ur/tools/build-extras.mjs        # words.json, downloads/, and the luck baselines. Run after build-texts
 python3 ur/tools/build-land.py --tiles <dir> --ne <dir>
@@ -53,9 +54,16 @@ node ur/test/serve.mjs 8787           # local server with the same fallback as C
 - **The sum checker** (`js/num.js`, `js/sums.js`) runs live on the tablet page and over the whole
   corpus at build. 30% of totals verify; with totals shuffled between tablets, 1% do.
 - **"One sign would fix it" is weak evidence.** It happens to 29% of bad totals and to 22% by
-  luck. Only the `strong` group (116, where luck gives about 59) is better than a coin toss, and
+  luck. Only the `strong` group (114, where luck gives about 58) is better than a coin toss, and
   the page says so. If you change the checker, `build-extras.mjs` re-measures both; quote
   `stats.json`, never a number typed into a page.
+- **One prediction has come true.** Of 47 strong tablets compared with CDLI's current text, one
+  (P248753) was corrected on 9 December 2026: the one sign predicted, to the value predicted. None
+  of the 47 had its numbers changed any other way. Nobody asked the editors how they got there.
+- **Damage only counts where it can matter.** Until 2027-01-01 the checker claimed 25 "lost
+  numbers"; most of the breaks it blamed were in people's names. A number is `found` only when its
+  count is gone, its word is still there and no other damage could hide one (one tablet, P128707).
+  And a total that falls short is `dark`, not `off`, if a line above it breaks off after an entry.
 - **Glosses are automatic**, one per spelling. The ~90 in `js/words.js` are written by hand.
 - **Names are strings, not people.**
 

@@ -1,0 +1,8 @@
+{
+  "note": "Hand-recorded: the tablets with the stronger one-sign fixes, compared with CDLI's current text (one record a minute, as its robots.txt asks). Only differences in the numbers count.",
+  "on": "2027-01-01",
+  "compared": 47,
+  "corrected": [
+    { "p": 248753, "on": "9 December 2026", "line": "Back 12", "was": "4(ban2)", "now": "3(ban2)", "source": "https://cdli.earth/artifacts/248753/history/atf" }
+  ]
+}

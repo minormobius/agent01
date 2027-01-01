@@ -8,6 +8,7 @@ import { bare, lost } from './atf.js';
 import { quantity, TICK } from './num.js';
 
 const TOTAL = /^(szunigin2?|szu-nigin2?)(-ba|-bi)?$/, FILL = new Set(['gur', 'lugal', 'hi-a', 'sze3', 'kam']);
+const NOTHING = /^\[?(\.\.\.|x|n)\]?$/, UNIT = new Set(['sila3', 'gin2', 'ma-na', 'gu2', 'gur', 'sze']);
 const DATE = /^(u4|iti|mu|mu-us2-sa)$/, SPAN = /-(sze3|kam|ta)(-.*)?$/;
 
 // every quantity on the tablet, in order: its line, what it counts, whether it is a total
@@ -29,16 +30,16 @@ export function read(lines) {
       const b = bare(w[i]);
       if (TOTAL.test(b)) { tot = carry = true; pre = ''; i++; continue; }
       const q = quantity(w, i);
-      if (!q) { if (lost(w[i]) && (Q.length === first || !Q.at(-1).key?.length)) Q.push({ gap: true, li, tot }); pre = b; i++; continue; }
-      const key = []; let j = q.to, cut = false, span = null;
+      if (!q) { if (lost(w[i]) && (Q.length === first || !Q.at(-1).key?.length)) Q.push({ gap: true, li, tot, of: NOTHING.test(w[i]) ? w.slice(i + 1).map(bare).filter((x) => x && !UNIT.has(x)) : [] }); pre = b; i++; continue; }
+      const key = []; let j = q.to, cut = false, torn = false, span = null;
       while (j < w.length && !TOTAL.test(bare(w[j]))) {
         const x = bare(w[j]);
         if (/^(u4|iti)$/.test(x)) { const d = quantity(w, j + 1); if (d && SPAN.test(d.tail || '')) { span = d.v / TICK; j = d.to; continue; } }
         if (quantity(w, j)) break;
-        if (lost(w[j])) cut = true; else if (x && !FILL.has(x)) key.push(x); j++;
+        if (lost(w[j])) { cut = true; if (/^[\[(]*(\.\.\.|…)/.test(w[j])) torn = true; } else if (x && !FILL.has(x)) key.push(x); j++;
       }
       const ta = /-ta$/.test(q.tail) || /-ta$/.test(key[0] || '') || !!(key[1] && /-ta$/.test(key[1]) && !/^(ki|sza3|e2|gu2)/.test(key[0]));
-      const bi = /-bi$/.test(pre) ? pre.slice(0, -3) : '', E = { li, from: q.from, to: q.to, end: j, v: q.v, dim: q.dim, gur: q.gur, fam: q.fam, asGur: q.asGur, lost: q.lost, unsure: q.unsure, restored: q.restored, key: key.map((x) => x.replace(/-ta$/, '')), cut, tot, ta, bi, span };
+      const bi = /-bi$/.test(pre) ? pre.slice(0, -3) : '', E = { li, from: q.from, to: q.to, end: j, v: q.v, dim: q.dim, gur: q.gur, fam: q.fam, asGur: q.asGur, lost: q.lost, unsure: q.unsure, restored: q.restored, key: key.map((x) => x.replace(/-ta$/, '')), cut, torn, tot, ta, bi, span };
       // "1 jar of sweet wort, 10 sila", "11 sheep at 1½ sila": a second figure with no name of its own sizes the first
       const up = Q.at(-1); pre = key.at(-1) || '';
       if (up && up.li === li && Q.length > first && up.key?.length && !E.key.length && !bi && !ta && E.dim !== 'n' && up.dim === 'n') { up.size = E.v; up.sized = E; up.end = j; i = j; continue; }
@@ -83,11 +84,21 @@ function ways(Q, at, totals) {
   return out;
 }
 
+// Is exactly one figure of this thing lost, and is it plain where? Its count is gone but its name is
+// there ("[x] gin2 i3"), and no other damage on the tablet could hide another. A broken name hides
+// nothing, and a stretch with nothing left could hide anything, so neither says what a number was.
+function lostNumber(W, Q, T) {
+  const E = Q.filter((q) => !q.tot), gaps = E.filter((q) => q.gap); if (!T.key.length || E.some((q) => q.v !== undefined && q.cut)) return null;
+  const o = W.find((w) => w.sure && w.list.length > 2); if (!o) return null;
+  if (o.holes.length === 1 && !gaps.length) return { ...o, hole: o.holes[0] };
+  return !o.holes.length && gaps.length === 1 && starts(gaps[0].of || [], T.key) ? { ...o, hole: gaps[0] } : null;
+}
+
 // → one verdict per total: { q, state, how, list, sum, want, hole, miss }
 //   ok      the entries add up to it exactly
 //   copy    it repeats a single entry (true, but it proves nothing)
 //   off     named alike, every number legible, and they do not add up
-//   found   one number is lost, and the total says what it was (see `plausible`)
+//   found   one number is lost, and the total says what it was (see `lostNumber`)
 //   dark    damage in the way       open   no telling how the total was made
 export function check(Q, stated) {
   const totals = Q.filter((q) => q.tot && q.v !== undefined);
@@ -96,14 +107,14 @@ export function check(Q, stated) {
     const W = ways(Q, Q.indexOf(T), totals).map((o) => ({ ...o, sum: Math.round(o.terms.reduce((a, b) => a + b, 0)), holes: o.list.filter((q) => q.lost) }));
     const whole = W.filter((o) => !o.holes.length && o.sum === want), hit = whole.find((o) => o.list.length > 1) || whole[0];
     if (hit) return { ...res, state: hit.list.length > 1 ? 'ok' : 'copy', how: hit.how, list: hit.list, sum: hit.sum, work: hit.work, days: hit.days };
-    const gap = W.find((o) => o.sure && o.holes.length === 1 && !o.gaps && o.list.length > 2);
+    const torn = lostNumber(W, Q, T); if (torn) res.torn = torn.sum;
     // the lost number must be one the scribe uses for the same thing elsewhere on this tablet, or it is no better than a guess
-    if (gap && want > gap.sum) { const miss = want - gap.sum; if (gap.list.filter((q) => !q.lost && q.v === miss).length > 1) return { ...res, state: 'found', how: gap.how, list: gap.list, sum: gap.sum, miss, hole: gap.holes[0] }; }
-    // …or one whole stretch is lost, and what is missing is the amount this thing is always given in
-    const tear = W.find((o) => o.sure && !o.holes.length && o.gaps && o.list.length > 2); if (tear && want > tear.sum && Q.filter((q) => q.gap && !q.tot).length === 1) { const miss = want - tear.sum; if (tear.list.filter((q) => q.v === miss).length > 1 && tear.list.every((q) => !q.cut)) return { ...res, state: 'found', how: tear.how, list: tear.list, sum: tear.sum, miss, hole: Q.find((q) => q.gap && !q.tot) }; }
+    if (torn && torn.list.filter((q) => !q.lost && q.v === want - torn.sum).length > 1) return { ...res, state: 'found', how: torn.how, list: torn.list, sum: torn.sum, miss: want - torn.sum, hole: torn.hole };
     const murky = Q.some((q) => q.split) || W.some((o) => o.how === 'rate') || W.some((o) => !o.sure && o.how === 'sum' && o.list.some((q) => !q.key.length));
     const best = W.filter((o) => o.sure && o.list.length > 1).sort((a, b) => Math.abs(a.sum - want) - Math.abs(b.sum - want))[0]; if (!best || murky) return W.some((o) => o.gaps || o.holes.length) ? { ...res, state: 'dark' } : res;
-    return { ...res, state: best.gaps || best.holes.length || T.cut || best.list.some((q) => q.cut && q.key.length < 2) ? 'dark' : 'off', how: best.how, list: best.list, sum: best.sum };
+    // a line that breaks off after "3 sila of beer" may have gone on to the bread: no telling, if it is bread that is short
+    const more = best.sum < want && Q.some((q, i) => i < Q.indexOf(T) && !q.tot && q.torn);
+    return { ...res, state: more || best.gaps || best.holes.length || T.cut || best.list.some((q) => q.cut && q.key.length < 2) ? 'dark' : 'off', how: best.how, list: best.list, sum: best.sum };
   });
 }
 // For a total that is OFF: which single sign, read or copied differently, would put it right?

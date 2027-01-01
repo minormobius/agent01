@@ -8,12 +8,13 @@ import { parse, bare, lost } from '../js/atf.js'; import { isNum } from '../js/n
 const arg = (n) => { const i = process.argv.indexOf('--' + n); return i < 0 ? null : process.argv[i + 1]; };
 const SRC = arg('corpus'), CSV = arg('sites'), OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data'); if (!SRC || !CSV) { console.error('need --corpus and --sites'); process.exit(1); }
 const gz = (f, d) => { const b = zlib.gzipSync(typeof d === 'string' || d instanceof Uint8Array ? d : JSON.stringify(d), { level: 9 }); b[9] = 255; fs.writeFileSync(path.join(OUT, f), b); return b.length; };
-for (const d of ['text', 'post']) { fs.rmSync(path.join(OUT, d), { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, d), { recursive: true }); }
 
 // ---------------------------------------------------------------- places
 const csv = (s) => { const R = []; let r = [], c = '', q = false; for (let i = 0; i < s.length; i++) { const x = s[i]; if (q) { if (x === '"') { if (s[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += x; } else if (x === '"') q = true; else if (x === ',') { r.push(c); c = ''; } else if (x === '\n') { r.push(c.replace(/\r$/, '')); R.push(r); r = []; c = ''; } else c += x; } if (c || r.length) { r.push(c); R.push(r); } return R; };
 const [head, ...body] = csv(fs.readFileSync(CSV, 'utf8').replace(/^\uFEFF/, '')), col = (r, n) => r[head.indexOf(n)] || '';
 const sites = body.filter((r) => r.length > 5 && col(r, 'lon_wgs1984')).map((r) => ({ id: col(r, 'site_id'), n: col(r, 'anc_name') || col(r, 'transc_name') || col(r, 'legacy_name').replace(/^uncertain \(mod\. (.*)\)$/, '$1'), m: col(r, 'transc_name') || (/\(mod\. (.*)\)/.exec(col(r, 'legacy_name')) || [])[1] || '', old: col(r, 'legacy_name'), x: +(+col(r, 'lon_wgs1984')).toFixed(3), y: +(+col(r, 'lat_wgs1984')).toFixed(3), a: +col(r, 'accuracy') || 0, pl: (/(\d+)$/.exec(col(r, 'pleiades_url')) || [])[1] || '', wp: col(r, 'wik_en'), c: (/proveniences\/(\d+)/.exec(col(r, 'cdli_provenience_id')) || [])[1] || '' }));
+if (sites.length < 500) { console.error(`only ${sites.length} places in ${CSV}: that is not the CIGS index`); process.exit(1); }
+for (const d of ['text', 'post']) { fs.rmSync(path.join(OUT, d), { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, d), { recursive: true }); }
 const byOld = new Map(sites.map((s, i) => [s.old, i])), byAnc = new Map(sites.filter((s) => s.n).map((s, i) => [s.n.toLowerCase(), sites.indexOf(s)]));
 const unplaced = {}; const place = (p) => { const t = p.replace(/\s*\?\s*$/, '').trim(); if (!t || /^uncertain \(mod\. uncertain\)/.test(t)) return -1; let i = byOld.get(t); if (i === undefined) i = byAnc.get(t.split(' (')[0].toLowerCase()); if (i === undefined) { unplaced[t] = (unplaced[t] || 0) + 1; return -1; } return i; };
 
