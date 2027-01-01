@@ -109,8 +109,12 @@ int count_rows(){
 }
 
 int main(int argc,char **argv){
-    wing=argc==2 && string(argv[1])=="--wing";
-    assert(argc==1||wing);
+    int arg=1;
+    wing=arg<argc&&string(argv[arg])=="--wing";
+    if(wing)++arg;
+    bool turn=arg<argc&&string(argv[arg])=="--turn429";
+    if(turn)++arg;
+    assert(arg==argc);
     int prec;
     cin>>prec>>mode>>t>>first.i>>first.j>>second.i>>second.j;
     assert(cin&&prec==bits&&-1<=mode&&mode<=2);
@@ -120,6 +124,13 @@ int main(int argc,char **argv){
     first.t=second.t=t;
     for(int i=0;i<617;i++)for(B *v:{&p[i].x,&p[i].y,&p[i].z}){
         Z l,h;cin>>l>>h;assert(cin);*v=B(l,h);
+    }
+    if(turn){
+        // Same substitution as in free311. The caller has placed 429
+        // on T+ about 187--333 from 188. Zero violates injectivity.
+        Z l,h;cin>>l>>h;assert(cin&&-S<=l&&l<=h&&h<=0);
+        V u=p[333]-p[187],v=p[188]-p[187];
+        delta[429]={188,((u-v*2)*B(l,h)+u.cross(v)*2)*B(-1)};
     }
     read_rows(firstRows);read_rows(secondRows);read_rows(local);
     if(mode){

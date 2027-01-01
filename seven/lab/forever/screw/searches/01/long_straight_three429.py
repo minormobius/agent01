@@ -32,12 +32,16 @@ def contacts(core, t, *, companion=False, extra=False):
     return rows
 
 
-def send(exe, bits, p, t, mode, groups, *, wing=False):
+def send(exe, bits, p, t, mode, groups, *, wing=False, turn429=None):
     lines = [[bits, mode, t, *joint.AXES[t]]]+crossing.coordinates(p, bits)
+    command = [exe]+(['--wing'] if wing else [])
+    if turn429 is not None:
+        command.append('--turn429')
+        lines.append(turn429)
     for rows in groups:
         lines.extend([[len(rows)], *rows])
     request = ''.join(' '.join(map(str, row))+'\n' for row in lines)
-    result = subprocess.run([exe]+(['--wing'] if wing else []), input=request,
+    result = subprocess.run(command, input=request,
                             text=True, check=True, stdout=subprocess.PIPE)
     words = result.stdout.split()
     assert words[:5] == ['fan', str(t), 'mode', str(mode), 'leaves']
