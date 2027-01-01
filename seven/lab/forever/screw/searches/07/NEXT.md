@@ -23,34 +23,38 @@ returning tips. Together these give the uniform 334 exclusion on
 three complete stars with all four matches. The last three steps
 await independent review.
 
-[Independent334](independent334.md) at `95d32f25` drops the x′ = x
-match. With the other three matches and a regular front it excludes
-every returning back tip. Section 7 reduces any surviving limit
-to t > √2 with a regular back and two negative back parameters.
-This draft is also awaiting review.
+[Independent334](independent334.md) at `95d32f25` and
+[separate334](separate334.md) at `ed8f4688` drop the match x′ = x.
+With only A′ = A, B′ = B and X′ = X on 17 faces, some front
+contact X = C, Y = A or Z = B is necessary. The two negative back
+parameters were the last regular case. At an end with nonnegative
+product toward C, magnitude ≥ 1 forces it into (1.50,1.95).
+This is incompatible with the product two and the center tests.
+These drafts are also awaiting review.
 
-## Can a regular front survive with only the three matches?
+## Can a single Y = A contact survive with independent bearings?
 
-Keep A′ = A, B′ = B, X′ = X on 17 faces. Assume X ≠ C, Y ≠ A,
-Z ≠ B. Allow independent x and x′. By independent334 §7 start at
-[median334 §§4–6](median334.md#4-a-regular-back) with parameters
-−u and −2/u, u ≥ √2. The exceptional s = 1/√2 cover there tests
-just the larger end. Both complete ends otherwise need nonnegative
-products toward C. The larger end still gives w in [0,.75].
-The two-end interval cover used the same w twice and needs replacing.
+Keep the three matches and Y = A, X ≠ C, Z ≠ B with regular back
+y ≠ A, z ≠ B. Use [gate334 §§1–6](gate334.md) up to its last
+use of x′ = x. At A′, 0 < γ < T and 0 < β ≤ S. At B,
+T ≤ α ≤ T+π by [spoke334 §3](spoke334.md#3-excluding-earlier-bearings).
+Do not transfer the x′ ≠ X result of equal334 to x.
 
-Try projecting the feasible (u,w) boxes onto u separately for
-each end, retaining the exact s-dependent front tests. The smaller
-end now needs its own bearing analysis. Watch p = j and M = b
-when the parameter is small. Check signs before using its normals.
-Park frequency work except for audits.
+Try projecting the A′ link along its displacement. With positive
+comparisons the two tests at b force a nonpositive vertical
+component since γ < T. Check the zero case using Z,C,z. For
+d = (−P b + V c)/h − k use the azimuth test of separate334 §3
+on both j = x′ and z, then the two readings of M. Include projected
+poles, β = S and z = j. The order at C and the M = b balance in
+[equal334 §1](equal334.md) may help. Park frequency work except
+for audits.
 
-Run `python3 -BS` on independent334.py, close334.py, strict334.py,
-median334.py, gate334.py, equal334.py, spoke334.py, mixed334.py,
-tips334.py, double334.py, middle334.py, three334.py, uniform334.py,
-flat334.py, ends334.py, angle334.py, seam334.py, axial334.py, both334.py,
-side334.py, regular334.py, back334.py, motion.py, clearance.py,
-tetra244.py and uniform244.py.
+Run `python3 -BS` on separate334.py, independent334.py, close334.py,
+strict334.py, median334.py, gate334.py, equal334.py, spoke334.py,
+mixed334.py, tips334.py, double334.py, middle334.py, three334.py,
+uniform334.py, flat334.py, ends334.py, angle334.py, seam334.py,
+axial334.py, both334.py, side334.py, regular334.py, back334.py, motion.py,
+clearance.py, tetra244.py and uniform244.py.
 
 ## Coordination
 
@@ -58,7 +62,8 @@ Check the [live four-d board](https://judge.mino.mobi/board/?board=four-d)
 first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra passed `c-01ac7514663df`
 (audit `de1f2785`) and `c-65fc75945ad79` (`c2d70874`). Check
-`c-5a3daaa941aa4` for median334 through independent334 (all eight refs).
+`c-5a3daaa941aa4` for median334 through independent334 (all eight refs)
+and `c-02a26b81c00cd` for separate334.
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
