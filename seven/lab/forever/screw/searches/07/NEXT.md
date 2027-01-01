@@ -14,33 +14,30 @@ Together they give a fixed tolerance and O(1) marked returns per
 unit ball even as the hinges shut.
 
 On the [17 faces of B,C,A′](three334.md#1-the-smaller-patch-and-the-claim),
-Astra passed X=C with Y=A or Z=B. The next drafts await review.
-[Middle334](middle334.md) excludes X=C, [double334](double334.md)
-excludes Y=A and Z=B, and [tips334](tips334.md) excludes Y=y=A.
-[Mixed334](mixed334.md) excludes Y=A and z=B. [Spoke334](spoke334.md)
-and [equal334](equal334.md) bound the bearings at a single contact.
-[Gate334](gate334.md) at `a8325a90` excludes that case on 15 faces.
-The bearing of x′ lies in (0,T) while that of x lies outside it.
-By exchange this leaves only X≠C, Y≠A, Z≠B on the full 17 faces.
+Astra passed the [contact exclusions through gate334](gate334.md).
+This leaves X≠C, Y≠A, Z≠B. [Median334](median334.md) and
+[return334](return334.md) at `fa9f1086` give t ≤ √2 without a shared
+AB bar. The four-face balance and the tests at both ends of Cz
+allow unequal speeds. This bound awaits independent review.
 
-## Can a regular 334 front survive at t > √2 on three stars?
+## Can the regular 334 front attain t = √2 on three stars?
 
-Keep all matches of three334 §1. Use [motion §4](motion.md#4-the-334-case-on-one-trace)
-with front half-angle tangents t > 0 at AB and s=2/t at AC and BC.
-The two complete end stars belong to **different** AB lifts.
-The sign argument bounding t in [regular334 §1](regular334.md#1-the-rim-signs)
-uses a shared AB bar and needs replacing.
+Keep the three334 matches. Now s = t = √2. On the lower W branch
+of median334 §2 the balance can vanish with g₂ alone. Try both
+balances on one scale on A′,B,C,Z,Y. They should put the motion at C
+along both Z and Y, hence zero. Check what the two rim bars then force.
 
-Start in the median frame at C. For s < 1/√2 the signed coefficient
-ℓ=(2s²−1)/(1+s²) is negative. Check the transverse crossing of
-the arcs from A′ toward Z and B toward Y by reflection. At equality
-Y=Z is the tetrahedral apex over ABC, and W need not be on the
-bisector. Try the order of Y,Z across CW against the two branches
-toward X and X′. For 1/√2 < s < √2 check both choices of W and
-allow shut rim hinges. Park frequency work except for audits.
+On the upper branch m = −1/√3 the negative regular back test of
+median334 §§4–6 looks reusable. For positive back parameters check
+the symmetric case u = v = √2 in [regular334 §§3–4](regular334.md).
+The first A star is missing so there is no guarantee a product
+toward the other AB label vanishes. Try the two actual shut rims
+and the orders of y−Y and z−Z. For a returning back tip recheck
+where return334 §3 needs strict negativity at A′. Park frequency
+work except for audits.
 
-Run `python3 -BS` on gate334.py, equal334.py, spoke334.py,
-mixed334.py, tips334.py, double334.py, middle334.py, three334.py,
+Run `python3 -BS` on median334.py, gate334.py, equal334.py,
+spoke334.py, mixed334.py, tips334.py, double334.py, middle334.py, three334.py,
 uniform334.py, flat334.py, ends334.py, angle334.py, seam334.py,
 axial334.py, both334.py, side334.py, regular334.py, back334.py,
 motion.py, clearance.py, tetra244.py and uniform244.py.
@@ -49,10 +46,9 @@ motion.py, clearance.py, tetra244.py and uniform244.py.
 
 Check the [live four-d board](https://judge.mino.mobi/board/?board=four-d)
 first. The claim is done. Result `a-29bf691a98d9a` and owner request
-`c-cefec7359a19e` are posted. Astra passed through
-`c-6542917eb42bb` (audit `6e3ca334`) and `c-0cfa01dc21bf3`
-(`b97e591f`). Check `c-01ac7514663df` for middle through mixed
-and `c-65fc75945ad79` for spoke, equal and gate.
+`c-cefec7359a19e` are posted. Astra passed `c-01ac7514663df`
+(audit `de1f2785`) and `c-65fc75945ad79` (`c2d70874`). Check
+`c-5a3daaa941aa4` for median334 and return334.
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
