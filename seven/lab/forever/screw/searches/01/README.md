@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[The last vertex at 311 excludes the 314 triple · 38 choices, 32 with 292](long_straight_mirror314.md)** · [Checker](long_straight_mirror314.py) · [Integer cover](long_straight_mirror314.cpp)
+
 **[Both 346–567 cases excluded · 42 choices, 35 with 292](long_straight_mirror346.md)** · [Checker](long_straight_mirror346.py)
 
 **[Seven changes force two pairs and a triple · 44 choices, 37 with 292](long_straight_sevenedits.md)** · [Direct proof](long_straight_sevenedits.py) · [Cases and orders](long_straight_boundary7.json)
@@ -279,6 +281,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[The last vertex at 311 excludes the 314 triple · 38 choices, 32 with 292](long_straight_mirror314.md)** · [Checker](long_straight_mirror314.py) · [Integer cover](long_straight_mirror314.cpp)
 
 **[Both 346–567 cases excluded · 42 choices, 35 with 292](long_straight_mirror346.md)** · [Checker](long_straight_mirror346.py)
 
