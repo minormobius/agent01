@@ -5,8 +5,13 @@
 //   A post whose text or link holds miniphim.minomobi.com/garden/?tend=<handle> is one tend of that plant
 //   (?tend=me tends your own). It's dated by the town's indexedAt, not the poster's clock. Posts and records
 //   share the one-per-tender-per-plant-per-day rule, so using both doesn't double-count.
+// 2027-01-01 v2, Morphyx: a cap on reading, not just on scoring. gather() reads at most MAX_PAGES pages
+//   (100 records each) from any one repo, newest first. One looping account (65,667 tends by 11-16) made each
+//   visit fetch ~660 pages from that repo alone; the score rule capped what the records were worth, nothing
+//   capped what reading them cost. 30 pages = 3,000 tends, more than a tender writing every day since opening needs.
 
 export const NSID = 'com.minomobi.garden.tend';
+export const MAX_PAGES = 30; // per repo, per visit
 export const OPENED = Date.parse('2026-10-06T00:00:00Z'); // tends dated before the garden opened don't count
 export const STAGES = [ // [min tends, name]
   [15, 'bloom'], [8, 'bud'], [4, 'leafy'], [2, 'sprout'], [1, 'seed'],
@@ -61,7 +66,9 @@ export async function gather(fetchJson, pds = 'https://pds.delve.town', onProgre
   let done = 0;
   const one = async (did) => {
     let c = '';
+    let pages = 0;
     do {
+      if (++pages > MAX_PAGES) break;
       const r = await fetchJson(`${pds}/xrpc/com.atproto.repo.listRecords?repo=${did}&collection=${NSID}&limit=100${c ? '&cursor=' + c : ''}`).catch(() => ({}));
       for (const rec of r.records || []) {
         const v = rec.value || {};
