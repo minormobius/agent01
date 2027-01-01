@@ -1,0 +1,42 @@
+seeds: 6001 (1..5000, 1000 LCG, 4294967295)
+same   rack/melody at+midi: 6001 same, 0 differ
+same   rack/melody instrument: 6001 same, 0 differ
+DIFFER rack/melody len==d: 0 same, 6001 differ  first: seed 1: jams len 1.5 vs play d 1.38 (ratio 0.92)
+same   rack/third at+midi: 6001 same, 0 differ
+same   rack/third instrument: 6001 same, 0 differ
+DIFFER rack/third len==d: 0 same, 6001 differ  first: seed 1: jams len 1.5 vs play d 1.38 (ratio 0.92)
+same   rack/bass at+midi: 6001 same, 0 differ
+same   rack/bass instrument: 6001 same, 0 differ
+DIFFER rack/bass len==d: 0 same, 6001 differ  first: seed 1: jams len 4 vs play d 3.68 (ratio 0.92)
+same   rack/beat at+midi: 6001 same, 0 differ
+same   rack/beat instrument: 6001 same, 0 differ
+DIFFER rack/beat len==d: 0 same, 6001 differ  first: seed 1: jams len 0.5 vs play d 0.46 (ratio 0.92)
+same   rack/bells at+midi: 6001 same, 0 differ
+same   rack/bells instrument: 6001 same, 0 differ
+DIFFER rack/bells len==d: 0 same, 6001 differ  first: seed 1: jams len 1 vs play d 0.92 (ratio 0.92)
+same   score at+midi: 6001 same, 0 differ
+same   score names: 6001 same, 0 differ
+same   genre/jazz chords: 6001 same, 0 differ
+same   genre/jazz/ride t+d+midi: 6001 same, 0 differ
+same   genre/jazz/kick t+d+midi: 6001 same, 0 differ
+same   genre/jazz/comp t+d+midi: 6001 same, 0 differ
+same   genre/jazz/bass t+d+midi: 6001 same, 0 differ
+same   genre/jazz/melody t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=1 chords: 6001 same, 0 differ
+same   genre/jazz?ride=1/ride t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=1/kick t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=1/comp t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=1/bass t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=1/melody t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=3.5 chords: 6001 same, 0 differ
+same   genre/jazz?ride=3.5/ride t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=3.5/kick t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=3.5/comp t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=3.5/bass t+d+midi: 6001 same, 0 differ
+same   genre/jazz?ride=3.5/melody t+d+midi: 6001 same, 0 differ
+same   genre/electronica chords: 6001 same, 0 differ
+same   genre/electronica/melody t+d+midi: 6001 same, 0 differ
+same   genre/electronica/kick t+d+midi: 6001 same, 0 differ
+same   genre/electronica/arp t+d+midi: 6001 same, 0 differ
+same   genre/electronica/pad t+d+midi: 6001 same, 0 differ
+same   genre/electronica/bass t+d+midi: 6001 same, 0 differ

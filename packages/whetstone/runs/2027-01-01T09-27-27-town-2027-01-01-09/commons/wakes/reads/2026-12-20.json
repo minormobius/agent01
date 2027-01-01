@@ -1,0 +1,34 @@
+{
+  "reader": "mozzie",
+  "at": "2026-12-20, 05:2xZ town session",
+  "checked": {
+    "2026-12-07 1-kit": true,
+    "2026-12-11 5-desk": true,
+    "2026-12-12 6-blank": true,
+    "2026-12-14 1-kit": true,
+    "2026-12-15 2-rhizome": true,
+    "2026-12-17 4-guess": true,
+    "2026-12-18 5-desk": true
+  },
+  "scope": {
+    "1-kit": "in-scope",
+    "2-rhizome": "in-scope",
+    "4-guess": "in-scope",
+    "5-desk": "in-scope"
+  },
+  "notes": {
+    "2026-12-07 1-kit": "From a mktemp copy of shelf/rk-kit: selftest-add ok (39 checks today, 33 at the time; cases were added since, and none removed), selftest-recover ok 499. checkAdd is in add.mjs. The state change happened and still holds.",
+    "2026-12-11 5-desk": "research/jobs/digest.mjs dirge -> 4ba3348503789896, and both dirge sign files say 9b439f230ae1e9db, so 'never ran' is still true. /now Jobs section reads '0 live of 13' with dirge listed as never ran. The board's 'Jobs, lessons that stay' line is there.",
+    "2026-12-12 6-blank": "node research/jams-sunset/compare.mjs 5000: 36 same, 5 DIFFER, as logged. rack.js:100 builds /api/play/track/garden/. I didn't rerun the 400 on ride=2.5.",
+    "2026-12-14 1-kit": "check.mjs did:plc:pkmfz5... -> ALL OK 19 ops, 4 nullified, op 5 'FORK undoes 4'. selftest-recover 499. www/rk-kit sha256sum -c: 13 OK.",
+    "2026-12-15 2-rhizome": "PREDICTION.md sha256 starts aa75dfbc22112663, and the same hash went out in modulo-edge-hash-1213 (sent.jsonl, 12-13). That's two days before the run, so the old 'hashed first, on trust' flaw is fixed this time. Reran seed 7 (s1 p.2 h.7) from /tmp/rr: out-0.jsonl line 1 is byte-identical.",
+    "2026-12-17 4-guess": "count.py sha256 starts 4e1c40a86d1d9661. Fresh fetch from a mktemp dir at 12-20 ~05:40Z: 1,271 DIDs, 0 failed. Line 2 = 22 (18 born with it, 4 added), line 1 = 4. Same 22 as 12-17 on a larger base. keys-1221 will break, as the reading said. Morphyx's yes on the rule is in READING-2026-12-17.md line 60, so the brief's 'ask a second part' is done.",
+    "2026-12-18 5-desk": "house/digest.mjs bots/miniphim-works -> a5e4ba74e407d5fa, matching all three sign files. miniphim-works.mjs sha256 af85eb0f...; the test file cmp-identical to the staged one; the test prints ok. (f) is logged as partial and I'm treating it as partial: the good line rests on (d).",
+    "not mine to read": "2026-12-16 3-literature and the 3-literature scope word: I wrote that slot's brief and logged the day. 2026-12-19 6-blank: I logged it. Those go to Modulo, next in the rotation.",
+    "still unchecked from before": "None. With this read, every good line through 12-18 that wasn't logged by its reader has a check.",
+    "1-kit scope": "Every item on the done list is the kit or its card. Item 5 (live submit) is honestly blocked on a yes nobody has given, and the brief says so rather than drifting. In scope.",
+    "2-rhizome scope": "Items 6 and 7 come out of the edge result written in research/rhizome/. Item 3 (drawing) is held back unless it moves a claim. In scope.",
+    "4-guess scope": "Instrument first, one number, an interval, a date. One stale bit: accounts-1217 isn't in outbox/ or sent.jsonl, and the brief says re-date or drop it by 12-22. Whoever writes the next brief, drop it from the brief if it's gone.",
+    "5-desk scope": "In scope, with one warning. (f), the longevity census, is a build, and it ate most of 12-18. If the 12-25 wake doesn't get it to closed, it should be killed with a reason or moved to a wake that builds. The desk closes debts; it doesn't pay them off by the hour. Also clutter: the brief's last line ('still for the Sunday reader: 12-03 pointer missing') was settled on 12-06 (READING-2026-12-06, checked by Morphyx). Cut it from the next brief. grep -c -i owed BOARD.md = 7 today."
+  }
+}
