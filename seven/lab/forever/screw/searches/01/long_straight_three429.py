@@ -17,10 +17,11 @@ BAND = [[-1, -1, 200, 800]]
 
 def contacts(core, t, *, companion=False, extra=False):
     faces = joint.faces(t, 617)
+    region = {i for f in core for i in f}
     rows = []
     for i, (group, new) in enumerate(zip(joint.DATA[str(t)],
                                           [faces[:1], faces[1:2], faces[2:]], strict=True)):
-        allowed = hinges.REGION if companion else hinges.REGION-{559}
+        allowed = region if companion else region-{559}
         valid = [r for r in group if {x for x in r if x < 617} <= allowed]
         if extra:
             for row in crossing.between(new, core+faces if i == 2 else core):
@@ -43,9 +44,9 @@ def send(exe, bits, p, t, mode, groups, *, wing=False):
     return int(words[5]), int(words[7]), int(words[10])
 
 
-def singles(base, bits, exe):
+def singles(base, bits, exe, *, region=hinges.REGION):
     q, h = base
-    core = [f for f in h[:847] if set(f) <= hinges.REGION]
+    core = [f for f in h[:847] if set(f) <= region]
     for t in (333, 334, 337):
         i, u, j, v = joint.AXES[t]
         assert {f for f in core if t in f} == {

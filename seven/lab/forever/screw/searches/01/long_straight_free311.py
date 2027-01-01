@@ -19,7 +19,7 @@ def parts(x):
     return [(t, j, a), (t, k, b), (t, a, u), (t, u, v), (t, b, v)]
 
 
-def visit(base, x, rows, bits, exe):
+def visit(base, x, rows, bits, exe, *, turn429=None):
     q, h = base
     old = h[:847]
     t, j, k, c = x
@@ -29,12 +29,17 @@ def visit(base, x, rows, bits, exe):
     fan = [tuple(sorted(f)) for f in parts(x)]
     stages = [fan[:1], fan[1:2], fan[:3], fan]
     lines = [[bits, 617, *x]] + crossing.coordinates(q[:617], bits)
+    command = [exe]
+    if turn429 is not None:
+        assert t == 429 and (187, 188, 333) in old
+        lines.append(turn429)
+        command.append('--turn429')
     for faces, group in zip(stages, rows, strict=True):
         assert group
         tri.tests(old+faces, group)
         lines.extend([[len(group)], *group])
     request = ''.join(' '.join(map(str, line))+'\n' for line in lines)
-    result = subprocess.run([exe], input=request, text=True, stdout=subprocess.PIPE)
+    result = subprocess.run(command, input=request, text=True, stdout=subprocess.PIPE)
     assert result.returncode in (0, 1)
     if result.returncode:
         return None

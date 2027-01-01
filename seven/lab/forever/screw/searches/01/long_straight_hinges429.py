@@ -17,11 +17,11 @@ REGION = set(json.loads(HERE.with_name('long_straight_pins429.json').read_text()
 HINGES = {523: (188, 333, 187, 522, 332), 558: (183, 337, 184, 559, 338)}
 
 
-def screen(base, a, bits, exe):
+def screen(base, a, bits, exe, *, region=REGION):
     q, h = base
     i, j, c, b, k = HINGES[a]
-    assert {a, b, i, j, k, c} <= REGION and tuple(sorted((i, j, c))) in h[:847]
-    core = [f for f in h[:847] if set(f) <= REGION]
+    assert {a, b, i, j, k, c} <= region and tuple(sorted((i, j, c))) in h[:847]
+    core = [f for f in h[:847] if set(f) <= region]
     moving = [f for f in core if a in f or b in f]
     assert set(moving) == {tuple(sorted(t)) for t in [(i, j, a), (i, a, b), (i, b, k)]}
     tests = crossing.between(moving, core)

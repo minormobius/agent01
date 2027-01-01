@@ -1,6 +1,7 @@
 // Both bridge angles and the first internal angle are free.
 // The last vertex lies on the two branches of a three-sphere intersection.
 #include "long_straight_refine.hpp"
+#include <string>
 
 int t, j, k, c;
 vector<Case> rows[4];
@@ -45,13 +46,21 @@ bool cover(Arc a,Arc b,Arc x,int depth){
     return true;
 }
 
-int main(){
+int main(int argc,char**argv){
     int prec,n;
     cin>>prec>>n>>t>>j>>k>>c;
     assert(cin&&prec==bits&&n==617);
     for(int z:{t,j,k,c})assert(0<=z&&z<n);
     for(int i=0;i<n;i++)for(B *v:{&p[i].x,&p[i].y,&p[i].z}){
         Z l,h;cin>>l>>h;assert(cin);*v=B(l,h);
+    }
+    if(argc!=1){
+        // Only for the T+ turn of 429 about 187--333 from 188.
+        // Parameter zero coincides with 188, forbidden by injectivity.
+        assert(argc==2&&string(argv[1])=="--turn429"&&t==429);
+        Z l,h;cin>>l>>h;assert(cin&&-S<=l&&l<=h&&h<=0);
+        V u=p[333]-p[187],v=p[188]-p[187];
+        delta[429]={188,((u-v*2)*B(l,h)+u.cross(v)*2)*B(-1)};
     }
     for(auto &group:rows)read_rows(group);
     cin>>ws;assert(cin.eof());
