@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Close 292 without moving it · five further candidate pairs](long_straight_keep292.md)** · [Replay](long_straight_keep292.py) · [Pairs](long_straight_next292.py)
+
 **[Sharp repair costs with all 385 bridges · four, six and eight changes](long_straight_optimal.md)** · [Replay](long_straight_optimal.py)
 
 **[Two stars alone force four changes in 96 positions](long_straight_four311.md)** · [Replay](long_straight_four311.py)
@@ -307,6 +309,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[Close 292 without moving it · five further candidate pairs](long_straight_keep292.md)** · [Replay](long_straight_keep292.py) · [Pairs](long_straight_next292.py)
 
 **[Sharp repair costs with all 385 bridges · four, six and eight changes](long_straight_optimal.md)** · [Replay](long_straight_optimal.py)
 
