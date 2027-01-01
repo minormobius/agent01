@@ -31,11 +31,8 @@ def project(w, core, k, rows, bits, exe):
     tri.run([exe], [[bits, 0, k, i, u, j, v]]+crossing.coordinates(w, bits), rows+[blocks])
 
 
-def verify(patch, bits, chain=False):
-    if chain:
-        omit.verify(patch, bits, True)
-    p, f = tri.retained(*patch, [])
-    mask = last.candidates(p, f, edges(f))
+def cover(p, f, mask, bits):
+    # Also used with 420 reflected. In each case the caller must establish TURN.
     key, _, _, bands = last.DATA["turns"][2]
     assert key == [560, 561, 334, 335, 186, 187]
     assert [r[:4] for r in bands if r[0] == -1] == TURN
@@ -78,6 +75,14 @@ def verify(patch, bits, chain=False):
             project(w, core, k, rows[k], bits, exe)
         compile_cover(HERE.with_suffix('.cpp'), exe, bits)
         tri.run([exe], [[bits]]+crossing.coordinates(w, bits), groups)
+
+
+def verify(patch, bits, chain=False):
+    if chain:
+        omit.verify(patch, bits, True)
+    p, f = tri.retained(*patch, [])
+    mask = last.candidates(p, f, edges(f))
+    cover(p, f, mask, bits)
 
     # The old disk alone can realize a point of this band.
     q = p.copy()
