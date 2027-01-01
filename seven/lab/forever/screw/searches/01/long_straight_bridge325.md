@@ -41,4 +41,12 @@ The 40- and 44-bit runs agree. The middle count includes individual sign tests, 
 
 Run `python3 -BSu long_straight_bridge325.py --fine` with Python 3.10 or newer, assertions enabled and a C++20 compiler. Omit `--fine` for 40 bits. The default replay includes the 48-label projection and the two old controls. Add `--chain` for the prior bounds and support enumeration.
 
-**Next test.** For (510,511,558), 326 and 420 are now fixed and the old turn at 510 is confined to T+[0.066,0.258]. Project 334 against 333 after reflecting 558 and ignoring 510 and 511. Then couple the remaining 334 tips to the 326 fan with its second axis moving through the 510 range.
+## First reduction on 510, 511, 558
+
+Here 326 and 420 stay fixed. Reflect 558 through 183,337,559. The [old turn at 510](long_straight_reverse513.md) requires T+[0.066,0.258]. The [new projection](long_straight_tip510.py) erases both 510 and 511 altogether. It uses 45 labels after reflection. Let U be T−[−0.300,0.100] together with T+[0,0.025].
+
+* At 333 the first tip must lie in U. Leave the second tip free. This takes 181 leaves.
+* At 334 the first tip must lie in T−[−0.160,0.410] or T+[−0.880,−0.740]. The second tip must lie in U. This takes 425 leaves.
+* The entire negative first chart at 334 fails against the projected 333 fan, in 267 outer leaves and 44,416 inner visits. Hence the 334 first tip across 560 from 186 requires **T+[−0.880,−0.740]**.
+
+The two grids agree. Run `python3 -BSu long_straight_tip510.py --fine` to replay this last step. Next couple this restricted 334 fan to the 326 fan, whose second axis moves with 510. The 326 first tip alone did not give a narrow projection in preliminary checks. This remains one of the nine cases.
