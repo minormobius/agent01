@@ -85,6 +85,12 @@ bool block(int k,int depth,const vector<Case>&rows){
     return block(tree[k].r,depth-1,rows);
 }
 
+// In the final interval split the turn of 591 at .025. Only the
+// low interval can use the separate positive-root exclusion at 235.
+Arc endpoint{-1,3*S/1000,(190*S+999)/1000};
+bool finish,lowEnd;
+const Z tipLo=-605*S/1000,tipHi=-555*S/1000;
+int by235;
 bool test(Arc x,Arc y,int depth){
     assert(++inner<30000000);if(inner>limit)return false;
     V a=tip(617,{233,386,109},x),b=tip(618,{233,553,110},y);
@@ -93,6 +99,9 @@ bool test(Arc x,Arc y,int depth){
     }
     if(coupled && x.h-x.l<S/64 && barrier(x))return true;
     for(int s:{1,-1}){
+        if(lowEnd&&s==1&&x.d==-1&&x.l>=tipLo&&x.h<=tipHi&&y.d==-1){
+            ++by235;continue;
+        }
         int z=root(619,233,a,b,s);
         if(z<0)return true;
         if(coupled&&z&&depth<=20&&x.d<0&&y.d<0){
@@ -134,14 +143,21 @@ vector<Arc> merge_arcs(vector<Arc> keep){
 }
 bool sweep(int depth){
     tree.clear();
-    if(coupled)grow({-1,3*S/1000,(190*S+999)/1000});
+    if(coupled)grow(endpoint);
     vector<Arc> left,right;
     int n=depth==18?4:6;
     for(auto x:circle)cut(617,{233,386,109},x,first,left,n);
     if(left.empty())return true;
     for(auto y:rightCircle)cut(618,{233,553,110},y,second,right,n);
     auto A=merge_arcs(left),B=merge_arcs(right);
-    for(auto x:A)for(auto y:B)if(!test(x,y,depth))return false;
+    for(auto x:A)for(auto y:B){
+        if(finish&&x.d<0){
+            if(x.l<tipLo&&!test({-1,x.l,min(tipLo,x.h)},y,depth))return false;
+            if(x.h>tipHi&&!test({-1,max(x.l,tipHi),x.h},y,depth))return false;
+            Z l=max(x.l,tipLo),r=min(x.h,tipHi);
+            if(l<=r&&!test({-1,l,r},y,depth))return false;
+        }else if(!test(x,y,depth))return false;
+    }
     return true;
 }
 
@@ -222,7 +238,11 @@ void segment(int l,int r){
     cout<<"negative "<<l<<" "<<r;
     report();
 }
-int main(){
+#include "long_straight_right235.hpp"
+
+int main(int argc,char**argv){
+    finish=argc==2&&string(argv[1])=="--finish";
+    assert(argc==1||finish);
     int prec;cin>>prec;assert(cin&&prec==bits);
     for(int i=0;i<617;i++)for(B *v:{&p[i].x,&p[i].y,&p[i].z}){
         Z l,h;cin>>l>>h;assert(cin);*v=B(l,h);
@@ -236,6 +256,7 @@ int main(){
         if(mask==2)second.push_back(row);
     }
     read_rows(restOld);read_rows(rest);read_rows(restA);
+    if(finish)read235();
     cache.setup();
     string extra;assert(!(cin>>extra));
     for(int d:{-1,1})for(int s:{-1,1})
@@ -244,6 +265,20 @@ int main(){
     rightCircle={{-1,40*S/1000,(149*S+999)/1000},
                  {1,0,(47*S+999)/1000},
                  {1,218*S/1000,(649*S+999)/1000}};
+    if(finish){
+        // This checks a superset of every box for which test() may
+        // skip a sign. A failed cover aborts before enabling that cut.
+        positive235();
+        cout<<"591 high ";
+        endpoint={-1,25*S/1000,(190*S+999)/1000};
+        segment(377000,387000);
+        cout<<"591 low ";
+        lowEnd=true;
+        endpoint={-1,3*S/1000,(25*S+999)/1000};
+        segment(377000,387000);
+        cout<<"positive cuts including parents "<<by235<<endl;
+        return 0;
+    }
     domain={-1,-(401*S+999)/1000,-264*S/1000};
     visit(Arc{1,0,(49*S+999)/1000});
     assert(2*leaves-outer==1);
