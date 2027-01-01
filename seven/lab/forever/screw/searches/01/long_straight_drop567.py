@@ -7,8 +7,7 @@ from long_straight_pairsix import force344
 from long_straight_pair6 import clash, reject
 
 
-def force567(q, g):
-    p, f = q[:617], g[:847]
+def project311(p, f):
     (l, r, rows), b = read("skip345")
     assert l[0] == [311, 531, 204] and r[0] == [311, 532, 205]
     assert l[2] == [[-1, -1, 328, 1000], [1, 1, 0, 10],
@@ -16,10 +15,16 @@ def force567(q, g):
     filters(p, f, l, r)
     rows = [row for row in rows if 567 not in row]
     reject(p, l, r, trial(f, 311, 531, 532, 617, rows), l[2][1:3], r[2])
+    return l, scope([l, r, rows]), b
+
+
+def force567(q, g):
+    p, f = q[:617], g[:847]
+    l, required, b = project311(p, f)
     other = force344(p, f, b)
     for box in (l[2][0], l[2][-1]):
         clash(p, f, (l[0], tuple(box)), other)
-    used = scope([l, r, rows]) | scope(b)
+    used = required | scope(b)
     assert len(used) == 33 and used.isdisjoint({345, 552, 553, 566, 567, 569})
     print("required change among", len(used), sorted(used))
     return used

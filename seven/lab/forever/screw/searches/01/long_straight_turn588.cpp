@@ -4,9 +4,9 @@
 
 vector<Case> joint, early;
 Cache cache;
-V saved[2];
+V saved[2], original568;
 long long visits=0, emptyBoxes=0, hits=0, both=0;
-enum Task { at235, at236, clash };
+enum Task { at235, at236, clash, at344 };
 Task task;
 
 void oldPair(Arc h){
@@ -24,15 +24,22 @@ void oldPair(Arc h){
 }
 
 bool closesBox(Arc h,Arc l,Arc r){
-    oldPair(h);
+    if(task==at344){
+        // Independent turn after projecting the unit constraint on 568-569.
+        p[568]=original568;
+        p[568]=p[176]+Edge{176,344,568}.ray(h);
+    }else oldPair(h);
     if(task==clash){
         tip(617,{235,588,116},l);
         tip(618,{236,589,116},r);
         if(cache.hit(early)){++hits;return true;}
         return false;
     }
-    V a=tip(617,task==at235?Edge{235,591,115}:Edge{236,589,116},l);
-    V b=tip(618,task==at235?Edge{235,588,116}:Edge{236,388,117},r);
+    const Edge left=task==at344?Edge{344,568,176}:
+                    task==at235?Edge{235,591,115}:Edge{236,589,116};
+    const Edge right=task==at344?Edge{344,407,177}:
+                     task==at235?Edge{235,588,116}:Edge{236,388,117};
+    V a=tip(617,left,l), b=tip(618,right,r);
     if(cache.hit(early)){++hits;return true;}
     B q=meet(a.dot(b),(a+b).mag()*half-B(1));
     q=meet(q,B(1)-(a-b).mag()*half);
@@ -43,14 +50,14 @@ bool closesBox(Arc h,Arc l,Arc r){
     B k=((B(2)+B(4)*q)*(B(1)-q).inv()).root();
     for(int sign:{1,-1}){
         V v=(a+b+a.cross(b)*(B(sign)*k))*(half*(B(1)+q).inv());
-        p[619]=p[task==at235?235:236]+v;
+        p[619]=p[left.t]+v;
         if(!cache.hit(joint))return false;
     }
     ++both;
     return true;
 }
 void visit(Arc h,Arc l,Arc r,int depth=0){
-    assert(++visits<5000000);
+    ++visits;assert(visits<5000000);
     if(closesBox(h,l,r))return;
     assert(depth<60);
     Z u=h.h-h.l,v=l.h-l.l,w=r.h-r.l;
@@ -62,12 +69,12 @@ void visit(Arc h,Arc l,Arc r,int depth=0){
 }
 int main(){
     int mode;
-    cin>>mode;assert(cin&&0<=mode&&mode<=2);
+    cin>>mode;assert(cin&&0<=mode&&mode<=3);
     task=Task(mode);
     for(int j=0;j<617;j++)for(B*b:{&p[j].x,&p[j].y,&p[j].z}){
         Z lo,hi;cin>>lo>>hi;assert(cin);*b=B(lo,hi);
     }
-    saved[0]=p[588];saved[1]=p[589];
+    original568=p[568];saved[0]=p[588];saved[1]=p[589];
     if(task!=clash)read_rows(joint);
     read_rows(early);
     cache.setup();
