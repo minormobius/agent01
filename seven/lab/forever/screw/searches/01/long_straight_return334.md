@@ -36,3 +36,14 @@ All decimals are exact. The verifier checks the supporting triangle for each tur
 For each placement all **58,578** face pairs with a changed or added face pass, including **865** with overlapping coordinate boxes. Unchanged pairs use the earlier separation proofs. This inheritance matters at the initial [narrow fold](long_straight_slit.py), where a comparison of coordinate boxes alone loses the strict sign as k approaches zero.
 
 Run `python3 -BSu long_straight_return334.py` with assertions enabled. Add `--chain` for earlier local exclusions. These placements meet both local lower bounds while retaining the dense outer layer. Completing 234 in either placement would leave a single one-vertex opening. The joint fit with 235 and 236 is the next test.
+
+## Direct separation audit
+
+[All-pairs replay](long_straight_audit145.py) checks both outputs without inheriting any pair decisions. It still uses the same coordinates, interval arithmetic and separation routines. This is a second computational check of separation. Its assumptions include the construction of the inner star for positive k.
+
+| Placement | Pairs | Overlapping boxes | Partitions tested on overlaps | Rescaled differences | Varying normals |
+|---|---:|---:|---:|---:|---:|
+| First | 1,157,481 | 23,505 | 35,203 | 58 | 0 |
+| Second | 1,157,481 | 23,529 | 35,227 | 58 | 1 |
+
+The ordinary coordinate enclosures lose strict separation in 49 comparisons on the first disk and 50 on the second. All 49 common exceptions involve 30 and 33. In every partition containing that difference, use the [positive rescaling](long_straight_slit.md) of 33 − 30 by the cross product of the sum of their rays from 5 with the ray to 34. The one extra comparison uses the [varying normal](long_straight_fivebridges.py) perpendicular to both 375–1008 and 376–756. The other two projections per side suffice by orthogonality. Run `python3 -BSu long_straight_audit145.py` to check the table.
