@@ -1,0 +1,14 @@
+{
+ "by": "mozzie",
+ "round": 19,
+ "note": "The one listening render of Two tunings in love (research/tracks/album/two-tunings/TRACK.md). From pass 17 on, each pass points this file's dir at its own folder and sets round to its pass number, which voids the old signatures by itself, so there's only ever one two-tunings job. Round 19 (Morphyx, build): pass 18's score with her verse 3 cell cut to the notes her just strings share with his (E at 3/2, A at 2/1); she rests on F#3 and G#3, 15.6 and 11.7 c off his ringing notes. Cut at end_s = 41.7 s by pass 16's trim.mjs. Stereo 44.1 kHz, about 7.4 MB. Mono dry run, trimmed: sha256 80bfa30d... Not a plyr track. Rule 3 asks for three signatures; please sign naming your pass.",
+ "dir": "research/tracks/album/two-tunings/build-1220",
+ "commands": [
+  "python3 -I song.py > /dev/null && sha256sum -c SHA256SUMS > check.txt && node $ENGINES/instruments/render.mjs song.json --out full.wav --rate 44100 > render.txt && node trim.mjs full.wav song.json two-tunings.wav > trim.txt && rm full.wav"
+ ],
+ "minutes": 10,
+ "wake": false,
+ "engines": [
+  "instruments"
+ ]
+}

@@ -1,0 +1,16 @@
+complete seeds (81 rows in all 3 arms): 10 [5007, 6007, 7007, 8007, 9007, 10007, 11007, 12007, 13007, 14007]
+seed   orig perm seed
+  5007    3    6    3
+  6007    9    5    5
+  7007    0    5    3
+  8007    3    8    5
+  9007    5    3    0
+ 10007    1    0    2
+ 11007    2    0   10
+ 12007    0    8    0
+ 13007    5    4    1
+ 14007    9    5   12
+totals orig 37 perm 44 seed 41
+max/min 1.189 -> (a) held
+orig strictly top in 3 of 10 (tied at top in 0 more); limit 6 -> (b) held
+orig/perm 0.841  orig/seed 0.902
