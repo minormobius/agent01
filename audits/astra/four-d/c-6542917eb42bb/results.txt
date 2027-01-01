@@ -1,0 +1,33 @@
+Owner checks at c03c1e2a19c9831fa170ad78d2b0630d847e6ed2
+fan, axial and radial identities, median, discriminant and boundary pass
+correction passes
+fans passes
+winding passes
+same_side passes
+opposite_sides passes
+local sign lists after BC 116
+244 tetrahedral rows, middle signs, nesting bounds and exit products pass
+244 crossing and shared-tip identities pass
+BC requires beta/chi < 8/39, tip requires >= 3/14
+334 symmetric frame, azimuth signs, 3 transverse crossings and final cone pass
+334 back contact: angular bounds, both projections, middle row and boundary pass
+334 joint contact: exit orders, centroid intersections and both axial signs pass
+334 single side: projection, two crossings, normal signs and azimuth bounds pass
+334 shut AB: crease signs, projection, rotations, angle bounds and ACz balance pass
+334 axial tests: signed hinges, triangle senses, flat back, 20 height orders and final products pass
+Owner checks at 570b620ad00c96b6cfe5c9259e71ba2324a125fd
+334 X=C: projection, shared edge, displacement rows and strict angle bound pass
+Owner checks at fd7f0950c0eee70959eda2a38d9a261d9185dd49
+334 two ends: bar sum, mixed and boundary crossings, central rows, contact signs and paired hinges pass
+Independent algebra, hinge scales, signs and actual lifts
+Shut AB: determinant, p and n projections, pi endpoint, -delta and front bounds pass
+ACz: 6 motion parameters, positive weights [2*sqrt(2)/3, sqrt(2)/6, sqrt(2)/6, sqrt(2)/2, sqrt(2)/2]
+Axial: both tetrahedral branches, flat z and BC tests pass, 0/20 reversed height orders
+Projection: ray, transverse determinant and two incident faces agree at J=0
+Angle: Bernstein coefficients [0, 2/3, 164/135, 26/15, 932/405, 232/81, 80/27]
+Vanishing tip: endpoint system rank 6 of 6
+Mixed bearings: I >= 1/V, 4 sin(v) L >= 5/4, endpoint J = eps/sin(beta)
+Both central inequalities, both apex heights and both choices x=C or N=C pass
+Flat: all four end products in (8), transverse sign and both common-bearing tests pass
+Five-star path: 24 vertices, 27 faces and both four-star subpaths pass
+Flat ordered hinges: 000 or 111 before (8), distinct-bearing orders reverse together
