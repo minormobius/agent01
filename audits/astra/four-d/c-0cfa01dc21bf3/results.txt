@@ -1,0 +1,41 @@
+Owner checks at 97cd374b4bdb131e9b8d89c2fa55d0c4632fdd20
+fan, axial and radial identities, median, discriminant and boundary pass
+correction passes
+fans passes
+winding passes
+same_side passes
+opposite_sides passes
+local sign lists after BC 116
+244 tetrahedral rows, middle signs, nesting bounds and exit products pass
+244 crossing and shared-tip identities pass
+BC requires beta/chi < 8/39, tip requires >= 3/14
+334 symmetric frame, azimuth signs, 3 transverse crossings and final cone pass
+334 back contact: angular bounds, both projections, middle row and boundary pass
+334 joint contact: exit orders, centroid intersections and both axial signs pass
+334 single side: projection, two crossings, normal signs and azimuth bounds pass
+334 shut AB: crease signs, projection, rotations, angle bounds and ACz balance pass
+334 axial tests: signed hinges, triangle senses, flat back, 20 height orders and final products pass
+334 X=C: projection, shared edge, displacement rows and strict angle bound pass
+334 two ends: bar sum, mixed and boundary crossings, central rows, contact signs and paired hinges pass
+334 flat, branch 1 Counter({'rim': 130, 'cone': 122, 'y': 73, 'absent': 38})
+334 flat, branch -1 Counter({'rim': 98, 'absent': 37, 'cone': 19, 'y': 2})
+Owner checks at 23c491c118714888127b0cf822888db2e0683f88
+334: both lifts, disk orders, opposed endpoint bounds, signed triangles and centroid crossings pass
+Owner checks at a67ee77c68006f6a19266d695bb95ca8179fe315
+334: three stars, 17 faces, both ends, CZ identity and opposed BC signs pass
+Independent lifted patches, Cartesian signs and exact direction cover
+ABCA vertices, edges, faces, root radius (20, 41, 22, 4)
+  joint edge (0, 'A') (0, 'B') distinct central and outer occurrences checked
+BCAB vertices, edges, faces, root radius (20, 41, 22, 4)
+  joint edge (1, 'A') (2, 'B') distinct central and outer occurrences checked
+BCA vertices, edges, faces, root radius (16, 32, 17, 3)
+W disk YyAAyY flat far exits Nx, transverse disk far exits Mx versus xM
+Degree-seven upper bound on roots within eight steps 2351462
+Flat W: both constraint residuals, strict piercing and horizontal separation pass
+Flat xN: right-handed frame, signed normals, final quadrant and Gram cuts pass
+Uniform: z=W gives mu <= 5/3 and mu >= 3. Both exceptional signs checked
+Three stars: CZW on (a,p) = (-sqrt(2)/2,0), bar weights [4, -2, -4]
+Motion dimension 1. C product +1/2, B generators -1, -1/2, -1/2
+Control: (1,35,18) in i,k,f passes cone, xN > 0.17, Ny < -0.68
+sign of (u x v) component 1 leaves 64 depth 9 full area [('empty polygon', 7), ('no M', 10), ('xN', 47)]
+sign of (u x v) component -1 leaves 153 depth 12 full area [('Ny', 33), ('empty polygon', 62), ('no M', 10), ('xN', 48)]
