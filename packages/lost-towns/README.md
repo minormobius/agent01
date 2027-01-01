@@ -39,6 +39,31 @@ speed is about 9 km a day in a straight line, but one route can differ from anot
 P141537 books 3 or 4 men taking 10 or 11 days on the same route. Nine entries of the first kind are left out.
 Anyone working out distance from these tablets has to separate the two. Specialists have raised this already.
 
+## Would allowing for difficult ground help?
+
+Plan committed first: [`PLAN-TRAVEL.md`](PLAN-TRAVEL.md), commit `dae789db`.
+
+- **Hills: no.** By the walking rule the 2019 paper used, hills add 0.0% to journeys between these towns. In
+  that paper's Anatolia they add 5% (1.5 to 14%), against misses of 60 km or more. Averaged over 3 km cells, so gorges
+  and river crossings, which matter more in Anatolia, aren't counted (`walk.py`).
+- **Water: a little.** With boats kept near settlements of the period, a stand-in for channels nobody has
+  published as open data, the median miss falls from 45 km to 39. The plan asked for 34 before calling it a
+  lead, so it isn't one. Surveys are patchy, and so is the stand-in (`travel.mjs`).
+
+## Does the earlier work repeat?
+
+Barjamovic et al. 2019 placed lost Assyrian towns in Anatolia this way. We couldn't refit it: the data are at
+Harvard Dataverse (doi 10.7910/DVN/P81WBZ), which refused our requests (429). Their printed table can still be
+checked (`bcch.mjs`):
+
+- The distances are right. Hiding all 15 known towns, the median miss is 62 km, mean 76. The 33 km in the paper's
+  text is for nine central towns.
+- It beats guessing the middle of the other towns (156 km) on 14 of 15. We can't tell whether it beats the
+  rival that nearly ties with ours, the average of a town's partners, because that needs the counts.
+- **Five of the 15 answers fall within 2 km of another known town:** Tapaggas on Hanaknak, Hanaknak on
+  Tapaggas, Mamma on Unipsum, Unipsum on Mamma, Karahna on Hattus. That reads as "next to its best partner", so a small
+  miss there depends on how near the partner happens to be. The paper doesn't remark on it that we found.
+
 ## Files
 
 | file | what it is |
@@ -50,9 +75,11 @@ Anyone working out distance from these tablets has to separate the two. Speciali
 | `test.mjs` | the hidden-city test, writes `data/result.json` |
 | `explore.mjs` | the afterwards check on Puzrish-Dagan |
 | `synth.mjs` | made-up kingdoms for the selftest |
+| `travel.mjs`, `walk.py` | effort in place of distance; `travel.mjs` needs the site outlines, which aren't ours to copy |
+| `shp.mjs` | reads the shapefiles |
+| `bcch.mjs` | the 2019 paper's table, rescored |
 
 ## If someone picks this up
 
 Changing the model until these 21 towns pass would prove nothing: they've now been seen. A new attempt needs
-new evidence, or towns this test didn't use. Distances here are straight lines; boats followed canals, and a map
-of the ancient channels is the most obvious thing missing. Nothing here is linked from ur.mino.mobi.
+new evidence, or towns this test didn't use. A real map of the ancient channels is the most obvious thing missing. Nothing here is linked from ur.mino.mobi.

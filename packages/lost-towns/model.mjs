@@ -31,22 +31,24 @@ const BACK = 1.5; // out towed, home faster: a round trip counts as one and a ha
 export const routes = (legs) => { const o = {}; for (const l of legs) { if (l.kind !== 'one way' && l.kind !== 'there and back') continue; const key = [l.from, l.to].sort().join('|'); (o[key] ||= []).push(Math.log(l.days / (l.kind === 'there and back' ? BACK : 1))); } return Object.entries(o).map(([q, v]) => ({ a: q.split('|')[0], b: q.split('|')[1], n: v.length, y: med(v) })); };
 
 // E: the evidence tables; at: { town: [lon, lat] } for the towns we may use; h: the town to place.
-export function place(E, at, h, cells = grid(), use = 'ABC') {
-  const T = Object.keys(at).filter((k) => k !== h), score = new Float64Array(cells.length), D = T.map((t) => cells.map((c) => km(c, at[t]))), info = {};
+// effort: optional { from(town) -> km-like cost to every cell, pair(a, b) }; straight lines when left out.
+export function place(E, at, h, cells = grid(), use = 'ABC', effort = null) {
+  const gap = effort ? effort.pair : (a, b) => km(at[a], at[b]);
+  const T = Object.keys(at).filter((k) => k !== h), score = new Float64Array(cells.length), D = T.map((t) => (effort ? effort.from(t) : cells.map((c) => km(c, at[t])))), info = {};
   const pair = (a, b) => E.pair[a + '|' + b] ?? E.pair[b + '|' + a] ?? 0;
   if (use.includes('A')) {
-    const R = routes(E.legs), known = R.filter((r) => at[r.a] && at[r.b] && r.a !== h && r.b !== h), e = known.map((r) => Math.log(Math.max(km(at[r.a], at[r.b]), 5)) - r.y);
+    const R = routes(E.legs), known = R.filter((r) => at[r.a] && at[r.b] && r.a !== h && r.b !== h), e = known.map((r) => Math.log(Math.max(gap(r.a, r.b), 5)) - r.y);
     const v = med(e), s = Math.max(0.25, 1.4826 * med(e.map((q) => Math.abs(q - v)))), mine = R.filter((r) => (r.a === h && T.includes(r.b)) || (r.b === h && T.includes(r.a)));
     info.speed = Math.exp(v); info.spread = s; info.routes = mine.length; info.knownRoutes = known.length;
     for (const r of mine) { const d = D[T.indexOf(r.a === h ? r.b : r.a)]; for (let i = 0; i < cells.length; i++) { const z = (Math.log(Math.max(d[i], 5)) - v - r.y) / s; score[i] -= 2 * Math.log(1 + z * z / 3); } }
   }
   if (use.includes('B')) {
-    const c = []; T.forEach((a, i) => T.forEach((b, j) => { if (j > i) c.push({ r: i, c: j, y: pair(a, b), d: km(at[a], at[b]) }); }));
+    const c = []; T.forEach((a, i) => T.forEach((b, j) => { if (j > i) c.push({ r: i, c: j, y: pair(a, b), d: gap(a, b) }); }));
     const m = gravity(c, T.length, T.length, true); info.companySlope = m.slope;
     for (let i = 0; i < cells.length; i++) score[i] += free(T.map((t, j) => ({ y: pair(h, t), e: m.A[j] - m.slope * L(D[j][i]) })), m.k);
   }
   if (use.includes('C')) {
-    const S = Object.keys(E.spot).filter((s) => at[s] && s !== h), c = []; S.forEach((a, i) => T.forEach((b, j) => { if (a !== b) c.push({ r: i, c: j, y: E.spot[a].names[b] || 0, d: km(at[a], at[b]) }); }));
+    const S = Object.keys(E.spot).filter((s) => at[s] && s !== h), c = []; S.forEach((a, i) => T.forEach((b, j) => { if (a !== b) c.push({ r: i, c: j, y: E.spot[a].names[b] || 0, d: gap(a, b) }); }));
     const m = gravity(c, S.length, T.length, false); info.archiveSlope = m.slope; const own = E.spot[h];
     for (let i = 0; i < cells.length; i++) { score[i] += free(S.map((a, j) => ({ y: E.spot[a].names[h] || 0, e: m.A[j] - m.slope * L(D[T.indexOf(a)][i]) })), m.k);
       if (own) score[i] += free(T.map((t, j) => ({ y: own.names[t] || 0, e: m.B[j] - m.slope * L(D[j][i]) })), m.k); }

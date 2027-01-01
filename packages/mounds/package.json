@@ -1,0 +1,1 @@
+{ "name": "mounds", "private": true, "type": "module", "scripts": { "test": "node mounds.selftest.mjs" } }

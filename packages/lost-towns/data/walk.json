@@ -1,0 +1,20 @@
+{
+ "iraq": {
+  "towns": 22,
+  "extra_time_median_pct": 0.0,
+  "extra_time_range_pct": [
+   0.0,
+   0.1
+  ],
+  "spread_after_scaling_pct": 0.0
+ },
+ "anatolia": {
+  "towns": 15,
+  "extra_time_median_pct": 4.7,
+  "extra_time_range_pct": [
+   1.5,
+   13.9
+  ],
+  "spread_after_scaling_pct": 2.2
+ }
+}

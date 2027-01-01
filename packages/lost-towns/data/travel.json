@@ -1,0 +1,137 @@
+{
+ "sites": 376,
+ "straight": 44.9,
+ "effort": 38.76,
+ "better": 12,
+ "held": 11,
+ "of": 21,
+ "lead": false,
+ "rows": [
+  {
+   "town": "Umma",
+   "straight": 10.94,
+   "effort": 8.6,
+   "inside": true
+  },
+  {
+   "town": "Nippur",
+   "straight": 32.85,
+   "effort": 31.15,
+   "inside": false
+  },
+  {
+   "town": "Ur",
+   "straight": 13.63,
+   "effort": 30.99,
+   "inside": true
+  },
+  {
+   "town": "Uruk",
+   "straight": 68.71,
+   "effort": 60.64,
+   "inside": true
+  },
+  {
+   "town": "Girsu",
+   "straight": 38.95,
+   "effort": 36,
+   "inside": false
+  },
+  {
+   "town": "Adab",
+   "straight": 68.77,
+   "effort": 62.33,
+   "inside": false
+  },
+  {
+   "town": "Zabalam",
+   "straight": 8.09,
+   "effort": 7.74,
+   "inside": false
+  },
+  {
+   "town": "Lagash",
+   "straight": 8.36,
+   "effort": 8.88,
+   "inside": true
+  },
+  {
+   "town": "Nigin",
+   "straight": 18.23,
+   "effort": 14.84,
+   "inside": false
+  },
+  {
+   "town": "Eridu",
+   "straight": 13.23,
+   "effort": 13.66,
+   "inside": true
+  },
+  {
+   "town": "Isin",
+   "straight": 36.52,
+   "effort": 38.76,
+   "inside": true
+  },
+  {
+   "town": "PuzrishDagan",
+   "straight": 73.89,
+   "effort": 37.13,
+   "inside": false
+  },
+  {
+   "town": "Tummal",
+   "straight": 48.93,
+   "effort": 47.05,
+   "inside": false
+  },
+  {
+   "town": "Shuruppak",
+   "straight": 99.64,
+   "effort": 94.85,
+   "inside": false
+  },
+  {
+   "town": "Kish",
+   "straight": 30.73,
+   "effort": 34.09,
+   "inside": true
+  },
+  {
+   "town": "Babylon",
+   "straight": 81.62,
+   "effort": 85.55,
+   "inside": false
+  },
+  {
+   "town": "Sippar",
+   "straight": 99.32,
+   "effort": 109.12,
+   "inside": true
+  },
+  {
+   "town": "Kutha",
+   "straight": 44.9,
+   "effort": 45.58,
+   "inside": true
+  },
+  {
+   "town": "Eshnunna",
+   "straight": 112.31,
+   "effort": 113.59,
+   "inside": true
+  },
+  {
+   "town": "Marad",
+   "straight": 68.11,
+   "effort": 62.01,
+   "inside": true
+  },
+  {
+   "town": "Der",
+   "straight": 145.71,
+   "effort": 123.23,
+   "inside": false
+  }
+ ]
+}

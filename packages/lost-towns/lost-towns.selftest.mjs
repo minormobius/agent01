@@ -17,4 +17,6 @@ try { execFileSync(process.execPath, [path.join(here, 'build.mjs'), '--check']);
   // Over 16 kingdoms the "80%" regions held 241 of 336 towns, 72%: too narrow, and the README says so. This guards against it getting worse.
   ok('its regions are no worse than the README admits', cov >= 0.6, cov); }
 { const r = JSON.parse(fs.readFileSync(path.join(here, 'data/result.json'))), now = hiddenCities(E, undefined, ['ABC']); ok('result.json is what the test gives now', Math.abs(now.medians.ABC - r.medians.ABC) < 0.01 && now.covered === r.covered && now.passed === r.passed, now.medians.ABC + ' vs ' + r.medians.ABC); }
+{ const out = execFileSync(process.execPath, [path.join(here, 'bcch.mjs')], { encoding: 'utf8' }), v = [...out.matchAll(/paper (\d+) mine (\d+)/g)]; ok('the 2019 paper\'s printed distances are right', v.length === 15 && v.every((m) => Math.abs(m[1] - m[2]) <= 4), out); ok('five of its answers sit on another known town', [...out.matchAll(/estimate is ([\d.]+) km/g)].filter((m) => +m[1] < 2).length === 5); }
+{ const t = JSON.parse(fs.readFileSync(path.join(here, 'data/travel.json'))); ok('the travel verdict follows from its numbers', t.lead === t.effort <= 0.75 * t.straight && t.rows.length === 21); }
 process.exit(bad ? 1 : 0);
