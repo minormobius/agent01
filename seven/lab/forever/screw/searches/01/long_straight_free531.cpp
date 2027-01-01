@@ -1,6 +1,8 @@
-// The old 531 turn and the left bridge at 311 are common to both modes.
+// Modes 0 and 1 share the old 531 turn and the left bridge at 311.
 // Mode 0 tests them against the right bridge at 344. Mode 1 tests
 // the remaining arc against the other bridge and both last roots at 311.
+// Mode 2 uses the far 566 turn and checks both roots at 291.
+// Mode 3 uses the independent turn of 569 and checks both roots at 345.
 #include "long_straight_angles.hpp"
 
 vector<Case> joint, early;
@@ -9,18 +11,29 @@ V base;
 long long visits=0, emptyBoxes=0, hits=0, both=0;
 int mode;
 bool closesBox(Arc h,Arc l,Arc r){
-    p[531]=base;
-    V y=Edge{204,311,531}.ray(h),x=p[310]-p[204];
-    p[531]=p[204]+y;
-    B t=meet(x.dot(y),B(1)-(x-y).mag()*half);
-    t=meet(t,(x+y).mag()*half-B(1));
-    if(Big(2)*t.h<-S){++emptyBoxes;return true;}
-    if(t.h>=S||Big(2)*t.l<=-S)return false;
-    B k=((B(2)+B(4)*t)*(B(1)-t).inv()).root();
-    // The Python proof removes the positive root in this anchor order.
-    p[530]=p[204]+(x+y-x.cross(y)*k)*(half*(B(1)+t).inv());
-    V a=tip(617,{311,531,204},l);
-    V b=tip(618,mode==0?Edge{344,407,177}:Edge{311,532,205},r);
+    Edge left,right;
+    if(mode==3){
+        p[569]=base;
+        p[569]=p[176]+Edge{176,345,569}.ray(h);
+        left={345,566,175};
+        right={345,569,176};
+    }else{
+        const Edge axis=mode==2?Edge{175,345,566}:Edge{204,311,531};
+        const int anchor=mode==2?346:310, solved=mode==2?567:530;
+        p[axis.j]=base;
+        V y=axis.ray(h),x=p[anchor]-p[axis.t];
+        p[axis.j]=p[axis.t]+y;
+        B t=meet(x.dot(y),B(1)-(x-y).mag()*half);
+        t=meet(t,(x+y).mag()*half-B(1));
+        if(Big(2)*t.h<-S){++emptyBoxes;return true;}
+        if(t.h>=S||Big(2)*t.l<=-S)return false;
+        B k=((B(2)+B(4)*t)*(B(1)-t).inv()).root();
+        // The Python proof removes the positive root in this anchor order.
+        p[solved]=p[axis.t]+(x+y-x.cross(y)*k)*(half*(B(1)+t).inv());
+        left=mode==2?Edge{291,551,105}:Edge{311,531,204};
+        right=mode==2?Edge{291,385,106}:mode==0?Edge{344,407,177}:Edge{311,532,205};
+    }
+    V a=tip(617,left,l),b=tip(618,right,r);
     if(cache.hit(early)){++hits;return true;}
     if(mode==0)return false;
     B q=meet(a.dot(b),(a+b).mag()*half-B(1));
@@ -28,10 +41,10 @@ bool closesBox(Arc h,Arc l,Arc r){
     if(Big(2)*q.h<-S){++emptyBoxes;return true;}
     q.l=max(q.l,-S/2);
     if(q.h>=S-S/500)return false;
-    k=((B(2)+B(4)*q)*(B(1)-q).inv()).root();
+    B k=((B(2)+B(4)*q)*(B(1)-q).inv()).root();
     for(int sign:{1,-1}){
         V v=(a+b+a.cross(b)*(B(sign)*k))*(half*(B(1)+q).inv());
-        p[619]=p[311]+v;
+        p[619]=p[left.t]+v;
         if(!cache.hit(joint))return false;
     }
     ++both;
@@ -52,11 +65,11 @@ void visit(Arc h,Arc l,Arc r,int depth=0){
     }
 }
 int main(){
-    cin>>mode;assert(cin&&(mode==0||mode==1));
+    cin>>mode;assert(cin&&(mode>=0&&mode<=3));
     for(int j=0;j<617;j++)for(B*b:{&p[j].x,&p[j].y,&p[j].z}){
         Z lo,hi;cin>>lo>>hi;assert(cin);*b=B(lo,hi);
     }
-    base=p[531];
+    base=p[mode==3?569:mode==2?566:531];
     if(mode)read_rows(joint);
     read_rows(early);
     cache.setup();
