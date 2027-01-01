@@ -758,6 +758,43 @@ So in these sheets the two clusters get in each other's way: with the ring 200 t
 
 **Not done:** 245 and 246 with the rest, and the whole 124. The best sheet by count is still `repeating_116`, without 242.
 
+### 123 of the 124, with every corner finished
+
+**The best sheet in a repeating order is now `good_order_123`:** 123 of the 124 triangles, **all 20 corners finished**, both locks (11 and 16) complete, one certified piece with Euler number 1, 0.549 from the fold at gap 0.0003. Its layer order is one of the 48 on the 124 that repeat to 1,969 triangles. Only 197 is missing, a triangle on the rim that closes no corner.
+
+**What changed is the order.** The work above moved to the place 19 order because the knots are cheap there. It turns out that this choice brings a crossing with it, and no choice avoids everything.
+
+**Exact** (396 triangles, two solvers, each list complete; [core.py](core.py), [core.sh](core.sh)). Take the 32 triangles where the two fans meet, `core_32`. A repeating order with only opened locks can lay them in exactly **four** ways. Low to high, with the second fan in italics:
+
+| | Pile | Found in | Costly places it can avoid |
+| --- | --- | --- | --- |
+| A | 112 *246* 40 41 *245 244* 42 43 *243 242* 44 | place 8 | 19 low and both knots together; never 112 low |
+| B | *246 245 244* 112 40 *243 242* 41 42 43 44 | none of our lists | both knots, or 19 low; never both of these |
+| C | *246 245* 112 *244 243* 40 41 *242* 42 43 44 | place 19 | as A |
+| **D** | *246 245 244 243 242* 112 40 41 42 43 44 | **place 14**, and two other lists | as B |
+
+If locks that never opened are allowed, there are eight: these and the same four turned over.
+
+- In D the fans do not interleave at all. In C they do, and there the whole core never closed: 32 triangles, with 112, 115, 116 or 242 left over each time, at any room up to 4. That is a failed search, not a proof.
+- Also exact: once the 48 triangles of `middle_48_closed` are laid, 245 and 246 have only one place in a repeating order, whatever locks are allowed. So the place 19 sheets cannot be rescued by moving the flap.
+- The best place 19 middle is now `middle_50_flap`: all of the 51 but 112.
+
+**How the place 14 order went from 115 to 123.** The old `both_clusters_115` lacked 14, 15, 24, 46, 47, 197, 208, 270 and 343.
+
+| Sheet | Triangles | Finished corners | Missing | Farthest corner, gap 0.001 |
+| --- | ---: | ---: | --- | ---: |
+| `good_order_121` | 121 | 17 | 1, 14, 15 | 0.445 |
+| `good_order_51` | 51 | 7 | everything round the hole is closed | **0.350** |
+| `good_order_111` | 111 | 18 | 197, the second fan and 158 to 160, 199, 241, 325, 328 | 0.52, not pulled in by itself |
+| **`good_order_123`** | **123** | **20** | **197** | 0.549 at gap 0.0003 |
+
+1. A piece of 51 triangles round the hole (`plan_good_51`) was cut out of the 115 and given to the pool search. It closed in 87 seconds: take 16 off, lay 24, then 14, 15, 25, 26 and 16.
+1. The same move on the 115 (16 off, 24 on), then three rounds of growing and pulling in, closed 14, 15 and the rest.
+
+**197.** On a piece of 49 triangles (`plan_good_49`) it goes on once 242, 243, 264 and 265 are lifted, and they go back on after it. On the 123 the same lift did not work. `good_order_121` has 197 but not 1, 14 and 15. The 123 fits two of the 48 orders, which differ only in whether 197 lies under or over 242 and 243.
+
+**What this does not show.** 124 triangles are about three rings. A sheet of all 124 near the fold was known before in an order that cannot go on (`near_124`), and seven layers are known by growing. New is that the order here does repeat. Whether the 396 opens in it, and whether the distance stays bounded, is open. 0.55 is far from the fold.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -816,9 +853,9 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. In the place 19 order, put 245 and 246 onto `middle_49_closed`, and grow `middle_81_with_242` outward to the whole 124.
-1. Complete a lock in this order: 155 onto `middle_81_with_242`, or 157 onto `repeating_116`.
-1. Try the crossing recipe on `knot_21` in the place 14 order: does its 0.26 fall?
+1. In the place 14 order, put 197 onto `good_order_123`, then grow to the 396.
+1. Pull `good_order_123` in by other routes: is 0.55 a price or a trap? The 51 round the hole needs only 0.35.
+1. Try arrangement B of `core_32`: no list of ours uses it, and it can avoid both knots.
 1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
 1. Can the price of a knot be proved? 21 triangles may be few enough for an exact argument.
 1. From that, the whole 124.
