@@ -23,7 +23,7 @@ def requirements(index, cells):
     return out
 
 
-def check(base, gaps, first, data):
+def check(base, gaps, first, data, *, costs=None):
     pins, rows = data["pins"], data["rows"]
     q, h = base
     es = tri.edges(h)
@@ -69,7 +69,13 @@ def check(base, gaps, first, data):
         assert type(weight) is int and weight > 0
         if rest:
             path, = rest
-            total += weight
+            # Substitution preserves a requirement of at least one.
+            # For higher costs use the complete proved support as given.
+            cost = 1 if costs is None else costs.get(key, 1)
+            assert type(cost) is int and cost >= 1
+            if cost > 1:
+                assert not path and not fixed
+            total += weight*cost
             support = gaps[key]-fixed
             for step in path:
                 i, _, extra = lookup(step)
