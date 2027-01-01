@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Four fans excluded on 47 old sites, including the disconnected branch](long_straight_crossing.md)** · [Replay](long_straight_crossing.py) · [Native checker](long_straight_crossing.cpp)
+
 **[Four fans exclude the entire reference branch at 427](long_straight_fourfans.md)** · [Replay](long_straight_fourfans.py) · [Native checker](long_straight_fourfans.cpp)
 
 **[Both bridge tips at 236 must move · Exact cost for the five-star repair](long_straight_twotips.md)** · [Replay](long_straight_twotips.py) · [Native cover](long_straight_twotips.cpp)
