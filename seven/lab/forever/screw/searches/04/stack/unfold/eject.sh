@@ -1,6 +1,6 @@
 #!/bin/bash
-# Shut the ring round the 124 by swapping: take off what is in the way, lay the stuck triangle, lay the rest again.   bash eject.sh [START, closed_136] [ROOM, 1.6] [SECONDS, 3600] [SEED] [PLAN, plan_396_near]
-here=$(cd "$(dirname "$0")" && pwd); export SEVEN_LAB=$(cd "$here/../../../../../.." && pwd) OMP_NUM_THREADS=1; s=${1:-closed_136}; p=${5:-plan_396_near}
+# Shut the ring round the 124 by swapping: take off what is in the way, lay the stuck triangle, lay the rest again.   bash eject.sh [START, closed_136] [ROOM, 1.6] [SECONDS, 3600] [SEED] [PLAN, plan_396_far]
+here=$(cd "$(dirname "$0")" && pwd); export SEVEN_LAB=$(cd "$here/../../../../../.." && pwd) OMP_NUM_THREADS=1; s=${1:-closed_136}; p=${5:-plan_396_far}
 t=$(mktemp -d); cp "$here"/*.py "$here"/openall.sh "$here"/surfaces/*.json "$here"/patches/*.json "$t"; mkdir "$t/sheets" "$t/patches"; cp "$here"/sheets/*.json "$t/sheets/"; cp "$here"/patches/*.json "$t/patches/"; cd "$t"
 cp sheets/$s.json k_a.json; cp $s.json k_ap.json; cp ${s}_order.json k_ao.json; cp $p.json k_bp.json; cp ${p}_order.json k_bo.json; cp near_fold_124.json k_ringp.json
 export RING=ring SLACK=.6 CORE= CLR=.0003 GOAL=8e-3; python3 eject.py a b w ${2:-1.6} ${3:-3600} ${4:-1}

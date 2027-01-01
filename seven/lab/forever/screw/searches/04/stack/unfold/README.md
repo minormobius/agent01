@@ -1097,7 +1097,7 @@ Until now a triangle was only accepted if no layer pair was against the order at
 | order kept, E2, E3 | stopped at 69 minutes, 76 corners each |
 | **order may slip, N4** (`loose_333`) | **333 triangles, 83 corners**, 3 against, 418 slid apart |
 
-**So the best sheet that follows the order is still the 314 with 78 corners.** The 333 counts for the bare question whether the tiling embeds, not for the repeating pattern.
+**So the best sheet that follows the order here is the 314 with 78 corners** (since then the 320 with 79, see the next section). The 333 counts for the bare question whether the tiling embeds, not for the repeating pattern.
 
 Most of it came in the last half hour (320 to 333, 78 to 83). One run; two others that started from the 306 and the 309 had 322 / 79 and 328 / 80 after an hour and a half.
 
@@ -1113,6 +1113,25 @@ Most of it came in the last half hour (320 to 333, 78 to 83). One run; two other
 (All certified, one piece, Euler number 1, plain check passed.) The first piece kept the order exactly. Going further was refused each time the order had to be kept, and went on once it could slip: two pairs (53 and 296, 61 and 81) are against it at the end. In the 333 the three are 252 and 299, 76 and 104, 77 and 103. So much of the drift is slack and can be taken back, at the price of smaller gaps and, here, two pairs. What is left: 206 pairs still apart, the farthest corner still at 1.71, and the steps get smaller, so it will not reach the distance of the small sheets this way.
 
 **What is not shown.** The 333 has not been pulled back yet. One of the 20 corners of the 124 is open in it, where triangle 289 was taken off by a swap; the one attempt to lay it again failed. And this is all about a finite patch of three to four rings: that much of the order can be restored in it says nothing about going on for ever.
+
+### The order we were laying stops at the next ring; a new one goes on
+
+Since the 124 was whole, every sheet has been laid towards one order of the 396 triangles, `plan_396_near`. Its part on the 124 is one of the 48 that repeat to 1,969 triangles, and we took that to cover the whole plan. It does not: nobody had asked about the plan itself. [goes_on.sh](goes_on.sh) asks (exact, SAT):
+
+| Order | On to 964 triangles | On to 1,969, repeating, never-opened locks left out |
+| --- | --- | --- |
+| `plan_396_near`, the old target | **no**, in any order, with every lock allowed | no |
+| `loose_333` | **no** | no |
+| `swap_314` and `kept_320` | yes | **yes** |
+| **`plan_396_far`, the new target** | yes | **yes** |
+
+**Three layer pairs are to blame:** 234 with 50, 137 with 234, and 136 with 235. Any two of them can go on, the three together cannot (three solvers). They lie at the rim of the 396, so nothing inside the 396 shows it: there the old plan even repeats.
+
+**Nothing has to be undone.** The ordered sheets had not yet laid all three. `plan_396_far` contains every pair of `kept_320`, repeats to 1,969 triangles, and differs from the old plan in 14 of 1,695 pairs, all at triangles 169, 170, 234 and 235. The scripts now use it. Had the ring been shut in the old order, the sheet could not have been grown by one more ring without changing its order.
+
+**What this teaches.** That an order repeats inside a patch says nothing about the next ring; each plan has to be asked further out than it is laid. The same limit holds for the new plan: 1,969 triangles were checked, not all sizes.
+
+**The best sheet that keeps the order is now `kept_320`:** 320 triangles, 79 of 106 corners finished, 730 pairs as filed, 0 against, 364 slid apart (every pair judged), farthest corner 1.90, gap 0.0008. Certified, one piece, Euler number 1, plain check passed.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -1172,7 +1191,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (23 corners left in `loose_333`); then the sheet is the 396.
+1. Shut the whole ring round the 124 (27 corners left in `kept_320`, which keeps the order); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?
