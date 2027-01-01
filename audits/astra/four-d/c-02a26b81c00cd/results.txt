@@ -1,0 +1,47 @@
+Owner checks at ed8f4688047c220305575800b429d2e4addce6ed
+fan, axial and radial identities, median, discriminant and boundary pass
+correction passes
+fans passes
+winding passes
+same_side passes
+opposite_sides passes
+local sign lists after BC 116
+244 tetrahedral rows, middle signs, nesting bounds and exit products pass
+244 crossing and shared-tip identities pass
+BC requires beta/chi < 8/39, tip requires >= 3/14
+334 symmetric frame, azimuth signs, 3 transverse crossings and final cone pass
+334 back contact: angular bounds, both projections, middle row and boundary pass
+334 joint contact: exit orders, centroid intersections and both axial signs pass
+334 single side: projection, two crossings, normal signs and azimuth bounds pass
+334 shut AB: crease signs, projection, rotations, angle bounds and ACz balance pass
+334 axial tests: signed hinges, triangle senses, flat back, 20 height orders and final products pass
+334 X=C: projection, shared edge, displacement rows and strict angle bound pass
+334 two ends: bar sum, mixed and boundary crossings, central rows, contact signs and paired hinges pass
+334 flat, branch 1 Counter({'rim': 130, 'cone': 122, 'y': 73, 'absent': 38})
+334 flat, branch -1 Counter({'rim': 98, 'absent': 37, 'cone': 19, 'y': 2})
+334: both lifts, disk orders, opposed endpoint bounds, signed triangles and centroid crossings pass
+334: three stars, 17 faces, both ends, CZ identity and opposed BC signs pass
+334 middle: 17 faces, three disk orders, bars, projected cone and rays pass
+334 double: 13 faces, two cuts, cone and hinge tests, Y bound and chord pass
+334 two BC tips: 17 faces, Z balance, changes, exit orders and flat bars pass
+334 mixed: 11 and 13 faces, sectors, two cuts, lower apex and chord pass
+334 repeated spoke: two ten-face sets, both joins, disk orders, signs and bars pass
+334 equal bearing: thirteen faces, primed signs, ACz balance, both direction tests pass
+334 contact: 11/13/15 faces, offset cone, sphere exits, apex signs and chord pass
+median334: algebra and incidences passed. Two-end and one-end boxes 6368 4666
+334 equality: two balances, back tests, both tip velocities and symmetric exits pass
+334 on three stars: incidence, transverse rays, bars, normals and rational bounds pass
+Independent 334 bearings: incidences, M normals, crossings and bounds pass
+334 independent ends: bounds, strict star, row identities and covers pass [(1787, 18), (7432, 25), (3002, 16)]
+Owner checks at 33c395aaee96a5b3f5e082c9ef89d27f85393175
+334 inside: 13 faces, z bars and signs, projected steps, diagonal and angle tests pass
+Independent end, witness and thirteen-face checks
+Chord maxima candidates [-44/25, -10886/625, -499/100] V lower bound at s=3/4 961/2304
+Negative M reading: winding -1 minimum unit-normal product 145219/1014762 - 20735147*sqrt(487493)/103522974954 ≈ 0.003259007599 and h c.d = 1/560
+Bernstein single ('1', '3/2', '3/4') leaves by end [185] max depth 14
+Bernstein single ('39/20', '26/5', '3/4') leaves by end [3072] max depth 24
+Bernstein single ('3/2', '39/20', '2/3') leaves by end [435] max depth 13
+13 faces on 13 labels. Both stars and BYX suffice for the exit and crossing incidences.
+z balance, M=c ray projection and hinge signs pass. det(p,E,n)^2 = 9/16.
+Winding side, both projection poles, XZ cap, diagonals and the two M determinants pass.
+Coincident tips: apex sign positive, forbidden hinge product -3/4.
