@@ -109,7 +109,7 @@ int main(){
     int prec;
     cin>>prec>>mode>>t>>first.i>>first.j>>second.i>>second.j;
     assert(cin&&prec==bits&&-1<=mode&&mode<=2);
-    assert(!mode||t==334);
+    assert(!mode||t==334||(t==326&&mode==-1));
     assert(t!=334||second.i==429);
     first.t=second.t=t;
     for(int i=0;i<617;i++)for(B *v:{&p[i].x,&p[i].y,&p[i].z}){

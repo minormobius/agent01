@@ -27,11 +27,11 @@ def faces(t, k):
     return [(t, i, k), (t, j, k+1), (t, k, k+2), (t, k+1, k+2)]
 
 
-def labels(centers):
+def labels(centers, data=DATA):
     fixed = set(centers)
     for t in centers:
         fixed.update(AXES[t])
-        fixed.update(i for rows in DATA[str(t)] for r in rows for i in r if i < 617)
+        fixed.update(i for rows in data[str(t)] for r in rows for i in r if i < 617)
     return fixed
 
 
@@ -39,8 +39,8 @@ def rectangles(a, b):
     return [(*x, *y) for x in a for y in b]
 
 
-def joint(p, f, bits, exe, centers):
-    fixed = labels(centers)
+def joint(p, f, bits, exe, centers, *, data=DATA, arcs=ARCS, split326=False):
+    fixed = labels(centers, data)
     print('centers', sorted(centers), 'fixed', len(fixed), flush=True)
     core = [r for r in f if set(r) <= fixed]
     w = [v if i in fixed else p[334] for i, v in enumerate(p)]
@@ -54,8 +54,8 @@ def joint(p, f, bits, exe, centers):
         i, u, j, v = AXES[t]
         assert {r for r in f if t in r} == {
             tuple(sorted(r)) for r in [(t, i, u), (t, u, v), (t, v, j)]}
-        a, b = ARCS[t]
-        rows = DATA[str(t)]
+        a, b = arcs[t]
+        rows = data[str(t)]
         first, second, local = rows
         g = faces(t, 617)
         tests(core+g[:1], first)
@@ -69,12 +69,15 @@ def joint(p, f, bits, exe, centers):
             blocks = rectangles(complement(a), complement([]))+rectangles(a, complement(b))
         send(t, 0, rows, blocks)
 
-    a, b = ARCS[334]
+    a, b = arcs[334]
     g = faces(334, 617)
     for t, mode in [(333, -1), (326, 2), (337, 1)]:
         if t not in centers:
             continue
-        xs, ys = ARCS[t]
+        xs, ys = arcs[t]
+        if split326 and t == 326:
+            # Negative first chart at 326 will be checked against 333 below.
+            xs = [x for x in xs if x[0] == 1]
         if t == 337:
             xs = [x for x in xs if x[0] == -1]
             groups = []
@@ -84,11 +87,21 @@ def joint(p, f, bits, exe, centers):
                 tests(core+g+bridge, groups[-1])
         else:
             other = faces(t, 620)
-            groups = [crossing.shift(rows, 3) for rows in DATA[str(t)]]
+            groups = [crossing.shift(rows, 3) for rows in data[str(t)]]
             groups.append(crossing.between(g, other))
             tests(core+g+other, groups[-1])
         blocks = rectangles([x for x in a if x[0] == (-1 if mode < 0 else 1)], b)
-        send(334, mode, DATA['334']+groups+[xs, ys], blocks)
+        send(334, mode, data['334']+groups+[xs, ys], blocks)
+
+    if split326:
+        assert centers == {326, 333, 334}
+        a, b = arcs[326]
+        blocks = rectangles([x for x in a if x[0] == -1], b)
+        other = faces(333, 620)
+        groups = [crossing.shift(rows, 3) for rows in data['333']]
+        groups.append(crossing.between(faces(326, 617), other))
+        tests(core+faces(326, 617)+other, groups[-1])
+        send(326, -1, data['326']+groups+list(arcs[333]), blocks)
 
 
 def add(p, f, t, d, x, e, y):
