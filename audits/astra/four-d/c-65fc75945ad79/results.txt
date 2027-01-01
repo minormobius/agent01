@@ -1,0 +1,45 @@
+Owner checks at 490f9916b788892a6981e77790c8a32ebf8f1383
+fan, axial and radial identities, median, discriminant and boundary pass
+correction passes
+fans passes
+winding passes
+same_side passes
+opposite_sides passes
+local sign lists after BC 116
+244 tetrahedral rows, middle signs, nesting bounds and exit products pass
+244 crossing and shared-tip identities pass
+BC requires beta/chi < 8/39, tip requires >= 3/14
+334 symmetric frame, azimuth signs, 3 transverse crossings and final cone pass
+334 back contact: angular bounds, both projections, middle row and boundary pass
+334 joint contact: exit orders, centroid intersections and both axial signs pass
+334 single side: projection, two crossings, normal signs and azimuth bounds pass
+334 shut AB: crease signs, projection, rotations, angle bounds and ACz balance pass
+334 axial tests: signed hinges, triangle senses, flat back, 20 height orders and final products pass
+334 X=C: projection, shared edge, displacement rows and strict angle bound pass
+334 two ends: bar sum, mixed and boundary crossings, central rows, contact signs and paired hinges pass
+334 flat, branch 1 Counter({'rim': 130, 'cone': 122, 'y': 73, 'absent': 38})
+334 flat, branch -1 Counter({'rim': 98, 'absent': 37, 'cone': 19, 'y': 2})
+334: both lifts, disk orders, opposed endpoint bounds, signed triangles and centroid crossings pass
+334: three stars, 17 faces, both ends, CZ identity and opposed BC signs pass
+334 middle: 17 faces, three disk orders, bars, projected cone and rays pass
+334 double: 13 faces, two cuts, cone and hinge tests, Y bound and chord pass
+334 two BC tips: 17 faces, Z balance, changes, exit orders and flat bars pass
+334 mixed: 11 and 13 faces, sectors, two cuts, lower apex and chord pass
+334 repeated spoke: two ten-face sets, both joins, disk orders, signs and bars pass
+Owner checks at bec543344ab3a6f2c49e0d2e952b6bbaedf36bd3
+334 equal bearing: thirteen faces, primed signs, ACz balance, both direction tests pass
+Owner checks at a8325a902f915c7de5ef4efa524e465cbb52171c
+334 contact: 11/13/15 faces, offset cone, sphere exits, apex signs and chord pass
+Independent patch, disk, bar, direction and sphere checks
+Actual subpatches: 7, 10+10, 11, 12, 13, 15, 17. Omitted pair BxN and BNy
+Gate chain and primed star share only C. Exchange omits the M pair
+alpha < T: surviving orders [(2, 3, 1, 0), (3, 2, 0, 1)]
+alpha > T: surviving orders [(0, 1, 3, 2), (1, 0, 2, 3)]
+Two joins x two apex signs: centroid solve (3,1,1)/sqrt(6), end products 0 and 3/4
+BC inward factors 1/2, 1/2. Acute horizontal sum -3c/(2h). Both lambda bounds pass
+M=B: all three new coefficients positive for t>=1, ACz weights (2*sqrt(2)/3, sqrt(2)/6, sqrt(2)/6, sqrt(2)/2, sqrt(2)/2)
+sigma<0 forces product 3 sin(T)/(4 sin(S)) after rescaling. sigma>0 gives beta<=S/2
+t>sqrt(2): both B and both X coefficients strictly positive, r=0 only on the E ray
+B,C: both vertex and both interior passages force alternation
+Eight strict rhombus side tests. B and W lie on opposite sides of CZ
+x'=C: M=W selected, either lower tip pierces at (3,1,1)/sqrt(6)
