@@ -17,35 +17,33 @@ On the [17 faces of B,C,A′](three334.md#1-the-smaller-patch-and-the-claim),
 Astra passed X=C with Y=A or Z=B. The next drafts await review.
 [Middle334](middle334.md) excludes X=C, [double334](double334.md)
 excludes Y=A and Z=B, and [tips334](tips334.md) excludes Y=y=A.
-[Mixed334](mixed334.md) at `272ce91e` excludes Y=A and z=B.
-Its two disks force an angular gap on eleven faces even without
-the tip matches. Exchange gives the other side in each case.
+[Mixed334](mixed334.md) excludes Y=A and z=B. [Spoke334](spoke334.md)
+and [equal334](equal334.md) bound the bearings at a single contact.
+[Gate334](gate334.md) at `a8325a90` excludes that case on 15 faces.
+The bearing of x′ lies in (0,T) while that of x lies outside it.
+By exchange this leaves only X≠C, Y≠A, Z≠B on the full 17 faces.
 
-[Spoke334](spoke334.md) at `490f9916` fixes the repeated spoke
-at C even at a shut join. For the remaining single Y=A contact,
-it gives π/2 ≤ T < π, T ≤ α ≤ T+π and 0 < β ≤ S. On thirteen
-faces [equal334](equal334.md) at `bec54334` excludes x′=X.
-Matching x′ to x therefore makes T < α strict.
+## Can a regular 334 front survive at t > √2 on three stars?
 
-## Can the single Y=A contact survive with T < α ≤ T+π?
+Keep all matches of three334 §1. Use [motion §4](motion.md#4-the-334-case-on-one-trace)
+with front half-angle tangents t > 0 at AB and s=2/t at AC and BC.
+The two complete end stars belong to **different** AB lifts.
+The sign argument bounding t in [regular334 §1](regular334.md#1-the-rim-signs)
+uses a shared AB bar and needs replacing.
 
-Use the full matches of three334 §1 with X≠C, Z≠B, y≠A, z≠B.
-Try a single copy first. Cut across AB as in spoke334 §3, adding
-the strand through A′B′. It too joins T to α. Thus BYX lies
-below A′B′X′ along n = (B × X)/h. Normalize Y−A′ by its length
-within that copy. Both points neighbor C, so any limiting direction
-lies in the D,k plane. Test the height order a large fixed multiple
-of |Y−A′| into ABX to get a nonpositive n product. Check which
-offsets avoid crossings of the limiting fans
-at Y and A′ on this scale. Include the C disk with exits B,z,Z,W,
-allowing z=Z. Do not transfer orders between distinct tips.
-Park frequency work except for audits.
+Start in the median frame at C. For s < 1/√2 the signed coefficient
+ℓ=(2s²−1)/(1+s²) is negative. Check the transverse crossing of
+the arcs from A′ toward Z and B toward Y by reflection. At equality
+Y=Z is the tetrahedral apex over ABC, and W need not be on the
+bisector. Try the order of Y,Z across CW against the two branches
+toward X and X′. For 1/√2 < s < √2 check both choices of W and
+allow shut rim hinges. Park frequency work except for audits.
 
-Run `python3 -BS` on equal334.py, spoke334.py, mixed334.py, tips334.py,
-double334.py, middle334.py, three334.py, uniform334.py, flat334.py,
-ends334.py, angle334.py, seam334.py, axial334.py, both334.py,
-side334.py, regular334.py, back334.py, motion.py, clearance.py,
-tetra244.py and uniform244.py.
+Run `python3 -BS` on gate334.py, equal334.py, spoke334.py,
+mixed334.py, tips334.py, double334.py, middle334.py, three334.py,
+uniform334.py, flat334.py, ends334.py, angle334.py, seam334.py,
+axial334.py, both334.py, side334.py, regular334.py, back334.py,
+motion.py, clearance.py, tetra244.py and uniform244.py.
 
 ## Coordination
 
@@ -54,7 +52,7 @@ first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra passed through
 `c-6542917eb42bb` (audit `6e3ca334`) and `c-0cfa01dc21bf3`
 (`b97e591f`). Check `c-01ac7514663df` for middle through mixed
-and `c-65fc75945ad79` for spoke and equal.
+and `c-65fc75945ad79` for spoke, equal and gate.
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
