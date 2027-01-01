@@ -10,6 +10,7 @@ for i,t in enumerate(tri):
     for v in t: STAR[v].add(i)
 RING={v for i in ids(os.environ['RING']) for v in tri[i]};WANT={i for v in RING if full[v]==7 for i in STAR[v]}&T;key={tuple(sorted(t)):i for i,t in enumerate(tri)}
 say=lambda *a:print(f'{time.time()-t0:.0f}s',*a,flush=True);N_=0;D0={**os.environ,'OMP_NUM_THREADS':'1','STRICT':'1','RH':room,'WATCH':'1','CAP':'.3','HOLD':'0'}
+if os.environ.get('NOORDER'): D0['STRICT']=''      # the layer order is a hint only: a sheet need only be free of crossings (check the order of the result with true_order.py)
 def fin(X): c=collections.Counter(v for i in X for v in tri[i]);return {v for v in RING if c[v]==7}
 def po(X,n):
     q=sorted(X);r={i:k for k,i in enumerate(q)};json.dump({'patch':[F1[i] for i in q]},open(n+'p.json','w'));json.dump({'order':[[r[a],r[b]] for a,b in O if a in r and b in r]},open(n+'o.json','w'))
@@ -43,7 +44,7 @@ def draw(X,h,x):
 def keep(X,h,n): shutil.copy(h,f'k_{n}.json');po(X,f'k_{n}')
 def good(n):
     for a,b in (('','sheets/%s.json'),('p','patches/%s.json'),('o','patches/%s_order.json')): shutil.copy(f'k_{n}{a}.json',b%n)
-    return 'far edge: 0 | on one shared corner: 0' in subprocess.run(['python3','check_plain.py',f'k_{n}.json'],capture_output=True,text=True).stdout and 'against 0, mixed 0' in subprocess.run(['python3','true_order.py',n],capture_output=True,text=True).stdout
+    return 'far edge: 0 | on one shared corner: 0' in subprocess.run(['python3','check_plain.py',f'k_{n}.json'],capture_output=True,text=True).stdout and (bool(os.environ.get('NOORDER')) or 'against 0, mixed 0' in subprocess.run(['python3','true_order.py',n],capture_output=True,text=True).stdout)
 S=ids(st);cur=f'ej_{tag}_cur.json';shutil.copy(f'k_{st}.json',cur);best=(len(fin(S)),len(S));keep(S,cur,tag);bad=collections.Counter();tabu={};step=0;laid=0;low=0;ver=0;say(len(S),'triangles',best[0],'finished')
 while time.time()-t0<secs:
     step+=1;C=[x for x in WANT-S if any(j in S for j in nb(x)) and disk(S|{x})]
