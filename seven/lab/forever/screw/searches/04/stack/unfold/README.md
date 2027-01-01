@@ -795,6 +795,45 @@ If locks that never opened are allowed, there are eight: these and the same four
 
 **What this does not show.** 124 triangles are about three rings. A sheet of all 124 near the fold was known before in an order that cannot go on (`near_124`), and seven layers are known by growing. New is that the order here does repeat. Whether the 396 opens in it, and whether the distance stays bounded, is open. 0.55 is far from the fold.
 
+### The whole 124 in an order that repeats, and what opens the way outward
+
+**`whole_124`: all 124 triangles, all 20 corners finished, both locks complete, in one of the 48 orders that repeat to 1,969 triangles.** All 385 layer pairs are as in that order. Certified: one piece, Euler number 1, an exact sheet within 1.5e-14. A second check that shares nothing with the builder ([check_plain.py](check_plain.py)) finds edges exact to 3e-16, no crossing among all pairs, and 0.077 between the closest parts that share no corner.
+
+**Nothing would go on the 123.** About 30 rim triangles were tried with room 0.8, 1.1, 1.3 and 1.8, by both growers, and every one failed. The sheets had been pulled in to a gap of 0.001 first, and there was no slot left to lay into.
+
+**The cure is to open the sheet wide before laying** ([wide.sh](wide.sh)). A sheet of this size opens from a gap of 0.001 to 0.02 or 0.04 in seconds, with every layer pair kept, if the steps are small. Then:
+
+| Step | Before | On the opened sheet |
+| --- | --- | --- |
+| 1 onto the 121 | failed in 4 runs of 8 minutes | 8 minutes, six triangles lifted |
+| 15 | failed with 1 already on | **20 seconds, nothing lifted** |
+| 16, then 24 | | 30 seconds, then 5 minutes |
+| eight more, 125 to 132 | none of about 30 went on | **75 seconds** |
+
+**It costs distance.** Triangle 1 swung part of the sheet outward.
+
+| Sheet | Triangles | Gap | Middle corner | Farthest corner |
+| --- | ---: | ---: | ---: | ---: |
+| `good_order_121` | 121 | 0.001 | 0.42 | 0.445 after pulling in |
+| `good_order_123` | 123 | 0.0005 | 0.44 | 0.55 |
+| `whole_124` | 124 | 0.077 | 0.71 | 1.30 |
+| the same, pulled in | 124 | 0.001 | 0.76 | 1.12 |
+
+"Middle corner" is the median over all corners. So `whole_124` is not a sheet near the fold: it follows the repeating order, but most of it has swung away from the folded picture. Whether all 124 also fit within about 0.5 is open. With room 0.7 and 0.9 triangle 1 has gone on only in sheets that lack others.
+
+**What this does not show.** It is not a repeating sheet. An order that repeats tells how the layers lie, and the shape must still be found for every new copy. Distances of 1 or more mean the copies may look less and less alike. What would count is a distance that stops growing, or a shape that returns.
+
+**Outward from the whole 124** (`wide.sh` over and over, room 2, 15 triangles a round, about five minutes a round). Each is certified, passes the second check, and its order goes on to all 396 triangles:
+
+| Sheet | Triangles | Finished corners | Farthest corner as grown | Middle corner, gap 0.001 | **Farthest corner, gap 0.001** |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `whole_124` | 124 | 20 | 1.30 | 0.76 | **1.12** |
+| `good_order_154` | 154 | 29 | 1.57 | 0.78 | **1.25** |
+| `good_order_169` | 169 | 33 | 1.76 | 0.78 | **1.47** |
+| `good_order_180` | 180 | 33 | 1.96 | not pulled in | not pulled in |
+
+**The farthest corner grows with the sheet; the middle one does not.** So this run gives no sign of a bounded distance. All three start from the same swung-out 124, so it may be this sheet's own path. The older `with_locks_200` has more triangles but leaves 20 of the inner 124 open, and had stopped.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -853,7 +892,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. In the place 14 order, put 197 onto `good_order_123`, then grow to the 396.
+1. Grow `whole_124` to the 396 with [wide.sh](wide.sh), and watch the farthest corner at one gap as it grows.
+1. All 124 within about 0.5 of the fold: open `good_order_121` wide with less room, or lay 1, 14, 15, 16 and 24 before the rest.
 1. Pull `good_order_123` in by other routes: is 0.55 a price or a trap? The 51 round the hole needs only 0.35.
 1. Try arrangement B of `core_32`: no list of ours uses it, and it can avoid both knots.
 1. List the costly spots of each of the 48 orders and pick the cheapest. Do orders with an unopened lock kind come out cheaper?
