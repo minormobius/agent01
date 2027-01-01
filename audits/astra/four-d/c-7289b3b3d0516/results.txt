@@ -1,0 +1,29 @@
+Owner checks at 488feca4ab035a4e12e47b4a279b1f82f8038c43
+fan, axial and radial identities, median, discriminant and boundary pass
+correction passes
+fans passes
+winding passes
+same_side passes
+opposite_sides passes
+local sign lists after BC 116
+244 tetrahedral rows, middle signs, nesting bounds and exit products pass
+244 crossing and shared-tip identities pass
+BC requires beta/chi < 8/39, tip requires >= 3/14
+334 symmetric frame, azimuth signs, 3 transverse crossings and final cone pass
+Owner checks at d31c5391429e2e618bba24a53dfb266453742677
+334 back contact: angular bounds, both projections, middle row and boundary pass
+Owner checks at f936f5f05bf31a22260f25e698f1e00af14db4e5
+334 joint contact: exit orders, centroid intersections and both axial signs pass
+334 single side: projection, two crossings, normal signs and azimuth bounds pass
+Independent lifted incidence and Cartesian checks
+first AB A0B0 central CA and CB C0A1 C0B0 B spokes A1B1 y0B0 disjoint edge/face pairs 17
+first AB B0A0 central CA and CB C0B0 C0A1 B spokes B0A0 z0A1 disjoint edge/face pairs 17
+rim changes require a third shut edge, joint and single isolated switches excluded
+away from X Cx allowed transverse sign 1
+away from X xC allowed transverse sign -1
+median discriminant and individual middle normal: strict factor (s-sqrt(2))(s+1/sqrt(2))
+symmetric case: N counts 1 2 three strict crossings, remaining cone zero
+opposite nonzero BC signs select exactly the two same-apex assignments
+two regularity signs and strict U bound, incl. t=sqrt(2)
+back: opposite third-ray determinants, common edge hit at beta=pi/2, unique terminal chord
+side: strict YB/YX hits, alpha=0 covered, equal meridian fails, t=2 projection boundary
