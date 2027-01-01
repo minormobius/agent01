@@ -154,7 +154,7 @@ best=None
 wrg=lambda Y:sum((lit(a,b) in mo)!=v for (a,b),v in realised(Y).items())
 if os.environ.get('SPIN'):
     ws=[wrg(Y) for Y in ALT];NOTE=f'slots {len(ALT)} fewest wrong {min(ws)}'
-    ALT=[Y for w,_,Y in sorted(((wrg(Y),(round(float(abs(Y-P0)[[k_ for k_,z in enumerate(used) if int(z) in NW_]].sum()),6) if NW_ else k),Y) for k,Y in enumerate(ALT)),key=lambda z:z[:2]) if w==0] or ALT[:2]      # the slot nearest the fold first
+    ALT=[Y for w,_,Y in sorted(((wrg(Y),(round(float(abs(Y-TG)[[k_ for k_,z in enumerate(used) if int(z) in NW_]].sum()),6) if NW_ else k),Y) for k,Y in enumerate(ALT)),key=lambda z:z[:2]) if w==0] or ALT[:2]      # the slot nearest the fold first
 if os.environ.get('SPIN') and LAID and os.environ.get('QUICK'):      # a triangle laid clear of all others in the asked order needs no push: its edges are exact already
     for Y in ALT[:4]:
         L_=[np.linalg.norm(Y[t[i]]-Y[t[(i+1)%3]])-1 for t in T for i in range(3)]
@@ -187,6 +187,9 @@ for tr in TR_:
     if PH2 and not isinstance(tr,tuple): BEST_.append((t,x.copy(),N1.copy(),0))
     cr=crossing(x) if t>1e-7 else ['no gap'];wr=sum((lit(a,b) in mo)!=v for (a,b),v in realised(x).items());ok=t>1e-7 and not cr and (wr==0 or not os.environ.get('STRICT'))
     if best is None or t>best[0]: best=(t,ok,len(cr))
+    if os.environ.get('WHO'):
+        s_=rs*((N1[rk]*x[rv]).sum(1)-c1[rk]);p_=np.full(np_,9.);np.minimum.at(p_,rk,s_);p_=p_ if FRP is None else np.where(FRP,9.,p_)
+        print('WHO '+json.dumps([t,[[float(p_[k]),[int(used[v]) for v in T[PR_[k][0]]],[int(used[v]) for v in T[PR_[k][1]]]] for k in np.argsort(p_)[:14] if p_[k]<t+2e-4]]),flush=True)
     if os.environ.get('WHYNOT'):
         s_=rs*((N1[rk]*x[rv]).sum(1)-c1[rk]);p_=np.full(np_,9.);np.minimum.at(p_,rk,s_);e_=abs((N1[qk]*x[qv]).sum(1)-c1[qk]);F_=FRP if FRP is not None else np.zeros(np_,bool);ix=[int(used[v]) for v in range(m)]
         print('     margin of moving pairs %.1e, of frozen pairs %.1e | plane misses its shared corner by: moving %.1e, frozen %.1e'%(p_[~F_].min(),p_[F_].min() if F_.any() else 9,e_[~F_[qk]].max(),e_[F_[qk]].max() if F_[qk].any() else 0),'| crossing',[(cr_ if isinstance(cr_,str) else [[ix[v] for v in T[z]] for z in cr_[:2]],[bool(all(FRZ[3*v] for v in T[z])) for z in cr_[:2]] if not isinstance(cr_,str) else '',[k for k,q in enumerate(PR_) if not isinstance(cr_,str) and set(q[:2])==set(cr_[:2])]) for cr_ in list(cr)[:3]],flush=True)

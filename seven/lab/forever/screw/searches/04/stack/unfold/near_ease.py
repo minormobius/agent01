@@ -110,9 +110,14 @@ def climb(x,N,rho,its=30,goal=None,pin=None):
             break
         if goal is not None and (t>goal or (TARG is not None and (p>=TARG(goal)).all() and e.max()<1e-9)): break
     return t,x,N,c
+TG=P0.copy()      # where easing leads: the folded place, or with TARGET=sheet the place a corner has there
+if os.environ.get('TARGET'):
+    D_t=json.load(open(os.environ['TARGET']));m_t={v:np.array(p) for v,p in zip(D_t['ids'],D_t['P'])}
+    for k_t,v_t in enumerate(used):
+        if int(v_t) in m_t: TG[k_t]=m_t[int(v_t)]
 def draw(x,N,rho,A_,B_,tau,its=60,pin=None,stop=1.01,home=(),kd=1.):
     "draw corners A_ and B_ together until they are 1 apart, every margin kept above tau"
-    goal=None;home=list(home);hw=1/max(len(home),1);far=lambda y:np.sqrt(((y[home]-P0[home])**2).sum(1)+1e-4);gap=lambda y:(kd*abs(np.linalg.norm(y[A_]-y[B_])-1) if A_ is not None else 0)+(hw*far(y).sum() if home else 0);hist=[gap(x)]
+    goal=None;home=list(home);hw=1/max(len(home),1);far=lambda y:np.sqrt(((y[home]-TG[home])**2).sum(1)+1e-4);gap=lambda y:(kd*abs(np.linalg.norm(y[A_]-y[B_])-1) if A_ is not None else 0)+(hw*far(y).sum() if home else 0);hist=[gap(x)]
     c=np.zeros(np_);cap=float(os.environ.get('CAP','1'))*.3*rho/3;KT=float(os.environ.get('KT','3'));full=not os.environ.get('WATCH')
     for k,(a,b,sh,_) in enumerate(PR_): va=N[k]@x[T[a]].T;vb=N[k]@x[T[b]].T;c[k]=(va.min()+vb.max())/2 if not sh else N[k]@x[next(iter(sh))]
     dl=float(os.environ.get('DL','.1667'))*rho
@@ -140,7 +145,7 @@ def draw(x,N,rho,A_,B_,tau,its=60,pin=None,stop=1.01,home=(),kd=1.):
         if FRZ is not None: lo[:n3][FRZ]=0;hi[:n3][FRZ]=0
         cost=np.zeros(nq);cost[n3+4*na:-1]=-.3/np_;
         if A_ is not None: l_=np.linalg.norm(x[A_]-x[B_]);u=kd*(x[A_]-x[B_])/l_*np.clip((l_-1)/.03,-1,1);cost[3*A_:3*A_+3]+=u;cost[3*B_:3*B_+3]-=u
-        if home: u=hw*(x[home]-P0[home])/far(x)[:,None];np.add.at(cost,(3*np.array(home)[:,None]+[0,1,2]).ravel(),u.ravel())
+        if home: u=hw*(x[home]-TG[home])/far(x)[:,None];np.add.at(cost,(3*np.array(home)[:,None]+[0,1,2]).ravel(),u.ravel())
         r=linprog(cost,A_ub=vstack([-rows_(Rk,Rv,Rs,True),TT_]).tocsr(),b_ub=np.r_[Rs*((Na[Rk]*x[Rv]).sum(1)-ca[Rk]),np.zeros(na)],A_eq=vstack(U_).tocsr(),b_eq=np.concatenate(be),bounds=np.c_[np.r_[lo,np.full(na,-1.),tau],np.r_[hi,np.full(na,cap),1.]],method=os.environ.get('LP','highs'))
         if r.x is None: dl*=2 if it<3 else .4;continue
         d=r.x[:n3].reshape(m,3);q=r.x[n3:n3+4*na].reshape(na,4);N2,c2=N.copy(),c.copy();Nn=Na+q[:,:3];l=np.linalg.norm(Nn,axis=1);N2[act]=Nn/l[:,None];c2[act]=(ca+q[:,3])/l;x2=newton(x+d)

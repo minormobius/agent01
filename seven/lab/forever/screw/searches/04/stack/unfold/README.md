@@ -1032,6 +1032,33 @@ This corrects the section "The sheet grows and re-opens with its inside frozen",
 
 (Certified, one piece, Euler number 1, plain check passed, no pair against the order; in `wide_280` 534 pairs are as filed and 128 outer pairs have no reference.) In `wide_280` 31 of 209 corners are more than 1 from the fold, the median corner 0.61. Pairs slid apart have gone from 118 (261 triangles) to 155 (268) to 202. So the order is tested in fewer and fewer places, and with this much room the sheet follows the repeating order only loosely.
 
+### The stuck corners are a matter of the order of laying
+
+With the repaired step the sheet reached 292 triangles and 76 finished corners (`ring_292`), corner 507 among them. Then a handful of triangles failed again and again: 353, 50, 195, 196, 299.
+
+**Every one of them lies in some other sheet of ours**, grown from the same plan (353 and 50 in `frozen_270`, 196 in `frozen_256`, 195 in `frozen_203`, 299 in `frozen_232`). So these places are not impossible; this sheet has taken a shape in which they do not fit.
+
+**Steering towards the other sheet did not help.** Easing the surroundings of a corner towards the shape they have where the triangle did fit (`TARGET`) brought them up to half of the way, and the triangle stayed stuck (three corners, one run each).
+
+**Taking off what is in the way did.** At the best slots we listed the triangles in the jam. Many were not there in the sheet where the triangle had fitted.
+
+| Stuck | Taken off | Then |
+| --- | --- | --- |
+| 196 (corner 94) | 319, 320, 321 | on in 22 s; the corner still misses 195 |
+| 50 (corner 39) | 252, 253, 349, 350 | on in 10 s, and the whole corner shut; 349 and 252 do not go back |
+| 353 (corner 511) | 254, 255, 349, 350 | still stuck |
+
+So far that trades one place for another. [eject.py](eject.py) makes a search of it (`bash eject.sh`): lay a triangle; if it is stuck, take off up to four that are in its way and were not just laid, lay it, and lay the rest again in another order; the best sheet is kept. Four searches ran for 25 minutes from `ring_292`. In 6 swaps a stuck triangle went on, in about 20 it did not. The best has 304 triangles (`swap_304`), **but still 76 finished corners**: what it gained were mostly easy triangles at open corners.
+
+**299 fits if the order may differ in one pair.** Two of its slots have no crossing, a gap of 0.007 to 0.009 and one pair against the order. We refuse those, because the repeating order is what we want to follow. For the bare question whether the tiling embeds, that pair would not matter.
+
+| Sheet | Triangles | Finished corners, of 106 | Smallest gap | Farthest corner | As filed / slid apart / no reference |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `ring_292` | 292 | 76 | 0.021 | 1.605 | 558 / 261 / 131 |
+| `swap_304` | 304 | 76 | 0.027 | 1.605 | 567 / 308 / 138 |
+
+(Certified, one piece, Euler number 1, plain check passed, no pair against the order.) **The slid apart pairs keep rising** (118 at 261 triangles, 202 at 280, 308 at 304), so the order is tested in an ever smaller part of the sheet. Pulling the 280 back towards the fold was tried once and ended in a crossing; that decides nothing.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -1090,7 +1117,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (33 corners left in `wide_280`); then the sheet is the 396.
+1. Shut the whole ring round the 124 (30 corners left in `ring_292`); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?
