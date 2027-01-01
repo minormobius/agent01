@@ -11,7 +11,7 @@ from check import Q, rat, scale, add, sub, cross, dot
 def at_334(w, tests, left, right):
     # A, B are the two tips, Z the final ray and V the old ray toward 429.
     # Write Z-V = k N. The exact point k=0 is inadmissible.
-    a, b, z, v = [sub(w[i], w[334]) for i in (1022, 1023, 1024, 429)]
+    a, b, z, v = [sub(w[i], w[334]) for i in (-3, -2, -1, 429)]
     normal = cross(b, add(z, v))
     d = dot(a, normal)
     if d.lo <= 0 <= d.hi:
@@ -21,7 +21,7 @@ def at_334(w, tests, left, right):
     for sign in (-1, 1):
         if (k.hi <= 0 if sign == 1 else k.lo >= 0):
             continue
-        delta = {1024: (429, scale(normal, rat(sign)))}
+        delta = {len(w)-1: (429, scale(normal, rat(sign)))}
         if not factored((p, delta), tests):
             return False
     return True
