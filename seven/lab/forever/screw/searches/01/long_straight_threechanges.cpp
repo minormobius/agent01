@@ -14,7 +14,14 @@ int root(int i,int t,V a,V b,int sign){
     if(q.h>=S-S/1000)return 0;
     q.l=max(q.l,-S/2);
     B k=((B(2)+B(4)*q)*(B(1)-q).inv()).root();
-    p[i]=p[t]+(a+b+a.cross(b)*(k*sign))*(half*(B(1)+q).inv());
+    V r=(a+b+a.cross(b)*(k*sign))*(half*(B(1)+q).inv());
+#ifdef SEVEN_BOUND_ROOTS
+    // An exact sphere root is at unit distance from its center.
+    // Keep intermediate determinants in range on coarse angular boxes.
+    B unit(-S,S);
+    r={meet(r.x,unit),meet(r.y,unit),meet(r.z,unit)};
+#endif
+    p[i]=p[t]+r;
     return 1;
 }
 bool test(Arc x,Arc y,int depth){

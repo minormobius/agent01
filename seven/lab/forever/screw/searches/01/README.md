@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Four changes force 553 or 590 and leave six sets](long_straight_wings.md)** · [Turns](long_straight_wings.py) · [Coupled 235](long_straight_chain235.py)
+
 **[Four changes within 80 labels and a robust 15-label obstruction](long_straight_localfour.md)** · [Replay](long_straight_localfour.py) · [Small patch](long_straight_fifteen.py)
 
 **[Four stars and one bridge force a fourth old change](long_straight_fourchanges.md)** · [Full replay](long_straight_fourchanges.py) · [Derivative test at 427](long_straight_barrier427.hpp)

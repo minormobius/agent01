@@ -80,13 +80,15 @@ def classify(p, f):
     return remain, scopes, rules, pairs
 
 
-def moving_pairs(p, f, remaining, bits, jobs=None):
+def moving_pairs(p, f, remaining, bits, jobs=None, *, bound_roots=False):
     """A job uses one turning vertex and one or two reconstructed wings."""
     if jobs is None:
         jobs = [(p, row) for row in DATA['turns']]
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp)/'turn'
         options = ['-DSEVEN_FINE_GRID', '-ftrapv'] if bits == 44 else []
+        if bound_roots:
+            options.append('-DSEVEN_BOUND_ROOTS')
         subprocess.run(['g++', '-O3', '-std=c++20', *options,
                         Path(__file__).with_suffix('.cpp'), '-o', exe], check=True)
         for base, (key, first, a, b, old, new) in jobs:
