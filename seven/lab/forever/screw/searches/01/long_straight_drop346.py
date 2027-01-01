@@ -5,7 +5,7 @@ from long_straight_turn345 import (reduce345, reduce531, reduce_both, through532
 from long_straight_pair6 import filters, trial, reject, rescaled, clash, scope
 
 
-def force346(q, g):
+def force346(q, g, *, omit535=False):
     p, f = q[:617], g[:847]
     assert (len(p), len(f)) == (617, 847)
     first, second = read("drop346")
@@ -19,6 +19,8 @@ def force346(q, g):
     rows = trial(f, 311, 531, 532, 617, cases)
     reject(p, l, r, rows, l[2][1:3], r[2])
 
+    if omit535:
+        second[2] = [r for r in second[2] if 535 not in r]
     a, b, cases = second
     assert a[0] == [344, 568, 176] and b[0] == [344, 407, 177]
     assert a[2] == [[-1, 1, 820, 905], [1, -1, 0, 24]]
@@ -35,7 +37,8 @@ def force346(q, g):
 
     used = scope(first) | scope(second)
     print("required change among", len(used), sorted(used))
-    assert len(used) == 39 and used.isdisjoint({346, 405, 552, 553, 566, 567})
+    assert len(used) == 39 - int(omit535) and (not omit535 or 535 not in used)
+    assert used.isdisjoint({346, 405, 552, 553, 566, 567})
     return used
 
 

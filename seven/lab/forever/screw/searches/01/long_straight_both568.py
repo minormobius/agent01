@@ -28,7 +28,7 @@ def constrain568(p, f):
     return d, used
 
 
-def force_both(q, g, *, fine=False):
+def force_both(q, g, *, fine=False, omit405=False):
     p, f = q[:617], g[:847]
     assert (len(p), len(f)) == (617, 847)
     used, arms = project532(p, f)
@@ -36,6 +36,8 @@ def force_both(q, g, *, fine=False):
     _, left = read("turn568")
     _, right, joint = read("skip345")[1]
     drop = {532, 533, 569}
+    if omit405:
+        drop.add(405)
     left[1] = [r for r in left[1] if drop.isdisjoint(r)]
     joint = [r for r in joint if drop.isdisjoint(r)]
     joint += [[618, 619, 175, 176, 345], [344, 617, 175, 176, 345]]
@@ -48,7 +50,8 @@ def force_both(q, g, *, fine=False):
         clash(p, f, arm, (right[0], (-1, -1, 166, 700)))
     used |= required | (labels - {568})
     print("required change among", len(used), sorted(used))
-    assert len(used) == 40 and used <= set(range(617)) and used.isdisjoint({532, 533, 552, 553, 568, 569})
+    assert len(used) == 40 - int(omit405) and (not omit405 or 405 not in used)
+    assert used <= set(range(617)) and used.isdisjoint({532, 533, 552, 553, 568, 569})
     return used
 
 

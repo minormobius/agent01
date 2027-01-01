@@ -83,17 +83,20 @@ def project568(p, f, d, left, right, cases, *, fine=False):
         return kernel(exe, 3, p, cases, left[1], jobs, fine)
 
 
-def conflict568(q, g, constrain):
+def conflict568(q, g, constrain, *, omit405=False):
     p, f = q[:617], g[:847]
     assert (len(p), len(f)) == (617, 847) and Q % 1000 == 0
     arm, used, (_, right, cases) = project311(p, f)
     d, left, required = constrain(p, f)
+    if omit405:
+        left[1] = [r for r in left[1] if 405 not in r]
     counts = project568(p, f, d, left, right, cases)
     assert counts == (22, 46920, 30, 1741, 21700)
     for box in (arm[2][0], arm[2][-1]):
         clash(p, f, (arm[0], tuple(box)), (right[0], (-1, -1, 166, 700)))
     used |= required | (scope([left, right, cases]) - {568})
     print("required change among", len(used), sorted(used))
+    assert not omit405 or 405 not in used
     assert used <= set(range(617)) and used.isdisjoint({552, 553, 566, 567, 568, 569})
     return used
 

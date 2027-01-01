@@ -7,10 +7,12 @@ from long_straight_turn532 import filters, trial, reject, rescaled, enclose
 from long_straight_fiveofsix import root, refine
 
 
-def constrain531(p, f):
+def constrain531(p, f, omit543=False):
     (edge, rows, keep), far, middle, near = read("turn531")
     assert edge == [204, 311, 531] and tuple(edge) in f and Q % 1000 == 0
     assert keep == [[-1, -1, 710, 713], [1, -1, 0, 594], [1, 1, 0, 18]]
+    if omit543:
+        middle = [r for r in middle if 543 not in r]
     pool = [r for r in f if {530, 531}.isdisjoint(r)] + [(204, 311, 617)]
     tests(pool, rows)
     print("old 531 filter", blocked(p, edge, rows, complement(keep), tip=617))
@@ -23,10 +25,10 @@ def constrain531(p, f):
     return edge, used
 
 
-def force531(q, g):
+def force531(q, g, *, omit543=False):
     p, f = q[:617], g[:847]
     assert (len(p), len(f)) == (617, 847)
-    edge, used = constrain531(p, f)
+    edge, used = constrain531(p, f, omit543)
     left, right, joint = read("skip345")[0]
     assert left[0] == [311, 531, 204] and right[0] == [311, 532, 205]
     left[2] = [[-1, -1, 315, 1000], [1, 1, 0, 128], [1, 1, 709, 1000]]
@@ -58,7 +60,8 @@ def force531(q, g):
             clash(w, f, (left[0], tuple(arc)), (b[0], (-1, -1, 150, 700)))
     used |= (scope([left, right, joint]) | scope([a, b, cases])) - {530, 531}
     print("required change among", len(used), sorted(used))
-    assert len(used) == 38 and used <= set(range(617)) and used.isdisjoint({292, 385, 530, 531, 552, 553, 566, 567})
+    assert len(used) == 38 - int(omit543) and (not omit543 or 543 not in used)
+    assert used <= set(range(617)) and used.isdisjoint({292, 385, 530, 531, 552, 553, 566, 567})
     return used
 
 
