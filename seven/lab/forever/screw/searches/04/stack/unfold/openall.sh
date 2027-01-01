@@ -1,5 +1,5 @@
 #!/bin/bash
-# openall.sh IN OUT ROOM : open everything but the corners in $HOLD0 (0: the centre only), which stay exactly where they are. Repeated on its own result: one run can get stuck with its old planes, a fresh start rebuilds them
+# openall.sh IN OUT ROOM : open everything but the corners in $HOLD0 (0: the centre only), which stay exactly where they are. Repeated on its own result: in one run the step size can collapse for good, a fresh start resets it
 rm -f k_$2.json; R=$(python3 -c "
 from disks import *
 import collections,json

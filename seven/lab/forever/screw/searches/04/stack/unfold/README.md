@@ -978,7 +978,32 @@ The question left open above: if the deepest corners never move again, can the r
 - The farthest corner went from 0.955 to 1.211, in one closing (corner 417). It is a single corner; the next is at 0.96. Whether distances stay bounded is open, though the argument does not need it.
 - 38 corners are left. Some fail again and again (94, 156, 507, 39).
 
-**A fault, found by chasing a false alarm.** One re-opening stuck at a gap of 0.0006, and it looked as if the 3 newly frozen corners were to blame. They were not. One run of the opening step can get stuck with the separating planes it has built up; started again from its own result it builds them fresh and goes to 0.01 with the same 15 corners frozen. [openall.sh](openall.sh) now repeats itself. More steps, a longer step or more room were not needed. The same fault explains why corner 50 seemed not to open again after it was shut (0.001, on repeating 0.008). It does not explain corner 156, which stays at 0.0007.
+**A fault, found by chasing a false alarm.** One re-opening stuck at a gap of 0.0006, and it looked as if the 3 newly frozen corners were to blame. They were not. In one run of the opening step the step size can collapse (to 0.000007) and never recover; started again from its own result it begins with a normal step and goes to 0.01 with the same 15 corners frozen. [openall.sh](openall.sh) now repeats itself. (Corrected: this first said that old separating planes were to blame. Tested one at a time on the stuck sheet: new planes for 266 tight pairs left the gap at 0.0006, so did recentring them, and resetting the step size alone gave 0.01.) The same fault explains why corner 50 seemed not to open again after it was shut (0.001, on repeating 0.008). It does not explain corner 156, which stays at 0.0007.
+
+### Why some corners keep failing
+
+Four corners (94, 156, 507, 39) had failed again and again. They were run one by one from the 265-triangle sheet, with every triangle logged and, at some of them, every slot.
+
+| | Room 1.0 | Room 1.6 |
+| --- | --- | --- |
+| 156 | 2 of its triangles missing | **shut** |
+| 507 | 3 missing | 1 missing |
+| 39 | 2 missing | no better (stopped before its end) |
+| 94 | 2 missing | 3 missing |
+
+One run each, so small differences mean nothing. But at 507 every slot for one triangle lay outside the room we allow, and 156 shut for the first time.
+
+**The room was a limit of ours, not of the problem.** Nothing in the argument for a sheet that goes on for ever needs the corners to stay near the fold; it needs them to come to rest. The price is that the shape says less about the fold.
+
+| Sheet | Triangles | Finished corners, of 106 | Corners frozen | Smallest gap | Farthest corner |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **`held_268`** | **268** | **70** | 15 (moved exactly 0) | 0.0135 | **1.553** (9 corners beyond 1) |
+
+(Certified, one piece, Euler number 1, plain check passed, no pair against the order: 511 as filed, 155 slid apart, 138 outer pairs without a reference. More pairs have slid apart than in the 261, so the order is tested in fewer places.)
+
+Shutting 156 also put one more corner two steps from the rim, so the frozen set can grow again: the next run starts with 16.
+
+**Negative: the program was not the obstacle this time.** Two faults turned up in the step that lays a triangle: it did not watch pairs that come close only in some slots, and rounding in frozen pairs kept its stop test from firing. With both mended the blocked triangles (137, 195, 249, 250) were still blocked and laying was no faster, so the mended version is not in use. Starting from these sheets, with moves of 4 steps and room 1.0, no slot we tried went on. That does not show that they are stuck from every shape of the sheet: 156 shut from the same start.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -1038,7 +1063,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (38 corners left in `held_261`); then the sheet is the 396.
+1. Shut the whole ring round the 124 (36 corners left in `held_268`); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?

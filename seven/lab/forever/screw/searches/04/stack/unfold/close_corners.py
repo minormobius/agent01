@@ -82,7 +82,7 @@ while time.time()-t0<secs:
                 if abs(d_-1)>.05:
                     o2,msg=ease(X,h,v,(a_,b_),8,240)
                     if o2: shutil.copy(o2,cur);h=cur;P_=rd_(h);print(f'   {v}: ends {d_:.2f} -> {np.linalg.norm(P_[a_]-P_[b_]):.2f}',flush=True)
-            o=test(X|{x},h,x)
+            t1_=time.time();o=test(X|{x},h,x);print(f'   {v}: {x} {"last " if last else "" if v in tri[x] else "(put back) "}{"on" if o else "NOT on"} {time.time()-t1_:.0f}s, {len([z for z in star(v) if z not in X])-(1 if o and v in tri[x] else 0)} left',flush=True)
             if o:
                 X=X|{x};shutil.copy(o,cur);h=cur;need.discard(x);ok=True
                 if v in tri[x] and not last:
