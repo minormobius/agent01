@@ -1057,7 +1057,7 @@ So far that trades one place for another. [eject.py](eject.py) makes a search of
 | `ring_292` | 292 | 76 | 0.021 | 1.605 | 558 / 261 / 131 |
 | `swap_304` | 304 | 76 | 0.027 | 1.605 | 567 / 308 / 138 |
 
-(Certified, one piece, Euler number 1, plain check passed, no pair against the order.) **The slid apart pairs keep rising** (118 at 261 triangles, 202 at 280, 308 at 304), so the order is tested in an ever smaller part of the sheet. Pulling the 280 back towards the fold was tried once and ended in a crossing; that decides nothing.
+(Certified, one piece, Euler number 1, plain check passed, no pair against the order.) **The slid apart pairs keep rising** (118 at 261 triangles, 202 at 280, 308 at 304), so the order is tested in an ever smaller part of the sheet. Pulling the 280 back towards the fold was tried once and refused for two pairs against the order (corrected: this said a crossing; our program printed "crossing" for every refusal). See "Pulled back, the order returns".
 
 ### Let the order slip on the way
 
@@ -1084,6 +1084,31 @@ Until now a triangle was only accepted if no layer pair was against the order at
 | `loose_317` | 317 | 79 | 0.0018 | 1.873 | 577 / **2** / 348 / 152 |
 
 (All certified, one piece, Euler number 1, plain check passed.) Note that "0 against" says less than it did: 319 pairs have slid apart and have no order at all.
+
+### 333 triangles and 83 corners, and pulled back, the order returns
+
+**Letting the order slip pays over a longer time.** After an hour N4 was level with the best search that kept the order. After two hours:
+
+| Search from `ring_292` | After 2 hours |
+| --- | --- |
+| order kept, E1 | 314 triangles, 78 corners |
+| order kept, E2, E3 | stopped at 69 minutes, 76 corners each |
+| **order may slip, N4** | **333 triangles, 83 corners** |
+
+Most of it came in the last half hour (320 to 333, 78 to 83). One run; two others that started from the 306 and the 309 had 322 / 79 and 328 / 80 after an hour and a half.
+
+**Pulled back, the order returns.** The worry was that these sheets drift from the fold and the layers slide apart until the repeating order means nothing. [pullback.sh](pullback.sh) eases every corner towards its folded place in short pieces, keeps the gaps open and makes the list of watched pairs anew each time:
+
+| Sheet | Mean distance | Beyond 1 | As filed / against / slid apart / no reference | Smallest gap |
+| --- | ---: | ---: | --- | ---: |
+| `swap_309` before | 0.72 | 55 of 233 | 580 / 0 / 323 / 136 | 0.0061 |
+| `pulled_309`, one piece | 0.60 | 35 | 610 / 0 / 269 / 160 | 0.0037 |
+| **`pulled_309b`, several** | **0.47** | **20** | **640 / 0 / 206 / 193** | 0.0008 |
+| `loose_333`, not pulled back | 0.79 | 73 of 252 | 578 / 0 / 418 / 167 | 0.024 |
+
+(All certified, one piece, Euler number 1, plain check passed.) On the way some pairs were against the order, and they came right again. So much of the drift is slack and can be taken back, at the price of smaller gaps. What is left: 206 pairs still apart, the farthest corner still at 1.71, and the steps get smaller, so it will not reach the distance of the small sheets this way.
+
+**What is not shown.** The 333 has not been pulled back yet. One of the 20 corners of the 124 is open in it, taken off by a swap and not yet relaid. And this is all about a finite patch of three to four rings: that the order can be restored in it says nothing about going on for ever.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -1143,7 +1168,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (27 corners left in `loose_317`); then the sheet is the 396.
+1. Shut the whole ring round the 124 (23 corners left in `loose_333`); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?

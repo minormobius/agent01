@@ -68,8 +68,9 @@ def dist(p,q):      # lower bound good enough to choose what to watch: sampled p
     return np.sqrt(((p[:,None]-q[None])**2).sum(2).min())
 W_=np.array([[i,j,6-i-j] for i in range(7) for j in range(7-i)])/6.;Q_=np.einsum('sk,tkz->tsz',W_,X[T]);cen=X[T].mean(1)
 LV_={v for v,_ in LAID};QA_=[(np.einsum('sk,tkz->tsz',W_,Y[T]),Y[T].mean(1)) for Y in ALT] if len(ALT)>1 or not np.allclose(ALT[0],X) else []
+XT_={frozenset(frozenset(map(int,q.split(','))) for q in z.split('/')) for z in os.environ.get('EXTRA','').split(';') if z}      # pairs that crossed unseen in an earlier try
 for a,b in FAR:      # watch what comes near in ANY slot that will be tried, not only at the first guess
-    if (np.linalg.norm(cen[a]-cen[b])<1.2+NEAR and dist(Q_[a],Q_[b])<NEAR) or ((LV_&(set(T[a])|set(T[b]))) and any(np.linalg.norm(C2[a]-C2[b])<1.2+NEAR and dist(Q2[a],Q2[b])<NEAR for Q2,C2 in QA_)): PR_.append((a,b,set(T[a])&set(T[b]),'far'))
+    if (XT_ and frozenset((frozenset(int(used[v]) for v in T[a]),frozenset(int(used[v]) for v in T[b]))) in XT_) or (np.linalg.norm(cen[a]-cen[b])<1.2+NEAR and dist(Q_[a],Q_[b])<NEAR) or ((LV_&(set(T[a])|set(T[b]))) and any(np.linalg.norm(C2[a]-C2[b])<1.2+NEAR and dist(Q2[a],Q2[b])<NEAR for Q2,C2 in QA_)): PR_.append((a,b,set(T[a])&set(T[b]),'far'))
 exec(S0[CUT0:S0.index("if os.environ.get('PULL'): pull(")])
 oo=[lit(*p) for p in map(tuple,json.load(open(os.environ['ORDER']))['order'])];assert SV.solve(assumptions=oo);mo=set(SV.get_model())
 OLD={(tuple(a),tuple(b)):np.array(n) for a,b,n in D.get('planes',[])}
@@ -187,6 +188,8 @@ for tr in TR_:
     if PH2 and not isinstance(tr,tuple): BEST_.append((t,x.copy(),N1.copy(),0))
     cr=crossing(x) if t>1e-7 else ['no gap'];wr=sum((lit(a,b) in mo)!=v for (a,b),v in realised(x).items());ok=t>1e-7 and not cr and (wr==0 or not os.environ.get('STRICT'))
     if best is None or t>best[0]: best=(t,ok,len(cr))
+    for cr_ in list(cr):
+        if not isinstance(cr_,str): print('CROSS '+'/'.join(','.join(str(int(used[v])) for v in T[z]) for z in cr_[:2]),'watched' if any(set(q[:2])==set(cr_[:2]) for q in PR_) else 'UNWATCHED',flush=True)
     if os.environ.get('WHO'):
         s_=rs*((N1[rk]*x[rv]).sum(1)-c1[rk]);p_=np.full(np_,9.);np.minimum.at(p_,rk,s_);p_=p_ if FRP is None else np.where(FRP,9.,p_)
         print('WHO '+json.dumps([t,[[float(p_[k]),[int(used[v]) for v in T[PR_[k][0]]],[int(used[v]) for v in T[PR_[k][1]]]] for k in np.argsort(p_)[:14] if p_[k]<t+2e-4]]),flush=True)
@@ -197,4 +200,4 @@ for tr in TR_:
     ok=ok and _exact(x)
     if best[0]==t: best=(t,ok,len(cr))
     if ok: json.dump({'P':x.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':t,'planes':[[key(a),key(b),n.tolist()] for (a,b,_,_),n in zip(PR_,N1)]},open(out,'w'));break
-print(f'GROW {len(faces)} triangles moving {int((~fz).sum()) if os.environ.get("LOCAL") else m} margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else ('crossing' if best and best[0]>1e-7 else 'shut'),f'wrong {wr} {NOTE if os.environ.get("SPIN") else ""} watched {np_} {time.time()-T0:.0f}s',flush=True)
+print(f'GROW {len(faces)} triangles moving {int((~fz).sum()) if os.environ.get("LOCAL") else m} margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else (('crossing' if best[2] else 'refused: order') if best and best[0]>1e-7 else 'shut'),f'wrong {wr} {NOTE if os.environ.get("SPIN") else ""} watched {np_} {time.time()-T0:.0f}s',flush=True)
