@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Five choices for seven centers · two if 344–346 stay fixed](long_straight_turn532.md)** · [Replay](long_straight_turn532.py)
+
 **[Moving all four of 566 through 569 fails · six choices](long_straight_turn568.md)** · [Replay](long_straight_turn568.py)
 
 **[The unique two-site repair at 235/236 and seven remaining six-site choices](long_straight_only552.md)** · [Pair](long_straight_only552.py) · [Both moving bridges](long_straight_turn588.py) · [Seven centers](long_straight_drop567.py)
@@ -269,6 +271,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[Five choices for seven centers · two if 344–346 stay fixed](long_straight_turn532.md)** · [Replay](long_straight_turn532.py)
 
 **[Moving all four of 566 through 569 fails · six choices](long_straight_turn568.md)** · [Replay](long_straight_turn568.py)
 
