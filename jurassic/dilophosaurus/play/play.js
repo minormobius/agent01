@@ -60,6 +60,12 @@ for (const b of pads) {
 }
 // No magnifier, no long-press menu, no page zoom under two thumbs.
 for (const t of [canvas, ...pads]) { t.addEventListener('contextmenu', (e) => e.preventDefault()); t.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false }); }
+// A browser sends no "click" for a second finger, so with a thumb on the stick nothing else could be tapped. Send it ourselves.
+const second = new Map(); let sent = -1e9;
+addEventListener('pointerdown', (e) => { const b = !e.isPrimary && e.pointerType !== 'mouse' && e.target.closest?.('button:not(.pad), a, .card'); if (b) second.set(e.pointerId, b); }, true);
+addEventListener('pointerup', (e) => { const b = second.get(e.pointerId); second.delete(e.pointerId); if (b && b.contains(document.elementFromPoint(e.clientX, e.clientY))) { b.click(); sent = performance.now(); } }, true);
+addEventListener('pointercancel', (e) => second.delete(e.pointerId), true);
+addEventListener('click', (e) => { if (e.isTrusted && performance.now() - sent < 350) { e.stopPropagation(); e.preventDefault(); } }, true); // in case one sends it after all
 document.addEventListener('gesturestart', (e) => { if (mode === 'play') e.preventDefault(); });
 let tapBite = 0; const pad = { a: 0 };
 function read() {
@@ -98,11 +104,17 @@ function mute() { sound.mute(!sound.muted); store.set('set', { mute: sound.muted
 // ------------------------------------------------------------------ the cards
 const cards = $('#cards'), queue = []; let showing = 0, found = [];
 const cite = (src) => src.map(shortCite).join('; ');
-function card(html, cls, secs) { queue.push({ html, cls, secs }); }
+function card(html, cls, secs) { queue.push({ html, cls, secs }); const w = queue.filter((q) => q.cls === 'note'); if (touchy && w.length > 2) queue.splice(queue.indexOf(w[0]), 1); } // the notebook has them all
 const say = (t, s = 4.5) => card(t, 'line', s);
+/** On a phone a field note lies over the gauges until it is tapped; short news is a strip along the top that leaves by itself, or sooner if tapped. */
 function deal(dt) {
-  showing = Math.max(0, showing - dt); for (const c of [...cards.children]) { c.left -= dt; if (c.left < 0.4) c.classList.add('out'); if (c.left <= 0) c.remove(); }
-  const room = touchy || innerHeight < 620 ? 1 : 2; if (queue.length && cards.children.length < room && showing <= 0) { const q = queue.shift(), c = el('div', 'card ' + q.cls, q.html); c.left = q.secs + (queue.length > 2 ? -1.5 : 0); c.onclick = () => { c.left = 0.4; }; cards.append(c); showing = 0.7; }
+  showing = Math.max(0, showing - dt); const up = [...cards.children];
+  for (const c of up) { if (!(touchy && c.note) || c.left < 0.4) c.left -= dt; if (c.left < 0.4) c.classList.add('out'); if (c.left <= 0) c.remove(); }
+  if (!queue.length && !up.length) return; const waiting = queue.some((q) => q.cls === 'note'), news = up.some((c) => !c.note);
+  for (const c of up) if (c.note) { const t = c.querySelector('.tap'), w = waiting ? 'Tap for the next' : 'Tap to close'; if (t.textContent !== w) t.textContent = w; }
+  const at = showing > 0 ? -1 : touchy ? queue.findIndex((q) => (q.cls === 'note' ? !up.length : !news)) : up.length < (innerHeight < 620 ? 1 : 2) ? 0 : -1; if (at < 0 || !queue.length) return;
+  const [q] = queue.splice(at, 1), c = el('div', 'card ' + q.cls, q.html); c.note = q.cls === 'note'; c.left = q.secs + (queue.length > 2 ? -1.5 : 0);
+  c.onclick = () => { if (c.left > 0.4) { c.left = 0.39; showing = 0.45; } }; cards.append(c); showing = touchy && c.note ? 3 : 0.7;
 }
 function count() { $('#n-notes').textContent = found.length; }
 
@@ -110,7 +122,7 @@ const WHY = { starved: 'You starved.', tree: 'You ran into a tree, and that was 
 function react(e) {
   stage.see(e); const p = sim.p;
   switch (e.type) {
-    case 'note': { const n = NOTE[e.id]; if (!n) break; found.push(e.id); known[e.id] = 1; store.set('notes', known); count(); card(`<h3>${n.t}</h3><p>${n.b}</p><div class="by">${cite(n.src)}</div>`, '', clamp(n.b.length / 17, 7, 13)); sound.note(); break; }
+    case 'note': { const n = NOTE[e.id]; if (!n) break; found.push(e.id); known[e.id] = 1; store.set('notes', known); count(); card(`<h3>${n.t}</h3><p>${n.b}</p><div class="by"><span>${cite(n.src)}</span><span class="tap"></span></div>`, 'note', clamp(n.b.length / 17, 7, 13)); sound.note(); break; }
     case 'injury': { const j = INJURY[e.id]; queue.unshift({ html: `<h3>${j.bone}</h3><p>${j.what}. UCMP 37302 had one too.</p>`, cls: 'hit', secs: 6 }); chart(true); beds(); sound.hurt(); break; }
     case 'year': sound.year(); beds(); say(`Year ${e.year}. The rains are back. You weigh ${Math.round(e.mass)} kg${e.grew > 1 ? `, up ${Math.round(e.grew)}` : ', no more than last year'}.${isDrought(e.year) ? ' It looks like being a dry one.' : ''}`, 6); break;
     case 'last': beds(); break;
@@ -176,7 +188,7 @@ const threat = (s) => (s.k === 'dilophosaurus' ? !(s.b && s.b.wanderer) : s.k ==
 const clear = (x, y, w, W, H) => {
   if (!touchy) { if (x < 270 && y > H - 340) x = 270; if (x + w > W - 200 && y > H - 210) x = W - 200 - w; if (x + w > W - 350 && y < 300 && cards.childElementCount) x = W - 350 - w; return [x, y]; }
   // on a phone they get the part of the screen that no thumb or gauge is using
-  if (!boxes) { const r = (q) => $(q).getBoundingClientRect(), c = cards.firstElementChild, top = Math.max(r('#chart').bottom, c ? c.offsetTop + cards.offsetTop + hud.offsetTop + c.offsetHeight : 0) + 8, foot = Math.min(r('#prompt').top, H - 24) - 32; boxes = W > H ? [Math.max(r('#stick').right, r('#column').right) + 8, top, r('.pad[data-k=clutch]').left - 8, foot] : [8, top, W - 8, Math.min(foot, r('.pad[data-k=scent]').top - 34)]; }
+  if (!boxes) { const r = (q) => $(q).getBoundingClientRect(), top = Math.max(r('#chart').bottom, ...[...cards.children].map((c) => c.offsetTop + cards.offsetTop + hud.offsetTop + c.offsetHeight)) + 8, foot = Math.min(r('#prompt').top, H - 24) - 32; boxes = W > H ? [Math.max(r('#stick').right, r('#column').right) + 8, top, Math.min(r('.pad[data-k=clutch]').left, r('.pad[data-k=scent]').left) - 8, foot] : [8, top, W - 8, Math.min(foot, r('.pad[data-k=scent]').top - 34)]; }
   x = clamp(x, boxes[0], Math.max(boxes[0], boxes[2] - w)); y = clamp(y, boxes[1], Math.max(boxes[1], boxes[3]));
   return [x, y];
 };

@@ -224,6 +224,11 @@ Things to keep:
   The HUD has one layout upright and one sideways; smell labels are kept in the space between
   (`clear()` in `play.js`). Check real multi-touch with CDP `Input.dispatchTouchEvent`
   (its `touchEnd` lists the fingers that *lifted*), not synthetic `PointerEvent`s.
+- **Popups on a phone** lie over the gauges at the top, never over the animal. A field note
+  (`.card.note`) stays until tapped; news and injuries are a strip that leaves by itself or
+  when tapped, and keeps the health bar in view. Sideways, a note is a wide shallow band.
+  On a desktop they keep their corner and their timers. Browsers send no `click` for a second
+  finger, so `play.js` sends one: anything tappable during play must work with a thumb on the stick.
 - `?still` keeps the page's hero a photograph; `?touch` forces the touch layout
   in the game; `?keep` lets a test read the canvas back.
 

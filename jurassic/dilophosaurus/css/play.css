@@ -8,7 +8,7 @@ a { color: inherit; }
 
 /* ---- in play */
 #hud { position: fixed; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); pointer-events: none; }
-#hud button { pointer-events: auto; }
+#hud button, .card { pointer-events: auto; } .card { cursor: pointer; } .card.out { pointer-events: none; }
 #column { position: absolute; left: 20px; bottom: 24px; display: flex; gap: 14px; align-items: flex-end; }
 #beds { width: 22px; height: 296px; display: flex; flex-direction: column-reverse; gap: 2px; }
 #beds i { flex: 1; position: relative; background: rgba(28, 14, 24, .5); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(253, 249, 246, .28); }
@@ -52,6 +52,7 @@ kbd { font: inherit; font-weight: 800; background: var(--bone); color: var(--mud
 .card h3 { margin: 0 0 5px; font-size: 18px; font-weight: 800; line-height: 1.2; }
 .card p { margin: 0; font: 400 16px/1.42 var(--serif); }
 .card .by { margin-top: 8px; font: 600 13.5px/1.35 var(--sans); color: var(--celadon-2); }
+.tap { display: none; }
 .card.hit { background: var(--iron); color: #fff; } .card.hit .by { color: #ffd9cf; }
 .card.line { background: rgba(42, 26, 39, .84); color: var(--bone); padding: 11px 15px; font-size: 16px; font-weight: 600; }
 #scents { position: absolute; inset: 0; overflow: hidden; }
@@ -76,30 +77,45 @@ kbd { font: inherit; font-weight: 800; background: var(--bone); color: var(--mud
 .pad[data-k=clutch] { right: 118px; bottom: 26px; } .pad[data-k=display] { right: 104px; bottom: 102px; } .pad[data-k=rest] { right: 24px; bottom: 130px; } .pad[data-k=scent] { right: 104px; bottom: 178px; }
 .touch #column { left: 12px; top: 12px; bottom: auto; align-items: flex-start; gap: 10px; } .touch #beds { height: 146px; width: 15px; gap: 1px; --h: 17px; } .touch #who .yr { font-size: 20px; } .touch #who .sub { margin: 3px 0 7px; font-size: 14px; } .touch .vital { margin-top: 4px; font-size: 13.5px; grid-template-columns: 52px 1fr; } .touch .vital .bar { width: 82px; height: 7px; }
 .touch #top { right: 10px; top: 10px; gap: 6px; } .touch .tool { min-height: 44px; padding: 0 12px; font-size: 14.5px; } .touch #b-sound { display: none; } .touch .arms text { display: none; } .touch #who { min-width: 0; }
-.touch .card p { font-size: 15px; } .touch #cards .card:nth-child(n+2) { display: none; } .touch .tool, .touch .screen, .touch .card { touch-action: manipulation; } .touch #title, .touch .sheet { touch-action: pan-y; }
+.touch .card p { font-size: 15px; } .touch .tool, .touch .screen { touch-action: manipulation; } .touch #title, .touch .sheet { touch-action: pan-y; }
+/* news lies over the top row; a field note lies over everything up there */
+.touch #cards { display: grid; align-items: start; z-index: 3; left: 8px; right: 8px; top: 4px; width: auto; max-width: 600px; }
+.touch .card { grid-area: 1 / 1; box-sizing: border-box; touch-action: none; animation-name: drop; } .touch .card.out { transform: translateY(-14px); } @keyframes drop { from { opacity: 0; transform: translateY(-26px); } }
+.touch .card.note { min-height: 156px; display: flex; flex-direction: column; padding: 13px 15px 11px; } .touch .card .by { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-top: auto; padding-top: 8px; }
+.touch .tap { display: block; flex: none; color: var(--mud-1); font-weight: 750; }
+.touch .card.line, .touch .card.hit { min-height: 52px; display: flow-root; padding: 6px 14px; box-shadow: 0 3px 10px rgba(20, 8, 16, .3); font-size: 15.5px; line-height: 1.35; z-index: 1; } .touch .card.line { background: #2f1d2b; }
+.touch .card.hit :is(h3, p) { display: inline; font: 600 15.5px/1.35 var(--sans); } .touch .card.hit h3 { font-weight: 800; } .touch .card.hit h3::after { content: ': '; }
 .touch #prompt { font-size: 16.5px; }
 #scents { position: fixed; } /* labels are placed in screen pixels, notch or no notch */
 .touchkeys b { font: 800 16px var(--sans); }
-/* upright: the instruments across the top, cards under them, thumbs at the bottom */
+/* upright: the instruments across the top, thumbs at the bottom */
 @media (orientation: portrait) {
   .touch #who { max-width: calc(100vw - 218px); }
   .touch #chart { width: 96px; right: 14px; top: 62px; bottom: auto; }
-  .touch #cards { left: 12px; right: 12px; top: 172px; width: auto; max-width: 420px; margin: 0 auto; }
   .touch #prompt { top: auto; bottom: 268px; width: calc(100% - 32px); }
 }
 /* sideways: everything along the top edge, so the middle stays clear */
 @media (orientation: landscape) {
   .touch #chart { width: 82px; right: 176px; top: 8px; bottom: auto; }
-  .touch #cards { left: 184px; right: auto; top: 10px; width: min(300px, calc(100% - 184px - 270px)); }
+  .touch #cards { left: 4px; right: 164px; } .touch .card:not(.note) { margin: 4px 98px 0 204px; } /* Notes and Pause stay in reach */
   .touch #prompt { top: auto; bottom: 14px; width: calc(100% - 390px); max-width: 420px; }
   .touch #prompt .gauge { width: min(230px, 90%); }
 }
 /* a big tablet has room for bigger thumbs to travel */
-@media (min-width: 740px) and (min-height: 600px) { .touch #stick { left: 44px; bottom: 60px; } .touch #touch { inset: 0 20px 34px 0; } .touch #cards { top: 172px; } }
+@media (min-width: 740px) and (min-height: 600px) { .touch #stick { left: 44px; bottom: 60px; } .touch #touch { inset: 0 20px 34px 0; } }
 @media (min-width: 740px) and (min-height: 600px) and (orientation: portrait) { .touch #prompt { bottom: 330px; } }
+@media (orientation: landscape) and (max-width: 760px) { .touch .card:not(.note) { margin-right: 0; } }
+/* a phone on its side has no height to spare: the note is a wide band, and the gauges step out from under it */
+@media (orientation: landscape) and (max-height: 500px) {
+  .touch #cards:has(.note) { right: 4px; max-width: none; } .touch #cards:has(.note) .card:not(.note) { margin-right: 164px; }
+  .touch .card.note { display: block; position: relative; min-height: 0; padding: 9px 15px 10px; } .touch .card.note h3 { margin: 0 130px 2px 0; } .touch .card.note p { display: inline; line-height: 1.38; } .touch .card.note .by { display: inline; margin-left: 6px; }
+  .touch .tap { position: absolute; right: 15px; top: 12px; }
+  .touch :is(#column, #chart) { transition: opacity .2s; } .touch #hud:has(.card.note:not(.out)) :is(#column, #chart) { opacity: 0; }
+}
+@media (orientation: landscape) and (max-height: 365px) { .touch .pad[data-k=scent] { right: 192px; bottom: 26px; } .touch #prompt { left: 168px; right: 270px; width: auto; max-width: none; transform: none; } }
 /* short screens: a browser bar has eaten the rest */
 @media (orientation: landscape) and (max-height: 350px) { .touch #column { top: 8px; } #title { padding-top: 12px; padding-bottom: 12px; } #title h1 { font-size: 34px; } #title .lede { margin: 6px 0 12px; font-size: 16px; max-width: 38em; } .touchkeys { font-size: 15.5px; margin-top: 10px; } .touch #beds { height: 108px; --h: 13px; } .touch #stick { bottom: 12px; } }
-@media (orientation: portrait) and (max-height: 660px) { .touch:has(#cards .card) #prompt:not(:has(.gauge)) { opacity: 0; } .touch:has(#prompt:not(.off) .gauge) #cards { visibility: hidden; } .touch #prompt { bottom: 256px; } }
+@media (orientation: portrait) and (max-height: 660px) { .touch #prompt { bottom: 256px; } }
 
 /* ---- the screens between lives */
 .screen { position: fixed; inset: 0; overflow: auto; overscroll-behavior: contain; -webkit-user-select: text; user-select: text; padding: max(26px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(26px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
