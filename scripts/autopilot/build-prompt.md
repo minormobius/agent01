@@ -33,10 +33,10 @@ _Regenerated 2027-01-01 by build-brief.mjs — do not edit by hand._
 
 **Catalog saturation** (sites per category): .
 
-**Neighborhood spark** (bisk 2027-01-01, 100 members / 329 posts):
+**Neighborhood spark** (bisk 2027-01-01, 100 members / 315 posts):
 - Mood: Fair 🌤 (trust)
-- Distinctive words: idk, lod, bluesky
-- Top post: "“bluesky is an objectively pro-trans company and website”" — @thebadcode.com
+- Distinctive words: bluesky, lod, mino
+- Top post: "i am mad that i didn't think of explaining it this way" — @segyges.bsky.social
 <!-- BRIEF_END -->
 
 ## Step 1 — Load context
