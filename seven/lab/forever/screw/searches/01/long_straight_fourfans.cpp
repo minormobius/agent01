@@ -56,12 +56,15 @@ vector<Arc> read_arcs(){
     for(int i=0;i<n;i++)arcs.push_back(read_arc());
     return arcs;
 }
-int main(){
+int main(int argc,char** argv){
+    const bool only236=argc==2&&string(argv[1])=="--236";
+    assert(argc==1||only236);
     int prec;cin>>prec;assert(cin&&prec==bits);
     for(int i=0;i<617;i++)for(B *v:{&p[i].x,&p[i].y,&p[i].z}){
         Z l,h;cin>>l>>h;assert(cin);*v=B(l,h);
     }
     for(auto* rows:{&local236,&to233,&to235,&local233,&to378}){
+        if(only236&&rows==&local233)break;
         int n;cin>>n;assert(cin&&0<n&&n<500);
         for(int i=0;i<n;i++){
             Case c;for(int& x:c){cin>>x;assert(cin&&x>=0&&x<=624);}
@@ -70,11 +73,13 @@ int main(){
     }
     cache.setup();
     tip235=read_arcs();
-    tip378=read_arcs();
+    if(!only236)tip378=read_arcs();
     auto l=read_arcs(),r=read_arcs(),low=read_arcs();
-    auto left=read_arcs(),high=read_arcs();
+    vector<Arc> left,high;
+    if(!only236){left=read_arcs();high=read_arcs();}
     string extra;assert(!(cin>>extra));
     for(bool mode:{true,false}){
+        if(only236&&!mode)break;
         first=mode;
         int starts=0;
         boxes=leaves=cuts=0;
