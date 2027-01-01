@@ -1,5 +1,5 @@
 // The catalogue and the continents, unpacked. See tools/atlas.mjs for how they are made.
-import { OLD, YOUNG } from './time.js';
+import { OLD, YOUNG, END } from './time.js';
 const R = Math.PI / 180, bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)).buffer;
 export const GROUPS = [
   { key: 'theropods', name: 'Meat-eaters and birds', one: 'Theropod', c: '#8c3000', kin: [1, 2] }, { key: 'longnecks', name: 'Long-necks', one: 'Sauropodomorph', c: '#c97b17', kin: [3] },
@@ -32,7 +32,7 @@ export function unpackFinds(j) {
   const taxa = j.taxa.map(([name, kin, k, family, by, id], i) => ({ i, name, kin, kind: k % 4, known: k < 4, family, by, id, group: groupOf[kin], n: 0, old: 0, young: 999, places: new Set(), rows: [] }));
   const places = j.places.map(([y, x, plate, w, ...rocks], i) => ({ i, lat: y / 10, lng: x / 10, v: unit(y / 10, x / 10), plate, cc: j.where[w][0], country: country(j.where[w][0]), state: j.where[w][1], rocks: rocks.map((r) => j.rocks[r]), rows: [] }));
   const N = j.rows.length / 4, place = new Uint16Array(N), taxon = new Uint16Array(N), old = new Float32Array(N), young = new Float32Array(N), n = new Uint16Array(N); let p = 0;
-  for (let i = 0; i < N; i++) { p += j.rows[i * 4]; const t = j.rows[i * 4 + 1], s = j.spans[j.rows[i * 4 + 2]]; place[i] = p; taxon[i] = t; old[i] = Math.min(OLD, s[0]); young[i] = Math.max(YOUNG, s[1]); n[i] = j.rows[i * 4 + 3]; places[p].rows.push(i); const x = taxa[t]; x.n += n[i]; x.rows.push(i); x.places.add(p); }
+  for (let i = 0; i < N; i++) { p += j.rows[i * 4]; const t = j.rows[i * 4 + 1], s = j.spans[j.rows[i * 4 + 2]]; place[i] = p; taxon[i] = t; old[i] = Math.min(OLD, s[0]); young[i] = Math.max(END, s[1]); n[i] = j.rows[i * 4 + 3]; places[p].rows.push(i); const x = taxa[t]; x.n += n[i]; x.rows.push(i); x.places.add(p); }
   // when it lived: the span of its well-dated finds, without the odd one out at either
   // end, since a single doubtful bone can be filed fifty million years from the rest
   for (const x of taxa) { const tight = x.rows.filter((i) => old[i] - young[i] < 16), use = (tight.length ? tight : x.rows).sort((a, b) => old[a] + young[a] - old[b] - young[b]), all = use.reduce((a, i) => a + n[i], 0), cut = all < 8 ? 0 : all * 0.06; let c = 0; for (const i of use) { if (c + n[i] > cut && c < all - cut) { x.old = Math.max(x.old, old[i]); x.young = Math.min(x.young, young[i]); } c += n[i]; } }

@@ -4,7 +4,7 @@
      the script will not overwrite it. Repo-wide rules live in ../CLAUDE.md;
      the index of all surfaces is ../docs/SURFACES.md. -->
 
-Five things on one host, sharing nothing but fonts and links:
+Six things on one host, sharing nothing but fonts and links:
 
 | path | what | its section below |
 |---|---|---|
@@ -12,6 +12,7 @@ Five things on one host, sharing nothing but fonts and links:
 | [`/dilophosaurus/`](dilophosaurus/) | a sourced page about one animal, and a game in which you are it | `dilophosaurus/` |
 | [`/kansas/`](kansas/) | the Kansas sea: a page you dive through, from Pteranodon to the sea floor, and a game with two lives in it | `kansas/` |
 | [`/valley/`](valley/) | the Valley of the Moon: a page that is one year long, and a game in a 12 × 5 km valley that is saved on the device and remembers every life lived in it | `valley/` |
+| [`/jungle/`](jungle/) | Titanoboa's jungle: a page that starts among the last dinosaurs and lets a rainforest close over you, and a game as the snake or as a small relative of the crocodiles | `jungle/` |
 | [`/forest/`](forest/) | a Middle Jurassic forest floor walked by ear: the nine ensiferans of Gu et al. 2026 sing and you move among them. It was `/` until 2027-01-01, so `/?plot=7` still redirects there | The forest |
 
 New deep dives (a kart race, a fight) get their own directory and a `live`
@@ -41,7 +42,7 @@ Machine-readable entry: [`deploy-registry.json`](../deploy-registry.json) →
 | file | holds |
 |---|---|
 | `atlas/data/finds.json`, `earth.json` | **generated** by `tools/atlas.mjs`: the Paleobiology Database gathered into places, and today's coastlines cut up by plate with each plate's turn every 5 million years |
-| `atlas/js/sites.js` | the fourteen places with a story. Hand-written; `tell` rests on the `refs` under it |
+| `atlas/js/sites.js` | the fifteen places with a story. Hand-written; `tell` rests on the `refs` under it |
 | `atlas/js/silhouettes.js` | **generated** by `tools/silhouettes.mjs` from PhyloPic (public domain and CC BY only, credited on the page) |
 | `atlas/js/data.js`, `time.js` | unpacking, counting, plate turns; stages and their colours. No DOM, so the selftest runs them |
 | `atlas/js/globe.js` | the WebGL2 globe: camera, drawing, picking |
@@ -66,6 +67,10 @@ Things to keep:
   it was. The four known answers in the selftest came from GPlates separately.
 - **When an animal lived** is the span of its well-dated finds without the odd one out at
   either end (`data.js`). Raw, one doubtful bone makes Stegosaurus fifty million years longer.
+- **The clock outlives the finds.** It runs to 56 million years (`YOUNG`), the end of the Paleocene,
+  so that Titanoboa has somewhere to live. The finds stop at 66 (`END`), and the map says so rather
+  than showing an empty world as if nothing lived in it. Birds after that are not counted. A place
+  younger than `END` has no `stars`, and `known` instead, so the search still finds it.
 - **A panel never covers what it is about.** `fit()` gives the globe the space the panel
   leaves, and the globe slides there: a sheet below on an upright phone, a column beside it on
   a phone lying down and on a desktop. A tap on the sea puts it away.
@@ -204,6 +209,7 @@ node jurassic/test/atlas.selftest.mjs             # the map: catalogue, plates, 
 node jurassic/test/dilophosaurus.selftest.mjs     # the page and the game: citations, bake, endings, anatomy
 node jurassic/test/kansas.selftest.mjs            # the same for the Kansas sea, plus two bots that live whole lives
 node jurassic/test/valley.selftest.mjs            # the same for the Valley of the Moon, plus the valley itself: size, water, memory
+node jurassic/test/jungle.selftest.mjs            # the same for Titanoboa's jungle, plus the snake: weight, length, never in the ground
 node scripts/preflight.mjs                        # runs the selftests as part of the sweep
 ```
 
@@ -364,6 +370,52 @@ Things to keep:
   down the page; the selftest checks it.
 - **Popups, thumbstick and labels** follow the Dilophosaurus rules.
 - `?still` or reduced motion gives two pictures and no live valley. `?life=herrerasaurus|chiniquodon`
+  starts the game at once.
+
+## `jungle/`: the page and the game
+
+Cerrejón, Colombia. `/jungle/` is the page: it opens in an open conifer forest with dinosaurs in it,
+66 million years ago, and scrolling carries you through the asteroid, the dark, and six million years
+of trees until the roof has closed and there is a thirteen-metre snake in the river. `/jungle/play/`
+is the game: Titanoboa, or Cerrejonisuchus, in a flooded forest of 2.4 × 3.2 km, 58 million years ago,
+which both lives share and which is saved on the device.
+No build on the server, no libraries. It borrows fonts and the sound engine from `dilophosaurus/`, maths
+from `valley/`, and the sculpting tool from `kansas/`.
+
+**`index.html` is baked. Do not edit it.** Edit `tools/page.html` or the data modules, then:
+
+```bash
+node jurassic/jungle/tools/bake.mjs          # page.html + js/*.js → index.html
+node jurassic/jungle/tools/bots.mjs 2 titanoboa 60   # a patient player lives a whole life; tuning shows here
+node jurassic/test/jungle.selftest.mjs
+```
+
+| file | holds |
+|---|---|
+| `js/sources.js`, `js/notes.js`, `js/fossils.js` | the bibliography (with `read`, as above), the 57 field notes, the 14 endings and `fate()` |
+| `js/words.js`, `js/figures.js`, `js/skeleton.js`, `js/chart.js` | the words, the drawings and the map. Only `chart.js` needs a canvas |
+| `js/grove.js` | the forest behind the page. `data-a` on a `.gap` is the scene (0 to 1 the day before and the impact, 1 to 6 the years after it, 6 the closed forest), `data-d` the time of day, `data-who` the animal |
+| `engine/snake.js` | **a body with no legs.** On land it goes where the head went; in water the bends travel back along it; it can lie in a coil and wrap round somebody |
+| `engine/land.js`, `engine/world.js` | the ground as a function, the river's height through the year, and what lasts |
+| `engine/flora.js`, `engine/leaves.js` | every plant from its square of ground, near ones as leaves and far ones as cards; the leaf sheet is drawn in code. `uCanopy` closes the roof |
+| `engine/sim.js` | one life in that world. No DOM and seeded, so the bots and the selftest run it |
+| `engine/anatomy.js`, `tools/sculpt.mjs` | skeletons and sculpture → `engine/animals.bin.gz` (committed; `sculpt.mjs --check`). Re-run `tools/outlines.mjs` after it |
+| `engine/stage.js`, `render.js`, `shaders.js`, `terrain.js`, `rig.js`, `sound.js` | a `Sim` on a canvas, and to the ear |
+| `play/` | the shell: input, cards, labels, map, endings |
+
+Things to keep:
+
+- **Dinosaurs are only in the opening,** and there are none in the game. Colombia has a few scraps of an
+  abelisaur from those years; the long-necked ones are our guess, and the page says so.
+- **Titanoboa is known from backbones, ribs and pieces of skull.** Colour and blotches are an anaconda's,
+  litters are a living boa's, and "What we made up" says so. The published estimate is 12.8 m and
+  1,135 kg, and the game treats that as full grown; the later 14.3 m (Head et al. 2013) is a conference abstract.
+- **A living boa gives birth and leaves.** So family means a litter you never see again and carry on
+  from. Cerrejonisuchus guards a nest because living crocodiles do.
+- **No closer than the mine.** Cerrejón is the name of a working coal mine; give no pits, seams or coordinates.
+- **Do not change the numbers in `land.js` lightly**, for the same reason as in the valley: saves hold positions.
+- **Popups, thumbstick and labels** follow the Dilophosaurus rules, and did from the first day.
+- `?still` or reduced motion gives pictures and no live forest. `?life=titanoboa|cerrejonisuchus`
   starts the game at once.
 
 ## Deploying

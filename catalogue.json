@@ -2006,7 +2006,7 @@
       "t": "2027-01-01",
       "b": "2026-08-27",
       "surface": "jurassic",
-      "d": "Every dinosaur, pterosaur and sea reptile in the Paleobiology Database on one globe: 26,503 finds, 2,056 kinds, 7,615 papers. Drag the clock and the continents move, with each fossil riding its own plate back to where it was buried, over a sea painted in the colour geologists print for that age. Look up any animal, tap the ground to see what is nearest and where that spot used to be, or start with fourteen places that have a story, from Mary Anning’s beach to a mountain near the South Pole. Three of them you can go into. Locations are rounded on purpose.",
+      "d": "Every dinosaur, pterosaur and sea reptile in the Paleobiology Database on one globe: 26,503 finds, 2,056 kinds, 7,615 papers. Drag the clock and the continents move, with each fossil riding its own plate back to where it was buried, over a sea painted in the colour geologists print for that age. Look up any animal, tap the ground to see what is nearest and where that spot used to be, or start with fifteen places that have a story, from Mary Anning’s beach to a mountain near the South Pole. Five of them you can go into. Locations are rounded on purpose.",
       "tags": [
         "webgl2",
         "map",
@@ -7919,6 +7919,40 @@
       "p": "the valley of the moon",
       "surface": "jurassic",
       "d": "Twelve kilometres of Triassic valley with about a thousand animals in it, and it remembers you. Hunt along the river as Herrerasaurus, or come out at night as Chiniquodon, small and furry and on everybody's menu. Dig, nest, raise a family, get through the dry months, and carry on as one of your young. Your bones and burrows stay where you left them, for whoever you are next.",
+      "tags": [
+        "webgl2",
+        "webaudio",
+        "game"
+      ]
+    },
+    {
+      "n": "titanoboa's jungle",
+      "u": "https://jurassic.mino.mobi/jungle/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2027-01-01",
+      "b": "2027-01-01",
+      "p": "jurassic",
+      "surface": "jurassic",
+      "d": "Colombia, from the last days of the dinosaurs to the first American rainforest. Scroll out of an open, sunlit forest, through the asteroid and the dark, and let the canopy close over you until something thirteen metres long is lying in the river. Grow Titanoboa from birth, feel how fast a squeeze works, count the plants that never came back, and see what a real skeleton amounts to. 133 sources, each saying how much of it was read.",
+      "tags": [
+        "webgl2",
+        "svg",
+        "bibliography"
+      ]
+    },
+    {
+      "n": "live in titanoboa's jungle",
+      "u": "https://jurassic.mino.mobi/jungle/play/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2027-01-01",
+      "b": "2027-01-01",
+      "p": "titanoboa's jungle",
+      "surface": "jurassic",
+      "d": "A flooded rainforest 58 million years ago, and two ways to live in it. As Titanoboa, lie under the leaves, strike, tighten in time with a heartbeat and grow past a tonne. As Cerrejonisuchus, a small crocodile cousin that is good on its feet, feed along the bank, raise a brood above the flood and stay out of the snake's way. Carry on as one of your own; the river remembers.",
       "tags": [
         "webgl2",
         "webaudio",

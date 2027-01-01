@@ -4,7 +4,8 @@
 //
 //   at      latitude, longitude today        age    oldest, youngest (million years)
 //   t       the moment the map goes to       reach  km within which finds count as "here"
-//   stars   names to light up on the map; the test checks each one has finds
+//   stars   names to light up on the map; the test checks each one has finds. A place
+//           younger than the dinosaurs has none, and `known` for the search to find instead
 export const SITES = [
   {
     id: 'kayenta', name: 'Kayenta', where: 'Navajo Nation, Arizona', at: [36, -110], age: [187, 181], t: 184, reach: 170, sil: 'dilophosaurus', live: { href: 'dilophosaurus/', go: 'Meet Dilophosaurus', also: ['dilophosaurus/play/', 'Live as one'] },
@@ -89,6 +90,13 @@ export const SITES = [
     tell: ['Barnum Brown dug up a huge skeleton here in 1902, and three years later it was named Tyrannosaurus rex. Around it lived Triceratops, Edmontosaurus and Ankylosaurus.', 'It was not rare. In one ten-year survey of Hell Creek, Tyrannosaurus skeletons were as common as Edmontosaurus. Another team worked out that about 20,000 adults were alive at any one time, and two and a half billion in all. It is a rough sum: they would not be surprised by 140 million, or by 42 billion.', 'Near the top of these rocks runs a thin layer rich in iridium, from the asteroid. Above it there are no more Triceratops.'],
     stars: ['Tyrannosaurus', 'Triceratops', 'Edmontosaurus', 'Ankylosaurus', 'Pachycephalosaurus'],
     refs: [['Osborn 1905', 'Tyrannosaurus and other Cretaceous carnivorous dinosaurs. Bulletin of the American Museum of Natural History 21', ''], ['Horner et al. 2011', 'Dinosaur census reveals abundant Tyrannosaurus and rare ontogenetic stages in the Upper Cretaceous Hell Creek Formation. PLOS ONE 6', '10.1371/journal.pone.0016574'], ['Marshall et al. 2021', 'Absolute abundance and preservation rate of Tyrannosaurus rex. Science 372', '10.1126/science.abc8300'], ['Sprain et al. 2018', 'Calibration of chron C29r: new high-precision geochronologic and paleomagnetic constraints from the Hell Creek region, Montana. GSA Bulletin 130', '10.1130/b31890.1']],
+  },
+  {
+    id: 'cerrejon', name: 'Titanoboa’s jungle', where: 'Cerrejón, La Guajira, Colombia', at: [11, -72.5], age: [60, 58], t: 58.5, reach: 120, sil: 'titanoboa', live: { href: 'jungle/', go: 'Let the jungle grow', also: ['jungle/play/', 'Live there'] }, known: ['Titanoboa', 'Cerrejonisuchus', 'Carbonemys', 'Acherontisuchus', 'Anthracosuchus', 'Puentemys', 'snake', 'rainforest'],
+    lede: 'The dinosaurs have been gone for eight million years. A snake as long as a bus has the river.',
+    tell: ['In 2007 students in Florida were sorting a box of bones marked “crocodile”, from a coal mine in the north of Colombia. One of the bones was a snake’s. Titanoboa was named two years later: about 13 metres long, and more than a tonne.', 'It lived in the first American rainforest known from its own leaves. Before the asteroid the forests of Colombia had been open, with sun on the ground. Afterwards it took six million years for as many kinds of plant to grow there again, and by then the trees had closed over.', 'With the snake lived turtles with shells as long as a bath, and relatives of the crocodiles that had come over from Africa.'],
+    stars: [],
+    refs: [['Head et al. 2009', 'Giant boid snake from the Palaeocene neotropics reveals hotter past equatorial temperatures. Nature 457', '10.1038/nature07671'], ['Wing et al. 2009', 'Late Paleocene fossils from the Cerrejón Formation, Colombia, are the earliest record of Neotropical rainforest. PNAS 106', '10.1073/pnas.0905130106'], ['Carvalho et al. 2021', 'Extinction at the end-Cretaceous and the origin of modern Neotropical rainforests. Science 372', '10.1126/science.abf1969'], ['Gugliotta 2012', 'How Titanoboa, the 40-foot-long snake, was found. Smithsonian Magazine', 'https://www.smithsonianmag.com/science-nature/how-titanoboa-the-40-foot-long-snake-was-found-115791429/']],
   },
   {
     id: 'kirkpatrick', name: 'Mount Kirkpatrick', where: 'Antarctica', at: [-84.3, 166], age: [193, 183], t: 188, reach: 200, sil: 'cryolophosaurus',

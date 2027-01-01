@@ -1,0 +1,13 @@
+/* Shared by the page and the game. The colours are the place's own: black water,
+   wet leaves, pale leaf litter where the sun gets in, and the snake's own gold. */
+@font-face { font-family: Overpass; src: url(../../dilophosaurus/fonts/overpass.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url(../../dilophosaurus/fonts/stix-two.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url(../../dilophosaurus/fonts/stix-two-italic.woff2) format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+:root {
+  --sans: Overpass, 'Highway Gothic', 'Segoe UI', system-ui, sans-serif;
+  --serif: 'STIX Two Text', 'Times New Roman', Times, serif;
+  --ink: #0f1c16; --dusk: #1d3a2b; --clay: #f0e9d3; --clay-2: #dcd2b2; --fern: #3f6b35; --fern-2: #a9d08a;
+  --iron: #a83a22; --iron-2: #ff9d7c; --moon: #f6c453; --moon-2: #7a4f0c; --water: #7a3f12; --water-2: #e8a25c;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }

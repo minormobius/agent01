@@ -61,6 +61,11 @@ jobs:
       - name: Gate on the Valley of the Moon selftest
         run: node test/valley.selftest.mjs
 
+      # /jungle/: the same for Titanoboa's forest, and the snake itself: it weighs what
+      # the paper says, and never stretches or goes into the ground.
+      - name: Gate on the jungle selftest
+        run: node test/jungle.selftest.mjs
+
       - name: Install wrangler
         run: npm install wrangler
       - name: Deploy worker + assets

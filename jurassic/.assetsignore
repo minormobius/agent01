@@ -5,6 +5,7 @@ test/
 dilophosaurus/tools/
 kansas/tools/
 valley/tools/
+jungle/tools/
 tools/
 node_modules/
 package.json

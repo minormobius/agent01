@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live in the first rainforest</title>
+<meta name="description" content="Be Titanoboa, thirteen metres of snake in black water, or the small crocodile cousin it ate. Colombia, 58 million years ago, in a river that rises and falls.">
+<meta property="og:title" content="Live in the first rainforest">
+<meta property="og:description" content="Be Titanoboa, thirteen metres of snake in black water, or the small crocodile cousin it ate. Colombia, 58 million years ago.">
+<meta property="og:image" content="https://jurassic.mino.mobi/jungle/img/og-play.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1c16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Titanoboa">
+<link rel="canonical" href="https://jurassic.mino.mobi/jungle/play/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../dilophosaurus/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../engine/animals.bin.gz" as="fetch" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/play.css">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="A river in the forest at Cerrejón, about 58 million years ago"></canvas>
+<div id="wash"></div>
+<div id="veil"></div>
+
+<div id="hud" class="ink" hidden>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="column">
+    <svg id="dial" viewBox="-50 -50 100 100" role="img" aria-label="The year and the river"></svg>
+    <div id="who">
+      <div class="yr" id="yr"></div>
+      <div class="sub" id="sub"></div>
+      <div class="vital" id="v-food"><span>Food</span><div class="bar"><i></i></div></div>
+      <div class="vital" id="v-health"><span>Health</span><div class="bar"><i></i></div></div>
+      <div class="vital" id="v-air"><span>Breath</span><div class="bar"><i></i></div></div>
+    </div>
+  </div>
+  <div id="prompt" class="off" role="status" aria-live="polite"></div>
+  <div id="cards" aria-live="polite"></div>
+  <div id="touch" aria-hidden="true">
+    <div id="stick" class="new"><span>move</span><i></i></div>
+    <button class="pad" data-k="act" tabindex="-1">Strike</button>
+    <button class="pad" data-k="sniff" tabindex="-1">Taste</button>
+    <button class="pad" data-k="alt" tabindex="-1">Dive</button>
+  </div>
+  <div id="top">
+    <button class="tool" id="b-notes">Notes <b id="n-notes">0</b></button>
+    <button class="tool" id="b-sound" aria-pressed="true">Sound on</button>
+    <button class="tool" id="b-pause">Pause</button>
+    <button class="tool" id="b-map">Map</button>
+  </div>
+</div>
+
+<main id="title" class="screen">
+  <div class="in">
+    <h1>Live in the first rainforest</h1>
+    <p class="lede">Colombia, 58 million years ago. The dinosaurs are gone, the trees have closed over, and the river belongs to the reptiles. Two lives in it are open. One of them eats the other.</p>
+    <div class="goon" id="goon" hidden></div>
+    <div class="lives" id="lives">
+      <button class="life" data-life="titanoboa" disabled><b>Titanoboa</b><span>Born two metres long and alone. Lie under the leaves, strike, feel for the heartbeat, and grow until nothing on the river can touch you.</span></button>
+      <button class="life" data-life="cerrejonisuchus" disabled><b>Cerrejonisuchus</b><span>A small cousin of the crocodiles, good on its feet. Eat along the bank, raise a brood above the flood, and keep out of the snake’s way.</span></button>
+    </div>
+    <p class="wait" id="wait" role="status">Growing the forest…</p>
+    <div class="acts"><a class="alt" href="../">Everything known about this forest</a><button class="alt" data-do="full" hidden>Full screen</button><button class="alt" data-do="wipe" hidden>Start a new river</button></div>
+    <dl class="keys">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>swim, crawl, walk</dd></div>
+      <div><dt><kbd>Shift</kbd></dt><dd>hurry</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>strike, squeeze, swallow</dd></div>
+      <div><dt><kbd>Q</kbd></dt><dd>taste the air</dd></div>
+      <div><dt><kbd>E</kbd></dt><dd>dive, or lie still</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>map</dd></div>
+      <div><dt>Drag</dt><dd>look around</dd></div>
+    </dl>
+    <p class="touchkeys"><b>Left thumb</b> moves. Push past the ring to hurry. <b>Right thumb</b> does the rest. Drag anywhere else to look around.</p>
+    <div id="drawer"></div>
+  </div>
+</main>
+
+<div id="paused" class="screen sheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-paused">
+  <div class="in"><h2 id="h-paused">Paused</h2><p id="p-paused"></p>
+    <div class="row"><button class="go" data-do="resume">Carry on</button><button class="alt" data-do="map">Map</button><button class="alt" data-do="notes">Field notes</button><button class="alt" data-do="sound">Sound</button><button class="alt" data-do="full" hidden>Full screen</button><button class="alt" data-do="litter" hidden>Become one of your litter</button><button class="alt" data-do="other">Other life</button><a class="alt" href="../">Leave for the page</a></div></div>
+</div>
+<div id="book" class="screen sheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-book">
+  <div class="in"><h2 id="h-book">Field notes</h2><p id="p-book"></p><div class="row"><button class="go" data-do="shut">Close</button></div><ol id="notes"></ol></div>
+</div>
+<div id="chart" class="screen sheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-chart">
+  <div class="in"><header><div><h2 id="h-chart">The river today</h2><p id="p-chart"></p></div><button class="go" data-do="fold">Close</button></header><div class="paper"><canvas id="paper" aria-label="Map of the river and the forest"></canvas></div><ul id="census" aria-label="Who is alive"></ul></div>
+</div>
+<div id="end" class="screen" hidden><div class="in" id="endin"></div></div>
+<noscript><div class="screen sheet"><div class="in"><h2>The game needs JavaScript</h2><p>The rest of the site reads fine without it: <a href="../">everything known about this forest</a>.</p></div></div></noscript>
+<script type="module" src="play.js"></script>
+</body>
+</html>
