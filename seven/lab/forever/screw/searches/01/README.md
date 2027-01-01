@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[A forced position at 590 leaves two possible pairs · 16 sets](long_straight_turn590.md)** · [Check](long_straight_turn590.py)
+
 **[Turning 592 and 593 still forces the 235/236 crossing · 24 sets](long_straight_turn592.md)** · [Check](long_straight_turn592.py)
 
 **[Six changes force a neighboring pair at 345 · 32 sets](long_straight_turn551.md)** · [Check](long_straight_turn551.py)
@@ -263,6 +265,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[A forced position at 590 leaves two possible pairs · 16 sets](long_straight_turn590.md)** · [Check](long_straight_turn590.py)
 
 **[Turning 592 and 593 still forces the 235/236 crossing · 24 sets](long_straight_turn592.md)** · [Check](long_straight_turn592.py)
 

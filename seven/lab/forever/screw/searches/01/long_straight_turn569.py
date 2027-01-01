@@ -14,16 +14,21 @@ from long_straight_swing import adjacent
 from check import Q, add
 
 
-def native(p, cases, crossings, prior, jobs, *, free551=False):
+def coordinates(p, bits=40):
     # Enclose the Python intervals on a coarser binary grid.
     lines = []
     for v in p:
         row = []
         for x in v:
-            lo, hi = (x.lo << 40)//Q, -((-x.hi << 40)//Q)
-            assert lo*Q <= x.lo << 40 <= x.hi << 40 <= hi*Q
+            lo, hi = (x.lo << bits)//Q, -((-x.hi << bits)//Q)
+            assert lo*Q <= x.lo << bits <= x.hi << bits <= hi*Q
             row.extend((lo, hi))
         lines.append(row)
+    return lines
+
+
+def native(p, cases, crossings, prior, jobs, *, free551=False):
+    lines = coordinates(p)
     for group in (cases, crossings):
         lines.append([len(group)])
         lines.extend(group)

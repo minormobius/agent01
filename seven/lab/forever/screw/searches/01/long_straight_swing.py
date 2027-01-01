@@ -11,8 +11,9 @@ from long_straight_paths import complement, ray, pierces
 from check import Q, I, rat, add, sub, scale, dot, cross
 
 
-def adjacent(p, f, edge, box, data):
-    """Rule out both positions of an adjacent old site on a whole interval."""
+def adjacent(p, f, edge, box, data, *, signs=(1, -1), test=pierces):
+    """Rule out the selected roots of an adjacent old site on an interval."""
+    assert signs in ((1, -1), (-1,), (1,))
     u, _, k = edge
     j, m, cases = data
     assert len({u, k, j, m}) == 4
@@ -37,10 +38,10 @@ def adjacent(p, f, edge, box, data):
             r = h.root() if h.lo else I(0, isqrt(h.hi*Q)+1)
             w = p.copy()
             w[k] = add(p[u], b)
-            for sign in (1, -1):
+            for sign in signs:
                 x = add(add(a, b), scale(cross(a, b), rat(sign)*r))
                 w[j] = add(p[u], scale(x, (rat(2)*(rat(1)+q)).inv()))
-                if not pierces(w, rows):
+                if not test(w, rows):
                     break
             else:
                 return 1
