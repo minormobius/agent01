@@ -6,7 +6,7 @@ Cache cache;
 vector<Case> oldrows,newrows;
 vector<Arc> circle;
 int outer,inner,leaves,limit,by378;
-bool high,other,wing,coupled;
+bool high,other,wing,coupled,reflected;
 vector<Case> cross378;
 vector<Arc> rightCircle;
 
@@ -60,7 +60,7 @@ bool test(Arc x,Arc y,int depth){
         // never discharges a subproblem.
         bool tryBridge=other?(depth%4==0):
             (s==-1&&x.d==-1&&y.d==-1&&y.l>=0&&depth%3==0);
-        if(high&&z&&depth<21&&tryBridge
+        if(high&&!reflected&&z&&depth<21&&tryBridge
            &&bridge(Arc{1,-(440*S+999)/1000,-119*S/1000},10)){
             ++by378;continue;
         }
@@ -210,17 +210,20 @@ void joint(Arc x,Arc y,int depth=0){
 }
 
 int main(int argc,char** argv){
+    // A reflected 479 changes both the contacts and the available arc
+    // at 378. In this mode the latter projection is never used.
+    reflected=argc==2&&(string(argv[1])=="--flip233"||string(argv[1])=="--flip234");
     wing=argc==2&&string(argv[1])=="--wing";
-    coupled=argc==2&&string(argv[1])=="--joint";
+    coupled=argc==2&&(string(argv[1])=="--joint"||string(argv[1])=="--flip234");
     other=coupled||wing||(argc==2&&string(argv[1])=="--234");
-    high=other||(argc==2&&string(argv[1])=="--upper");
+    high=reflected||other||(argc==2&&string(argv[1])=="--upper");
     assert(argc==1||high);
     int prec;cin>>prec;assert(cin&&prec==bits);
     for(int i=0;i<617;i++)for(B *v:{&p[i].x,&p[i].y,&p[i].z}){
         Z l,h;cin>>l>>h;assert(cin);*v=B(l,h);
     }
     read_rows(oldrows);read_rows(newrows);
-    if(high)read_rows(cross378);
+    if(high&&!reflected)read_rows(cross378);
     for(auto row:newrows){
         int mask=0;
         for(int term:row)for(int j:keys[abs(term)-1])if(j>=617)mask|=1<<(j-617);
@@ -288,7 +291,10 @@ int main(int argc,char** argv){
         }
         return 0;
     }
-    if(high){
+    if(reflected){
+        // For the reflected 233 case both tip circles remain complete.
+        visit(Arc{-1,532*S/1000,(553*S+999)/1000});
+    }else if(high){
         // y outside [-.080,.050] on the negative chart.
         rightCircle[0].h=-80*S/1000;
         rightCircle[1].l=50*S/1000;

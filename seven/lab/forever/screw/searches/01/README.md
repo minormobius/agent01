@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Four changes force one of two paths through 386](long_straight_endturn.md)** · [Replay and controls](long_straight_endturn.py) · [Two pairs](long_straight_pairarms.py) · [Reflection](long_straight_flip479.py)
+
 **[Five sets remain, with just one avoiding 386](long_straight_chain232.md)** · [Replay](long_straight_chain232.py) · [Two-angle cover](long_straight_chain232.cpp)
 
 **[Four changes force 553 or 590 and leave six sets](long_straight_wings.md)** · [Turns](long_straight_wings.py) · [Coupled 235](long_straight_chain235.py)
