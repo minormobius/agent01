@@ -1,0 +1,915 @@
+{
+ "sources": [
+  {
+   "t": "CDLI Wiki: Year names of Ur-Namma",
+   "u": "https://cdli.ox.ac.uk/wiki/year_names_ur-namma"
+  },
+  {
+   "t": "CDLI Wiki: Year names of Shulgi",
+   "u": "https://cdli.ox.ac.uk/wiki/year_names_shulgi"
+  },
+  {
+   "t": "CDLI Wiki: Shulgi years 1-10, commentary",
+   "u": "https://cdli.ox.ac.uk/wiki/shulgi_years_1-10"
+  },
+  {
+   "t": "CDLI Wiki: Shulgi years 11-20, commentary",
+   "u": "https://cdli.ox.ac.uk/wiki/shulgi_years_11-20"
+  },
+  {
+   "t": "CDLI Wiki: Shulgi years 21-30, commentary",
+   "u": "https://cdli.ox.ac.uk/wiki/shulgi_years_21-30"
+  },
+  {
+   "t": "CDLI Wiki: Year names of Amar-Suen",
+   "u": "https://cdli.ox.ac.uk/wiki/amar-suen_year-names"
+  },
+  {
+   "t": "CDLI Wiki: Year names of Shu-Suen",
+   "u": "https://cdli.ox.ac.uk/wiki/year_names_shu-suen"
+  },
+  {
+   "t": "CDLI Wiki: Year names of Ibbi-Suen",
+   "u": "https://cdli.ox.ac.uk/wiki/year_names_ibbi-suen"
+  },
+  {
+   "t": "CDLI Wiki: Year names (index with regnal dates, from the Sigrist and Damerow lists)",
+   "u": "https://cdli.ox.ac.uk/wiki/year_names"
+  },
+  {
+   "t": "R. Firth, Notes on Year Names of the Early Ur III Period: Shulgi 20-30, CDLJ 2013:1",
+   "u": "https://cdli.earth/articles/cdlj/2013-1"
+  },
+  {
+   "t": "W. Sallaberger and I. Schrakamp, Philological Data for a Historical Chronology of Mesopotamia in the 3rd Millennium, ARCANE III (2015)",
+   "u": "https://www.assyriologie.uni-muenchen.de/personen/professoren/sallaberger/publ_sallaberger/wasa_schrakamp_2015_arcane1.pdf"
+  },
+  {
+   "t": "ETCSL: The Sumerian King List, translation",
+   "u": "https://etcsl.orinst.ox.ac.uk/section2/tr211.htm"
+  }
+ ],
+ "chronology": [
+  {
+   "ruler": "Ur-Namma",
+   "years": 18,
+   "from": -2112,
+   "to": -2095,
+   "src": "https://cdli.ox.ac.uk/wiki/year_names",
+   "note": "Sallaberger and Schrakamp (2015) put the same reign two years lower, 2110-2093 BC."
+  },
+  {
+   "ruler": "Shulgi",
+   "years": 48,
+   "from": -2094,
+   "to": -2047,
+   "src": "https://cdli.ox.ac.uk/wiki/year_names",
+   "note": "Sallaberger and Schrakamp (2015) put the same reign two years lower, 2092-2045 BC. The year names give 48 years; manuscripts of the Sumerian King List vary between 46, 48 and 58."
+  },
+  {
+   "ruler": "Amar-Suen",
+   "years": 9,
+   "from": -2046,
+   "to": -2038,
+   "src": "https://cdli.ox.ac.uk/wiki/year_names",
+   "note": "Sallaberger and Schrakamp (2015) put the same reign two years lower, 2044-2036 BC."
+  },
+  {
+   "ruler": "Shu-Suen",
+   "years": 9,
+   "from": -2037,
+   "to": -2029,
+   "src": "https://cdli.ox.ac.uk/wiki/year_names",
+   "note": "Sallaberger and Schrakamp (2015) put the same reign two years lower, 2035-2027 BC."
+  },
+  {
+   "ruler": "Ibbi-Suen",
+   "years": 24,
+   "from": -2028,
+   "to": -2004,
+   "src": "https://cdli.ox.ac.uk/wiki/year_names",
+   "note": "CDLI gives 2028-2004 BC, which spans 25 years, but only 24 year names are listed. The Sumerian King List gives 24 years, or 25 in two manuscripts. Sallaberger and Schrakamp (2015) give 24 years, 2026-2003 BC."
+  }
+ ],
+ "names": [
+  {
+   "r": "Ur-Namma",
+   "y": 1,
+   "sux": "mu ur-{d}namma lugal",
+   "en": "Ur-Namma became king",
+   "note": "The only Ur-Namma year whose number is secure, and no known tablet carries it. His other year names survive but their order is unknown, so they are left out.",
+   "common": "",
+   "n": 0
+  },
+  {
+   "r": "Shulgi",
+   "y": 1,
+   "sux": "mu szul-gi lugal",
+   "en": "Shulgi became king",
+   "note": "",
+   "common": "mu szul-gi lugal",
+   "n": 1
+  },
+  {
+   "r": "Shulgi",
+   "y": 2,
+   "sux": "mu us2 e2 {d}nin-gubalag ki ba-a-gar",
+   "en": "The foundations of the temple of Ningubalag were laid",
+   "note": "Frayne assigns this name to Ur-Namma, not Shulgi.",
+   "common": "mu us2 e2 {d}nin-gubalag ki ba-a-gar",
+   "n": 2
+  },
+  {
+   "r": "Shulgi",
+   "y": 3,
+   "sux": "mu szul-gi lugal uri5{ki}-ma-ke4 {gesz}gu-za za-gin3 {d}en-lil2-ra i-na-ku4-ra",
+   "en": "Shulgi brought in a lapis lazuli throne for Enlil",
+   "note": "Frayne makes this Shulgi's year 2. The one corpus tablet dated to this year is broken at the name.",
+   "common": "",
+   "n": 0
+  },
+  {
+   "r": "Shulgi",
+   "y": 4,
+   "sux": "mu us2 e2-{d}nin-urta ki ba-a-gar",
+   "en": "The foundations of the temple of Ninurta were laid",
+   "note": "Frayne makes this Shulgi's year 5.",
+   "common": "mu us2 e2 {d}nin-urta ki ba-a-gar",
+   "n": 2
+  },
+  {
+   "r": "Shulgi",
+   "y": 5,
+   "sux": "mu us2 e2-{d}nin-urta us2-sa",
+   "en": "The year after the foundations of the temple of Ninurta were laid",
+   "note": "CDLI also lists a name for the building of the great wall of Eanna, with an uncertain reading; the corpus tablets all use this one. Frayne makes this Shulgi's year 6.",
+   "common": "mu us2 e2 {d}nin-urta us2-sa",
+   "n": 3
+  },
+  {
+   "r": "Shulgi",
+   "y": 6,
+   "sux": "mu lugal-e giri3 nibru{ki} si bi2-sa2-a",
+   "en": "The king straightened the road to Nippur",
+   "note": "Frayne makes this Shulgi's year 7. The one corpus tablet dated to this year counts from the foundations of Ninurta's temple instead.",
+   "common": "mu us2-sa e2 {d}nin-urta us2-sa",
+   "n": 1
+  },
+  {
+   "r": "Shulgi",
+   "y": 7,
+   "sux": "mu lugal-e uri5{ki}-ta nibru{ki}-sze3 szu in-nigin2",
+   "en": "The king made a round trip between Ur and Nippur",
+   "note": "",
+   "common": "mu lugal-e szu in-nigin2",
+   "n": 3
+  },
+  {
+   "r": "Shulgi",
+   "y": 8,
+   "sux": "mu ma2-gur8 {d}nin-lil2-la2 ba-ab-du8",
+   "en": "The barge of Ninlil was caulked",
+   "note": "",
+   "common": "mu ma2 {d}nin-lil2 ba-du8",
+   "n": 7
+  },
+  {
+   "r": "Shulgi",
+   "y": 9,
+   "sux": "mu {d}nanna kar-zi-da{ki} e2-a-ni ku4",
+   "en": "Nanna of Karzida was brought into his temple",
+   "note": "The corpus tablets dated to this year all use its other name, the year after the boat of Ninlil was caulked.",
+   "common": "mu ma2 {d}nin-lil2-la2 us2-sa",
+   "n": 3
+  },
+  {
+   "r": "Shulgi",
+   "y": 10,
+   "sux": "mu e2-hur-sag lugal ba-du3",
+   "en": "The royal palace Ehursag, the mountain house, was built",
+   "note": "",
+   "common": "mu e2-hur-sag ba-du3",
+   "n": 8
+  },
+  {
+   "r": "Shulgi",
+   "y": 11,
+   "sux": "mu {d}isztaran bad3-an{ki} der{ki} e2-a-na ba-ku4",
+   "en": "Ishtaran of Der was brought into his temple",
+   "note": "",
+   "common": "mu {d}isztaran |BAD3.AN|{ki}",
+   "n": 3
+  },
+  {
+   "r": "Shulgi",
+   "y": 12,
+   "sux": "mu {d}nu-musz-da ka-zal-lu{ki} e2-a-na ba-ku4",
+   "en": "Numushda of Kazallu was brought into his temple",
+   "note": "",
+   "common": "mu {d}nu-musz-da e2-a ba-kux(KWU147)-ra",
+   "n": 1
+  },
+  {
+   "r": "Shulgi",
+   "y": 13,
+   "sux": "mu e2-hal-bi lugal ba-du3",
+   "en": "The royal ice-house was built",
+   "note": "No tablet in the CDLI database carries this name.",
+   "common": "",
+   "n": 0
+  },
+  {
+   "r": "Shulgi",
+   "y": 14,
+   "sux": "mu {d}nanna nibru{ki} e2-a ba-ku4",
+   "en": "Nanna of Nippur was brought into his temple",
+   "note": "No tablet in the CDLI database carries this name.",
+   "common": "",
+   "n": 0
+  },
+  {
+   "r": "Shulgi",
+   "y": 15,
+   "sux": "mu en-nir-si2-an-na en-{d}nanna masz2-e i3-pa3",
+   "en": "En-nirzi-ana was chosen by omens as high priestess of Nanna",
+   "note": "No tablet in the CDLI database carries this name.",
+   "common": "",
+   "n": 0
+  },
+  {
+   "r": "Shulgi",
+   "y": 16,
+   "sux": "mu {gesz}na2 {d}nin-lil2-la2 ba-dim2",
+   "en": "The bed of Ninlil was made",
+   "note": "",
+   "common": "mu {gesz}na2 {d}nin-lil2-la2",
+   "n": 2
+  },
+  {
+   "r": "Shulgi",
+   "y": 17,
+   "sux": "mu en-nir-si2-an-na en-{d}nanna ba-hun-ga2",
+   "en": "En-nirzi-ana was installed as high priestess of Nanna",
+   "note": "The corpus tablets dated to this year use its other name, the year after the bed of Ninlil was made.",
+   "common": "mu {gesz}na2 {d}nin-lil2-la2 us2-sa",
+   "n": 1
+  },
+  {
+   "r": "Shulgi",
+   "y": 18,
+   "sux": "mu li2-wir-mi-ta2-szu dumu-munus lugal nam-nin mar-ha-szi{ki}-sze3 ba-il2",
+   "en": "The king's daughter Liwwir-mittashu was raised to be queen of Marhashi",
+   "note": "",
+   "common": "mu dumu-lugal mar-ha-szi{ki} ba-il2",
+   "n": 1
+  },
+  {
+   "r": "Shulgi",
+   "y": 19,
+   "sux": "mu |EZENxKU3|{ki} bad3{ki} ki-be2 ba-ab-gi4",
+   "en": "Durum was restored",
+   "note": "The place name is uncertain: CDLI's main list leaves it untranslated and its commentary gives Durum (Der).",
+   "common": "mu bad3{ki} ki-be2 gi4-a",
+   "n": 1
+  },
+  {
+   "r": "Shulgi",
+   "y": 20,
+   "sux": "mu dumu uri5{ki}-ma lu2 {gesz}gid2-sze3 ka ba-ab-kesz2",
+   "en": "The men of Ur were conscripted as lancers",
+   "note": "No tablet in the CDLI database carries this name. An Isin year list names this year for Ninhursaga of Nutur entering her temple.",
+   "common": "",
+   "n": 0
+  },
+  {
+   "r": "Shulgi",
+   "y": 21,
+   "sux": "mu {d}nin-urta ensi2 gal {d}en-lil2-la2-ke4 e2 {d}en-lil2 {d}nin-lil2-la2-ke4 esz-bar kin ba-an-du11-ga {d}szul-gi lugal uri5{ki}-ma-ke4 gan2 nig2-ka9 sza3 e2 {d}en-lil2 {d}nin-lil2-la2-ke4 si bi2-sa2-a",
+   "en": "At Ninurta's oracle, Shulgi reorganized the fields and accounts of Enlil and Ninlil",
+   "note": "An Isin year list names this year for the destruction of Der. 'The accounting of the hoes' on Umma tablets is apparently a short form of this name.",
+   "common": "mu nig2-ka9 al-la",
+   "n": 2
+  },
+  {
+   "r": "Shulgi",
+   "y": 22,
+   "sux": "mu us2-sa {d}nin-urta ensi2 gal {d}en-lil2-la2-ke4 e2-{d}en-lil2 {d}nin-lil2-la2-ke4 esz-bar kin ba-an-du11-ga {d}szul-gi lugal uri5{ki}-ma-ke4 gan2 nig2-ka9 sza3 e2 {d}en-lil2 {d}nin-lil2-la2-ke4 si bi2-sa2-a",
+   "en": "The year after the fields and accounts of Enlil and Ninlil were reorganized",
+   "note": "Also the year after Der was destroyed. Umma tablets say the year after the accounting of the hoes.",
+   "common": "mu nig2-ka9 al-la mu us2-a-bi",
+   "n": 2
+  },
+  {
+   "r": "Shulgi",
+   "y": 23,
+   "sux": "mu {d}szul-gi lugal-e a2 mah {d}en-lil2 sum-ma-ni ...",
+   "en": "Shulgi was granted great power by Enlil",
+   "note": "The name is incomplete in the source. Umma tablets instead count two years from the accounting of the hoes.",
+   "common": "mu nig2-ka9-ak al-la-ka mu 2(disz)-kam us2-sa-bi",
+   "n": 4
+  },
+  {
+   "r": "Shulgi",
+   "y": 24,
+   "sux": "mu kar2-har{ki} ba-hul",
+   "en": "Karhar was destroyed",
+   "note": "Umma tablets instead count three years from the accounting of the hoes, and they outnumber the rest.",
+   "common": "mu nig2-ka9-ak al-la-ka mu 3(disz)-kam us2-sa-bi",
+   "n": 9
+  },
+  {
+   "r": "Shulgi",
+   "y": 25,
+   "sux": "mu si-mu-ru-um{ki} ba-hul",
+   "en": "Simurrum was destroyed",
+   "note": "Tablets with this wording can also belong to Shulgi 44 or Ibbi-Suen 3, so the count is approximate.",
+   "common": "mu si-mu-ru-um{ki} ba-hul",
+   "n": 23
+  },
+  {
+   "r": "Shulgi",
+   "y": 26,
+   "sux": "mu si-mu-ru-um{ki} a-ra2 2(disz)-kam-ma-asz ba-hul",
+   "en": "Simurrum was destroyed for the second time",
+   "note": "More corpus tablets use the other name, the year after Simurrum was destroyed.",
+   "common": "mu us2-sa si-mu-ru-um{ki} ba-hul",
+   "n": 10
+  },
+  {
+   "r": "Shulgi",
+   "y": 27,
+   "sux": "mu ha-ar-szi{ki} ba-hul",
+   "en": "Harshi was destroyed",
+   "note": "",
+   "common": "mu ha-ar-szi{ki} ba-hul",
+   "n": 14
+  },
+  {
+   "r": "Shulgi",
+   "y": 28,
+   "sux": "mu en eridu{ki} ba-hun-ga2",
+   "en": "Shulgi's son was installed as high priest of Enki at Eridu",
+   "note": "This short form is close to that of Amar-Suen 8, so some tablets could belong to either year.",
+   "common": "mu en eridu{ki} ba-hun-ga2",
+   "n": 17
+  },
+  {
+   "r": "Shulgi",
+   "y": 29,
+   "sux": "mu us2-sa en eridu{ki} ba-hun-ga2",
+   "en": "The year after Shulgi's son was installed as high priest of Enki at Eridu",
+   "note": "This short form is close to one used for Amar-Suen 9, so some tablets could belong to either year.",
+   "common": "mu us2-sa en eridu{ki} ba-hun-ga2",
+   "n": 32
+  },
+  {
+   "r": "Shulgi",
+   "y": 30,
+   "sux": "mu dumu-munus lugal ensi2 an-sza-an{ki}-ke4 ba-an-tuku",
+   "en": "The governor of Anshan married the king's daughter",
+   "note": "",
+   "common": "mu dumu-lugal",
+   "n": 59
+  },
+  {
+   "r": "Shulgi",
+   "y": 31,
+   "sux": "mu kar2-har{ki} a-ra2 2(disz)-kam-asz ba-hul",
+   "en": "Karhar was destroyed for the second time",
+   "note": "",
+   "common": "mu a-ra2 2(disz)-kam kar2-har{ki} ba-hul",
+   "n": 63
+  },
+  {
+   "r": "Shulgi",
+   "y": 32,
+   "sux": "mu si-mu-ru-um{ki} a-ra2 3(disz)-kam-asz ba-hul",
+   "en": "Simurrum was destroyed for the third time",
+   "note": "",
+   "common": "mu a-ra2 3(disz)-kam si-mu-ru-um{ki} ba-hul",
+   "n": 48
+  },
+  {
+   "r": "Shulgi",
+   "y": 33,
+   "sux": "mu kar2-har{ki} a-ra2 3(disz)-kam-asz ba-hul",
+   "en": "Karhar was destroyed for the third time",
+   "note": "More corpus tablets use the other name, the year after Simurrum was destroyed for the third time.",
+   "common": "mu us2-sa a-ra2 3(disz)-kam si-mu-ru-um{ki} ba-hul",
+   "n": 95
+  },
+  {
+   "r": "Shulgi",
+   "y": 34,
+   "sux": "mu an-sza-an{ki} ba-hul",
+   "en": "Anshan was destroyed",
+   "note": "",
+   "common": "mu an-sza-an{ki} ba-hul",
+   "n": 343
+  },
+  {
+   "r": "Shulgi",
+   "y": 35,
+   "sux": "mu us2-sa an-sza-an{ki} ba-hul",
+   "en": "The year after Anshan was destroyed",
+   "note": "",
+   "common": "mu us2-sa an-sza-an{ki} ba-hul",
+   "n": 338
+  },
+  {
+   "r": "Shulgi",
+   "y": 36,
+   "sux": "mu {d}nanna kar-zi-da{ki} a-ra2 2(disz)-kam-asz e2-a-na ba-an-ku4",
+   "en": "Nanna of Karzida was brought into his temple for the second time",
+   "note": "",
+   "common": "mu {d}nanna kar-zi-da",
+   "n": 45
+  },
+  {
+   "r": "Shulgi",
+   "y": 37,
+   "sux": "mu bad3 ma-da ba-du3",
+   "en": "The wall of the land was built",
+   "note": "",
+   "common": "mu bad3 ba-du3",
+   "n": 115
+  },
+  {
+   "r": "Shulgi",
+   "y": 38,
+   "sux": "mu us2-sa bad3 ma-da ba-du3",
+   "en": "The year after the wall of the land was built",
+   "note": "",
+   "common": "mu us2-sa bad3 ba-du3",
+   "n": 148
+  },
+  {
+   "r": "Shulgi",
+   "y": 39,
+   "sux": "mu e2-puzur4-isz-{d}da-gan{ki} ba-du3-a",
+   "en": "The house of Puzrish-Dagan was built",
+   "note": "",
+   "common": "mu e2 puzur4-da-gan ba-du3",
+   "n": 116
+  },
+  {
+   "r": "Shulgi",
+   "y": 40,
+   "sux": "mu us2-sa e2-puzur4-isz-{d}da-gan{ki} ba-du3-a",
+   "en": "The year after the house of Puzrish-Dagan was built",
+   "note": "",
+   "common": "mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3",
+   "n": 105
+  },
+  {
+   "r": "Shulgi",
+   "y": 41,
+   "sux": "mu us2-sa e2-puzur4-isz-{d}da-gan{ki} ba-du3-a mu us2-sa-a-bi",
+   "en": "The second year after the house of Puzrish-Dagan was built",
+   "note": "",
+   "common": "mu us2-sa e2 puzur4-isz-{d}da-gan ba-du3 mu us2-sa-bi",
+   "n": 66
+  },
+  {
+   "r": "Shulgi",
+   "y": 42,
+   "sux": "mu sza-asz-ru-um{ki} ba-hul",
+   "en": "Shashrum was destroyed",
+   "note": "",
+   "common": "mu sza-asz-ru{ki} ba-hul",
+   "n": 247
+  },
+  {
+   "r": "Shulgi",
+   "y": 43,
+   "sux": "mu en-ubur-zi-an-na en-{d}nanna masz2-e i3-pa3",
+   "en": "Enuburzianna was chosen by omens as high priestess of Nanna",
+   "note": "",
+   "common": "mu en {d}nanna masz-e i3-pa3",
+   "n": 367
+  },
+  {
+   "r": "Shulgi",
+   "y": 44,
+   "sux": "mu si-mu-ru-um{ki} u3 lu-lu-bu-um{ki} a-ra2 1(u) la2 1(disz)-kam-asz ba-hul",
+   "en": "Simurrum and Lullubum were destroyed for the ninth time",
+   "note": "",
+   "common": "mu si-mu-ru-um{ki} lu-lu-bu{ki} a-ra2 1(u) la2 1(disz)-kam-asz ba-hul",
+   "n": 76
+  },
+  {
+   "r": "Shulgi",
+   "y": 45,
+   "sux": "mu ur-bi2-lum{ki} ba-hul",
+   "en": "Urbilum was destroyed, with Simurrum, Lullubum and Karhar, in one campaign",
+   "note": "",
+   "common": "mu ur-bi2-lum{ki} ba-hul",
+   "n": 502
+  },
+  {
+   "r": "Shulgi",
+   "y": 46,
+   "sux": "mu ki-masz{ki} ba-hul",
+   "en": "Kimash, Hurti and their territories were destroyed in a single day",
+   "note": "",
+   "common": "mu ki-masz{ki} ba-hul",
+   "n": 939
+  },
+  {
+   "r": "Shulgi",
+   "y": 47,
+   "sux": "mu us2-sa ki-masz{ki} ba-hul",
+   "en": "The year after Kimash was destroyed",
+   "note": "",
+   "common": "mu us2-sa ki-masz{ki} ba-hul",
+   "n": 1331
+  },
+  {
+   "r": "Shulgi",
+   "y": 48,
+   "sux": "mu ha-ar-szi{ki} u3 ki-masz{ki} ba-hul",
+   "en": "Harshi, Kimash, Hurti and their territories were destroyed in a single day",
+   "note": "",
+   "common": "mu ha-ar-szi{ki} ki-masz{ki} ba-hul",
+   "n": 218
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 1,
+   "sux": "mu {d}amar-{d}suen lugal",
+   "en": "Amar-Suen became king",
+   "note": "",
+   "common": "mu {d}amar-{d}suen lugal",
+   "n": 1353
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 2,
+   "sux": "mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul",
+   "en": "Amar-Suen destroyed Urbilum",
+   "note": "",
+   "common": "mu {d}amar-{d}suen lugal-e ur-bi2-lum{ki} mu-hul",
+   "n": 812
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 3,
+   "sux": "mu {d}amar-{d}suen lugal-e {d}gu-za mah {d}en-lil2-la2 sza3 hul2-la in-dim2",
+   "en": "Amar-Suen joyfully made a magnificent throne for Enlil",
+   "note": "",
+   "common": "mu gu-za {d}en-lil2-la2 ba-dim2",
+   "n": 248
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 4,
+   "sux": "mu en-mah-gal-an-na en-{d}nanna ba-hun",
+   "en": "Enmahgalanna was installed as high priestess of Nanna",
+   "note": "",
+   "common": "mu en-mah-gal-an-na en {d}nanna ba-hun",
+   "n": 616
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 5,
+   "sux": "mu en-unu6-gal-an-na en-{d}inanna unu{ki}-ga ba-hun",
+   "en": "Enunugalanna was installed as high priest of Inanna of Uruk",
+   "note": "",
+   "common": "mu en-unu6-gal {d}inanna ba-hun",
+   "n": 1159
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 6,
+   "sux": "mu sza-asz-ru-um{ki} ba-hul",
+   "en": "Shashrum was destroyed for the second time, along with Shurudhum",
+   "note": "",
+   "common": "mu sza-asz-ru{ki} ba-hul",
+   "n": 825
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 7,
+   "sux": "mu hu-uh2-nu-ri{ki} ba-hul",
+   "en": "Huhnuri was destroyed, along with Bitum-rabium, Iabru and their territories",
+   "note": "",
+   "common": "mu hu-uh2-nu-ri{ki} ba-hul",
+   "n": 1181
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 8,
+   "sux": "mu en eridu{ki} ba-hun",
+   "en": "Ennune-kiag-Amar-Suen was installed in the high priesthood of Enki at Eridu",
+   "note": "This short form is close to that of Shulgi 28, so some tablets could belong to either year.",
+   "common": "mu en eridu{ki} ba-hun",
+   "n": 1771
+  },
+  {
+   "r": "Amar-Suen",
+   "y": 9,
+   "sux": "mu en-{d}nanna kar-zi-da{ki}-ka ba-hun",
+   "en": "En-Nanna-Amar-Suen-kiagra was installed for the third time as priestess of Nanna of Karzida",
+   "note": "",
+   "common": "mu en {d}nanna kar-zi-da ba-hun",
+   "n": 608
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 1,
+   "sux": "mu {d}szu-{d}suen lugal",
+   "en": "Shu-Suen became king",
+   "note": "",
+   "common": "mu {d}szu-{d}suen lugal",
+   "n": 1856
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 2,
+   "sux": "mu ma2 dara3-abzu {d}en-ki ba-ab-du8",
+   "en": "Enki's boat, the 'ibex of the Abzu', was caulked",
+   "note": "",
+   "common": "mu ma2 {d}en-ki ba-ab-du8",
+   "n": 1096
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 3,
+   "sux": "mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 si-ma-num2{ki} mu-hul",
+   "en": "Shu-Suen destroyed Simanum",
+   "note": "",
+   "common": "mu si-ma-num2{ki} ba-hul",
+   "n": 1029
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 4,
+   "sux": "mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 bad3 mar-tu mu-ri-iq ti-id-ni-im mu-du3",
+   "en": "Shu-Suen built the Amorite wall called 'holding back the Tidanum'",
+   "note": "Corpus tablets split about evenly between this name and the year after Simanum was destroyed.",
+   "common": "mu us2-sa si-ma-num2{ki} ba-hul",
+   "n": 632
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 5,
+   "sux": "mu us2-sa {d}szu-{d}suen lugal uri5{ki}-ma-ke4 bad3 mar-tu mu-ri-iq ti-id-ni-im mu-du3",
+   "en": "The year after Shu-Suen built the Amorite wall",
+   "note": "",
+   "common": "mu us2-sa {d}szu-{d}suen lugal-e bad3 mar-tu mu-du3",
+   "n": 352
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 6,
+   "sux": "mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 na-ru2-a mah {d}en-lil2 {d}nin-lil2-ra mu-ne-du3",
+   "en": "Shu-Suen set up a magnificent stele for Enlil and Ninlil",
+   "note": "",
+   "common": "mu na-ru2-a-mah ba-du3",
+   "n": 183
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 7,
+   "sux": "mu ma-da za-ab-sza-li{ki} ba-hul",
+   "en": "Shu-Suen destroyed the land of Zabshali",
+   "note": "",
+   "common": "mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ma-da za-ab-sza-li{ki} mu-hul",
+   "n": 290
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 8,
+   "sux": "mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 ma2-gur8 mah {d}en-lil2 {d}nin-lil2-ra mu-ne-dim2",
+   "en": "Shu-Suen made a magnificent barge for Enlil and Ninlil",
+   "note": "",
+   "common": "mu ma2-gur8-mah ba-dim2",
+   "n": 289
+  },
+  {
+   "r": "Shu-Suen",
+   "y": 9,
+   "sux": "mu {d}szu-{d}suen lugal uri5{ki}-ma-ke4 e2-{d}szara2 umma{ki}-ka mu-du3",
+   "en": "Shu-Suen built the temple of Shara in Umma",
+   "note": "",
+   "common": "mu e2 {d}szara2 ba-du3",
+   "n": 515
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 1,
+   "sux": "mu {d}i-bi2-{d}suen lugal",
+   "en": "Ibbi-Suen became king",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal",
+   "n": 1015
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 2,
+   "sux": "mu en-{d}inanna unu{ki} masz2-e i3-pa3",
+   "en": "The high priest of Inanna of Uruk was chosen by omens",
+   "note": "",
+   "common": "mu en {d}inanna unu{ki} masz2-e i3-pa3",
+   "n": 399
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 3,
+   "sux": "mu si-mu-ru-um{ki} ba-hul",
+   "en": "Ibbi-Suen destroyed Simurrum",
+   "note": "",
+   "common": "mu si-mu-ru-um{ki} ba-hul",
+   "n": 481
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 4,
+   "sux": "mu en-am-gal-an-na en-{d}inanna ba-hun",
+   "en": "Enamgalanna was installed as high priest of Inanna",
+   "note": "",
+   "common": "mu en-am-gal-an-na en {d}inanna ba-hun",
+   "n": 29
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 5,
+   "sux": "mu dumu-munus lugal ensi2 za-ab-sza-li{ki} ba-an-tuku",
+   "en": "The governor of Zabshali married the king's daughter Tukin-hatti-migrisha",
+   "note": "",
+   "common": "mu dumu-munus lugal ensi2 za-ab-sza-li{ki}-ke4 ba-an-tuku",
+   "n": 34
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 6,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 nibru{ki} uri5{ki}-ma-ke4 bad3 gal-bi mu-du3",
+   "en": "Ibbi-Suen built great walls for Nippur and Ur",
+   "note": "",
+   "common": "mu bad3-gal ba-du3",
+   "n": 64
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 7,
+   "sux": "mu us2-sa bad3 gal nibru{ki} ba-du3",
+   "en": "The year after the great wall of Nippur was built",
+   "note": "",
+   "common": "mu us2-sa bad3-gal ba-du3",
+   "n": 86
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 8,
+   "sux": "mu us2-sa bad3 gal ba-du3 us2-sa-bi",
+   "en": "The second year after the great wall was built",
+   "note": "",
+   "common": "mu us2-sa bad3-gal ba-du3-a mu us2-sa-bi",
+   "n": 22
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 9,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 hu-uh2-nu-ri{ki} sag-kul ma-da an-sza-an{ki}-sze3 ... dugud ba-szi-in-gen ...-gin7 bi ...",
+   "en": "Ibbi-Suen marched in force to Huhnuri, the bolt of the land of Anshan",
+   "note": "The name is incomplete in the source. No tablet in the corpus preserves this name.",
+   "common": "",
+   "n": 0
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 10,
+   "sux": "mu en-nir-si3-an-na en-{d}inanna masz2-e in-pa3",
+   "en": "Ennirsianna was chosen by omens as high priest of Inanna",
+   "note": "No tablet in the corpus preserves this name.",
+   "common": "",
+   "n": 0
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 11,
+   "sux": "mu en-nam-szita4 {d}i-bi2-{d}suen-sze3 szud3-sag en-{d}en-ki eridu{ki}-ga masz-e in-pa3",
+   "en": "A priest who prays for Ibbi-Suen was chosen as Enki's high priest at Eridu",
+   "note": "",
+   "common": "mu en {d}en-ki ba-hun",
+   "n": 1
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 12,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 gu-za an {d}nanna-ra mu-na-dim2",
+   "en": "Ibbi-Suen made a divine throne for Nanna",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 gu-za an {d}nanna-ra mu-na-dim2",
+   "n": 2
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 13,
+   "sux": "mu us2-sa {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 gu-za an {d}nanna-ra mu-na-dim2",
+   "en": "The year after Ibbi-Suen made a divine throne for Nanna",
+   "note": "",
+   "common": "mu us2-sa {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 gu-za an {d}nanna-ra mu-na-dim2",
+   "n": 1
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 14,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 szuszan{ki} a-dam-dun{ki} a-wa-an{ki} u4-gin7 ka bi-in-gi4 u4 1(disz)-a mu-un-gur2 en-bi lu2-a mi-ni-in-dab5-ba-a",
+   "en": "Ibbi-Suen overwhelmed Susa, Adamdun and Awan in a single day",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 szuszin{ki} a-dam-szah2{ki} ma-da a-wa-an{ki}-ka u4-gin7 ra bi2-in-gi4 u4 asz-a mu-un-gur2 u3 en-bi szaga-a mi-ni-in-dab5-ba-a",
+   "n": 2
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 15,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra {d}nanna-a sza3 ki-ag2-ga2-ni dalla mu-un-na-an-e3-a",
+   "en": "Nanna, the beloved of his heart, revealed himself to Ibbi-Suen",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra {d}nanna-a sza3 ki-ag2-ga2-ni dalla mu-un-na-an-e3-a",
+   "n": 102
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 16,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nanna-ar {d}nun-me-te-an-na mu-na-dim2",
+   "en": "Ibbi-Suen made the 'royal ornament of heaven' for Nanna",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nanna-ar {d}nun-me-te-an-na mu-na-dim2",
+   "n": 15
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 17,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra mar-tu a2 {tu15}u19-<lu> ul-ta iri{ki} nu zu gu2 im-ma-an-ga2-ar",
+   "en": "The Amorites, who had never known cities, submitted to Ibbi-Suen",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra mar-tu a2 IM u18 ul-ta iri{ki} nu-zu gu2 im-ma-na-an-ga2-ar",
+   "n": 1
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 18,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nin-lil2 u3 {d}inanna e2-szutum2 e2-gi-na-ab-tum ku3 mu-ne-du3",
+   "en": "Ibbi-Suen built the holy Eshutum for Ninlil and Inanna",
+   "note": "",
+   "common": "mu e2 szutum2 ku3 ba-du3",
+   "n": 2
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 19,
+   "sux": "mu us2-sa {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nin-lil2 u3 {d}inanna e2-szutum2 e2-gi-na-ab-tum ku3 mu-ne-du3",
+   "en": "The year after Ibbi-Suen built the holy Eshutum for Ninlil and Inanna",
+   "note": "",
+   "common": "mu us2-sa {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nin-lil2 u3 {d}inanna-ra e2 szutum2 ku3 mu-ne-du3",
+   "n": 2
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 20,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}en-lil2-le me-lam2-ma-ni kur-kur-ra bi2-in-dul4",
+   "en": "Enlil covered the foreign lands with his splendour for Ibbi-Suen",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}en-lil2-le me-lam2-a-ni kur-kur-ra bi2-in-dul4",
+   "n": 1
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 21,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nin-igi-zi-bar-ra balag {d}inanna-ra mu-na-dim2",
+   "en": "Ibbi-Suen made the harp 'Nin-igizibarra' for Inanna",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 {d}nin-igi-zi-bar-ra balag {d}inanna-ra mu-na-dim2",
+   "n": 2
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 22,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 a-ma-ru nig2-du11-ga dingir-re-ne-ke4 za3 an-ki im-suh3-suh3-a uri5{ki} uru2{ki} tab-ba bi2-in-ge-en",
+   "en": "Ibbi-Suen secured Ur, struck by a hurricane the gods had ordered",
+   "note": "The formula names a second place beside Ur, which CDLI leaves untranslated.",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 a-ma-ru nig2-du11-ga dingir-re-ne-ke4 za3 an-ki im-suh3-suh3-a uri5{ki} uru2{ki} tab-ba bi2-in-gi-in4",
+   "n": 1
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 23,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra ugu-dul5-bi dugud kur-be2 mu-na-e-ra",
+   "en": "The 'stupid monkey' of the foreign land struck at Ibbi-Suen",
+   "note": "",
+   "common": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ra {ugu2}ugu4-bu dugud kur-bi mu-na-e-ra-a",
+   "n": 1
+  },
+  {
+   "r": "Ibbi-Suen",
+   "y": 24,
+   "sux": "mu {d}i-bi2-{d}suen lugal uri5{ki}-ma-ke4 ... bi2-ra",
+   "en": "Ibbi-Suen struck a target whose name is lost",
+   "note": "The middle of the name is missing in the source. No tablet in the corpus preserves this name.",
+   "common": "",
+   "n": 0
+  }
+ ]
+}

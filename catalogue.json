@@ -7805,6 +7805,22 @@
         "math",
         "index"
       ]
+    },
+    {
+      "n": "ur",
+      "u": "https://ur.mino.mobi",
+      "c": "data",
+      "k": 3,
+      "a": "hot",
+      "t": "2027-01-01",
+      "b": "2027-01-01",
+      "surface": "ur",
+      "d": "The 72,877 texts the kingdom of Ur left on clay, 2112 to 2004 BC. Search them in English or Sumerian, see when and where a word turns up, and read any tablet sign by sign with its sums checked in the margin. A map you light yourself, a clock that plays the years by their Sumerian names, and the stories of twenty great finds.",
+      "tags": [
+        "webgl",
+        "history",
+        "selftest"
+      ]
     }
   ],
   "notListed": [

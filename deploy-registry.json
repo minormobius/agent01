@@ -2144,6 +2144,21 @@
       ],
       "note": "Papers as AT Protocol records. A paper's source, close to what its authors wrote (Pandoc Markdown with TeX math and citations), lives in the authors' own repository with every figure and data file beside it as a blob… (full description: rxiv/CLAUDE.md)",
       "status": "NEW (2026-12-07): route surface from birth. Owned by claude/hopeful-carson-z6wo62."
+    },
+    {
+      "surface": "ur",
+      "dir": "ur",
+      "endpoint": "ur.mino.mobi",
+      "type": "frontend",
+      "branch": "claude/gracious-dijkstra-1rcvyu",
+      "uses": [],
+      "provides": null,
+      "paths": [
+        "ur/**",
+        ".github/workflows/deploy-ur.yml"
+      ],
+      "note": "Browser for the 72,877 texts of the Ur III kingdom (2112-2004 BC): map with a movable light, a year-by-year clock, search in English or Sumerian, a tablet reader that checks the scribe's totals in the margin, and twenty great finds of cuneiform. Static: data is built by ur/tools from CC0/CC BY sources and committed, so a deploy has no build. No worker, no D1, no secrets. (full description: ur/CLAUDE.md)",
+      "status": "ROUTE SURFACE (2027-01-01): plain route ur.mino.mobi/*, DNS by scripts/route-dns.mjs."
     }
   ],
   "unmanaged": {

@@ -6,7 +6,7 @@
 # Surface index — where everything lives
 
 Every independently-deployed surface in this repo, generated from
-[`deploy-registry.json`](../deploy-registry.json). **125 surfaces.**
+[`deploy-registry.json`](../deploy-registry.json). **126 surfaces.**
 
 This is the index to read first. Root [`CLAUDE.md`](../CLAUDE.md) carries the
 rules that apply everywhere; the per-surface **Docs** column below carries the
@@ -149,6 +149,7 @@ deliberately doesn't have one, because a hand-kept list rots and this doesn't.
 | `torus` | frontend | `clock` | [torus.mino.mobi](https://torus.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`clock/CLAUDE.md`](../clock/CLAUDE.md) | Games and fields on a torus: Pac-Man on doughnut boards, toroidal chess, and physics with no edges. |
 | `uni` | frontend | `uni` | [uni.mino.mobi](https://uni.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`uni/CLAUDE.md`](../uni/CLAUDE.md) | The Unicode browser (sibling to moji). Thin assets Worker (worker `uni`, custom_domain uni.mino.mobi) — no build, no D1/AI/secrets… (full description: uni/CLAUDE.md) |
 | `unit` | frontend | `unit` | [unit.mino.mobi](https://unit.mino.mobi) | `claude/wavelength-color-calc-nsew9x` | [`unit/CLAUDE.md`](../unit/CLAUDE.md) | The unit converter (reference wing, sibling to moji + uni). Thin assets Worker (worker `unit`, custom_domain unit.mino.mobi) - no build/D1/AI/secrets… (full description: unit/CLAUDE.md) |
+| `ur` | frontend | `ur` | [ur.mino.mobi](https://ur.mino.mobi) | `claude/gracious-dijkstra-1rcvyu` | [`ur/CLAUDE.md`](../ur/CLAUDE.md) | The 72,877 texts the kingdom of Ur left on clay, 2112 to 2004 BC… |
 | `wars` | frontend | `wars` | [war.mino.mobi](https://war.mino.mobi) | `claude/landing-page-merge-candidate-8sp0fv` | [`wars/CLAUDE.md`](../wars/CLAUDE.md) | War factor analysis. Correlates of War dataset visualized by type, region, duration, and casualties. |
 | `words` | fullstack | `words` | [words.mino.mobi](https://words.mino.mobi) | `claude/procedural-crossword-generation-p8hv2q` | [`words/CLAUDE.md`](../words/CLAUDE.md) | Words with friends, without the ads or the accounts. One to four seats, any of them a deterministic bot that reads a 168,551-word lexicon through a DAWG… |
 | `wormhole` | frontend | `wormhole` | [wormhole.mino.mobi](https://wormhole.mino.mobi) | `claude/wormhole-marginalia` | [`wormhole/CLAUDE.md`](../wormhole/CLAUDE.md) | Academic Wormhole Roulette. Thin assets Worker (worker `wormhole`, custom_domain wormhole.mino.mobi) — no build, no D1, no AI, no secrets… (full description: wormhole/CLAUDE.md) |

@@ -1,0 +1,16 @@
+// reading → sign, for the readings this corpus uses. From the Oracc Sign List (CC0), github.com/oracc/osl
+//   node ur/tools/build-signs.mjs --osl <clone>/00lib/osl.asl
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { fileURLToPath } from 'node:url';
+import { pieces, spell } from '../js/signs.js';
+const here = path.dirname(fileURLToPath(import.meta.url)), D = path.join(here, '..', 'data'), src = fs.readFileSync(process.argv[process.argv.indexOf('--osl') + 1], 'utf8');
+const ascii = (s) => s.replace(/[₀-₉]/g, (c) => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/ₓ/g, 'x').replace(/š/g, 'sz').replace(/Š/g, 'SZ').replace(/ŋ/g, 'g').replace(/Ŋ/g, 'G').replace(/ṣ/g, 's,').replace(/ṭ/g, 't,').replace(/ʾ/g, "'").replace(/×/g, 'x');
+const val = new Map(), names = new Map(); let cur = null;
+const flush = () => { if (!cur || !cur.u) return; for (const n of [cur.name, ...cur.aka]) if (!names.has(ascii(n))) names.set(ascii(n), cur.u); for (const v of cur.v) { const k = ascii(v.v); const old = val.get(k); if (!old || (old.weak && !v.weak)) val.set(k, { u: cur.u, weak: v.weak }); } };
+for (const l of src.split('\n')) { const m = /^@(sign|compoundonly|form|pcun|ucun|v|end|aka)-?\s*(\S*)\s*(.*)$/.exec(l); if (!m) continue; const [, k, x] = m; if (k === 'sign' || k === 'pcun' || k === 'compoundonly') { flush(); cur = { name: x, u: '', aka: [], v: [] }; } else if (k === 'form') { flush(); cur = { name: x, u: '', aka: [], v: [] }; } else if (k === 'aka' && cur && x) cur.aka.push(x); else if (k === 'ucun' && cur) cur.u = x; else if (k === 'v' && cur && x) cur.v.push({ v: x.replace(/[?-]$/g, ''), weak: /[?-]$/.test(x) || /^@v-/.test(l) }); } flush();
+const lex = JSON.parse(zlib.gunzipSync(fs.readFileSync(D + '/lexicon.gz'))), out = {}, miss = {}; let all = 0, got = 0;
+const find = (p) => { if (out[p]) return out[p]; let u = val.get(p)?.u; if (!u && /^[A-Z|]/.test(p)) u = names.get(p) || names.get('|' + p + '|') || val.get(p.toLowerCase())?.u; if (!u && /^[a-z]/.test(p)) u = val.get(p + '1')?.u; if (u && ![...u].every((c) => c.codePointAt(0) >= 0x12000 && c.codePointAt(0) <= 0x1254f)) u = undefined; if (!u) { const q = /x\((\|?[A-Z0-9.x|,'@&%]+\|?)\)$/.exec(p); if (q) u = names.get(q[1]) || val.get(q[1].toLowerCase())?.u; } if (u) out[p] = u; return u; };
+lex.w.forEach((w, i) => { for (const p of pieces(w)) { all += lex.n[i]; if (find(p)) got += lex.n[i]; else miss[p] = (miss[p] || 0) + lex.n[i]; } });
+const un = []; for (const [sys, n] of [['disz', 9], ['asz', 9], ['u', 9], ['gesz2', 9], ["gesz'u", 5], ['szar2', 9], ["szar'u", 5], ['ban2', 5], ['barig', 4], ['bur3', 9], ["bur'u", 5], ['esze3', 2], ['iku', 5]]) for (let i = 1; i <= n; i++) { const k = `${i}(${sys})`, u = val.get(k)?.u || names.get(k); if (u) out[k] = u; else un.push(k); } console.log('numerals without a sign:', un.join(' '));
+fs.writeFileSync(D + '/signs.json', JSON.stringify(Object.fromEntries(Object.entries(out).sort())));
+console.log('values', val.size, 'used', Object.keys(out).length, 'coverage', (got / all).toFixed(4), 'missing', Object.entries(miss).sort((a, b) => b[1] - a[1]).slice(0, 60).map((x) => x.join(':')).join(' '));
+for (const w of ['lugal', 'udu', 'szunigin', 'uri5{ki}', '{d}szul-gi', 'puzur4-isz-{d}da-gan', 'kasz']) console.log(w, spell(w, out));

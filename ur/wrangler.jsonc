@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ur",
+  "compatibility_date": "2026-02-20",
+  // No build, no worker script, no bindings: the directory IS the site, data included.
+  // Addresses like /P128700 and /tablets?q=beer are pages of one app, so anything that
+  // isn't a file gets index.html.
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application"
+  },
+  // A plain route, not a custom domain (root CLAUDE.md, the golden rule). A route makes no
+  // DNS, so deploy-ur.yml runs scripts/route-dns.mjs before wrangler deploy.
+  "routes": [
+    { "pattern": "ur.mino.mobi/*", "zone_name": "mino.mobi" }
+  ]
+}

@@ -1,0 +1,10 @@
+# Not part of the site.
+CLAUDE.md
+package.json
+package-lock.json
+node_modules
+wrangler.jsonc
+.assetsignore
+.wrangler
+tools
+test
