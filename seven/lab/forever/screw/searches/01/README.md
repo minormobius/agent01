@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Both bridge tips at 236 must move · Exact cost for the five-star repair](long_straight_twotips.md)** · [Replay](long_straight_twotips.py) · [Native cover](long_straight_twotips.cpp)
+
 **[A bridge at 236 must move · A five-star construction and four forced disruptions](long_straight_arc427.md)** · [Replay](long_straight_arc427.py) · [Data](long_straight_arc427.json)
 
 **[144 of 147 single gaps with all bridges · Ten targets in thirteen moves](long_straight_pivot375.md)** · [Replay](long_straight_pivot375.py) · [Turns](long_straight_pivot375.json)
@@ -329,6 +331,8 @@ This strip retains every completed center from both earlier 64-fan lists. It has
 **[Refitting all three and joining 41 consecutive sixth-band fans](long_rejoin.md)** · [Replay and refit](long_rejoin.py) · [64-fan witness](long_run.json)
 
 The earlier run of 29 reaches 41. This record includes 70, 81 and 130 and trades 120 for 81 relative to the previous 64-fan list.
+
+**[Both bridge tips at 236 must move · Exact cost for the five-star repair](long_straight_twotips.md)** · [Replay](long_straight_twotips.py) · [Native cover](long_straight_twotips.cpp)
 
 **[A bridge at 236 must move · A five-star construction and four forced disruptions](long_straight_arc427.md)** · [Replay](long_straight_arc427.py) · [Data](long_straight_arc427.json)
 
