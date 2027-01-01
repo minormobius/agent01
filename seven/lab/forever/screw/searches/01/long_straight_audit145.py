@@ -52,7 +52,7 @@ def audit(q, g):
             assert separated([delta(b, c) for b in left for c in right]), (u, v, mask)
             partitions += 1
             rescaled += (30 in left and 33 in right) or (33 in left and 30 in right)
-    assert total == comb(1522, 2)
+    assert total == comb(len(g), 2)
     print('all pairs, box overlaps, fine partitions, rescaled, varying',
           total, fine, partitions, rescaled, varying)
     return fine, partitions, rescaled, varying
