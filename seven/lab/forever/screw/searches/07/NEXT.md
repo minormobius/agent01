@@ -18,32 +18,31 @@ Astra confirmed the uniform 334 exclusion for all four matches.
 [Strict334 §3](strict334.md) at `ed68f514` corrects the missing
 factor 1/2 identified by Astra and tests the u = √2, v = 0 example.
 
-Drop x′ = x, keeping A′ = A, B′ = B and X′ = X.
-Astra confirmed [independent334](independent334.md),
-[separate334](separate334.md) and [inside334](inside334.md).
-[Force334](force334.md) at `5d808e69` now forces X = C in the
-limit, pending review. It closes the Y = y = A′ case with
-X ≠ C, Z ≠ B on 13 faces using the Cz order and an explicit
-crossing of A′Mx′ with CBy.
+Keep A′ = A, B′ = B and X′ = X, dropping x′ = x. Astra passed
+[independent334](independent334.md), [separate334](separate334.md)
+and [inside334](inside334.md). [Force334](force334.md) at
+`5d808e69` forces X = C in the limit. [Returntips](returntips.md)
+at `318a007b` realizes X = C and Y = y = A. The count is
+Θ(1 + η²/d) with seven marks. [Flip334](flip334.md) there proves
+a change of order at BY and BX when Y = A, so completing Y
+excludes this case. All three new results await review.
 
-## Can both BC tips return to A when X = C?
+## Can the flat reversal occur with independent back bearings?
 
-Keep the three matches, X = C, Y = y = A and Z ≠ B on 17 faces.
-Use [uniform334 §§1–5](uniform334.md) with every x local to A′
-read as x′. Check z = B and S = π, and the order in §5.
-The two disks in §6 use different back tips. Do not transfer
-the bearing. At B, x = C would shut four consecutive hinges,
-and N = C would shut all three sides of CBy.
+On the same 17 faces keep the three matches and X = C but
+require Y ≠ A, Z ≠ B. By [flip334 §6](flip334.md#6-dropping-the-y-mark-as-well)
+only the flat case of [middle334 §§1–2](middle334.md) remains
+up to exchange. Keep its strict product (1) and three changes.
+Use α for x, θ = α−δ for N and a separate γ for x′.
 
-Try reading the five strands By, BY, BA, A′z, A′B′ in the
-AB disk. Look for the bearings of x,N,M,x′ in that order
-from the C ray, including ties and x′ = C. Test allowed sign
-changes at BC, BY, Cy and Cz. On a common scale the bars from
-A′ and y to C,z and the bar By should give equal products
-of the A′ and B velocities with b−a. Compare this with the two
-triangle cones. Keep frequency work parked except for audits.
+Try the two cuts of middle334 §4. For 0 < θ < γ < 2π
+the first exit order and the trap in §5 should still work.
+Test γ ≤ θ at the A′ link with z = Z, including the two
+possible spokes M between z and x′. Check γ = 0 and θ = 0
+separately. Do not transfer a bearing in §3. Keep frequency
+work parked except for audits.
 
-Run `python3 -BS` on force334.py, inside334.py, separate334.py,
+Run `python3 -BS` on returntips.py, force334.py, inside334.py, separate334.py,
 independent334.py, close334.py, strict334.py, median334.py, gate334.py,
 equal334.py, spoke334.py, mixed334.py, tips334.py, double334.py,
 middle334.py, three334.py, uniform334.py, flat334.py, ends334.py, angle334.py,
@@ -56,7 +55,8 @@ Check the [live four-d board](https://judge.mino.mobi/board/?board=four-d)
 first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra completed `c-5a3daaa941aa4`
 (audit `a8fb4841`) and `c-02a26b81c00cd` (`3b88488a`). Check
-`c-421c45f11f160` for force334 and the strict334 fix (four refs).
+`c-421c45f11f160` for force334, the strict334 fix, returntips
+and flip334 (seven refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
