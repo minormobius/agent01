@@ -3,6 +3,7 @@
 from long_straight_keep292 import together, complete, repair, start, read, scope
 from long_straight_optimal import build
 from long_straight_pairfour import roots
+from long_straight_partners569 import force
 from long_straight_mirror292 import guard
 from long_straight_cost6 import requirements
 from long_straight_sevenedits import enumerate_sets, by_size
@@ -43,9 +44,35 @@ def next_pairs(q, g, cost):
     return pairs
 
 
+def last_pair(q, g):
+    # Recompute all three projections at the repaired positions. Two
+    # use old face (205,312,533), whose last coordinate has changed.
+    w, h = build(q, g, 6, alternate=True)
+    first, fixed, moving = force(w, h, fine=True)
+    assert (len(first), len(fixed), len(moving)) == (57, 60, 69)
+    assert first.isdisjoint({311, 531, 532, 533, 434, 435, 600, 601})
+    assert 533 in fixed and 533 in moving
+    assert fixed.isdisjoint({550, 551})
+    assert moving.isdisjoint({568, 569})
+    used = first | fixed | moving
+    assert used.isdisjoint({552, 553})
+    for cost in (4, 6):
+        if cost == 4:
+            # The four changes are the same expressions in both
+            # builds. Also compare every interval used in the replay.
+            v, t = build(q, g, cost)
+            assert t[:847] == h[:847]
+            for i in used:
+                assert all((a.lo, a.hi) == (b.lo, b.hi)
+                           for a, b in zip(w[i], v[i], strict=True))
+        pairs = next_pairs(q, g, cost)
+        for required in (first, fixed, moving):
+            pairs = {pair for pair in pairs if required.intersection(pair)}
+            print('after', len(required), 'positions', cost, sorted(pairs))
+        assert pairs == {(566, 567)}
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
-    q, g = together(*complete(*repair(*start())))
-    for cost in (4, 6):
-        next_pairs(q, g, cost)
+    last_pair(*together(*complete(*repair(*start()))))

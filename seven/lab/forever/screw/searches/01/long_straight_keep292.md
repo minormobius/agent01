@@ -37,8 +37,16 @@ Count changes relative to either of the **new placements**. Start with the 47-po
 
     292–385  434–435  532–533  550–551  566–567  568–569  600–601
 
-Requiring 292 as well removes 292–385 by the [reflection obstruction](long_straight_mirror292.md), rechecked on both new disks. If the stars in the table must also remain complete, 532–533 cannot work either. Both sites already moved, so this choice would give at most four or six total changes from the original family, respectively, contradicting the [six- and eight-change lower bounds](long_straight_squeeze407.md).
+Requiring 292 as well removes 292–385 by the [reflection obstruction](long_straight_mirror292.md), rechecked on both new disks. Now replay the [three geometric tests at 291 and 345](long_straight_partners569.md) on the repaired coordinates. Each forces at least one change among its own fixed positions. This is independent of the old seven-change enumeration in which the tests were first used.
 
-**Five candidate pairs remain** for retaining the indicated stars and adding 291 and 345 with two further old changes. No claim of feasibility is made. A first test is to turn 434–435, which affects 292 directly. This reduction is specific to the two given old placements. A different quartet, or a simultaneous refit of more positions, is still possible.
+| Fixed positions | Geometric test | Pairs removed in order |
+|---:|---|---|
+| 57 | Turn 601 and solve for 600, without using 434, 435, 532 or 533 | 434–435, 532–533, 600–601 |
+| 60 | Turn 551 and solve for 550, with 569 fixed | 550–551 |
+| 69 | Allow the turn of 569 and solve for 568 as well | 568–569 |
 
-Run `python3 -BS long_straight_keep292.py` and `python3 -BS long_straight_next292.py` after the [disk prerequisites](long_straight_disk5.md). The second checker uses the 47-position condition proved by the first. The lower bounds for the original family are separate prerequisites.
+The last two calculations use the new position of 533. The old witness involving edge 205–533 and the one involving face (205,312,533) must be tested again. The 18 jobs over the 569 turn and two bridge coordinates take 128,342 visits, with two infeasible leaves, 846 crossings over the entire remaining 291 arc and 63,332 exclusions of both last roots. None of the three tests uses 552 or 553. The four- and six-change builds use identical formulas for all positions in these tests.
+
+**Only 566 and 567 can work as a further pair** for the three stars 291, 292 and 345 on either of the two given old placements. All new faces can be discarded and rebuilt, and even the other additional stars in the table can be dropped. The restriction does not apply to an arbitrary choice of the original quartet or to refitting more than two old positions. Feasibility of this pair is open.
+
+Run `python3 -BS long_straight_keep292.py` and `python3 -BS long_straight_next292.py` after the [disk prerequisites](long_straight_disk5.md), with a C++20 compiler. The second checker uses the 47-position condition proved by the first and replays the moving 569 calculation at 44 fractional bits with overflow trapping.
