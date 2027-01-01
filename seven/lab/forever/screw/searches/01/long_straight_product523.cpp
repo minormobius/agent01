@@ -18,7 +18,7 @@ struct Box{
     V a,b,z[2];
     Alt d,e;
     unique_ptr<Box> l,r;
-    Box(Arc x,Arc y,int t):x(x),y(y),k((t==333||t==337)?620:617),t(t){
+    Box(Arc x,Arc y,int t,int base=617):x(x),y(y),k(base),t(t){
         ++nodes;
         int i=k==617?0:3;
         Edge first, second;
@@ -50,11 +50,11 @@ struct Box{
     void split(){
         if(l)return;
         if(x.h-x.l>=y.h-y.l){
-            l=make_unique<Box>(child(x,false),y,t);
-            r=make_unique<Box>(child(x,true),y,t);
+            l=make_unique<Box>(child(x,false),y,t,k);
+            r=make_unique<Box>(child(x,true),y,t,k);
         }else{
-            l=make_unique<Box>(x,child(y,false),t);
-            r=make_unique<Box>(x,child(y,true),t);
+            l=make_unique<Box>(x,child(y,false),t,k);
+            r=make_unique<Box>(x,child(y,true),t,k);
         }
     }
     // Look ahead on a single fan. False requires two dead children
@@ -79,7 +79,7 @@ bool contact(Box &a,Box &b){
 bool visit(Box &a,Box &b,int depth){
     ++calls;
     if(!a.count||!b.count){++old;return true;}
-    if(!a.viable(5)||!b.viable(b.t==337?24:5)){++old;return true;}
+    if(!a.viable(5)||!b.viable(b.t==337?24:b.t==326?10:5)){++old;return true;}
     if(contact(a,b)){++leaves;return true;}
     if(!depth||calls>300000)return false;
     if(a.size()>=b.size()){
@@ -95,9 +95,9 @@ int rows(){
 int main(int argc,char** argv){
     assert(argc==1||argc==2);
     string_view option=argc==1?"":argv[1];
-    assert(option.empty()||option=="--326"||option=="--337");
+    assert(option.empty()||option=="--326"||option=="--337"||option=="--against326");
     int center=option=="--326"?326:334;
-    int neighbor=option=="--337"?337:333;
+    int neighbor=option=="--against326"?326:option=="--337"?337:333;
     int prec;
     cin>>prec;
     assert(cin&&prec==bits);
@@ -113,11 +113,11 @@ int main(int argc,char** argv){
     for(auto list:{&xs,&ys})for(int n=rows();n;--n)list->push_back(read_arc());
     cache.setup();
     deque<Box> core;
-    for(auto x:xs)for(auto y:ys)core.emplace_back(x,y,neighbor);
+    for(auto x:xs)for(auto y:ys)core.emplace_back(x,y,neighbor,620);
     int n=rows();
     for(int i=0;i<n;i++){
         auto x=read_arc(),y=read_arc();
-        assert(x.d==(neighbor==337?1:-1));
+        assert(x.d==(neighbor==333?-1:1));
         Box a(x,y,center);
         for(auto &b:core)if(!visit(a,b,46))return 1;
     }

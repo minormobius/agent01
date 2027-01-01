@@ -8,7 +8,7 @@ from long_straight_mirror420 import (product, omit, last, tri, crossing, compile
                                      edges, groups)
 
 
-def project(p, f, mask, bits, exe):
+def project(p, f, mask, bits, exe, *, erased=frozenset({510, 511})):
     es = edges(f)
     assert {i for e in es if 558 in e for i in e}-{558} == {183, 337, 559} <= mask
     q = tri.reflected(p, 558, [183, 337, 559], es)
@@ -16,8 +16,9 @@ def project(p, f, mask, bits, exe):
     for k in (333, 334):
         for rows, extra in zip(data[str(k)], product.DATA[str(k)], strict=True):
             rows.extend(extra)
+        data[str(k)] = [[r for r in rows if erased.isdisjoint(r)] for rows in data[str(k)]]
     fixed = tri.labels({333, 334}, data)
-    assert fixed <= mask-{510, 511}
+    assert fixed <= mask-erased and {183, 337, 558, 559} <= mask-erased
     core = [r for r in f if set(r) <= fixed]
     w = [a if i in fixed else q[334] for i, a in enumerate(q)]
     circle = tri.complement([])
