@@ -1,4 +1,4 @@
-// Cover the inherited ++ branch. Each old interval must exclude
+// Cover the inherited signs at 233 or 234. Each old interval must exclude
 // both signs on the allowed tip product, or fail by old contacts.
 #include "long_straight_angles.hpp"
 
@@ -6,7 +6,7 @@ Cache cache;
 vector<Case> oldrows,newrows;
 vector<Arc> circle;
 int outer,inner,leaves,limit,by378;
-bool high;
+bool high,other,wing;
 vector<Case> cross378;
 vector<Arc> rightCircle;
 
@@ -55,7 +55,9 @@ bool test(Arc x,Arc y,int depth){
         if(z&&cache.hit(newrows))continue;
         // Use the bridge test only where helpful. Skipping it
         // never discharges a subproblem.
-        if(high&&z&&s==-1&&x.d==-1&&y.d==-1&&y.l>=0&&depth<21&&depth%3==0
+        bool tryBridge=other?(depth%4==0):
+            (s==-1&&x.d==-1&&y.d==-1&&y.l>=0&&depth%3==0);
+        if(high&&z&&depth<21&&tryBridge
            &&bridge(Arc{1,-(440*S+999)/1000,-119*S/1000},10)){
             ++by378;continue;
         }
@@ -97,6 +99,52 @@ bool sweep(int depth){
     return true;
 }
 
+// In the short interval 234 comes close to 233. Turn 386
+// instead. Retain both signs for 234 in these new coordinates.
+Arc domain;
+bool excludeWing(Arc x,int depth){
+    V E=p[115]-p[109],U=p[233]-p[109];
+    V A=Edge{109,115,78}.ray(domain);
+    V C=Edge{109,233,110}.ray(x);
+    if(((A-U).dot(C-E)+half-U.dot(E)).sign())return true;
+    p[386]=refine(p[109]+C,p[109],p[233],p[110],opposite(x));
+    C=p[386]-p[109];
+    V K=p[109]+A;
+    for(int s:{1,-1}){
+        int z=root(234,109,C,E,s);
+        if(z<0)continue;
+        if(!z)return false;
+        V delta=p[234]-K;
+        if(delta.x.sign()||delta.y.sign()||delta.z.sign())continue;
+        p[234]=refine(p[234],p[109],p[115],p[386],B(1));
+        int y=root(590,115,p[234]-p[115],p[591]-p[115],1);
+        if(y<0)continue;
+        if(!y)return false;
+        p[590]=refine(p[590],p[115],p[234],p[591],B(1));
+        if(cache.hit(oldrows))continue;
+        limit=inner+(depth<7?180:depth<11?850:depth<14?3000:depth<17?8000:130000);
+        if(!sweep(depth<11?18:34))return false;
+    }
+    return true;
+}
+
+bool exclude234(Arc x,int depth){
+    V a=Edge{109,115,78}.ray(x);
+    p[234]=refine(p[109]+a,p[109],p[115],p[78],opposite(x));
+    a=p[234]-p[109];
+    int j=root(386,109,a,p[233]-p[109],-1);
+    if(j<0)return true;
+    if(!j)return false;
+    int l=root(590,115,p[234]-p[115],p[591]-p[115],1);
+    if(l<0)return true;
+    if(!l)return false;
+    p[386]=refine(p[386],p[109],p[233],p[234],B(1));
+    p[590]=refine(p[590],p[115],p[234],p[591],B(1));
+    if(cache.hit(oldrows))return true;
+    limit=inner+(depth<7?180:depth<11?850:depth<14?3000:depth<17?8000:130000);
+    return sweep(depth<11?18:34);
+}
+
 bool exclude(Arc x,int depth){
     V a=Edge{109,110,69}.ray(x);
     p[233]=p[109]+a;
@@ -120,14 +168,16 @@ bool exclude(Arc x,int depth){
 
 void visit(Arc x,int depth=0){
     assert(++outer<50000);
-    if(exclude(x,depth)){++leaves;return;}
-    assert(depth<(high?12:14));
+    if(wing?excludeWing(x,depth):other?exclude234(x,depth):exclude(x,depth)){++leaves;return;}
+    assert(depth<(other?17:high?12:14));
     visit(child(x,false),depth+1);
     visit(child(x,true),depth+1);
 }
 
 int main(int argc,char** argv){
-    high=argc==2&&string(argv[1])=="--upper";
+    wing=argc==2&&string(argv[1])=="--wing";
+    other=wing||(argc==2&&string(argv[1])=="--234");
+    high=other||(argc==2&&string(argv[1])=="--upper");
     assert(argc==1||high);
     int prec;cin>>prec;assert(cin&&prec==bits);
     for(int i=0;i<617;i++)for(B *v:{&p[i].x,&p[i].y,&p[i].z}){
@@ -146,6 +196,39 @@ int main(int argc,char** argv){
     for(int d:{-1,1})for(int s:{-1,1})
         circle.push_back(s<0?Arc{d,-S,0}:Arc{d,0,S});
     rightCircle=circle;
+    if(other){
+        // The 233--553 filter and the independent cut at 236
+        // in hinge386 leave exactly these three candidate arcs.
+        rightCircle={{-1,40*S/1000,(149*S+999)/1000},
+                     {1,0,(47*S+999)/1000},
+                     {1,218*S/1000,(649*S+999)/1000}};
+        if(wing){
+            for(Arc part:{Arc{-1,-(4003*S+9999)/10000,-3996*S/10000},
+                          Arc{-1,-(3994*S+9999)/10000,-3950*S/10000},
+                          Arc{-1,-(3950*S+9999)/10000,-3900*S/10000}}){
+                domain=part;
+                outer=inner=leaves=by378=cheap=0;
+                visit(Arc{-1,289*S/1000,(430*S+999)/1000});
+                visit(Arc{1,0,(49*S+999)/1000});
+                assert(2*leaves-outer==2);
+                cout<<"wing leaves "<<leaves<<" bridge cuts "<<by378<<" tip tests "
+                    <<cheap<<" inner visits "<<inner<<endl;
+            }
+            return 0;
+        }
+        for(Arc x:{Arc{-1,-(320*S+999)/1000,-265*S/1000},
+                   Arc{-1,-(350*S+999)/1000,-320*S/1000},
+                   Arc{-1,-(360*S+999)/1000,-350*S/1000},
+                   Arc{-1,-(363*S+999)/1000,-360*S/1000},
+                   Arc{-1,-(364*S+999)/1000,-363*S/1000}}){
+            outer=inner=leaves=by378=cheap=0;
+            visit(x);
+            assert(2*leaves-outer==1);
+            cout<<"234 leaves "<<leaves<<" bridge cuts "<<by378<<" tip tests "
+                <<cheap<<" inner visits "<<inner<<endl;
+        }
+        return 0;
+    }
     if(high){
         // y outside [-.080,.050] on the negative chart.
         rightCircle[0].h=-80*S/1000;

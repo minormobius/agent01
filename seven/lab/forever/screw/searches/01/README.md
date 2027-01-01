@@ -8,6 +8,8 @@
 
 [All folds on 888–1702](fold.md) · [Recurrence forces a double fold](shut.md)
 
+**[Three changes force a single interval and two close pairs](long_straight_tail234.md)** · [Replay](long_straight_tail234.py) · [Contacts](long_straight_tail234.json)
+
 **[Only the 234 motion remains with three changes](long_straight_slide386.md)** · [Full replay](long_straight_slide386.py) · [All three pairings on one disk](long_straight_switch235.md)
 
 **[Both motions at 386 have forced signs and bounded angles](long_straight_hinge386.md)** · [Replay](long_straight_hinge386.py) · [Old turns](long_straight_hinge386.cpp)
