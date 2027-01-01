@@ -19,9 +19,10 @@ COUNTS = {(): (18711, 617, 11781, 18526),
           (439, 452): (30726, 890, 11976, 18792)}
 
 
-def arm(y, lo, hi):
-    assert Q % 2048 == 0 and -1900 <= lo <= hi <= -1680
-    t = I(-hi*(Q//2048), -lo*(Q//2048))
+def arm(y, lo, hi, *, scale=1):
+    den = 2048*scale
+    assert scale > 0 and Q % den == 0 and -1900*scale <= lo <= hi <= -1663*scale
+    t = I(-hi*(Q//den), -lo*(Q//den))
     u, v = (sub(y[j], y[190]) for j in (231, 84))
     y[330] = add(y[190], circle(u, v, 1, t, -1))
     for i, j, k in [(410, 190, 331), (509, 231, 508)]:
