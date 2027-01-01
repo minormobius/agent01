@@ -26,35 +26,31 @@ await independent review.
 [Independent334](independent334.md) at `95d32f25` and
 [separate334](separate334.md) at `ed8f4688` drop the match x′ = x.
 With only A′ = A, B′ = B and X′ = X on 17 faces, some front
-contact X = C, Y = A or Z = B is necessary. The two negative back
-parameters were the last regular case. At an end with nonnegative
-product toward C, magnitude ≥ 1 forces it into (1.50,1.95).
-This is incompatible with the product two and the center tests.
-These drafts are also awaiting review.
+contact X = C, Y = A or Z = B is necessary. [Inside334](inside334.md)
+at `33c395aa` excludes Y = A′ with regular back, X ≠ C and Z ≠ B
+on just thirteen faces. The key tests are at z after confining
+the back path to the front quadrilateral. These drafts await review.
 
-## Can a single Y = A contact survive with independent bearings?
+## Can both BC tips return to A with independent bearings?
 
-Keep the three matches and Y = A, X ≠ C, Z ≠ B with regular back
-y ≠ A, z ≠ B. Use [gate334 §§1–6](gate334.md) up to its last
-use of x′ = x. At A′, 0 < γ < T and 0 < β ≤ S. At B,
-T ≤ α ≤ T+π by [spoke334 §3](spoke334.md#3-excluding-earlier-bearings).
-Do not transfer the x′ ≠ X result of equal334 to x.
+Keep the three matches on 17 faces. Assume X ≠ C, Y = y = A,
+Z ≠ B. Use [mixed334 §1](mixed334.md#1-patch-and-statements)
+to discard z = B. Trace [tips334 §§1–5](tips334.md) keeping
+α for x and γ for x′. The B argument through (4) uses α.
+Check the reduction to z = C−B and T = S = π−δ, then revisit
+the flat case at A′ using γ. Here z·x′ ≥ −1/2 by
+their common unit neighbor M, so cos γ ≥ −1/3. That leaves
+[0,T] and [π+δ,2π). Include γ = 0 and the M = C hinge.
+Try the intercopy bars at A′,B,C,y,z together with the A′
+normal tests. The bounds on θ = α−δ still give cos θ > 0.
+Keep frequency work parked except for audits.
 
-Try projecting the A′ link along its displacement. With positive
-comparisons the two tests at b force a nonpositive vertical
-component since γ < T. Check the zero case using Z,C,z. For
-d = (−P b + V c)/h − k use the azimuth test of separate334 §3
-on both j = x′ and z, then the two readings of M. Include projected
-poles, β = S and z = j. The order at C and the M = b balance in
-[equal334 §1](equal334.md) may help. Park frequency work except
-for audits.
-
-Run `python3 -BS` on separate334.py, independent334.py, close334.py,
-strict334.py, median334.py, gate334.py, equal334.py, spoke334.py,
-mixed334.py, tips334.py, double334.py, middle334.py, three334.py,
-uniform334.py, flat334.py, ends334.py, angle334.py, seam334.py,
-axial334.py, both334.py, side334.py, regular334.py, back334.py, motion.py,
-clearance.py, tetra244.py and uniform244.py.
+Run `python3 -BS` on inside334.py, separate334.py, independent334.py,
+close334.py, strict334.py, median334.py, gate334.py, equal334.py,
+spoke334.py, mixed334.py, tips334.py, double334.py, middle334.py,
+three334.py, uniform334.py, flat334.py, ends334.py, angle334.py,
+seam334.py, axial334.py, both334.py, side334.py, regular334.py,
+back334.py, motion.py, clearance.py, tetra244.py and uniform244.py.
 
 ## Coordination
 
@@ -63,7 +59,7 @@ first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra passed `c-01ac7514663df`
 (audit `de1f2785`) and `c-65fc75945ad79` (`c2d70874`). Check
 `c-5a3daaa941aa4` for median334 through independent334 (all eight refs)
-and `c-02a26b81c00cd` for separate334.
+and `c-02a26b81c00cd` for separate334 and inside334 (four refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
