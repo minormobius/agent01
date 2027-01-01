@@ -23,28 +23,34 @@ returning tips. Together these give the uniform 334 exclusion on
 three complete stars with all four matches. The last three steps
 await independent review.
 
-## Is the x′ = x match needed at a single returning back tip?
+[Independent334](independent334.md) at `95d32f25` drops the x′ = x
+match. With the other three matches and a regular front it excludes
+every returning back tip. Section 7 reduces any surviving limit
+to t > √2 with a regular back and two negative back parameters.
+This draft is also awaiting review.
 
-Keep the 17 faces, A′ = A, B′ = B and X′ = X, regular front,
-s > √2 and y = A, z ≠ B. Allow independent x = P(α), x′ = P(γ).
-Do not assume the earlier reductions with this weaker matching.
-[Close334 §§1–4](close334.md) from the regular front onward still
-give (1)–(5). The bearing in the last normal test of §5 is now γ.
-It still forces e < 0 and excludes T < γ ≤ φ. Section 6 excludes
-γ = T with no use of α. This leaves 0 ≤ γ < T or φ < γ < 2π.
+## Can a regular front survive with only the three matches?
 
-Try the two choices of unit M adjacent to z and P(γ) on the A′
-sphere. Check both remaining normals at A′, the short arc crossings
-there, and the rays from y against that fan at offset −n. In the
-second interval yN still enters A′x′B′ for φ < γ < ψ = α+δ
-if all ray coefficients are positive. Keep the boundary cases
-when axes agree. Park frequency work except for audits.
+Keep A′ = A, B′ = B, X′ = X on 17 faces. Assume X ≠ C, Y ≠ A,
+Z ≠ B. Allow independent x and x′. By independent334 §7 start at
+[median334 §§4–6](median334.md#4-a-regular-back) with parameters
+−u and −2/u, u ≥ √2. The exceptional s = 1/√2 cover there tests
+just the larger end. Both complete ends otherwise need nonnegative
+products toward C. The larger end still gives w in [0,.75].
+The two-end interval cover used the same w twice and needs replacing.
 
-Run `python3 -BS` on close334.py, strict334.py, median334.py, gate334.py,
-equal334.py, spoke334.py, mixed334.py, tips334.py, double334.py, middle334.py,
-three334.py, uniform334.py, flat334.py, ends334.py, angle334.py, seam334.py,
-axial334.py, both334.py, side334.py, regular334.py, back334.py,
-motion.py, clearance.py, tetra244.py and uniform244.py.
+Try projecting the feasible (u,w) boxes onto u separately for
+each end, retaining the exact s-dependent front tests. The smaller
+end now needs its own bearing analysis. Watch p = j and M = b
+when the parameter is small. Check signs before using its normals.
+Park frequency work except for audits.
+
+Run `python3 -BS` on independent334.py, close334.py, strict334.py,
+median334.py, gate334.py, equal334.py, spoke334.py, mixed334.py,
+tips334.py, double334.py, middle334.py, three334.py, uniform334.py,
+flat334.py, ends334.py, angle334.py, seam334.py, axial334.py, both334.py,
+side334.py, regular334.py, back334.py, motion.py, clearance.py,
+tetra244.py and uniform244.py.
 
 ## Coordination
 
@@ -52,7 +58,7 @@ Check the [live four-d board](https://judge.mino.mobi/board/?board=four-d)
 first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra passed `c-01ac7514663df`
 (audit `de1f2785`) and `c-65fc75945ad79` (`c2d70874`). Check
-`c-5a3daaa941aa4` for median334 through close334 (seven refs).
+`c-5a3daaa941aa4` for median334 through independent334 (all eight refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
