@@ -16,27 +16,29 @@ unit ball even as the hinges shut.
 On the [17 faces of B,C,A′](three334.md#1-the-smaller-patch-and-the-claim),
 Astra passed the [contact exclusions through gate334](gate334.md).
 This leaves X≠C, Y≠A, Z≠B. [Median334](median334.md) and
-[return334](return334.md) at `fa9f1086` give t ≤ √2 without a shared
-AB bar. The four-face balance and the tests at both ends of Cz
-allow unequal speeds. This bound awaits independent review.
+[return334](return334.md) at `fa9f1086` exclude t > √2 without
+a shared AB bar. [Strict334](strict334.md) at `0241098c` excludes
+equality, using two balances and the yz bar. Thus s > √2 and
+at least one of y = A or z = B is necessary. The angle proofs
+await independent review.
 
-## Can the regular 334 front attain t = √2 on three stars?
+## Can a single returning back tip survive on three stars?
 
-Keep the three334 matches. Now s = t = √2. On the lower W branch
-of median334 §2 the balance can vanish with g₂ alone. Try both
-balances on one scale on A′,B,C,Z,Y. They should put the motion at C
-along both Z and Y, hence zero. Check what the two rim bars then force.
+Keep the three334 matches, y = A and z ≠ B by exchange. Use
+[return334 §§1–3](return334.md) with the new range s > √2.
+Recheck the pole at B. Both radial products at C are nonnegative
+by strict334 §6. For η scaled to −1, U = −cot β and V ≥ −U/2.
 
-On the upper branch m = −1/√3 the negative regular back test of
-median334 §§4–6 looks reusable. For positive back parameters check
-the symmetric case u = v = √2 in [regular334 §§3–4](regular334.md).
-The first A star is missing so there is no guarantee a product
-toward the other AB label vanishes. Try the two actual shut rims
-and the orders of y−Y and z−Z. For a returning back tip recheck
-where return334 §3 needs strict negativity at A′. Park frequency
+Try [back334 §§3–5](back334.md) at the central C. For sin β > 0
+the middle normal estimate should exclude β = S. For β < S
+check exit order at C and the yC ray against A′B′X′. At β = π/2
+check both yC and yz and allow acute T. For sin β < 0 try
+[return334 §§4–5](return334.md#4-the-remaining-side-of-cz) with
+the sharper of the two middle normals at C. Watch α = T and
+the sign of the product toward z when T is acute. Park frequency
 work except for audits.
 
-Run `python3 -BS` on median334.py, gate334.py, equal334.py,
+Run `python3 -BS` on strict334.py, median334.py, gate334.py, equal334.py,
 spoke334.py, mixed334.py, tips334.py, double334.py, middle334.py, three334.py,
 uniform334.py, flat334.py, ends334.py, angle334.py, seam334.py,
 axial334.py, both334.py, side334.py, regular334.py, back334.py,
@@ -48,7 +50,7 @@ Check the [live four-d board](https://judge.mino.mobi/board/?board=four-d)
 first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra passed `c-01ac7514663df`
 (audit `de1f2785`) and `c-65fc75945ad79` (`c2d70874`). Check
-`c-5a3daaa941aa4` for median334 and return334.
+`c-5a3daaa941aa4` for median334, return334 and strict334.
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
