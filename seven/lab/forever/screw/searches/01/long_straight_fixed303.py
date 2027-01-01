@@ -13,7 +13,7 @@ DATA = json.loads(HERE.with_suffix('.json').read_text())
 UNRESOLVED = {395, 479, 487, 525, 574}
 
 
-def visit(q, h, x, rows, bits, exe):
+def visit(q, h, x, rows, bits, exe, *options):
     t, a, c, b = x
     assert len(set(x)) == 4 and len(q) < 1500
     assert tuple(sorted((t, c)))+(a,) in h[847:1232]
@@ -31,7 +31,7 @@ def visit(q, h, x, rows, bits, exe):
     for group in rows:
         lines.extend([[len(group)], *([index[j] for j in r] for r in group)])
     request = ''.join(' '.join(map(str, line))+'\n' for line in lines)
-    result = subprocess.run([exe], input=request, text=True, stdout=subprocess.PIPE)
+    result = subprocess.run([exe, *options], input=request, text=True, stdout=subprocess.PIPE)
     assert result.returncode in (0, 1)
     if result.returncode:
         return None
@@ -80,6 +80,10 @@ def verify(base, data, bits, exe):
     print('disjoint requirements', [packing(g) for g in cells])
     assert [packing(g) for g in cells] == ([36, 47, 53] if len(data) == 75 else [37, 47, 53])
 
+    controls(q, h, bits, exe)
+
+
+def controls(q, h, bits, exe, *options):
     # Keep both bridge tips but remove a successfully filled double.
     # No full cover may pass here. Probe against nearby old triangles.
     for t in (409, 463):
@@ -90,7 +94,7 @@ def verify(base, data, bits, exe):
         near = sorted(old, key=lambda r: sum(
             (sum(q[i][j].lo for i in r)-3*q[t][j].lo)**2 for j in range(3)))[:50]
         rows = [crossing.between(fan[:1], near), crossing.between(fan[1:], near+fan)]
-        assert visit(q, old, [t, a, c, b], rows, bits, exe) is None
+        assert visit(q, old, [t, a, c, b], rows, bits, exe, *options) is None
         print('known completion retained', t)
 
 
