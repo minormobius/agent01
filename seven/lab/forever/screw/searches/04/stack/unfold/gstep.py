@@ -115,6 +115,17 @@ def start(x):
             c_=[z/np.linalg.norm(z) for z in c_ if np.linalg.norm(z)>.1]+([n] if good and np.isfinite(n).all() else [])
             N[k]=max(c_,key=lambda z:gap(k,z,x)) if c_ else n
     return N,len(new)
+_newton0=newton
+def newton(x):      # exact edges again, moving only corners that are not held
+    if FRZ is None: return _newton0(x)
+    fr=~FRZ;ek=np.flatnonzero(fr[3*E[:,0]]|fr[3*E[:,1]]);x=x.copy();col=np.flatnonzero(fr);e_=E[ek];k=len(ek)
+    for _ in range(40):
+        w=x[e_[:,0]]-x[e_[:,1]];g=(1-(w*w).sum(1))/2
+        if abs(g).max()<1e-15: break
+        J=csr_matrix((np.c_[w,-w].ravel(),(np.repeat(np.arange(k),6),np.c_[3*e_[:,[0]]+[0,1,2],3*e_[:,[1]]+[0,1,2]].ravel())),shape=(k,n3))[:,col]
+        y=x.ravel().copy();y[col]+=J.T@splu((J@J.T).tocsc()+1e-13*csr_matrix(np.eye(k)).tocsc()).solve(g);x=y.reshape(m,3)
+    return x
+_exact=lambda x:abs(np.linalg.norm(x[E[:,0]]-x[E[:,1]],axis=1)-1).max()<1e-12
 if os.environ.get('LOCAL') and LAID:      # move only corners within LOCAL steps of the new ones
     ne_=collections.defaultdict(set)
     for t in T:
@@ -131,7 +142,10 @@ if os.environ.get('LOCAL'):
     for v in range(m):
         if int(used[v]) in nw: S_.add(v)
     for _ in range(int(os.environ['LOCAL'])): S_=S_|set().union(*(ne_[v] for v in S_))
-    # and corners close in space
+    # HOLD: corners that may not move at all
+    H_={int(z) for z in os.environ.get('HOLD','').split(',') if z}
+    for v in range(m):
+        if int(used[v]) in H_: S_.discard(v)
     fz=np.array([v not in S_ for v in range(m)]);FRZ=np.repeat(fz,3);FRP=np.array([all(fz[v] for v in T[a]) and all(fz[v] for v in T[b]) for a,b,_,_ in PR_])
 best=None
 wrg=lambda Y:sum((lit(a,b) in mo)!=v for (a,b),v in realised(Y).items())
@@ -146,10 +160,14 @@ if os.environ.get('SPIN') and LAID and os.environ.get('QUICK'):      # a triangl
 if os.environ.get('QONLY'): print(f'GROW {len(faces)} not clear {time.time()-T0:.0f}s');sys.exit()
 for tr in range(int(os.environ.get('TRY','2'))):
     X=ALT[tr%len(ALT)] if os.environ.get('SPIN') else X
-    x=newton(X+(rnd.normal(size=X.shape)*.01*(tr//len(ALT) if os.environ.get('SPIN') else tr)))
+    x=newton(X+(rnd.normal(size=X.shape)*.01*(tr//len(ALT) if os.environ.get('SPIN') else tr))*(1 if FRZ is None else (~FRZ).reshape(m,3)))
     if not np.isfinite(x).all(): continue
+    if FRZ is not None and RH<abs(x-P0).max()<RH+.01: RH=abs(x-P0).max()+1e-6      # a hair outside the room is rounding, not a fault
+    if abs(x-P0).max()>RH and FRZ is not None: wr=-1;continue
     if abs(x-P0).max()>RH: x=newton(P0+(X-P0)*.95*RH/abs(X-P0).max())
     N,nn=start(x);t,x,N1,c1=climb(x,N,RH,int(os.environ.get('ITS','25')),float(os.environ.get('GOAL','2e-4')));cr=crossing(x) if t>1e-7 else ['no gap'];wr=sum((lit(a,b) in mo)!=v for (a,b),v in realised(x).items());ok=t>1e-7 and not cr and (wr==0 or not os.environ.get('STRICT'))
     if best is None or t>best[0]: best=(t,ok,len(cr))
+    ok=ok and _exact(x)
+    if best[0]==t: best=(t,ok,len(cr))
     if ok: json.dump({'P':x.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':t,'planes':[[key(a),key(b),n.tolist()] for (a,b,_,_),n in zip(PR_,N1)]},open(out,'w'));break
 print(f'GROW {len(faces)} triangles moving {int((~fz).sum()) if os.environ.get("LOCAL") else m} margin {best[0] if best else -9:.1e}',('OPEN moved %.3f'%abs(x-P0).max()) if best and best[1] else ('crossing' if best and best[0]>1e-7 else 'shut'),f'wrong {wr} {NOTE if os.environ.get("SPIN") else ""} watched {np_} {time.time()-T0:.0f}s',flush=True)

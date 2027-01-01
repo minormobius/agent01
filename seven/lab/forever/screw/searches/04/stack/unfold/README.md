@@ -877,6 +877,27 @@ The first four are at gap 0.001. The last two were not pulled in all the way, so
 
 **Nor can there be an exact one.** Were the real sheet carried into itself by the same shifts, all those symmetries would be translations. Translations commute, so some symmetry other than the identity would fix every corner, which an embedded sheet cannot have. (Proposition 4 of [paper 1](../../../../../../../papers/p1/text.md) is the general form.) **So a sheet that keeps to this fold for ever must keep the order and change its shape without end.** If its distance stays bounded it must also have gaps that shrink to nothing, because exponentially many triangles then lie in a space that grows like a cube. Repeating one good piece is therefore not a route. What could work is a rule that lays the next ring into ever thinner gaps, or a proof that sheets of every size stay within one fixed distance.
 
+### Growing with the inside frozen
+
+A construction ring by ring needs this: what is finished stays as it is, and the next ring still fits. So every corner with all 7 triangles on is now held, to the last digit, while new triangles go on ([frozen.sh](frozen.sh), `HOLD` in [gstep.py](gstep.py), [frozen_check.py](frozen_check.py) compares the coordinates).
+
+**It works, and it is the fastest way to grow so far.**
+
+| Start | Result | Triangles | Finished corners | Most any corner finished at the start moved | Farthest corner |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `near_fold_124_open` | `frozen_203` | 124 to **203** | 20 to 33 | 0 | 0.758 |
+| `near_fold_124_open` | `frozen_232` | 124 to **232** | 20 to 38 | 0 | 0.910 |
+| `near_fold_162_open` | `frozen_245` | 162 to **245** | 35 to 48 | 0 (2e-16) | 0.906 |
+| `near_fold_203` | `frozen_270` | 203 to **270** | 44 to 53 | 0 | 1.101 |
+
+About 40 minutes each. Gaps 0.0006 to 0.0018. All certified, one piece, Euler number 1, checked again with the plain check; no pair against the order where [true_order.py](true_order.py) can judge. It has no reference yet for 55 to 121 pairs in the outer part. There only the builder's own order test was used.
+
+**What this shows.** The swing does not have to run back to the middle: 79 triangles went on around a 124 whose 20 finished corners never moved, with room 0.75 instead of 1.1. Each of these sheets is much nearer the fold than earlier sheets of its size.
+
+**What it does not show.** Triangles are the easy measure. Corners are the hard one: the 396 has 106 corners to finish, and 33 to 53 are done. 11 to 19 more in each sheet have 6 of their 7 triangles and will not take the last one. In the last 15 minutes almost nothing closed. So the runs stand at **closing corners**, not at room or at the locks, and no full new ring has been laid. A corner finished during a run may also have been opened again by a lift. Only the starting corners are shown to have stayed put.
+
+(First tries seemed to stall at once. That was a fault of mine: a sheet lying at 0.90000 counted as outside a room of 0.9, so nothing was tried.)
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -935,7 +956,8 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Can the inner part stay still while new rings go on? Fix the 124 (or its inner corners) as it lies in `near_fold_162` and grow only outside it. A construction ring by ring needs that.
+1. Close corners first: finish one corner before starting the next, going round the rim, instead of laying whatever fits. Then lift and relay the two or three triangles at a corner with 6.
+1. A whole new ring on the 124 (all its rim corners finished) with the 20 inner corners frozen.
 1. Farthest corner against size from several starts that do not come from one another.
 1. Pull `good_order_123` in by other routes: is 0.55 a price or a trap? The 51 round the hole needs only 0.35.
 1. Try arrangement B of `core_32`: no list of ours uses it, and it can avoid both knots.

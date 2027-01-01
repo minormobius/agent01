@@ -1,4 +1,4 @@
-"""Reach every triangle of PLAN from an open sheet; for a triangle that fails, lift some neighbours off, lay it first, put them back.   swap.py START_PATCH PLAN START_SHEET TAG SECONDS SEED   env RH=room, GOAL=gap, CORE, ADD=stop after so many"""
+"""Reach every triangle of PLAN from an open sheet; for a triangle that fails, lift some neighbours off, lay it first, put them back.   swap.py START_PATCH PLAN START_SHEET TAG SECONDS SEED   env RH=room, GOAL=gap, CORE, ADD=stop after so many, FREEZE=1: a finished corner (all 7 triangles on) never moves again"""
 from disks import *
 import subprocess,os,sys,random,time,collections,shutil
 b,pl,sheet,tag,secs,sd=sys.argv[1:7];random.seed(int(sd));t0=time.time();secs=float(secs);T=ids(pl);q=sorted(T);O={(q[a],q[c]) for a,c in json.load(open(f'{pl}_order.json'))['order']};L={at[x] for x in json.load(open(os.environ['CORE']))['patch']} if os.environ.get('CORE') else set()
@@ -12,6 +12,7 @@ def test(S,sh,new=None):
     if len(S)>45 and new is not None:      # corners close to the new triangle first, then everything
         o=test1(S,sh,'2',25,{'LOCAL':'4','NEWT':','.join(map(str,tri[new]))})
         if o: return o
+        if FZ: return test1(S,sh,'3',40,{'LOCAL':'30','NEWT':','.join(map(str,tri[new]))})
     return test1(S,sh)
 def test1(S,sh,try_='3',tl=40,ex={}):
     global n;n+=1;q=sorted(S);r={i:k for k,i in enumerate(q)};t=f'sw_{tag}';out=f'{t}_{n%40}.json'
@@ -19,8 +20,12 @@ def test1(S,sh,try_='3',tl=40,ex={}):
     e={**os.environ,'OMP_NUM_THREADS':'1','SPIN':'1','STRICT':'1','TRY':try_,'ITS':'30','DL':'.05','PREV':sh,'ORDER':t+'o.json','PATCH':'@'+t+'p.json'}
     if len(S)>45: e.update(WATCH='1',CAP='.3')
     e.update(ex)
+    if FZ:      # held: every corner that was finished before the new triangle
+        nw=set(map(int,e['NEWT'].split(',')));e['HOLD']=','.join(map(str,sorted(fin([i for i in S if set(tri[i])!=nw]))))
     g=subprocess.run(['timeout',str(tl),'python3','gstep.py','base_6_1.json','1','7',str(tl),out,str(random.randrange(10**6))],env=e,capture_output=True,text=True).stdout
     return out if 'OPEN' in g else None
+FZ=bool(os.environ.get('FREEZE'))
+def fin(X): c=collections.Counter(v for i in X for v in tri[i]);return {v for v,k in c.items() if k==7}
 S=ids(b);sh=sheet;shutil.copy(sh,f'sw_{tag}_cur.json');sh=f'sw_{tag}_cur.json';bad=collections.Counter()
 def keep(S,o):
     global sh;shutil.copy(o,f'sw_{tag}_cur.json');q=sorted(S);r={i:k for k,i in enumerate(q)};shutil.copy(o,f'k_{tag}.json')
