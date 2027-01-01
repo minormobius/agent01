@@ -1,5 +1,6 @@
 """The last triangle of the fan at 311 can obstruct the bridge at 344."""
 
+from contextlib import contextmanager
 from itertools import combinations, product
 from pathlib import Path
 import subprocess
@@ -17,13 +18,13 @@ from long_straight_all147 import witnesses
 from check import Q, add, sub, norm2
 
 
-def cover(w, cases, f, l, r, arc, fine):
+def cover(w, cases, f, l, r, arc, fine, *, binary=None):
     extra = (344, 407, 620)
     fan = [(311, 531, 617), (311, 532, 618), (311, 617, 619), (311, 618, 619)]
     crossing = [(*ed, *m) for z in fan for n, m in [(z, extra), (extra, z)]
                 for ed in combinations(n, 2)]
     tests(f+fan+[extra], crossing)
-    jobs = list(product([arc], l[:1], r))
+    jobs = list(product([arc], l, r))
     lines = coordinates(w, 44 if fine else 40)
     for group in cases, crossing:
         lines.append([len(group)])
@@ -32,12 +33,24 @@ def cover(w, cases, f, l, r, arc, fine):
     for job in jobs:
         lines.extend(job)
     data = "".join(" ".join(map(str, row)) + "\n" for row in lines)
+    if binary is None:
+        with compiler(fine) as binary:
+            return run(binary, data)
+    return run(binary, data)
+
+
+@contextmanager
+def compiler(fine):
     with TemporaryDirectory() as tmp:
         binary = Path(tmp)/"cover"
         flags = ["-DSEVEN_FINE_GRID", "-ftrapv"] if fine else []
         subprocess.run(["g++", "-O2", "-std=c++20", *flags, Path(__file__).with_suffix(".cpp"),
                         "-o", binary], check=True)
-        result = subprocess.run([binary], input=data, check=True, text=True, stdout=subprocess.PIPE)
+        yield binary
+
+
+def run(binary, data):
+    result = subprocess.run([binary], input=data, check=True, text=True, stdout=subprocess.PIPE)
     counts = tuple(map(int, result.stdout.split()))
     print("jobs, visits, empty, need 344, both roots blocked locally", counts)
     return counts
@@ -123,7 +136,7 @@ def force(q, g, *, fine=False):
     for arc in l[2][::3]:
         clash(w, f, (l[0], tuple(arc)), (b[0], (-1, -1, 166, 600)))
     clash(w, f, (l[0], tuple(l[2][-1])), (b[0], tuple(b[2][-1])))
-    counts = cover(w, cases, f, l[2], r[2], b[2][-1], fine)
+    counts = cover(w, cases, f, l[2][:1], r[2], b[2][-1], fine)
     assert counts == (3, 18843, 0, 31, 9392)
     used |= scope(first) | scope(second)
     assert used.isdisjoint({535, 292, 385, 550, 551, 566, 567, 600, 601, 552, 553})
