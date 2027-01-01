@@ -1,0 +1,41 @@
+Owner checks at a76edc735b20f6c20f2c7c7659f1a3b76889161a
+fan, axial and radial identities, median, discriminant and boundary pass
+correction passes
+fans passes
+winding passes
+same_side passes
+opposite_sides passes
+local sign lists after BC 116
+244 tetrahedral rows, middle signs, nesting bounds and exit products pass
+244 crossing and shared-tip identities pass
+BC requires beta/chi < 8/39, tip requires >= 3/14
+334 symmetric frame, azimuth signs, 3 transverse crossings and final cone pass
+334 back contact: angular bounds, both projections, middle row and boundary pass
+334 joint contact: exit orders, centroid intersections and both axial signs pass
+334 single side: projection, two crossings, normal signs and azimuth bounds pass
+334 shut AB: crease signs, projection, rotations, angle bounds and ACz balance pass
+334 axial tests: signed hinges, triangle senses, flat back, 20 height orders and final products pass
+334 X=C: projection, shared edge, displacement rows and strict angle bound pass
+334 two ends: bar sum, mixed and boundary crossings, central rows, contact signs and paired hinges pass
+334 flat, branch 1 Counter({'rim': 130, 'cone': 122, 'y': 73, 'absent': 38})
+334 flat, branch -1 Counter({'rim': 98, 'absent': 37, 'cone': 19, 'y': 2})
+334: both lifts, disk orders, opposed endpoint bounds, signed triangles and centroid crossings pass
+334: three stars, 17 faces, both ends, CZ identity and opposed BC signs pass
+334 middle: 17 faces, three disk orders, bars, projected cone and rays pass
+Owner checks at c6ac03499f638f71a821c9893b7aa5ab1281f377
+334 double: 13 faces, two cuts, cone and hinge tests, Y bound and chord pass
+Owner checks at 1de067324d41befc44d883fefa7132d62a6ddf39
+334 two BC tips: 17 faces, Z balance, changes, exit orders and flat bars pass
+Owner checks at 272ce91eab19041e0640612720ef12c07977f230
+334 mixed: 11 and 13 faces, sectors, two cuts, lower apex and chord pass
+Independent checks on actual faces, disk orders and Cartesian balances
+Oriented subpatches: 5, 11, 13, 17. Exchange maps the two 13-face patches exactly
+Change lists: By inherits the BC sign, a BC switch in tips would branch
+Middle, increasing m order at CA with 7 = F3 in copy 2 [(1, 2, 7, 0), (2, 1, 7, 0)]
+Double: YyZ. Tips: required zyY conflicts with yYz. Mixed: Yz then zY
+CWY bar multipliers (2,2,1), unit crease product <= -1/2, residual minor h*s
+Regular back: positive ray at J>0, edge solve at J<0, opposite denominators at J=0
+Double: By end rank 4, tip product 3/2, 0 <= height <= 9 H tau, cosine <= -1/sqrt(19)
+Five faces: invertible fan, t^2=2 included, weights 3:1 on Z normals and 2,2,1 on bars
+Flat tips: actual bar weights (1, 1, -1, -1, 1) last free component vertical at y, signs -1 and 7/9
+Mixed: positive W turn, negative B,M,x orientation, M=C lower apex and unit chord
