@@ -31,6 +31,15 @@ def old_turns(p, f):
         used |= set(edge[:2]).union(*rows) - {617}
     used |= adjacent(p, f, e, (1, -1, 26*unit, 79*unit), [568, 344, old])
 
+    counts = [distance_leaves(p, d, e, *box, -26, 4) for box in arcs[:2]+[[1, -1, 14, 38]]]
+    print("nonunit edge rectangles", counts)
+    assert counts == [24, 1, 71]
+    return d, left, used
+
+
+def distance_leaves(p, d, e, *z):
+    unit = Q//1000
+
     def separate(chart, sign, l, h, a, b):
         w = enclose(p, e, a, b)
         w[568] = add(p[176], ray(p, d, (chart, sign, l*unit, h*unit)))
@@ -45,17 +54,11 @@ def old_turns(p, f):
         assert a < m < b
         return separate(chart, sign, l, h, a, m)+separate(chart, sign, l, h, m, b)
 
-    counts = [separate(*box, -26, 4) for box in arcs[:2]+[[1, -1, 14, 38]]]
-    print("nonunit edge rectangles", counts)
-    assert counts == [24, 1, 71]
-    return d, left, used
+    return separate(*z)
 
 
-def force568(q, g):
-    p, f = q[:617], g[:847]
-    assert (len(p), len(f)) == (617, 847) and Q % 1000 == 0
-    arm, used, (_, right, cases) = project311(p, f)
-    d, left, required = old_turns(p, f)
+def project568(p, f, d, left, right, cases, *, fine=False):
+    assert d == [176, 344, 568]
     assert left[0] == [344, 568, 176] and right[0] == [344, 407, 177]
     assert left[2] == [[-1, 1, 800, 1000], [1, -1, 0, 26], [1, 1, 0, 26]]
     assert right[2] == [[-1, -1, 166, 1000], [1, -1, 0, 90], [1, 1, 638, 1000]]
@@ -75,10 +78,18 @@ def force568(q, g):
     with TemporaryDirectory() as tmp:
         exe = Path(tmp)/"turn"
         source = Path(__file__).with_name("long_straight_turn588.cpp")
-        subprocess.run(["g++", "-O3", "-std=c++20", source, "-o", exe], check=True)
-        counts = kernel(exe, 3, p, cases, left[1], jobs, False)
-        assert counts == (22, 46920, 30, 1741, 21700)
+        flags = ["-DSEVEN_FINE_GRID", "-ftrapv"] if fine else []
+        subprocess.run(["g++", "-O3", "-std=c++20", *flags, source, "-o", exe], check=True)
+        return kernel(exe, 3, p, cases, left[1], jobs, fine)
 
+
+def force568(q, g):
+    p, f = q[:617], g[:847]
+    assert (len(p), len(f)) == (617, 847) and Q % 1000 == 0
+    arm, used, (_, right, cases) = project311(p, f)
+    d, left, required = old_turns(p, f)
+    counts = project568(p, f, d, left, right, cases)
+    assert counts == (22, 46920, 30, 1741, 21700)
     for box in (arm[2][0], arm[2][-1]):
         clash(p, f, (arm[0], tuple(box)), (right[0], (-1, -1, 166, 700)))
     used |= required | (scope([left, right, cases]) - {568})
