@@ -1,0 +1,1141 @@
+{
+ "note": "Built by packages/lost-towns/build.mjs from ur/data. Unreviewed.",
+ "tablets": 72877,
+ "naming": 10050,
+ "at": {
+  "Umma": [
+   45.886,
+   31.667
+  ],
+  "Nippur": [
+   45.23,
+   32.127
+  ],
+  "Ur": [
+   46.106,
+   30.961
+  ],
+  "Uruk": [
+   45.639,
+   31.323
+  ],
+  "Girsu": [
+   46.178,
+   31.559
+  ],
+  "Adab": [
+   45.623,
+   31.951
+  ],
+  "Zabalam": [
+   45.875,
+   31.744
+  ],
+  "Lagash": [
+   46.411,
+   31.418
+  ],
+  "Nigin": [
+   46.495,
+   31.378
+  ],
+  "Eridu": [
+   45.996,
+   30.817
+  ],
+  "Isin": [
+   45.269,
+   31.885
+  ],
+  "PuzrishDagan": [
+   45.292,
+   32.059
+  ],
+  "Tummal": [
+   45.411,
+   31.998
+  ],
+  "Shuruppak": [
+   45.511,
+   31.777
+  ],
+  "Kish": [
+   44.595,
+   32.545
+  ],
+  "Babylon": [
+   44.426,
+   32.535
+  ],
+  "Sippar": [
+   44.255,
+   33.06
+  ],
+  "Kutha": [
+   44.611,
+   32.761
+  ],
+  "Eshnunna": [
+   44.728,
+   33.484
+  ],
+  "Marad": [
+   44.785,
+   32.092
+  ],
+  "Der": [
+   45.932,
+   33.124
+  ],
+  "Larsa": [
+   45.855,
+   31.283
+  ]
+ },
+ "named": {
+  "Umma": 2885,
+  "Nippur": 2081,
+  "Ur": 1370,
+  "Uruk": 641,
+  "Girsu": 949,
+  "Adab": 167,
+  "Zabalam": 263,
+  "Lagash": 203,
+  "Nigin": 256,
+  "Eridu": 64,
+  "Isin": 47,
+  "PuzrishDagan": 198,
+  "Tummal": 470,
+  "Shuruppak": 140,
+  "Kish": 43,
+  "Babylon": 86,
+  "Sippar": 40,
+  "Kutha": 97,
+  "Eshnunna": 52,
+  "Marad": 90,
+  "Der": 247,
+  "Larsa": 14,
+  "Irisagrig": 185,
+  "Garshana": 468,
+  "Apisal": 599
+ },
+ "pair": {
+  "Ur|Girsu": 46,
+  "Umma|Nippur": 129,
+  "Umma|Apisal": 137,
+  "Umma|Girsu": 36,
+  "Uruk|Girsu": 22,
+  "Uruk|Garshana": 4,
+  "Girsu|Garshana": 30,
+  "Umma|Garshana": 18,
+  "Girsu|Nigin": 63,
+  "Nippur|Adab": 18,
+  "Nippur|Irisagrig": 16,
+  "Adab|Irisagrig": 7,
+  "Nippur|Apisal": 32,
+  "Umma|Zabalam": 77,
+  "Umma|Babylon": 9,
+  "Zabalam|Babylon": 1,
+  "Nippur|Tummal": 23,
+  "Ur|Uruk": 62,
+  "Uruk|Tummal": 18,
+  "Nippur|Ur": 94,
+  "Nippur|Uruk": 62,
+  "Nippur|PuzrishDagan": 40,
+  "Umma|Uruk": 35,
+  "Zabalam|Apisal": 23,
+  "Zabalam|Lagash": 2,
+  "Umma|Ur": 83,
+  "Umma|Tummal": 33,
+  "Ur|Tummal": 17,
+  "Umma|Isin": 5,
+  "Umma|Shuruppak": 14,
+  "Umma|Irisagrig": 14,
+  "Isin|Shuruppak": 5,
+  "Isin|Irisagrig": 4,
+  "Shuruppak|Irisagrig": 5,
+  "Nippur|Kish": 7,
+  "Adab|Kish": 4,
+  "Girsu|Irisagrig": 7,
+  "Girsu|Lagash": 14,
+  "Ur|Isin": 2,
+  "Nippur|Girsu": 62,
+  "Umma|Adab": 24,
+  "PuzrishDagan|Tummal": 3,
+  "Isin|PuzrishDagan": 4,
+  "Girsu|Adab": 21,
+  "Uruk|Adab": 4,
+  "Uruk|Shuruppak": 4,
+  "Adab|Shuruppak": 12,
+  "Ur|Eridu": 13,
+  "Girsu|Eshnunna": 7,
+  "Girsu|Marad": 9,
+  "Eshnunna|Marad": 3,
+  "Eshnunna|Irisagrig": 5,
+  "Marad|Irisagrig": 5,
+  "Ur|Babylon": 6,
+  "Lagash|Nigin": 20,
+  "Kutha|Marad": 9,
+  "Umma|Marad": 11,
+  "Umma|PuzrishDagan": 3,
+  "Girsu|PuzrishDagan": 14,
+  "Ur|Kish": 2,
+  "Girsu|Kish": 3,
+  "Girsu|Der": 1,
+  "Umma|Nigin": 4,
+  "Umma|Kutha": 9,
+  "Uruk|Nigin": 5,
+  "Uruk|Kutha": 5,
+  "Girsu|Kutha": 8,
+  "Nigin|Kutha": 1,
+  "Nippur|Shuruppak": 29,
+  "Uruk|Larsa": 3,
+  "Ur|Marad": 4,
+  "Girsu|Apisal": 4,
+  "Nippur|Marad": 17,
+  "Girsu|Shuruppak": 11,
+  "Ur|PuzrishDagan": 10,
+  "Nigin|Kish": 1,
+  "Nippur|Kutha": 12,
+  "Ur|Kutha": 6,
+  "Ur|Nigin": 11,
+  "Nippur|Lagash": 5,
+  "Nippur|Nigin": 8,
+  "Babylon|Garshana": 3,
+  "Umma|Kish": 4,
+  "Ur|Apisal": 18,
+  "Girsu|Tummal": 11,
+  "Nigin|Tummal": 5,
+  "Tummal|Kutha": 5,
+  "Nippur|Zabalam": 7,
+  "Girsu|Zabalam": 3,
+  "Uruk|PuzrishDagan": 7,
+  "Babylon|Irisagrig": 3,
+  "Uruk|Eshnunna": 1,
+  "PuzrishDagan|Eshnunna": 1,
+  "Isin|Sippar": 2,
+  "Isin|Der": 1,
+  "Sippar|Der": 1,
+  "Sippar|Irisagrig": 4,
+  "Der|Irisagrig": 16,
+  "Adab|Marad": 10,
+  "Adab|Isin": 6,
+  "Adab|Sippar": 4,
+  "Adab|Eshnunna": 4,
+  "Isin|Eshnunna": 1,
+  "Shuruppak|Sippar": 5,
+  "Shuruppak|Eshnunna": 3,
+  "Sippar|Eshnunna": 2,
+  "Nippur|Babylon": 6,
+  "Nippur|Sippar": 3,
+  "Nippur|Eshnunna": 4,
+  "Girsu|Babylon": 5,
+  "Girsu|Sippar": 3,
+  "Adab|Babylon": 5,
+  "Adab|Kutha": 7,
+  "Shuruppak|Babylon": 5,
+  "Shuruppak|Kutha": 4,
+  "Shuruppak|Marad": 7,
+  "Babylon|Sippar": 2,
+  "Babylon|Kutha": 4,
+  "Babylon|Eshnunna": 3,
+  "Babylon|Marad": 4,
+  "Sippar|Kutha": 3,
+  "Sippar|Marad": 4,
+  "Kutha|Eshnunna": 2,
+  "Kutha|Irisagrig": 3,
+  "Uruk|Isin": 10,
+  "Kish|Marad": 2,
+  "Kish|Irisagrig": 2,
+  "Uruk|Sippar": 5,
+  "Uruk|Marad": 3,
+  "Ur|Lagash": 8,
+  "Lagash|Tummal": 2,
+  "Umma|Lagash": 5,
+  "Uruk|Lagash": 2,
+  "Girsu|Larsa": 2,
+  "Nigin|Garshana": 1,
+  "Ur|Shuruppak": 6,
+  "PuzrishDagan|Babylon": 3,
+  "Ur|Adab": 8,
+  "Ur|Irisagrig": 8,
+  "Uruk|Irisagrig": 5,
+  "Nippur|Der": 4,
+  "PuzrishDagan|Kutha": 1,
+  "Uruk|Kish": 2,
+  "Shuruppak|Kish": 4,
+  "Adab|Tummal": 5,
+  "Isin|Tummal": 2,
+  "Uruk|Zabalam": 6,
+  "Uruk|Apisal": 1,
+  "Zabalam|Tummal": 2,
+  "Tummal|Apisal": 7,
+  "Adab|Zabalam": 2,
+  "Kutha|Garshana": 1,
+  "PuzrishDagan|Irisagrig": 2,
+  "Adab|PuzrishDagan": 2,
+  "Nippur|Eridu": 3,
+  "Nippur|Isin": 6,
+  "Eridu|Isin": 1,
+  "Adab|Garshana": 3,
+  "Zabalam|Garshana": 31,
+  "Girsu|Isin": 7,
+  "Tummal|Marad": 1,
+  "Uruk|Babylon": 3,
+  "Isin|Babylon": 3,
+  "Umma|Eshnunna": 1,
+  "Kish|Eshnunna": 1,
+  "Umma|Sippar": 5,
+  "Uruk|Der": 6,
+  "Tummal|Babylon": 1,
+  "Isin|Kutha": 2,
+  "Isin|Marad": 1,
+  "Ur|Eshnunna": 5,
+  "Uruk|Eridu": 4,
+  "Eridu|Babylon": 1,
+  "Kish|Babylon": 1,
+  "Kish|Sippar": 1,
+  "Kish|Kutha": 6,
+  "Eridu|Apisal": 1,
+  "PuzrishDagan|Sippar": 2,
+  "Girsu|Eridu": 1,
+  "Adab|Nigin": 2,
+  "Adab|Apisal": 4,
+  "Nigin|Apisal": 3,
+  "Ur|Zabalam": 2,
+  "Nigin|Irisagrig": 1,
+  "Nigin|Babylon": 1,
+  "Babylon|Apisal": 1,
+  "Umma|Larsa": 2,
+  "Ur|Larsa": 2,
+  "Adab|Larsa": 1,
+  "Shuruppak|Larsa": 1,
+  "Larsa|Irisagrig": 1,
+  "Lagash|Apisal": 1,
+  "Zabalam|Eridu": 1,
+  "Nigin|Eridu": 1,
+  "Ur|Sippar": 3,
+  "Ur|Garshana": 7,
+  "Sippar|Larsa": 1,
+  "Sippar|Garshana": 1,
+  "Marad|Larsa": 1,
+  "Marad|Garshana": 3,
+  "Larsa|Garshana": 1,
+  "Umma|Eridu": 2,
+  "Tummal|Shuruppak": 2,
+  "Lagash|Garshana": 5,
+  "Kutha|Apisal": 1,
+  "PuzrishDagan|Garshana": 2,
+  "Nippur|Garshana": 21,
+  "Tummal|Sippar": 1,
+  "Zabalam|PuzrishDagan": 1,
+  "Tummal|Garshana": 1,
+  "Garshana|Apisal": 2,
+  "Irisagrig|Garshana": 1,
+  "Zabalam|Marad": 1,
+  "Isin|Garshana": 2,
+  "Ur|Der": 1,
+  "Zabalam|Der": 1
+ },
+ "spot": {
+  "Umma": {
+   "tablets": 28338,
+   "names": {
+    "Ur": 296,
+    "Girsu": 67,
+    "Umma": 2642,
+    "Nippur": 417,
+    "Apisal": 578,
+    "Garshana": 46,
+    "Uruk": 112,
+    "Tummal": 104,
+    "Irisagrig": 32,
+    "Zabalam": 193,
+    "Babylon": 28,
+    "Lagash": 6,
+    "Nigin": 3,
+    "Adab": 33,
+    "Marad": 5,
+    "Shuruppak": 10,
+    "Sippar": 5,
+    "Kutha": 7,
+    "Eshnunna": 3,
+    "Eridu": 12,
+    "Larsa": 2,
+    "Der": 3,
+    "PuzrishDagan": 5
+   }
+  },
+  "PuzrishDagan": {
+   "tablets": 15118,
+   "names": {
+    "Uruk": 386,
+    "Girsu": 232,
+    "Nippur": 784,
+    "Umma": 159,
+    "Eshnunna": 40,
+    "Ur": 538,
+    "Garshana": 3,
+    "Marad": 77,
+    "Shuruppak": 124,
+    "Apisal": 6,
+    "PuzrishDagan": 180,
+    "Adab": 95,
+    "Irisagrig": 81,
+    "Tummal": 313,
+    "Sippar": 33,
+    "Isin": 37,
+    "Babylon": 54,
+    "Kutha": 78,
+    "Eridu": 33,
+    "Kish": 39,
+    "Der": 25,
+    "Nigin": 4,
+    "Larsa": 10,
+    "Zabalam": 1,
+    "Lagash": 1
+   }
+  },
+  "Nippur": {
+   "tablets": 3542,
+   "names": {
+    "Nippur": 111,
+    "Uruk": 9,
+    "Isin": 4,
+    "Ur": 27,
+    "Umma": 7,
+    "Girsu": 19,
+    "Tummal": 2,
+    "Shuruppak": 2,
+    "Der": 7,
+    "Eridu": 4,
+    "Adab": 4,
+    "Eshnunna": 2,
+    "Apisal": 1,
+    "Marad": 4,
+    "Lagash": 1
+   }
+  },
+  "Girsu": {
+   "tablets": 16211,
+   "names": {
+    "Girsu": 573,
+    "Nippur": 475,
+    "Nigin": 246,
+    "Ur": 282,
+    "Umma": 33,
+    "Irisagrig": 13,
+    "Lagash": 179,
+    "Isin": 3,
+    "Tummal": 37,
+    "Uruk": 85,
+    "Zabalam": 9,
+    "PuzrishDagan": 6,
+    "Kish": 1,
+    "Kutha": 8,
+    "Apisal": 5,
+    "Eridu": 5,
+    "Shuruppak": 2,
+    "Garshana": 8,
+    "Adab": 10,
+    "Eshnunna": 1,
+    "Larsa": 2,
+    "Sippar": 1,
+    "Marad": 2,
+    "Babylon": 1
+   }
+  },
+  "Eshnunna": {
+   "tablets": 34,
+   "names": {
+    "Eshnunna": 2
+   }
+  },
+  "Uruk": {
+   "tablets": 68,
+   "names": {
+    "Nippur": 14,
+    "Ur": 1
+   }
+  },
+  "Irisagrig": {
+   "tablets": 1479,
+   "names": {
+    "Uruk": 6,
+    "Nippur": 15,
+    "Tummal": 4,
+    "Der": 209,
+    "Ur": 13,
+    "Garshana": 1,
+    "Irisagrig": 47,
+    "Girsu": 1,
+    "Umma": 3,
+    "Eridu": 2,
+    "Kutha": 1,
+    "Zabalam": 1,
+    "Apisal": 1,
+    "Babylon": 1
+   }
+  },
+  "Ur": {
+   "tablets": 4264,
+   "names": {
+    "Nippur": 104,
+    "Umma": 10,
+    "Uruk": 25,
+    "Lagash": 12,
+    "Ur": 126,
+    "Irisagrig": 9,
+    "Shuruppak": 1,
+    "Girsu": 17,
+    "Eridu": 4,
+    "Sippar": 1,
+    "PuzrishDagan": 3,
+    "Tummal": 2,
+    "Adab": 7,
+    "Eshnunna": 3,
+    "Nigin": 1,
+    "Kutha": 1
+   }
+  },
+  "Garshana": {
+   "tablets": 1630,
+   "names": {
+    "Umma": 19,
+    "PuzrishDagan": 4,
+    "Garshana": 410,
+    "Irisagrig": 2,
+    "Zabalam": 55,
+    "Nippur": 36,
+    "Uruk": 2,
+    "Girsu": 32,
+    "Apisal": 2,
+    "Ur": 9,
+    "Tummal": 3,
+    "Adab": 1,
+    "Marad": 2,
+    "Isin": 2
+   }
+  },
+  "Adab": {
+   "tablets": 93,
+   "names": {
+    "Adab": 12,
+    "Ur": 1,
+    "Der": 1,
+    "Nippur": 5
+   }
+  },
+  "Isin": {
+   "tablets": 17,
+   "names": {
+    "Nippur": 15
+   }
+  }
+ },
+ "legs": [
+  {
+   "p": "P100495",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 15,
+   "men": null,
+   "kind": "one way",
+   "text": "u4 1(u) 5(disz)-sze3 / ma2 {dug}sila3-TUM? gid2-da / umma{ki}-ta / nibru{ki}-sze3"
+  },
+  {
+   "p": "P100505",
+   "from": "Nippur",
+   "to": "Umma",
+   "days": 8,
+   "men": 16,
+   "kind": "one way",
+   "text": "1(u) 6(disz) gurusz u4 8(disz)-sze3 / ma2 hun-ga2 nibru{ki}-ta / umma{ki}-sze3 gid2-da"
+  },
+  {
+   "p": "P101110",
+   "from": "Apisal",
+   "to": "Umma",
+   "days": 1,
+   "men": 28,
+   "kind": "man-days",
+   "text": "2(u) 8(disz) gurusz u4 1(disz)-sze3 / a-pi4-sal4{ki}-ta / umma{ki}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P106706",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 18,
+   "men": 12,
+   "kind": "raft",
+   "text": "1(u) 2(disz) gurusz u4 1(u) 8(disz)-sze3 / umma{ki}-ta nibru{ki}-sze3 / ma2-la2-a gid2-da ma2-la2-a kesz2-ra2 ma2-la2-a ba-al-la u3 ma2 diri-ga"
+  },
+  {
+   "p": "P109319",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 1,
+   "men": 42,
+   "kind": "man-days",
+   "text": "4(u) 2(disz) gurusz u4 1(disz)-sze3 / a-pi4-sal4{ki}-ta nibru{ki}-sze3 ma2 nig2-ar3-ra u3 sze mu-sza gid2-da"
+  },
+  {
+   "p": "P109319",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 1,
+   "men": 45,
+   "kind": "man-days",
+   "text": "4(u) 5(disz) gurusz u4 1(disz)#-sze3 / a-pi4-sal4{ki}-ta nibru{ki}-sze3 ma2 i3 ga ku6 gid2-da / a-ra2 1(disz)-kam"
+  },
+  {
+   "p": "P109319",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 1,
+   "men": 50,
+   "kind": "man-days",
+   "text": "5(u)! gurusz u4 1(disz)-sze3 / a-pi4-sal4{ki}-ta nibru{ki}-sze3 ma2 i3 ga gid2-da i3 ga e2-gal-la kux(KWU147)-ra u3 ma2 gur-ra / a-ra2 2(disz)-kam"
+  },
+  {
+   "p": "P109319",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 1,
+   "men": 60,
+   "kind": "man-days",
+   "text": "1(gesz2) gurusz u4 1(disz)-sze3 / a-pi4-sal4{ki}-ta nibru{ki}-sze3 ma2 i3 ga gid2-da i3 ga e2-gal-la kux(KWU147)-ra u3 ma2 gur-ra / a-ra2 3(disz)-kam"
+  },
+  {
+   "p": "P109319",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 1,
+   "men": 45,
+   "kind": "man-days",
+   "text": "4(u) 5(disz) gurusz u4 1(disz)-sze3 / a-pi4-sal4{ki}-ta nibru{ki}-sze3 ma2 i3 ga ku6 nisi gid2-da u3 ma2 gur-ra"
+  },
+  {
+   "p": "P109319",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 1,
+   "men": 48,
+   "kind": "man-days",
+   "text": "4(u) 8(disz) gurusz u4 1(disz)-sze3 / a-pi4-sal4{ki}-ta nibru{ki}-sze3 ma2 ku6 gid2-da u3 ma2 gur-ra / 8(gesz2) 1(u) 7(disz)"
+  },
+  {
+   "p": "P112685",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 3,
+   "men": 3,
+   "kind": "one way",
+   "text": "3(disz) gurusz u4 3(disz)-sze3 / umma{ki}-ta / nibru{ki}-sze3 / ma2 ensi2#?-ka / gid2-da"
+  },
+  {
+   "p": "P112753",
+   "from": "Ur",
+   "to": "Umma",
+   "days": 3,
+   "men": 14,
+   "kind": "mixed",
+   "text": "u4 3(disz)-sze3 ma2 su3 gur-ra / uri5{ki}-ta / kar umma{ki}-sze3"
+  },
+  {
+   "p": "P113922",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 30,
+   "men": null,
+   "kind": "one way",
+   "text": "u4 3(u)-sze3 / a-pi4-sal4{ki}-ta / nibru{ki}-sze3 / ma2 mun-gazi / u3 bil2-ga i3-gid2"
+  },
+  {
+   "p": "P117087",
+   "from": "Ur",
+   "to": "Nippur",
+   "days": 1,
+   "men": 474,
+   "kind": "man-days",
+   "text": "7(gesz2) 5(u) 4(disz) gurusz u4 1(disz)-sze3 / uri5{ki}-ta / nibru{ki}-sze3 / ma2 udu im-gid2 / udu szu ki ta e x im-us2-[x] / u3 x [...] / [...] / [...] x / USZ e2 / ba-zi"
+  },
+  {
+   "p": "P118815",
+   "from": "Umma",
+   "to": "Tummal",
+   "days": 9,
+   "men": 10,
+   "kind": "one way",
+   "text": "1(u) gurusz u4 1(u) la2 1(disz)-sze3 / ma2 ninda kar umma{ki}-ta / kar ansze tum-malx(TUR3){ki}-sze3 / ma2 gid2-da"
+  },
+  {
+   "p": "P118833",
+   "from": "Nippur",
+   "to": "Umma",
+   "days": 5,
+   "men": 6,
+   "kind": "one way",
+   "text": "6(disz) gurusz u4 5(disz)-sze3 / ma2 esir2 nibru{ki}-ta / umma{ki}-sze3 gid2-da"
+  },
+  {
+   "p": "P118902",
+   "from": "Apisal",
+   "to": "Umma",
+   "days": 6,
+   "men": 5,
+   "kind": "there and back",
+   "text": "5(disz) gurusz u4 6(disz)-sze3 / a-pi4-sal4{ki}-ta umma{ki}-sze3 ma2 gi SZID gid2-da / u3 ma2 gur-ra"
+  },
+  {
+   "p": "P118916",
+   "from": "Nippur",
+   "to": "Umma",
+   "days": 15,
+   "men": null,
+   "kind": "mixed",
+   "text": "u4 1(u) 5(disz)-sze3 / sze-bi 1(asz) 3(barig) gur / nibru{ki}-ta / kar umma{ki}-sze3 / zi3 e2-kiszib3-ba-ka / ma2-a ba-si"
+  },
+  {
+   "p": "P120275",
+   "from": "Apisal",
+   "to": "Ur",
+   "days": 16,
+   "men": 2,
+   "kind": "one way",
+   "text": "2(disz) gurusz u4 1(u) 6(disz)-sze3 / a-pi4-sal4{ki}-ta / uri5{ki}-sze3 / ma2 ku6 gid2-da"
+  },
+  {
+   "p": "P121790",
+   "from": "Umma",
+   "to": "Apisal",
+   "days": 3,
+   "men": 6,
+   "kind": "mixed",
+   "text": "6(disz) gurusz u4 3(disz)-sze3 / kar umma{ki}-ta / a-pi4-sal4{ki}-sze3 / ma2 gur4-a ma2 diri-ga"
+  },
+  {
+   "p": "P121795",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 13,
+   "men": 10,
+   "kind": "there and back",
+   "text": "u4 1(u) 3(disz)-sze3 umma{ki}-ta / nibru{ki}-sze3 ma2 gid2-da / u3 ma2 gur!-ra"
+  },
+  {
+   "p": "P121805",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 10,
+   "men": 5,
+   "kind": "mixed",
+   "text": "5(disz) gurusz u4 1(u)-sze3 / umma{ki}-ta / ma2 ku6 nisi-ga nibru{ki}-sze3# gid2-da / u3 ma2 gu2-ra"
+  },
+  {
+   "p": "P121810",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 1,
+   "men": 5,
+   "kind": "mixed",
+   "text": "u4 1(disz)-sze3 ma2 ba-al-la / umma{ki}-ta / nibru{ki}-sze3"
+  },
+  {
+   "p": "P121845",
+   "from": "Nippur",
+   "to": "Umma",
+   "days": 1,
+   "men": 8,
+   "kind": "mixed",
+   "text": "8(disz) gurusz u4 1(disz)-sze3 / nibru{ki}-ta umma{ki}-sze3 ma2 diri-ga"
+  },
+  {
+   "p": "P127049",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 26,
+   "men": null,
+   "kind": "one way",
+   "text": "u4 2(u) 6(disz)-sze3 / a-pi4-sal4{ki}-ta / nibru{ki}-sze3 / ma2 gid2-da"
+  },
+  {
+   "p": "P130219",
+   "from": "Umma",
+   "to": "Irisagrig",
+   "days": 4,
+   "men": 1,
+   "kind": "one way",
+   "text": "[1(disz)? gurusz  u4] 4(disz)-sze3 [kar umma]{ki#}-ta / iri#-[sa12]-rig7{ki#}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P130660",
+   "from": "Nippur",
+   "to": "Umma",
+   "days": 5,
+   "men": 6,
+   "kind": "one way",
+   "text": "6(disz) gurusz u4 5(disz)-sze3 / sza3 nibru{ki}-ta / kar umma{ki}-sze3 / ma2 hun-ga2 / ib2-gid2"
+  },
+  {
+   "p": "P130989",
+   "from": "Apisal",
+   "to": "Umma",
+   "days": 8,
+   "men": 2,
+   "kind": "one way",
+   "text": "2(disz) gurusz u4 8(disz)-sze3 / a-pi4-sal4{ki}-ta / umma{ki}-sze3 ma2 gesz gid2-da"
+  },
+  {
+   "p": "P131745",
+   "from": "Umma",
+   "to": "Ur",
+   "days": 10,
+   "men": 5,
+   "kind": "there and back",
+   "text": "5(disz) gurusz u4 1(u)-sze3 / umma{ki}-ta uri5{ki}-sze3 ma2 gu4 udu gid2-da / u3 umma{ki} ma2 gur-ra / 2(gesz'u) 8(gesz2) 3(u) la2 1/2(disz)"
+  },
+  {
+   "p": "P131745",
+   "from": "Umma",
+   "to": "Ur",
+   "days": 12,
+   "men": 2,
+   "kind": "one way",
+   "text": "2(disz) gurusz u4 1(u) 2(disz)-sze3 / umma{ki}-ta uri5#{ki}-sze3 ma2 gu4 udu gid2-da#"
+  },
+  {
+   "p": "P131745",
+   "from": "Apisal",
+   "to": "Umma",
+   "days": 1,
+   "men": 24,
+   "kind": "man-days",
+   "text": "2(u) 4(disz) gurusz u4 1(disz)-sze3 / a-pi4-sal4{ki}-ta umma{ki}-sze3 ma2 ku6 gid2-da"
+  },
+  {
+   "p": "P131747",
+   "from": "Umma",
+   "to": "Irisagrig",
+   "days": 4,
+   "men": 4,
+   "kind": "one way",
+   "text": "4(disz) gurusz u4 4(disz)-sze3 / kar umma{ki}-ta iri-sa12-rig7{ki}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P134607",
+   "from": "Nippur",
+   "to": "Ur",
+   "days": 1,
+   "men": null,
+   "kind": "mixed",
+   "text": "gurusz-bi 1(gesz2) 3(u) u4 1(disz)-sze3 / nibru{ki}-ta / uri5{ki}-sze3 / ma2 sze zi3 munu4 hi-a si-ga / gid2-da / u3 ma2-bi kar-ba gi4-a"
+  },
+  {
+   "p": "P135216",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 10,
+   "men": 5,
+   "kind": "one way",
+   "text": "5(disz) gurusz kal u4? 1(u)-sze3 / a-pi4-sal4{ki}-ta / nibru{ki}-sze3 ma2 gag-ga gid2?-da u3 ma2 gur-si / a-ra2 2(disz)-am3 / a2 ta? 4(u)?"
+  },
+  {
+   "p": "P139930",
+   "from": "Uruk",
+   "to": "Tummal",
+   "days": 3,
+   "men": 19,
+   "kind": "mixed",
+   "text": "u4 3(disz)-sze3 unu{ki}-ta / tum-malx(TUR3){ki}-sze3 ma2 gur-ra"
+  },
+  {
+   "p": "P140504",
+   "from": "Ur",
+   "to": "Babylon",
+   "days": 1,
+   "men": 6,
+   "kind": "one way",
+   "text": "6(disz) gurusz u4 1(disz)-sze3 uri5{ki}-ta babila-ma{ki}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P140699",
+   "from": "Umma",
+   "to": "Tummal",
+   "days": 8,
+   "men": null,
+   "kind": "one way",
+   "text": "[x] gurusz u4# 8(disz)#-sze3 / umma{ki#}-ta / tum-malx(TUR3){ki}-sze3 / ma2 gid2-da"
+  },
+  {
+   "p": "P140829",
+   "from": "Ur",
+   "to": "Umma",
+   "days": 5,
+   "men": 6,
+   "kind": "one way",
+   "text": "u4 5(disz)-sze3 uri5{ki}-ta / umma{ki}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P140915",
+   "from": "Umma",
+   "to": "Irisagrig",
+   "days": 4,
+   "men": 1,
+   "kind": "one way",
+   "text": "[1(disz)?] gurusz u4 4(disz)-sze3 / kar umma{ki}-ta iri-sa12-rigx(|PA.MUNUS.HUB2.DU|){ki}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P141473",
+   "from": "Umma",
+   "to": "Irisagrig",
+   "days": 4,
+   "men": 1,
+   "kind": "one way",
+   "text": "1(disz) gurusz u4 4(disz)-sze3 / kar umma{ki}-ta / iri-sa12-rigx(|PA.MUNUS.HUB2.DU|){ki}-sze3 / ma2 gid2-da"
+  },
+  {
+   "p": "P141537",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 11,
+   "men": null,
+   "kind": "there and back",
+   "text": "[... gurusz] u4 1(u) 1(disz)-sze3 / [a]-pi4-sal4{ki}-ta nibru{ki}-sze3 / [ma2 i3 ga] gid2-da ma2 gur-ra / u3 [i3] ga e2-gal-la kux(DU)-ra / a-ra2 1(disz@t)-kam"
+  },
+  {
+   "p": "P141537",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 10,
+   "men": 3,
+   "kind": "one way",
+   "text": "3(disz) gurusz u4 1(u)-sze3 / a-pi4-sal4{ki}-ta nibru{ki}-sze3 / ma2 i3 ga ku6? gid2-da i3 ga / ku6? e2-gal-la kux(DU)-ra u3 ma2 [gir]-ra / a-ra2 2(disz@t)-kam"
+  },
+  {
+   "p": "P141537",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 10,
+   "men": 3,
+   "kind": "there and back",
+   "text": "3(disz) gurusz u4 1(u)-sze3 / a-pi4-sal4{ki}-ta nibru{ki}-sze3 / ma2 i3 ga [gid2-da] i3 ga e2-gal-la <kux(DU)-ra> u3 ma2 gur-ra / a-ra2 3(disz@t)-kam"
+  },
+  {
+   "p": "P141537",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 11,
+   "men": 4,
+   "kind": "there and back",
+   "text": "4(disz) gurusz u4 1(u) 1(disz)-sze3 / a-pi4-sal4{ki}-ta nibru#{ki}-sze3 / ma2 i3 ga gid2-[da u3 i3] ga# e2-gal-[la] kux(DU)-ra u3 ma2 gur-ra / a-ra2 1(disz@t)-kam [u3!?]"
+  },
+  {
+   "p": "P141537",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 10,
+   "men": null,
+   "kind": "there and back",
+   "text": "[...] gurusz u4 1(u)-sze3 / [a]-pi4#-sal4{ki}-ta nibru{ki}-sze3 / [ma2 i3] ga# gid2-da i3 ga e2-gal-la kux(DU)-ra u3 ma2 gur-ra / [a]-ra2 2(disz@t)-kam-asz / [u3?] lu2-{d}szara2"
+  },
+  {
+   "p": "P142825",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 2,
+   "men": 12,
+   "kind": "mixed",
+   "text": "u4 2(disz)-sze3 ma2 ba-al-la / nig2 na-gab2-tum bala-a-ri kux(KWU147)-ra / umma{ki}-ta nibru{ki}-sze3 ma2 gid2-da ma2 diri-ga"
+  },
+  {
+   "p": "P143608",
+   "from": "Umma",
+   "to": "Apisal",
+   "days": 2,
+   "men": 9,
+   "kind": "mixed",
+   "text": "9(disz) gurusz u4 2(disz)-sze3 / umma{ki}-ta / a-pi4-sal4{ki}-sze3 / ma2 diri-a u3 ma2 gur-ra"
+  },
+  {
+   "p": "P144768",
+   "from": "Umma",
+   "to": "Zabalam",
+   "days": 1,
+   "men": 15,
+   "kind": "mixed",
+   "text": "u4 1(disz)-sze3 umma{ki}-ta / zabala{ki}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P235633",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 18,
+   "men": 4,
+   "kind": "mixed",
+   "text": "4(disz) gurusz u4 1(u) 8(disz)-sze3# / kar umma#{ki}-ta / sze ma2 a-si-ga# / nibru{ki}-sze3 / ma2 sze gid2-da# / u3 ma2# sze# ba#-[al-la]"
+  },
+  {
+   "p": "P290173",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 13,
+   "men": 20,
+   "kind": "mixed",
+   "text": "2(u) gurusz u4 1(u) 3(disz)-sze3 / ma2 gid2-da ma2 diri-ga umma{ki}-ta / nibru{ki}-sze3 / gi {gesz}ma-nu [de6-a]"
+  },
+  {
+   "p": "P290563",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 8,
+   "men": 1,
+   "kind": "one way",
+   "text": "1(disz) gurusz u4 8(disz)-sze3 / a-pi4-sal4{ki}-ta / nibru{ki}-sze3 / [ma2 ...] ga gid2-da"
+  },
+  {
+   "p": "P291146",
+   "from": "Apisal",
+   "to": "Nippur",
+   "days": 10,
+   "men": 2,
+   "kind": "one way",
+   "text": "2(disz) gurusz u4 1(u)-sze3 / a-pi4-sal4[{ki}-ta] / nibru{ki}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P292521",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 18,
+   "men": 18,
+   "kind": "mixed",
+   "text": "1(u) 8(disz) gurusz u4 1(u) 8(disz)-sze3 / umma{ki}-ta / nibru{ki}-sze3 / ma2 dug sila3 ib2-gid2 / ma2 ba-al-la ma2 gur-ra / ma2-bi 3(disz)-am3"
+  },
+  {
+   "p": "P312544",
+   "from": "Apisal",
+   "to": "Umma",
+   "days": 4,
+   "men": 3,
+   "kind": "mixed",
+   "text": "3(disz) gurusz u4 4(disz)-sze3 / a-pi4-sal4{ki}-ta / umma{ki}-sze3 ma2 gur-ra"
+  },
+  {
+   "p": "P324410",
+   "from": "Garshana",
+   "to": "Nippur",
+   "days": 4,
+   "men": null,
+   "kind": "mixed",
+   "text": "u4 4(disz)-[sze3] / ma2 {gesz}dusu hi-a / gar-sza-an-na{ki}-ta / nibru{ki}-sze3 / in-bu-sa-a / zi-ga me-{d}isztaran / ba-zi"
+  },
+  {
+   "p": "P324740",
+   "from": "Garshana",
+   "to": "Umma",
+   "days": 1,
+   "men": null,
+   "kind": "mixed",
+   "text": "u4 1(disz)-[sze3] / ma2 nin-zi-sza3-gal2 / gar-sza-an-na{ki}-ta / umma{ki}-sze3 in-bu-sza-a / zi-ga szu-kab-ta2 / ba-zi"
+  },
+  {
+   "p": "P329418",
+   "from": "Uruk",
+   "to": "Garshana",
+   "days": 11,
+   "men": 1,
+   "kind": "one way",
+   "text": "1(disz) gurusz u4 1(u) 1(disz)-sze3 / ma2 dida unu{ki}-ta / gar-sza-an-na-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P330235",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 10,
+   "men": 1,
+   "kind": "one way",
+   "text": "1(disz) gurusz u4 1(u)-sze3 / umma{ki}-ta / nibru{ki}-sze3 ma2 i3 gid2-da / u3 i3 e2-gal-la ku4-ra"
+  },
+  {
+   "p": "P330527",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 3,
+   "men": 6,
+   "kind": "mixed",
+   "text": "6(disz) gurusz u4 3(disz)-sze3 / ma2 ba-al-la / umma{ki}-ta / nibru{ki}-sze3 / ma2 zi3 gid2-da"
+  },
+  {
+   "p": "P339624",
+   "from": "Umma",
+   "to": "Tummal",
+   "days": 2,
+   "men": null,
+   "kind": "one way",
+   "text": "u4 2(disz)-sze3 umma{ki}-ta / tum-malx(TUR3){ki}-sze3 / ma2 hun-ga2 im-si-ka gid2-da"
+  },
+  {
+   "p": "P340137",
+   "from": "Umma",
+   "to": "Nippur",
+   "days": 22,
+   "men": null,
+   "kind": "raft",
+   "text": "u4 2(u) 2(disz)-sze3 / sze-bi 2(asz) 4(barig) 4(ban2) gur / ma2-la2-a {gesz}ma-nu umma{ki}-ta / nibru{ki}-sze3 de6-a"
+  },
+  {
+   "p": "P340440",
+   "from": "Irisagrig",
+   "to": "Nippur",
+   "days": 35,
+   "men": 12,
+   "kind": "raft",
+   "text": "1(u) 2(disz) gurusz u4 3(u) 5(disz)-sze3 / ma2-la2-a iri-sa12-rig7{ki}-ta / nibru{ki}-sze3 a-ra2 2(disz)-kam ib2-gid2"
+  },
+  {
+   "p": "P341045",
+   "from": "Irisagrig",
+   "to": "Umma",
+   "days": 4,
+   "men": 19,
+   "kind": "raft",
+   "text": "2(u) la2 1(disz) gurusz u4 4(disz)-sze3 / iri-sa12-rig7{ki}-ta / umma{ki}-sze3 ma2-la2-a gi kesz2-da"
+  },
+  {
+   "p": "P341126",
+   "from": "Umma",
+   "to": "Tummal",
+   "days": 7.5,
+   "men": 15,
+   "kind": "one way",
+   "text": "1(u) 5(disz) gurusz u4 7(disz) 1/2(disz)-sze3 umma{ki}-ta / tum-malx(TUR3){ma}{ki}-sze3 ma2 ninda gid2-da"
+  },
+  {
+   "p": "P375536",
+   "from": "Umma",
+   "to": "Irisagrig",
+   "days": 4,
+   "men": 8,
+   "kind": "one way",
+   "text": "8(disz) gurusz u4 4(disz)-sze3 kar umma{ki}-ta / iri-sa12-rigx(|PA.MUNUS.HUB2.DU|){ki}-sze3 ma2 gid2-da"
+  },
+  {
+   "p": "P390932",
+   "from": "Nippur",
+   "to": "Tummal",
+   "days": 6,
+   "men": 10,
+   "kind": "one way",
+   "text": "u4 6(disz)-sze3 nibru{ki}-ta / tum-malx(TUR3){ki}-sze3 ma2 gid2-da [...]"
+  },
+  {
+   "p": "P416117",
+   "from": "Girsu",
+   "to": "Nippur",
+   "days": 14,
+   "men": 19,
+   "kind": "one way",
+   "text": "2(u) la2 1(disz) gurusz u4 1(u) 4(disz)-sze3 / ma2 dabin-da gid2-da sza3 gir2-su{ki}-ta / nibru{ki}-sze3"
+  }
+ ]
+}
