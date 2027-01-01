@@ -27,8 +27,8 @@ def coordinates(p, bits=40):
     return lines
 
 
-def native(p, cases, crossings, prior, jobs, *, free551=False):
-    lines = coordinates(p)
+def run_native(p, cases, crossings, prior, jobs, *, fine=False):
+    lines = coordinates(p, 44 if fine else 40)
     for group in (cases, crossings):
         lines.append([len(group)])
         lines.extend(group)
@@ -39,10 +39,16 @@ def native(p, cases, crossings, prior, jobs, *, free551=False):
     source = Path(__file__).with_suffix(".cpp")
     with TemporaryDirectory() as tmp:
         binary = Path(tmp)/"turn"
-        subprocess.run(["g++", "-O3", "-std=c++20", source, "-o", binary], check=True)
+        flags = ["-DSEVEN_FINE_GRID", "-ftrapv"] if fine else []
+        subprocess.run(["g++", "-O3", "-std=c++20", *flags, source, "-o", binary], check=True)
         result = subprocess.run([binary], input=data, check=True, text=True, stdout=subprocess.PIPE)
     counts = tuple(map(int, result.stdout.split()))
     print("jobs, visits, empty, bridge contacts, both roots excluded", counts)
+    return counts
+
+
+def native(p, cases, crossings, prior, jobs, *, free551=False):
+    counts = run_native(p, cases, crossings, prior, jobs)
     expected = (18, 121382, 2, 695, 60003) if free551 else (18, 120778, 2, 674, 59722)
     assert counts == expected
 
