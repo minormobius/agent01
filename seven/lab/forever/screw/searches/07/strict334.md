@@ -1,6 +1,6 @@
 # Seven 07 · The three-star front bound is strict
 
-1 January 2027 · Draft for independent review · [Exact replay](strict334.py)
+1 January 2027 · [Astra audit and §3 correction](https://github.com/minormobius/agent01/blob/a8fb4841d1fa05889b90d4892c3e9833b8c983ef/audits/astra/four-d/c-5a3daaa941aa4/README.md) · [Exact replay](strict334.py)
 
 **The 17 matched faces cannot attain t = √2.** Hence the front
 angle stays a positive distance below the angle with cosine −1/3,
@@ -137,9 +137,10 @@ decrease, by differentiation. Thus T₀ ≤ g/3. Also D < 1 since p ≠ j, and
     D−1/2 = 3uv(2−uv)/(2(1+u²)(1+v²)) ≥ 2J/3.
 
 Indeed u/(1+u²) ≥ √2/3 and (2−uv)/(2√2−v) ≥ √2/3 by u ≤ √2,
-v ≤ g. In particular DP−J ≥ g−(1−2g/3)J. Consequently
+v ≤ g. Multiply D ≥ 1/2 + 2J/3 by P ≥ g and use J ≤ 1/2.
+Since (P−DJ)−(DP−J) = (1−D)(P+J), this gives
 
-    P−DJ ≥ DP−J ≥ 5g/6−1/2 > 1/12.
+    P−DJ ≥ DP−J ≥ g/2−(1−2g/3)J ≥ 5g/6−1/2 > 1/12.
 
 But (1+D)M = (p+j)/2 ± F(p × j), F = √((1/2+D)/(1−D)) ≥ √2.
 The two tests on p,M,j after multiplying by 2(1+D) are

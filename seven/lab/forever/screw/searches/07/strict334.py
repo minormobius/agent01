@@ -94,7 +94,23 @@ def negative(b, c, X):
     e = scale(root(2), sub(b, scale(half, add(X, c))))
     assert cross(c, e) == d and dot(e, e) == one
     assert g.positive()
-    assert (5 * g * q(1, 6) - half - q(1, 12)).positive()
+    # Section 3. Expand the gaps in the chain in nonnegative factors.
+    slope = one - q(2, 3) * g
+    floor = 5 * g * q(1, 6) - half
+    assert slope.positive() and (floor - q(1, 12)).positive()
+    for D, P, J in product((zero, one), repeat=3):  # multilinear identities
+        lower = half * g - slope * J
+        assert P - D * J - (D * P - J) == (one - D) * (P + J)
+        assert D * P - J - lower == D * (P - g) + g * (D - half - q(2, 3) * J)
+        assert lower - floor == slope * (half - J)
+    # Astra's u = sqrt(2), v = 0 counterexample to the old intercept g.
+    endpoint = add(
+        scale(q(1, 3), sub(scale(2, c), b)), scale(-q(2, 3) * root(2) * h, w)
+    )
+    value = dot(endpoint, c) * dot(endpoint, d) - dot(c, d)
+    assert (
+        value == q(5, 12) and (g - value).positive() and (value - half * g).positive()
+    )
     assert (2 * g - one).positive() and (3 * one - 2 * root(2)).positive()
     # Use scaled p,j. Grid size exceeds each polynomial degree.
     grid = [q(i, 4) for i in range(7)]
