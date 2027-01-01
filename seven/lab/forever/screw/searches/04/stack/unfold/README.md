@@ -1057,7 +1057,7 @@ So far that trades one place for another. [eject.py](eject.py) makes a search of
 | `ring_292` | 292 | 76 | 0.021 | 1.605 | 558 / 261 / 131 |
 | `swap_304` | 304 | 76 | 0.027 | 1.605 | 567 / 308 / 138 |
 
-(Certified, one piece, Euler number 1, plain check passed, no pair against the order.) **The slid apart pairs keep rising** (118 at 261 triangles, 202 at 280, 308 at 304), so the order is tested in an ever smaller part of the sheet. Pulling the 280 back towards the fold was tried once and refused for two pairs against the order (corrected: this said a crossing; our program printed "crossing" for every refusal). See "Pulled back, the order returns".
+(Certified, one piece, Euler number 1, plain check passed, no pair against the order.) **The slid apart pairs keep rising** (118 at 261 triangles, 202 at 280, 308 at 304), so the order is tested in an ever smaller part of the sheet. Pulling the 280 back towards the fold was tried once and was refused; that decides nothing. (Corrected: this said it ended in a crossing. Until 1 January our program printed "crossing" for every refusal, also when only the order was wrong. Two pairs were against the order in that run; whether anything crossed as well, the log does not say.) See "Pulled back, the order returns".
 
 ### Let the order slip on the way
 
@@ -1108,7 +1108,7 @@ Most of it came in the last half hour (320 to 333, 78 to 83). One run; two other
 
 (All certified, one piece, Euler number 1, plain check passed.) On the way some pairs were against the order, and they came right again. So much of the drift is slack and can be taken back, at the price of smaller gaps. What is left: 206 pairs still apart, the farthest corner still at 1.71, and the steps get smaller, so it will not reach the distance of the small sheets this way.
 
-**What is not shown.** The 333 has not been pulled back yet. One of the 20 corners of the 124 is open in it, taken off by a swap and not yet relaid. And this is all about a finite patch of three to four rings: that the order can be restored in it says nothing about going on for ever.
+**What is not shown.** The 333 has not been pulled back yet. One of the 20 corners of the 124 is open in it, where triangle 289 was taken off by a swap; the one attempt to lay it again failed. And this is all about a finite patch of three to four rings: that the order can be restored in it says nothing about going on for ever.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
