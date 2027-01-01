@@ -67,8 +67,9 @@ if os.environ.get('SPIN') and LAID and not np.isnan(X).any():
 def dist(p,q):      # lower bound good enough to choose what to watch: sampled points of both triangles
     return np.sqrt(((p[:,None]-q[None])**2).sum(2).min())
 W_=np.array([[i,j,6-i-j] for i in range(7) for j in range(7-i)])/6.;Q_=np.einsum('sk,tkz->tsz',W_,X[T]);cen=X[T].mean(1)
-for a,b in FAR:
-    if np.linalg.norm(cen[a]-cen[b])<1.2+NEAR and dist(Q_[a],Q_[b])<NEAR: PR_.append((a,b,set(T[a])&set(T[b]),'far'))
+LV_={v for v,_ in LAID};QA_=[(np.einsum('sk,tkz->tsz',W_,Y[T]),Y[T].mean(1)) for Y in ALT] if len(ALT)>1 or not np.allclose(ALT[0],X) else []
+for a,b in FAR:      # watch what comes near in ANY slot that will be tried, not only at the first guess
+    if (np.linalg.norm(cen[a]-cen[b])<1.2+NEAR and dist(Q_[a],Q_[b])<NEAR) or ((LV_&(set(T[a])|set(T[b]))) and any(np.linalg.norm(C2[a]-C2[b])<1.2+NEAR and dist(Q2[a],Q2[b])<NEAR for Q2,C2 in QA_)): PR_.append((a,b,set(T[a])&set(T[b]),'far'))
 exec(S0[CUT0:S0.index("if os.environ.get('PULL'): pull(")])
 oo=[lit(*p) for p in map(tuple,json.load(open(os.environ['ORDER']))['order'])];assert SV.solve(assumptions=oo);mo=set(SV.get_model())
 OLD={(tuple(a),tuple(b)):np.array(n) for a,b,n in D.get('planes',[])}
@@ -82,6 +83,7 @@ def gap(k,N,x):
     a,b,sh,_=PR_[k];va=[N@x[v] for v in T[a] if v not in sh];vb=[N@x[v] for v in T[b] if v not in sh]
     if sh: o=N@x[next(iter(sh))];return min(min(va)-o,o-max(vb))
     return (min(va)-max(vb))/2
+ACTUAL=actual;GAPF=gap
 def start(x):
     R=[frame(x,t)@frame(P0,t).T for t in T];N=np.zeros((np_,3));new=[]
     for k,(a,b,sh,cs) in enumerate(PR_):
@@ -159,22 +161,36 @@ if os.environ.get('SPIN') and LAID and os.environ.get('QUICK'):      # a triangl
         if max(map(abs,L_))<1e-9 and abs(Y-P0).max()<=RH+.02 and wrg(Y)==0 and not crossing(Y):
             kn={tuple(k[0]+k[1]):1 for k in []};json.dump({'P':Y.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':.01,'planes':D.get('planes',[])},open(out,'w'));print(f'GROW {len(faces)} triangles margin 1.0e-02 OPEN moved {abs(Y-P0).max():.3f} wrong 0 watched {np_} laid {time.time()-T0:.0f}s',flush=True);sys.exit()
 if os.environ.get('QONLY'): print(f'GROW {len(faces)} not clear {time.time()-T0:.0f}s');sys.exit()
-for tr in range(int(os.environ.get('TRY','2'))):
-    X=ALT[tr%len(ALT)] if os.environ.get('SPIN') else X
-    x=newton(X+(rnd.normal(size=X.shape)*.01*(tr//len(ALT) if os.environ.get('SPIN') else tr))*(1 if FRZ is None else (~FRZ).reshape(m,3)))
-    if not np.isfinite(x).all(): continue
-    if abs(x-P0).max()>RH+float(os.environ.get('SLACK','.35')) and FRZ is not None: wr=-1;continue
-    if abs(x-P0).max()>RH and FRZ is None: x=newton(P0+(X-P0)*.95*RH/abs(X-P0).max())
-    N,nn=start(x)
-    if os.environ.get('DRAW') or os.environ.get('HOME_'):
-        ix_={int(z):k for k,z in enumerate(used)};ia,ib=(ix_[int(z)] for z in os.environ['DRAW'].split(',')) if os.environ.get('DRAW') else (None,None);hm=[ix_[int(z)] for z in os.environ.get('HOME_','').split(',') if z and int(z) in ix_];x0=x.copy();lg=[]
-        for rd in range(int(os.environ.get('RDS','2'))):
-            t,x,N1,c1=climb(x,N,RH,15,float(os.environ.get('GOAL','4e-3')));t,x,N1,c1,hs=draw(x,N1,RH,ia,ib,float(os.environ.get('TAU','1e-3')),int(os.environ.get('ITS','40')),home=hm,kd=3. if ia is not None else 1.);N=N1;lg.append(f'{hs[0]:.3f}->{hs[-1]:.3f}')
-            if (ia is not None and abs(np.linalg.norm(x[ia]-x[ib])-1)<.04) or len(hs)<3 or hs[0]-hs[-1]<2e-3: break
-        print('DREW',' '.join(lg),('ends %.2f->%.2f'%(np.linalg.norm(x0[ia]-x0[ib]),np.linalg.norm(x[ia]-x[ib])) if ia is not None else ''),f'margin {t:.1e} {time.time()-T0:.0f}s',flush=True)
-    else: t,x,N1,c1=climb(x,N,RH,int(os.environ.get('ITS','25')),float(os.environ.get('GOAL','2e-4')))
+BEST_=[]
+TR_=list(range(int(os.environ.get('TRY','2'))));PH2=int(os.environ.get('BESTOF','0'))      # BESTOF=k: a short try (EACH) at every slot, then the k nearest to clear go on for EACH2
+if PH2: TR_=list(range(min(len(TR_),len(ALT)+2)))+[('go',k_) for k_ in range(PH2)]
+for tr in TR_:
+    if isinstance(tr,tuple):
+      BEST_.sort(key=lambda z:-z[0]) if tr[1]==0 else None
+      if tr[1]>=len(BEST_): break
+      t0_,x,N,wr0=BEST_[tr[1]];os.environ['EACH']=os.environ.get('EACH2','60');NN_=NEWP;NEWP=NEWP
+      t,x,N1,c1=climb(x,N,RH,int(os.environ.get('ITS2','150')),float(os.environ.get('GOAL','2e-4')))
+    else:
+        X=ALT[tr%len(ALT)] if os.environ.get('SPIN') else X
+        x=newton(X+(rnd.normal(size=X.shape)*.01*(tr//len(ALT) if os.environ.get('SPIN') else tr))*(1 if FRZ is None else (~FRZ).reshape(m,3)))
+        if not np.isfinite(x).all(): continue
+        if abs(x-P0).max()>RH+float(os.environ.get('SLACK','.35')) and FRZ is not None: wr=-1;continue
+        if abs(x-P0).max()>RH and FRZ is None: x=newton(P0+(X-P0)*.95*RH/abs(X-P0).max())
+        N,nn=start(x)
+        if os.environ.get('DRAW') or os.environ.get('HOME_'):
+            ix_={int(z):k for k,z in enumerate(used)};ia,ib=(ix_[int(z)] for z in os.environ['DRAW'].split(',')) if os.environ.get('DRAW') else (None,None);hm=[ix_[int(z)] for z in os.environ.get('HOME_','').split(',') if z and int(z) in ix_];x0=x.copy();lg=[]
+            for rd in range(int(os.environ.get('RDS','2'))):
+                t,x,N1,c1=climb(x,N,RH,15,float(os.environ.get('GOAL','4e-3')));t,x,N1,c1,hs=draw(x,N1,RH,ia,ib,float(os.environ.get('TAU','1e-3')),int(os.environ.get('ITS','40')),home=hm,kd=3. if ia is not None else 1.);N=N1;lg.append(f'{hs[0]:.3f}->{hs[-1]:.3f}')
+                if (ia is not None and abs(np.linalg.norm(x[ia]-x[ib])-1)<.04) or len(hs)<3 or hs[0]-hs[-1]<2e-3: break
+            print('DREW',' '.join(lg),('ends %.2f->%.2f'%(np.linalg.norm(x0[ia]-x0[ib]),np.linalg.norm(x[ia]-x[ib])) if ia is not None else ''),f'margin {t:.1e} {time.time()-T0:.0f}s',flush=True)
+        else: t,x,N1,c1=climb(x,N,RH,int(os.environ.get('ITS','25')),float(os.environ.get('GOAL','2e-4')))
+    if PH2 and not isinstance(tr,tuple): BEST_.append((t,x.copy(),N1.copy(),0))
     cr=crossing(x) if t>1e-7 else ['no gap'];wr=sum((lit(a,b) in mo)!=v for (a,b),v in realised(x).items());ok=t>1e-7 and not cr and (wr==0 or not os.environ.get('STRICT'))
     if best is None or t>best[0]: best=(t,ok,len(cr))
+    if os.environ.get('WHYNOT'):
+        s_=rs*((N1[rk]*x[rv]).sum(1)-c1[rk]);p_=np.full(np_,9.);np.minimum.at(p_,rk,s_);e_=abs((N1[qk]*x[qv]).sum(1)-c1[qk]);F_=FRP if FRP is not None else np.zeros(np_,bool);ix=[int(used[v]) for v in range(m)]
+        print('     margin of moving pairs %.1e, of frozen pairs %.1e | plane misses its shared corner by: moving %.1e, frozen %.1e'%(p_[~F_].min(),p_[F_].min() if F_.any() else 9,e_[~F_[qk]].max(),e_[F_[qk]].max() if F_[qk].any() else 0),'| crossing',[(cr_ if isinstance(cr_,str) else [[ix[v] for v in T[z]] for z in cr_[:2]],[bool(all(FRZ[3*v] for v in T[z])) for z in cr_[:2]] if not isinstance(cr_,str) else '',[k for k,q in enumerate(PR_) if not isinstance(cr_,str) and set(q[:2])==set(cr_[:2])]) for cr_ in list(cr)[:3]],flush=True)
+    if os.environ.get('SLOTLOG'): print(f'   slot {tr}: gap {t:.1e}, against the order {wr}, crossings {len(cr)}, {time.time()-T0:.0f}s',flush=True)
     ok=ok and _exact(x)
     if best[0]==t: best=(t,ok,len(cr))
     if ok: json.dump({'P':x.tolist(),'ids':[int(v) for v in used],'T':T.tolist(),'fold':P0.tolist(),'t':t,'planes':[[key(a),key(b),n.tolist()] for (a,b,_,_),n in zip(PR_,N1)]},open(out,'w'));break

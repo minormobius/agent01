@@ -967,6 +967,8 @@ The question left open above: if the deepest corners never move again, can the r
 | **`held_261`** | **261** | **68** | **15** | **0.021** | **1.211** |
 | `ring_247` (nothing frozen, for comparison) | 247 | 64 | | 0.026 | 0.955 |
 
+(Later: freezing does cost room, see "A fault in every climbing step".)
+
 **So far, yes.** From the 232 to the 261 the 12 corners two steps in moved by exactly 0, and 3 more have moved by exactly 0 since the 245. Meanwhile 8 corners were shut and the sheet was opened wide three times. The last opening ends as wide as the start. In the same 46 minutes, with two workers each, the frozen run shut 4 corners and the free run 1. That is one run each from different sheets, so it only says that freezing did not visibly slow it down.
 
 (All certified, one piece, Euler number 1, plain check passed, no pair against the order. In `held_261` 535 pairs are as filed, 118 are slid apart and 131 outer pairs have no reference.)
@@ -1004,6 +1006,31 @@ One run each, so small differences mean nothing. But at 507 every slot for one t
 Shutting 156 also put one more corner two steps from the rim, so the frozen set can grow again: the next run starts with 16.
 
 **Negative: the program was not the obstacle this time.** Two faults turned up in the step that lays a triangle: it did not watch pairs that come close only in some slots, and rounding in frozen pairs kept its stop test from firing. With both mended the blocked triangles (137, 195, 249, 250) were still blocked and laying was no faster, so the mended version is not in use. Starting from these sheets, with moves of 4 steps and room 1.0, no slot we tried went on. That does not show that they are stuck from every shape of the sheet: 156 shut from the same start.
+
+### A fault in every climbing step, and what freezing really costs
+
+At 280 triangles and 73 finished corners the sheet, with 16 corners frozen, opened only to 0.0005 and then crept to 0.003. The run with almost nothing frozen did no better, which makes no sense: it may do everything the others may. That led to the fault.
+
+**The fault.** Two triangles that share an edge get a plane between them that must contain the whole edge. After each move the program put planes of pairs it was not watching back through **one** end only. The plane then missed the other end a little, and this error was charged against the move. Good moves were refused (in the first step the true gap rose from 0.00247 to 0.00272 and the move was thrown away), until the step size had shrunk to nothing. This is also what lay behind the collapsing step size in the section above. Now every plane is put back exactly, turned to contain a shared edge and shifted to a shared corner ([near_ease.py](near_ease.py), `tidy`). Results already published stand, since every sheet is checked without these planes.
+
+**Freezing does cost room.** The same tight sheet, the same settings, the repaired program, about 8 minutes each (gap here is the margin in the programme, a little under half of the distance between parts):
+
+| Corners frozen | Smallest gap reached | |
+| ---: | ---: | --- |
+| 1 | **0.013** | goal reached, in about 10 steps |
+| 12 | 0.0045 | still rising slowly |
+| 16 | 0.0035 | still rising slowly |
+
+This corrects the section "The sheet grows and re-opens with its inside frozen", where freezing seemed to cost nothing. It does not stop the sheet from growing so far (12 corners have moved by exactly 0 from the 232 to the 280), but what is left gets smaller: 0.01 at 261 triangles, 0.0035 at 280. For a sheet that goes on for ever the gaps may shrink, as long as the rest can always go on; whether it can is open, and this is a point against freezing corners only two steps from the rim. The next test needs a deeper sheet, and freezing later.
+
+**What the repair does not do.** The four triangles of the section above (137, 195, 249, 250) are still blocked. Triangles that do go on leave about twice the gap at three of four places (0.010 against 0.005), in about the same time.
+
+| Sheet | Triangles | Finished corners, of 106 | Smallest gap | Farthest corner | Pairs slid apart |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **`wide_280`** | **280** | **73** | 0.028 | 1.605 | 202 |
+| `held_280` (16 frozen) | 280 | 73 | 0.0072 | 1.605 | 180 |
+
+(Certified, one piece, Euler number 1, plain check passed, no pair against the order; in `wide_280` 534 pairs are as filed and 128 outer pairs have no reference.) In `wide_280` 31 of 209 corners are more than 1 from the fold, the median corner 0.61. Pairs slid apart have gone from 118 (261 triangles) to 155 (268) to 202. So the order is tested in fewer and fewer places, and with this much room the sheet follows the repeating order only loosely.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -1063,7 +1090,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (36 corners left in `held_268`); then the sheet is the 396.
+1. Shut the whole ring round the 124 (33 corners left in `wide_280`); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?

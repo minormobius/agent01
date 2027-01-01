@@ -35,17 +35,40 @@ def newton(x):
         J=csr_matrix((np.c_[w,-w].ravel(),(np.repeat(np.arange(ne),6),np.c_[3*E[:,[0]]+[0,1,2],3*E[:,[1]]+[0,1,2]].ravel())),shape=(ne,n3));x=x+(J.T@splu((J@J.T).tocsc()+1e-13*csr_matrix(np.eye(ne)).tocsc()).solve(g)).reshape(m,3)
     return x
 FRZ=None;FRP=None;NEWP=None
+HG_=[(k,*sorted(sh)[:2]) for k,(a,b,sh,_) in enumerate(PR_) if len(sh)>=2];HG_=np.array(HG_,int).reshape(-1,3);ON_=np.array([(k,next(iter(sh))) for k,(a,b,sh,_) in enumerate(PR_) if sh],int).reshape(-1,2)
+def tidy(N,c,x):
+    "planes put back exactly through what the two triangles share: turned to contain a shared edge, shifted to a shared corner. Nothing else changes"
+    N,c=N.copy(),c.copy()
+    if len(HG_): k,u,v=HG_.T;d=x[v]-x[u];n=N[k]-((N[k]*d).sum(1)/(d*d).sum(1))[:,None]*d;N[k]=n/np.linalg.norm(n,axis=1)[:,None]
+    if len(ON_): k,u=ON_.T;c[k]=(N[k]*x[u]).sum(1)
+    return N,c
+def CEN(k,n,x):
+    a,b,sh,_=PR_[k]
+    if sh: return n@x[next(iter(sh))]
+    return ((x[T[a]]@n).min()+(x[T[b]]@n).max())/2
 def climb(x,N,rho,its=30,goal=None,pin=None):
     "sequential linear programmes for: worst margin (weighted) + average margin up to a cap; only pairs that one step could bring under the cap are in the programme"
     c=np.zeros(np_);cap=float(os.environ.get('CAP','1'))*.3*rho/3;KT=float(os.environ.get('KT','3'));full=not os.environ.get('WATCH')
     for k,(a,b,sh,_) in enumerate(PR_): va=N[k]@x[T[a]].T;vb=N[k]@x[T[b]].T;c[k]=(va.min()+vb.max())/2 if not sh else N[k]@x[next(iter(sh))]
     dl=float(os.environ.get('DL','.1667'))*rho
     def per(x,N,c):
-        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);p=p if FRP is None else np.where(FRP,9.,p);return p,(abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
+        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);p=p if FRP is None else np.where(FRP,9.,p);return p,(np.where(FRP[qk],0.,abs((N[qk]*x[qv]).sum(1)-c[qk])) if len(qk) and FRP is not None else abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
     def merit(p,e): t=p.min()-e.max();return t,KT*t+np.minimum(p,cap).mean()
+    if not os.environ.get('NOTIDY'): N,c=tidy(N,c,x)
     p,e=per(x,N,c);t,cur=merit(p,e);small=0;p00=p.copy();TARG=(lambda g:np.where(NEWP,g,np.minimum(g,.97*p00))) if NEWP is not None else None      # a pair that was tight before need only stay as it was
     if os.environ.get('WHY'): k=int(p.argmin());print('WHY start',t,'tight pair',[int(v) for v in np.argsort(p)[:3]],'moving corners',[[int(~FRZ[3*v]) if FRZ is not None else 1 for v in T[q]] for q in PR_[k][:2]],flush=True)
-    t0=time.time();lim=float(os.environ.get('EACH','999'))
+    t0=time.time();lim=float(os.environ.get('EACH','999'));RF=os.environ.get('REFRESH','');dl0=dl;left=int(os.environ.get('RFN','3'));tl=t;it0=0
+    def again(x,N,c,t,cur,p,e,dl):
+        N,c=N.copy(),c.copy();t1=t;nch=0
+        if 'N' in RF:      # new widest planes for the tight pairs, kept where they are wider
+            L=[k for k in np.argsort(p)[:400] if p[k]<cap];A_=ACTUAL(L,x)
+            for k,n_ in zip(L,A_):
+                if np.isfinite(n_).all() and N[k]@n_>0 and GAPF(k,n_,x)>GAPF(k,N[k],x)+1e-9: N[k]=n_;nch+=1;c[k]=CEN(k,N[k],x)
+        if 'C' in RF:
+            for k in range(np_): c[k]=CEN(k,N[k],x)
+        p,e=per(x,N,c);t,cur=merit(p,e)
+        if os.environ.get('LOG') or os.environ.get('SHOWRF'): print(f'   refresh {RF}: {t1:.2e} -> {t:.2e}, {nch} planes changed, step {dl:.1e} -> {dl0 if "D" in RF else dl:.1e}, {time.time()-t0:.0f}s',flush=True)
+        return x,N,c,t,cur,p,e,(dl0 if 'D' in RF else max(dl,1e-4*rho))
     for it in range(its):
         if time.time()-t0>lim: break
         need=np.zeros(np_,bool);need[p<cap+6*dl]=True;need[qk[e>1e-9]] = True
@@ -68,12 +91,13 @@ def climb(x,N,rho,its=30,goal=None,pin=None):
         if r.x is None: dl*=2 if it<3 else .4;continue
         d=r.x[:n3].reshape(m,3);q=r.x[n3:n3+4*na].reshape(na,4);N2,c2=N.copy(),c.copy();Nn=Na+q[:,:3];l=np.linalg.norm(Nn,axis=1);N2[act]=Nn/l[:,None];c2[act]=(ca+q[:,3])/l;x2=newton(x+d)
         if not np.isfinite(x2).all(): dl*=.3;continue
-        if (not full or FRZ is not None) and len(qk):      # planes nobody watched must still pass through the corner their two triangles share
-            un=~need[qk];c2[qk[un]]=(N2[qk[un]]*x2[qv[un]]).sum(1)
+        N2,c2=tidy(N2,c2,x2)
         p2,e2=per(x2,N2,c2);t2,new=merit(p2,e2)
         if new>cur+1e-13:
             small=small+1 if new-cur<1e-3*abs(cur) else 0;x,N,c,cur,t,p,e=x2,N2,c2,new,t2,p2,e2;dl=min(dl*1.6,rho/3)
-            if small>=4: break
+            if small>=4:
+                if RF and left and (goal is None or t<goal): x,N,c,t,cur,p,e,dl=again(x,N,c,t,cur,p,e,dl);small=0;left-=1;continue
+                break
         else: dl*=.35
         if os.environ.get('WHY') and it%5==0: k=int(p.argmin());print(f'WHY step {it} {t:.1e} old {p[~NEWP].min():.1e} new {p[NEWP].min():.1e} dl {dl:.1e} {time.time()-t0:.0f}s',[[int(~FRZ[3*v]) for v in T[q]] for q in PR_[k][:2]],flush=True)
         if os.environ.get('LOG'): print(f'   {time.time()-T0:.0f}s step {it} worst {t:.2e} watched {na} trust {dl:.1e}',flush=True)
@@ -81,7 +105,9 @@ def climb(x,N,rho,its=30,goal=None,pin=None):
             th=(th+[t]) if it else [t]
             if t<0 and it>=10 and t<.88*th[max(0,len(th)-7)]: break      # jammed: the overlap hardly shrinks any more
             if t>0 and goal is not None and p[NEWP].min()>goal and len(th)>3 and t<1.05*th[-4] and e.max()<1e-9: break      # the new one is clear, the rest no longer opens
-        if dl<1e-7*rho: break
+        if dl<(1e-4 if RF and left else 1e-7)*rho:
+            if RF and left: x,N,c,t,cur,p,e,dl=again(x,N,c,t,cur,p,e,dl);small=0;left-=1;continue
+            break
         if goal is not None and (t>goal or (TARG is not None and (p>=TARG(goal)).all() and e.max()<1e-9)): break
     return t,x,N,c
 def draw(x,N,rho,A_,B_,tau,its=60,pin=None,stop=1.01,home=(),kd=1.):
@@ -91,8 +117,9 @@ def draw(x,N,rho,A_,B_,tau,its=60,pin=None,stop=1.01,home=(),kd=1.):
     for k,(a,b,sh,_) in enumerate(PR_): va=N[k]@x[T[a]].T;vb=N[k]@x[T[b]].T;c[k]=(va.min()+vb.max())/2 if not sh else N[k]@x[next(iter(sh))]
     dl=float(os.environ.get('DL','.1667'))*rho
     def per(x,N,c):
-        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);p=p if FRP is None else np.where(FRP,9.,p);return p,(abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
+        s=rs*((N[rk]*x[rv]).sum(1)-c[rk]);p=np.full(np_,9.);np.minimum.at(p,rk,s);p=p if FRP is None else np.where(FRP,9.,p);return p,(np.where(FRP[qk],0.,abs((N[qk]*x[qv]).sum(1)-c[qk])) if len(qk) and FRP is not None else abs((N[qk]*x[qv]).sum(1)-c[qk]) if len(qk) else np.zeros(1))
     def merit(p,e): t=p.min()-e.max();return t,KT*t+np.minimum(p,cap).mean()
+    if not os.environ.get('NOTIDY'): N,c=tidy(N,c,x)
     p,e=per(x,N,c);t,_=merit(p,e);tau=min(tau,.9*t);cur=-gap(x);small=0;t0=time.time();lim=float(os.environ.get('EACH','999'))
     for it in range(its):
         if time.time()-t0>lim: break
@@ -118,8 +145,7 @@ def draw(x,N,rho,A_,B_,tau,its=60,pin=None,stop=1.01,home=(),kd=1.):
         if r.x is None: dl*=2 if it<3 else .4;continue
         d=r.x[:n3].reshape(m,3);q=r.x[n3:n3+4*na].reshape(na,4);N2,c2=N.copy(),c.copy();Nn=Na+q[:,:3];l=np.linalg.norm(Nn,axis=1);N2[act]=Nn/l[:,None];c2[act]=(ca+q[:,3])/l;x2=newton(x+d)
         if not np.isfinite(x2).all(): dl*=.3;continue
-        if (not full or FRZ is not None) and len(qk):      # planes nobody watched must still pass through the corner their two triangles share
-            un=~need[qk];c2[qk[un]]=(N2[qk[un]]*x2[qv[un]]).sum(1)
+        N2,c2=tidy(N2,c2,x2)
         p2,e2=per(x2,N2,c2);t2,_=merit(p2,e2);new=-gap(x2) if t2>.3*tau and _exact(x2) else -9.
         if new>cur+1e-13:
             small=small+1 if new-cur<3e-4 else 0;hist.append(-new);x,N,c,cur,t,p,e=x2,N2,c2,new,t2,p2,e2;dl=min(dl*1.6,rho/3)
