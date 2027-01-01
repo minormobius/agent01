@@ -25,11 +25,11 @@ def factor(found):
     return actual
 
 
-def run(q, g):
+def run(q, g, *, details=False):
     candidates = reduce_sets(q, g, six(q, g))
-    result = apply(q, g, update(q, g, candidates, details=True))
+    result, stronger = apply(q, g, update(q, g, candidates, details=True), details=True)
     factor(result[1])
-    return result
+    return (result, stronger) if details else result
 
 
 if __name__ == "__main__":

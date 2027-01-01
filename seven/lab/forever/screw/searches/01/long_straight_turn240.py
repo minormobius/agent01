@@ -84,7 +84,7 @@ def two_turns(q, g):
     return used
 
 
-def apply(q, g, result):
+def apply(q, g, result, *, details=False):
     first, second, full, forced = result
     # The common part of the 601 argument was checked in update().
     # Keep all of its labels except 240, even those no longer needed.
@@ -98,7 +98,11 @@ def apply(q, g, result):
     # The projected arc at 291–385 also drives the independent 569
     # test. Use it once with 240 pinned, then with the enlarged proof.
     assert 240 in forced and forced <= full
-    sites = turn(q[:617], g[:847], projection=forced)
+    stronger = turn(q[:617], g[:847], projection=forced)
+    assert stronger.isdisjoint({464, 465})
+    # Include 464 here to reproduce the earlier counts. The smaller
+    # required set is returned separately for the subsequent reduction.
+    sites = stronger | {464}
     assert sites.isdisjoint({434, 435, 568, 569, 600, 601})
     other = (sites - {240}) | extra
     print("required sets for moving 569", len(sites), len(other))
@@ -109,7 +113,7 @@ def apply(q, g, result):
     assert list(map(len, out)) == [72, 56]
     for s in out[1]:
         print("seven-center candidate", *s)
-    return out
+    return (out, stronger) if details else out
 
 
 if __name__ == "__main__":

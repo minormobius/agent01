@@ -14,7 +14,7 @@ from long_straight_swing import adjacent
 from check import Q, add
 
 
-def native(p, cases, crossings, prior, jobs):
+def native(p, cases, crossings, prior, jobs, *, free551=False):
     # Enclose the Python intervals on a coarser binary grid.
     lines = []
     for v in p:
@@ -38,10 +38,11 @@ def native(p, cases, crossings, prior, jobs):
         result = subprocess.run([binary], input=data, check=True, text=True, stdout=subprocess.PIPE)
     counts = tuple(map(int, result.stdout.split()))
     print("jobs, visits, empty, bridge contacts, both roots excluded", counts)
-    assert counts == (18, 120778, 2, 674, 59722)
+    expected = (18, 121382, 2, 695, 60003) if free551 else (18, 120778, 2, 674, 59722)
+    assert counts == expected
 
 
-def turn(p, f, *, projection=None):
+def turn(p, f, *, projection=None, alternate_left=None):
     assert (len(p), len(f)) == (617, 847)
     (edge, first, keep), old, more = read("turn569")
     assert edge == [176, 345, 569] and tuple(edge) in f
@@ -54,6 +55,9 @@ def turn(p, f, *, projection=None):
     unit = Q//1000
     assert 1000*unit == Q
     far = (1, -1, 26*unit, 79*unit)
+    if projection is not None:
+        # The move at 568 can be excluded without using old 464.
+        old = [row for row in old if 464 not in row]
     used = adjacent(p, f, edge, far, [568, 344, old])
     used.update(set(edge[:2]).union(*first) - {617})
 
@@ -63,16 +67,24 @@ def turn(p, f, *, projection=None):
     assert left[0] == [345, 566, 175] and right[0] == [345, 569, 176]
     prior = [-1, -1, 322, 372]  # projected at 291 in verify()
     if projection is None:
+        assert alternate_left is None
         used.update(scope(a))
     else:
         # The caller supplies a separate proof of the same arc at
-        # 291–385. Recheck the fixed left bridge and omit 434 throughout.
+        # 291–385. Recheck the fixed left bridge and omit the old
+        # witness at 434, or all 551 witnesses in the alternate proof.
         used.update(projection)
-        cases = [r for r in cases if 434 not in r]
+        if alternate_left is None:
+            cases = [r for r in cases if 434 not in r]
+        else:
+            assert alternate_left[0] == left[0]
+            assert alternate_left[2] == [[-1, 1, 705, 1000], [1, -1, 707, 1000], [1, 1, 0, 92]]
+            left = alternate_left
+            cases = [r for r in cases if 551 not in r]
         tests(f+[(345, 566, 617)], left[1])
         blocked(p, left[0], left[1], complement(left[2]), tip=617)
     assert all(569 not in row for row in left[1])
-    # Left filter is unchanged from the proof at 345. Repeat the right
+    # The left bridge stays fixed during this turn. Repeat the right
     # filter over the entire turn using these outward interval bands.
     keep_right = [[-1, -1, 0, 60], [-1, 1, 0, 150], [1, 1, 0, 110]]
     rows = right[1] + [r for r in more if r not in right[1]]
@@ -92,7 +104,7 @@ def turn(p, f, *, projection=None):
     used.update(ids - {569})
     assert not used & {568, 569} and used <= set(range(617))
     jobs = list(product([[1, -1, 0, 26], [1, 1, 0, 4]], left[2], keep_right))
-    native(p, cases, crossings, prior, jobs)
+    native(p, cases, crossings, prior, jobs, free551=alternate_left is not None)
     return used
 
 
