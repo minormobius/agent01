@@ -1075,14 +1075,15 @@ Until now a triangle was only accepted if no layer pair was against the order at
 
 (Triangles / finished corners of 106, best sheet so far.) N4 laid 10 triangles before one got stuck; the others were stuck 2 or 3 times by then. Among them were 50 and 299, which had failed every time before.
 
-**The sheet it made has no pair against the order all the same.** We did not ask for that. Pairs that are wrong for a moment, as at 299, came right again later. So the order was a fair aim and too strict a rule for every single step. This is one run. Two more, started from the sheets below, had 317 triangles and 79 corners and 312 and 78 after about 25 minutes (not checked here); in another sheet pairs may stay wrong.
+**The first sheet it made has no pair against the order all the same; the second has two.** We did not ask for that. Pairs that are wrong for a moment, as at 299, came right again later. So the order was a fair aim and too strict a rule for every single step. This is one run. Two more, started from the sheets below, had 317 triangles and 79 corners and 312 and 78 after about 25 minutes ; the 317 (`loose_317`) is a valid sheet with two pairs against the order (triangle 96 against 15 and 25).
 
 | Sheet | Triangles | Finished corners, of 106 | Smallest gap | Farthest corner | As filed / against / slid apart / no reference |
 | --- | ---: | ---: | ---: | ---: | --- |
 | `loose_306` | 306 | 78 | 0.0017 | 1.894 (45 of 230 beyond 1) | 581 / 0 / 319 / 134 |
 | `swap_309` (order kept, E1) | 309 | 78 | 0.0061 | 1.872 (55 of 233 beyond 1) | 580 / 0 / 323 / 136 |
+| `loose_317` | 317 | 79 | 0.0018 | 1.873 | 577 / **2** / 348 / 152 |
 
-(Both certified, one piece, Euler number 1, plain check passed.) Note that "0 against" says less than it did: 319 pairs have slid apart and have no order at all.
+(All certified, one piece, Euler number 1, plain check passed.) Note that "0 against" says less than it did: 319 pairs have slid apart and have no order at all.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -1142,7 +1143,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (28 corners left in `loose_306` and `swap_309`); then the sheet is the 396.
+1. Shut the whole ring round the 124 (27 corners left in `loose_317`); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?
