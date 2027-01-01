@@ -58,4 +58,8 @@ Use all old implications again. The first enumeration gives 57 five-position cho
 
 With the [disk prerequisites](long_straight_disk5.md) and a C++20 compiler, run `python3 -BS long_straight_sevenedits.py --candidates`. Omit the option for the three lower bounds alone. The direct argument recomputes its geometric inputs without requiring the earlier sequence of candidate lists.
 
+**Update.** The [paired test at 346](long_straight_mirror346.md) eliminates both 346–567 entries and reduces the counts to 42 and 35. The table above remains the input to that test.
+
+### Original proposal
+
 Start the construction search with the two entries using 346–567. They survive the 292 test, and that pair has only discrete positions. The triples 343–407–465 and 344–407–568 each have one old angle. From the [orders](long_straight_boundary7.json), turn 343 about 177–178 or 344 about 176–177, then solve for the two ends. Check old triangle separation before projecting the new bridges. An exclusion for the four stars should allow 552 and 553 to move too if it is to remove the corresponding seven-position case.
