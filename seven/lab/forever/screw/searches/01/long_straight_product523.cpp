@@ -1,6 +1,7 @@
 #include "long_straight_refine.hpp"
 #include <deque>
 #include <memory>
+#include <string_view>
 
 Cache cache;
 vector<Case> check[7];
@@ -17,11 +18,11 @@ struct Box{
     V a,b,z[2];
     Alt d,e;
     unique_ptr<Box> l,r;
-    Box(Arc x,Arc y,int t):x(x),y(y),k(t==334?617:620),t(t){
+    Box(Arc x,Arc y,int t):x(x),y(y),k(t==333?620:617),t(t){
         ++nodes;
-        int i=t==334?0:3;
-        V u=tip(k,t==334?Edge{334,560,186}:Edge{333,429,187},x);
-        V v=tip(k+1,t==334?Edge{334,429,187}:Edge{333,523,188},y);
+        int i=t==333?3:0;
+        V u=tip(k,t==334?Edge{334,560,186}:t==326?Edge{326,420,219}:Edge{333,429,187},x);
+        V v=tip(k+1,t==334?Edge{334,429,187}:t==326?Edge{326,510,220}:Edge{333,523,188},y);
         a=p[k]; b=p[k+1]; d=delta[k];e=delta[k+1];
         if(cache.hit(check[i])||cache.hit(check[i+1]))return;
         for(int s:{1,-1}){
@@ -84,7 +85,9 @@ bool visit(Box &a,Box &b,int depth){
 int rows(){
     int n;cin>>n;assert(cin&&n>0);return n;
 }
-int main(){
+int main(int argc,char** argv){
+    assert(argc==1||(argc==2&&string_view(argv[1])=="--326"));
+    int center=argc==1?334:326;
     int prec;
     cin>>prec;
     assert(cin&&prec==bits);
@@ -105,7 +108,7 @@ int main(){
     for(int i=0;i<n;i++){
         auto x=read_arc(),y=read_arc();
         assert(x.d==-1);
-        Box a(x,y,334);
+        Box a(x,y,center);
         for(auto &b:core)if(!visit(a,b,46))return 1;
     }
     cin>>ws;

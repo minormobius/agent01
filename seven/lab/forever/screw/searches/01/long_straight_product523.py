@@ -22,10 +22,11 @@ def hull(points):
     return tuple(I(min(v.lo for v in row), max(v.hi for v in row)) for row in zip(*points))
 
 
-def envelopes(w, sign):
+def envelopes(w, sign, cuts=None):
     # Subdivide before taking a hull, keeping the correct sphere sign.
     # Both input positions are erased before this routine is called.
-    cuts = CUTS[sign]
+    if cuts is None:
+        cuts = CUTS[sign]
     assert cuts == sorted(set(cuts)) and Q % 10000 == 0
     step = Q//10000
     out = []
