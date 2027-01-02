@@ -1359,6 +1359,26 @@ So the spot that stopped the repeating order on 2 January in the morning (18 of 
 - The two sheets are still two. 146 of the 150 triangles are also in the 286; the 150 adds 233 and 289 to 291. It lacks 26 triangles of the ring of 124. In the laying, 5, 6, 20 and 38 have failed most often.
 - 12 of the 51 deciding pairs have been seen. **Each of the other 39 needs a triangle that is in neither sheet**, most of them in the run 360 to 370 on the rim. Nothing is known about those yet.
 
+### The rim strip 360 to 370 opens too (14:20)
+
+39 of the 51 deciding pairs had not been seen. 26 of those involve the strip 360 to 370, and that strip turns out to hang directly on the spot itself: 361 on 289, 365 on 290, 369 on 291. So it can be tried in a small piece.
+
+**Added last, it did not go in.** At the fold, 361, 365 and 369 were added one at a time to the flat 47: no opening in 11 attempts. In `turned_150` as it stands, 365 has no free angle about its edge, 361 less than one degree, 369 about 17 ([hinge.py](hinge.py), steps of a quarter degree).
+
+**Laid first, it does.** The strip with 289 to 291 opens by itself (14 triangles, wide gaps). Other triangles were added round it at the fold ([rim_first.py](rim_first.py)) up to 34, then with the flat laying ([lay_flat.py](lay_flat.py)):
+
+| Sheet | Triangles | Finished corners, of 106 | Pairs in order, of all | Of the 51 deciding pairs | Of those, never seen before |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `strip_51` | 51 | 5 | 68 of 68 | **15** | **11** |
+| `turned_166` | 166 | 35, all clean | 365 of 365 | 8 | 0 |
+| `repeat_290` | 290 | 71, all clean | 912 of 928, 16 apart | 4 | 0 |
+
+In `strip_51` each of the 15 pairs overlaps by 0.94 to 0.98 of a triangle with the right one on top ([side_pairs.py](side_pairs.py)), and none of the triangles in them is tilted by more than 2 degrees. The 11 new ones are 15 with 363, 16 with 364, 17 with 365, 18, 19, 67 and 68 with 369, 20 with 368, 64 with 366, 65 with 367, 66 with 368. All three sheets are one piece with Euler number 1, certified, pass the plain check, and go on to 2,816 in a repeating order ([goes_on.sh](goes_on.sh)). `turned_166` holds one complete first-order lock (pattern 11), the others none.
+
+**Count so far: 23 of the 51 deciding pairs seen on the repeating side**, spread over three sheets. Not seen: 28, of which 15 are at this strip (1 to 4 and 21 to 27 against 360 to 367, 67 and 68 against 370) and 13 elsewhere on the rim.
+
+**What to watch.** `strip_51` does not contain 1, 2, 3 or 4, and `turned_166` has 2 and 3 but not the strip. The first run to put 2 in next to the strip took 291 and 369 off to do it. Whether 1 to 4, the strip and 289 to 291 all fit at once is open. **The lesson again: what fails when laid last may go in when laid first.**
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
