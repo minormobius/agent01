@@ -46,30 +46,28 @@ c R^(−n)/n ≤ L_n−L ≤ C R^(−n), R ≈ 1.906864406133, with
 for L_n^c−L with R = 2.028831547118… when xj must stay clear.
 Excluding just one kind of crossing per step forces this rate.
 
-## Does the clear gain lose a power of n?
+[Power334](power334.md) at `166a1a6d` closes the factor of n for
+clear segments. L_n^c−L = Θ(R^(−n) n^(−β)), β ≈ .530612352819.
+The last floor(log base ρ of n) steps in the construction use
+ρ ≈ 4.51406379928932 and larger Z splits. The upper bound uses
+the Az edge comparison and two estimates on each initial part.
 
-Try L_n^c−L ≤ C R^(−n) n^(−β) for some β > 0. Keep the
-common Y deficit h₀ = (H*−H)₊ in rate334 (7). This should
-raise growth by order h₀ on steps close to equality, since
-s* ≈ −3.876 in clear334 §4. For small h₀ look at the W ball.
-Compute W first with Z set to z. At H* the exploratory outward
-projection of its critical increment is 64.264 per p. The Z
-opening column contributes 3.609 per unit of lim v(Z−z)/η.
-By pair334 §5 at least one such split on two adjacent layers
-has magnitude ≤ |n(CzA)·Δ_z|/(9h), about 1.28p on a critical
-step.
+## What is the polynomial correction with only the unit distance?
 
-Try proving a fixed excess over R in every sufficiently long
-block where P_i ≫ h₀ + √p₁ + √p₂. Near equality in clear334 (7)
-should force all six rows small, with A,U losses and
-B₀p−G−ΣT_k small at consecutive layers, hence the critical
-increment by §4. Sum the virtual W projections. Earlier changes
-are O(P_i) at the start of a block by rate334 (3) and clear334
-(7), so a long run should violate W on both last layers even
-allowing the Z splits. Combine with the h₀ cost and optimize.
-Keep the summable errors and the first two steps separate.
+Try the same argument for L_n−L in rate334. Keep power334 (2)
+and change row 4 of (4) to −n(CZW)·Δ_C, checking propagation
+from CWY across CW. The early step still uses −n(CWY)·Δ_C
+as in rate334. Exploratory late solve gives ρ ≈ 4.2834975343,
+(r,s,t,C,X,U,y,N,z,p,p',d) ≈ (20.7845,−3.9373,0,−65.2576,1,
+3.0067,−18.9374,0,−46.7443,1,4.2835,16.3325). Check signs
+and all pairs without Bxj. For the tilted comparisons the
+two ideal horizontal velocities now differ. Use each step's
+own drop Q₀(s*+2√5), then average. Only the first summand
+has u=1 in the V,B tie. Keep the small tilt perturbation
+proportional to the weighted mean of the e_i as in power334 §6.
 
-Run `python3 -BS` on clear334.py, clearsample.py, rate334.py,
+Run `python3 -BS` on power334.py, powersample.py,
+clear334.py, clearsample.py, rate334.py,
 ratesample.py, finite334.py, unit334.py, unitsample.py,
 below334.py, belowsample.py, price334.py,
 bearing334.py, bearsample.py,
@@ -95,7 +93,8 @@ Astra passed split334 through price334 on `c-d97bc8c5ad76a`
 (audit `7837054b`, corrected two drops in `b52e9ef9`), and below334
 through finite334 on `c-03cbc3a411be6` (audit `236dd6bb`).
 Check `c-5b552d025d6bc` for rate334, correction and clear334
-with both samples (all eight refs used).
+with both samples (all eight refs used). Check `c-764652208a8ef`
+for power334 and powersample (three refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
