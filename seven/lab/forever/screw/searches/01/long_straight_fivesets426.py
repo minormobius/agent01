@@ -78,14 +78,19 @@ def box(p, face):
             for i in range(3)]
 
 
-def filter_disk(base, live):
-    # From here on count exactly five differences on the entire fifth disk.
+def filter_disk(base, live, *, allowed=None, expected=735):
+    # All positions in allowed outside the changed set are fixed.
     q, h = base
     old = h[:847]
     stars = neighbors(old)
+    if allowed is not None:
+        assert all(set(e) <= allowed for e in live)
+        for row in stars.values():
+            row.intersection_update(allowed)
     edges = tri.edges(old)
     open_sets = [e for e in live if not any(blocked(q, stars[i]-set(e)) for i in e)]
-    assert len(open_sets) == 735
+    if expected is not None:
+        assert len(open_sets) == expected
     boxes = [(t, box(q, t)) for t in old]
     projections = {}
 
@@ -93,6 +98,13 @@ def filter_disk(base, live):
         key = (i, tuple(sorted(anchors)))
         if key in projections:
             return projections[key]
+        if allowed is not None:
+            a, b, c = (q[j] for j in key[1])
+            n = cross(sub(b, a), sub(c, a))
+            if dot(n, n).lo <= 0:
+                # This triple cannot certify a reflection.
+                projections[key] = []
+                return []
         p = tri.reflected(q, i, key[1], edges)
         for _ in range(3):
             p[i] = keep.seven.refine(p[i], *(p[j] for j in key[1]))
@@ -106,6 +118,8 @@ def filter_disk(base, live):
                                      in zip(moved, bounds, strict=True)):
                     continue
                 for row in free.crossing.between([face], [other]):
+                    if allowed is not None and not set(row) <= allowed:
+                        continue
                     if i in row and five.pierces(p, tri.tests([face, other], [row])):
                         hits.append(set(row)-{i})
         projections[key] = hits
@@ -119,7 +133,7 @@ def filter_disk(base, live):
                for hit in mirror(i, anchors)):
             continue
         final.append(e)
-    print('whole disk, after four neighbors, after mirrors', len(open_sets), len(final))
+    print('after four neighbors, after mirrors', len(open_sets), len(final))
     return final
 
 
