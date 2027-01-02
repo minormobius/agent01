@@ -60,7 +60,7 @@ void start(Arc x){
     for(int s:{1,-1})for(Arc y:{Arc{s,-S,0},Arc{s,0,S}})sweep(x,y);
 }
 
-// Second pass for the remote branch. Keep the new tips completely free.
+// Second pass for selected cells. Keep the new tips completely free.
 long long fan_cost;
 int leaves_ok, splits;
 
@@ -119,7 +119,8 @@ int main(int argc,char**argv){
             int i,s,w,bit;
             cin>>i>>s>>w>>bit;
             assert(cin && (s==1 || s==-1));
-            assert((-99<=i && i<-79) || (-8<=i && i<=-6 && s==1 && w<0));
+            assert((-99<=i && i<-79) || (-8<=i && i<=-6 && s==1 && w<0)
+                   || (-8<=i && i<10 && s==1 && 17<=w && w<64 && bit==1));
             assert(-128<=w && w<128 && (bit==1 || bit==2));
             test({-1,i*step,(i+1)*step},{s,w*step,(w+1)*step},bit==1?1:-1,3);
         }

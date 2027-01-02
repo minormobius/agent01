@@ -97,6 +97,13 @@ int run(int argc,char** argv){
             if(a.t==291)split(x,y,-1,12);
         }
         cout<<leaves<<" "<<cost<<endl;
+        if(a.t==345){
+            leaves=0;
+            cost=0;
+            for(int i=5;i<10;i++)
+                split({-1,i*(S/128),(i+1)*(S/128)},{1,17*(S/128),40*(S/128)},1,12);
+            cout<<leaves<<" "<<cost<<endl;
+        }
     }
     return 0;
 }

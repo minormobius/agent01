@@ -100,7 +100,13 @@ def verify(bases, bits):
         assert all(j < 7 and m == 1 for i, j, m in low)
         assert all(-8 <= i <= -6 for i, j, m in low if j < 0)
         assert len(near) == 1156 and len(low) == 67 and sum(j < 0 for _, j, _ in low) == 26
-        left.far(a, cells, bits, ends, negative=True)
+        left.far(a, cells, bits, ends, branch='negative')
+        middle = [(i, j, m) for i, d, j, m in near if d == 1 and 17 <= j < 64]
+        assert len(middle) == 252 and all(m == 1 for i, j, m in middle)
+        assert sum(i >= 5 and j < 40 for i, j, m in middle) == 63
+        left.far(a, cells, bits, ends, branch='intermediate')
+        high = [m for i, d, j, m in near if d == -1 or j >= 64]
+        assert len(high) == 837 and [high.count(m) for m in (1, 2, 3)] == [225, 582, 30]
         for index, base in enumerate(bases):
             q, h = base
             p = old(base, 1000)

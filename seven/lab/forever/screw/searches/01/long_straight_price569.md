@@ -29,6 +29,9 @@ for a two-old-face star. Each witness uses new local labels from
 for every pair touching a new face. Old pairs inherit the audit
 of the [full construction](long_straight_fit569.py).
 The five constructions are separate. They do not require 569.
+A [second simultaneous fit](long_straight_exchange569.py) keeps
+244,311,566 with 426,567,569 and all bridges. See the
+[exchange counts](long_straight_fit569.md#an-alternative-with-six-specified-stars).
 
 For the two impossibilities use the four required triangles of the
 star. Given the center t and old ends j,k, these are
@@ -57,9 +60,15 @@ turn of 567 about 175–566 from 345. Then one of two conditions holds.
   impossible**, for either sign at 405.
 * **Remaining turns.** The chart is T−, or T+ with y ≥ 17/128.
 
-Consequently keeping 345 at cost four requires leaving the entire
-small-turn branch. The question of existence in the remaining
-turns is open.
+With **345 also required**, the second bound sharpens to y ≥ 1/2
+on T+, or T−. This gives a necessary geometric separation
+
+    |567 − 345|² ≥ 3/5.
+
+Indeed, the circle has radius √3/2, so the squared chord to the
+starting point is 3y²/(1+y²) on T+ and 3/(1+y²) on T−.
+The small-turn branch has squared chord at most 147/16433.
+The question of existence in the remaining turns is open.
 
 ### Projection and covers
 
@@ -80,6 +89,16 @@ turns is open.
    171,346,347 with both signs. Cover the free angles for 291.
    This takes 108 successful old boxes and 224,734 visits.
 
+4. To retain 345, consider the 252 T+ boxes with y index 17 through
+   63 after the x restriction. They all have positive 346 sign.
+   On the 63 with x index at least 5 and y index below 40, enlarge
+   to the rectangle [5,10]/128 by [17,40]/128. The 345 test
+   again excludes every point, using 15 successful boxes and
+   10,226 visits. The other 189 fail the independent 569 fan test
+   of the [turn bound](long_straight_left569.md) with no old
+   subdivisions and 453,816 visits. This step uses the old 345
+   position, independently of whether its fan is completed.
+
 Each outer failure splits the longer old interval. Both proof grids
 agree on the displayed counts. Only the fitted rectangle has been
 shown to attain the three original targets throughout.
@@ -89,7 +108,8 @@ shown to attain the three original targets throughout.
 
 The next test for a four-move repair preserving 345 can discard the
 small turns at once. Intersect the 345 and 569 fan tests on the
-remaining 1,089 old boxes before imposing the shared tip on 345–569.
+remaining 837 old boxes (225 positive signs only, 582 negative
+only, 30 unresolved between the two) before imposing the shared tip on 345–569.
 The large-turn branch contains the original old geometry, so an
 old-only exclusion cannot suffice. This gives a local test on the
 two references. It does not resolve the infinite tiling.

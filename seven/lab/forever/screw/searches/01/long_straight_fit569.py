@@ -45,24 +45,28 @@ def old(base, width=0):
 
 
 def construct(base, width=0):
+    return refit(base, width, ROWS, LOST, TIPS, {346, 347, 405, 407, 567, 569})
+
+
+def refit(base, width, rows, lost, tips, expected):
     q, h = base
     initial = gain.centers(h)
-    assert LOST | MOVED | {426} <= initial and 569 not in initial
+    assert lost | MOVED | {426} <= initial and 569 not in initial
     p = old(base, width)
-    g = h[:1232]+[r for r in h[1232:] if r[0] not in LOST]
+    g = h[:1232]+[r for r in h[1232:] if r[0] not in lost]
     kept = sorted(set().union(*g))
     assert kept[:1002] == list(range(1002))
     ids = {j: i for i, j in enumerate(kept)}
     g = [tuple(ids[i] for i in r) for r in g]
     p.extend(q[i] for i in kept[617:])
-    rebuilt = {r[1] for r in ROWS if r[0] != 'B'}
-    assert rebuilt == {346, 347, 405, 407, 567, 569}
-    assert (initial & MOVED)-LOST <= rebuilt
-    assert {k for i, j, k in h[847:1232] if {i, j} & MOVED} <= TIPS
-    v, f = gain.ring.refit((p, g), ROWS, {569})
-    assert f[:1232] == h[:1232] and gain.centers(f) == (initial-LOST) | {569}
-    assert {i for i in range(1002) if v[i] is not q[i]} == MOVED | TIPS
-    assert all(five.norm2(sub(v[i], q[i])).lo > 0 for i in MOVED | TIPS)
+    rebuilt = {r[1] for r in rows if r[0] != 'B'}
+    assert rebuilt == expected
+    assert (initial & MOVED)-lost <= rebuilt
+    assert {k for i, j, k in h[847:1232] if {i, j} & MOVED} <= tips
+    v, f = gain.ring.refit((p, g), rows, {569})
+    assert f[:1232] == h[:1232] and gain.centers(f) == (initial-lost) | {569}
+    assert {i for i in range(1002) if v[i] is not q[i]} == MOVED | tips
+    assert all(five.norm2(sub(v[i], q[i])).lo > 0 for i in MOVED | tips)
     for r in h[1232:]:
         if r[0] == 426:
             assert all(v[ids[j]] is q[j] for j in r)

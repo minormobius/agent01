@@ -103,7 +103,7 @@ def gap(base, cells, bits, fan):
     print('old boxes outside middle range', outside)
 
 
-def far(base, cells, bits, exe, *, negative=False):
+def far(base, cells, bits, exe, *, branch="far"):
     q, h = base
     x, rows, _ = six.prev.trim(JOB, set())
     rows[0].extend([(345, 617, 171, 175, 346), (175, 567, 345, 569, 617),
@@ -116,7 +116,13 @@ def far(base, cells, bits, exe, *, negative=False):
     pending = []
     for dx, i, dy, j, m in cells:
         assert 1 <= m <= 3
-        selected = (-8 <= i <= -6 and dy == 1 and j < 0) if negative else i < -79
+        if branch == 'far':
+            selected = i < -79
+        elif branch == 'negative':
+            selected = -8 <= i <= -6 and dy == 1 and j < 0
+        else:
+            assert branch == 'intermediate'
+            selected = -8 <= i < 10 and dy == 1 and 17 <= j < 64 and (i < 5 or j >= 40)
         if selected:
             for bit in (1, 2):
                 if m & bit:
@@ -131,7 +137,7 @@ def far(base, cells, bits, exe, *, negative=False):
     data = ''.join(' '.join(map(str, r))+'\n' for r in lines)
     out = subprocess.run([exe, '--fan'], input=data, text=True, stdout=subprocess.PIPE,
                          check=True)
-    print('negative' if negative else 'far', 'branch, inputs, splits, leaves, fan cost',
+    print(branch, 'branch, inputs, splits, leaves, fan cost',
           out.stdout.strip())
 
 

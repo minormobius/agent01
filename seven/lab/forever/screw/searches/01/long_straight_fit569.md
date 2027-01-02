@@ -71,3 +71,33 @@ bound](long_straight_local426.md) for 426,568,569 still applies.
 The rectangle gives two independent inputs to vary in subsequent
 repairs. A repeatable extension would need to cover the new boundary
 and control the interactions among its fans.
+
+## An alternative with six specified stars
+
+Use exactly the same four old positions throughout the rectangle.
+A [second recipe](long_straight_exchange569.json) retains
+**244,311,566** along with **426,567,569** and all 385 bridges.
+The four-change minimum and unique support therefore also hold for
+these six targets. The old position and fan of 426 stay fixed.
+
+This time turn 16 bridge tips. In comparison with the first recipe,
+regain 244,311,566 and give up 346,347,393,405,407,531,587. The second
+recipe leaves the original centers 291,313,344,345 incomplete too.
+Its net change relative to the references is a loss of ten stars.
+
+| Reference | Vertices | Edges | Faces | Sixth-ring completions | All full stars |
+|---|---:|---:|---:|---:|---:|
+| 322 | 1,487 | 3,515 | 2,029 | 312 | 544 |
+| 317 | 1,477 | 3,490 | 2,014 | 307 | 539 |
+
+| Reference | Pairs | Box overlaps | Fine partitions | Rescaled | Varying |
+|---|---:|---:|---:|---:|---:|
+| 322 | 2,057,406 | 33,082 | 48,915 | 58 | 0 |
+| 317 | 2,027,091 | 32,417 | 48,130 | 58 | 1 |
+
+    python3 -BSu long_straight_exchange569.py
+
+The [seven individual tests](long_straight_price569.md) show that
+291 and 345 must be absent on this whole rectangle. They also
+show that 313 and 344 each work alone. Whether either can be
+retained with the other targets and all bridges remains open.
