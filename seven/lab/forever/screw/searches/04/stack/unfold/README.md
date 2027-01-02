@@ -1255,6 +1255,16 @@ So [eject_settle.py](eject_settle.py) now draws the whole sheet in after every e
 
 (Gap 0.0035, one piece, Euler number 1, certified, plain check passed, 0 pairs against. Its order goes on to 2,816 but does not repeat.) It is the first sheet past the 124 in which nearly every pair of layers really lies on top of each other in the filed order. It is also small: 43 corners against 68 in `pulled_338`. Whether it keeps this up past 200 triangles is what the runs are to show; `near_fold_168` was already most of the way at its size, so the gain so far is three corners and a tighter stack.
 
+**Past 200 triangles it still holds (07:00).** All three runs kept growing for an hour with every finished corner free of hanging triangles:
+
+| Run, after about an hour | Triangles | Finished corners | With nothing hanging | Beside the stack | Pairs as filed / against / slid apart |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **`drawn_200`**, from `near_fold_168` | **200** | **47** | **47** | 1 (376, on the rim) | 521 / 0 / 26 (95%) |
+| from the tight 177, corners preferred | 195 | 46 | 46 | 1 | 517 / 0 / 24 |
+| from the tight 177, no preference | 194 | 40 | 40 | 0 | 545 / 0 / 34 |
+
+(`drawn_200`: the whole 124 is in it, gap 0.0016, farthest corner 1.12, certified, one piece, Euler number 1, plain check passed.) Most of what has gone on is rim: 32 triangles more than `near_fold_168`, seven corners more. The hard part, shutting corner after corner with all neighbours in place, is still ahead: 59 of 106 are open. The same method is now also being tried on the repeating order, from the 140 above without the triangles that stuck out, with 289 to 291 laid first.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
