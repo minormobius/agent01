@@ -86,8 +86,8 @@ the [relay conventions](long_straight_relay311.md) for B, S and D.
     python3 -BSu long_straight_relay569.py
 
 The projection uses the common old enclosures and the separate
-unique-triple result. The next question is whether 567 itself can
-still be complete anywhere in the 24 cells, with the shared 715
-and both possible 405 signs where needed. This tests whether a
-loss is forced even with completely refitted sixth-ring positions.
+unique-triple result. The [local obstruction at 567](long_straight_lock567.md) forces
+one loss throughout a small interval around the fitted parameter.
+It is open whether 567 can still be complete elsewhere in the
+24 cells, with the shared 715 and both possible 405 signs where needed.
 The three-coordinate construction supplies no iteration rule.

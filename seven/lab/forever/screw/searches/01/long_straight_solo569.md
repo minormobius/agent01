@@ -105,6 +105,6 @@ precision grids use the same algorithms.
     python3 -BSu long_straight_solo569.py
     python3 -BSu long_straight_solo569.py --fine
 
-The next test is to complete 569 with every bridge and recover as
-many of the earlier centers as possible. No infinite extension is
+The [full bridge construction](long_straight_relay569.md) retains
+all 385 bridges with the other sign at 405. No infinite extension is
 inferred from this finite construction.
