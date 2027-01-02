@@ -27,24 +27,30 @@ unit and clear, with |x′−N| = D/(6(L−1)) on all L layers.
 At exact equality within η of this template the sum of |X′−C|
 is O(ηD), also attained.
 
-## Is π the only nearby back bearing allowing three large splits?
+[Bearing334](bearing334.md) at `d83ee9e1` moves N,j to bearing
+θ = π+p, x to θ+arccos(1/3) and refits M. At |j−x| = 1 only
+π allows two splits comparable with D at a fixed nearby bearing.
+For p ≥ 0 the sharp total cost up to constants weights |j−N|
+by 1 on the top disk and 1+p/η elsewhere.
 
-Use the frame of split334 §2. Keep the limiting template except
-move N and j together to (0,−1+cos θ,sin θ), x to bearing
-θ+arccos(1/3) and refit M. For three disks tending there with
-|j−x| = 1, must the middle split |j−N| be o(D) at every fixed
-nearby θ ≠ π?
+## What error buys a large split below the top?
 
-Try (4) in that frame. Write d,e for the u,v components of j−N
-rotated back through θ. Expect d = −2√5 cos θ ι + sin θ (α+ν)/2
-and e = d/√2 to first order. G order gives α,ι,ν of one weak
-sign. Nonalternation at AB should give e and the rotated height
-of V−B the opposite sign. In the middle layer ν should vanish
-on scale D by the inter-copy G order and horizontal B motion.
-Try a quantitative |θ−π| |j−N| ≤ O(ηD) with η measured from
-the moved template. Keep frequency work parked except for audits.
+Let p decrease to zero through positive values with η/p → 0.
+Drop |j−x| = 1. Is √84 the sharp factor in
 
-Run `python3 -BS` on split334.py, splitsample.py, signed334.py,
+    Σ |j−N| ≤ (√84 + o(1)) Σ ||j−x|−1| + O(ηD/p)
+
+with both sums off the top? Use bearing334 §§2–3 without the
+last row of (3). The ν sum is still O(ηD). The V test suggests
+|α| ≤ 2|ι| up to summed O(ηD/p). As p tends to zero the error
+is √5 ι + ℓ/√2 to first order, ℓ = v(j−N), with matching weak
+signs. Test α = 2ι, ℓ = 0 at the extreme. For a lower example
+try (2−ε)ι, small positive back height above BNy and the
+motion of §4, solving j on AV with prescribed height and
+rechecking all comparisons. Keep frequency work parked.
+
+Run `python3 -BS` on bearing334.py, bearsample.py,
+split334.py, splitsample.py, signed334.py,
 balance334.py, signedsample.py,
 spread334.py, sample334.py, pair334.py,
 offset334.py, slide334.py, returntips.py, force334.py,
@@ -62,7 +68,8 @@ first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra passed force334 through
 slide334 on `c-421c45f11f160` (audit `a3fce37a`), and pair334
 through signed334 §7 on `c-e6440a80a88db` (audit `a092c817`).
-Check `c-d97bc8c5ad76a` for split334 and splitsample (three refs).
+Check `c-d97bc8c5ad76a` for split334 and bearing334 including
+both eight-disk examples (six refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
