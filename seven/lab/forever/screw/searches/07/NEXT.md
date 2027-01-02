@@ -28,28 +28,31 @@ a change of order at BY and BX when Y = A, so completing Y
 excludes this case.
 
 [Slide334](slide334.md) at `2842f01d` realizes the other branch
-Y ≠ A, Z ≠ B with the same packing order. In three close copies
-of this flat reversal, after exchange x′ = N in the limit and
-the back separation tends to one with a linear error bound.
+Y ≠ A, Z ≠ B with the same packing order.
+[Pair334](pair334.md) at `fc090657` forces x′ = N in the limit
+after exchange with just two copies. For any stack the back
+separation errors ||x′−x|−1| sum to at most 12D for sufficiently
+small tolerances, where D is the maximum displacement across
+copies. [Offset334](offset334.md) at `25c33304` puts > 0.3D
+on one copy even with arbitrarily many other copies.
 
-## Do two copies already force x′ = N in the flat reversal?
+## Can all L copies have back separation error ≥ cD/L?
 
-Use [slide334 §§4–5](slide334.md#4-three-copies-force-the-same-bearing)
-and [middle334 §§1–5](middle334.md). Take θ for N, α = θ+δ
-for x and γ for x′. The exceptional exits use no transfer of
-a bearing. For γ > θ check the same two cuts and contradiction
-as middle334, replacing α by γ only in the AB disk.
-
-Try γ < θ. Number copies in increasing physical F order.
-The cuts should force F₀² < F₃¹. The joined F₁,F₂ ends at CA
-then give F₂¹ < F₀² < F₃¹ < F₁². Apply the crease test of
-middle334 §5 twice, to X′₂−C₁ at Cz and y₁−A′₂ at A′Z.
-Try the resulting cone with the A′ link for both M locations.
-The order argument with a middle copy is unavailable here.
+Try for a constant c > 0 independent of L near the slide334
+template, at arbitrarily small tolerance for each fixed L.
+At e = 0 try varying the v heights of j and N together along
+the translates, with j slightly higher in each copy as in
+offset334. The T intervals must be disjoint in order, so N
+should descend as λ increases. With B,U fixed relative to the
+translate, a unit drop rate of N gives x rate (0,2√2/3,−1/3)
+in scaled coordinates at the limit, failing the BUx normal
+test. Try moving B and U using the cone and xN balance of
+flat334 §§3,5, or prove that this error has to concentrate near an end.
 Keep frequency work parked except for audits.
 
-Run `python3 -BS` on slide334.py, returntips.py, force334.py, inside334.py,
-separate334.py, independent334.py, close334.py, strict334.py, median334.py, gate334.py,
+Run `python3 -BS` on pair334.py, offset334.py, slide334.py, returntips.py, force334.py,
+inside334.py, separate334.py, independent334.py, close334.py,
+strict334.py, median334.py, gate334.py,
 equal334.py, spoke334.py, mixed334.py, tips334.py, double334.py,
 middle334.py, three334.py, uniform334.py, flat334.py, ends334.py, angle334.py,
 seam334.py, axial334.py, both334.py, side334.py, regular334.py,
@@ -62,7 +65,8 @@ first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra completed `c-5a3daaa941aa4`
 (audit `a8fb4841`) and `c-02a26b81c00cd` (`3b88488a`). Check
 `c-421c45f11f160` for force334, the strict334 fix, returntips,
-flip334 and slide334 (all eight refs used).
+flip334 and slide334 (full), and `c-e6440a80a88db` for pair334
+and offset334 (four refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
