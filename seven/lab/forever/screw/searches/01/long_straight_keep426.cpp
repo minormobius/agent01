@@ -1,5 +1,6 @@
 // Cover two linked pairs of old sites on 1/64 cells.
 #include "long_straight_refine.hpp"
+#include <string>
 
 int o,j,a,b,k,v,w,c,d,l;
 V pa,pc;
@@ -7,6 +8,7 @@ vector<Case> first, leftwing, second, rightwing, between;
 Cache cache;
 vector<Arc> first_arcs;
 int products, keeps;
+bool refine_remote;
 
 V place_first(Arc r) {
     if(a==573) return tip(a,{o,j,203},r);
@@ -19,6 +21,11 @@ V place_first(Arc r) {
 void collect(Arc r, int depth) {
     V t=place_first(r);
     if(cache.hit(first)) return;
+    if(b==a) {
+        if(!depth) first_arcs.push_back(r);
+        else for(bool high : {false,true}) collect(child(r,high),depth-1);
+        return;
+    }
     for(int sign : {-1,1}) {
         int ok=root(b,o,t,p[k]-p[o],sign);
         if(ok<0) return;
@@ -34,7 +41,7 @@ void combine(Arc x, Arc y, V u) {
     V t=place_first(y);
     int mask=0;
     for(int s : {-1,1}) {
-        int r=root(b,o,t,p[k]-p[o],s);
+        int r=(b==a) ? 1 : root(b,o,t,p[k]-p[o],s);
         if(r<0) return;
         if(r && cache.hit(leftwing)) continue;
         for(int z : {-1,1}) {
@@ -46,6 +53,19 @@ void combine(Arc x, Arc y, V u) {
         }
     }
     if(!mask) return;
+    // Recheck the opposite first chart for case 44. A survivor
+    // below 1/64 would violate the output width assertion.
+    if(refine_remote && y.d<0 && x.h-x.l>S/1024) {
+        for(bool i : {false,true}) for(bool j2 : {false,true}) {
+            Arc sub=child(x,i);
+            p[c]=pc;
+            V ray=Edge{v,w,c}.ray(sub);
+            p[c]=p[v]+ray;
+            if(!cache.hit(second)) combine(sub,child(y,j2),ray);
+        }
+        p[c]=p[v]+u;
+        return;
+    }
     assert(x.h-x.l==S/64 && x.l%(S/64)==0);
     assert(y.h-y.l==S/64 && y.l%(S/64)==0);
     cout<<x.d<<" "<<x.l/(S/64)<<" "<<y.d<<" "<<y.l/(S/64)<<" "<<mask<<"\n";
@@ -64,7 +84,9 @@ void sweep(Arc x, int depth) {
     for(Arc y : first_arcs) combine(x,y,u);
 }
 
-int main() {
+int main(int argc, char** argv) {
+    refine_remote=(argc==2 && string(argv[1])=="--refine");
+    assert(argc==1 || refine_remote);
     int prec;
     cin>>prec>>o>>j>>a>>b>>k>>v>>w>>c>>d>>l;
     assert(cin && prec==bits);

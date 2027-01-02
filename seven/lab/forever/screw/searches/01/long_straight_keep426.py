@@ -90,13 +90,13 @@ def short(base, bits, old, fan, wings):
         seven.cover(p, edge, ITEMS[t], W, lo, hi, step, bits, fan)
 
 
-def turn(base, edge, u, v, sign=None):
+def turn(base, edge, u, v, sign=None, *, chart=1):
     q, h = base
     o, j, a, b, k = edge
-    assert u < v and u*v >= 0 and Q % 2048 == 0
+    assert chart in (1, -1) and u < v and u*v >= 0 and Q % 2048 == 0
     z = I(min(abs(u), abs(v))*(Q//2048), max(abs(u), abs(v))*(Q//2048))
     p = q[:617]
-    p[a] = add(q[o], circle(sub(q[j], q[o]), sub(q[a], q[o]), 1, z, 1 if u >= 0 else -1))
+    p[a] = add(q[o], circle(sub(q[j], q[o]), sub(q[a], q[o]), chart, z, 1 if u >= 0 else -1))
     if sign is not None:
         p[b] = five.roots(p, o, a, k)[sign]
     return p, h
@@ -179,13 +179,16 @@ TWO = {
 LARGER = W | {582}
 
 
-def project_two(base, n, bits, exe, *, allowed=LARGER, expected=None):
+def pair_cells(base, y, x, bits, exe, allowed, *, refine=False):
+    # The special case a=b means that the first turn has no attached
+    # site. Only the central face of this turn is ever used.
     q, h = base
-    y, x = TWO[n]
     o, j, a, b, k = y
     v, w, c, d, l = x
     changed = {a, b, c, d}
-    assert changed == CASES[n]
+    assert len(set(y)) == (3 if a == b else 5) and len(set(x)) == 5
+    assert len(changed) == (3 if a == b else 4) and changed <= allowed
+    assert a != b or k == o
     assert (set(y)-{a, b}) <= allowed-changed
     assert (set(x)-{c, d}) <= (allowed-changed) | {a}
     if a == 573:
@@ -198,7 +201,9 @@ def project_two(base, n, bits, exe, *, allowed=LARGER, expected=None):
         return [tuple(sorted(t)) for t in [(o, j, a), (o, a, b), (o, k, b)]]
 
     left, right = faces(y), faces(x)
-    assert set(left+right) == {t for t in h[:847] if not changed.isdisjoint(t)}
+    if a == b:
+        left = left[:1]
+    assert set(left+right) == {t for t in h[:847] if set(t) <= allowed and not changed.isdisjoint(t)}
     lines = [[bits, *y, *x]]+free.crossing.coordinates(q[:617], bits)
     for new, others in [(left[:1], core), (left, core+left), (right[:1], core),
                         (right, core+right), (left, right)]:
@@ -207,8 +212,17 @@ def project_two(base, n, bits, exe, *, allowed=LARGER, expected=None):
         assert set().union(*rows) <= allowed
         lines.extend([[len(rows)], *rows])
     request = ''.join(' '.join(map(str, line))+'\n' for line in lines)
-    result = subprocess.run([exe], input=request, text=True, stdout=subprocess.PIPE, check=True)
+    cmd = [exe, '--refine'] if refine else [exe]
+    result = subprocess.run(cmd, input=request, text=True, stdout=subprocess.PIPE, check=True)
     *cells, totals = [list(map(int, row.split())) for row in result.stdout.splitlines()]
+    assert len(cells) == totals[-1]
+    return cells, totals
+
+
+def project_two(base, n, bits, exe, *, allowed=LARGER, expected=None):
+    y, x = TWO[n]
+    assert {y[2], y[3], x[2], x[3]} == CASES[n]
+    cells, totals = pair_cells(base, y, x, bits, exe, allowed)
     if expected is None:
         expected = {3: [19, 1425, 312], 5: [21, 2226, 199], 25: [29, 5017, 178]}[n]
     assert totals == expected and len(cells) == totals[-1]
