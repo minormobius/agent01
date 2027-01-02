@@ -7958,6 +7958,40 @@
         "webaudio",
         "game"
       ]
+    },
+    {
+      "n": "hell creek",
+      "u": "https://jurassic.mino.mobi/hellcreek/",
+      "c": "data",
+      "k": 2,
+      "a": "hot",
+      "t": "2027-01-02",
+      "b": "2027-01-02",
+      "p": "jurassic",
+      "surface": "jurassic",
+      "d": "Dakota, one million years before the asteroid. Every screen is ten times closer to it, down to the last minute, and then ten times further away again. Grow a Tyrannosaurus for forty years, turn a Triceratops’ horns round, watch the thing come down beside the Moon, see what reached the valley and when, and meet the small digger whose family got through. 142 sources, each saying how much of it was read.",
+      "tags": [
+        "webgl2",
+        "svg",
+        "bibliography"
+      ]
+    },
+    {
+      "n": "live in hell creek",
+      "u": "https://jurassic.mino.mobi/hellcreek/play/",
+      "c": "games",
+      "k": 2,
+      "a": "hot",
+      "t": "2027-01-02",
+      "b": "2027-01-02",
+      "p": "hell creek",
+      "surface": "jurassic",
+      "d": "The last valley of the dinosaurs, and three ways to live in it: Tyrannosaurus, Triceratops, or a small furry digger that everybody steps over. Hunt, fight, nest, raise a family and carry on as one of your young for as long as you like. The asteroid only comes when you ask for the last spring. Two of the three lines end there. The third goes underground and comes up among the ferns.",
+      "tags": [
+        "webgl2",
+        "webaudio",
+        "game"
+      ]
     }
   ],
   "notListed": [

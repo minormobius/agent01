@@ -4937,6 +4937,24 @@
    "parent": "titanoboa's jungle"
   },
   {
+   "id": "hell creek",
+   "name": "hell creek",
+   "url": "https://jurassic.mino.mobi/hellcreek/",
+   "cat": "data",
+   "commits": 2,
+   "age": "hot",
+   "parent": "jurassic"
+  },
+  {
+   "id": "live in hell creek",
+   "name": "live in hell creek",
+   "url": "https://jurassic.mino.mobi/hellcreek/play/",
+   "cat": "games",
+   "commits": 2,
+   "age": "hot",
+   "parent": "hell creek"
+  },
+  {
    "id": "poll/evaluation.html",
    "name": "evaluation",
    "url": "https://poll.mino.mobi/evaluation.html",

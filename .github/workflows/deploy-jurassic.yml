@@ -66,6 +66,11 @@ jobs:
       - name: Gate on the jungle selftest
         run: node test/jungle.selftest.mjs
 
+      # /hellcreek/: the same for Hell Creek, and the last day: it keeps the Chicxulub
+      # explorer's clock, no dinosaur gets through it, and the small digger can.
+      - name: Gate on the Hell Creek selftest
+        run: node test/hellcreek.selftest.mjs
+
       - name: Install wrangler
         run: npm install wrangler
       - name: Deploy worker + assets

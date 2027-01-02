@@ -4,7 +4,7 @@
      the script will not overwrite it. Repo-wide rules live in ../CLAUDE.md;
      the index of all surfaces is ../docs/SURFACES.md. -->
 
-Six things on one host, sharing nothing but fonts and links:
+Seven things on one host, sharing nothing but fonts and links:
 
 | path | what | its section below |
 |---|---|---|
@@ -13,6 +13,7 @@ Six things on one host, sharing nothing but fonts and links:
 | [`/kansas/`](kansas/) | the Kansas sea: a page you dive through, from Pteranodon to the sea floor, and a game with two lives in it | `kansas/` |
 | [`/valley/`](valley/) | the Valley of the Moon: a page that is one year long, and a game in a 12 × 5 km valley that is saved on the device and remembers every life lived in it | `valley/` |
 | [`/jungle/`](jungle/) | Titanoboa's jungle: a page that starts among the last dinosaurs and lets a rainforest close over you, and a game as the snake or as a small relative of the crocodiles | `jungle/` |
+| [`/hellcreek/`](hellcreek/) | Hell Creek: a page that counts down to the asteroid and out the other side, each screen ten times closer, and a game as Tyrannosaurus, Triceratops or the small digger whose family got through | `hellcreek/` |
 | [`/forest/`](forest/) | a Middle Jurassic forest floor walked by ear: the nine ensiferans of Gu et al. 2026 sing and you move among them. It was `/` until 2027-01-01, so `/?plot=7` still redirects there | The forest |
 
 New deep dives (a kart race, a fight) get their own directory and a `live`
@@ -210,6 +211,7 @@ node jurassic/test/dilophosaurus.selftest.mjs     # the page and the game: citat
 node jurassic/test/kansas.selftest.mjs            # the same for the Kansas sea, plus two bots that live whole lives
 node jurassic/test/valley.selftest.mjs            # the same for the Valley of the Moon, plus the valley itself: size, water, memory
 node jurassic/test/jungle.selftest.mjs            # the same for Titanoboa's jungle, plus the snake: weight, length, never in the ground
+node jurassic/test/hellcreek.selftest.mjs         # the same for Hell Creek, plus the last day: the clock, and who gets through it
 node scripts/preflight.mjs                        # runs the selftests as part of the sweep
 ```
 
@@ -417,6 +419,54 @@ Things to keep:
 - **Popups, thumbstick and labels** follow the Dilophosaurus rules, and did from the first day.
 - `?still` or reduced motion gives pictures and no live forest. `?life=titanoboa|cerrejonisuchus`
   starts the game at once.
+
+## `hellcreek/`: the page and the game
+
+Dakota, a river plain near the shore of what was left of the Kansas sea, 67 to 65 million years ago.
+`/hellcreek/` is the page, and it is a countdown: every section is about ten times closer to the
+asteroid than the one before, down to the last minute, and then ten times further away again, out to a
+million years after. `/hellcreek/play/` is the game: Tyrannosaurus, Triceratops, or a small digging
+mammal, in one valley of 4 × 3.2 km that all three share and that is saved on the device.
+No build on the server, no libraries. It borrows fonts and the sound engine from `dilophosaurus/`, maths
+from `valley/`, and the sculpting tool from `kansas/`.
+
+**`index.html` is baked. Do not edit it.** Edit `tools/page.html` or the data modules, then:
+
+```bash
+node jurassic/hellcreek/tools/bake.mjs          # page.html + js/*.js → index.html
+node jurassic/hellcreek/tools/bots.mjs 4 3      # patient players, three years each; add `digger last` for the last day
+node jurassic/test/hellcreek.selftest.mjs
+```
+
+| file | holds |
+|---|---|
+| `js/sources.js`, `js/notes.js`, `js/fossils.js` | the bibliography (with `read`, as above), the 72 field notes, the 21 endings and `fate()` |
+| `js/words.js`, `js/figures.js`, `js/skeleton.js`, `js/chart.js` | the words, the drawings and the map. Only `chart.js` needs a canvas |
+| `js/clock.js` | the page's clock: `secs('-850ky')`, and a scale that is logarithmic both ways out from contact |
+| `js/brink.js` | the country behind the page. Each `.gap` or section carries `data-t` (time), `data-d` (time of day), `data-y` (season) and `data-who`; `data-eye` tilts the camera up. `data-t` never goes backwards down the page |
+| `engine/studio.js` | **copied from the Chicxulub explorer** (`studio.mino.mobi/chicxulub`, branch `claude/studio-chicxulub`): the path, the size, the phases and when things reach a place. If that model changes, copy it again; don't edit it here |
+| `engine/sky.js` | the last day as seen from here: where the asteroid is, shaking, glass, heat, the two waves, the dark |
+| `engine/world.js` | what lasts. `T` is seconds from contact (null on ordinary days), `since` the years after it |
+| `engine/sim.js` | one life in that world. No DOM and seeded, so the bots and the selftest run it |
+| `engine/land.js`, `flora.js`, `leaves.js`, `terrain.js` | the ground as a function; the forest, and how it burns, ferns over and grows back (`age`) |
+| `engine/anatomy.js`, `tools/sculpt.mjs` | skeletons and sculpture → `engine/animals.bin.gz` (committed; `sculpt.mjs --check`). Re-run `tools/outlines.mjs` after it |
+| `play/` | the shell: input, cards, labels, map, endings |
+
+Things to keep:
+
+- **The asteroid comes only when the player asks for the last spring.** Ordinary years go on for ever.
+- **No dinosaur gets through the day, and nobody can buy their way out of it.** The digger can, by being in
+  a hole that is above the water. After it, a thousand, a hundred thousand
+  and three hundred thousand years can go by at a press.
+- **Tanis is a real place with an argument attached.** The page says what the University of Manchester
+  found in 2023 and leaves names out of it. The burrow is known from a conference abstract, and we say so.
+- **What nobody knows is ours**: the time of day, colours, nests, family life, how many of everything, what
+  the digger was. "What we made up" lists it. Spring has evidence; late afternoon does not.
+- **No closer than the county**, as everywhere on this host.
+- **Do not change the numbers in `land.js` lightly**, for the same reason as in the valley: saves hold positions.
+- **Popups, thumbstick and labels** follow the Dilophosaurus rules, and did from the first day.
+- `?still` or reduced motion gives pictures and no live country. `?life=tyrannosaurus|triceratops|digger`
+  starts the game at once, and `&last=1` calls the last spring.
 
 ## Deploying
 
