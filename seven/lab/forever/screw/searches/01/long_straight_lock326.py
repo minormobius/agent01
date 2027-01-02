@@ -8,9 +8,11 @@ import long_straight_gain326 as best
 from long_straight_lock323 import fixed, five, prior, tri, trials
 
 
-def check(i, refs, base, bits, exe):
+def requirements(i, refs, base, bits, exe, skip=()):
     q, h = base
     left = set(range(232, 617))-best.gain.centers(h)
+    assert set(skip) <= left
+    left.difference_update(skip)
     tips, full = {}, {}
     for t, rows in prior.SINGLES[i].items():
         left.remove(t)
@@ -53,6 +55,12 @@ def check(i, refs, base, bits, exe):
                 assert max(used) < 1002
                 tips[t] = used
     assert not left
+    return tips, full, counts, leaves
+
+
+def check(i, refs, base, bits, exe):
+    q, h = base
+    tips, full, counts, leaves = requirements(i, refs, base, bits, exe)
     assert counts == [[34, 17, 6], [35, 15, 10]][i]
     assert leaves == [[725, 425, 107], [728, 400, 164]][i]
     for option in ('--paired', '--tight'):
