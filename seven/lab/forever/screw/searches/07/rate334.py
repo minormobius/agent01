@@ -345,7 +345,9 @@ def strict(a, g):
                 # Absolute opening weights, normalized by the sum of the
                 # step scales between the two chosen levels.
                 def split(label, p):
-                    return scale(p * (ZM * e if label == "Z" else 1), opening[label])
+                    # M and W already include the opening in their bar solves.
+                    factor = ZM * e if label == "Z" else int(label in "AIVj")
+                    return scale(p * factor, opening[label])
 
                 return add(
                     sub(rays[e][i.translate(retract)], split(j, old + step[10] - 1)),

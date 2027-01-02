@@ -411,7 +411,11 @@ steps. The opening weights on left and right are u and u+σ−1
 respectively, with a minus sign for the negative opening. Use
 the opening columns of [unit334 §4](unit334.md#4-two-optimizations-in-vertex-balls),
 multiplying the Z column by ε/10000. M and W are solved after
-the openings. Affinity in u permits checking the two endpoints
+the openings. Their step velocities include the opening already.
+The replay now adds the separate endpoint corrections only at
+the five retracting labels. This corrects a double count at M,W
+in the first replay. All support signs still pass. Affinity in u
+permits checking the two endpoints
 0,1 on one functional. All functionals below put the right
 member higher.
 
