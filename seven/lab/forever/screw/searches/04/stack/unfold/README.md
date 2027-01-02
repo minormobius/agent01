@@ -1341,6 +1341,24 @@ Both halves have grown. Neither has a pair against the repeating order, and for 
 
 **The strong pull fails on a large loose sheet.** On the 329 triangles that remain of `pulled_338`, [flat.sh](flat.sh) ran for 900 seconds and pushed triangles through each other in 4 places, with 28 changes of order. It saw this itself and threw the result away. It only watches pairs that lie on each other in the fold, and in a loose sheet others meet. It is of use for small pieces, and every sheet made with it is checked for crossings separately.
 
+### 150 triangles with the spot in them, lying flat (13:05)
+
+The mark set at 11:20 is reached: **triangles 289, 290 and 291 lie on the repeating side in a sheet of 150 triangles** (`turned_150`). All its 314 pairs are in the order filed, nothing hangs, and no triangle is tilted by more than 14 degrees. The eight deciding pairs at the spot overlap by 0.83 to 0.86 of a triangle, checked without the order files ([side_pairs.py](side_pairs.py)).
+
+| Sheet | Triangles | Finished corners, of 106 | Pairs in order, of all | Of the 51 deciding pairs | 289 to 291 in it |
+| --- | ---: | ---: | --- | ---: | --- |
+| `turned_150` | 150 | 29, all clean | 314 of 314 | 8 | yes, tilted 6, 13, 10 degrees |
+| `repeat_286` | 286 | 70, all clean | 880 of 893, 13 apart | 4 | no |
+
+Both are one piece with Euler number 1, certified, and pass the plain check (gaps 0.0006 and 0.0015); neither has a first-order lock; neither has a pair against the repeating order, and [goes_on.sh](goes_on.sh) finds a repeating order of the whole 2,816 containing each.
+
+So the spot that stopped the repeating order on 2 January in the morning (18 of 18 runs ended with 289 or 290 standing upright) is no obstacle at this size. What made the difference was to open it first, flat, at the fold, and to keep every later step flat.
+
+**What is still missing.**
+
+- The two sheets are still two. 146 of the 150 triangles are also in the 286; the 150 adds 233 and 289 to 291. It lacks 26 triangles of the ring of 124. In the laying, 5, 6, 20 and 38 have failed most often.
+- 12 of the 51 deciding pairs have been seen. **Each of the other 39 needs a triangle that is in neither sheet**, most of them in the run 360 to 370 on the rim. Nothing is known about those yet.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
