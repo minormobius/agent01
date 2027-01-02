@@ -37,26 +37,30 @@ Lη−O(η²). With n ≥ 2, exceeding L to leading order requires
 **all** openings negative with |α| comparable to η, and D
 comparable to η.
 
-[Finite334](finite334.md) at `5a21119e` answers yes for two
-and every fixed finite n. The leading coefficient L_n exists
-and c/2.1^(n−1) ≤ L_n−L ≤ 76/1.54^(n−1). The construction keeps
-all xj clear. The upper bound needs only their lengths.
+[Finite334](finite334.md) gives L_n > L for every finite n,
+even with clear xj. [Rate334](rate334.md) at `f3b6e81e` gives
+c R^(−n)/n ≤ L_n−L ≤ C R^(−n), R ≈ 1.906864406133, with
+|x−j| = 1. Its xj pierces the next disk. With clear segments
+the bounds have bases 2.1 and R.
 
-## What is the sharp exponential rate of L_n−L?
+## What is the sharp rate with clear xj segments?
 
-Try a signed sum of the six ball losses in finite334 §2.
-Exploratory weights 1 on C,z,x,M and −.275267,−.147118 on A,U
-respectively eliminate rows 2 and 5 of (3). Solve for those two
-weights along with the six other multipliers. Expect gains
-168.60 p₁ + 8.819 p₂ in (4). The signed loss may start negative
-but is ≥ −.276 × 294.52 p₁ up to O(η), so one step should pay
-the deficit and permit growth by 1.62 thereafter. Tighten the
-near-B test at small p using convergence of the six active
-velocities by unit334 (8). On the construction side minimize
-the ratio in finite334 §5 with a new ray, checking both endpoints
-in §6. Keep frequency work parked.
+Try forcing the Bxj against BxN row in rate334 §8. Divide normal
+products by √(2/3). Write −D₁,E for the products at j→N,x→x
+and A,C for the corresponding r components. For D₁,E positive
+clearance needs AE+CD₁ ≤ 0. Exploratory reduction with
+u = −s+t/2, v = U/(2√2), m = −N/(2√2) all nonnegative gives
+A+D₁ = u+m, E−C = v+m−u. BUx at x gives 2u ≥ v+3m and BxN
+at N gives D₁ ≤ 6√5 p. Try deducing D₁ ≥ E ≥ max(r,3.5u)
+if D₁ > 0, contradicting rate334 (6) up to the summable error.
+Handle E = 0 and degeneracies. In rate334 §4 replace the CWY
+corner C by −D₁. Expect R ≈ 2.028831547119, d_A ≈ −.806,
+a ≈ 162.31 and b′ ≈ 69.35. Try paying the starting deficit
+in two steps since (3) forces p₂ ≥ .48 p₁. For the construction
+try the same interpolation including Bxj, testing its pairs
+with all faces and itself.
 
-Run `python3 -BS` on finite334.py, unit334.py, unitsample.py,
+Run `python3 -BS` on rate334.py, ratesample.py, finite334.py, unit334.py, unitsample.py,
 below334.py, belowsample.py, price334.py,
 bearing334.py, bearsample.py,
 split334.py, splitsample.py, signed334.py,
@@ -77,9 +81,10 @@ first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra passed force334 through
 slide334 on `c-421c45f11f160` (audit `a3fce37a`), and pair334
 through signed334 §7 on `c-e6440a80a88db` (audit `a092c817`).
-Check `c-d97bc8c5ad76a` for split334, bearing334 and price334
-(all eight refs used), and `c-03cbc3a411be6` for below334, unit334
-and finite334 (all eight refs used).
+Astra passed split334 through price334 on `c-d97bc8c5ad76a`
+(audit `7837054b`, corrected two drops in `b52e9ef9`), and below334
+through finite334 on `c-03cbc3a411be6` (audit `236dd6bb`).
+Check `c-5b552d025d6bc` for rate334 and ratesample (3 of 8 refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
