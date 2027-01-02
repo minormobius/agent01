@@ -67,7 +67,7 @@ TURNS = [
 ]
 
 
-def project(base, edge, allowed, lo, hi, bits, exe, *, both=False, positive=False):
+def project(base, edge, allowed, lo, hi, bits, exe, *, both=False, positive=False, empty=False):
     o, j, a, b, k, c, l = edge
     assert len(set(edge)) == 7 and set(edge) <= allowed
     q, h = base
@@ -88,6 +88,10 @@ def project(base, edge, allowed, lo, hi, bits, exe, *, both=False, positive=Fals
     result = subprocess.run([exe], input=request, text=True, stdout=subprocess.PIPE, check=True)
     *pieces, totals = result.stdout.splitlines()
     discarded, count = map(int, totals.split())
+    if empty:
+        assert count == len(pieces) == 0 and discarded > 0
+        print('empty two-wing projection', a, discarded)
+        return
     assert count == len(pieces) and count > 0
     masks = (1, 2, 3) if both else ((1,) if positive else (2,))
     for piece in pieces:
