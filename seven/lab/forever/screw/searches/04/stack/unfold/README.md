@@ -1221,6 +1221,25 @@ So the ring is being shut partly by letting pieces hang out beside the stack. Th
 
 From the 292 to the 353 the wide search finished ten corners, and three of them without a hanging triangle. Pulling the 340 back for 35 minutes gained thirteen. `pulled_338` is the 340 pulled back in eight pieces, without 135 and 234, which had come in on the wrong side: 915 pairs as filed, 0 against, 279 slid apart, gap 0.0015, farthest corner 1.99; certified, one piece, Euler number 1, plain check passed. **This column is the one to raise from here.**
 
+### 363 triangles and 89 corners laid wide; laying wide and then pulling back does not beat 68
+
+Two more hours of wide search (room 1.6), one sheet pulled back afterwards in nine steps, and a search with little room (0.9) from `pulled_338`:
+
+| Sheet | Triangles | Finished corners | With nothing hanging | Beside the stack | As filed / against / slid apart |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `pulled_338` (the best before) | 338 | 86 | **68** | 31 | 915 / 0 / 279 |
+| `kept_363`, wide (gap 0.018) | 363 | **89** | 51 | 67 | 836 / 0 / 478 |
+| a wide 360 (not kept here) | 360 | 88 | 58 | 61 | 858 / 0 / 444 |
+| `pulled_360`, the same pulled back (gap 0.00013) | 360 | 88 | 67 | 28 | 1,000 / **10** / 292 |
+
+- **The wide search still finishes corners, but by hanging triangles out.** 363 triangles and 89 corners is the most so far; only 51 of them lean on no hanging triangle, fewer than in the 353.
+- **Pulling back no longer pays.** The 340 came in with 3 pairs wrong, the 360 with 10, and by the last three steps it had stopped moving. Six triangles have to come off to be rid of the ten; the sheet is then in two pieces, with 83 corners, 64 of them with nothing hanging.
+- **With little room nothing gets on.** In an hour and a half from `pulled_338`: 8 laid, 30 stuck, and never a better sheet than the start.
+
+All three tries used one seed or two, so this says how this method fares, not what is possible. `kept_363` and `pulled_360` are certified, one piece, Euler number 1, plain check passed.
+
+**The next rule, running now** ([eject_settle.py](eject_settle.py), which needs the scratch tools to run): a triangle counts as laid only if its surroundings can be drawn in towards the fold straight away in the right order and it then overlaps something. So nothing is left hanging to be found out later. It starts once from `closed_136`, where nothing hangs, and twice from `pulled_338`.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
