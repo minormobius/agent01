@@ -53,7 +53,7 @@ def request(sheet, bits):
     # The earlier positive-chart proof uses the same old sites up to 534.
     positive = {v for center in (569, 568) for group in near.DATA[str(center)]
                 for row in group for v in row if v < 590} | {568, 569, 344, 345, 176}
-    assert len(support) == 46 and positive-support == {408, 465}
+    assert len(support) == 44 and positive-support == {408, 465}
     support |= positive
     assert support & M == {534} and support <= t.REGION
     other = {v for group in near.DATA["345"] for row in group for v in row if v < 590}

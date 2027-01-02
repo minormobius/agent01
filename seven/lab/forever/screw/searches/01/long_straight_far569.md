@@ -32,25 +32,25 @@ The [four-change classification](long_straight_fork569.md) forces
 exactly M = {309,426,534,573} among the 183. In particular 534
 has moved. Its three anchors 207,313,535 are fixed and noncollinear,
 so it has to be the reflection in their plane. The argument below
-allows **arbitrary positions of 309,426,573**. It also needs no
+allows **arbitrary positions of 309,426,572,573**. It also needs no
 specified triangle beyond the old disk and the stars under test.
 
 ## A smaller sufficient support
 
-For the conditional result fix the following 46 positions at the
+For the conditional result fix the following 44 positions at the
 reference values except for reflected 534.
 
     50 59 60 63 64 93 94 171 175 176 177 178 179 180 182
-    199 200 202 203 204 205 206 207 306 310 311 312 313
+    199 200 203 204 205 206 207 306 310 311 312 313
     342 343 344 345 346 407 415 530 531 532 533 534 535
-    566 567 568 569 572
+    566 567 568 569
 
 Let B be tip 624 on 345–569. If 569 is complete and B is on the
-far semicircle from 176, the 46 suffice to force a loss of 313 or
+far semicircle from 176, the 44 suffice to force a loss of 313 or
 344. To remove the semicircle assumption, also fix 408,465 when
 requiring 568, or 49,291,385 when requiring 345. In either case the
 [near exclusion](long_straight_elbow569.md) gives |B−176|² > 3/2.
-This proves the conditional results on 48 and 49 positions respectively.
+This proves the conditional results on 46 and 47 positions respectively.
 It also finishes the reduction from M since all these labels are in
 the 183. No bound on the number of other changes is used in the
 conditional results.
@@ -146,6 +146,6 @@ Requiring 568 and 569 already [costs 426](long_straight_gate426.md)
 at four changes. Now a second reference center is lost unconditionally.
 Counting only the original centers plus 568 and 569, when both new
 ones are required this gives an upper bound of **322 or 317**,
-with **321 or 316** attained. Closing this one-center gap requires
-retaining every other original center, including 310,311,534,572,
-or proving a further unavoidable loss. The infinite tiling remains open.
+now [attained by an exact exchange](long_straight_equal322.md).
+The [fifth-change screen](long_straight_fifth535.md) gives a necessary
+condition for improving this count. The infinite tiling remains open.
