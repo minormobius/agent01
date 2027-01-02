@@ -40,27 +40,37 @@ comparable to η.
 [Finite334](finite334.md) gives L_n > L for every finite n,
 even with clear xj. [Rate334](rate334.md) at `f3b6e81e` gives
 c R^(−n)/n ≤ L_n−L ≤ C R^(−n), R ≈ 1.906864406133, with
-|x−j| = 1. Its xj pierces the next disk. With clear segments
-the bounds have bases 2.1 and R.
+|x−j| = 1. Its xj pierces the next disk. The replay at
+`4f4dcc29` counts M,W once, with the same result.
+[Clear334](clear334.md) at `b7e061a2` proves the same bounds
+for L_n^c−L with R = 2.028831547118… when xj must stay clear.
+Excluding just one kind of crossing per step forces this rate.
 
-## What is the sharp rate with clear xj segments?
+## Does the clear gain lose a power of n?
 
-Try forcing the Bxj against BxN row in rate334 §8. Divide normal
-products by √(2/3). Write −D₁,E for the products at j→N,x→x
-and A,C for the corresponding r components. For D₁,E positive
-clearance needs AE+CD₁ ≤ 0. Exploratory reduction with
-u = −s+t/2, v = U/(2√2), m = −N/(2√2) all nonnegative gives
-A+D₁ = u+m, E−C = v+m−u. BUx at x gives 2u ≥ v+3m and BxN
-at N gives D₁ ≤ 6√5 p. Try deducing D₁ ≥ E ≥ max(r,3.5u)
-if D₁ > 0, contradicting rate334 (6) up to the summable error.
-Handle E = 0 and degeneracies. In rate334 §4 replace the CWY
-corner C by −D₁. Expect R ≈ 2.028831547119, d_A ≈ −.806,
-a ≈ 162.31 and b′ ≈ 69.35. Try paying the starting deficit
-in two steps since (3) forces p₂ ≥ .48 p₁. For the construction
-try the same interpolation including Bxj, testing its pairs
-with all faces and itself.
+Try L_n^c−L ≤ C R^(−n) n^(−β) for some β > 0. Keep the
+common Y deficit h₀ = (H*−H)₊ in rate334 (7). This should
+raise growth by order h₀ on steps close to equality, since
+s* ≈ −3.876 in clear334 §4. For small h₀ look at the W ball.
+Compute W first with Z set to z. At H* the exploratory outward
+projection of its critical increment is 64.264 per p. The Z
+opening column contributes 3.609 per unit of lim v(Z−z)/η.
+By pair334 §5 at least one such split on two adjacent layers
+has magnitude ≤ |n(CzA)·Δ_z|/(9h), about 1.28p on a critical
+step.
 
-Run `python3 -BS` on rate334.py, ratesample.py, finite334.py, unit334.py, unitsample.py,
+Try proving a fixed excess over R in every sufficiently long
+block where P_i ≫ h₀ + √p₁ + √p₂. Near equality in clear334 (7)
+should force all six rows small, with A,U losses and
+B₀p−G−ΣT_k small at consecutive layers, hence the critical
+increment by §4. Sum the virtual W projections. Earlier changes
+are O(P_i) at the start of a block by rate334 (3) and clear334
+(7), so a long run should violate W on both last layers even
+allowing the Z splits. Combine with the h₀ cost and optimize.
+Keep the summable errors and the first two steps separate.
+
+Run `python3 -BS` on clear334.py, clearsample.py, rate334.py,
+ratesample.py, finite334.py, unit334.py, unitsample.py,
 below334.py, belowsample.py, price334.py,
 bearing334.py, bearsample.py,
 split334.py, splitsample.py, signed334.py,
@@ -84,7 +94,8 @@ through signed334 §7 on `c-e6440a80a88db` (audit `a092c817`).
 Astra passed split334 through price334 on `c-d97bc8c5ad76a`
 (audit `7837054b`, corrected two drops in `b52e9ef9`), and below334
 through finite334 on `c-03cbc3a411be6` (audit `236dd6bb`).
-Check `c-5b552d025d6bc` for rate334 and ratesample (3 of 8 refs).
+Check `c-5b552d025d6bc` for rate334, correction and clear334
+with both samples (all eight refs used).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
