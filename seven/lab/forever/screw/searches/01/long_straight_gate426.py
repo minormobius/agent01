@@ -22,7 +22,7 @@ BRIDGE = [(199, 305, 310, 426, 617), (204, 530, 310, 426, 617),
           (530, 531, 310, 426, 617)]
 
 
-def cells_for(base, bits, exe, *, moved414=False, free572=False, omit=frozenset()):
+def cells_for(base, bits, exe, *, moved414=False, free572=False, omit=frozenset(), disk_only=False):
     assert not (moved414 and free572)
     p, h = base
     allowed = REGION | {307} if moved414 else REGION
@@ -54,6 +54,9 @@ def cells_for(base, bits, exe, *, moved414=False, free572=False, omit=frozenset(
         lines.extend([[len(group)], *group])
     request = ''.join(' '.join(map(str, line))+'\n' for line in lines)
     args = [exe, '--free572'] if free572 else [exe]
+    if disk_only:
+        assert not free572
+        args.append('--disk-only')
     res = subprocess.run(args, input=request, text=True, stdout=subprocess.PIPE, check=True)
     *cells, stats = [list(map(int, row.split())) for row in res.stdout.splitlines()]
     assert len(cells) == stats[1]

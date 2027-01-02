@@ -48,7 +48,7 @@ def fit(i, sheet):
     return v, f
 
 
-def request(base, t, bits, omit=None):
+def request(base, t, bits, omit=None, *, tests=None):
     p, h = base
     j, c, k, d = AXES[t]
     assert {frozenset(e) for e in arms(h, t).values()} == {
@@ -87,7 +87,9 @@ def request(base, t, bits, omit=None):
 
     support = {t, j, k, c, d} | {v for r in extra for v in r if v < 590}
     lines = [[bits, t]]+free.crossing.coordinates(q, bits)
-    for i, (stage, group) in enumerate(zip(stages, DATA[str(t)], strict=True)):
+    if tests is None:
+        tests = DATA[str(t)]
+    for i, (stage, group) in enumerate(zip(stages, tests, strict=True)):
         if t == 572 and i == 1:
             stage = fan[1:2]  # screen the second bridge separately
         if omit is not None:

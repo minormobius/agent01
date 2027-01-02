@@ -23,6 +23,9 @@ Our construction has complete center set exactly
 
 The bound counts a specified set. Further completions outside it
 under other choices of positions could increase the overall total.
+The [one-extra-change theorem](long_straight_close535.md) also gives
+this maximum when the four sites are free and one of 138 surrounding
+positions may change.
 
 ## Upper bound
 

@@ -6,6 +6,7 @@
 Cache cache;
 vector<Case> outer, middle, inner, bridge;
 int leaves, cells, blocked, tests;
+bool disk_only=false;
 
 bool test(Arc x, int depth) {
     tip(617, {310,426,203}, x);
@@ -39,7 +40,7 @@ void sweep(Arc z, int depth) {
         }
         if(!live) continue;
         // This test is independent of the position of 573.
-        if(blocked_bridge()) {++blocked; continue;}
+        if(!disk_only && blocked_bridge()) {++blocked; continue;}
         mask |= s>0 ? 1 : 2;
     }
     if(!mask) {++leaves; return;}
@@ -53,7 +54,8 @@ void sweep(Arc z, int depth) {
 }
 
 int main(int argc, char** argv) {
-    assert(argc==1 || (argc==2 && string(argv[1])=="--free572"));
+    disk_only=argc==2 && string(argv[1])=="--disk-only";
+    assert(argc==1 || disk_only || (argc==2 && string(argv[1])=="--free572"));
     int prec;
     cin >> prec;
     assert(cin && prec==bits);
@@ -65,7 +67,7 @@ int main(int argc, char** argv) {
     }
     read_rows(outer);
     read_rows(middle);
-    if(argc==1) read_rows(inner);
+    if(argc==1 || disk_only) read_rows(inner);
     read_rows(bridge);
     cin >> ws;
     assert(cin.eof());

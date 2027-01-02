@@ -73,5 +73,5 @@ Both disks and both grids give the same counts. The supporting
 quartet and semicircle theorems have separate replays. No turn in
 the surviving band has been proved feasible. The fixed reflection
 used to exclude the quartet no longer applies once 535 moves.
-The next test is to project the free fans at 313,344 and 569 over
-this shared turn.
+The [joint proof](long_straight_close535.md) now excludes every
+point of the surviving band under these hypotheses.

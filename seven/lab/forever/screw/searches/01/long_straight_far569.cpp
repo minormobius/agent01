@@ -5,6 +5,13 @@
 
 namespace far_side {
 constexpr Z h=S/128;
+#ifdef SEVEN_TURN535
+constexpr bool moving_pair=true;
+#else
+constexpr bool moving_pair=false;
+#endif
+constexpr Z lower344=(moving_pair?-5:1)*h;
+constexpr int first_x=moving_pair?-12:8, last_x=moving_pair?128:124;
 vector<Arc> all;
 vector<Case> fan[4], contact[3], bridge;
 long long boxes, kept, parts, calls313, calls344, trees, covered313, covered344;
@@ -86,12 +93,20 @@ struct Node {
 };
 
 bool block344(){
-    static Node left({-1,h,116*h},{-1,-S,-19*h});
-    static Node right({-1,h,116*h},{1,80*h,S});
+    static Node left({-1,lower344,116*h},{-1,-S,-19*h});
+    static Node right({-1,lower344,116*h},{1,80*h,S});
     return left.block(20) && right.block(20);
 }
 
 enum Task { Project, Small, Middle, Large };
+
+bool incompatible313(Arc x){
+    if(!moving_pair)return block313({-1,-27*h,S},12);
+    if(!block313({-1,-35*h,S},12)||!block313({1,-S,-100*h},12))return false;
+    // For x>=80 leave the short return to 206 open. Check it too
+    // on the entire preceding interval (including the endpoint).
+    return x.h>80*h || block313({1,-30*h,0},12);
+}
 
 bool test(Arc x,Arc y,Arc z,Task task,int depth){
     if(++boxes>3000000)return false;
@@ -101,7 +116,7 @@ bool test(Arc x,Arc y,Arc z,Task task,int depth){
     if(cache.hit(fan[1]))return true;
     V u=tip(592,{569,591,568},z);
     if(cache.hit(fan[2]))return true;
-    if(task==Project && x.d==-1 && x.l>=8*h && x.h<=124*h && y.l>=-16*h && y.h<=0){
+    if(task==Project && x.d==-1 && x.l>=first_x*h && x.h<=last_x*h && y.l>=-16*h && y.h<=0){
         bool positive=z.d==1 ? z.l>=80*h : z.h<=-80*h;
         bool negative=z.d==1 ? z.h<=-80*h : z.l>=80*h;
         if((x.h<=39*h && negative) || (x.l>=76*h && positive)){
@@ -118,7 +133,7 @@ bool test(Arc x,Arc y,Arc z,Task task,int depth){
             if(width(x)<=S/32){
                 for(int j=0;j<2;j++)p[593]=refine(p[593],p[569],p[592],p[590],B(1));
                 if(cache.hit(fan[3]))continue;
-                if(task==Middle && block313({-1,-27*h,S},12)){++covered313;continue;}
+                if(task==Middle && incompatible313(x)){++covered313;continue;}
                 if((task==Small || task==Large) && block344()){++covered344;continue;}
             }
         }
@@ -165,14 +180,15 @@ int run(){
     assert(cin.eof());
     cache.setup();price::cache.setup();
     for(int s:{-1,1})for(Arc z:{Arc{s,0,S},Arc{s,-S,0}})all.push_back(z);
-    if(!project_tips())return 1;
+    if(!moving_pair && !project_tips())return 1;
     cout<<"313,344 visits and sectors "<<price::visits<<" "
         <<projection::count344<<" "<<projection::sectors<<endl;
     for(auto x:all)for(auto y:all)if(y.d==-1)for(auto z:all)
         if(!test(x,y,z,Project,66))return 1;
     cout<<"569 visits, retained "<<boxes<<" "<<kept<<endl;
-    if(!band(Middle,76,101)||!band(Large,101,124)||!band(Small,8,39))return 1;
-    assert(kept && parts==158 && covered313 && covered344);
+    int cut=moving_pair?99:101;
+    if(!band(Middle,76,cut)||!band(Large,cut,last_x)||!band(Small,first_x,39))return 1;
+    assert(kept && parts==(moving_pair?206:158) && covered313 && covered344);
     return 0;
 }
 }

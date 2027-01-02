@@ -18,7 +18,7 @@ DATA = json.loads(HERE.with_suffix('.json').read_text())
 AXES = {569: (568, 176, 345, 176), 313: (415, 206, 534, 207), 344: (568, 176, 407, 177)}
 
 
-def request(sheet, bits):
+def request(sheet, bits, *, tests=DATA):
     p, h = near.prior.reflect(sheet)
     assert near.prior.five.norm2(near.prior.five.sub(p[534], sheet[0][534])).lo > 0
     old = [f for f in h[:847] if max(f) < 590]
@@ -44,7 +44,7 @@ def request(sheet, bits):
     stages['joint313'] = [stages['313'][0]+[(569, 592, 593)]]
     lines = [[bits]]+free.crossing.coordinates(p[:590]+[p[0]]*27, bits)
     for name, groups in stages.items():
-        for stage, rows in zip(groups, DATA[name], strict=True):
+        for stage, rows in zip(groups, tests[name], strict=True):
             assert rows
             tri.tests(old+[tuple(sorted(f)) for f in stage], rows)
             support.update(v for r in rows for v in r if v < 590)

@@ -3,6 +3,11 @@
 #include "long_straight_price569.cpp"
 
 namespace elbow {
+#ifdef SEVEN_NEAR535
+constexpr int first_x=23;
+#else
+constexpr int first_x=25;
+#endif
 vector<Arc> arcs;
 long long boxes, sectors, kept, cells, cost;
 
@@ -28,7 +33,10 @@ bool project(Arc x,Arc y,Arc z,int depth){
     if(cache.hit(rows[1]))return true;
     V u=tip(619,{569,617,568},z);
     if(cache.hit(rows[2]))return true;
-    if(x.d==-1 && x.l>=25*S/32 && z.d==1 && z.l>=20*S/32 && z.h<=23*S/32){
+#ifdef SEVEN_NEAR535
+    if(near_turn::blocked())return true;
+#endif
+    if(x.d==-1 && x.l>=first_x*S/32 && z.d==1 && z.l>=20*S/32 && z.h<=23*S/32){
         ++kept;
         return true;
     }
@@ -90,6 +98,9 @@ int run(){
         *v=B(lo,hi);
     }
     for(int i=0;i<(t<379?3:4);i++)read_rows(rows[i]);
+#ifdef SEVEN_NEAR535
+    if(t==569)near_turn::prepare();
+#endif
     cin>>ws;
     assert(cin.eof());
     cache.setup();
@@ -101,7 +112,7 @@ int run(){
         cout<<"569 visits, wedge tests used, retained "<<boxes<<" "<<sectors<<" "<<kept<<endl;
     }else if(t==568){
         j=569;k=344;c=176;
-        for(int i=25;i<32;i++)for(int n=20;n<23;n++){
+        for(int i=first_x;i<32;i++)for(int n=20;n<23;n++){
             Arc x{-1,i*(S/32),(i+1)*(S/32)},z{1,n*(S/32),(n+1)*(S/32)};
             if(!split(x,z,12))return 1;
         }
