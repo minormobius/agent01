@@ -92,3 +92,7 @@ on G across the two references and uses the previous list as a
 separate input. Among the 541 remaining sets, the intersection
 with M is empty in 256, just 534 in 222, just 573 in four and
 534,573 together in 59. Feasibility of these sets is unresolved.
+
+The [next reduction](long_straight_sixcore569.md) gives 288 surviving
+sets and five labels that cannot all stay fixed even if a gain is
+not required.

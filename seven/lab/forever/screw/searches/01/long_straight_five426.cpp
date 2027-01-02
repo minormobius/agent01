@@ -119,7 +119,8 @@ void fan(Arc x,Arc y){
 
 int main(int argc,char** argv){
     central=(argc==2 && string(argv[1])=="--central");
-    assert(argc==1 || central);
+    bool cells_only=(argc==2 && string(argv[1])=="--cells-only");
+    assert(argc==1 || central || cells_only);
     int prec;
     cin>>prec>>a>>b>>t>>d>>J>>L>>r>>q;
     assert(cin && prec==bits && (t==569||t==568));
@@ -150,7 +151,7 @@ int main(int argc,char** argv){
             cout<<x.l/unit<<" "<<next.l/unit<<"\n";
             y.h=next.h;
         }
-        fan(x,y);
+        if(!cells_only)fan(x,y);
     }
     cout<<excluded<<" "<<fan_visits<<endl;
 }
