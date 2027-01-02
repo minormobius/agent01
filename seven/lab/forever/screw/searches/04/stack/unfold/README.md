@@ -1301,6 +1301,31 @@ All are certified and pass the plain check. [side.py](side.py), which shares not
 
 `turned_57`: **all 109 pairs as filed**, 289 to 291 tilted by 14, 22 and 8 degrees and overlapping 2, 3, 18 and 19 by 49 to 69% of a triangle (`side.py`), 2, 3, 18, 19 and 288 by at most 23, farthest corner 0.51, 8 corners finished with nothing hanging, gap 0.0020, certified, plain check passed. All 57 lie in the inner 124. The next marks are the 124 and the other 43 pairs in which the two orders differ: still only 8 of 51 are in the piece.
 
+### 262 triangles in an order that repeats (11:20)
+
+The run on the order that goes on, continued from the 243, reached **262 triangles and 63 corners, none of them leaning on a hanging triangle** (`drawn_262`: 752 of 764 pairs as filed, 0 against, 12 slid apart, gap 0.0004, farthest corner 1.20, one piece, Euler number 1, certified, plain check passed). It had taken off 289 and no longer has any of 289, 290, 291.
+
+**Without those three it does not disagree with the repeating order in a single one of its 764 pairs.** The exact test agrees: [goes_on.sh](goes_on.sh) finds an order of the whole 2,816 that contains it and repeats. So this is a sheet of the repeating order too, the largest so far, and the two lines of work are one:
+
+| Sheet | Triangles | Pairs against the repeating order | All of those are at |
+| --- | ---: | ---: | --- |
+| `drawn_262` | 262 | **0** | |
+| `drawn_237` | 237 | 8 | 289, 290, 291 |
+| `pulled_338` | 338 | 17 | nine triangles; without them 329 remain |
+
+**What is missing.** The 262 contains none of the 51 pairs in which the two orders differ, so it says nothing about the spot at 289 to 291. That spot is opened by itself, flat, in `turned_57`. **Nobody has yet put the two together**, and that is the next step: 289 to 291 on the new side in a sheet of this size.
+
+**A stronger pull, and how flat the small pieces are.** [flat.sh](flat.sh) (needs the scratch tools) brings any sheet towards the fold with exact small linear programmes: farthest corner first, every gap and the order kept. With gaps allowed to shrink to 0.00001:
+
+| Piece in the repeating order, with 289 to 291 | Farthest corner from the fold after the pull |
+| --- | --- |
+| 47 triangles | 0.007 |
+| 57 (`turned_57`) | 0.066, still falling when time ran out |
+| 58 to 66, later in the same run | 0.24 to 0.26 |
+| 69 | 0.30, no longer falling |
+
+From 60 triangles on, that run holds a complete first-order lock (pattern 16), which may be what keeps it up; one of the kinds that has opened before. With the strong pull inside the laying ([lay_flat.py](lay_flat.py) is now that form) another run has 60 triangles (`turned_60`) with all 114 pairs in order, 289 to 291 tilted by 5 to 9 degrees.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide

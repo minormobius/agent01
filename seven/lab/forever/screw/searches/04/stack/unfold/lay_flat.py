@@ -56,9 +56,12 @@ def settle(X,h,x):
         ex+=''.join(';'+l.split()[1] for l in g.splitlines() if l.startswith('CROSS'))
     return 'no',None
 def pull(X,h,n=1):
-    "draw the whole sheet in to the fold, order kept, n pieces"
-    keep(X,h,f'{tag}_p');g=subprocess.run(['bash','pullback.sh',f'{tag}_p',f'{tag}_q',str(n),'60'],env={**os.environ,'STRICTO':'1'},capture_output=True,text=True).stdout.strip().split('\n')[-1]
-    shutil.copy(f'k_{tag}_q.json',f'k_{tag}_qk.json');return f'k_{tag}_qk.json',g[:60]
+    "the strong pull: farthest corner first, gaps and order kept"
+    keep(X,h,f'{tag}_y')
+    if os.path.exists(f'k_{tag}_z.json'): os.remove(f'k_{tag}_z.json')
+    g=subprocess.run(['bash','flat.sh',f'{tag}_y',f'{tag}_z',str(int(PS*n)),'1e-3'],capture_output=True,text=True).stdout.strip().split('\n')[-1]
+    f=f'k_{tag}_z.json';shutil.copy(f if os.path.exists(f) else h,f'k_{tag}_zk.json');return f'k_{tag}_zk.json',g[:60]
+PS=float(os.environ.get('PS','25'))
 def tilt(h,X):
     import numpy as np
     D=json.load(open(h));P=np.array(D['P'],float);F=np.array(D['fold'],float);A={}
@@ -94,7 +97,7 @@ while time.time()-t0<secs:
         else:
             if h_: o=h_
             hc=count(X1,o)
-            if steep(o,X1)>0:
+            if steep(o,X1)>-8:
                 h2,g=pull(X1,o,2);o=h2;hc=count(X1,o)
             if steep(o,X1)>0: TAL['steep']+=1;nt='steep';o=None
             elif x in hc[0]: TAL['hangs']+=1;nt='hangs';o=None
@@ -113,7 +116,7 @@ while time.time()-t0<secs:
         keep(S,cur,f'{tag}_t')
         if good(f'{tag}_t'): best=now;low=step;ver+=1;keep(S,cur,tag);keep(S,cur,f'{tag}_v{ver}');say('BEST',best[3],'triangles',best[2],'finished, nothing hanging',best[1],'CLUSTER',best[0],dict(TAL))
         else: say('fails the check, back');S=ids(tag);shutil.copy(f'k_{tag}.json',cur)
-    if laid>=8:
+    if laid>=3:
         h2,g=pull(S,cur);shutil.copy(h2,cur);c2=count(S,cur);hp=c2[1];laid=0;say('   drawn in: nothing hanging',c2[1],'of',c2[2],g)
         if (CL,c2[1],c2[2],len(S))>best and good(f'{tag}_c'): best=(CL,c2[1],c2[2],len(S));low=step;keep(S,cur,tag);say('BEST',best[3],'triangles',best[2],'finished, nothing hanging',best[1],'CLUSTER',best[0],dict(TAL))
     if row>=4:
