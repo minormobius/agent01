@@ -46,6 +46,7 @@ bool cover(Arc a,Arc b,Arc x,int depth){
     return true;
 }
 
+#ifndef SEVEN_FAN_LIBRARY
 int main(int argc,char**argv){
     int prec,n;
     cin>>prec>>n>>t>>j>>k>>c;
@@ -82,3 +83,4 @@ int main(int argc,char**argv){
     for(int n:leaves)cout<<" "<<n;
     cout<<endl;
 }
+#endif
