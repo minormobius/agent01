@@ -102,12 +102,14 @@ def screen(base, gaps, bits, wings, fan):
         sets = six.prev.screen(gaps+gaps_for(t), rules, REGION, 4, prev.REGION)
         assert sets == list(map(tuple, DATA['quad'])) and len(sets) == 3
         assert all(len(r) == 4 for r in sets) and set(sets[-1]) == COST4
+    return gaps, rules
 
 
-def lose291(base, bits, pair, one, fan):
+def lose291(base, bits, pair, one, fan, *, allowed_region=REGION):
     q, h = base
     # Leave 434 and 435 entirely free throughout this argument.
-    allowed = REGION-{434, 435}
+    assert COST4 <= allowed_region <= REGION
+    allowed = allowed_region-{434, 435}
     axis = (105, 291, 551, 550, 290)
     six.project(base, axis, allowed, bits, pair, ranges={551: [None, (-3, 78)]},
                 negative=[(283, 362), (283, 362)])
@@ -134,7 +136,7 @@ def lose291(base, bits, pair, one, fan):
     print('291 on negative 551 chart', visits)
 
 
-def verify(bases, gaps, bits, wings, one, fan, pair):
+def verify(bases, gaps, bits, wings, one, fan, pair, *, allowed_region=REGION):
     assert len(REGION) == 122 and REGION.isdisjoint(prev.WAIVED)
     (q, f), (p, h) = bases
     assert f[:1232] == h[:1232]
@@ -143,8 +145,9 @@ def verify(bases, gaps, bits, wings, one, fan, pair):
     for base in bases:
         assert 291 in latest.gain.centers(base[1])
         attain(base)
-    screen(bases[0], gaps, bits, wings, fan)
-    lose291(bases[0], bits, pair, one, fan)
+    result = screen(bases[0], gaps, bits, wings, fan)
+    lose291(bases[0], bits, pair, one, fan, allowed_region=allowed_region)
+    return result
 
 
 if __name__ == '__main__':
