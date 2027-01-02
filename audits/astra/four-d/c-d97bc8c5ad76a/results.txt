@@ -1,0 +1,33 @@
+Owner checks at 05e2be4500fa451877da5f86e62652113cfa2ed2
+Within: 123 strict, 13 plane and 17 extra segment tests.
+Between: 278 strict, 46 tilted tests. Speed < 31/10.
+334 split: 8 disks, 1224 internal and 9072 cross tests. Unit xj bars, |j-N| = 1/2000000, gap > 1e-10.
+Owner checks at d83ee9e167eafa41d1337bb4c74d96896556500d
+Rotated split equations pass on all three columns.
+Within: 123 strict, 13 plane and 17 extra segment tests.
+Across all ordered pairs including Bxj: {'strict': 258, 'tilt': 60, 'mixed': 6}
+334 bearing: 8 disks, 1224 internal and 9072 cross tests. Unit xj bars, splits 2e-8 and 1e-10, gap > 1e-12.
+Owner checks at 47c56df8f676d36706cf7c87c599fec1a6f1a174
+Rotated split equations pass on all three columns.
+Sign -1: 128 strict, 8 plane and 17 xj tests.
+Sign +1: 120 strict, 16 plane and 17 xj tests.
+Across all ordered pairs including Bxj: {'strict': 258, 'tilt': 60, 'mixed': 6}
+Eight disks: 1224 internal and 9072 cross comparisons pass.
+Independent bar, cone, plane, separation and interval checks
+four split rows and oblique signs verified, norm factor 4sqrt(15)/9
+split opening budget slack 61/399000
+price rays sqrt(12), F(p), sqrt(3/2), penalty 5, F(0)^2=84, tune derivative 54/sqrt(84)
+price334 lines 251-252 and 262-263 at lambda=0: drop P=1/1000 < H= 0.0010000005000004
+4000 times plane gradients [[-7170, -3585], [-7160, -3590], [-7160, -3320]]
+4000 times plane gradients [[-800, -400], [-640, -480], [-640, -310]]
+unit strict, planes, segment 123 13 17
++ strict, planes, segment 120 16 17
+- strict, planes, segment 128 8 17
+ordered comparisons [('both N', 8), ('left N', 12), ('other tilts', 26), ('strict', 278)] minimum B/Y tilt gain 1/16
+ordered comparisons [('both N', 8), ('left N', 12), ('mixed', 6), ('other tilts', 40), ('strict', 258)] minimum B/Y tilt gain 193/400
+split
+internal 1224 cross 9072 D ~ 2.05009623190e-5 gap >= 42712 x 10^(-14)
+bearing
+internal 1224 cross 9072 D ~ 8.24609598809e-7 gap >= 28038 x 10^(-16)
+price
+internal 1224 cross 9072 D ~ 8.25578469628e-8 gap >= 21666 x 10^(-18)
