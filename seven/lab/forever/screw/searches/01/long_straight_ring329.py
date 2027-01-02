@@ -9,7 +9,7 @@ from long_straight_pair523 import crossing, five, hinges, tri
 DATA = json.loads(Path(__file__).with_suffix('.json').read_text())
 
 
-def refit(base, rows, add):
+def refit(base, rows, add, *, point=five.point):
     """Replace any number of bridges and fans, preserving every complete star."""
     p, h = base
     v, g = p.copy(), h.copy()
@@ -24,7 +24,7 @@ def refit(base, rows, add):
             t, j, c, u, d, z = r
             assert bridges[u] == tuple(sorted((t, j))) and u not in changed
             assert tuple(sorted((t, j, c))) in h[:847]
-            v[u] = five.point(v, t, j, c, d, z)
+            v[u] = point(v, t, j, c, d, z)
             assert five.norm2(five.sub(v[u], p[u])).lo > 0
             changed.add(u)
     for kind, *r in rows:
@@ -57,7 +57,7 @@ def refit(base, rows, add):
                 a, b = len(v), len(v)+1
                 v.extend([None, None])
                 g.extend([(t, u, a), (t, a, b), (t, w, b)])
-            v[a] = five.point(v, t, u, j, d, z)
+            v[a] = point(v, t, u, j, d, z)
             v[b] = five.roots(v, t, a, w)[sign]
     assert {t for t in done if tips[t] & changed} <= rebuilt
     assert rebuilt - done == add
