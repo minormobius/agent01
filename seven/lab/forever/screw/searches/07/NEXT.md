@@ -52,21 +52,32 @@ The last floor(log base ρ of n) steps in the construction use
 ρ ≈ 4.51406379928932 and larger Z splits. The upper bound uses
 the Az edge comparison and two estimates on each initial part.
 
-## What is the polynomial correction with only the unit distance?
+[Length334](length334.md) at `5e026b97` closes the same factor
+for |x−j| = 1 alone, β ≈ .556314548499 and ρ ≈ 4.283497535403.
+[Pierce334](pierce334.md) proves that at any fixed positive
+fraction of this gain the crossings of jx against other disks’
+BxN faces form the successive path up to boundedly many edits.
+The [eight disks](lengthsample.py) give seven hits and 49 misses.
 
-Try the same argument for L_n−L in rate334. Keep power334 (2)
-and change row 4 of (4) to −n(CZW)·Δ_C, checking propagation
-from CWY across CW. The early step still uses −n(CWY)·Δ_C
-as in rate334. Exploratory late solve gives ρ ≈ 4.2834975343,
-(r,s,t,C,X,U,y,N,z,p,p',d) ≈ (20.7845,−3.9373,0,−65.2576,1,
-3.0067,−18.9374,0,−46.7443,1,4.2835,16.3325). Check signs
-and all pairs without Bxj. For the tilted comparisons the
-two ideal horizontal velocities now differ. Use each step's
-own drop Q₀(s*+2√5), then average. Only the first summand
-has u=1 in the V,B tie. Keep the small tilt perturbation
-proportional to the weighted mean of the e_i as in power334 §6.
+## How much gain does skipping k crossings cost?
 
-Run `python3 -BS` on power334.py, powersample.py,
+Test whether missing at least k of the n−1 piercings in
+pierce334 (1) costs exp(−Θ(k)) in the gain above L, uniformly
+in n and k. Count only omissions, irrespective of extra hits.
+For the upper bound try proving O(1+log(1/c)) bad steps at
+gain fraction c. Use length334 (9)–(10) to get
+n h₀ = O(1+log(1/c)). In the early part sum log growth of
+the positive P_i of rate334 (9) relative to R to count steps
+with substantial slack in pierce334 (4). For the late part
+discard O(1+log(1/c)) steps after m to absorb E₁ by (10),
+then use S_i ratios and the contraction in pierce334 §4.
+For a matching order try k clear early steps before the
+unit-distance construction. Check mixed supports including
+the two tilt slopes in length334 §6. For k comparable to n
+the clear construction already suffices.
+
+Run `python3 -BS` on length334.py, lengthsample.py,
+power334.py, powersample.py,
 clear334.py, clearsample.py, rate334.py,
 ratesample.py, finite334.py, unit334.py, unitsample.py,
 below334.py, belowsample.py, price334.py,
@@ -94,7 +105,7 @@ Astra passed split334 through price334 on `c-d97bc8c5ad76a`
 through finite334 on `c-03cbc3a411be6` (audit `236dd6bb`).
 Check `c-5b552d025d6bc` for rate334, correction and clear334
 with both samples (all eight refs used). Check `c-764652208a8ef`
-for power334 and powersample (three refs).
+for power334, length334, pierce334 and samples (seven refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
