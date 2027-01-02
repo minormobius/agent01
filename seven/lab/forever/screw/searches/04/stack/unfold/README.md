@@ -1209,6 +1209,18 @@ The sheets are valid, without crossings. What they do not show is a repeating or
 
 So the ring is being shut partly by letting pieces hang out beside the stack. That is fair for the bare question whether the patch embeds. It is weak evidence that the layer order can be followed for ever, since further out there is less and less free room beside the stack. Pulling back helps: 85 more pairs fall into place and 3 come in wrong. **From here a sheet is judged by what is left after pulling it back.**
 
+**Corners that do not lean on a hanging triangle.** Of the 106 corners 20 lie inside the 124. Counted again, leaving out every corner with a triangle beside the stack:
+
+| Sheet | Triangles | Finished corners | **With nothing hanging** | Beside the stack |
+| --- | ---: | ---: | ---: | ---: |
+| `closed_136` | 136 | 32 | 32 | 0 |
+| `ring_292` | 292 | 76 | 50 | 42 |
+| `kept_340` | 340 | 86 | 55 | 55 |
+| `kept_353` | 353 | 86 | 53 | 60 |
+| **`pulled_338`** | 338 | 86 | **68** | 31 |
+
+From the 292 to the 353 the wide search finished ten corners, and three of them without a hanging triangle. Pulling the 340 back for 35 minutes gained thirteen. `pulled_338` is the 340 pulled back in eight pieces, without 135 and 234, which had come in on the wrong side: 915 pairs as filed, 0 against, 279 slid apart, gap 0.0015, farthest corner 1.99; certified, one piece, Euler number 1, plain check passed. **This column is the one to raise from here.**
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -1267,7 +1279,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (20 corners left in `kept_340` and `kept_353`); then the sheet is the 396.
+1. Shut the whole ring round the 124 (20 corners left in `pulled_338`, and 18 more that lean on a hanging triangle); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?

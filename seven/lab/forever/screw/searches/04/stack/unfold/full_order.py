@@ -25,3 +25,9 @@ for bf,a,b in _FB:
 free=sorted(z for z in n_ if h_[z]==n_[z])      # overlaps none of the triangles it should be stacked with: it hangs beside the stack, and its order is not tested at all
 print(sys_name,len(T),'triangles, pairs',len(_FB),dict(c),'|',bad,flush=True)
 print('  beside the stack:',len(free),'triangles',free,flush=True)
+import disks as U_
+B_={U_.at[f] for f in json.load(open('near_fold_124.json'))['patch']};S_={nm(k) for k in range(len(T))};full_=collections.Counter(v for q in U_.tri for v in q);st_=collections.defaultdict(set)
+for i,q in enumerate(U_.tri):
+    for v in q: st_[v].add(i)
+fin=[v for v in {v for i in B_ for v in U_.tri[i]} if full_[v]==7 and st_[v]<=S_]
+print('  finished corners of the ring:',len(fin),'of 106, with none of their seven triangles beside the stack:',sum(not st_[v]&set(free) for v in fin),flush=True)
