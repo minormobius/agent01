@@ -1,0 +1,64 @@
+Owner checks at 612efc8908d2509dc5010d1a46280cea07d59659
+Rotated split equations pass on all three columns.
+Four rays, translated speed < 7/5 and low slope < -7/5.
+Sign -1: 131 strict, 5 plane and 17 segment tests.
+Sign +1: 123 strict, 13 plane and 17 segment tests.
+Ordered pairs including Bxj: {'strict': 278, 'flat': 26, 'left N': 12, 'matched N': 8}
+Unit: 8 disks, 1224 internal and 9072 cross tests, gap > 1e-15.
+Alternating error: 8 disks, 1224 internal and 9072 cross tests, gap > 1e-15.
+Owner checks at 2ee2e95af1955b65afd2989b96ee94389515d048
+constant 85.80272619599073 85.80272619599073
+M 67.54140112116717 67.54140112116717
+A -12.529156798685232 -12.529156798685232
+negative opening derivative 294.51224432248193 294.51224432248193
+single 111.76098255080507 111.76098255080507
+Sign -1: 131 strict, 5 plane and 17 segment tests.
+Sign +1: 123 strict, 13 plane and 17 segment tests.
+Ordered pairs including Bxj: {'strict': 278, 'flat': 26, 'left N': 12, 'matched N': 8}
+All 46 tilts pass for drops 3 and 4.
+12 changed U,A strict tests pass for the negative single disk.
+1 disks pass at sin(q)/eta = 447/4
+8 disks pass at sin(q)/eta = 429/5
+At step/40 the second VA pierces the third VjA.
+Owner checks at 5a21119e1836f1e23e4261c078719ccf706d59f4
+Dual weights 3.9832 8.81341 3.68089 3.75391 5.61963 31.82702 18.85674 37.43397
+Opening gains 137.14655825543107 14.981208885506021
+Ball and bearing checks pass, gain 3.281901211253983
+278 common strict supports and 46 tilts pass at both ratio endpoints.
+2 disks, sin(q)/eta = 85.80275 gap > 1e-28
+8 disks, sin(q)/eta = 85.80272625 gap > 1e-38
+Sign -1: 131 strict, 5 plane and 17 segment tests.
+Sign +1: 123 strict, 13 plane and 17 segment tests.
+Ordered pairs including Bxj: {'strict': 278, 'flat': 26, 'left N': 12, 'matched N': 8}
+All 46 tilts pass for drops 3 and 4.
+Independent algebra, bounds, supports and examples
+four ray ratios squared: 1/g^2, 12, 12, 3/2
+translated speeds < 7/5, low slope [-1.40963979748825 +/- 2.73e-15] signed budget 31/798 < 156/4000
+diagonal 180*a**2 - 6*sqrt(5)*i + 3*w chord 90*a**2 - 3*sqrt(10)*a*d - sqrt(2)*e/2 + w/2 negative coefficient 479/2, both projections
+near B: two normals and three projected matches, numerator 6r + 20P
+L [85.80272619599073586844 +/- 6.91e-22] positive multipliers 6 contraction < 1e-15
+m, a, opening derivative [67.541401121167166 +/- 1.36e-16] [-12.529156798685232 +/- 4.04e-16] [294.51224432248193 +/- 3.74e-15]
+H [111.7609825508050642893 +/- 3.87e-20] positive multipliers 9 contraction < 1e-15
+dual weights 3.983195334 8.813409923 3.680889240 3.753913180 5.619628420 31.82702407 18.85674326 37.43397183
+opening gains and rounded growth bound [137.146559066059987 +/- 6.88e-17] [14.9812090893937938 +/- 3.8e-20] [1.54323725055432373 +/- 4.95e-18]
+growing opening gain [3.2819012112539830279 +/- 4.57e-20]
+lower+ strict, planes, segment 123 13 17
+lower- strict, planes, segment 131 5 17
+H negative 148 strict including 12 UA supports
+ordered comparisons [('both N', 8), ('left N', 12), ('other tilts', 26), ('strict', 278)] minimum B/Y tilt gain 1/16
+unit [('both', 8), ('flat', 26), ('raised', 12), ('strict', 278)] min B/Y tilt without K 1/16
+finite [('both', 8), ('flat', 26), ('raised', 12), ('strict', 278)] min B/Y tilt without K 281/100
+sin(q)/eta ~ 53.66787795272 max move/eta ~ 0.9907699781978
+internal 1224 cross 9072 D ~ 2.04306773405e-8 gap >= 50912 x 10^(-19)
+sin(q)/eta ~ 714.2857142857 max move/eta ~ 0.9927087124630
+internal 1224 cross 9072 D ~ 2.04307143985e-8 gap >= 50915 x 10^(-19)
+sin(q)/eta ~ 111.7500000000 max move/eta ~ 0.9999914862279
+one disk, 153 internal checks
+sin(q)/eta ~ 85.80000000000 max move/eta ~ 0.9999905204723
+internal 1224 cross 9072 D ~ 2.04358879594e-14 gap >= 4756563 x 10^(-30)
+sin(q)/eta ~ 85.80000000000 max move/eta ~ 0.9999902640828
+step/40 intersection VA with VjA, t and weights on A,V,j ['2.098948574e-8', '2.098948505e-8', '0.9999999790', '4.860677173e-17']
+sin(q)/eta ~ 85.80275000000 max move/eta ~ 0.9999999600997
+internal 306 cross 324 D ~ 1.27294577684e-13 gap >= 81876752 x 10^(-32)
+sin(q)/eta ~ 85.80272625000 max move/eta ~ 0.9999999994603
+internal 1224 cross 9072 D ~ 1.34259801659e-17 gap >= 53117101 x 10^(-42)
