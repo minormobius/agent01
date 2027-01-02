@@ -124,7 +124,6 @@ def filter_disk(base, live):
 
 
 def projection(base, cases, mode, bits, exe):
-    p, h = gate.relay.reflect(base)
     active = set().union(*cases)
     assert {207, 313, 535, 201, 202, 203, 309}.isdisjoint(active)
     assert all(534 in e for e in cases)
@@ -134,7 +133,14 @@ def projection(base, cases, mode, bits, exe):
         assert 573 not in active
     else:
         assert active == {308, 414, 534, 572, 573}
-    fixed = last.REGION-active | {534}
+    chain(gate.relay.reflect(base), last.REGION-active | {534}, mode, bits, exe)
+
+
+def chain(base, fixed, mode, bits, exe, *, quiet=False):
+    p, h = base
+    assert {201, 202, 203, 309} <= fixed
+    assert mode != 1 or 308 in fixed
+    assert mode != 2 or 573 in fixed
     assert {(202, 203, 309), (201, 202, 308)} <= set(h[:847])
     core = [f for f in h[:847] if set(f) <= fixed-{308, 573, 572, 414}]
     lines = [[bits, mode]]+free.crossing.coordinates(p[:617], bits)
@@ -156,7 +162,9 @@ def projection(base, cases, mode, bits, exe):
     result = subprocess.run([exe], input=request, text=True, check=True, stdout=subprocess.PIPE)
     calls, leaves = map(int, result.stdout.split())
     assert 2*leaves-calls == (16 if mode == 3 else 4)
-    print('mode, cases, nodes, leaves', mode, len(cases), calls, leaves)
+    if not quiet:
+        print('mode, nodes, leaves', mode, calls, leaves)
+    return calls, leaves
 
 
 def reduce_cases(base, candidates, bits, exe):

@@ -179,19 +179,19 @@ TWO = {
 LARGER = W | {582}
 
 
-def project_two(base, n, bits, exe):
+def project_two(base, n, bits, exe, *, allowed=LARGER, expected=None):
     q, h = base
     y, x = TWO[n]
     o, j, a, b, k = y
     v, w, c, d, l = x
     changed = {a, b, c, d}
     assert changed == CASES[n]
-    assert (set(y)-{a, b}) <= LARGER-changed
-    assert (set(x)-{c, d}) <= (LARGER-changed) | {a}
+    assert (set(y)-{a, b}) <= allowed-changed
+    assert (set(x)-{c, d}) <= (allowed-changed) | {a}
     if a == 573:
         assert (o, j) == (202, 309) and (202, 203, 309) in h[:847]
-        assert 203 in LARGER-changed
-    core = [t for t in h[:847] if set(t) <= LARGER-changed]
+        assert 203 in allowed-changed
+    core = [t for t in h[:847] if set(t) <= allowed-changed]
 
     def faces(pair):
         o, j, a, b, k = pair
@@ -204,13 +204,14 @@ def project_two(base, n, bits, exe):
                         (right, core+right), (left, right)]:
         rows = free.crossing.between(new, others)
         tri.tests(new+others, rows)
-        assert set().union(*rows) <= LARGER
+        assert set().union(*rows) <= allowed
         lines.extend([[len(rows)], *rows])
     request = ''.join(' '.join(map(str, line))+'\n' for line in lines)
     result = subprocess.run([exe], input=request, text=True, stdout=subprocess.PIPE, check=True)
     *cells, totals = [list(map(int, row.split())) for row in result.stdout.splitlines()]
-    assert totals == {3: [19, 1425, 312], 5: [21, 2226, 199], 25: [29, 5017, 178]}[n]
-    assert len(cells) == totals[-1]
+    if expected is None:
+        expected = {3: [19, 1425, 312], 5: [21, 2226, 199], 25: [29, 5017, 178]}[n]
+    assert totals == expected and len(cells) == totals[-1]
     print('case, first bands, products, retained', n, *totals)
     for dx, u, dy, z, mask in cells:
         assert dx == dy == 1 and mask in (1, 2, 3)
