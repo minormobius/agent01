@@ -1326,6 +1326,21 @@ The run on the order that goes on, continued from the 243, reached **262 triangl
 
 From 60 triangles on, that run holds a complete first-order lock (pattern 16), which may be what keeps it up; one of the kinds that has opened before. With the strong pull inside the laying ([lay_flat.py](lay_flat.py) is now that form) another run has 60 triangles (`turned_60`) with all 114 pairs in order, 289 to 291 tilted by 5 to 9 degrees.
 
+### 93 triangles with the spot in them, 273 without (11:55)
+
+Both halves have grown. Neither has a pair against the repeating order, and for both [goes_on.sh](goes_on.sh) finds a repeating order of the whole 2,816 that contains it.
+
+| Sheet | Triangles | Finished corners, of 106 | Pairs in order, of all | Of the 51 deciding pairs | 289 to 291 in it |
+| --- | ---: | ---: | --- | ---: | --- |
+| `turned_93` | 93 | 17, all clean | 180 of 180 | 8 | yes, tilted 5, 16, 14 degrees |
+| `repeat_273` | 273 | 67, 65 clean | 838 of 847, 9 apart | **4** | no |
+
+"Clean" means that none of the corner's seven triangles hangs beside the stack. Both are one piece with Euler number 1, certified, and pass the plain check (gaps 0.0012 and 0.0001). `turned_93` has no first-order lock. 44 triangles of the ring of 124 are still missing from it; 3 are missing from the other (289, 290, 291).
+
+**The 273 no longer fits both orders.** It holds four deciding pairs on the rim, on the repeating side: 122 with 349, 123 with 350, 321 with 196, 322 with 195. [side_pairs.py](side_pairs.py), which does not use the order files, finds each pair really overlapping (0.56 to 0.92 of a triangle) with the right one on top, and all eight triangles lying (tilts 3 to 26 degrees). In `turned_93` the eight pairs at 289 to 291 overlap by 0.78 to 0.87. So 12 of the 51 have now been seen on the repeating side, **in two different sheets, not together**. The other 39 have not been seen.
+
+**The strong pull fails on a large loose sheet.** On the 329 triangles that remain of `pulled_338`, [flat.sh](flat.sh) ran for 900 seconds and pushed triangles through each other in 4 places, with 28 changes of order. It saw this itself and threw the result away. It only watches pairs that lie on each other in the fold, and in a loose sheet others meet. It is of use for small pieces, and every sheet made with it is checked for crossings separately.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
