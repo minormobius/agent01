@@ -26,7 +26,7 @@ center must be complete, and **X ∩ (R minus M)** must be one of
 
 None of the six pairs is known to work. This covers the six-change
 case containing M. A six-change set missing a member of M may have
-more than two changes outside M and needs its own analysis.
+more than two changes outside M. That case has a [separate screen](long_straight_sixturns569.md).
 
 ## Screen
 

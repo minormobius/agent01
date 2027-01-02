@@ -125,6 +125,7 @@ separately from this counter. This restricted replay has not been
 repeated at 44 bits. The one-extra-change theorem has separate
 checks at both resolutions.
 
-At six changes in R there are two different questions. Sets containing
-M allow just two other changes. Sets missing a member of M require
-a new enumeration. The whole infinite tiling is open.
+At six changes in R, a gain with M leaves [six candidate pairs](long_straight_twoextra569.md).
+Omitting any member of M [forces 309 to stay fixed](long_straight_sixturns569.md)
+and leaves at most 978 sets even before testing the gain. The whole
+infinite tiling is open.

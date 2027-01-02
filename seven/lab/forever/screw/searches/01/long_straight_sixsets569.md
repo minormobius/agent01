@@ -100,3 +100,6 @@ are 881, 727, 75 and 2 respectively. The last two sets are
 Both grids give the same ordered list. The earlier fan exclusions
 and lower bounds are separate inputs. These sets describe necessary
 positions of changes. They supply no feasible placement.
+
+The [turn tests](long_straight_sixturns569.md) now remove 707 sets,
+including both with three changes in M.
