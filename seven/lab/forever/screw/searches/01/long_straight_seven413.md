@@ -64,13 +64,13 @@ The next construction target is a four-position repair at 568 and 569 with a com
 
 ## The next four-change screen
 
-[Enumeration](long_straight_choices568.py) · [Additional implications and 41 intermediate sets](long_straight_choices568.json)
+[Enumeration](long_straight_choices568.py) · [Pin witnesses, 41 intermediate sets and 27 survivors](long_straight_choices568.json)
 
 Enlarge J by the 32 labels outside J in the additional pin witnesses. If only four of these **135** positions change while completing 568 and 569, all four changes occur in J by the theorem. The following screen leaves **27 possible sets** on each disk.
 
 1. Loop over all 4,421,275 four-element subsets of J. Keep those satisfying the five right requirements of the preceding proof and all its pin implications supported in J, including the test at 313. There are 251. This enumeration includes supersets of each B triple because a fourth movement could undo a geometric exclusion.
 2. Check 36 more pins with the additional fixed anchors. This leaves 41. The data lists these intermediate sets for comparison.
-3. In every geometric test above, leave **559 and 603** free in addition to the A sites. Neither occurs in any B triple. The verifier removes both labels from the faces used in the projections and checks the fan supports too. This eliminates every B triple joined to either 559 or 603, removing 14 of the 41 sets.
+3. In every geometric test above, leave **559 and 603** free in addition to the A sites. Neither occurs in any B triple. The verifier removes both labels from the faces used in the projections and checks the fan supports too. This eliminates every B triple joined to either 559 or 603, removing 14 of the 41 sets. The checker verifies the final list under the key remaining.
 
 The 27 survivors comprise 15 pairs of disjoint edges, seven connected four-site sets and five triples with an isolated site, by adjacency in the fifth disk. They are necessary candidates only. A useful next search is the connected set 345,566,568,569. Turn 345 about 175–176, taking both sphere roots for 566 about 175,345,567. Turn 569 about 176–345 and recover 568 from 176,569,344. The two new fans must share a tip on 568–569. A successful sample still needs a full incidence and separation check.
 

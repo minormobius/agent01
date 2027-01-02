@@ -53,7 +53,7 @@ def classify(base):
     excluded = {tuple(sorted(t+[i])) for t in six.DATA['B'] for i in seven.OMITTED}
     assert len(excluded) == 14 and excluded <= set(final)
     remaining = sorted(set(final)-excluded)
-    assert len(remaining) == 27
+    assert len(remaining) == 27 and remaining == list(map(tuple, DATA['remaining']))
     print('after geometric exclusions', len(remaining))
     return remaining
 
