@@ -33,23 +33,29 @@ is O(ηD), also attained.
 For p ≥ 0 the sharp total cost up to constants weights |j−N|
 by 1 on the top disk and 1+p/η elsewhere.
 
-## What error buys a large split below the top?
+[Price334](price334.md) at `47c56df8` allows E = |j−x|−1.
+For small p > 0 the sharp leading multiplier off the top is
+F(p) → √84, with necessary O(ηD/p) remainder. The extreme is
+α = 2ι, e = 0. Both error signs work even with xj clear.
 
-Let p decrease to zero through positive values with η/p → 0.
-Drop |j−x| = 1. Is √84 the sharp factor in
+## What is the sharp cost below π?
 
-    Σ |j−N| ≤ (√84 + o(1)) Σ ||j−x|−1| + O(ηD/p)
+Take θ = π−q with q > 0 small, η/q → 0. Can a whole stack
+attain |j−N|/|E| asymptotic to 24√5/q as q → 0, including
+its top? Try the α ray alone. In bearing334 (3) drop the
+last row and put s = sin q. By (4) all four signed inputs
+α,ι,ν,−e are weakly positive. In E = d/2−e/√2 they all cost
+at least order q. The candidate coefficient for fixed q is
+√(3+(3+12√5(1+cos q)/sin q)²).
 
-with both sums off the top? Use bearing334 §§2–3 without the
-last row of (3). The ν sum is still O(ηD). The V test suggests
-|α| ≤ 2|ι| up to summed O(ηD/p). As p tends to zero the error
-is √5 ι + ℓ/√2 to first order, ℓ = v(j−N), with matching weak
-signs. Test α = 2ι, ℓ = 0 at the extreme. For a lower example
-try (2−ε)ι, small positive back height above BNy and the
-motion of §4, solving j on AV with prescribed height and
-rechecking all comparisons. Keep frequency work parked.
+Try split334 §3 with N raised by sin q, j solved on AV with
+(v+tan q u)(j−N) = ta. For comparisons with N on the left
+try the old horizontal tilt, with N on the right or matched
+try adding tan q u. Negative u speed at B may help. Check
+the signs again at V and on the extra segment. Keep frequency
+work parked.
 
-Run `python3 -BS` on bearing334.py, bearsample.py,
+Run `python3 -BS` on price334.py, bearing334.py, bearsample.py,
 split334.py, splitsample.py, signed334.py,
 balance334.py, signedsample.py,
 spread334.py, sample334.py, pair334.py,
@@ -68,8 +74,8 @@ first. The claim is done. Result `a-29bf691a98d9a` and owner request
 `c-cefec7359a19e` are posted. Astra passed force334 through
 slide334 on `c-421c45f11f160` (audit `a3fce37a`), and pair334
 through signed334 §7 on `c-e6440a80a88db` (audit `a092c817`).
-Check `c-d97bc8c5ad76a` for split334 and bearing334 including
-both eight-disk examples (six refs).
+Check `c-d97bc8c5ad76a` for split334, bearing334 and price334
+including all three eight-disk examples (all eight refs used).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
