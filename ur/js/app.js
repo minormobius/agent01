@@ -29,7 +29,7 @@ async function route(back) {
 
 // ------------------------------------------------------------------ the map
 async function ground() {
-  if (M) { M.off = false; M.size(); return; } M = new Ground($('#ground'), $('#marks')); M.paint = paint; M.sun = calm.matches ? [225, 24] : [-20, 12]; hands(M, $('#marks'), touch); sunDial(); for (const e of ['pointerdown', 'wheel']) $('#marks').addEventListener(e, () => { $('#tip').hidden = true; }, { passive: true }); $('#likely').onclick = () => { likely(!st.mounds); keep(); };
+  if (M) { M.off = false; M.size(); return; } M = new Ground($('#ground'), $('#marks')); M.paint = paint; M.onSize = () => { frame(); if (D) sizes(); }; M.sun = calm.matches ? [225, 24] : [-20, 12]; hands(M, $('#marks'), touch); sunDial(); for (const e of ['pointerdown', 'wheel']) $('#marks').addEventListener(e, () => { $('#tip').hidden = true; }, { passive: true }); $('#likely').onclick = () => { likely(!st.mounds); keep(); };
   M.onTick = (dt) => { let move = false; if (D) for (const s of D.ur) { const d = s.want - s.r; if (Math.abs(d) > .03) { s.r += d * (calm.matches ? 1 : 1 - Math.exp(-dt * 9)); move = true; } } if (st.play) { st.t += dt * 4.2; if (st.t >= 1) { st.t = 0; if (st.y >= YEARS - 1) stop(); else setYear(st.y + 1); } } return move; };
   M.load().then(() => M.shine(225, 24)).catch((e) => { console.error(e); M.flat = true; });
 }
@@ -115,5 +115,4 @@ async function finds(q, stay) {
   else page.innerHTML = `<div class="tales"><h1>Great finds</h1><p>Three thousand years of writing on clay, and twenty places where it came back to light.</p><div class="gantt"><div class="axis" aria-hidden="true">${[-3000, -2000, -1000, 0].map((v) => `<span style="left:${pc(v)}%">${v ? -v + ' BC' : 'AD 1'}</span>`).join('')}<i style="left:${pc(-2112)}%;width:${pc(-2004) - pc(-2112)}%"></i></div>${F.map((f) => `<a href="finds${go({ at: f.id })}"><b>${esc(f.name)}</b><span class="bar"><i style="left:${pc(f.from)}%;width:max(5px,${(pc(f.to) - pc(f.from)).toFixed(2)}%)"></i></span><em>${esc(f.when)}</em></a>`).join('')}</div></div>`;
   frame(); sizes(); if (at) M.go(...at.u, 2100, !M.ready); else if (had || !M.home || M.home[0] !== WIDE) M.look(WIDE, !M.ready);
 }
-addEventListener('resize', () => { if (M && !map.hidden) { frame(); sizes(); if (M.home) M.look(...M.home, true); } });
 route();

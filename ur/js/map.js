@@ -21,7 +21,7 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y); vec2 w=uCam.xy+
   vec3 sea=mix(vec3(.078,.130,.330),vec3(.105,.175,.420),smoothstep(0.,1.,t.y)); c=mix(sea,c,m);
   o=vec4(mix(ground,c,edge),1.); }`;
 export class Ground {
-  constructor(gl, over) { Object.assign(this, { c: gl, over, x: .5, y: .5, s: 900, pad: [0, 0, 0, 0], sun: [225, 24], dirty: true, paint: () => {}, trip: null }); this.g = over.getContext('2d'); addEventListener('resize', () => { this.size(); }); this.size(); requestAnimationFrame((t) => this.tick(t)); }
+  constructor(gl, over) { Object.assign(this, { c: gl, over, x: .5, y: .5, s: 900, pad: [0, 0, 0, 0], sun: [225, 24], dirty: true, paint: () => {}, trip: null }); this.g = over.getContext('2d'); const fit = () => this.size(); new ResizeObserver(fit).observe(gl.parentElement); addEventListener('resize', fit); this.size(); requestAnimationFrame((t) => this.tick(t)); }
   async load() {
     this.L = await land(); const gl = this.gl = this.c.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' }); if (!gl) { this.flat = true; this.dirty = true; return; }
     const at = new URL('../data/', import.meta.url), pic = async (n) => { const i = new Image(); i.crossOrigin = ''; i.src = new URL(n, at); await i.decode(); return i; }, [slope, high] = await Promise.all([pic('slope.webp'), pic('height.webp')]);
@@ -30,7 +30,8 @@ export class Ground {
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); [slope, high, mask].forEach((im, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); for (const [a, b] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, b); gl.uniform1i(this.u[['uSlope', 'uHigh', 'uMask'][i]], i); });
     this.river = this.L.rivers.map(([n, r, c]) => { const q = []; for (let i = 0; i < c.length; i += 2) q.push(...unit(c[i], c[i + 1])); return [n, r, q]; }); this.coast = this.L.land.flat().map((c) => { const q = []; for (let i = 0; i < c.length; i += 2) q.push(...unit(c[i], c[i + 1])); return q; }); this.ready = this.dirty = true;
   }
-  size() { const r = this.c.parentElement.getBoundingClientRect(); this.w = r.width; this.h = r.height; this.d = Math.min(devicePixelRatio || 1, 2); for (const c of [this.c, this.over]) { c.width = Math.round(this.w * this.d); c.height = Math.round(this.h * this.d); } this.dirty = true; if (this.home) this.look(...this.home, true); }
+  // Watch the box, not the window: a phone's toolbars can slide away without a resize event, and the picture would stretch to fill.
+  size() { const r = this.c.parentElement.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (!r.width || !r.height || (r.width === this.w && r.height === this.h && d === this.d)) return; Object.assign(this, { w: r.width, h: r.height, d }); for (const c of [this.c, this.over]) { c.width = Math.round(r.width * d); c.height = Math.round(r.height * d); } this.onSize?.(); if (this.home) this.look(...this.home, true); this.dirty = true; if (this.ready && !this.off) { this.dirty = false; this.draw(); } }
   // the middle of what the panels leave free
   mid() { const [t, r, b, l] = this.pad; return [l + (this.w - l - r) / 2, t + (this.h - t - b) / 2]; }
   put(x, y) { const [a, b] = this.mid(); return [(x - this.x) * this.s + a, (y - this.y) * this.s + b]; }
