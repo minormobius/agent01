@@ -305,7 +305,7 @@ What follows:
 - So a large sheet near the fold must live with lock 11, which seems to need about 0.07 of room. It cannot come down to the fold, if that number is right; the question is whether it can stay at a bounded distance.
 - **161 orders of the 124 are left** (`patches/orders_161.json`), 48 of them repeating at 1,969 triangles (`patches/orders_repeating_48.json`). An earlier sheet of 100 triangles within 0.4 of the fold already follows 4 of the 48.
 
-Limits. These are orders, not sheets. The list of 13 locks was made complete on the 124 only; a bigger patch can have locks of its own. Existence was checked up to 1,969 triangles, not proved for all sizes. And what repeats is the order, not the shape: symmetries that send every folded point to itself would put layers on top of each other if the shape had them, so the shape must change from copy to copy.
+Limits. These are orders, not sheets. The list of 13 locks was made complete on the 124 only; a bigger patch can have locks of its own. Existence was checked up to 1,969 triangles, not proved for all sizes. (2 January: the patches of 964 and 1,969 are cut off by the edge of the disk. On the whole rings of 1,066 and 2,816 triangles 29 and 8 of the 161 repeat; see "Going on and repeating are two things".) And what repeats is the order, not the shape: symmetries that send every folded point to itself would put layers on top of each other if the shape had them, so the shape must change from copy to copy.
 
 ### Sheets in a repeating order: 164 triangles, but not yet past lock 11
 
@@ -1116,6 +1116,8 @@ Most of it came in the last half hour (320 to 333, 78 to 83). One run; two other
 
 ### The order we were laying stops at the next ring; a new one goes on
 
+**Corrected (2 January, 00:05).** Below, and on the board, the new plan is said to repeat to 1,969 triangles. That patch is cut off by the edge of its disk. On complete rings the plan goes on but does **not** repeat: see the next section. The old plan is a dead end all the same.
+
 Since the 124 was whole, every sheet has been laid towards one order of the 396 triangles, `plan_396_near`. Its part on the 124 is one of the 48 that repeat to 1,969 triangles, and we took that to cover the whole plan. It does not: nobody had asked about the plan itself. [goes_on.sh](goes_on.sh) asks (exact, SAT):
 
 | Order | On to 964 triangles | On to 1,969, repeating, never-opened locks left out |
@@ -1132,6 +1134,26 @@ Since the 124 was whole, every sheet has been laid towards one order of the 396 
 **What this teaches.** That an order repeats inside a patch says nothing about the next ring; each plan has to be asked further out than it is laid. The same limit holds for the new plan: 1,969 triangles were checked, not all sizes.
 
 **The best sheet that keeps the order is now `kept_320`:** 320 triangles, 79 of 106 corners finished, 730 pairs as filed, 0 against, 364 slid apart (every pair judged), farthest corner 1.90, gap 0.0008. Certified, one piece, Euler number 1, plain check passed.
+
+### Going on and repeating are two things
+
+The patches of 964 and 1,969 triangles used so far are not whole rings: the disk they were cut from was too small. Whole rings have 396, 1,066 and 2,816 triangles. Asked again there (exact, SAT, [goes_on.sh](goes_on.sh)):
+
+| | 1,066 triangles | 2,816 triangles |
+| --- | ---: | ---: |
+| Of the 161 orders of the 124: go on in some order | 161 | **161** |
+| ... go on in a repeating order | 29 | **8** |
+| Of the 48 we called repeating: still repeat | 27 | **8** |
+| `plan_396_far` and `kept_320` go on in some order | yes | **yes** |
+| ... in a repeating order | no | **no** |
+
+(Never-opened locks left out throughout.) Repeating orders exist at 2,816, but they get rarer: 70, 29, 8 of the 161 at 396, 1,066 and 2,816. Whether any is left in the end we do not know.
+
+**So "the repeating order" in the sections above is too much said.** The order of `whole_124`, under every sheet since, repeats on the cut patches only. Up to 1,066 one cluster stands in the way: 289, 290 and 291 against 2, 3, 18 and 19, eight pairs. At 2,816 a repeating plan near ours (`plan_396_repeat`) needs 14 of the 1,094 pairs of `kept_320` turned over.
+
+**What we do with it.** A sheet that goes on for ever needs an order that goes on, not one that repeats; repeating was the hope for a finite description. Going on holds as far as we can ask, so the searches stay with `plan_396_far`. What is lost is the easy ending, "close one piece and copy it". If that is wanted, the eight orders are where to start.
+
+**`kept_321`**, found towards the new plan: 321 triangles, **80 of 106 corners finished**, 757 pairs as filed, 0 against, 341 slid apart (every pair judged), farthest corner 1.66, gap 0.0013. Certified, one piece, Euler number 1, plain check passed. It is nearer the fold than the 320, with fewer pairs slid apart.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -1191,7 +1213,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (27 corners left in `kept_320`, which keeps the order); then the sheet is the 396.
+1. Shut the whole ring round the 124 (26 corners left in `kept_321`, which keeps the order); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?
