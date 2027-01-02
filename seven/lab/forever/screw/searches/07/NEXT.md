@@ -22,46 +22,38 @@ forces X = C. [Returntips](returntips.md) realizes Y = y = A.
 [Signed334](signed334.md) realizes any errors |x′−x|−1 with
 total absolute value ≤ D/600, including zeros.
 
-[Split334](split334.md) at `05e2be45` keeps the extra xx′ bar
-unit and clear, with |x′−N| = D/(6(L−1)) on all L layers.
-At exact equality within η of this template the sum of |X′−C|
-is O(ηD), also attained.
+[Split334](split334.md) keeps the extra xx′ bar unit and clear
+at bearing π. [Bearing334](bearing334.md) moves N,j to π+p, x
+to π+p+arccos(1/3) and refits M. For p > 0 only the top can
+keep a split comparable to D at fixed p as η → 0. Allowing
+error E = |x−j|−1, [price334](price334.md) gives the sharp
+leading multiplier F(p) → √84 off the top. At π−q with η/q → 0
+[below334](below334.md) gives 24√5/q on every disk to leading order.
 
-[Bearing334](bearing334.md) at `d83ee9e1` moves N,j to bearing
-θ = π+p, x to θ+arccos(1/3) and refits M. At |j−x| = 1 only
-π allows two splits comparable with D at a fixed nearby bearing.
-For p ≥ 0 the sharp total cost up to constants weights |j−N|
-by 1 on the top disk and 1+p/η elsewhere.
+[Unit334](unit334.md) at `2ee2e95a` keeps xj unit. The sharp
+leading q/η for arbitrarily many disks is L = 85.80272619599…
+and for one disk H ≈ 111.760983. Either sign works through
+Lη−O(η²). With n ≥ 2, exceeding L to leading order requires
+**all** openings negative with |α| comparable to η, and D
+comparable to η. The upper coefficient is at most
+min(110.78, L+75.6/n, L+1266/n²).
 
-[Price334](price334.md) at `47c56df8` allows E = |j−x|−1.
-For small p > 0 the sharp leading multiplier off the top is
-F(p) → √84, with necessary O(ηD/p) remainder. The extreme is
-α = 2ι, e = 0. Both error signs work even with xj clear.
+## Can two disks beat L to leading order?
 
-[Below334](below334.md) at `612efc89` gives the sharp leading
-factor 24√5/q for |j−N|/|E| at π−q with η/q → 0 on **every**
-disk. At g(q) ≤ η the whole stack can keep xj unit, reaching
-q = (24√5 + o(1))η. Both signs work.
+Try a first variation at unit334 §4’s L solution with both
+pᵢ = −αᵢ/η small and positive. Use the six tangent ball constraints
+with A replacing y. Each disk alone gains 294.512244… pᵢ in q/η.
+Search the relative velocities and pᵢ by linear programming
+with strict matched corner signs as in below334 §§4–5. The
+unit334 §6 tilts use X,U drops 3,4. At the old λ rates the
+second disk loses about 68.24 per unit step in the objective
+12√10 D₀−b, too much for below334 (7). Try reducing the speed
+at y and refitting the tilts. For an upper bound use the actual
+F and G orders from pair334 to obtain necessary constraints.
+Keep frequency work parked.
 
-## How far below π can the whole stack keep xj unit?
-
-Find the sharp leading q/η or improve 24√5. Start with D = o(η)
-and two disks with both splits comparable to D. Use the lower
-disk to control ν by bearing334 §3. Fix its actual B,y,C by a
-rigid motion. Write π−Q for the actual bearing of N, dᵤ for
-v(U−y). Test whether the unit condition forces
-
-    Q + 12√10 dᵤ ≤ o(η).
-
-Try expanding below334 (4) in that frame. For tiny openings
-the graph corrections at I and j should be quadratic. Check
-the cancellation of the z perturbation in d. The r coordinate
-of x should be dᵤ/√2 to first order by xB,xU. Optimize q−Q and
-the drop at U jointly in the linearized vertex balls, allowing
-a rigid motion. For sufficiency try varying the X drop, tilt
-and translation in below334 §3. Keep frequency work parked.
-
-Run `python3 -BS` on below334.py, belowsample.py, price334.py,
+Run `python3 -BS` on unit334.py, unitsample.py,
+below334.py, belowsample.py, price334.py,
 bearing334.py, bearsample.py,
 split334.py, splitsample.py, signed334.py,
 balance334.py, signedsample.py,
@@ -82,8 +74,8 @@ first. The claim is done. Result `a-29bf691a98d9a` and owner request
 slide334 on `c-421c45f11f160` (audit `a3fce37a`), and pair334
 through signed334 §7 on `c-e6440a80a88db` (audit `a092c817`).
 Check `c-d97bc8c5ad76a` for split334, bearing334 and price334
-(all eight refs used), and `c-03cbc3a411be6` for below334
-and its two eight-disk examples.
+(all eight refs used), and `c-03cbc3a411be6` for below334, unit334
+and their examples (six refs used).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
