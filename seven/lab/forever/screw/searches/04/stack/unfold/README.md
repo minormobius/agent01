@@ -1157,6 +1157,8 @@ The patches of 964 and 1,969 triangles used so far are not whole rings: the disk
 
 ### 335 triangles in the order that goes on; and two ways to an order that repeats
 
+**What is said here about `repeat_141`, `repeat_100` and 289 is withdrawn, see the next section.** The counts of orders stand.
+
 **`kept_335`**, towards `plan_396_far`, found from `kept_320` by the swap search in 102 minutes: 335 triangles, **82 of 106 corners finished**, 775 pairs as filed, 0 against, 395 slid apart (every pair judged), farthest corner 1.81, gap 0.0016. Certified, one piece, Euler number 1, plain check passed; its order goes on to the whole ring of 2,816, not repeating. A second search that goes first for triangles which finish a corner had 328 triangles and also 82 corners; no difference to speak of. The comparison run in which the order may slip got no further than 321 and 80 in 80 minutes and was stopped.
 
 **All 99 sheets of 60 triangles or more, asked again on whole rings:** 93 go on to 2,816 triangles in some order, 18 in a repeating one. The six that cannot go on are `loose_317`, `loose_333`, `near_87`, `near_90`, `near_115` and `near_124`. The largest that still fits a repeating order was `good_order_111`.
@@ -1180,6 +1182,32 @@ The patches of 964 and 1,969 triangles used so far are not whole rings: the disk
 | `kept_340` | 340 | **86 of 106** of the ring | 812 / 0 / 392 | 0.0011 | 2.10 | yes, not repeating |
 
 (All certified, one piece, Euler number 1, plain check passed, every pair judged.) **`repeat_100` is a weak witness:** three quarters of its pairs have slid apart, so it does not contradict the repeating order but hardly follows it either. It has to be finished (37 triangles of the 124 are missing) and then pulled back to the fold.
+
+### Withdrawn: the start on a repeating order. Triangles that hang beside the stack
+
+**Withdrawn (2 January, 03:45).** The section above says that 290 and 291 went on on the other side (`repeat_141`), and that 289 does when it is laid early (`repeat_100`). Both are wrong, and so is the board. Pulled back towards the fold:
+
+- The 26 triangles with 289 come in with **13 of 30 pairs against** the repeating order, all ten of 289, 290, 291 with 2, 3, 18, 19 among them: the piece lies in the old order.
+- `repeat_100`, grown on to 109, is refused in every strict pull-back, with 7 to 12 pairs wrong.
+- `repeat_141` comes in to 0.25 from the fold on average with 386 of 441 pairs as filed and none against once 366 is off (`beside_140`). But **290 and 291 overlap none of the eleven layers they should lie between**, before or after, and six more strict pull-backs did not bring them in. They stick out beside the stack. They were never turned over.
+
+The sheets are valid, without crossings. What they do not show is a repeating order. Nothing here says it is impossible either.
+
+**Why "0 against" did not catch it.** A pair counts only where the two triangles overlap. A triangle that overlaps nothing is never against anything. [full_order.py](full_order.py) now lists those. The same in the main line:
+
+| Sheet | Triangles | Finished corners of the ring | As filed / against / slid apart | **Beside the stack, no overlap at all** |
+| --- | ---: | ---: | --- | ---: |
+| `closed_136` | 136 | | 375 / 0 / 40 | **0** |
+| `ring_292` | 292 | 76 | 689 / 0 / 261 | **42** |
+| `kept_340` | 340 | 86 | 812 / 0 / 392 | **55** |
+| `pulled_340`, the same pulled back | 340 | 86 | 894 / **3** / 307 | **33** |
+| `kept_353` (new, gap 0.023) | 353 | 86 | 832 / 0 / 435 | **60** |
+
+(`pulled_340`: farthest corner 1.99, gap 0.0032. Against: 234 with 252 and 253, 135 with 254. `kept_353`: farthest corner 2.11. Both certified, one piece, Euler number 1, plain check passed.)
+
+(The count is a lower bound: 290 and 291 in `beside_140` escape it, because they overlap 369 and 370, which stick out with them.)
+
+So the ring is being shut partly by letting pieces hang out beside the stack. That is fair for the bare question whether the patch embeds. It is weak evidence that the layer order can be followed for ever, since further out there is less and less free room beside the stack. Pulling back helps: 85 more pairs fall into place and 3 come in wrong. **From here a sheet is judged by what is left after pulling it back.**
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
@@ -1239,7 +1267,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (20 corners left in `kept_340`, which keeps the order); then the sheet is the 396.
+1. Shut the whole ring round the 124 (20 corners left in `kept_340` and `kept_353`); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?

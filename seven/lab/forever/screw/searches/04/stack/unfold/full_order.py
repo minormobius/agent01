@@ -1,5 +1,6 @@
 """Every layer pair of saved sheets against the order on file, none left out.   python3 full_order.py NAME
-Uses the builder's own face normals, so no face is without a reference; true_order.py is the independent check, but it cannot judge every face."""
+Uses the builder's own face normals, so no face is without a reference; true_order.py is the independent check, but it cannot judge every face.
+"0 against" is weak when many pairs are apart: look at the triangles beside the stack, and pull the sheet back (pullback.sh, NOORDER=1) to see on which side they come in."""
 import os,sys,io,contextlib,tempfile,glob
 t=sys_name=sys.argv[1]
 os.environ.update(PREV=f'sheets/{t}.json',ORDER=f'patches/{t}_order.json',PATCH=f'@patches/{t}.json',TRY='1',ITS='1',RDS='1',RH='2.5',NEAR='.05',GOAL='1e-2',TAU='1e-3')
@@ -18,4 +19,9 @@ for bf,a,b in _FB:
     if (a,b) not in r: c['apart']+=1;continue
     v=r[a,b];w='both ways' if v is None else 'as filed' if (lit(a,b) in mo)==v else 'against';c[w]+=1
     if w in('against','both ways'): bad.append((nm(a),nm(b),w))
+n_=collections.Counter();h_=collections.Counter()
+for bf,a,b in _FB:
+    for z in (a,b): n_[nm(z)]+=1;h_[nm(z)]+=(a,b) not in r
+free=sorted(z for z in n_ if h_[z]==n_[z])      # overlaps none of the triangles it should be stacked with: it hangs beside the stack, and its order is not tested at all
 print(sys_name,len(T),'triangles, pairs',len(_FB),dict(c),'|',bad,flush=True)
+print('  beside the stack:',len(free),'triangles',free,flush=True)
