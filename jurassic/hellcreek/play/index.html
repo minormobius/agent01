@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Live at Hell Creek</title>
+<meta name="description" content="Be Tyrannosaurus, Triceratops, or the small digging mammal whose family got through. Hell Creek, 66 million years ago, for as long as you like. The asteroid comes when you ask for it.">
+<meta property="og:title" content="Live at Hell Creek">
+<meta property="og:description" content="Be Tyrannosaurus, Triceratops, or the small digging mammal whose family got through. The asteroid comes when you ask for it.">
+<meta property="og:image" content="https://jurassic.mino.mobi/hellcreek/img/og-play.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1720">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hell Creek">
+<link rel="canonical" href="https://jurassic.mino.mobi/hellcreek/play/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../dilophosaurus/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../engine/animals.bin.gz" as="fetch" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/play.css">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="A river valley at Hell Creek, about 66 million years ago"></canvas>
+<div id="veil"></div>
+
+<div id="hud" class="ink" hidden>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="column">
+    <svg id="dial" viewBox="-50 -50 100 100" role="img" aria-label="The year and the time of day"></svg>
+    <div id="who">
+      <div class="yr" id="yr"></div>
+      <div class="sub" id="sub"></div>
+      <div class="vital" id="v-food"><span>Food</span><div class="bar"><i></i></div></div>
+      <div class="vital" id="v-water"><span>Water</span><div class="bar"><i></i></div></div>
+      <div class="vital" id="v-health"><span>Health</span><div class="bar"><i></i></div></div>
+      <div class="vital" id="v-wind"><span>Breath</span><div class="bar"><i></i></div></div>
+    </div>
+  </div>
+  <div id="prompt" class="off" role="status" aria-live="polite"></div>
+  <div id="cards" aria-live="polite"></div>
+  <div id="touch" aria-hidden="true">
+    <div id="stick" class="new"><span>move</span><i></i></div>
+    <button class="pad" data-k="act" tabindex="-1">Bite</button>
+    <button class="pad" data-k="sniff" tabindex="-1">Sniff</button>
+    <button class="pad" data-k="alt" tabindex="-1">Call</button>
+  </div>
+  <div id="top">
+    <button class="tool" id="b-look" hidden>Look up</button>
+    <button class="tool" id="b-notes">Notes <b id="n-notes">0</b></button>
+    <button class="tool" id="b-sound" aria-pressed="true">Sound on</button>
+    <button class="tool" id="b-pause">Pause</button>
+    <button class="tool" id="b-map">Map</button>
+  </div>
+</div>
+
+<main id="title" class="screen">
+  <div class="in">
+    <h1>Live at Hell Creek</h1>
+    <p class="lede">Montana and the Dakotas, 66 million years ago, where the rivers run down to the last of the Kansas sea. Raise a family, and then another. The asteroid comes when you ask for it.</p>
+    <div class="goon" id="goon" hidden></div>
+    <fieldset class="when"><legend>When</legend><div class="pair"><label><input type="radio" name="when" value="long" checked><span>As long as you like</span></label><label><input type="radio" name="when" value="last"><span>The last spring</span></label></div><p id="p-when">One valley, which all three share. It remembers everybody who lived in it, and nothing ends it but you.</p></fieldset>
+    <div class="lives" id="lives">
+      <button class="life" data-life="tyrannosaurus" disabled><b>Tyrannosaurus</b><span>Half grown, always hungry, and no match yet for a smaller, faster hunter. Get heavy. It takes half a lifetime.</span></button>
+      <button class="life" data-life="triceratops" disabled><b>Triceratops</b><span>Young, and not alone. Eat your way through the ferns, grow your horns, and one day turn round and face it.</span></button>
+      <button class="life" data-life="digger" disabled><b>A small digger</b><span>A kilo of mammal with a good nose and a hole in the ground. Nobody is afraid of you. Yours is the family that carries on.</span></button>
+    </div>
+    <p class="wait" id="wait" role="status">Growing the trees…</p>
+    <div class="acts"><a class="alt" href="../">Everything known about this place</a><button class="alt" data-do="full" hidden>Full screen</button><button class="alt" data-do="wipe" hidden>Start a new valley</button></div>
+    <dl class="keys">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>walk</dd></div>
+      <div><dt><kbd>Shift</kbd></dt><dd>run</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>bite, eat, drink</dd></div>
+      <div><dt><kbd>Q</kbd></dt><dd>sniff</dd></div>
+      <div><dt><kbd>E</kbd></dt><dd>call, or dig</dd></div>
+      <div><dt><kbd>M</kbd></dt><dd>map</dd></div>
+      <div><dt>Drag</dt><dd>look around</dd></div>
+    </dl>
+    <p class="touchkeys"><b>Left thumb</b> walks. Push past the ring to run. <b>Right thumb</b> does the rest. Drag anywhere else to look around.</p>
+    <div id="drawer"></div>
+  </div>
+</main>
+
+<div id="paused" class="screen sheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-paused">
+  <div class="in"><h2 id="h-paused">Paused</h2><p id="p-paused"></p>
+    <div class="row"><button class="go" data-do="resume">Carry on</button><button class="alt" data-do="map">Map</button><button class="alt" data-do="notes">Field notes</button><button class="alt" data-do="sound">Sound</button><button class="alt" data-do="full" hidden>Full screen</button></div>
+    <div class="row"><button class="alt" data-do="leap" hidden>Let time go by</button><button class="alt" data-do="be"></button><button class="alt" data-do="be"></button><button class="alt" data-do="last">Bring on the last spring</button><button class="alt" data-do="back" hidden>Go back to the valley as it was</button><a class="alt" id="p-studio" hidden>This minute in the Chicxulub explorer</a><a class="alt" href="../">Leave for the page</a></div></div>
+</div>
+<div id="book" class="screen sheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-book">
+  <div class="in"><h2 id="h-book">Field notes</h2><p id="p-book"></p><div class="row"><button class="go" data-do="shut">Close</button></div><ol id="notes"></ol></div>
+</div>
+<div id="chart" class="screen sheet" hidden role="dialog" aria-modal="true" aria-labelledby="h-chart">
+  <div class="in"><header><div><h2 id="h-chart">The valley today</h2><p id="p-chart"></p></div><button class="go" data-do="fold">Close</button></header><div class="paper"><canvas id="paper" aria-label="Map of the valley"></canvas></div><ul id="census" aria-label="Who is alive"></ul></div>
+</div>
+<div id="end" class="screen" hidden><div class="in" id="endin"></div></div>
+<noscript><div class="screen sheet"><div class="in"><h2>The game needs JavaScript</h2><p>The rest of the site reads fine without it: <a href="../">everything known about this place</a>.</p></div></div></noscript>
+<script type="module" src="play.js"></script>
+</body>
+</html>

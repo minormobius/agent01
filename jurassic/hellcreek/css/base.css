@@ -1,0 +1,13 @@
+/* Shared by the page and the game. The colours are the place's own: the grey and mauve
+   mudstone of the badlands, lignite, and the thin rust-coloured line that runs through it. */
+@font-face { font-family: Overpass; src: url(../../dilophosaurus/fonts/overpass.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url(../../dilophosaurus/fonts/stix-two.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'STIX Two Text'; src: url(../../dilophosaurus/fonts/stix-two-italic.woff2) format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+:root {
+  --sans: Overpass, 'Highway Gothic', 'Segoe UI', system-ui, sans-serif;
+  --serif: 'STIX Two Text', 'Times New Roman', Times, serif;
+  --ink: #1a1720; --dusk: #3a3346; --clay: #eae7ec; --clay-2: #d2ccd8; --fern: #4a6a2b; --fern-2: #b6d084;
+  --iron: #b0401d; --iron-2: #ff9c78; --moon: #ffc55c; --moon-2: #7a470a; --water: #2c5c76; --water-2: #93c6de;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }

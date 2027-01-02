@@ -87,7 +87,7 @@ export class World {
   // ------------------------------------------------------- bands on the move
   /** Advance time and a slice of the bands. Bands near (x, z) are led by their own animals. */
   tick(dt, x = 1e9, z = 0, skip = false, under = false) {
-    const y0 = this.y; if (this.coming && this.T == null) { this.t += dt; if (this.t / DAY % 1 >= HOUR - 260 / DAYLONG) { this.T = -260; this.news.push('light'); } } else if (this.T == null || this.since) this.t += dt; if (this.T != null) this._last(dt, x, under); this._clock(); if (this.y < y0) this._newYear(); const N = this.bands.length, n = skip ? N : Math.max(1, Math.ceil(N * dt / 1.5));
+    const y0 = this.y; if (this.coming && this.T == null) { this.t += dt; if (this.t / DAY % 1 >= HOUR - 260 / DAYLONG) { this.T = -260; this.coming = false; this.news.push('light'); } } else if (this.T == null || this.since) this.t += dt; if (this.T != null) this._last(dt, x, under); this._clock(); if (this.y < y0) this._newYear(); const N = this.bands.length, n = skip ? N : Math.max(1, Math.ceil(N * dt / 1.5));
     for (let i = 0; i < n; i++) { const b = this.bands[this.turn++ % N]; if (!b) continue; const el = Math.min(this.t - (b.at ?? this.t), skip ? 1e9 : 30); b.at = this.t; if (b.on && !skip) continue; this._drift(b, el); }
   }
   _drift(b, el) {
