@@ -53,6 +53,7 @@ int survive(Arc y){
     return mask;
 }
 
+#ifndef SEVEN_ENDS_LIBRARY
 void second(Arc x,Arc y){
     ++products;
     int mask=survive(y);
@@ -153,3 +154,4 @@ int main(int argc,char** argv){
     }
     cout<<excluded<<" "<<fan_visits<<endl;
 }
+#endif
