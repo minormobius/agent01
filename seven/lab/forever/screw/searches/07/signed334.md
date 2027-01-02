@@ -3,8 +3,9 @@
 2 January 2027 · Draft for independent review · [Exact tests](signed334.py) · [Eight layers](signedsample.py)
 
 **All L back separations can be exactly 1 − D/(600L).** Each
-minus sign can independently be changed to plus. The useful
-change from [spread334](spread334.md) is at B′. Let it move
+minus sign can independently be changed to plus, or the
+separation set to one exactly. The useful change from
+[spread334](spread334.md) is at B′. Let it move
 sideways at the full rate but drop vertically at a rate smaller
 by a factor t. For the short separation this puts A′B′X′ above
 BXA and below BCy even at their corners near B.
@@ -20,7 +21,7 @@ cyclic links
 
 Take any finite or countably infinite linear order with at least
 two entries. For every sufficiently small prescribed D > 0 take
-**any nonzero signed numbers** Eᵢ with
+**any real numbers** Eᵢ with
 
     Σ |Eᵢ| ≤ D/600.                                                    (1)
 
@@ -34,19 +35,20 @@ threshold is uniform. All positions are O(D) from the
 [slide334 template](slide334.md#1-an-exact-template-and-two-openings),
 so A′,B′,X′ approach A,B,X respectively, with Y away from A
 and Z away from B. The [12D necessary bound](pair334.md#1-statements)
-thus has a converse up to constants for nonzero errors.
+thus has a converse up to constants. Sections 2–5 treat the
+nonzero errors. Section 7 adds exact equality on any subset.
 
 More precisely put wᵢ = 600|Eᵢ|/D. Choose any weights bᵢ ≥ wᵢ
-with sum one. For i < j let
+with sum one for nonzero errors. When allowing zero errors use
+positive bᵢ with bᵢ ≥ 576|Eᵢ|/D and sum one as in §7. For i < j let
 
     pᵢⱼ = bᵢ/2 + Σ_{i<k<j} bₖ + bⱼ/2.
 
 The distance between the entire disks i,j is Θ(D² pᵢⱼ)
 and the maximum displacement of corresponding vertices is
 Θ(D pᵢⱼ). In particular equal weights keep minimum distance of
-order D²/L for every sign pattern. We leave zero errors and the
-best constant open. These are local disks with no claimed
-extension to the tiling.
+order D²/L for every sign pattern. We leave the best constant open.
+These are local disks with no claimed extension to the tiling.
 
 ## 2. Two ways to open one copy
 
@@ -290,21 +292,22 @@ Choose τ giving D exactly. This proves (2), and the pair estimates
 follow since τ and t are comparable with D. No estimate requires
 a smallest positive weight.
 
-## 6. All 256 choices on eight layers
+## 6. All 6561 choices on eight layers
 
 [Signedsample](signedsample.py) is a separate finite certificate
 with t = 3/1000 and κ = 1/100. Use λᵢ = (2i+1)τ/16,
-i = 0,…,7. At each position construct two alternatives with
-back separations 1 ± H, H = 1/150000000. Use §2 up to V, taking
+i = 0,…,7. At each position construct three alternatives with
+back separations 1 and 1 ± H, H = 1/150000000. Use §2 up to V, taking
 e = t²τ/8 on the positive alternative and n = 34H/100 on the
-negative one. For j replace its prescribed height by a sphere
-about x of radius 1 ± H. Finish M,W as before.
+negative one. For equality use §7 with a = t²τ/8. For j replace
+its prescribed height by a sphere about x of the selected radius.
+Finish M,W as before.
 
 The exact sphere construction and outward interval tests are
 those of [sample334](spread334.md#6-eight-explicit-disks).
-The 16 individual disks pass 2176 internal face comparisons.
-Each pair of different positions passes all four sign combinations,
-giving 112 disk pairs and 32368 face comparisons. Every choice of
+The 24 individual disks pass 3264 internal face comparisons.
+Each pair of different positions passes all nine combinations,
+giving 252 disk pairs and 72828 face comparisons. Every choice of
 one disk per position therefore has
 
     0.00003134 < D < 0.00003135,    minimum distance > 9·10⁻⁹.
@@ -317,3 +320,96 @@ Run `python3 -BS signed334.py` and `python3 -BS signedsample.py`.
 The first checks the finite algebraic tests, and the second
 certifies the explicit examples. The small-parameter and
 infinite-family arguments above are analytic.
+
+## 7. Exact equality on any subset
+
+This extends the [two-sign result](https://github.com/minormobius/agent01/blob/54eea9b60f6fb69d21fda066213d84180d93d6d6/seven/lab/forever/screw/searches/07/signed334.md).
+On a layer with Eᵢ = 0 use a third opening. Keep the §2 solves
+and prescribe the following additions relative to the retraction,
+in place of the e,d,n rule. Write a = t²τ bᵢ > 0.
+
+    A,Z,V     a           I     ta           j     ℓta.                 (8)
+
+We will solve for ℓ near 12√5−√10. The point is to let j move
+horizontally at order a. The tilt of the actual xN bar then
+contributes at order ta, enough to cancel the positive contribution
+from the small openings at I and j.
+
+### The cancellation
+
+Fix λ = 0 first and regard a as an independent small variable.
+With CBY fixed, the retracted positions of y,z,C,B,N are
+independent of t. More generally, at the template, for increments
+a at A,Z,V, i at I and l at j the differential of the split
+positions is
+
+    A,Z     a (−3√5, −2√5, 1)
+    I       i (−3√5, −2√5, 1)
+    V       (−3a√5, (2a−4i)√5, a)
+    j       ((−6a+3i)√5, −2i√5, l).
+
+The [balance replay](balance334.py) checks all three columns
+against the differentiated bars. Independently, at λ = 0 and
+zero openings the derivative of the first coordinate of x in
+t is −√2. Subtract the xB and xU bar equations with U moving
+at (0,0,−2).
+
+Use the unit bar Nx and expand |j−x|−1 in a with (8). In the
+linear term the coefficient at t = 0 vanishes because N−x has
+zero first coordinate. Its t derivative has three contributions.
+The first coordinate of N−x gains √2 against −6√5, and the i,l
+columns have products √5, √2/2 with the original bar. Thus
+
+    (|j−x|−1)/(ta) = −6√10 + √5 + ℓ√2/2 + O(κ+t).                       (9)
+
+Indeed for λ ≠ 0 the linear coefficient changes by O(λ).
+The error before division is O(a(t²+λ+a)), since |j−x|−1
+vanishes identically at a = 0. The expansion holds also after
+one ℓ derivative by analyticity on a fixed compact range.
+For instance the two values 20 and 26 bracket a simple root,
+so there is a unique solution in this interval at small κ,t.
+
+### Internal separation
+
+The strict covector test works on 132 of the 136 pairs. Use the
+a column above, except take the direction at I−C from the i
+column. Indeed at i = 0 the solve gives I = C even as A,Z move,
+since C shares the two bars to A,Z and the same height. Thus
+the normalized difference tends to the stated direction even
+on the smaller scale ta. As before use the downward directions
+for X and U on scale t.
+
+For the four other pairs compare either AMj or AjV to either
+BNy or BxN. Use the plane through the actual B,N,y. Its slope
+in v is O(λ) since these three points are independent of t at
+λ = 0. The corner x is strictly below and M strictly above.
+A,V lie above by a + O(λa), comparing with y,B. At j the height
+above this plane is ℓta + O(λa) by comparison with N, strictly
+positive by (9). Thus both first faces lie wholly above both
+second faces.
+
+### Inserting the layers
+
+For the full statement put wᵢ = 576|Eᵢ|/D on all layers.
+Now Σ wᵢ ≤ 24/25, so there is room to give every layer positive
+bᵢ ≥ wᵢ with sum one, even for a countable list of zeros. In §5
+use β = D/(576τ) ∈ [1/1152,1/480]. The same bounds on d,n hold
+on nonzero layers since 1/480 is below both (2/3)(7/2000) and
+(5/2)(7/8000).
+
+In §4 use d = n = e = 0 at a zero layer before (8). Restoring
+(8) costs O(t²τ bᵢ) at every vertex, hence O(t²Δ) on each pair
+involving this layer. This preserves the separation and speed
+bounds. For continuity in τ the left side of (9), after
+substitution of λ = τ times the midpoint fraction, t = τ/κ
+and a = t²τ bᵢ, extends analytically through τ = 0. First
+divide by a using the exact vanishing, then by t using the
+zero leading product. This works jointly with the midpoint
+fraction and bᵢ in [0,1]. Thus the solved ℓ has uniformly
+bounded derivative in τ by the same simple-root estimate.
+The diameter argument of §5 applies unchanged.
+
+Run `python3 -BS balance334.py` for the additional algebraic
+and face tests. Exact equality here constrains the distance
+between two vertices. It does not add a face or assert that
+the segment between them avoids the disk.

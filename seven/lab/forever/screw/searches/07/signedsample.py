@@ -1,4 +1,4 @@
-"""Check all 256 sign choices for eight layers in signed334.md."""
+"""Check all 6561 choices of sign or equality for eight layers in signed334.md."""
 
 from fractions import Fraction as Q
 from itertools import combinations, product
@@ -29,10 +29,14 @@ def disk(index, sign, ref, h):
         "z": -lam / 5,
         "B": -T * lam,
     }
-    n = Q(0) if sign > 0 else EXTRA * Q(34, 100)
+    n = EXTRA * Q(34, 100) if sign < 0 else 0
     a = T * T * TAU / 72 if sign > 0 else 0
     dv.update({v: dv[u] + a - n for v, u in zip("AZI", "yzC", strict=True)})
     dv["V"] = dv["B"] + a - T * n
+    if sign == 0:
+        shift = T * T * TAU / 8
+        dv.update({v: dv[u] + shift for v, u in zip("AZV", "yzB", strict=True)})
+        dv["I"] = dv["C"] + T * shift
     bars = {"BY"}
     for step in [
         "CBY",
@@ -78,7 +82,7 @@ def check():
         )
         for q, p in P.items()
     }
-    family = {(j, s): disk(j, s, ref, h) for j, s in product(range(8), (-1, 1))}
+    family = {(j, s): disk(j, s, ref, h) for j, s in product(range(8), (-1, 0, 1))}
     pairs = [(i, j) for i, j in combinations(family, 2) if i[0] != j[0]]
     for i, j in pairs:
         x, y = family[i], family[j]
@@ -101,12 +105,12 @@ def check():
                 assert separate(rounded[i], rounded[i], f, g, 0), (i, f, g)
             else:
                 assert vertex(rounded[i], f, g, next(iter(sh))), (i, f, g)
-    assert len(family) == 16 and len(faces) == 17 and len(pairs) == 112
+    assert len(family) == 24 and len(faces) == 17 and len(pairs) == 252
     for i, j in pairs:
         for f, g in product(faces, repeat=2):
             assert separate(rounded[i], rounded[j], f, g, GAP), (i, j, f, g)
     print(
-        "334 signed sample: 2176 internal and 32368 cross pairs, all 256 patterns. Gap > 9e-9, errors ±1/150000000."
+        "334 signed sample: 3264 internal and 72828 cross pairs, all 6561 patterns. Gap > 9e-9, errors 0 or ±1/150000000."
     )
 
 
