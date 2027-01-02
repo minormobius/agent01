@@ -109,4 +109,6 @@ int run(int argc,char** argv){
 }
 }
 
+#ifndef SEVEN_PRICE_LIBRARY
 int main(int argc,char** argv){return price::run(argc,argv);}
+#endif
