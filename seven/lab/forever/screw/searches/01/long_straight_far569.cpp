@@ -10,7 +10,11 @@ constexpr bool moving_pair=true;
 #else
 constexpr bool moving_pair=false;
 #endif
+#ifdef SEVEN_RESTORE344
+constexpr Z lower344=-16*h;
+#else
 constexpr Z lower344=(moving_pair?-5:1)*h;
+#endif
 constexpr int first_x=moving_pair?-12:8, last_x=moving_pair?128:124;
 vector<Arc> all;
 vector<Case> fan[4], contact[3], bridge;
@@ -98,7 +102,7 @@ bool block344(){
     return left.block(20) && right.block(20);
 }
 
-enum Task { Project, Small, Middle, Large };
+enum Task { Project, Small, Middle, Large, Alone };
 
 bool incompatible313(Arc x){
     if(!moving_pair)return block313({-1,-27*h,S},12);
@@ -192,4 +196,6 @@ int run(){
     return 0;
 }
 }
+#ifndef SEVEN_FAR_LIBRARY
 int main(){return far_side::run();}
+#endif
