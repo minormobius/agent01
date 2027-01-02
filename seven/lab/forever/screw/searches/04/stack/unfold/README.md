@@ -1155,6 +1155,22 @@ The patches of 964 and 1,969 triangles used so far are not whole rings: the disk
 
 **`kept_321`**, found towards the new plan: 321 triangles, **80 of 106 corners finished**, 757 pairs as filed, 0 against, 341 slid apart (every pair judged), farthest corner 1.66, gap 0.0013. Certified, one piece, Euler number 1, plain check passed. It is nearer the fold than the 320, with fewer pairs slid apart.
 
+### 335 triangles in the order that goes on; and two ways to an order that repeats
+
+**`kept_335`**, towards `plan_396_far`, found from `kept_320` by the swap search in 102 minutes: 335 triangles, **82 of 106 corners finished**, 775 pairs as filed, 0 against, 395 slid apart (every pair judged), farthest corner 1.81, gap 0.0016. Certified, one piece, Euler number 1, plain check passed; its order goes on to the whole ring of 2,816, not repeating. A second search that goes first for triangles which finish a corner had 328 triangles and also 82 corners; no difference to speak of. The comparison run in which the order may slip got no further than 321 and 80 in 80 minutes and was stopped.
+
+**All 99 sheets of 60 triangles or more, asked again on whole rings:** 93 go on to 2,816 triangles in some order, 18 in a repeating one. The six that cannot go on are `loose_317`, `loose_333`, `near_87`, `near_90`, `near_115` and `near_124`. The largest that still fits a repeating order was `good_order_111`.
+
+**Two of the eight repeating orders are near our sheets:**
+
+| Order (place in `orders_repeating_48.json`) | To turn over in `kept_335`, inside the 124 | What it means |
+| --- | ---: | --- |
+| 41 | 8 pairs | 289, 290, 291 on the other side of 2, 3, 18, 19 |
+| 19 | 15 pairs | 112 and the fan 242 to 245 interleaved, which never closed before |
+| the other six | 17 to 92 | |
+
+**`repeat_141`** takes the first way: from `closed_136`, with 289, 290 and 291 taken off. 290 and 291 went on on the other side within four minutes, and six more triangles with them. 141 triangles, 32 corners finished, 0 against, 99 slid apart, gap 0.0020, farthest corner 1.20; certified, plain check passed, and **its order repeats on the whole ring of 2,816 triangles**. All of the 124 is there **except 289**, which is stuck so far. That is the trouble spot of old ("triangle 19 under 289, 290 and 291", not opened then with room up to 0.6).
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -1213,7 +1229,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (26 corners left in `kept_321`, which keeps the order); then the sheet is the 396.
+1. Shut the whole ring round the 124 (24 corners left in `kept_335`, which keeps the order); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?
