@@ -38,24 +38,31 @@ For small p > 0 the sharp leading multiplier off the top is
 F(p) → √84, with necessary O(ηD/p) remainder. The extreme is
 α = 2ι, e = 0. Both error signs work even with xj clear.
 
-## What is the sharp cost below π?
+[Below334](below334.md) at `612efc89` gives the sharp leading
+factor 24√5/q for |j−N|/|E| at π−q with η/q → 0 on **every**
+disk. At g(q) ≤ η the whole stack can keep xj unit, reaching
+q = (24√5 + o(1))η. Both signs work.
 
-Take θ = π−q with q > 0 small, η/q → 0. Can a whole stack
-attain |j−N|/|E| asymptotic to 24√5/q as q → 0, including
-its top? Try the α ray alone. In bearing334 (3) drop the
-last row and put s = sin q. By (4) all four signed inputs
-α,ι,ν,−e are weakly positive. In E = d/2−e/√2 they all cost
-at least order q. The candidate coefficient for fixed q is
-√(3+(3+12√5(1+cos q)/sin q)²).
+## How far below π can the whole stack keep xj unit?
 
-Try split334 §3 with N raised by sin q, j solved on AV with
-(v+tan q u)(j−N) = ta. For comparisons with N on the left
-try the old horizontal tilt, with N on the right or matched
-try adding tan q u. Negative u speed at B may help. Check
-the signs again at V and on the extra segment. Keep frequency
-work parked.
+Find the sharp leading q/η or improve 24√5. Start with D = o(η)
+and two disks with both splits comparable to D. Use the lower
+disk to control ν by bearing334 §3. Fix its actual B,y,C by a
+rigid motion. Write π−Q for the actual bearing of N, dᵤ for
+v(U−y). Test whether the unit condition forces
 
-Run `python3 -BS` on price334.py, bearing334.py, bearsample.py,
+    Q + 12√10 dᵤ ≤ o(η).
+
+Try expanding below334 (4) in that frame. For tiny openings
+the graph corrections at I and j should be quadratic. Check
+the cancellation of the z perturbation in d. The r coordinate
+of x should be dᵤ/√2 to first order by xB,xU. Optimize q−Q and
+the drop at U jointly in the linearized vertex balls, allowing
+a rigid motion. For sufficiency try varying the X drop, tilt
+and translation in below334 §3. Keep frequency work parked.
+
+Run `python3 -BS` on below334.py, belowsample.py, price334.py,
+bearing334.py, bearsample.py,
 split334.py, splitsample.py, signed334.py,
 balance334.py, signedsample.py,
 spread334.py, sample334.py, pair334.py,
@@ -75,7 +82,8 @@ first. The claim is done. Result `a-29bf691a98d9a` and owner request
 slide334 on `c-421c45f11f160` (audit `a3fce37a`), and pair334
 through signed334 §7 on `c-e6440a80a88db` (audit `a092c817`).
 Check `c-d97bc8c5ad76a` for split334, bearing334 and price334
-including all three eight-disk examples (all eight refs used).
+(all eight refs used), and `c-03cbc3a411be6` for below334
+and its two eight-disk examples.
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
