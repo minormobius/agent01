@@ -249,7 +249,7 @@ at λ = 0 are zero, zero and (0,H), with increments λ/4000 times
 up to O((p+t)λ). Thus y is on or above BCY. C,Y are below BNy
 by H plus (170,10) respectively in units λ/4000 for the
 increments, up to the same errors. N is below BCY and ByC by
-H plus increments (10,170) respectively in those units.
+P = sin p plus increments (10,170) respectively in those units.
 X,U are below all three by their drops, as u(U)−u(B) =
 O(t²+λ) and the tilt helps at X. The signs at x,M are strict
 already at the limit.
@@ -260,7 +260,7 @@ directions. V gains over B with sign a by (8), since the λ
 correction costs O(κt|a|). Relative to BNy the gain at j over
 N is ta + O(κt|a|) by the imposed height. For negative a the
 test against ByC at j also follows from the strict drop of N
-of at least H and |j−N| = O(κt), with t/P small.
+of at least P and |j−N| = O(κt), with t/P small.
 
 For the last two rows use functionals measured from B. The
 BXU plane is the zero set of
