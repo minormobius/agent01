@@ -1238,7 +1238,22 @@ Two more hours of wide search (room 1.6), one sheet pulled back afterwards in ni
 
 All three tries used one seed or two, so this says how this method fares, not what is possible. `kept_363` and `pulled_360` are certified, one piece, Euler number 1, plain check passed.
 
-**The next rule, running now** ([eject_settle.py](eject_settle.py), which needs the scratch tools to run): a triangle counts as laid only if its surroundings can be drawn in towards the fold straight away in the right order and it then overlaps something. So nothing is left hanging to be found out later. It starts once from `closed_136`, where nothing hangs, and twice from `pulled_338`.
+**The next rule, tried next** ([eject_settle.py](eject_settle.py) is its later form, which needs the scratch tools to run): a triangle counts as laid only if its surroundings can be drawn in towards the fold straight away in the right order and it then overlaps something. So nothing is left hanging to be found out later. It starts once from `closed_136`, where nothing hangs, and twice from `pulled_338`.
+
+### Laying and drawing in by turns: 174 triangles, 43 corners, nothing hanging
+
+The rule announced above was not enough. From `closed_136` it laid 37 triangles with nothing hanging, then the count of good corners fell from 37 to 28 when one triangle (80) went on: room for it was made by a long push that spread the whole sheet, and the rule only drew in the surroundings. **Drawing in the whole sheet, order kept, for about a minute brought it from 27 back to 38 of 38.**
+
+So [eject_settle.py](eject_settle.py) now draws the whole sheet in after every eight triangles and whenever the count falls, and takes a triangle back if the corners it cost do not return. Three runs, started 06:03; the best after nine minutes, started from the old `near_fold_168`:
+
+| Sheet | Triangles | Finished corners | With nothing hanging | Beside the stack | Pairs as filed | Farthest corner |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| `closed_136` | 136 | 32 | 32 | 0 | 375 of 415 (90%) | |
+| `near_fold_168` | 168 | 40 | 39 | | 405 of 460 (88%) | 1.04 |
+| **`drawn_174`** | 174 | **43** | **43** | **0** | **447 of 467 (96%)** | **0.86** |
+| `pulled_338` | 338 | 86 | 68 | 31 | 915 of 1,194 (77%) | 1.99 |
+
+(Gap 0.0035, one piece, Euler number 1, certified, plain check passed, 0 pairs against. Its order goes on to 2,816 but does not repeat.) It is the first sheet past the 124 in which nearly every pair of layers really lies on top of each other in the filed order. It is also small: 43 corners against 68 in `pulled_338`. Whether it keeps this up past 200 triangles is what the runs are to show; `near_fold_168` was already most of the way at its size, so the gain so far is three corners and a tighter stack.
 
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 

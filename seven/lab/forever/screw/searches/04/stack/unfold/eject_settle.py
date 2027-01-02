@@ -55,6 +55,10 @@ def settle(X,h,x):
         if 'refused: order' in g: return 'wrong',None
         ex+=''.join(';'+l.split()[1] for l in g.splitlines() if l.startswith('CROSS'))
     return 'no',None
+def pull(X,h,n=1):
+    "draw the whole sheet in to the fold, order kept, n pieces"
+    keep(X,h,f'{tag}_p');g=subprocess.run(['bash','pullback.sh',f'{tag}_p',f'{tag}_q',str(n),'60'],env={**os.environ,'STRICTO':'1'},capture_output=True,text=True).stdout.strip().split('\n')[-1]
+    shutil.copy(f'k_{tag}_q.json',f'k_{tag}_qk.json');return f'k_{tag}_qk.json',g[:60]
 def count(X,h):
     keep(X,h,f'{tag}_c');o=subprocess.run(['python3','honest.py',f'{tag}_c'],capture_output=True,text=True).stdout
     l=[z for z in o.splitlines() if z.startswith('FREE')][-1];i=l.index(']');a,b=l[i+1:].split();return set(json.loads(l[5:i+1])),int(a),int(b)
@@ -62,11 +66,11 @@ def keep(X,h,n): shutil.copy(h,f'k_{n}.json');po(X,f'k_{n}')
 def good(n):
     o=subprocess.run(['python3','indep_check.py',n],capture_output=True,text=True).stdout;u=subprocess.run(['bash','tord.sh',n],capture_output=True,text=True).stdout
     return 'far edge: 0 | on one shared corner: 0' in o and 'against 0, mixed 0' in u
-S=ids(st);cur=f'ej_{tag}_cur.json';shutil.copy(f'k_{st}.json',cur);keep(S,cur,tag);F0_,a0,b0=count(S,cur);best=(a0,b0,len(S));say('start: nothing hanging',a0,'finished',b0);bad=collections.Counter();tabu={};step=0;laid=0;low=0;ver=0;TAL=collections.Counter()
+S=ids(st);cur=f'ej_{tag}_cur.json';shutil.copy(f'k_{st}.json',cur);keep(S,cur,tag);F0_,a0,b0=count(S,cur);best=(a0,b0,len(S));say('start: nothing hanging',a0,'finished',b0);hp=a0;row=0;bad=collections.Counter();tabu={};step=0;laid=0;low=0;ver=0;TAL=collections.Counter()
 while time.time()-t0<secs:
     step+=1;C=[x for x in WANT-S if any(j in S for j in nb(x)) and disk(S|{x})]
     if not C: say('nothing left to lay');break
-    w=lambda x:1.2*bad[x]-.25*sum(len(STAR[v]&S) for v in tri[x] if v in RING)+random.random()*2-(0 if tabu.get(x,-99)<step-8 else -2)
+    w=lambda x:1.2*bad[x]-.25*sum(len(STAR[v]&S)+{6:6,5:2}.get(len(STAR[v]&S),0) for v in tri[x] if v in RING)+random.random()*2-(0 if tabu.get(x,-99)<step-8 else -2)
     x=min(C,key=w);h=draw(S,cur,x);o,c=lay(S,h,x);Y=set()
     if not o and c:      # stuck: what is in the way comes off, at most 4, none that was only just laid
         B=[z for z in c if z in S and tabu.get(z,-99)<step-10];B.sort(key=lambda z:-c[z]-random.random()+.4*len([v for v in tri[z] if v in RING and len(STAR[v]&S)==7]));m=random.choice([1,2,2,3,4])
@@ -82,6 +86,11 @@ while time.time()-t0<secs:
             if h_: o=h_
             hc=count(X1,o)
             if x in hc[0]: TAL['hangs']+=1;nt='hangs';o=None
+            elif hc[0] and (hc[1]<hp-1 or hc[1]<hc[2]-4):
+                h2,g=pull(X1,o);c2=count(X1,h2);say('   drawn in:',hc[1],'to',c2[1],'of',c2[2],g);hc=c2;o=h2
+                if hc[1]<hp-2: TAL['lost']+=1;nt='costs corners';o=None
+    if o: hp=hc[1];row=0
+    else: row+=1
     if not o and nt: Y=set()
     if o: S=(S-Y)|{x};shutil.copy(o,cur);tabu[x]=step;laid+=1;bad[x]*=.5
     else: bad[x]+=1
@@ -93,7 +102,11 @@ while time.time()-t0<secs:
         if good(f'{tag}_t'): best=now;low=step;ver+=1;keep(S,cur,tag);keep(S,cur,f'{tag}_v{ver}');say('BEST',best[2],'triangles',best[1],'finished, nothing hanging',best[0],dict(TAL))
         else: say('fails the check, back');S=ids(tag);shutil.copy(f'k_{tag}.json',cur)
     if laid>=8:
-        keep(S,cur,f'{tag}_o');g=subprocess.run(['bash','openheld3.sh',f'{tag}_o',f'{tag}_w',str(float(room)+.005)],env={**os.environ,'HOLD0':'0'},capture_output=True,text=True).stdout.strip();laid=0
+        h2,g=pull(S,cur);shutil.copy(h2,cur);c2=count(S,cur);hp=c2[1];laid=0;say('   drawn in: nothing hanging',c2[1],'of',c2[2],g)
+        if (c2[1],c2[2],len(S))>best and good(f'{tag}_c'): best=(c2[1],c2[2],len(S));low=step;keep(S,cur,tag);say('BEST',best[2],'triangles',best[1],'finished, nothing hanging',best[0],dict(TAL))
+    if row>=4:
+        row=0
+        keep(S,cur,f'{tag}_o');g=subprocess.run(['bash','openheld3.sh',f'{tag}_o',f'{tag}_w',str(float(room)+.005)],env={**os.environ,'HOLD0':'0'},capture_output=True,text=True).stdout.strip()
         if os.path.exists(f'k_{tag}_w.json'): shutil.copy(f'k_{tag}_w.json',cur)
         say('opened',g)
     if step-low>60 or len(S)<best[2]-10: say('back to the best');S=ids(tag);shutil.copy(f'k_{tag}.json',cur);low=step;bad.clear();tabu.clear()
