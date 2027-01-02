@@ -88,4 +88,6 @@ int run(){
     return 0;
 }
 }
+#ifndef SEVEN_PROJECTION_LIBRARY
 int main(){return projection::run();}
+#endif
