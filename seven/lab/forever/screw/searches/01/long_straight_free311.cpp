@@ -55,11 +55,14 @@ int main(int argc,char**argv){
     for(int i=0;i<n;i++)for(B *v:{&p[i].x,&p[i].y,&p[i].z}){
         Z l,h;cin>>l>>h;assert(cin);*v=B(l,h);
     }
-    if(argc==2 && string(argv[1])=="--turn426"){
+    if(argc==2 && (string(argv[1])=="--turn426" || string(argv[1])=="--wide426")){
         assert(t==426 && c==203 && j==310 && k==309);
         // T+ from 204 about 203--310. As for a new tip, zero is
         // excluded by injectivity, so delta[426] may be used.
-        tip(426,{203,310,204},Arc{1,-5*(S/4096),0});
+        Z length=5;
+        if(string(argv[1])=="--wide426") cin>>length;
+        assert(cin && 0<length && length<=4096);
+        tip(426,{203,310,204},Arc{1,-length*(S/4096),0});
     }else if(argc!=1){
         // Only for the T+ turn of 429 about 187--333 from 188.
         // Parameter zero coincides with 188, forbidden by injectivity.

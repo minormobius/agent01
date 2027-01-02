@@ -33,7 +33,12 @@ def visit(base, x, rows, bits, exe, *, turn429=None, turn426=False):
     if turn426:
         assert x == [426, 310, 309, 203] and (203, 204, 310) in old
         assert turn429 is None
-        command.append('--turn426')
+        if turn426 is True:
+            command.append('--turn426')
+        else:
+            assert isinstance(turn426, int) and 0 < turn426 <= 4096
+            command.append('--wide426')
+            lines.append([turn426])
     if turn429 is not None:
         assert t == 429 and (187, 188, 333) in old
         lines.append(turn429)

@@ -77,14 +77,21 @@ def exclude535(base, bits, pair, old, fan):
     print('534 negative chart, 20 bands project to the same five 426 cells')
 
 
-def exclude572(base, bits, old, reverse):
+def exclude572(base, bits, old, reverse, *, reflected414=False, omit=frozenset()):
     p, h = gate.relay.reflect(base)
-    gate.project((p, h), bits, old, free572=True)
+    if reflected414:
+        # Caller has replaced 414 by its forced reflection.
+        cells, stats = gate.cells_for((p, h), bits, old, free572=True)
+        assert stats == [134, 1221, 8, 26533]
+        assert all(s == 1 and (d == 1 and -5 <= u < 0 or d == -1 and 1975 <= u < 3580)
+                   for d, u, s in cells)
+    else:
+        gate.project((p, h), bits, old, free572=True)
     assert {572, 573}.isdisjoint(free.support([*gate.FAN, None]))
     # All tests are on the induced subcomplex on these old labels.
     labels = {92, 93, 94, 176, 180, 199, 201, 202, 203, 206, 207, 208, 308,
               309, 310, 313, 314, 340, 413, 414, 426, 470, 534, 535, 572, 573}
-    assert labels <= REGION
+    assert labels <= REGION and omit.isdisjoint(labels | gate.REGION)
     old_faces = [f for f in h[:847] if set(f) <= labels]
     assert {(202, 203, 309), (203, 309, 426), (203, 310, 426),
             (202, 309, 573), (202, 308, 572), (202, 572, 573)} <= set(old_faces)
@@ -98,7 +105,7 @@ def exclude572(base, bits, old, reverse):
     result = subprocess.run([reverse], input=request, text=True, check=True,
                             stdout=subprocess.PIPE)
     calls, leaves = map(int, result.stdout.split())
-    assert (calls, leaves) == (1390, 697)
+    assert (calls, leaves) == ((1366, 685) if reflected414 else (1390, 697))
     print('reverse turn, nodes and leaves', calls, leaves)
 
 

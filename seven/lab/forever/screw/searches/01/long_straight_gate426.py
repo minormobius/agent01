@@ -22,10 +22,12 @@ BRIDGE = [(199, 305, 310, 426, 617), (204, 530, 310, 426, 617),
           (530, 531, 310, 426, 617)]
 
 
-def project(base, bits, exe, *, moved414=False, free572=False):
+def cells_for(base, bits, exe, *, moved414=False, free572=False, omit=frozenset()):
     assert not (moved414 and free572)
     p, h = base
     allowed = REGION | {307} if moved414 else REGION
+    assert omit <= {306, 542}
+    allowed = allowed-omit
     if free572:
         allowed = allowed-{572, 573}
     old = [r for r in h[:847] if set(r) <= allowed]
@@ -54,6 +56,12 @@ def project(base, bits, exe, *, moved414=False, free572=False):
     args = [exe, '--free572'] if free572 else [exe]
     res = subprocess.run(args, input=request, text=True, stdout=subprocess.PIPE, check=True)
     *cells, stats = [list(map(int, row.split())) for row in res.stdout.splitlines()]
+    assert len(cells) == stats[1]
+    return cells, stats
+
+
+def project(base, bits, exe, *, moved414=False, free572=False):
+    cells, stats = cells_for(base, bits, exe, moved414=moved414, free572=free572)
     wanted = [[1, i, 1] for i in range(-5, 0)]
     if free572:
         wanted.extend([-1, i, 1] for i in range(1975, 3580))
