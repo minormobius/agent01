@@ -15,13 +15,14 @@ CASES = {12: (344, 407, 569, 568, 177, 343, 345, 175),
          15: (345, 566, 568, 569, 175, 567, 344, 177)}
 
 
-def job(base, index, bits):
+def job(base, index, bits, *, omit=frozenset()):
     positions, faces = base
     old = faces[:847]
     a, b, t, d, j, l, r, q = CASES[index]
     changed = {a, b, t, d}
     assert changed == keep.CASES[index]
-    fixed = keep.LARGER-changed
+    assert changed.isdisjoint(omit)
+    fixed = keep.LARGER-changed-omit
     assert {176, j, l, r, q} <= fixed and len(set(CASES[index]) | {176}) == 9
     assert tuple(sorted((176, r, q))) in old
     core = [f for f in old if set(f) <= fixed]
@@ -32,7 +33,7 @@ def job(base, index, bits):
         live.extend(tuple(sorted(f)) for f in group)
         rows = free.crossing.between(live, core+live)
         tri.tests(core+live, rows)
-        assert set().union(*rows) <= keep.LARGER
+        assert set().union(*rows) <= fixed | changed
         lines.extend([[len(rows)], *rows])
     assert set(live) == {f for f in old if not changed.isdisjoint(f)}
 
@@ -71,12 +72,15 @@ def reference_cell(base, index):
     return [coord(r, q, t, chart), coord(t, r, d, -chart)]
 
 
-def audit(base, index, output):
+def audit(base, index, output, *, reflected=False):
     projection, *cells, fan = [list(map(int, row.split())) for row in output.splitlines()]
     print('case, products, initial, removed, final, fan bands, visits',
           index, *projection, *fan)
-    assert projection+fan == {12: [4368, 703, 0, 703, 196, 2684542],
-                              15: [11502, 1034, 46, 988, 329, 2267152]}[index]
+    if reflected:
+        assert index == 15 and projection+fan == [11502, 1034, 46, 988, 319, 1587328]
+    else:
+        assert projection+fan == {12: [4368, 703, 0, 703, 196, 2684542],
+                                  15: [11502, 1034, 46, 988, 329, 2267152]}[index]
     assert len(cells) == projection[3] == projection[1]-projection[2]
     assert len(set(map(tuple, cells))) == len(cells)
     assert reference_cell(base, index) in cells
