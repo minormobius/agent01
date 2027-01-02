@@ -19,7 +19,7 @@ def parts(x):
     return [(t, j, a), (t, k, b), (t, a, u), (t, u, v), (t, b, v)]
 
 
-def visit(base, x, rows, bits, exe, *, turn429=None, turn426=False):
+def visit(base, x, rows, bits, exe, *, turn429=None, turn426=False, frame567=False):
     q, h = base
     old = h[:847]
     t, j, k, c = x
@@ -30,6 +30,10 @@ def visit(base, x, rows, bits, exe, *, turn429=None, turn426=False):
     stages = [fan[:1], fan[1:2], fan[:3], fan]
     lines = [[bits, 617, *x]] + crossing.coordinates(q[:617], bits)
     command = [exe]
+    if frame567:
+        assert x == [567, 346, 566, 175] and (175, 345, 566) in old
+        assert turn429 is None and not turn426
+        command.append('--frame567')
     if turn426:
         assert x == [426, 310, 309, 203] and (203, 204, 310) in old
         assert turn429 is None

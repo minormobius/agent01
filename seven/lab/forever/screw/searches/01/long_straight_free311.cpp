@@ -63,6 +63,11 @@ int main(int argc,char**argv){
         if(string(argv[1])=="--wide426") cin>>length;
         assert(cin && 0<length && length<=4096);
         tip(426,{203,310,204},Arc{1,-length*(S/4096),0});
+    }else if(argc==2 && string(argv[1])=="--frame567"){
+        assert(t==567 && j==346 && k==566 && c==175);
+        // Only in the frame of long_straight_frame567.py, 0 < w <= 1/8000.
+        // Divide 567 minus 345 by 2 R w / (1 + w^2) before taking signs.
+        delta[567]={345,V{B(0),B(0,(S+7999)/8000),B(1)}};
     }else if(argc!=1){
         // Only for the T+ turn of 429 about 187--333 from 188.
         // Parameter zero coincides with 188, forbidden by injectivity.
