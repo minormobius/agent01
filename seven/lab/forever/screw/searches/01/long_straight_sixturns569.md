@@ -123,3 +123,7 @@ chart since the required completion of 310 supplies the 310–426
 bridge. The positive chart was previously excluded by demanding
 426 itself, which a gain retaining M must give up. Neither route
 yet provides a repeatable boundary extension.
+
+The [next reduction](long_straight_sixlock569.md) removes all 11
+cases moving 426 in this list. In particular, 426 and 309 must move
+together through six changes.
