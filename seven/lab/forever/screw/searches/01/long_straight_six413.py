@@ -36,8 +36,10 @@ def project(base, edge, allowed, bits, exe, *, empty=False, ranges=RANGES):
     old = h[:847]
     assert len(set(edge)) == 5 and set(edge) <= allowed
     core = [f for f in old if set(f) <= allowed-{a, b}]
-    first = [f for f in old if a in f and b not in f]
-    both = [f for f in old if b in f]
+    # Other moving sites may be omitted. Use only the three triangles
+    # required by this projection and the allowed fixed core.
+    first = [f for f in old if a in f and b not in f and set(f) <= allowed]
+    both = [f for f in old if b in f and set(f) <= allowed]
     assert first == [tuple(sorted((o, j, a)))]
     assert set(both) == {tuple(sorted((o, a, b))), tuple(sorted((o, k, b)))}
     rows = [free.crossing.between(first, core),
