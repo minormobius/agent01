@@ -149,7 +149,7 @@ def check_steps():
 CZW_LEFT = {"ACz", "AIZ", "AVI", "AZC", "BCY", "ByC", "CWY", "CZW", "Cyz"}
 
 
-def test_face(a, g, tests):
+def test_face(a, g, tests, kinds=("E", "L")):
     # One axis for all chronological combinations of early and late steps.
     aa, gg = a.translate(labels), g.translate(labels)
     points = power.pts
@@ -200,17 +200,18 @@ def test_face(a, g, tests):
                 rows.append(value)
                 continue
             # These zeros follow exactly from the defining rows, not rounding.
-            late = q >= 3
+            kind_step = kinds[q // 3]  # three choices of left openings per step
+            late = kind_step in ("L", "T")
             tie = {
                 "up": i + j == "YY",
                 "down": i + j in ("jN", "jj"),
                 "CWY": i + j == "YY"
-                or (i + j in ("CC", "IC") and not late)
+                or (i + j in ("CC", "IC") and kind_step in ("E", "P", "Q"))
                 or (i + j == "WW" and late),
-                "CZW": late and i + j in ("CC", "IC"),
+                "CZW": kind_step == "L" and i + j in ("CC", "IC"),
                 "AMj": i + j == "MM",
                 "AzM": (i + j in ("zz", "Zz") and not late)
-                or (i + j == "Zz" and q == 5),
+                or (i + j == "Zz" and late and q % 3 == 2),
             }[kind]
             test = dot(axis, value)
             if tie:
@@ -228,15 +229,16 @@ def test_face(a, g, tests):
     return int(bool(kind))
 
 
-def test_tilts(tilts, early, late):
+def test_tilts(tilts, early, late, extra=()):
     # A step and the common tilt use different interpolation parameters.
     # At BB certify the two derivative contributions independently.
-    base.DROP_Y, base.VT = 38, 0
+    base.VT = 0
+    steps = [(early, EARLY, DROPS[0], 38), (late, LATE, DROPS[1], 38), *extra]
     for lift in [Q(".83"), Q(".855")]:
         base.Y_END = lift
         terms = {}
-        for step, end, drop in zip((early, late), (EARLY, LATE), DROPS, strict=True):
-            base.DROP_END = drop
+        for step, end, drop, drop_y in steps:
+            base.DROP_END, base.DROP_Y = drop, drop_y
             base.w, base.END = step[:11], end[:11]
             base.rays = {
                 e: rates([x + e * (y - x) for x, y in zip(step, end, strict=True)])
@@ -261,13 +263,13 @@ def test_tilts(tilts, early, late):
                         tilt = sign * ((l1 - l0) * step[0] + (m1 - m0) * step[1])
                         terms.setdefault((a, g, label), []).append((grad - tilt, tilt))
             assert count == 49
-        assert all(len(pair) == 2 for pair in terms.values())
+        assert terms and all(len(pair) == len(steps) for pair in terms.values())
         minimum = min(
             x.lo + y.lo
             for pair in terms.values()
             for (x, _), (_, y) in product(pair, repeat=2)
         )
-        assert minimum > Q("1.83")
+        assert minimum > (Q("1.37") if extra else Q("1.83"))
         print("BB derivative bound", float(minimum))
 
 
