@@ -1379,6 +1379,23 @@ In `strip_51` each of the 15 pairs overlaps by 0.94 to 0.98 of a triangle with t
 
 **What to watch.** `strip_51` does not contain 1, 2, 3 or 4, and `turned_166` has 2 and 3 but not the strip. The first run to put 2 in next to the strip took 291 and 369 off to do it. Whether 1 to 4, the strip and 289 to 291 all fit at once is open. **The lesson again: what fails when laid last may go in when laid first.**
 
+### Triangle 2 goes through the closed strip: 26 deciding pairs in one sheet (14:45)
+
+The question left open at 14:20 is answered for 1, 2 and 3. In the repeating order, 2 and 3 lie **between** 290 and 291: above 289, 290 and 361, below 291 and 369. The strip 360 to 369 joins those two sides and finishes two corners there (696: 289, 361 to 365, 290; 697: 290, 365 to 369, 291). So 2 has to sit inside something that is closed on that side.
+
+**How tight this is.** Triangle 2 was taken loose, without any neighbour, and put at the fold with parts of the strip ([wedge.py](wedge.py)). Without the strip, or with half of it, it opens easily (254 of 254 orders, 69 of 77). With both corners finished (13 triangles, 361 to 369) one order in about 1,700 opened (`wedge_13`, a test piece, not a sheet: it is in two parts). With 360 and 370 as well (15 triangles) none of about 1,350 did (runs may have tried the same order twice). That last is a failed search, not a proof, and 370 next to 2 is still open.
+
+**In a whole sheet** the flat laying found it by itself, by putting 2 in while 291 and 369 were off and bringing them back afterwards:
+
+| Sheet | Triangles | Finished corners, of 106 | Pairs in order, of all | Of the 51 deciding pairs | 289 to 291 | 1 to 4 | Strip |
+| --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| `wedge_57` | 57 | 7, all clean | 97 of 97 | **26** | all | 1, 2, 3 | 360 to 369 |
+| `strip_58` | 58 | 4, all clean | 83 of 83 | 21 | 289, 290 | 2, 3 | 360 to 368 |
+
+`wedge_57` is one piece with Euler number 1, certified, passes the plain check (gap 0.0004), has no first-order lock, and goes on to 2,816 in a repeating order. 289 to 291 are tilted by 8, 7 and 11 degrees. Checked without the order files ([side_pairs.py](side_pairs.py)), all 26 pairs overlap with the right one on top: those of 2 and 3 by 0.73 to 0.74 of a triangle, the others by 0.42 (15 with 363) to 0.87. No triangle in them is tilted by more than 25 degrees.
+
+**Count: 32 of the 51 deciding pairs seen on the repeating side.** The 19 not seen: 4 with 360 and 361, 27 with 360 and 361, 67 and 68 with 370, and 13 elsewhere on the rim (136 with 235, 234 with 137 and 252, 253 with 235, 268 with 124, 269 with 125, 320 with 196 and 274, 321 with 274, 351 with 44, 352 with 45, 353 with 127, 354 with 126).
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
