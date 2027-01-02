@@ -1,0 +1,29 @@
+Owner checks at fc090657beda7de5da99a5070de9cded101ace7f
+334 pair: orders {'separate': 4, 'crossing': 1, 'old trap': 1} bars, inward crossing and sum bounds pass
+Owner checks at 25c3330494401ee88005f71980fff62c13e0ca27
+334 slide: 32 bars, 13 solves, 136 face pairs, 12 projections, 20 boundary pairs and triple orders pass
+334 offset: 136 internal pairs, 25 strict supports, 11 height tests and rates pass
+Owner checks at d39cead8c61fc11705fe1f64e31792b987f19ce5
+334 spread: 136 internal, 119 strict and 25 tilted pairs pass, speed < 6/5
+334 sample: 8 disks, 1088 internal and 8092 cross pairs. Gap > 9e-9, equal excess 1/160000000.
+Owner checks at 00577973fc7d12bcd6963682a179929bcb349a56
+334 signed: 136 positive, 130 strict and 6 tilted negative internal pairs pass.
+334 signed: 245 strict and 44 tilted ordered pairs pass, speed < 6/5.
+334 balance: zero error derivatives, 132 strict and four ByN plane comparisons pass.
+334 signed sample: 3264 internal and 72828 cross pairs, all 6561 patterns. Gap > 9e-9, errors 0 or ±1/150000000.
+Independent orders, bar solves, supports and interval constructions
+before crossing arguments [('blocks', 4), ('crease', 1), ('inward', 1)]
+inward gain >= P/2, h m.W < 0 and h m.V_C > 0 under the stated signs
+squared pair bound 5. Summed limiting coefficients 2 + 8*sqrt(3)/3 2 + 2*sqrt(3)*(4 + 8*sqrt(3)/3)/3 < 12, slack 0.04786451315
+zero opening: mixed term sqrt(5)-6sqrt(10), slope sqrt(2)/2, root 12sqrt(5)-sqrt(10) in (20,26)
+offset: 25 strict + 11 height comparisons, limiting ratio sqrt(2/19) > 3/10
+internal [('negative strict', 130), ('negative tilt', 6), ('positive', 136), ('zero plane', 4), ('zero strict', 132)] least V tilt 1-sqrt(5)/4
+spread tilted 25 minimum B/Y gain 97/200 max speed below 6/5, all 144 ordered pairs checked
+signed tilted 44 minimum B/Y gain 47/100 max speed below 6/5, all 289 ordered pairs checked
+all three inverse parameter brackets have strict slack
+spread layers, internal pairs, disk pairs, cross pairs, patterns 8 1088 28 8092 1
+diameter bounds in 1e-14 units 2995858845 2995858848 clearance > 9e-9
+conservative lower bound on clearance in 1e-14 units 942737
+signed layers, internal pairs, disk pairs, cross pairs, patterns 24 3264 252 72828 6561
+diameter bounds in 1e-14 units 3134228886 3134605015 clearance > 9e-9
+conservative lower bound on clearance in 1e-14 units 943419
