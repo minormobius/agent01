@@ -8,7 +8,7 @@ const open = (f) => get(f).then((r) => new Response(r.body.pipeThrough(new Decom
 const zip = (f) => once(f, async () => (await open(f)).json());
 // the index writes Puzriš-Dagan, English writes Puzrish-Dagan
 export const sites = () => once('sites', async () => { const d = await json('sites.json'); for (const s of d.sites) for (const k of ['n', 'm']) if (s[k]) s[k] = s[k].replace(/š/g, 'sh').replace(/Š/g, 'Sh'); return d; });
-export const stats = () => json('stats.json'), signs = () => json('signs.json'), land = () => json('land.json'), names = () => zip('names.gz'), sums = () => zip('sums.gz'), recheck = () => json('recheck.json'), mounds = () => json('mounds.json');
+export const stats = () => json('stats.json'), signs = () => json('signs.json'), land = () => json('land.json'), names = () => zip('names.gz'), sums = () => zip('sums.gz'), recheck = () => json('recheck.json'), mounds = () => json('mounds.json?v=2'); // raise v when the file's shape changes: browsers keep it an hour
 export const years = () => json('years.json').catch(() => null), finds = () => json('finds.json').catch(() => []), groups = () => json('words.json').catch(() => null);
 
 export const rows = () => once('rows', async () => {
