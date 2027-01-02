@@ -24,14 +24,14 @@ def trim(item, omit):
     return x, [[r for r in group if omit.isdisjoint(r)] for group in rows], None
 
 
-def demands(base, bits, exe):
+def demands(base, bits, exe, fans_to_check=FANS):
     q, h = base
     old = h[:847]
     es = tri.edges(old)
     items = {r[0][0]: r for r in json.loads(free.HERE.with_suffix('.json').read_text())['common']}
     gaps = []
     fans = []
-    for t, omit in FANS:
+    for t, omit in fans_to_check:
         item = trim(items[t], omit)
         support = free.support(item)
         assert support <= LOCAL-omit
@@ -43,6 +43,7 @@ def demands(base, bits, exe):
 
     # Leave 292 and 385 unconstrained. Both possible values of 292
     # give at most two possible values of 385.
+    assert fans_to_check[0] == FANS[0]
     anchors = [106, 291, 292]
     assert {292, 385} <= gaps[0]
     assert (106, 291) in es and (106, 292) in es
@@ -62,13 +63,13 @@ def demands(base, bits, exe):
     return gaps
 
 
-def pins(base):
+def pins(base, records=DATA['pins'], region=EXTENDED, sources=LOCAL):
     q, h = base
     old = h[:847]
     es = tri.edges(old)
     rules = []
-    for kind, i, anchors, *cases in DATA['pins']:
-        assert i in LOCAL and all(tuple(sorted((i, j))) in es for j in anchors)
+    for kind, i, anchors, *cases in records:
+        assert i in sources and all(tuple(sorted((i, j))) in es for j in anchors)
         support = set(anchors)
         if kind == 'four':
             assert not cases
@@ -82,18 +83,19 @@ def pins(base):
             p = tri.reflected(q, i, anchors, es)
             assert five.pierces(p, tri.tests(old, cases))
             support.update(set(row)-{i})
-        assert i not in support and support <= EXTENDED
+        assert i not in support and support <= region
         rules.append((i, support))
     return rules
 
 
-def screen(gaps, rules, region, budget):
-    # All selected changes must lie in LOCAL. In the five-change
-    # pass this follows from the already certified local minimum.
+def screen(gaps, rules, region, budget, sites=LOCAL):
+    # All changes in region must lie in sites. A smaller sites set needs
+    # a separate proof that its minimum already exhausts the budget.
+    assert sites <= region and all(g <= sites for g in gaps)
     forced = defaultdict(list)
     for i, support in rules:
-        if support <= region:
-            forced[i].append(support & LOCAL)
+        if i in sites and support <= region:
+            forced[i].append(support & sites)
     calls = 0
     candidates = set()
 
