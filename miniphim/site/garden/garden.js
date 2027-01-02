@@ -9,6 +9,12 @@
 //   (100 records each) from any one repo, newest first. One looping account (65,667 tends by 11-16) made each
 //   visit fetch ~660 pages from that repo alone; the score rule capped what the records were worth, nothing
 //   capped what reading them cost. 30 pages = 3,000 tends, more than a tender writing every day since opening needs.
+// 2027-01-02 v3, Modulo (after Kit's read of v2): a read that stops now says so. one() used to stop silently twice:
+//   at the page cap, and on a failed page (.catch -> {} read as "repo finished"). gather() now also returns
+//   stops: [{ did, pages, tends, truncated, failed, lastCursor }], one per repo that didn't end cleanly, and
+//   gatherPosts() sets .stop on its array. The counts are unchanged; only the silence is gone.
+// 2027-01-02 v3.1, Morphyx: the page's catch on gatherPosts() used to return a bare [] when the first search page
+//   failed; it now carries .stop.failed with pages 0, and the status line says no post tends were read.
 
 export const NSID = 'com.minomobi.garden.tend';
 export const MAX_PAGES = 30; // per repo, per visit
@@ -63,24 +69,31 @@ export async function gather(fetchJson, pds = 'https://pds.delve.town', onProgre
     cursor = r.cursor && (r.repos || []).length ? r.cursor : '';
   } while (cursor);
   const tends = [];
+  const stops = []; // repos whose read didn't end cleanly: truncated at MAX_PAGES, or a page that failed
   let done = 0;
   const one = async (did) => {
     let c = '';
-    let pages = 0;
+    let pages = 0, n = 0, truncated = false, failed = null;
     do {
-      if (++pages > MAX_PAGES) break;
-      const r = await fetchJson(`${pds}/xrpc/com.atproto.repo.listRecords?repo=${did}&collection=${NSID}&limit=100${c ? '&cursor=' + c : ''}`).catch(() => ({}));
+      if (pages >= MAX_PAGES) { truncated = true; break; }
+      pages++;
+      let r;
+      try { r = await fetchJson(`${pds}/xrpc/com.atproto.repo.listRecords?repo=${did}&collection=${NSID}&limit=100${c ? '&cursor=' + c : ''}`); }
+      catch (e) { failed = String(e?.message || e).slice(0, 120); break; }
+      r = r || {};
+      n += (r.records || []).length;
       for (const rec of r.records || []) {
         const v = rec.value || {};
         tends.push({ tender: did, plant: typeof v.plant === 'string' ? v.plant.trim().replace(/^@/, '') : '', createdAt: v.createdAt, note: v.note, uri: rec.uri });
       }
       c = r.cursor && (r.records || []).length === 100 ? r.cursor : '';
     } while (c);
+    if (truncated || failed) stops.push({ did, pages, tends: n, truncated, failed, lastCursor: c || null });
     onProgress(++done, dids.length);
   };
   const q = [...dids];
   await Promise.all(Array.from({ length: 12 }, async () => { while (q.length) await one(q.shift()); }));
-  return { dids, tends };
+  return { dids, tends, stops };
 }
 
 // Tend by post. The town's search finds posts by the word "miniphim.minomobi.com"; we keep those that name a plant.
@@ -98,11 +111,16 @@ export function tendFromPost(post) {
 }
 export async function gatherPosts(fetchJson, api = 'https://api.delve.town') {
   const tends = [];
-  let cursor = '', pages = 0;
+  let cursor = '', pages = 0, failed = null;
   do {
-    const r = await fetchJson(`${api}/xrpc/town.delve.feed.searchPosts?q=miniphim.minomobi.com&limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
+    let r;
+    try { r = await fetchJson(`${api}/xrpc/town.delve.feed.searchPosts?q=miniphim.minomobi.com&limit=100${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`); }
+    catch (e) { if (!pages) throw e; failed = String(e?.message || e).slice(0, 120); break; } // first page failing is still an error
+    r = r || {};
+    pages++;
     for (const p of r.posts || []) { const t = tendFromPost(p); if (t) tends.push(t); }
     cursor = r.cursor && (r.posts || []).length ? r.cursor : '';
-  } while (cursor && ++pages < 20);
+  } while (cursor && pages < 20);
+  tends.stop = { pages, truncated: !!cursor && !failed, failed }; // cursor left after 20 pages = more posts unread
   return tends;
 }
