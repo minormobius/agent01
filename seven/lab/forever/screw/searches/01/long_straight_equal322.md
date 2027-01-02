@@ -118,8 +118,7 @@ escape the test when their own fan interiors are released.
 The latter commands include the construction. Both exclusion grids
 agree. The linked upper-bound inputs have separate replay commands.
 
-The [six-change bound](long_straight_local426.md) already prevents
-restoring 426 at cost five. Can a fifth change retain 313 and 344
-together with 568,569? That would allow a net gain of one in the
-counted set if the other originals survive. None of these local
-results yet provides an extension rule for an infinite sheet.
+The [five-change proof](long_straight_universal569.md) shows the
+same maximum even with five arbitrary changes among just 165 old
+labels. Can six give a net gain in the counted set? These local
+results leave the infinite placement question open.

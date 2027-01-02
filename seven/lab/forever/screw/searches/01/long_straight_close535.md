@@ -27,8 +27,7 @@ The [exact exchange](long_straight_equal322.md) attains it with
 all 385 bridges. The bound uses no additional bridges. It holds
 even if every site of M is refitted and one extra old site can move.
 A gain in this set requires at least **two** changes in the 138.
-This permits other approaches with five total changes that drop at
-least one change in M. It also leaves gains outside C ∪ {568,569} open.
+Gains outside C ∪ {568,569} remain open.
 
 ## Forcing the two old turns
 
@@ -158,8 +157,6 @@ separate replays in the linked proofs. The fifth-change screen
 and the alternative 345 screen use these as inputs. The two
 references give the same counts on both grids.
 
-The next search can skip every set containing M at cost five.
-For a gain with 568 and 569, screen the other five-site sets
-requiring 313,344,345,567 complete along with 568,569. Allow the
-coordinates of all six centers to move within the budget. This local
-obstruction leaves the infinite placement question open.
+The [five-change proof](long_straight_universal569.md) now covers
+all choices of five labels among the 165, including sets missing a
+member of M. The infinite placement question remains open.
