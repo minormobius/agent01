@@ -1297,6 +1297,10 @@ All are certified and pass the plain check. [side.py](side.py), which shares not
 
 **The order that goes on, after two more hours:** 237 triangles and 55 corners (`drawn_237`, the whole 124 in it, 54 corners with nothing hanging), and in another run 243 triangles and 57 corners (`drawn_243`, 56 with nothing hanging, 685 of 701 pairs as filed). The second one **lacks 290 and 291**, which it took off and did not lay again: its count is higher because it avoids the very spot discussed here. Both certified, 0 pairs against.
 
+**Both methods together: 57 triangles in the repeating order, still flat (10:30).** Starting each opening from the last one did not help (of 7 further triangles 1 went on, against 2 from a fresh start, 20 seconds each). What helps is to take the flat piece from the fold and lay on with the quick method, with little room (0.5), drawing in, and **refusing any step that tilts 289, 290 or 291 by more than 30 degrees** ([lay_flat.py](lay_flat.py), needs the scratch tools). In six minutes the run laid ten triangles on a 47.
+
+`turned_57`: **all 109 pairs as filed**, 289 to 291 tilted by 14, 22 and 8 degrees and overlapping 2, 3, 18 and 19 by 49 to 69% of a triangle (`side.py`), 2, 3, 18, 19 and 288 by at most 23, farthest corner 0.51, 8 corners finished with nothing hanging, gap 0.0020, certified, plain check passed. All 57 lie in the inner 124. The next marks are the 124 and the other 43 pairs in which the two orders differ: still only 8 of 51 are in the piece.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
