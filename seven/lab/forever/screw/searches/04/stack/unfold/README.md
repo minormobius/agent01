@@ -1171,6 +1171,16 @@ The patches of 964 and 1,969 triangles used so far are not whole rings: the disk
 
 **`repeat_141`** takes the first way: from `closed_136`, with 289, 290 and 291 taken off. 290 and 291 went on on the other side within four minutes, and six more triangles with them. 141 triangles, 32 corners finished, 0 against, 99 slid apart, gap 0.0020, farthest corner 1.20; certified, plain check passed, and **its order repeats on the whole ring of 2,816 triangles**. All of the 124 is there **except 289**, which is stuck so far. That is the trouble spot of old ("triangle 19 under 289, 290 and 291", not opened then with room up to 0.6).
 
+**289 goes on when it is laid early.** On the 141 it was stuck in every try, also with up to seven neighbours off. Cut down to the 25 triangles round it, it went on in 15 seconds; on 35, 45, 60 and 80 it was stuck twice each. So the place is not impossible, the order of laying decides. Grown outward again from those 26 with 289 in place:
+
+| Sheet | Triangles | Finished corners | As filed / against / slid apart | Gap | Farthest corner | Order on to 2,816 |
+| --- | ---: | ---: | --- | ---: | ---: | --- |
+| `repeat_141` | 141 | 32 | 345 / 0 / 99 | 0.0020 | 1.20 | yes, repeating |
+| `repeat_100` (289 on, still growing) | 100 | 19 | **49 / 0 / 161** | 0.029 | 1.34 | yes, repeating |
+| `kept_340` | 340 | **86 of 106** of the ring | 812 / 0 / 392 | 0.0011 | 2.10 | yes, not repeating |
+
+(All certified, one piece, Euler number 1, plain check passed, every pair judged.) **`repeat_100` is a weak witness:** three quarters of its pairs have slid apart, so it does not contradict the repeating order but hardly follows it either. It has to be finished (37 triangles of the 124 are missing) and then pulled back to the fold.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
@@ -1229,7 +1239,7 @@ patterns. The table above replaces it and covers all of them.
 ## Next
 
 1. Grow past lock 11 while staying within 0.4 of the fold, then pull in: does the whole 124 stay at about 0.07, or do the locks add up? If they add up with size, the route dies; if not, it is a candidate for going on for ever.
-1. Shut the whole ring round the 124 (24 corners left in `kept_335`, which keeps the order); then the sheet is the 396.
+1. Shut the whole ring round the 124 (20 corners left in `kept_340`, which keeps the order); then the sheet is the 396.
 1. The local statement: list the different neighbourhoods of a corner about to be shut (the order repeats, so there are finitely many up to symmetry) and ask of each whether it can always be shut within R steps. Start with the corners that fail.
 1. The same with a deeper inside: a sheet with corners at least 4, better 6, steps from the rim, freezing more as it grows (`RATCHET`).
 1. Does a smaller reach do (4, 3)? Does the reach needed grow with the sheet?
