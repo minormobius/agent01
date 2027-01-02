@@ -1,6 +1,7 @@
 // Project an arbitrary 426 onto cells compatible with the old disk
 // and at least one possible position of the bridge on 310--426.
 #include "long_straight_refine.hpp"
+#include <string>
 
 Cache cache;
 vector<Case> outer, middle, inner, bridge;
@@ -30,8 +31,8 @@ void sweep(Arc z, int depth) {
         if(ok < 0) break;
         if(!ok) {mask=3; break;}
         if(cache.hit(middle)) continue;
-        bool live = false;
-        for(int w : {-1,1}) {
+        bool live = inner.empty(); // With 572 free, omit the 573 test.
+        if(!live) for(int w : {-1,1}) {
             int result = root(573,202,p[309]-p[202],p[572]-p[202],w);
             if(result < 0) break;
             if(!result || !cache.hit(inner)) {live=true; break;}
@@ -51,7 +52,8 @@ void sweep(Arc z, int depth) {
     for(bool h : {false,true}) sweep(child(z,h),depth-1);
 }
 
-int main() {
+int main(int argc, char** argv) {
+    assert(argc==1 || (argc==2 && string(argv[1])=="--free572"));
     int prec;
     cin >> prec;
     assert(cin && prec==bits);
@@ -61,7 +63,10 @@ int main() {
         assert(cin);
         *v = B(lo,hi);
     }
-    for(auto r : {&outer,&middle,&inner,&bridge}) read_rows(*r);
+    read_rows(outer);
+    read_rows(middle);
+    if(argc==1) read_rows(inner);
+    read_rows(bridge);
     cin >> ws;
     assert(cin.eof());
     cache.setup();

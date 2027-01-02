@@ -30,7 +30,7 @@ RANGES = {534: [(-77, 103), (-77, 5)], 569: [(-52, 2), None], 434: [(-344, 195),
 UNIT = 2048
 
 
-def project(base, edge, allowed, bits, exe, *, empty=False, ranges=RANGES):
+def project(base, edge, allowed, bits, exe, *, empty=False, ranges=RANGES, negative=None):
     o, j, a, b, k = edge
     q, h = base
     old = h[:847]
@@ -62,8 +62,10 @@ def project(base, edge, allowed, bits, exe, *, empty=False, ranges=RANGES):
     assert count > 0
     for piece in pieces:
         d, l, mask = map(int, piece.split())
-        assert d == 1 and mask in (1, 2, 3)
-        for bit, span in zip((1, 2), ranges[a], strict=True):
+        assert d in (1, -1) and mask in (1, 2, 3)
+        assert d == 1 or negative is not None
+        spans = ranges[a] if d == 1 else negative
+        for bit, span in zip((1, 2), spans, strict=True):
             if mask & bit:
                 assert span and span[0] <= l < span[1], (a, piece, span)
     print('old pair, discarded leaves, retained intervals', a, b, excluded, count)

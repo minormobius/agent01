@@ -22,41 +22,59 @@ BRIDGE = [(199, 305, 310, 426, 617), (204, 530, 310, 426, 617),
           (530, 531, 310, 426, 617)]
 
 
-def project(base, bits, exe):
+def project(base, bits, exe, *, moved414=False, free572=False):
+    assert not (moved414 and free572)
     p, h = base
-    old = [r for r in h[:847] if set(r) <= REGION]
+    allowed = REGION | {307} if moved414 else REGION
+    if free572:
+        allowed = allowed-{572, 573}
+    old = [r for r in h[:847] if set(r) <= allowed]
     prior = [r for r in old if {426, 309, 573}.isdisjoint(r)]
     assert (203, 204, 310) in prior and (202, 203, 309) in old
-    assert (202, 572, 573) in old
+    assert free572 or (202, 572, 573) in old
     groups = []
     for new in [[(203, 310, 426)],
                 [(202, 203, 309), (203, 309, 426)],
                 [(202, 309, 573), (202, 572, 573)]]:
+        if free572 and 573 in new[0]:
+            continue
         assert set(new) <= set(old)
         prior.extend(new)
         rows = free.crossing.between(new, prior)
         tri.tests(prior, rows)
         groups.append(rows)
     assert set(prior) == set(old)
-    assert all(set(row) <= (REGION-{573}) | {617} for row in BRIDGE)
+    assert all(set(row) <= (allowed-{573}) | {617} for row in BRIDGE)
     tri.tests(old+[(310, 426, 617)], BRIDGE)
     groups.append(BRIDGE)
     lines = [[bits]]+free.crossing.coordinates(p[:617], bits)
     for group in groups:
         lines.extend([[len(group)], *group])
     request = ''.join(' '.join(map(str, line))+'\n' for line in lines)
-    res = subprocess.run([exe], input=request, text=True, stdout=subprocess.PIPE, check=True)
+    args = [exe, '--free572'] if free572 else [exe]
+    res = subprocess.run(args, input=request, text=True, stdout=subprocess.PIPE, check=True)
     *cells, stats = [list(map(int, row.split())) for row in res.stdout.splitlines()]
-    assert cells == [[1, i, 1] for i in range(-5, 0)]
-    assert stats == [120, 5, 8, 1953]
+    wanted = [[1, i, 1] for i in range(-5, 0)]
+    if free572:
+        wanted.extend([-1, i, 1] for i in range(1975, 3580))
+        assert stats == [121, 1610, 8, 34253]
+    else:
+        assert stats == ([118, 5, 8, 1913] if moved414 else [120, 5, 8, 1953])
+    assert cells == wanted
     print('old leaves discarded, cells kept, bridge exclusions, bridge tests', *stats)
 
 
-def verify(base, bits, old, fan):
+def verify(base, bits, old, fan, *, moved414=False):
     assert MOVED <= REGION and len(REGION-MOVED) == 25
     assert {207, 313, 535} <= REGION-MOVED
     p, h = relay.reflect(base)
-    project((p, h), bits, old)
+    if moved414:
+        anchors = [201, 307, 308]
+        assert set(anchors) <= (REGION | {307})-MOVED-{414}
+        p = tri.reflected(p, 414, anchors, tri.edges(h[:847]))
+        for _ in range(3):
+            p[414] = relay.refine(p[414], *(p[j] for j in anchors))
+    project((p, h), bits, old, moved414=moved414)
     # Express the whole surviving band as a displacement from 204.
     # The free fan program recomputes the same turn at its own precision.
     z = rat(-5, 4096)
