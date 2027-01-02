@@ -30,7 +30,8 @@ They could also be cemeteries, spoil heaps, brickworks or army works, and "not i
 Iraq's antiquities board has its own atlas, which isn't in here. Five of 300 match named sites in
 another catalogue (CIGS) that lie off this list's outlines.
 
-**The map at [ur.mino.mobi](https://ur.mino.mobi/?mounds=1) shows counts per 10 km square, no finer** (`tiles.py`). It counts
+**The map at [ur.mino.mobi](https://ur.mino.mobi/?mounds=1) shows counts in squares that split from 10 km to 2.5 km as
+you zoom, and no finer** (`tiles.py`). It counts
 a spot only if it scores at least 0.964. On surveyed ground, half of those are listed mounds. At 0.9 it's a
 quarter, at 0.5 one in twelve, so don't loosen the cut. Ground hillier than the surveyed plain is left out, and so are
 lake beds.
