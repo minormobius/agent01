@@ -67,7 +67,7 @@ def bound(index, base, items, gaps, bits, exe):
     assert result == [19, 17][index]
 
 
-def verify(bases, original, bits):
+def verify(bases, original, bits, charge_bound=bound):
     # As in charge429 the cost-three and cost-four lemmas are separate
     # inputs. Replay their support checks as well as the free-fan tests.
     FREE.verify(bases, bits)
@@ -81,7 +81,7 @@ def verify(bases, original, bits):
             assert refit.cost(base, original, bits, fan, triple) == charge.R
             items = {r[0][0]: r for r in data['common']+data['extra'][i]}
             gaps = charge.reduced(base, items, bits, fan)
-            bound(i, base, items, gaps, bits, fan)
+            charge_bound(i, base, items, gaps, bits, fan)
 
 
 if __name__ == '__main__':
