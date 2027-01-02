@@ -2,7 +2,7 @@
 import * as S from './store.js'; import { Ground, hands, unit, onMap, calm } from './map.js'; import { esc, num, some, years, light, YEARS, KINGS, kingOf, reign, bc, dated, pnum, go, fail } from './kit.js';
 const $ = (s, r = document) => r.querySelector(s), page = $('#page'), map = $('#map'), clock = $('#clock');
 const HOME = [43.7, 30.2, 48.6, 34.5], WIDE = [29.6, 26.6, 54.4, 41];
-let M, turn = 0; const st = { y: -1, site: -1, play: false, find: null, wide: false };
+let M, turn = 0; const st = { y: -1, site: -1, play: false, find: null, wide: false, mounds: false };
 
 // ------------------------------------------------------------------ addresses
 const PAGES = { tablets: () => import('./look.js'), words: () => import('./words-page.js'), sums: () => import('./sums-page.js'), about: () => import('./about.js') };
@@ -16,39 +16,56 @@ const title = (t) => { document.title = t ? `${t} · Ur` : 'Ur: 72,877 texts fro
 async function route(back) {
   const me = ++turn, at = location.pathname.split('/').pop(), q = new URLSearchParams(location.search), stay = () => me === turn; stop();
   document.querySelectorAll('#bar nav a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === (/^P\d/.test(at) ? 'tablets' : at)));
-  const onmap = at === '' || at === 'index.html' || at === 'finds'; document.body.className = onmap ? 'onmap' + (at === 'finds' ? ' wide' : '') : 'reading'; map.hidden = !onmap; if (M) M.off = !onmap; if (!onmap) clock.hidden = true;
+  const onmap = at === '' || at === 'index.html' || at === 'finds'; document.body.className = onmap ? 'onmap' + (at === 'finds' ? ' wide' : '') + (st.mounds ? ' likely' : '') : 'reading'; map.hidden = !onmap; if (M) M.off = !onmap; if (!onmap) clock.hidden = true;
   try {
-    if (onmap) { await (at === 'finds' ? finds(q, stay) : home(q, stay)); return; }
+    if (onmap) { if (q.get('mounds') === '1' && !st.mounds) likely(true); await (at === 'finds' ? finds(q, stay) : home(q, stay)); return; }
     page.innerHTML = '<p class="wait">Fetching…</p>';
     if (/^P\d{1,6}$/i.test(at)) { const t = await import('./tablet.js'); if (stay()) await t.show(page, +at.slice(1), { title, stay, q }); }
     else if (PAGES[at]) { const m = await PAGES[at](); if (stay()) await m.show(page, { title, stay, q, visit, ask }); }
     else { title('Nothing here'); page.innerHTML = '<div class="sheet narrow"><h1>Nothing at this address</h1><p>Tablet addresses look like <a href="P124441">ur.mino.mobi/P124441</a>.</p></div>'; }
   } catch (e) { console.error(e); if (stay()) page.innerHTML = fail(e.message); }
-  if (!back && stay()) scrollTo(0, 0);
+  if (!back && stay()) { const h = location.hash && document.getElementById(location.hash.slice(1)); h ? h.scrollIntoView() : scrollTo(0, 0); }
 }
 
 // ------------------------------------------------------------------ the map
 async function ground() {
-  if (M) { M.off = false; M.size(); return; } M = new Ground($('#ground'), $('#marks')); M.paint = paint; M.sun = calm.matches ? [225, 24] : [-20, 12]; hands(M, $('#marks'), touch); sunDial();
+  if (M) { M.off = false; M.size(); return; } M = new Ground($('#ground'), $('#marks')); M.paint = paint; M.sun = calm.matches ? [225, 24] : [-20, 12]; hands(M, $('#marks'), touch); sunDial(); for (const e of ['pointerdown', 'wheel']) $('#marks').addEventListener(e, () => { $('#tip').hidden = true; }, { passive: true }); $('#likely').onclick = () => { likely(!st.mounds); keep(); };
   M.onTick = (dt) => { let move = false; if (D) for (const s of D.ur) { const d = s.want - s.r; if (Math.abs(d) > .03) { s.r += d * (calm.matches ? 1 : 1 - Math.exp(-dt * 9)); move = true; } } if (st.play) { st.t += dt * 4.2; if (st.t >= 1) { st.t = 0; if (st.y >= YEARS - 1) stop(); else setYear(st.y + 1); } } return move; };
   M.load().then(() => M.shine(225, 24)).catch((e) => { console.error(e); M.flat = true; });
 }
-let D, F; const frame = () => { const n = innerWidth < 760, open = st.site >= 0 || st.find; M.pad = st.wide && !st.find ? (n ? [60, 24, innerHeight * .56 + 16, 24] : [70, 40, 30, 610]) : n ? [open ? 60 : 250, 10, open ? innerHeight * .5 : 130, 10] : [70, open ? 440 : 40, 150, open ? 40 : 400]; };
+let D, F; const frame = () => { const n = innerWidth < 760, open = st.site >= 0 || st.find; M.pad = st.wide && !st.find ? (n ? [60, 24, innerHeight * .56 + 16, 24] : [70, 40, 30, 610]) : n ? [open ? 60 : st.mounds ? 190 : 250, 10, open ? innerHeight * .5 : 130, 10] : [70, open ? 440 : 40, 150, open ? 40 : 400]; };
 function touch(kind, x, y, slack = 8) {
   const list = st.wide ? F : D?.ur; if (!list) return; let best = null, gap = 1; for (const s of list) { if (!s.u || (!st.wide && !s.want)) continue; const [a, b] = M.put(...s.u), g = Math.hypot(a - x, b - y) / ((st.wide ? 9 : Math.max(5, s.r)) + slack); if (g < gap) { gap = g; best = s; } }
   let other = null; if (!best && !st.wide && M.s > 1500) for (const s of D.all) { const [a, b] = M.put(...s.u); if (Math.hypot(a - x, b - y) < 6 + slack / 2) other = s; }
-  const tip = $('#tip'); if (kind === 'over') { const s = best || other; $('#marks').style.cursor = best ? 'pointer' : ''; if (!s || x < 0) { tip.hidden = true; return; } tip.hidden = false; tip.innerHTML = st.wide ? `<b>${esc(s.name)}</b> ${esc(s.one)}` : best ? `<b>${esc(s.n)}</b> ${s.now ? some(s.now, 'text') : 'none'}${st.y >= 0 ? ' this year' : ''}` : `<b>${esc(s.n || s.m)}</b> cuneiform found here`; const w = tip.offsetWidth; tip.style.transform = `translate(${Math.max(6, Math.min(M.w - w - 6, x - w / 2))}px,${y > 90 ? y - tip.offsetHeight - 16 : y + 18}px)`; return; }
+  const tip = $('#tip'), put = (html) => { tip.hidden = false; tip.innerHTML = html; const w = tip.offsetWidth; tip.style.transform = `translate(${Math.max(6, Math.min(M.w - w - 6, x - w / 2))}px,${y > 90 ? y - tip.offsetHeight - 16 : y + 18}px)`; }, ground = !best && (kind === 'tap' || !other) && x >= 0 && square(x, y); if (ground) { $('#marks').style.cursor = ''; put(ground); return; }
+  if (kind === 'over') { const s = best || other; $('#marks').style.cursor = best ? 'pointer' : ''; if (!s || x < 0) { tip.hidden = true; return; } put(st.wide ? `<b>${esc(s.name)}</b> ${esc(s.one)}` : best ? `<b>${esc(s.n)}</b> ${s.now ? some(s.now, 'text') : 'none'}${st.y >= 0 ? ' this year' : ''}` : `<b>${esc(s.n || s.m)}</b> cuneiform found here`); return; }
   tip.hidden = true; if (best) visit(st.wide ? 'finds' + go({ at: best.id }) : './' + go({ site: best.id, year: st.y >= 0 ? st.y : '' })); else if (!st.wide && st.site >= 0) visit('./' + go({ year: st.y >= 0 ? st.y : '' }));
 }
 function paint(g) {
   const text = (s, x, y, size, w, ink = '#1a110e', halo = 'rgba(214,180,146,.85)') => { g.font = `${w} ${size}px Commissioner, sans-serif`; g.textBaseline = 'middle'; g.lineWidth = 3; g.strokeStyle = halo; g.fillStyle = ink; g.strokeText(s, x, y); g.fillText(s, x, y); }, boxes = [], room = (b) => b[0] > 0 && b[2] < M.w && !boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]) && (boxes.push(b), true);
   const disc = (x, y, r, fill, ring, w = 1.5) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = fill; g.fill(); if (ring) { g.lineWidth = w; g.strokeStyle = ring; g.stroke(); } };
+  if (st.mounds && Q) tiles(g);
   if (D) for (const s of D.all) { const [x, y] = M.put(...s.u); if (x < -5 || y < -5 || x > M.w + 5 || y > M.h + 5) continue; disc(x, y, st.wide ? 1.9 : 1.6, 'rgba(26,17,14,.62)'); }
   if (st.wide && F) { for (const s of F) { const [x, y] = M.put(...s.u), on = st.find === s.id; g.save(); g.translate(x, y); g.rotate(Math.PI / 4); const r = on ? 8 : 5.6; g.fillStyle = on ? '#d9482b' : '#1e3a94'; g.fillRect(-r, -r, 2 * r, 2 * r); g.lineWidth = 2; g.strokeStyle = '#f3e9d6'; g.strokeRect(-r, -r, 2 * r, 2 * r); g.restore(); boxes.push([x - 9, y - 9, x + 9, y + 9]); } for (const s of [...F].sort((a, b) => (b.id === st.find) - (a.id === st.find))) { const [x, y] = M.put(...s.u); g.font = '600 13px Commissioner, sans-serif'; const w = g.measureText(s.name).width; for (const [a, b] of [[13, 0], [-w - 13, 0], [-w / 2, 17], [-w / 2, -17]]) if (room([x + a - 2, y + b - 8, x + a + w + 2, y + b + 8])) { text(s.name, x + a, y + b, 13, 600); break; } } return; }
   if (!D) return; const L = D.ur.filter((s) => s.r > .3).sort((a, b) => b.r - a.r);
   for (const s of L) { const [x, y] = M.put(...s.u), on = st.site === s.i; disc(x, y, s.r, on ? 'rgba(207,63,34,.9)' : 'rgba(26,50,138,.84)', '#f3e9d6', on ? 2.4 : 1.5); }
   for (const s of L) { const [x, y] = M.put(...s.u), z = s.r > 15 ? 15 : 13; g.font = `600 ${z}px Commissioner, sans-serif`; const w = g.measureText(s.n).width; if (x < -40 || x > M.w + 40) continue; const big = s.r > 26 && w < s.r * 1.75, inn = big && room([x - w / 2 - 3, y - 9, x + w / 2 + 3, y + 9]); if (inn) { text(s.n, x - w / 2, y, z, 600, '#f8f0e0', 'rgba(20,36,100,.55)'); continue; } const over = (b) => L.some((o) => { if (o === s || o.r < 12) return false; const [a, c] = M.put(...o.u); return b[0] < a + o.r * .8 && b[2] > a - o.r * .8 && b[1] < c + o.r * .8 && b[3] > c - o.r * .8; }); for (const [a, b] of [[s.r + 5, 0], [-s.r - w - 5, 0], [-w / 2, s.r + 11], [-w / 2, -s.r - 11]]) { const q = [x + a - 2, y + b - 8, x + a + w + 2, y + b + 8]; if (!over(q) && room(q)) { text(s.n, x + a, y + b, z, 600); break; } } }
   if (M.s > 1700) { for (const [n, lo, la, r] of [['Tigris', 45.55, 32.72, -.5], ['Euphrates', 44.55, 32.02, .9]]) { const [x, y] = M.put(...unit(lo, la)); g.save(); g.translate(x, y); g.rotate(r + .9); text(n, 0, 0, 12, 400, '#1c3486', 'rgba(214,180,146,.7)'); g.restore(); } }
+}
+// Ground that looks like a buried town, counted in squares about 10 km across. Coarse on purpose: looters read maps.
+let Q; const SHADE = [[8, '3,62,58,.94'], [4, '10,98,88,.82'], [2, '28,132,116,.64'], [1, '52,150,130,.38']];
+async function likely(on) {
+  st.mounds = on; const b = $('#likely'), key = $('#key'); b.setAttribute('aria-pressed', on); key.hidden = !on; $('#tip').hidden = true; document.body.classList.toggle('likely', on); if (M) { frame(); M.dirty = true; if (M.home && M.ready && innerWidth < 760) M.look(...M.home); } if (!on || Q) return;
+  key.innerHTML = '<p>Fetching…</p>';
+  try { const d = await S.mounds(), X = Array.from({ length: d.w + 1 }, (_, i) => unit(d.west + i * d.step, d.north)[0]), Y = Array.from({ length: d.h + 1 }, (_, i) => unit(d.west, d.north - i * d.step)[1]); Q = { ...d, X, Y }; key.innerHTML = `<p>Spots that look like buried towns from space, counted in squares about 10 km across.</p><ol>${SHADE.slice().reverse().map(([n, c]) => `<li><span><i style="background:rgba(${c})"></i></span>${{ 1: '1', 2: '2 to 3', 4: '4 to 7', 8: '8+' }[n]}</li>`).join('')}</ol><p>About half are real where surveyors have checked. <a href="about#mounds">How this works</a></p>`; M.dirty = true; } catch (e) { console.error(e); key.innerHTML = '<p>The squares did not load. Switch this off and on to try again.</p>'; }
+}
+function tiles(g) {
+  const [x0, y0] = M.put(Q.X[0], Q.Y[0]), [x1, y1] = M.put(Q.X[Q.w], Q.Y[Q.h]), gap = Math.min(1.5, (x1 - x0) / Q.w * .07); g.strokeStyle = 'rgba(255,236,190,.5)'; g.lineWidth = 1; g.setLineDash([2, 4]); g.strokeRect(x0, y0, x1 - x0, y1 - y0); g.setLineDash([]);
+  for (let r = 0; r < Q.h; r++) for (let c = 0; c < Q.w; c++) { const n = Q.spots[r * Q.w + c]; if (n < 1) continue; const [a, b] = M.put(Q.X[c], Q.Y[r]), [d, e] = M.put(Q.X[c + 1], Q.Y[r + 1]); if (d < 0 || e < 0 || a > M.w || b > M.h) continue; g.fillStyle = `rgba(${SHADE.find((s) => n >= s[0])[1]})`; g.fillRect(a + gap, b + gap, d - a - 2 * gap, e - b - 2 * gap); }
+}
+function square(px, py) {
+  if (!st.mounds || !Q || M.s < 1500) return null; const [x, y] = M.under(px, py), c = Q.X.findIndex((v) => v > x) - 1, r = Q.Y.findIndex((v) => v > y) - 1; if (c < 0 || r < 0) return null; const i = r * Q.w + c, n = Q.spots[i], k = Q.listed[i];
+  if (n < 0) return 'Too hilly, wet or built-up here to say'; const seen = Q.surveyed[i] >= 50; return n ? `<b>${some(n, 'likely mound')}</b> in this square. ${!k ? (seen ? 'None is on the survey list' : 'The surveys we have didn’t cover it') : k === n ? (n === 1 ? 'It is on the survey list' : 'All are on the survey list') : `${k} ${k === 1 ? 'is' : 'are'} on the survey list`}` : 'No likely mounds in this square';
 }
 async function places() { if (D) return D; const s = await S.sites(), all = s.sites.map((x, i) => ({ ...x, i, u: onMap(x.x, x.y) ? unit(x.x, x.y) : null })), ur = Object.entries(s.ur3).filter(([i]) => +i >= 0).map(([i, c]) => Object.assign(all[i], { all: c.all, by: c.y, r: 0, want: 0, now: 0 })).filter((x) => x.u), by = Array(YEARS).fill(0); for (const c of Object.values(s.ur3)) for (const [y, n] of Object.entries(c.y)) by[y] += n; D = { all: all.filter((x) => x.u), ur, by, list: all, big: Math.max(...ur.map((x) => x.all)), bigYear: Math.max(...ur.flatMap((x) => Object.values(x.by))) }; return D; }
 function sizes() { for (const s of D.ur) { s.now = st.y < 0 ? s.all : s.by[st.y] || 0; const k = innerWidth < 760 ? .68 : 1; s.want = st.wide || !s.now ? 0 : (2.6 + 40 * Math.sqrt(s.now / (st.y < 0 ? D.big : D.bigYear))) * k; } if (M) M.dirty = true; }
@@ -79,7 +96,7 @@ function clockUp() {
 }
 function play() { st.play = true; st.t = 0; clock.classList.add('on'); $('#play').setAttribute('aria-label', 'Pause'); if (st.y < 0 || st.y >= YEARS - 1) setYear(38); M.dirty = true; }
 function stop() { if (!st.play) return; st.play = false; clock.classList.remove('on'); $('#play')?.setAttribute('aria-label', 'Play the years'); }
-const keep = () => history.replaceState(null, '', './' + go({ site: st.site >= 0 ? D.list[st.site].id : '', year: st.y >= 0 ? st.y : '' }));
+const keep = () => history.replaceState(null, '', './' + go({ site: st.site >= 0 ? D.list[st.site].id : '', year: st.y >= 0 ? st.y : '', mounds: st.mounds ? 1 : '' }));
 function setYear(y) {
   st.y = y; sizes(); light($('#strip'), y); const c = $('.card .chart'); if (c) light(c, y); $('#strip').setAttribute('aria-valuenow', y < 0 ? 62 : y); $('#strip').setAttribute('aria-valuetext', y < 0 ? 'All years' : dated(y)); $('#whole').hidden = y < 0; const n = y >= 0 && named(y);
   $('.now').innerHTML = y < 0 ? `<b>All 108 years</b> <span>Most dated texts fall in the fifty years after Shulgi's reforms. Press play, or touch a year.</span>` : `<b>${esc(reign(y))}</b> <i>${bc(y)} BC · ${some(D.by[y], 'text')}</i> <span>${n ? `The year was named: <q>${esc(n.en)}</q>` : ''}</span>`;

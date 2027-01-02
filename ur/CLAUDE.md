@@ -14,7 +14,7 @@ One app (`js/app.js`), absolute paths, `not_found_handling: single-page-applicat
 
 | Address | Page | Module |
 |---|---|---|
-| `/?site=JOK&year=67` | map and clock | `app.js`, `map.js` |
+| `/?site=JOK&year=67&mounds=1` | map and clock; `mounds=1` switches on likely mounds | `app.js`, `map.js` |
 | `/finds?at=mari` | great finds | `app.js` |
 | `/tablets?q=beer&site=&year=&from=&to=&kind=&only=&sort=` | search | `look.js` |
 | `/P128700` | a tablet; same path as cdli.earth, so you can swap the host | `tablet.js` |
@@ -33,6 +33,7 @@ Files ending `.gz` are gzip **as content**, opened in the page with `Decompressi
 - `sites.json`, `years.json` (year names), `finds.json` (stories), `signs.json` (reading to sign).
 - `recheck.json` hand-recorded: how many leads were compared with CDLI's current text, and which it has corrected.
 - `sums.gz` the leads; `words.json` counts by year; `stats.json` every headline number the pages quote.
+- `mounds.json` likely mounds, counted in 0.1° squares (-1 is "can't say"). Made by `packages/mounds/tiles.py`.
 - `slope.webp`, `height.webp`, `land.json` the ground. Slopes are baked, the light is not.
 
 `finds.json` and `years.json` are hand-researched, not generated: edit them directly. Each find
@@ -64,6 +65,9 @@ node ur/test/serve.mjs 8787           # local server with the same fallback as C
   numbers"; most of the breaks it blamed were in people's names. A number is `found` only when its
   count is gone, its word is still there and no other damage could hide one (one tablet, P128707).
   And a total that falls short is `dark`, not `off`, if a line above it breaks off after an entry.
+- **Likely mounds are half wrong, and say so.** The score is cut where half the spots on surveyed ground are listed
+  mounds (`right` in `mounds.json`). The model and its test are in [`packages/mounds/`](../packages/mounds/README.md).
+  **Never publish anything finer than the squares**: looters read maps. `ur.selftest.mjs` checks the size.
 - **Glosses are automatic**, one per spelling. The ~90 in `js/words.js` are written by hand.
 - **Names are strings, not people.**
 

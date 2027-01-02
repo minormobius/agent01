@@ -30,6 +30,11 @@ They could also be cemeteries, spoil heaps, brickworks or army works, and "not i
 Iraq's antiquities board has its own atlas, which isn't in here. Five of 300 match named sites in
 another catalogue (CIGS) that lie off this list's outlines.
 
+**The map at [ur.mino.mobi](https://ur.mino.mobi/?mounds=1) shows counts per 10 km square, no finer** (`tiles.py`). It counts
+a spot only if it scores at least 0.964. On surveyed ground, half of those are listed mounds. At 0.9 it's a
+quarter, at 0.5 one in twelve, so don't loosen the cut. Ground hillier than the surveyed plain is left out, and so are
+lake beds.
+
 **Their coordinates aren't here and mustn't be added.** This repo is public and looters read maps.
 `mounds.selftest.mjs` fails if any turn up. `scan.py` writes them to the work folder only. The right people to
 give them to are the antiquities board (SBAH) and the survey teams.
@@ -57,5 +62,6 @@ python find.py WORK SHAPEFILES           # the test -> data/result.json
 python steady.py WORK 1,2,3              # other splits; or "ground" / "image"
 python picks.py WORK                     # the best picks -> data/picks.json
 python scan.py WORK SHAPEFILES           # the whole map, Maysan -> data/maysan.json; candidates stay in WORK
+python tiles.py WORK ../../ur/data/mounds.json   # coarse counts for the site's map
 python look.py WORK WORK/candidates-surveyed.csv sheet.png
 ```

@@ -25,6 +25,7 @@ res = {"maysan": dict(zip(("found", "of"), found([s.__geo_interface__ for s in m
 sites = read("site_shape/vw_site_survey_poly.shp"); known = burn([s.__geo_interface__ for s in sites + may]) > 0; from scipy import ndimage as nd
 kd = cKDTree(xy[known]).query(xy, distance_upper_bound=.6, workers=4)[0]; free = (kd > .5) & (X[:, names.index("lc50_5")] < .15) & (X[:, names.index("lc80_5")] < .1)
 ground = cKDTree(np.array([mid(s) for s in sites]) * KX).query(xy, workers=4)[0] <= 4; honest = np.full(len(score), np.nan); k = cKDTree(np.c_[z["lon"], z["lat"]] * KX).query(xy, distance_upper_bound=.01, workers=4); hit = np.isfinite(k[0]); honest[hit] = z["score"][k[1][hit]]; use = np.where(np.isfinite(honest), honest, score)
+np.savez(f"{D}/scan.npz", lat=lat, lon=lon, use=use.astype("float32"), free=free, known=kd <= .15, ground=ground, usable=(X[:, names.index("lc50_5")] < .15) & (X[:, names.index("lc80_5")] < .1))  # for tiles.py
 def pick(mask, n, gap=.8):
     out = []; 
     for j in np.flatnonzero(mask)[np.argsort(-use[mask])]:
