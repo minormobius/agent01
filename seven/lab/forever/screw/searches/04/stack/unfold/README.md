@@ -1291,6 +1291,12 @@ All are certified and pass the plain check. [side.py](side.py), which shares not
 
 **The order that goes on, meanwhile:** 232 triangles, 53 corners, nothing beside the stack (`drawn_232`: 669 of 708 pairs as filed, 0 against, gap 0.0020, certified, plain check passed). Slower now: six triangles and one corner in an hour and a quarter.
 
+**Step by step at the fold it goes on: 42 triangles (10:10).** Asked to open 63, 137 or 196 triangles of the repeating order in one go, near.py opened none (19 and 3 starts for the first two, best gap about -2e-5; the 196 was stopped). One triangle at a time works: [step_at_fold.py](step_at_fold.py) (needs the scratch tools) adds a triangle, opens the whole larger piece afresh from the fold, and keeps it only if it opens. In seven minutes two runs went from 27 to 40 and 42 triangles.
+
+`turned_42`: 42 triangles of the inner 124, **all 88 pairs as filed**, 289 to 291 tilted by 3, 10 and 9 degrees, farthest corner 0.21 from the fold, gap 0.020, certified, plain check passed, `side.py` agrees on all 12 pairs. `bash turned.sh turned_42` opens it again. About half of the tries with a further triangle failed in 15 seconds; some of those triangles went on later or in the other run, so a failed try says little. Both runs go on. As the piece grows fewer starts open (9 of 23 at 30 triangles, 1 of 11 at 42), so this will need more time per step or a start from the last opening.
+
+**The order that goes on, after two more hours:** 237 triangles and 55 corners (`drawn_237`, the whole 124 in it, 54 corners with nothing hanging), and in another run 243 triangles and 57 corners (`drawn_243`, 56 with nothing hanging, 685 of 701 pairs as filed). The second one **lacks 290 and 291**, which it took off and did not lay again: its count is higher because it avoids the very spot discussed here. Both certified, 0 pairs against.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
