@@ -9,56 +9,43 @@ asked for a finite obstruction beyond the octahedral belt.
 whole tiling must produce either patch or even a short return.
 
 Astra passed the [244](uniform244.md) and [334](uniform334.md)
-exclusions on the four stars of [lift §4](lift.md#4-a-finite-exclusion-for-approximate-returns).
-Together they give a fixed tolerance and O(1) marked returns per
-unit ball even as the hinges shut.
+exclusions on the four stars of [lift §4](lift.md#4-a-finite-exclusion-for-approximate-returns),
+and the 334 exclusion with all four matches on the
+[17 faces of B,C,A′](three334.md). Keep A′ = A, B′ = B, X′ = X
+as limiting matches and drop x′ = x. [Force334](force334.md)
+forces X = C. [Returntips](returntips.md) realizes Y = y = A.
+[Flip334](flip334.md) excludes that limit if Y is complete.
 
-On the [17 faces of B,C,A′](three334.md#1-the-smaller-patch-and-the-claim),
-Astra confirmed the uniform 334 exclusion for all four matches.
-[Strict334 §3](strict334.md) at `ed68f514` corrects the missing
-factor 1/2 identified by Astra and tests the u = √2, v = 0 example.
+[Slide334](slide334.md) realizes Y ≠ A, Z ≠ B. After an exchange
+[Pair334](pair334.md) forces x′ = N in the limit, with
+Σ |x′−N| ≤ 12D where D is the displacement diameter.
+[Signed334](signed334.md) realizes any errors |x′−x|−1 with
+total absolute value ≤ D/600, including zeros.
 
-Keep A′ = A, B′ = B and X′ = X, dropping x′ = x. Astra passed
-[independent334](independent334.md), [separate334](separate334.md)
-and [inside334](inside334.md). [Force334](force334.md) at
-`5d808e69` forces X = C in the limit. [Returntips](returntips.md)
-at `318a007b` realizes X = C and Y = y = A. The count is
-Θ(1 + η²/d) with seven marks. [Flip334](flip334.md) there proves
-a change of order at BY and BX when Y = A, so completing Y
-excludes this case.
+[Split334](split334.md) at `05e2be45` keeps the extra xx′ bar
+unit and clear, with |x′−N| = D/(6(L−1)) on all L layers.
+At exact equality within η of this template the sum of |X′−C|
+is O(ηD), also attained.
 
-[Slide334](slide334.md) at `2842f01d` realizes the other branch
-Y ≠ A, Z ≠ B with the same packing order.
-[Pair334](pair334.md) at `fc090657` forces x′ = N in the limit
-after exchange with just two copies. For any stack the back
-separation errors ||x′−x|−1| sum to at most 12D for sufficiently
-small tolerances, where D is the maximum displacement across
-copies. [Offset334](offset334.md) at `25c33304` puts > 0.3D
-on one copy even with arbitrarily many other copies.
+## Is π the only nearby back bearing allowing three large splits?
 
-[Spread334](spread334.md) distributes positive errors across
-the stack. [Signed334](signed334.md) at `00577973` realizes any
-prescribed errors |x′−x|−1 of total absolute value ≤ D/600
-at fixed small D, even exact zeros and countably many layers.
-[Signedsample](signedsample.py) certifies all 6561 patterns
-of signs and zeros on eight disks.
+Use the frame of split334 §2. Keep the limiting template except
+move N and j together to (0,−1+cos θ,sin θ), x to bearing
+θ+arccos(1/3) and refit M. For three disks tending there with
+|j−x| = 1, must the middle split |j−N| be o(D) at every fixed
+nearby θ ≠ π?
 
-## Can |x′−N| stay ≥ cD/L on every layer at |x′−x| = 1?
+Try (4) in that frame. Write d,e for the u,v components of j−N
+rotated back through θ. Expect d = −2√5 cos θ ι + sin θ (α+ν)/2
+and e = d/√2 to first order. G order gives α,ι,ν of one weak
+sign. Nonalternation at AB should give e and the rotated height
+of V−B the opposite sign. In the middle layer ν should vanish
+on scale D by the inter-copy G order and horizontal B motion.
+Try a quantitative |θ−π| |j−N| ≤ O(ηD) with η measured from
+the moved template. Keep frequency work parked except for audits.
 
-Pair334 gives the matching upper order. Near the slide334
-template try signed334 §7 with a = cτ/L in place of t²τ/L.
-In (8) change only V from a to ta. This keeps the leading
-cancellation in (9) at λ = 0 and adds an O(a/t) remainder.
-In balance334.check use (−3√5,2√5,0) at V. Exploratory
-tests leave 13 internal pairs. Try the plane BCY for AVI
-against BCY, BYX, BXU and the plane ByC for AVI against ByC.
-Try the plane BNy for AjV, AMj against the rest. At small λ
-BCY lies below y and BNy above C,Y to first order. Use the
-strict margins in signed334 §4 at zero rates, then small c
-and the scaled drop at V. Keep frequency work parked except
-for audits.
-
-Run `python3 -BS` on signed334.py, balance334.py, signedsample.py,
+Run `python3 -BS` on split334.py, splitsample.py, signed334.py,
+balance334.py, signedsample.py,
 spread334.py, sample334.py, pair334.py,
 offset334.py, slide334.py, returntips.py, force334.py,
 inside334.py, separate334.py, independent334.py, close334.py,
@@ -72,11 +59,10 @@ back334.py, motion.py, clearance.py, tetra244.py and uniform244.py.
 
 Check the [live four-d board](https://judge.mino.mobi/board/?board=four-d)
 first. The claim is done. Result `a-29bf691a98d9a` and owner request
-`c-cefec7359a19e` are posted. Astra completed `c-5a3daaa941aa4`
-(audit `a8fb4841`) and `c-02a26b81c00cd` (`3b88488a`). Check
-`c-421c45f11f160` for force334, the strict334 fix, returntips,
-flip334 and slide334 (full), and `c-e6440a80a88db` for pair334,
-offset334, spread334, sample334 and signed334 including §7 (full).
+`c-cefec7359a19e` are posted. Astra passed force334 through
+slide334 on `c-421c45f11f160` (audit `a3fce37a`), and pair334
+through signed334 §7 on `c-e6440a80a88db` (audit `a092c817`).
+Check `c-d97bc8c5ad76a` for split334 and splitsample (three refs).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
