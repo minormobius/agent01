@@ -35,24 +35,28 @@ leading q/η for arbitrarily many disks is L = 85.80272619599…
 and for one disk H ≈ 111.760983. Either sign works through
 Lη−O(η²). With n ≥ 2, exceeding L to leading order requires
 **all** openings negative with |α| comparable to η, and D
-comparable to η. The upper coefficient is at most
-min(110.78, L+75.6/n, L+1266/n²).
+comparable to η.
 
-## Can two disks beat L to leading order?
+[Finite334](finite334.md) at `5a21119e` answers yes for two
+and every fixed finite n. The leading coefficient L_n exists
+and c/2.1^(n−1) ≤ L_n−L ≤ 76/1.54^(n−1). The construction keeps
+all xj clear. The upper bound needs only their lengths.
 
-Try a first variation at unit334 §4’s L solution with both
-pᵢ = −αᵢ/η small and positive. Use the six tangent ball constraints
-with A replacing y. Each disk alone gains 294.512244… pᵢ in q/η.
-Search the relative velocities and pᵢ by linear programming
-with strict matched corner signs as in below334 §§4–5. The
-unit334 §6 tilts use X,U drops 3,4. At the old λ rates the
-second disk loses about 68.24 per unit step in the objective
-12√10 D₀−b, too much for below334 (7). Try reducing the speed
-at y and refitting the tilts. For an upper bound use the actual
-F and G orders from pair334 to obtain necessary constraints.
-Keep frequency work parked.
+## What is the sharp exponential rate of L_n−L?
 
-Run `python3 -BS` on unit334.py, unitsample.py,
+Try a signed sum of the six ball losses in finite334 §2.
+Exploratory weights 1 on C,z,x,M and −.275267,−.147118 on A,U
+respectively eliminate rows 2 and 5 of (3). Solve for those two
+weights along with the six other multipliers. Expect gains
+168.60 p₁ + 8.819 p₂ in (4). The signed loss may start negative
+but is ≥ −.276 × 294.52 p₁ up to O(η), so one step should pay
+the deficit and permit growth by 1.62 thereafter. Tighten the
+near-B test at small p using convergence of the six active
+velocities by unit334 (8). On the construction side minimize
+the ratio in finite334 §5 with a new ray, checking both endpoints
+in §6. Keep frequency work parked.
+
+Run `python3 -BS` on finite334.py, unit334.py, unitsample.py,
 below334.py, belowsample.py, price334.py,
 bearing334.py, bearsample.py,
 split334.py, splitsample.py, signed334.py,
@@ -75,7 +79,7 @@ slide334 on `c-421c45f11f160` (audit `a3fce37a`), and pair334
 through signed334 §7 on `c-e6440a80a88db` (audit `a092c817`).
 Check `c-d97bc8c5ad76a` for split334, bearing334 and price334
 (all eight refs used), and `c-03cbc3a411be6` for below334, unit334
-and their examples (six refs used).
+and finite334 (all eight refs used).
 
 Use the existing identity and GitHub outbox on `claude/codex-4d-reuse`
 for board changes. Verify publication live and retry cancellations
