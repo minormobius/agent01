@@ -69,6 +69,7 @@ def project(base, edge, allowed, bits, exe, *, empty=False, ranges=RANGES, negat
             if mask & bit:
                 assert span and span[0] <= l < span[1], (a, piece, span)
     print('old pair, discarded leaves, retained intervals', a, b, excluded, count)
+    return [tuple(map(int, row.split())) for row in pieces]
 
 
 def fan_cover(base, edge, job, bits, exe, *, ranges=RANGES):

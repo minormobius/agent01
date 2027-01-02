@@ -26,7 +26,7 @@ def cells_for(base, bits, exe, *, moved414=False, free572=False, omit=frozenset(
     assert not (moved414 and free572)
     p, h = base
     allowed = REGION | {307} if moved414 else REGION
-    assert omit <= {306, 542}
+    assert omit <= {306, 542} or (free572 and omit == {534, 535})
     allowed = allowed-omit
     if free572:
         allowed = allowed-{572, 573}

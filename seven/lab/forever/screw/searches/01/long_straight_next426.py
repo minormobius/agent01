@@ -88,6 +88,13 @@ def exclude572(base, bits, old, reverse, *, reflected414=False, omit=frozenset()
     else:
         gate.project((p, h), bits, old, free572=True)
     assert {572, 573}.isdisjoint(free.support([*gate.FAN, None]))
+    calls, leaves = reverse_cover((p, h), bits, reverse, omit=omit)
+    assert (calls, leaves) == ((1366, 685) if reflected414 else (1390, 697))
+    print('reverse turn, nodes and leaves', calls, leaves)
+
+
+def reverse_cover(base, bits, reverse, *, omit=frozenset(), ordered=False):
+    p, h = base
     # All tests are on the induced subcomplex on these old labels.
     labels = {92, 93, 94, 176, 180, 199, 201, 202, 203, 206, 207, 208, 308,
               309, 310, 313, 314, 340, 413, 414, 426, 470, 534, 535, 572, 573}
@@ -95,6 +102,8 @@ def exclude572(base, bits, old, reverse, *, reflected414=False, omit=frozenset()
     old_faces = [f for f in h[:847] if set(f) <= labels]
     assert {(202, 203, 309), (203, 309, 426), (203, 310, 426),
             (202, 309, 573), (202, 308, 572), (202, 572, 573)} <= set(old_faces)
+    if ordered:
+        assert (201, 202, 308) in old_faces
     lines = [[bits]]+free.crossing.coordinates(p[:617], bits)
     for group in [[(202, 309, 573)], [(202, 308, 572), (202, 572, 573)]]:
         faces = [f for f in old_faces if len(group) == 2 or 572 not in f]
@@ -102,11 +111,10 @@ def exclude572(base, bits, old, reverse, *, reflected414=False, omit=frozenset()
         tri.tests(faces, rows)
         lines.extend([[len(rows)], *rows])
     request = ''.join(' '.join(map(str, row))+'\n' for row in lines)
-    result = subprocess.run([reverse], input=request, text=True, check=True,
+    args = [reverse, '--ordered-link'] if ordered else [reverse]
+    result = subprocess.run(args, input=request, text=True, check=True,
                             stdout=subprocess.PIPE)
-    calls, leaves = map(int, result.stdout.split())
-    assert (calls, leaves) == ((1366, 685) if reflected414 else (1390, 697))
-    print('reverse turn, nodes and leaves', calls, leaves)
+    return tuple(map(int, result.stdout.split()))
 
 
 def verify(bases, bits):

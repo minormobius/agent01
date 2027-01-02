@@ -78,8 +78,10 @@ def box(p, face):
             for i in range(3)]
 
 
-def filter_disk(base, live, *, allowed=None, expected=735):
+def filter_disk(base, live, *, allowed=None, expected=735, optional=frozenset()):
     # All positions in allowed outside the changed set are fixed.
+    # Optional sites are free and cannot trigger a moved-site implication.
+    assert all(optional <= set(e) for e in live)
     q, h = base
     old = h[:847]
     stars = neighbors(old)
@@ -88,7 +90,7 @@ def filter_disk(base, live, *, allowed=None, expected=735):
         for row in stars.values():
             row.intersection_update(allowed)
     edges = tri.edges(old)
-    open_sets = [e for e in live if not any(blocked(q, stars[i]-set(e)) for i in e)]
+    open_sets = [e for e in live if not any(blocked(q, stars[i]-set(e)) for i in e if i not in optional)]
     if expected is not None:
         assert len(open_sets) == expected
     boxes = [(t, box(q, t)) for t in old]
@@ -128,7 +130,7 @@ def filter_disk(base, live, *, allowed=None, expected=735):
     final = []
     for e in open_sets:
         changed = set(e)
-        if any(changed.isdisjoint(hit) for i in e
+        if any(changed.isdisjoint(hit) for i in e if i not in optional
                for anchors in combinations(sorted(stars[i]-changed), 3)
                for hit in mirror(i, anchors)):
             continue
