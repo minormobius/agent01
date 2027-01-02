@@ -6,6 +6,7 @@ int a,b,d,J,L,r,q;  // t is the first endpoint, d the second, c=176.
 vector<Case> contacts[4];
 constexpr Z unit=S/512;
 int products,retained,extra,excluded;
+bool central;
 long long fan_visits;
 vector<pair<Arc,Arc>> cells;
 
@@ -34,6 +35,10 @@ int survive(Arc y){
         if(!ok)return 3;
         for(int i=0;i<2;i++)p[a]=refine(p[a],p[c],p[d],p[J],B(1));
         if(cache.hit(contacts[2]))continue;
+        if(central){
+            mask|=sign>0?1:2;
+            continue;
+        }
         for(int w:{-1,1}){
             int good=root(b,J,p[a]-p[J],p[L]-p[J],w);
             if(good<0)break;
@@ -111,7 +116,9 @@ void fan(Arc x,Arc y){
     fan_visits+=visits;
 }
 
-int main(){
+int main(int argc,char** argv){
+    central=(argc==2 && string(argv[1])=="--central");
+    assert(argc==1 || central);
     int prec;
     cin>>prec>>a>>b>>t>>d>>J>>L>>r>>q;
     assert(cin && prec==bits && (t==569||t==568));

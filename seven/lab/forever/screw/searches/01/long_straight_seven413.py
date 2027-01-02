@@ -67,7 +67,7 @@ TURNS = [
 ]
 
 
-def project(base, edge, allowed, lo, hi, bits, exe, *, both=False):
+def project(base, edge, allowed, lo, hi, bits, exe, *, both=False, positive=False):
     o, j, a, b, k, c, l = edge
     assert len(set(edge)) == 7 and set(edge) <= allowed
     q, h = base
@@ -89,9 +89,10 @@ def project(base, edge, allowed, lo, hi, bits, exe, *, both=False):
     *pieces, totals = result.stdout.splitlines()
     discarded, count = map(int, totals.split())
     assert count == len(pieces) and count > 0
+    masks = (1, 2, 3) if both else ((1,) if positive else (2,))
     for piece in pieces:
         chart, u, mask = map(int, piece.split())
-        assert chart == 1 and lo <= u < hi and mask in ((1, 2, 3) if both else (2,)), (edge, piece)
+        assert chart == 1 and lo <= u < hi and mask in masks, (edge, piece)
     print('old turn, discarded leaves, retained intervals', a, discarded, count)
 
 

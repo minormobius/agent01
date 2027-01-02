@@ -15,27 +15,31 @@ CASES = {12: (344, 407, 569, 568, 177, 343, 345, 175),
          15: (345, 566, 568, 569, 175, 567, 344, 177)}
 
 
-def job(base, index, bits, *, omit=frozenset()):
+def job(base, index, bits, *, omit=frozenset(), central=False):
     positions, faces = base
     old = faces[:847]
     a, b, t, d, j, l, r, q = CASES[index]
     changed = {a, b, t, d}
     assert changed == keep.CASES[index]
+    if central:
+        assert index == 15 and omit == {b, l}
+        changed.remove(b)
     assert changed.isdisjoint(omit)
     fixed = keep.LARGER-changed-omit
-    assert {176, j, l, r, q} <= fixed and len(set(CASES[index]) | {176}) == 9
+    assert {176, j, r, q} <= fixed and len(set(CASES[index]) | {176}) == 9
+    assert central or l in fixed
     assert tuple(sorted((176, r, q))) in old
     core = [f for f in old if set(f) <= fixed]
     lines = [[bits, *CASES[index]]]+free.crossing.coordinates(positions[:617], bits)
     live = []
     for group in [[(176, r, t)], [(176, t, d)], [(176, a, d), (176, j, a)],
-                  [(j, a, b), (j, l, b)]]:
+                  [] if central else [(j, a, b), (j, l, b)]]:
         live.extend(tuple(sorted(f)) for f in group)
         rows = free.crossing.between(live, core+live)
         tri.tests(core+live, rows)
         assert set().union(*rows) <= fixed | changed
         lines.extend([[len(rows)], *rows])
-    assert set(live) == {f for f in old if not changed.isdisjoint(f)}
+    assert set(live) == {f for f in old if not changed.isdisjoint(f) and omit.isdisjoint(f)}
 
     item = keep.prev.trim(keep.ITEMS[t], {a, b})
     x, groups, _ = item
@@ -72,11 +76,14 @@ def reference_cell(base, index):
     return [coord(r, q, t, chart), coord(t, r, d, -chart)]
 
 
-def audit(base, index, output, *, reflected=False):
+def audit(base, index, output, *, reflected=False, central=False):
     projection, *cells, fan = [list(map(int, row.split())) for row in output.splitlines()]
     print('case, products, initial, removed, final, fan bands, visits',
           index, *projection, *fan)
-    if reflected:
+    if central:
+        assert index == 15 and not reflected
+        assert projection+fan == [11502, 1060, 72, 988, 329, 2267152]
+    elif reflected:
         assert index == 15 and projection+fan == [11502, 1034, 46, 988, 319, 1587328]
     else:
         assert projection+fan == {12: [4368, 703, 0, 703, 196, 2684542],
