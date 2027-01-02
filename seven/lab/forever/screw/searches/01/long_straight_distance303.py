@@ -23,7 +23,7 @@ def requirements(index, cells):
     return out
 
 
-def check(base, gaps, first, data, *, costs=None):
+def check(base, gaps, first, data, *, costs=None, alternatives=None):
     pins, rows = data["pins"], data["rows"]
     q, h = base
     es = tri.edges(h)
@@ -62,6 +62,28 @@ def check(base, gaps, first, data, *, costs=None):
     def lookup(index):
         assert type(index) is int and 0 <= index < len(pins)
         return rule(*pins[index])
+
+    # A gap requires one displacement. If changing any member forces
+    # another displacement, the union with all such supports costs two.
+    if 'pairs' in data:
+        assert not fixed and costs is not None and alternatives is not None
+        gaps, costs = gaps.copy(), costs.copy()
+        for key, (source, rules) in enumerate(data['pairs'], 5000):
+            assert key not in gaps and costs.get(source, 1) == 1
+            covered, extended = set(), set(gaps[source])
+            for step in rules:
+                if step >= 0:
+                    i, _, support = lookup(step)
+                else:
+                    # A separately checked exclusion disallows fixing
+                    # this support when the source member i moves.
+                    i = -step-1
+                    support = alternatives[source, i]
+                assert i not in support and i not in covered
+                covered.add(i)
+                extended.update(support)
+            assert covered == gaps[source]
+            gaps[key], costs[key] = extended, 2
 
     total, load = 0, Counter()
     for entry in rows:

@@ -48,11 +48,11 @@ Hold the resulting coordinates fixed. All 63 and 68 remaining centers separately
 
 For either sheet, **if the fifth disk stays fixed**, at least 42 bridge tips and at least 45 existing sixth-ring positions in total would have to move for a full sixth disk. These are overlapping lower bounds. For each witness set at least one of the existing sixth-ring labels used by that test must move. The checker packs 42 disjoint sets using tips only, and 45 using all witnesses. Removing the completed fans at 428, 494 and 599 in the positive controls lets each escape the exclusion test.
 
-In fact the [earlier old-position bound](long_straight_charge429.md) already forces at least 9 and 8 changes in the first 617 labels to reach a full sixth disk from here, subtracting the six changes from 311 and 302. The conditional tip counts describe these obstructions at the present coordinates. They cannot be added to an old-position bound.
+The [stronger old-position bound](long_straight_double322.md) forces at least 13 and 11 changes in the first 617 labels to reach a full sixth disk from here, subtracting the six changes from 311 and 302. The conditional tip counts describe these obstructions at the present coordinates. They cannot be added to an old-position bound.
 
 Run in this directory with assertions enabled. The second command includes the construction. Omitting the flag uses 40 fractional bits in the exclusion covers in place of 44. Both precisions agree.
 
     python3 -BSu long_straight_gain322.py
     python3 -BSu long_straight_lock322.py --fine
 
-The next question is how much of the fifth disk must move if the remaining doubles are free to use entirely new tips. This finite construction provides no repeatable extension of the whole plane.
+The next question is where those old changes must occur if the remaining doubles are free to use entirely new tips. This finite construction provides no repeatable extension of the whole plane.
