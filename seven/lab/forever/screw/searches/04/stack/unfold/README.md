@@ -1269,6 +1269,28 @@ So [eject_settle.py](eject_settle.py) now draws the whole sheet in after every e
 
 **The repeating order, first hour: no evidence yet.** From a tight 134 the same method reached 163 triangles and 39 corners (`drawn_163_repeat`, 402 of 406 pairs as filed, 0 against, nothing beside the stack). But the repeating order differs from the one that goes on in 51 pairs of the ring, and **not one of them has both triangles in this sheet**: it is a good sheet of either order. Triangles 289 and 291, where the two part, were tried four times each and did not go on. Until they lie on the new side, this says nothing for or against repeating.
 
+### The spot where the repeating order parts from the other one opens
+
+The repeating order needs 289, 290 and 291 on the other side of 2, 3, 18 and 19. Two starts on that were withdrawn above. Another two hours of laying and drawing in reached 193 triangles and 45 corners (`drawn_193_repeat`) without any of the three: eight tries failed. So the spot was cut out: 18 triangles join 288 to 2, 3, 18 and 19, and with the three that makes **21**.
+
+1. **Laid one after another, they turn over but stand up.** All 12 pairs come on the new side, yet 289 and 290 stay tilted by 73 to 75 degrees, in 18 of 18 runs, and overlap the others by a few hundredths of a triangle. That would have passed the count of pairs used so far. Drawing in only some corners lays these two flat and stands 291 up instead.
+2. **First order sees no obstacle.** [lockset.py](lockset.py) finds no locked corner pair among the 21 in the new order, and none in the old.
+3. **Opened straight from the fold, they lie flat.** [near.py](near.py) starts with all layers together and lets them part. All 21, and then 27 with more layers, open in the repeating order:
+
+| Sheet | Triangles | Pairs as filed | Tilt of 289, 290, 291 | Farthest corner moved | Gap |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `turned_21` | 21 | 25 of 25 | 7, 8, 11 degrees | 0.27 | 0.058 |
+| `turned_27_wide` | 27 | 82 of 82 | 4, 10, 9 | 0.20 | 0.027 |
+| **`turned_27`** | 27 | **82 of 82** | **0, 2, 2** | **0.03** | 0.0005 |
+
+All are certified and pass the plain check. [side.py](side.py), which shares nothing with the other scripts but the numbering, finds 289 and 290 below all of 2, 3, 18, 19, and 291 above 2 and 3 and below 18 and 19, each overlapping by 88% of a triangle in `turned_27`. In the other order (`drawn_226`) 290 and 291 lie above all four. `bash turned.sh` opens the 27 again in about a minute at three sizes (0.20, 0.09 and 0.03 from the fold).
+
+**What it means.** The repeating order is not blocked at the one place where it seemed to be. **What it does not mean:** 27 triangles are not a surface. The 51 pairs in which the two orders differ also include pairs on the rim of the ring, only 8 of the 51 are in this piece, and every piece has to open together with all the others. An earlier attempt to open all 124 this way, in other orders, stalled.
+
+**Growing outward from it is not solved.** Laying on from `turned_21` reached 48 triangles and 8 corners with all 12 pairs kept, but 289 and 290 crept up again to 48 degrees. So the next try is to open larger pieces (63, 137 and 196 triangles) from the fold.
+
+**The order that goes on, meanwhile:** 232 triangles, 53 corners, nothing beside the stack (`drawn_232`: 669 of 708 pairs as filed, 0 against, gap 0.0020, certified, plain check passed). Slower now: six triangles and one corner in an hour and a quarter.
+
 **A second-order proof was tried and does not work (yet).** Forces on edges and pressures between layers that balance at the fold give a quadratic inequality that every sheet near the fold must satisfy. Using only layers over the same base face, no combination of them rules out 10, 11 or the joined 28; for 9 and 17 the solver was not accurate enough to say. For the 10-triangle pattern second order even allows clean directions with large slides, and 128 builds from them still did not open. So it is not settled.
 
 ### If 9, 10, 11 and 17 all had to stay shut, one small place would decide
