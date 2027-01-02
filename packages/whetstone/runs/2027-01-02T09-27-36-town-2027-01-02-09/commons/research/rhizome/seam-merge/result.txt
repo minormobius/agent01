@@ -1,0 +1,13 @@
+habitats 70 samePts all True sameGood all True samePlant all True
+P        n= 17 median dk 11.11% (max 53.33%)  median rm 1.214 (max 1.779)  rm>1.10: 9
+Bo       n= 36 median dk 2.19% (max 11.76%)  median rm 1.000 (max 1.626)  rm>1.10: 7
+mixed    n= 17 median dk 5.17% (max 18.18%)  median rm 1.000 (max 1.457)  rm>1.10: 2
+by s, P vs Bo (median dk %, median rm, n):
+  s=1 | P: 5.51% 1.000 n=1 | Bo: 2.03% 1.000 n=16 | mixed: 1.19% 1.042 n=1
+  s=2 | P: 10.66% 1.148 n=2 | Bo: 2.34% 1.000 n=7 | mixed: 2.79% 1.000 n=8
+  s=5 | P: 12.50% 1.300 n=9 | Bo: 4.44% 1.118 n=10 | mixed: 11.90% 1.202 n=3
+  s=10 | P: 11.11% 1.214 n=5 | Bo: 0.00% 1.000 n=3 | mixed: 10.00% 1.000 n=5
+(a) median dk < 3% in P and Bo: broken (11.11%, 2.19%)
+(b) P median dk < 2x Bo or within 1 pp: broken
+(c) median rm <= 1.10 in P and Bo: broken (1.214, 1.000)
+fail line (P >= 2x Bo AND >= 1 pp above): crossed
