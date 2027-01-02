@@ -118,7 +118,8 @@ int main(int argc,char**argv){
         for(int z=0;z<n;z++){
             int i,s,w,bit;
             cin>>i>>s>>w>>bit;
-            assert(cin && -99<=i && i<-79 && (s==1 || s==-1));
+            assert(cin && (s==1 || s==-1));
+            assert((-99<=i && i<-79) || (-8<=i && i<=-6 && s==1 && w<0));
             assert(-128<=w && w<128 && (bit==1 || bit==2));
             test({-1,i*step,(i+1)*step},{s,w*step,(w+1)*step},bit==1?1:-1,3);
         }
