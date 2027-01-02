@@ -49,7 +49,7 @@ Use four-neighbor and forbidden-reflection implications as in the previous proof
 | 93 | 5 | 647 | 4756 | 0 |
 | 112 | 6 | 795 | 4400 | 35 |
 
-At exactly six changes inside the 112 labels, the survivors of this screen consist of one triple from each column in **all 35 combinations**. Feasibility is a separate question.
+At exactly six changes inside the 112 labels, the survivors of this screen consist of one triple from each column in **all 35 combinations**. The [subsequent geometric proof](long_straight_seven413.md) eliminates all 35.
 
 | A at 413 | B at 568 and 569 |
 |---|---|

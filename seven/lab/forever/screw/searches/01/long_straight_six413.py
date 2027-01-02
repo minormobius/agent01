@@ -30,7 +30,7 @@ RANGES = {534: [(-77, 103), (-77, 5)], 569: [(-52, 2), None], 434: [(-344, 195),
 UNIT = 2048
 
 
-def project(base, edge, allowed, bits, exe):
+def project(base, edge, allowed, bits, exe, *, empty=False, ranges=RANGES):
     o, j, a, b, k = edge
     q, h = base
     old = h[:847]
@@ -48,31 +48,37 @@ def project(base, edge, allowed, bits, exe):
         assert set().union(*group) <= allowed
         lines.extend([[len(group)], *group])
     request = ''.join(' '.join(map(str, line))+'\n' for line in lines)
-    result = subprocess.run([exe], input=request, text=True, stdout=subprocess.PIPE, check=True)
+    args = [exe, '--empty'] if empty else [exe]
+    result = subprocess.run(args, input=request, text=True, stdout=subprocess.PIPE, check=True)
     *pieces, totals = result.stdout.splitlines()
     excluded, count = map(int, totals.split())
-    assert count == len(pieces) and count > 0
+    assert count == len(pieces)
+    if empty:
+        assert count == 0 and excluded > 0, (a, count)
+        print('empty old pair, leaves', a, b, excluded)
+        return
+    assert count > 0
     for piece in pieces:
         d, l, mask = map(int, piece.split())
         assert d == 1 and mask in (1, 2, 3)
-        for bit, span in zip((1, 2), RANGES[a], strict=True):
+        for bit, span in zip((1, 2), ranges[a], strict=True):
             if mask & bit:
                 assert span and span[0] <= l < span[1], (a, piece, span)
     print('old pair, discarded leaves, retained intervals', a, b, excluded, count)
 
 
-def fan_cover(base, edge, job, bits, exe):
+def fan_cover(base, edge, job, bits, exe, *, ranges=RANGES):
     q, h = base
     o, j, a, b, k = edge
     x, rows, _ = job
     reconstruct = b in free.support(job)
-    lo, hi = RANGES[a][0]
+    lo, hi = ranges[a][0]
     if reconstruct:
-        assert RANGES[a][1] is None
+        assert ranges[a][1] is None
         cuts = list(range(lo, hi+1))
     else:
         assert all(not interval or lo <= interval[0] < interval[1] <= hi
-                   for interval in RANGES[a])
+                   for interval in ranges[a])
         cuts = [lo, 0, hi]
     assert Q % UNIT == 0
     visits = 0
@@ -131,6 +137,12 @@ def check(base, left, right):
     rules.append((313, {206, 207, 415, 535}))
     for region, gaps, minimum in [(LEFT, left, 3), (RIGHT, right, 3), (REGION, left+right, 6)]:
         assert not prev.screen(gaps, rules, region, minimum-1, region)
+    # For the right pair alone, exclude all ten labels of the A
+    # triples from the region and use no left requirements.
+    right_region = LARGE-set().union(*DATA['A'])
+    assert len(right_region) == 102
+    triples = prev.screen(right, rules, right_region, 3, RIGHT)
+    assert triples == list(map(tuple, DATA['B']))
     # Any changes outside REGION but in LARGE would already exceed six.
     cases = prev.screen(left+right, rules, LARGE, 6, REGION)
     product = sorted(tuple(sorted(a+b)) for a in DATA['A'] for b in DATA['B'])

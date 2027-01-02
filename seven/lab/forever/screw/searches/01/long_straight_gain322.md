@@ -55,4 +55,4 @@ Run in this directory with assertions enabled. The second command includes the c
     python3 -BSu long_straight_gain322.py
     python3 -BSu long_straight_lock322.py --fine
 
-The next question is where those old changes must occur if the remaining doubles are free to use entirely new tips. This finite construction provides no repeatable extension of the whole plane.
+The [three-center proof](long_straight_seven413.md) locates at least seven changes in 113 old positions even with entirely free tips. This finite construction provides no repeatable extension of the whole plane.
