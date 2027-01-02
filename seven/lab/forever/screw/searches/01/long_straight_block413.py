@@ -78,6 +78,7 @@ def classify(base, bits, pair, fan):
         assert set(anchors) <= REGION-set(fixed_case)
         p = tri.reflected(p, j, anchors, es)
     assert six.five.pierces(p, tri.tests(h[:847], [[105, 291, 107, 292, 434]]))
+    return gaps
 
 
 def run(exe, lines):
@@ -86,11 +87,14 @@ def run(exe, lines):
     return result.stdout.splitlines()
 
 
-def project(base, a, bits, exe):
+def project(base, a, bits, exe, *, reflected291=False):
     q, h = base
     old = h[:847]
     o, j, t, v, k, c, l = axis = AXES[a]
     core = set(DATA['axes'][str(a)])
+    if reflected291:
+        assert a == 292
+        core.update({105, 106, 551})
     assert t == a and len(set(axis)) == 7 and set(axis) <= core <= REGION
     moving = {a, v, c}
     fixed = [r for r in old if set(r) <= core-moving]
@@ -107,7 +111,12 @@ def project(base, a, bits, exe):
         lines.extend([[len(rows)], *rows])
     *parts, totals = run(exe, lines)
     discarded, count = map(int, totals.split())
-    assert count == len(parts) and count > 0 and discarded > 0
+    assert count == len(parts) and discarded > 0
+    if reflected291:
+        assert count == 0
+        print('empty projection after reflecting 291', discarded)
+        return
+    assert count > 0
     for line in parts:
         chart, z, mask = map(int, line.split())
         assert chart in (-1, 1) and 0 < mask < 16
@@ -130,18 +139,19 @@ def box(q, a, d, r, s, lo, hi):
     return p
 
 
-def exclude(p, h, t, bits, exe):
-    x = FANS[t]
+def exclude(p, h, t, bits, exe, *, job=None, allowed=REGION):
+    x, groups = (FANS[t], DATA[str(t)]) if job is None else job
+    assert x[0] == x[3] == t
     _, a, b, _, c, d = x
     assert {r for r in h[:847] if t in r} == {
         tuple(sorted(r)) for r in [(t, a, b), (t, b, d), (t, d, c)]}
-    assert set(x) <= REGION
+    assert set(x) <= allowed
     assert set(map(frozenset, price.arms(h, t).values())) == {frozenset((t, a)), frozenset((t, c))}
     fan = [tuple(sorted(r)) for r in [(t, a, 617), (t, c, 618), (t, 617, 619), (t, 618, 619)]]
     lines = [[bits, *x]]+free.crossing.coordinates(p, bits)
-    for rows, stage in zip(DATA[str(t)], (fan[:1], fan[1:2], fan), strict=True):
+    for rows, stage in zip(groups, (fan[:1], fan[1:2], fan), strict=True):
         tri.tests(h[:847]+stage, rows)
-        assert set().union(*rows) <= REGION | {617, 618, 619}
+        assert set().union(*rows) <= allowed | {617, 618, 619}
         lines.extend([[len(rows)], *rows])
     n, = run(exe, lines)
     return int(n)
@@ -183,7 +193,7 @@ def cover(base, band, bits, one, fan, jobs):
           a, ends[0], bits, len(cells), sum(counts), max(counts), flush=True)
 
 
-def verify(bases, bits, jobs=1):
+def verify(bases, bits, jobs=1, *, continuation=None):
     same(bases)
     with tempfile.TemporaryDirectory() as tmp:
         wings, one, fan, pair = [Path(tmp)/s for s in ('wings', 'one', 'fan', 'pair')]
@@ -191,11 +201,13 @@ def verify(bases, bits, jobs=1):
         tri.compile_cover(Path(price.__file__).with_suffix('.cpp'), one, bits)
         tri.compile_cover(free.HERE.with_suffix('.cpp'), fan, bits)
         tri.compile_cover(Path(six.__file__).with_suffix('.cpp'), pair, bits)
-        classify(bases[0], bits, pair, fan)
+        gaps = classify(bases[0], bits, pair, fan)
         for a in AXES:
             project(bases[0], a, bits, wings)
         for band in reversed(BANDS):
             cover(bases[0], band, bits, one, fan, jobs)
+        if continuation:
+            continuation(bases, gaps, bits, wings, one, fan, pair)
 
 
 if __name__ == '__main__':
